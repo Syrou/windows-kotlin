@@ -1,0 +1,10 @@
+[module]
+name = "windows-gaming-input-custom"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-gaming-input = { path = "../windows-gaming-input" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Gaming.Input.Custom"

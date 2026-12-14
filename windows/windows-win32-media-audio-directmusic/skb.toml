@@ -1,0 +1,12 @@
+[module]
+name = "windows-win32-media-audio-directmusic"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-media-audio = { path = "../windows-win32-media-audio" }
+windows-win32-media-multimedia = { path = "../windows-win32-media-multimedia" }
+windows-win32-system-com = { path = "../windows-win32-system-com" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.Media.Audio.DirectMusic"

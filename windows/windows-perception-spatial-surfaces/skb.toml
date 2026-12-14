@@ -1,0 +1,13 @@
+[module]
+name = "windows-perception-spatial-surfaces"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-foundation = { path = "../windows-foundation" }
+windows-foundation-numerics = { path = "../windows-foundation-numerics" }
+windows-perception-spatial = { path = "../windows-perception-spatial" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Perception.Spatial.Surfaces"

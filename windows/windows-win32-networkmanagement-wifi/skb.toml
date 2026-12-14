@@ -1,0 +1,13 @@
+[module]
+name = "windows-win32-networkmanagement-wifi"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-foundation = { path = "../windows-win32-foundation" }
+windows-win32-networkmanagement-ndis = { path = "../windows-win32-networkmanagement-ndis" }
+windows-win32-security-extensibleauthenticationprotocol = { path = "../windows-win32-security-extensibleauthenticationprotocol" }
+windows-win32-system-com = { path = "../windows-win32-system-com" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.NetworkManagement.WiFi"

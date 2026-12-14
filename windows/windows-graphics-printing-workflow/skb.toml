@@ -1,0 +1,13 @@
+[module]
+name = "windows-graphics-printing-workflow"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-devices-printers = { path = "../windows-devices-printers" }
+windows-foundation = { path = "../windows-foundation" }
+windows-graphics-printing-printticket = { path = "../windows-graphics-printing-printticket" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Graphics.Printing.Workflow"

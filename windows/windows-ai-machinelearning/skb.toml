@@ -1,0 +1,14 @@
+[module]
+name = "windows-ai-machinelearning"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-foundation = { path = "../windows-foundation" }
+windows-foundation-collections = { path = "../windows-foundation-collections" }
+windows-graphics = { path = "../windows-graphics" }
+windows-graphics-directx-direct3d11 = { path = "../windows-graphics-directx-direct3d11" }
+windows-media = { path = "../windows-media" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.AI.MachineLearning"

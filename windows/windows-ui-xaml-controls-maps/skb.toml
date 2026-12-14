@@ -1,0 +1,17 @@
+[module]
+name = "windows-ui-xaml-controls-maps"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-devices-geolocation = { path = "../windows-devices-geolocation" }
+windows-foundation = { path = "../windows-foundation" }
+windows-foundation-numerics = { path = "../windows-foundation-numerics" }
+windows-services-maps = { path = "../windows-services-maps" }
+windows-services-maps-localsearch = { path = "../windows-services-maps-localsearch" }
+windows-ui = { path = "../windows-ui" }
+windows-ui-xaml = { path = "../windows-ui-xaml" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.UI.Xaml.Controls.Maps"

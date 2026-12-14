@@ -1,0 +1,16 @@
+[module]
+name = "windows-win32-security-authentication-identity"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-security = { path = "../windows-win32-security" }
+windows-win32-security-credentials = { path = "../windows-win32-security-credentials" }
+windows-win32-security-cryptography = { path = "../windows-win32-security-cryptography" }
+windows-win32-system-com = { path = "../windows-win32-system-com" }
+windows-win32-system-kernel = { path = "../windows-win32-system-kernel" }
+windows-win32-system-passwordmanagement = { path = "../windows-win32-system-passwordmanagement" }
+windows-win32-system-rpc = { path = "../windows-win32-system-rpc" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.Security.Authentication.Identity"

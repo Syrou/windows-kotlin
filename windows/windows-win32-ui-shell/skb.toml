@@ -1,0 +1,13 @@
+[module]
+name = "windows-win32-ui-shell"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-networkmanagement-wnet = { path = "../windows-win32-networkmanagement-wnet" }
+windows-win32-system-com = { path = "../windows-win32-system-com" }
+windows-win32-system-console = { path = "../windows-win32-system-console" }
+windows-win32-ui-shell-common = { path = "../windows-win32-ui-shell-common" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.UI.Shell"

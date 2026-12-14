@@ -1,0 +1,13 @@
+[module]
+name = "windows-devices-perception"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-foundation = { path = "../windows-foundation" }
+windows-foundation-numerics = { path = "../windows-foundation-numerics" }
+windows-media = { path = "../windows-media" }
+windows-media-audio = { path = "../windows-media-audio" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Devices.Perception"

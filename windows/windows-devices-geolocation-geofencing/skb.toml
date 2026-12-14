@@ -1,0 +1,11 @@
+[module]
+name = "windows-devices-geolocation-geofencing"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-devices-geolocation = { path = "../windows-devices-geolocation" }
+windows-foundation = { path = "../windows-foundation" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Devices.Geolocation.Geofencing"

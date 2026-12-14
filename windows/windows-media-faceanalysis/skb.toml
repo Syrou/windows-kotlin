@@ -1,0 +1,11 @@
+[module]
+name = "windows-media-faceanalysis"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-graphics-imaging = { path = "../windows-graphics-imaging" }
+windows-media = { path = "../windows-media" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Media.FaceAnalysis"

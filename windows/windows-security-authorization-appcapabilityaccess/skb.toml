@@ -1,0 +1,10 @@
+[module]
+name = "windows-security-authorization-appcapabilityaccess"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Security.Authorization.AppCapabilityAccess"

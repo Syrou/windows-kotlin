@@ -1,0 +1,12 @@
+[module]
+name = "windows-media-speechsynthesis"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-media = { path = "../windows-media" }
+windows-media-audio = { path = "../windows-media-audio" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Media.SpeechSynthesis"

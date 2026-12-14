@@ -1,0 +1,10 @@
+[module]
+name = "windows-globalization-fonts"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-ui-text = { path = "../windows-ui-text" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Globalization.Fonts"

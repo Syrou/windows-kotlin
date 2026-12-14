@@ -1,0 +1,11 @@
+[module]
+name = "windows-applicationmodel-socialinfo-provider"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel-socialinfo = { path = "../windows-applicationmodel-socialinfo" }
+windows-foundation = { path = "../windows-foundation" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.ApplicationModel.SocialInfo.Provider"

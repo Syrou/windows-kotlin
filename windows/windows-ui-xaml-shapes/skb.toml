@@ -1,0 +1,11 @@
+[module]
+name = "windows-ui-xaml-shapes"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-ui-xaml = { path = "../windows-ui-xaml" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.UI.Xaml.Shapes"

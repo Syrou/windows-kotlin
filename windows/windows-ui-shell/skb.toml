@@ -1,0 +1,14 @@
+[module]
+name = "windows-ui-shell"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-foundation = { path = "../windows-foundation" }
+windows-graphics-imaging = { path = "../windows-graphics-imaging" }
+windows-ui = { path = "../windows-ui" }
+windows-ui-startscreen = { path = "../windows-ui-startscreen" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.UI.Shell"

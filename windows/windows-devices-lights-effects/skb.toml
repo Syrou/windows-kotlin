@@ -1,0 +1,12 @@
+[module]
+name = "windows-devices-lights-effects"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-foundation = { path = "../windows-foundation" }
+windows-graphics-imaging = { path = "../windows-graphics-imaging" }
+windows-ui = { path = "../windows-ui" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Devices.Lights.Effects"

@@ -1,0 +1,9 @@
+[module]
+name = "bindgen"
+kind = "app"
+entry = "windows.bindgen.main"
+
+[dependencies]
+metadata = { path = "../metadata" }
+win32metadata = { archive = "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.win32metadata/71.0.37-preview/microsoft.windows.sdk.win32metadata.71.0.37-preview.nupkg" }
+contracts = { archive = "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.contracts/10.0.28000.2705/microsoft.windows.sdk.contracts.10.0.28000.2705.nupkg" }

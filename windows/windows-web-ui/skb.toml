@@ -1,0 +1,12 @@
+[module]
+name = "windows-web-ui"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-foundation = { path = "../windows-foundation" }
+windows-ui = { path = "../windows-ui" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Web.UI"

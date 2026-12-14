@@ -1,0 +1,11 @@
+[module]
+name = "windows-devices-input-preview"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-devices-humaninterfacedevice = { path = "../windows-devices-humaninterfacedevice" }
+windows-foundation = { path = "../windows-foundation" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Devices.Input.Preview"

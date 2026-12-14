@@ -1,0 +1,14 @@
+[module]
+name = "windows-graphics-capture"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-foundation = { path = "../windows-foundation" }
+windows-graphics = { path = "../windows-graphics" }
+windows-graphics-directx-direct3d11 = { path = "../windows-graphics-directx-direct3d11" }
+windows-ui = { path = "../windows-ui" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Graphics.Capture"

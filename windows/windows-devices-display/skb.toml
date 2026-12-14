@@ -1,0 +1,11 @@
+[module]
+name = "windows-devices-display"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-foundation = { path = "../windows-foundation" }
+windows-graphics = { path = "../windows-graphics" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Devices.Display"

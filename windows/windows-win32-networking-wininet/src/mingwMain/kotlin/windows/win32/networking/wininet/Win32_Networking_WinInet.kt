@@ -1,0 +1,5691 @@
+@file:OptIn(ExperimentalForeignApi::class)
+@file:Suppress("DEPRECATION")
+
+package windows.win32.networking.wininet
+
+import kotlinx.cinterop.*
+import windows.runtime.*
+
+private val procs = LongArray(296)
+
+class APP_CACHE_DOWNLOAD_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var pwszUrl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwEntryType: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class APP_CACHE_DOWNLOAD_LIST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var dwEntryCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var pEntries: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+typealias APP_CACHE_FINALIZE_STATE = Int
+
+const val AppCacheFinalizeStateIncomplete: Int = 0
+
+const val AppCacheFinalizeStateManifestChange: Int = 1
+
+const val AppCacheFinalizeStateComplete: Int = 2
+
+class APP_CACHE_GROUP_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var pwszManifestUrl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    val ftLastAccessTime: platform.windows.FILETIME get() = memberAt(8L)
+    var ullSize: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+}
+
+class APP_CACHE_GROUP_LIST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var dwAppCacheGroupCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var pAppCacheGroups: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+typealias APP_CACHE_STATE = Int
+
+const val AppCacheStateNoUpdateNeeded: Int = 0
+
+const val AppCacheStateUpdateNeeded: Int = 1
+
+const val AppCacheStateUpdateNeededNew: Int = 2
+
+const val AppCacheStateUpdateNeededMasterOnly: Int = 3
+
+class AUTO_PROXY_SCRIPT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwStructSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpszScriptBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwScriptBufferSize: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+const val DIALPROP_USERNAME: String = "UserName"
+
+const val DIALPROP_PASSWORD: String = "Password"
+
+const val DIALPROP_DOMAIN: String = "Domain"
+
+const val DIALPROP_SAVEPASSWORD: String = "SavePassword"
+
+const val DIALPROP_REDIALCOUNT: String = "RedialCount"
+
+const val DIALPROP_REDIALINTERVAL: String = "RedialInterval"
+
+const val DIALPROP_PHONENUMBER: String = "PhoneNumber"
+
+const val DIALPROP_LASTERROR: String = "LastError"
+
+const val DIALPROP_RESOLVEDPHONE: String = "ResolvedPhone"
+
+const val DIALENG_OperationComplete: UInt = 0x10000u
+
+const val DIALENG_RedialAttempt: UInt = 0x10001u
+
+const val DIALENG_RedialWait: UInt = 0x10002u
+
+const val INTERNET_INVALID_PORT_NUMBER: UInt = 0x0u
+
+const val INTERNET_DEFAULT_FTP_PORT: UShort = 21u
+
+const val INTERNET_DEFAULT_GOPHER_PORT: UShort = 70u
+
+const val INTERNET_DEFAULT_SOCKS_PORT: UShort = 1080u
+
+const val INTERNET_MAX_HOST_NAME_LENGTH: UInt = 0x100u
+
+const val INTERNET_MAX_USER_NAME_LENGTH: UInt = 0x80u
+
+const val INTERNET_MAX_PASSWORD_LENGTH: UInt = 0x80u
+
+const val INTERNET_MAX_PORT_NUMBER_LENGTH: UInt = 0x5u
+
+const val INTERNET_MAX_PORT_NUMBER_VALUE: UInt = 0xffffu
+
+const val INTERNET_KEEP_ALIVE_UNKNOWN: UInt = 0xffffffffu
+
+const val INTERNET_KEEP_ALIVE_ENABLED: UInt = 0x1u
+
+const val INTERNET_KEEP_ALIVE_DISABLED: UInt = 0x0u
+
+const val INTERNET_REQFLAG_FROM_CACHE: UInt = 0x1u
+
+const val INTERNET_REQFLAG_ASYNC: UInt = 0x2u
+
+const val INTERNET_REQFLAG_VIA_PROXY: UInt = 0x4u
+
+const val INTERNET_REQFLAG_NO_HEADERS: UInt = 0x8u
+
+const val INTERNET_REQFLAG_PASSIVE: UInt = 0x10u
+
+const val INTERNET_REQFLAG_CACHE_WRITE_DISABLED: UInt = 0x40u
+
+const val INTERNET_REQFLAG_NET_TIMEOUT: UInt = 0x80u
+
+const val INTERNET_FLAG_IDN_DIRECT: UInt = 0x1u
+
+const val INTERNET_FLAG_IDN_PROXY: UInt = 0x2u
+
+const val INTERNET_FLAG_RELOAD: UInt = 0x80000000u
+
+const val INTERNET_FLAG_RAW_DATA: UInt = 0x40000000u
+
+const val INTERNET_FLAG_EXISTING_CONNECT: UInt = 0x20000000u
+
+const val INTERNET_FLAG_ASYNC: UInt = 0x10000000u
+
+const val INTERNET_FLAG_PASSIVE: UInt = 0x8000000u
+
+const val INTERNET_FLAG_NO_CACHE_WRITE: UInt = 0x4000000u
+
+const val INTERNET_FLAG_DONT_CACHE: UInt = 0x4000000u
+
+const val INTERNET_FLAG_MAKE_PERSISTENT: UInt = 0x2000000u
+
+const val INTERNET_FLAG_FROM_CACHE: UInt = 0x1000000u
+
+const val INTERNET_FLAG_OFFLINE: UInt = 0x1000000u
+
+const val INTERNET_FLAG_SECURE: UInt = 0x800000u
+
+const val INTERNET_FLAG_KEEP_CONNECTION: UInt = 0x400000u
+
+const val INTERNET_FLAG_NO_AUTO_REDIRECT: UInt = 0x200000u
+
+const val INTERNET_FLAG_READ_PREFETCH: UInt = 0x100000u
+
+const val INTERNET_FLAG_NO_COOKIES: UInt = 0x80000u
+
+const val INTERNET_FLAG_NO_AUTH: UInt = 0x40000u
+
+const val INTERNET_FLAG_CACHE_IF_NET_FAIL: UInt = 0x10000u
+
+const val INTERNET_FLAG_IGNORE_REDIRECT_TO_HTTP: UInt = 0x8000u
+
+const val INTERNET_FLAG_IGNORE_REDIRECT_TO_HTTPS: UInt = 0x4000u
+
+const val INTERNET_FLAG_IGNORE_CERT_DATE_INVALID: UInt = 0x2000u
+
+const val INTERNET_FLAG_IGNORE_CERT_CN_INVALID: UInt = 0x1000u
+
+const val INTERNET_FLAG_RESYNCHRONIZE: UInt = 0x800u
+
+const val INTERNET_FLAG_HYPERLINK: UInt = 0x400u
+
+const val INTERNET_FLAG_NO_UI: UInt = 0x200u
+
+const val INTERNET_FLAG_PRAGMA_NOCACHE: UInt = 0x100u
+
+const val INTERNET_FLAG_CACHE_ASYNC: UInt = 0x80u
+
+const val INTERNET_FLAG_FORMS_SUBMIT: UInt = 0x40u
+
+const val INTERNET_FLAG_FWD_BACK: UInt = 0x20u
+
+const val INTERNET_FLAG_NEED_FILE: UInt = 0x10u
+
+const val INTERNET_FLAG_MUST_CACHE_REQUEST: UInt = 0x10u
+
+const val INTERNET_ERROR_MASK_INSERT_CDROM: UInt = 0x1u
+
+const val INTERNET_ERROR_MASK_COMBINED_SEC_CERT: UInt = 0x2u
+
+const val INTERNET_ERROR_MASK_NEED_MSN_SSPI_PKG: UInt = 0x4u
+
+const val INTERNET_ERROR_MASK_LOGIN_FAILURE_DISPLAY_ENTITY_BODY: UInt = 0x8u
+
+const val WININET_API_FLAG_ASYNC: UInt = 0x1u
+
+const val WININET_API_FLAG_SYNC: UInt = 0x4u
+
+const val WININET_API_FLAG_USE_CONTEXT: UInt = 0x8u
+
+const val INTERNET_NO_CALLBACK: UInt = 0x0u
+
+const val IDSI_FLAG_KEEP_ALIVE: UInt = 0x1u
+
+const val IDSI_FLAG_SECURE: UInt = 0x2u
+
+const val IDSI_FLAG_PROXY: UInt = 0x4u
+
+const val IDSI_FLAG_TUNNEL: UInt = 0x8u
+
+const val INTERNET_PER_CONN_FLAGS_UI: UInt = 0xau
+
+const val PROXY_TYPE_DIRECT: UInt = 0x1u
+
+const val PROXY_TYPE_PROXY: UInt = 0x2u
+
+const val PROXY_TYPE_AUTO_PROXY_URL: UInt = 0x4u
+
+const val PROXY_TYPE_AUTO_DETECT: UInt = 0x8u
+
+const val AUTO_PROXY_FLAG_USER_SET: UInt = 0x1u
+
+const val AUTO_PROXY_FLAG_ALWAYS_DETECT: UInt = 0x2u
+
+const val AUTO_PROXY_FLAG_DETECTION_RUN: UInt = 0x4u
+
+const val AUTO_PROXY_FLAG_MIGRATED: UInt = 0x8u
+
+const val AUTO_PROXY_FLAG_DONT_CACHE_PROXY_RESULT: UInt = 0x10u
+
+const val AUTO_PROXY_FLAG_CACHE_INIT_RUN: UInt = 0x20u
+
+const val AUTO_PROXY_FLAG_DETECTION_SUSPECT: UInt = 0x40u
+
+const val ISO_FORCE_DISCONNECTED: UInt = 0x1u
+
+const val INTERNET_RFC1123_FORMAT: UInt = 0x0u
+
+const val INTERNET_RFC1123_BUFSIZE: UInt = 0x1eu
+
+const val ICU_USERNAME: UInt = 0x40000000u
+
+const val INTERNET_OPEN_TYPE_PRECONFIG_WITH_NO_AUTOPROXY: UInt = 0x4u
+
+const val INTERNET_SERVICE_FTP: UInt = 0x1u
+
+const val INTERNET_SERVICE_GOPHER: UInt = 0x2u
+
+const val INTERNET_SERVICE_HTTP: UInt = 0x3u
+
+const val IRF_ASYNC: UInt = 0x1u
+
+const val IRF_SYNC: UInt = 0x4u
+
+const val IRF_USE_CONTEXT: UInt = 0x8u
+
+const val IRF_NO_WAIT: UInt = 0x8u
+
+const val ISO_GLOBAL: UInt = 0x1u
+
+const val ISO_REGISTRY: UInt = 0x2u
+
+const val INTERNET_OPTION_CALLBACK: UInt = 0x1u
+
+const val INTERNET_OPTION_CONNECT_TIMEOUT: UInt = 0x2u
+
+const val INTERNET_OPTION_CONNECT_RETRIES: UInt = 0x3u
+
+const val INTERNET_OPTION_CONNECT_BACKOFF: UInt = 0x4u
+
+const val INTERNET_OPTION_SEND_TIMEOUT: UInt = 0x5u
+
+const val INTERNET_OPTION_CONTROL_SEND_TIMEOUT: UInt = 0x5u
+
+const val INTERNET_OPTION_RECEIVE_TIMEOUT: UInt = 0x6u
+
+const val INTERNET_OPTION_CONTROL_RECEIVE_TIMEOUT: UInt = 0x6u
+
+const val INTERNET_OPTION_DATA_SEND_TIMEOUT: UInt = 0x7u
+
+const val INTERNET_OPTION_DATA_RECEIVE_TIMEOUT: UInt = 0x8u
+
+const val INTERNET_OPTION_HANDLE_TYPE: UInt = 0x9u
+
+const val INTERNET_OPTION_LISTEN_TIMEOUT: UInt = 0xbu
+
+const val INTERNET_OPTION_READ_BUFFER_SIZE: UInt = 0xcu
+
+const val INTERNET_OPTION_WRITE_BUFFER_SIZE: UInt = 0xdu
+
+const val INTERNET_OPTION_ASYNC_ID: UInt = 0xfu
+
+const val INTERNET_OPTION_ASYNC_PRIORITY: UInt = 0x10u
+
+const val INTERNET_OPTION_PARENT_HANDLE: UInt = 0x15u
+
+const val INTERNET_OPTION_KEEP_CONNECTION: UInt = 0x16u
+
+const val INTERNET_OPTION_REQUEST_FLAGS: UInt = 0x17u
+
+const val INTERNET_OPTION_EXTENDED_ERROR: UInt = 0x18u
+
+const val INTERNET_OPTION_OFFLINE_MODE: UInt = 0x1au
+
+const val INTERNET_OPTION_CACHE_STREAM_HANDLE: UInt = 0x1bu
+
+const val INTERNET_OPTION_USERNAME: UInt = 0x1cu
+
+const val INTERNET_OPTION_PASSWORD: UInt = 0x1du
+
+const val INTERNET_OPTION_ASYNC: UInt = 0x1eu
+
+const val INTERNET_OPTION_SECURITY_FLAGS: UInt = 0x1fu
+
+const val INTERNET_OPTION_SECURITY_CERTIFICATE_STRUCT: UInt = 0x20u
+
+const val INTERNET_OPTION_DATAFILE_NAME: UInt = 0x21u
+
+const val INTERNET_OPTION_URL: UInt = 0x22u
+
+const val INTERNET_OPTION_SECURITY_CERTIFICATE: UInt = 0x23u
+
+const val INTERNET_OPTION_SECURITY_KEY_BITNESS: UInt = 0x24u
+
+const val INTERNET_OPTION_REFRESH: UInt = 0x25u
+
+const val INTERNET_OPTION_PROXY: UInt = 0x26u
+
+const val INTERNET_OPTION_SETTINGS_CHANGED: UInt = 0x27u
+
+const val INTERNET_OPTION_VERSION: UInt = 0x28u
+
+const val INTERNET_OPTION_USER_AGENT: UInt = 0x29u
+
+const val INTERNET_OPTION_END_BROWSER_SESSION: UInt = 0x2au
+
+const val INTERNET_OPTION_PROXY_USERNAME: UInt = 0x2bu
+
+const val INTERNET_OPTION_PROXY_PASSWORD: UInt = 0x2cu
+
+const val INTERNET_OPTION_CONTEXT_VALUE: UInt = 0x2du
+
+const val INTERNET_OPTION_CONNECT_LIMIT: UInt = 0x2eu
+
+const val INTERNET_OPTION_SECURITY_SELECT_CLIENT_CERT: UInt = 0x2fu
+
+const val INTERNET_OPTION_POLICY: UInt = 0x30u
+
+const val INTERNET_OPTION_DISCONNECTED_TIMEOUT: UInt = 0x31u
+
+const val INTERNET_OPTION_CONNECTED_STATE: UInt = 0x32u
+
+const val INTERNET_OPTION_IDLE_STATE: UInt = 0x33u
+
+const val INTERNET_OPTION_OFFLINE_SEMANTICS: UInt = 0x34u
+
+const val INTERNET_OPTION_SECONDARY_CACHE_KEY: UInt = 0x35u
+
+const val INTERNET_OPTION_CALLBACK_FILTER: UInt = 0x36u
+
+const val INTERNET_OPTION_CONNECT_TIME: UInt = 0x37u
+
+const val INTERNET_OPTION_SEND_THROUGHPUT: UInt = 0x38u
+
+const val INTERNET_OPTION_RECEIVE_THROUGHPUT: UInt = 0x39u
+
+const val INTERNET_OPTION_REQUEST_PRIORITY: UInt = 0x3au
+
+const val INTERNET_OPTION_HTTP_VERSION: UInt = 0x3bu
+
+const val INTERNET_OPTION_RESET_URLCACHE_SESSION: UInt = 0x3cu
+
+const val INTERNET_OPTION_ERROR_MASK: UInt = 0x3eu
+
+const val INTERNET_OPTION_FROM_CACHE_TIMEOUT: UInt = 0x3fu
+
+const val INTERNET_OPTION_BYPASS_EDITED_ENTRY: UInt = 0x40u
+
+const val INTERNET_OPTION_HTTP_DECODING: UInt = 0x41u
+
+const val INTERNET_OPTION_DIAGNOSTIC_SOCKET_INFO: UInt = 0x43u
+
+const val INTERNET_OPTION_CODEPAGE: UInt = 0x44u
+
+const val INTERNET_OPTION_CACHE_TIMESTAMPS: UInt = 0x45u
+
+const val INTERNET_OPTION_DISABLE_AUTODIAL: UInt = 0x46u
+
+const val INTERNET_OPTION_MAX_CONNS_PER_SERVER: UInt = 0x49u
+
+const val INTERNET_OPTION_MAX_CONNS_PER_1_0_SERVER: UInt = 0x4au
+
+const val INTERNET_OPTION_PER_CONNECTION_OPTION: UInt = 0x4bu
+
+const val INTERNET_OPTION_DIGEST_AUTH_UNLOAD: UInt = 0x4cu
+
+const val INTERNET_OPTION_IGNORE_OFFLINE: UInt = 0x4du
+
+const val INTERNET_OPTION_IDENTITY: UInt = 0x4eu
+
+const val INTERNET_OPTION_REMOVE_IDENTITY: UInt = 0x4fu
+
+const val INTERNET_OPTION_ALTER_IDENTITY: UInt = 0x50u
+
+const val INTERNET_OPTION_SUPPRESS_BEHAVIOR: UInt = 0x51u
+
+const val INTERNET_OPTION_AUTODIAL_MODE: UInt = 0x52u
+
+const val INTERNET_OPTION_AUTODIAL_CONNECTION: UInt = 0x53u
+
+const val INTERNET_OPTION_CLIENT_CERT_CONTEXT: UInt = 0x54u
+
+const val INTERNET_OPTION_AUTH_FLAGS: UInt = 0x55u
+
+const val INTERNET_OPTION_COOKIES_3RD_PARTY: UInt = 0x56u
+
+const val INTERNET_OPTION_DISABLE_PASSPORT_AUTH: UInt = 0x57u
+
+const val INTERNET_OPTION_SEND_UTF8_SERVERNAME_TO_PROXY: UInt = 0x58u
+
+const val INTERNET_OPTION_EXEMPT_CONNECTION_LIMIT: UInt = 0x59u
+
+const val INTERNET_OPTION_ENABLE_PASSPORT_AUTH: UInt = 0x5au
+
+const val INTERNET_OPTION_HIBERNATE_INACTIVE_WORKER_THREADS: UInt = 0x5bu
+
+const val INTERNET_OPTION_ACTIVATE_WORKER_THREADS: UInt = 0x5cu
+
+const val INTERNET_OPTION_RESTORE_WORKER_THREAD_DEFAULTS: UInt = 0x5du
+
+const val INTERNET_OPTION_SOCKET_SEND_BUFFER_LENGTH: UInt = 0x5eu
+
+const val INTERNET_OPTION_PROXY_SETTINGS_CHANGED: UInt = 0x5fu
+
+const val INTERNET_OPTION_DATAFILE_EXT: UInt = 0x60u
+
+const val INTERNET_OPTION_CODEPAGE_PATH: UInt = 0x64u
+
+const val INTERNET_OPTION_CODEPAGE_EXTRA: UInt = 0x65u
+
+const val INTERNET_OPTION_IDN: UInt = 0x66u
+
+const val INTERNET_OPTION_MAX_CONNS_PER_PROXY: UInt = 0x67u
+
+const val INTERNET_OPTION_SUPPRESS_SERVER_AUTH: UInt = 0x68u
+
+const val INTERNET_OPTION_SERVER_CERT_CHAIN_CONTEXT: UInt = 0x69u
+
+const val INTERNET_OPTION_ENABLE_REDIRECT_CACHE_READ: UInt = 0x7au
+
+const val INTERNET_OPTION_COMPRESSED_CONTENT_LENGTH: UInt = 0x93u
+
+const val INTERNET_OPTION_ENABLE_HTTP_PROTOCOL: UInt = 0x94u
+
+const val INTERNET_OPTION_HTTP_PROTOCOL_USED: UInt = 0x95u
+
+const val INTERNET_OPTION_ENCODE_EXTRA: UInt = 0x9bu
+
+const val INTERNET_OPTION_HSTS: UInt = 0x9du
+
+const val INTERNET_OPTION_ENTERPRISE_CONTEXT: UInt = 0x9fu
+
+const val INTERNET_OPTION_CONNECTION_FILTER: UInt = 0xa2u
+
+const val INTERNET_OPTION_REFERER_TOKEN_BINDING_HOSTNAME: UInt = 0xa3u
+
+const val INTERNET_OPTION_TOKEN_BINDING_PUBLIC_KEY: UInt = 0xb5u
+
+const val INTERNET_OPTION_COOKIES_SAME_SITE_LEVEL: UInt = 0xbbu
+
+const val INTERNET_OPTION_REQUEST_ANNOTATION: UInt = 0xc1u
+
+const val INTERNET_FIRST_OPTION: UInt = 0x1u
+
+const val INTERNET_LAST_OPTION: UInt = 0xc1u
+
+const val INTERNET_PRIORITY_FOREGROUND: UInt = 0x3e8u
+
+const val HTTP_COOKIES_SAME_SITE_LEVEL_UNKNOWN: UInt = 0x0u
+
+const val HTTP_COOKIES_SAME_SITE_LEVEL_SAME_SITE: UInt = 0x1u
+
+const val HTTP_COOKIES_SAME_SITE_LEVEL_CROSS_SITE_LAX: UInt = 0x2u
+
+const val HTTP_COOKIES_SAME_SITE_LEVEL_CROSS_SITE: UInt = 0x3u
+
+const val HTTP_COOKIES_SAME_SITE_LEVEL_MAX: UInt = 0x3u
+
+const val HTTP_PROTOCOL_FLAG_HTTP2: UInt = 0x2u
+
+const val HTTP_PROTOCOL_MASK: UInt = 0x2u
+
+const val INTERNET_OPTION_REQUEST_ANNOTATION_MAX_LENGTH: UInt = 0xfa00u
+
+const val INTERNET_HANDLE_TYPE_INTERNET: UInt = 0x1u
+
+const val INTERNET_HANDLE_TYPE_CONNECT_FTP: UInt = 0x2u
+
+const val INTERNET_HANDLE_TYPE_CONNECT_GOPHER: UInt = 0x3u
+
+const val INTERNET_HANDLE_TYPE_CONNECT_HTTP: UInt = 0x4u
+
+const val INTERNET_HANDLE_TYPE_FTP_FIND: UInt = 0x5u
+
+const val INTERNET_HANDLE_TYPE_FTP_FIND_HTML: UInt = 0x6u
+
+const val INTERNET_HANDLE_TYPE_FTP_FILE: UInt = 0x7u
+
+const val INTERNET_HANDLE_TYPE_FTP_FILE_HTML: UInt = 0x8u
+
+const val INTERNET_HANDLE_TYPE_GOPHER_FIND: UInt = 0x9u
+
+const val INTERNET_HANDLE_TYPE_GOPHER_FIND_HTML: UInt = 0xau
+
+const val INTERNET_HANDLE_TYPE_GOPHER_FILE: UInt = 0xbu
+
+const val INTERNET_HANDLE_TYPE_GOPHER_FILE_HTML: UInt = 0xcu
+
+const val INTERNET_HANDLE_TYPE_HTTP_REQUEST: UInt = 0xdu
+
+const val INTERNET_HANDLE_TYPE_FILE_REQUEST: UInt = 0xeu
+
+const val AUTH_FLAG_DISABLE_NEGOTIATE: UInt = 0x1u
+
+const val AUTH_FLAG_ENABLE_NEGOTIATE: UInt = 0x2u
+
+const val AUTH_FLAG_DISABLE_BASIC_CLEARCHANNEL: UInt = 0x4u
+
+const val AUTH_FLAG_DISABLE_SERVER_AUTH: UInt = 0x8u
+
+const val SECURITY_FLAG_UNKNOWNBIT: UInt = 0x80000000u
+
+const val SECURITY_FLAG_FORTEZZA: UInt = 0x8000000u
+
+const val SECURITY_FLAG_NORMALBITNESS: UInt = 0x10000000u
+
+const val SECURITY_FLAG_SSL: UInt = 0x2u
+
+const val SECURITY_FLAG_SSL3: UInt = 0x4u
+
+const val SECURITY_FLAG_PCT: UInt = 0x8u
+
+const val SECURITY_FLAG_PCT4: UInt = 0x10u
+
+const val SECURITY_FLAG_IETFSSL4: UInt = 0x20u
+
+const val SECURITY_FLAG_40BIT: UInt = 0x10000000u
+
+const val SECURITY_FLAG_128BIT: UInt = 0x20000000u
+
+const val SECURITY_FLAG_56BIT: UInt = 0x40000000u
+
+const val SECURITY_FLAG_IGNORE_REVOCATION: UInt = 0x80u
+
+const val SECURITY_FLAG_IGNORE_WRONG_USAGE: UInt = 0x200u
+
+const val SECURITY_FLAG_IGNORE_REDIRECT_TO_HTTPS: UInt = 0x4000u
+
+const val SECURITY_FLAG_IGNORE_REDIRECT_TO_HTTP: UInt = 0x8000u
+
+const val SECURITY_FLAG_IGNORE_WEAK_SIGNATURE: UInt = 0x10000u
+
+const val SECURITY_FLAG_OPT_IN_WEAK_SIGNATURE: UInt = 0x20000u
+
+const val AUTODIAL_MODE_NEVER: UInt = 0x1u
+
+const val AUTODIAL_MODE_ALWAYS: UInt = 0x2u
+
+const val AUTODIAL_MODE_NO_NETWORK_PRESENT: UInt = 0x4u
+
+const val INTERNET_STATUS_RESOLVING_NAME: UInt = 0xau
+
+const val INTERNET_STATUS_NAME_RESOLVED: UInt = 0xbu
+
+const val INTERNET_STATUS_CONNECTING_TO_SERVER: UInt = 0x14u
+
+const val INTERNET_STATUS_CONNECTED_TO_SERVER: UInt = 0x15u
+
+const val INTERNET_STATUS_SENDING_REQUEST: UInt = 0x1eu
+
+const val INTERNET_STATUS_REQUEST_SENT: UInt = 0x1fu
+
+const val INTERNET_STATUS_RECEIVING_RESPONSE: UInt = 0x28u
+
+const val INTERNET_STATUS_RESPONSE_RECEIVED: UInt = 0x29u
+
+const val INTERNET_STATUS_CTL_RESPONSE_RECEIVED: UInt = 0x2au
+
+const val INTERNET_STATUS_PREFETCH: UInt = 0x2bu
+
+const val INTERNET_STATUS_CLOSING_CONNECTION: UInt = 0x32u
+
+const val INTERNET_STATUS_CONNECTION_CLOSED: UInt = 0x33u
+
+const val INTERNET_STATUS_HANDLE_CREATED: UInt = 0x3cu
+
+const val INTERNET_STATUS_HANDLE_CLOSING: UInt = 0x46u
+
+const val INTERNET_STATUS_DETECTING_PROXY: UInt = 0x50u
+
+const val INTERNET_STATUS_REQUEST_COMPLETE: UInt = 0x64u
+
+const val INTERNET_STATUS_REDIRECT: UInt = 0x6eu
+
+const val INTERNET_STATUS_INTERMEDIATE_RESPONSE: UInt = 0x78u
+
+const val INTERNET_STATUS_USER_INPUT_REQUIRED: UInt = 0x8cu
+
+const val INTERNET_STATUS_STATE_CHANGE: UInt = 0xc8u
+
+const val INTERNET_STATUS_COOKIE_SENT: UInt = 0x140u
+
+const val INTERNET_STATUS_COOKIE_RECEIVED: UInt = 0x141u
+
+const val INTERNET_STATUS_PRIVACY_IMPACTED: UInt = 0x144u
+
+const val INTERNET_STATUS_P3P_HEADER: UInt = 0x145u
+
+const val INTERNET_STATUS_P3P_POLICYREF: UInt = 0x146u
+
+const val INTERNET_STATUS_COOKIE_HISTORY: UInt = 0x147u
+
+const val MAX_GOPHER_DISPLAY_TEXT: UInt = 0x80u
+
+const val MAX_GOPHER_SELECTOR_TEXT: UInt = 0x100u
+
+const val MAX_GOPHER_HOST_NAME: UInt = 0x100u
+
+const val MAX_GOPHER_CATEGORY_NAME: UInt = 0x80u
+
+const val MAX_GOPHER_ATTRIBUTE_NAME: UInt = 0x80u
+
+const val MIN_GOPHER_ATTRIBUTE_LENGTH: UInt = 0x100u
+
+const val GOPHER_INFO_CATEGORY: String = "+INFO"
+
+const val GOPHER_ADMIN_CATEGORY: String = "+ADMIN"
+
+const val GOPHER_VIEWS_CATEGORY: String = "+VIEWS"
+
+const val GOPHER_ABSTRACT_CATEGORY: String = "+ABSTRACT"
+
+const val GOPHER_VERONICA_CATEGORY: String = "+VERONICA"
+
+const val GOPHER_ADMIN_ATTRIBUTE: String = "Admin"
+
+const val GOPHER_MOD_DATE_ATTRIBUTE: String = "Mod-Date"
+
+const val GOPHER_TTL_ATTRIBUTE: String = "TTL"
+
+const val GOPHER_SCORE_ATTRIBUTE: String = "Score"
+
+const val GOPHER_RANGE_ATTRIBUTE: String = "Score-range"
+
+const val GOPHER_SITE_ATTRIBUTE: String = "Site"
+
+const val GOPHER_ORG_ATTRIBUTE: String = "Org"
+
+const val GOPHER_LOCATION_ATTRIBUTE: String = "Loc"
+
+const val GOPHER_GEOG_ATTRIBUTE: String = "Geog"
+
+const val GOPHER_TIMEZONE_ATTRIBUTE: String = "TZ"
+
+const val GOPHER_PROVIDER_ATTRIBUTE: String = "Provider"
+
+const val GOPHER_VERSION_ATTRIBUTE: String = "Version"
+
+const val GOPHER_ABSTRACT_ATTRIBUTE: String = "Abstract"
+
+const val GOPHER_VIEW_ATTRIBUTE: String = "View"
+
+const val GOPHER_TREEWALK_ATTRIBUTE: String = "treewalk"
+
+const val GOPHER_ATTRIBUTE_ID_BASE: UInt = 0xabcccc00u
+
+const val GOPHER_CATEGORY_ID_ALL: UInt = 0xabcccc01u
+
+const val GOPHER_CATEGORY_ID_INFO: UInt = 0xabcccc02u
+
+const val GOPHER_CATEGORY_ID_ADMIN: UInt = 0xabcccc03u
+
+const val GOPHER_CATEGORY_ID_VIEWS: UInt = 0xabcccc04u
+
+const val GOPHER_CATEGORY_ID_ABSTRACT: UInt = 0xabcccc05u
+
+const val GOPHER_CATEGORY_ID_VERONICA: UInt = 0xabcccc06u
+
+const val GOPHER_CATEGORY_ID_ASK: UInt = 0xabcccc07u
+
+const val GOPHER_CATEGORY_ID_UNKNOWN: UInt = 0xabcccc08u
+
+const val GOPHER_ATTRIBUTE_ID_ALL: UInt = 0xabcccc09u
+
+const val GOPHER_ATTRIBUTE_ID_ADMIN: UInt = 0xabcccc0au
+
+const val GOPHER_ATTRIBUTE_ID_MOD_DATE: UInt = 0xabcccc0bu
+
+const val GOPHER_ATTRIBUTE_ID_TTL: UInt = 0xabcccc0cu
+
+const val GOPHER_ATTRIBUTE_ID_SCORE: UInt = 0xabcccc0du
+
+const val GOPHER_ATTRIBUTE_ID_RANGE: UInt = 0xabcccc0eu
+
+const val GOPHER_ATTRIBUTE_ID_SITE: UInt = 0xabcccc0fu
+
+const val GOPHER_ATTRIBUTE_ID_ORG: UInt = 0xabcccc10u
+
+const val GOPHER_ATTRIBUTE_ID_LOCATION: UInt = 0xabcccc11u
+
+const val GOPHER_ATTRIBUTE_ID_GEOG: UInt = 0xabcccc12u
+
+const val GOPHER_ATTRIBUTE_ID_TIMEZONE: UInt = 0xabcccc13u
+
+const val GOPHER_ATTRIBUTE_ID_PROVIDER: UInt = 0xabcccc14u
+
+const val GOPHER_ATTRIBUTE_ID_VERSION: UInt = 0xabcccc15u
+
+const val GOPHER_ATTRIBUTE_ID_ABSTRACT: UInt = 0xabcccc16u
+
+const val GOPHER_ATTRIBUTE_ID_VIEW: UInt = 0xabcccc17u
+
+const val GOPHER_ATTRIBUTE_ID_TREEWALK: UInt = 0xabcccc18u
+
+const val GOPHER_ATTRIBUTE_ID_UNKNOWN: UInt = 0xabcccc19u
+
+const val HTTP_MAJOR_VERSION: UInt = 0x1u
+
+const val HTTP_MINOR_VERSION: UInt = 0x0u
+
+const val HTTP_VERSIONA: String = "HTTP/1.0"
+
+const val HTTP_VERSIONW: String = "HTTP/1.0"
+
+const val HTTP_QUERY_MIME_VERSION: UInt = 0x0u
+
+const val HTTP_QUERY_CONTENT_TYPE: UInt = 0x1u
+
+const val HTTP_QUERY_CONTENT_TRANSFER_ENCODING: UInt = 0x2u
+
+const val HTTP_QUERY_CONTENT_ID: UInt = 0x3u
+
+const val HTTP_QUERY_CONTENT_DESCRIPTION: UInt = 0x4u
+
+const val HTTP_QUERY_CONTENT_LENGTH: UInt = 0x5u
+
+const val HTTP_QUERY_CONTENT_LANGUAGE: UInt = 0x6u
+
+const val HTTP_QUERY_ALLOW: UInt = 0x7u
+
+const val HTTP_QUERY_PUBLIC: UInt = 0x8u
+
+const val HTTP_QUERY_DATE: UInt = 0x9u
+
+const val HTTP_QUERY_EXPIRES: UInt = 0xau
+
+const val HTTP_QUERY_LAST_MODIFIED: UInt = 0xbu
+
+const val HTTP_QUERY_MESSAGE_ID: UInt = 0xcu
+
+const val HTTP_QUERY_URI: UInt = 0xdu
+
+const val HTTP_QUERY_DERIVED_FROM: UInt = 0xeu
+
+const val HTTP_QUERY_COST: UInt = 0xfu
+
+const val HTTP_QUERY_LINK: UInt = 0x10u
+
+const val HTTP_QUERY_PRAGMA: UInt = 0x11u
+
+const val HTTP_QUERY_VERSION: UInt = 0x12u
+
+const val HTTP_QUERY_STATUS_CODE: UInt = 0x13u
+
+const val HTTP_QUERY_STATUS_TEXT: UInt = 0x14u
+
+const val HTTP_QUERY_RAW_HEADERS: UInt = 0x15u
+
+const val HTTP_QUERY_RAW_HEADERS_CRLF: UInt = 0x16u
+
+const val HTTP_QUERY_CONNECTION: UInt = 0x17u
+
+const val HTTP_QUERY_ACCEPT: UInt = 0x18u
+
+const val HTTP_QUERY_ACCEPT_CHARSET: UInt = 0x19u
+
+const val HTTP_QUERY_ACCEPT_ENCODING: UInt = 0x1au
+
+const val HTTP_QUERY_ACCEPT_LANGUAGE: UInt = 0x1bu
+
+const val HTTP_QUERY_AUTHORIZATION: UInt = 0x1cu
+
+const val HTTP_QUERY_CONTENT_ENCODING: UInt = 0x1du
+
+const val HTTP_QUERY_FORWARDED: UInt = 0x1eu
+
+const val HTTP_QUERY_FROM: UInt = 0x1fu
+
+const val HTTP_QUERY_IF_MODIFIED_SINCE: UInt = 0x20u
+
+const val HTTP_QUERY_LOCATION: UInt = 0x21u
+
+const val HTTP_QUERY_ORIG_URI: UInt = 0x22u
+
+const val HTTP_QUERY_REFERER: UInt = 0x23u
+
+const val HTTP_QUERY_RETRY_AFTER: UInt = 0x24u
+
+const val HTTP_QUERY_SERVER: UInt = 0x25u
+
+const val HTTP_QUERY_TITLE: UInt = 0x26u
+
+const val HTTP_QUERY_USER_AGENT: UInt = 0x27u
+
+const val HTTP_QUERY_WWW_AUTHENTICATE: UInt = 0x28u
+
+const val HTTP_QUERY_PROXY_AUTHENTICATE: UInt = 0x29u
+
+const val HTTP_QUERY_ACCEPT_RANGES: UInt = 0x2au
+
+const val HTTP_QUERY_SET_COOKIE: UInt = 0x2bu
+
+const val HTTP_QUERY_COOKIE: UInt = 0x2cu
+
+const val HTTP_QUERY_REQUEST_METHOD: UInt = 0x2du
+
+const val HTTP_QUERY_REFRESH: UInt = 0x2eu
+
+const val HTTP_QUERY_CONTENT_DISPOSITION: UInt = 0x2fu
+
+const val HTTP_QUERY_AGE: UInt = 0x30u
+
+const val HTTP_QUERY_CACHE_CONTROL: UInt = 0x31u
+
+const val HTTP_QUERY_CONTENT_BASE: UInt = 0x32u
+
+const val HTTP_QUERY_CONTENT_LOCATION: UInt = 0x33u
+
+const val HTTP_QUERY_CONTENT_MD5: UInt = 0x34u
+
+const val HTTP_QUERY_CONTENT_RANGE: UInt = 0x35u
+
+const val HTTP_QUERY_ETAG: UInt = 0x36u
+
+const val HTTP_QUERY_HOST: UInt = 0x37u
+
+const val HTTP_QUERY_IF_MATCH: UInt = 0x38u
+
+const val HTTP_QUERY_IF_NONE_MATCH: UInt = 0x39u
+
+const val HTTP_QUERY_IF_RANGE: UInt = 0x3au
+
+const val HTTP_QUERY_IF_UNMODIFIED_SINCE: UInt = 0x3bu
+
+const val HTTP_QUERY_MAX_FORWARDS: UInt = 0x3cu
+
+const val HTTP_QUERY_PROXY_AUTHORIZATION: UInt = 0x3du
+
+const val HTTP_QUERY_RANGE: UInt = 0x3eu
+
+const val HTTP_QUERY_TRANSFER_ENCODING: UInt = 0x3fu
+
+const val HTTP_QUERY_UPGRADE: UInt = 0x40u
+
+const val HTTP_QUERY_VARY: UInt = 0x41u
+
+const val HTTP_QUERY_VIA: UInt = 0x42u
+
+const val HTTP_QUERY_WARNING: UInt = 0x43u
+
+const val HTTP_QUERY_EXPECT: UInt = 0x44u
+
+const val HTTP_QUERY_PROXY_CONNECTION: UInt = 0x45u
+
+const val HTTP_QUERY_UNLESS_MODIFIED_SINCE: UInt = 0x46u
+
+const val HTTP_QUERY_ECHO_REQUEST: UInt = 0x47u
+
+const val HTTP_QUERY_ECHO_REPLY: UInt = 0x48u
+
+const val HTTP_QUERY_ECHO_HEADERS: UInt = 0x49u
+
+const val HTTP_QUERY_ECHO_HEADERS_CRLF: UInt = 0x4au
+
+const val HTTP_QUERY_PROXY_SUPPORT: UInt = 0x4bu
+
+const val HTTP_QUERY_AUTHENTICATION_INFO: UInt = 0x4cu
+
+const val HTTP_QUERY_PASSPORT_URLS: UInt = 0x4du
+
+const val HTTP_QUERY_PASSPORT_CONFIG: UInt = 0x4eu
+
+const val HTTP_QUERY_X_CONTENT_TYPE_OPTIONS: UInt = 0x4fu
+
+const val HTTP_QUERY_P3P: UInt = 0x50u
+
+const val HTTP_QUERY_X_P2P_PEERDIST: UInt = 0x51u
+
+const val HTTP_QUERY_TRANSLATE: UInt = 0x52u
+
+const val HTTP_QUERY_X_UA_COMPATIBLE: UInt = 0x53u
+
+const val HTTP_QUERY_DEFAULT_STYLE: UInt = 0x54u
+
+const val HTTP_QUERY_X_FRAME_OPTIONS: UInt = 0x55u
+
+const val HTTP_QUERY_X_XSS_PROTECTION: UInt = 0x56u
+
+const val HTTP_QUERY_SET_COOKIE2: UInt = 0x57u
+
+const val HTTP_QUERY_DO_NOT_TRACK: UInt = 0x58u
+
+const val HTTP_QUERY_KEEP_ALIVE: UInt = 0x59u
+
+const val HTTP_QUERY_HTTP2_SETTINGS: UInt = 0x5au
+
+const val HTTP_QUERY_STRICT_TRANSPORT_SECURITY: UInt = 0x5bu
+
+const val HTTP_QUERY_TOKEN_BINDING: UInt = 0x5cu
+
+const val HTTP_QUERY_INCLUDE_REFERRED_TOKEN_BINDING_ID: UInt = 0x5du
+
+const val HTTP_QUERY_INCLUDE_REFERER_TOKEN_BINDING_ID: UInt = 0x5du
+
+const val HTTP_QUERY_PUBLIC_KEY_PINS: UInt = 0x5eu
+
+const val HTTP_QUERY_PUBLIC_KEY_PINS_REPORT_ONLY: UInt = 0x5fu
+
+const val HTTP_QUERY_MAX: UInt = 0x5fu
+
+const val HTTP_QUERY_CUSTOM: UInt = 0xffffu
+
+const val HTTP_QUERY_FLAG_REQUEST_HEADERS: UInt = 0x80000000u
+
+const val HTTP_QUERY_FLAG_SYSTEMTIME: UInt = 0x40000000u
+
+const val HTTP_QUERY_FLAG_NUMBER: UInt = 0x20000000u
+
+const val HTTP_QUERY_FLAG_COALESCE: UInt = 0x10000000u
+
+const val HTTP_QUERY_FLAG_NUMBER64: UInt = 0x8000000u
+
+const val HTTP_QUERY_FLAG_COALESCE_WITH_COMMA: UInt = 0x4000000u
+
+const val HTTP_STATUS_MISDIRECTED_REQUEST: UInt = 0x1a5u
+
+const val HTTP_ADDREQ_INDEX_MASK: UInt = 0xffffu
+
+const val HTTP_ADDREQ_FLAGS_MASK: UInt = 0xffff0000u
+
+const val HSR_ASYNC: UInt = 0x1u
+
+const val HSR_SYNC: UInt = 0x4u
+
+const val HSR_USE_CONTEXT: UInt = 0x8u
+
+const val HSR_INITIATE: UInt = 0x8u
+
+const val HSR_DOWNLOAD: UInt = 0x10u
+
+const val HSR_CHUNKED: UInt = 0x20u
+
+const val INTERNET_COOKIE_IS_SECURE: UInt = 0x1u
+
+const val INTERNET_COOKIE_IS_SESSION: UInt = 0x2u
+
+const val INTERNET_COOKIE_PROMPT_REQUIRED: UInt = 0x20u
+
+const val INTERNET_COOKIE_EVALUATE_P3P: UInt = 0x40u
+
+const val INTERNET_COOKIE_APPLY_P3P: UInt = 0x80u
+
+const val INTERNET_COOKIE_P3P_ENABLED: UInt = 0x100u
+
+const val INTERNET_COOKIE_IS_RESTRICTED: UInt = 0x200u
+
+const val INTERNET_COOKIE_IE6: UInt = 0x400u
+
+const val INTERNET_COOKIE_IS_LEGACY: UInt = 0x800u
+
+const val INTERNET_COOKIE_NON_SCRIPT: UInt = 0x1000u
+
+const val INTERNET_COOKIE_HOST_ONLY: UInt = 0x4000u
+
+const val INTERNET_COOKIE_APPLY_HOST_ONLY: UInt = 0x8000u
+
+const val INTERNET_COOKIE_HOST_ONLY_APPLIED: UInt = 0x80000u
+
+const val INTERNET_COOKIE_SAME_SITE_STRICT: UInt = 0x100000u
+
+const val INTERNET_COOKIE_SAME_SITE_LAX: UInt = 0x200000u
+
+const val INTERNET_COOKIE_SAME_SITE_LEVEL_CROSS_SITE: UInt = 0x400000u
+
+const val FLAG_ICC_FORCE_CONNECTION: UInt = 0x1u
+
+const val FLAGS_ERROR_UI_FILTER_FOR_ERRORS: UInt = 0x1u
+
+const val FLAGS_ERROR_UI_FLAGS_CHANGE_OPTIONS: UInt = 0x2u
+
+const val FLAGS_ERROR_UI_FLAGS_GENERATE_DATA: UInt = 0x4u
+
+const val FLAGS_ERROR_UI_FLAGS_NO_UI: UInt = 0x8u
+
+const val FLAGS_ERROR_UI_SERIALIZE_DIALOGS: UInt = 0x10u
+
+const val INTERNET_ERROR_BASE: UInt = 0x2ee0u
+
+const val ERROR_INTERNET_OUT_OF_HANDLES: UInt = 0x2ee1u
+
+const val ERROR_INTERNET_TIMEOUT: UInt = 0x2ee2u
+
+const val ERROR_INTERNET_EXTENDED_ERROR: UInt = 0x2ee3u
+
+const val ERROR_INTERNET_INTERNAL_ERROR: UInt = 0x2ee4u
+
+const val ERROR_INTERNET_INVALID_URL: UInt = 0x2ee5u
+
+const val ERROR_INTERNET_UNRECOGNIZED_SCHEME: UInt = 0x2ee6u
+
+const val ERROR_INTERNET_NAME_NOT_RESOLVED: UInt = 0x2ee7u
+
+const val ERROR_INTERNET_PROTOCOL_NOT_FOUND: UInt = 0x2ee8u
+
+const val ERROR_INTERNET_INVALID_OPTION: UInt = 0x2ee9u
+
+const val ERROR_INTERNET_BAD_OPTION_LENGTH: UInt = 0x2eeau
+
+const val ERROR_INTERNET_OPTION_NOT_SETTABLE: UInt = 0x2eebu
+
+const val ERROR_INTERNET_SHUTDOWN: UInt = 0x2eecu
+
+const val ERROR_INTERNET_INCORRECT_USER_NAME: UInt = 0x2eedu
+
+const val ERROR_INTERNET_INCORRECT_PASSWORD: UInt = 0x2eeeu
+
+const val ERROR_INTERNET_LOGIN_FAILURE: UInt = 0x2eefu
+
+const val ERROR_INTERNET_INVALID_OPERATION: UInt = 0x2ef0u
+
+const val ERROR_INTERNET_OPERATION_CANCELLED: UInt = 0x2ef1u
+
+const val ERROR_INTERNET_INCORRECT_HANDLE_TYPE: UInt = 0x2ef2u
+
+const val ERROR_INTERNET_INCORRECT_HANDLE_STATE: UInt = 0x2ef3u
+
+const val ERROR_INTERNET_NOT_PROXY_REQUEST: UInt = 0x2ef4u
+
+const val ERROR_INTERNET_REGISTRY_VALUE_NOT_FOUND: UInt = 0x2ef5u
+
+const val ERROR_INTERNET_BAD_REGISTRY_PARAMETER: UInt = 0x2ef6u
+
+const val ERROR_INTERNET_NO_DIRECT_ACCESS: UInt = 0x2ef7u
+
+const val ERROR_INTERNET_NO_CONTEXT: UInt = 0x2ef8u
+
+const val ERROR_INTERNET_NO_CALLBACK: UInt = 0x2ef9u
+
+const val ERROR_INTERNET_REQUEST_PENDING: UInt = 0x2efau
+
+const val ERROR_INTERNET_INCORRECT_FORMAT: UInt = 0x2efbu
+
+const val ERROR_INTERNET_ITEM_NOT_FOUND: UInt = 0x2efcu
+
+const val ERROR_INTERNET_CANNOT_CONNECT: UInt = 0x2efdu
+
+const val ERROR_INTERNET_CONNECTION_ABORTED: UInt = 0x2efeu
+
+const val ERROR_INTERNET_CONNECTION_RESET: UInt = 0x2effu
+
+const val ERROR_INTERNET_FORCE_RETRY: UInt = 0x2f00u
+
+const val ERROR_INTERNET_INVALID_PROXY_REQUEST: UInt = 0x2f01u
+
+const val ERROR_INTERNET_NEED_UI: UInt = 0x2f02u
+
+const val ERROR_INTERNET_HANDLE_EXISTS: UInt = 0x2f04u
+
+const val ERROR_INTERNET_SEC_CERT_DATE_INVALID: UInt = 0x2f05u
+
+const val ERROR_INTERNET_SEC_CERT_CN_INVALID: UInt = 0x2f06u
+
+const val ERROR_INTERNET_HTTP_TO_HTTPS_ON_REDIR: UInt = 0x2f07u
+
+const val ERROR_INTERNET_HTTPS_TO_HTTP_ON_REDIR: UInt = 0x2f08u
+
+const val ERROR_INTERNET_MIXED_SECURITY: UInt = 0x2f09u
+
+const val ERROR_INTERNET_CHG_POST_IS_NON_SECURE: UInt = 0x2f0au
+
+const val ERROR_INTERNET_POST_IS_NON_SECURE: UInt = 0x2f0bu
+
+const val ERROR_INTERNET_CLIENT_AUTH_CERT_NEEDED: UInt = 0x2f0cu
+
+const val ERROR_INTERNET_INVALID_CA: UInt = 0x2f0du
+
+const val ERROR_INTERNET_CLIENT_AUTH_NOT_SETUP: UInt = 0x2f0eu
+
+const val ERROR_INTERNET_ASYNC_THREAD_FAILED: UInt = 0x2f0fu
+
+const val ERROR_INTERNET_REDIRECT_SCHEME_CHANGE: UInt = 0x2f10u
+
+const val ERROR_INTERNET_DIALOG_PENDING: UInt = 0x2f11u
+
+const val ERROR_INTERNET_RETRY_DIALOG: UInt = 0x2f12u
+
+const val ERROR_INTERNET_HTTPS_HTTP_SUBMIT_REDIR: UInt = 0x2f14u
+
+const val ERROR_INTERNET_INSERT_CDROM: UInt = 0x2f15u
+
+const val ERROR_INTERNET_FORTEZZA_LOGIN_NEEDED: UInt = 0x2f16u
+
+const val ERROR_INTERNET_SEC_CERT_ERRORS: UInt = 0x2f17u
+
+const val ERROR_INTERNET_SEC_CERT_NO_REV: UInt = 0x2f18u
+
+const val ERROR_INTERNET_SEC_CERT_REV_FAILED: UInt = 0x2f19u
+
+const val ERROR_HTTP_HSTS_REDIRECT_REQUIRED: UInt = 0x2f1cu
+
+const val ERROR_INTERNET_SEC_CERT_WEAK_SIGNATURE: UInt = 0x2f1eu
+
+const val ERROR_FTP_TRANSFER_IN_PROGRESS: UInt = 0x2f4eu
+
+const val ERROR_FTP_DROPPED: UInt = 0x2f4fu
+
+const val ERROR_FTP_NO_PASSIVE_MODE: UInt = 0x2f50u
+
+const val ERROR_GOPHER_PROTOCOL_ERROR: UInt = 0x2f62u
+
+const val ERROR_GOPHER_NOT_FILE: UInt = 0x2f63u
+
+const val ERROR_GOPHER_DATA_ERROR: UInt = 0x2f64u
+
+const val ERROR_GOPHER_END_OF_DATA: UInt = 0x2f65u
+
+const val ERROR_GOPHER_INVALID_LOCATOR: UInt = 0x2f66u
+
+const val ERROR_GOPHER_INCORRECT_LOCATOR_TYPE: UInt = 0x2f67u
+
+const val ERROR_GOPHER_NOT_GOPHER_PLUS: UInt = 0x2f68u
+
+const val ERROR_GOPHER_ATTRIBUTE_NOT_FOUND: UInt = 0x2f69u
+
+const val ERROR_GOPHER_UNKNOWN_LOCATOR: UInt = 0x2f6au
+
+const val ERROR_HTTP_HEADER_NOT_FOUND: UInt = 0x2f76u
+
+const val ERROR_HTTP_DOWNLEVEL_SERVER: UInt = 0x2f77u
+
+const val ERROR_HTTP_INVALID_SERVER_RESPONSE: UInt = 0x2f78u
+
+const val ERROR_HTTP_INVALID_HEADER: UInt = 0x2f79u
+
+const val ERROR_HTTP_INVALID_QUERY_REQUEST: UInt = 0x2f7au
+
+const val ERROR_HTTP_HEADER_ALREADY_EXISTS: UInt = 0x2f7bu
+
+const val ERROR_HTTP_REDIRECT_FAILED: UInt = 0x2f7cu
+
+const val ERROR_HTTP_NOT_REDIRECTED: UInt = 0x2f80u
+
+const val ERROR_HTTP_COOKIE_NEEDS_CONFIRMATION: UInt = 0x2f81u
+
+const val ERROR_HTTP_COOKIE_DECLINED: UInt = 0x2f82u
+
+const val ERROR_HTTP_REDIRECT_NEEDS_CONFIRMATION: UInt = 0x2f88u
+
+const val ERROR_INTERNET_SECURITY_CHANNEL_ERROR: UInt = 0x2f7du
+
+const val ERROR_INTERNET_UNABLE_TO_CACHE_FILE: UInt = 0x2f7eu
+
+const val ERROR_INTERNET_TCPIP_NOT_INSTALLED: UInt = 0x2f7fu
+
+const val ERROR_INTERNET_DISCONNECTED: UInt = 0x2f83u
+
+const val ERROR_INTERNET_SERVER_UNREACHABLE: UInt = 0x2f84u
+
+const val ERROR_INTERNET_PROXY_SERVER_UNREACHABLE: UInt = 0x2f85u
+
+const val ERROR_INTERNET_BAD_AUTO_PROXY_SCRIPT: UInt = 0x2f86u
+
+const val ERROR_INTERNET_UNABLE_TO_DOWNLOAD_SCRIPT: UInt = 0x2f87u
+
+const val ERROR_INTERNET_SEC_INVALID_CERT: UInt = 0x2f89u
+
+const val ERROR_INTERNET_SEC_CERT_REVOKED: UInt = 0x2f8au
+
+const val ERROR_INTERNET_FAILED_DUETOSECURITYCHECK: UInt = 0x2f8bu
+
+const val ERROR_INTERNET_NOT_INITIALIZED: UInt = 0x2f8cu
+
+const val ERROR_INTERNET_NEED_MSN_SSPI_PKG: UInt = 0x2f8du
+
+const val ERROR_INTERNET_LOGIN_FAILURE_DISPLAY_ENTITY_BODY: UInt = 0x2f8eu
+
+const val ERROR_INTERNET_DECODING_FAILED: UInt = 0x2f8fu
+
+const val ERROR_INTERNET_CLIENT_AUTH_CERT_NEEDED_PROXY: UInt = 0x2f9bu
+
+const val ERROR_INTERNET_SECURE_FAILURE_PROXY: UInt = 0x2f9cu
+
+const val ERROR_INTERNET_HTTP_PROTOCOL_MISMATCH: UInt = 0x2f9eu
+
+const val ERROR_INTERNET_GLOBAL_CALLBACK_FAILED: UInt = 0x2f9fu
+
+const val ERROR_INTERNET_FEATURE_DISABLED: UInt = 0x2fa0u
+
+const val INTERNET_ERROR_LAST: UInt = 0x2fa0u
+
+const val NORMAL_CACHE_ENTRY: UInt = 0x1u
+
+const val STICKY_CACHE_ENTRY: UInt = 0x4u
+
+const val EDITED_CACHE_ENTRY: UInt = 0x8u
+
+const val TRACK_OFFLINE_CACHE_ENTRY: UInt = 0x10u
+
+const val TRACK_ONLINE_CACHE_ENTRY: UInt = 0x20u
+
+const val SPARSE_CACHE_ENTRY: UInt = 0x10000u
+
+const val COOKIE_CACHE_ENTRY: UInt = 0x100000u
+
+const val URLHISTORY_CACHE_ENTRY: UInt = 0x200000u
+
+const val CACHEGROUP_ATTRIBUTE_GET_ALL: UInt = 0xffffffffu
+
+const val CACHEGROUP_ATTRIBUTE_BASIC: UInt = 0x1u
+
+const val CACHEGROUP_ATTRIBUTE_FLAG: UInt = 0x2u
+
+const val CACHEGROUP_ATTRIBUTE_TYPE: UInt = 0x4u
+
+const val CACHEGROUP_ATTRIBUTE_QUOTA: UInt = 0x8u
+
+const val CACHEGROUP_ATTRIBUTE_GROUPNAME: UInt = 0x10u
+
+const val CACHEGROUP_ATTRIBUTE_STORAGE: UInt = 0x20u
+
+const val CACHEGROUP_FLAG_NONPURGEABLE: UInt = 0x1u
+
+const val CACHEGROUP_FLAG_GIDONLY: UInt = 0x4u
+
+const val CACHEGROUP_FLAG_FLUSHURL_ONDELETE: UInt = 0x2u
+
+const val CACHEGROUP_SEARCH_ALL: UInt = 0x0u
+
+const val CACHEGROUP_SEARCH_BYURL: UInt = 0x1u
+
+const val CACHEGROUP_TYPE_INVALID: UInt = 0x1u
+
+const val GROUPNAME_MAX_LENGTH: UInt = 0x78u
+
+const val GROUP_OWNER_STORAGE_SIZE: UInt = 0x4u
+
+const val CACHE_ENTRY_ATTRIBUTE_FC: UInt = 0x4u
+
+const val CACHE_ENTRY_HITRATE_FC: UInt = 0x10u
+
+const val CACHE_ENTRY_MODTIME_FC: UInt = 0x40u
+
+const val CACHE_ENTRY_EXPTIME_FC: UInt = 0x80u
+
+const val CACHE_ENTRY_ACCTIME_FC: UInt = 0x100u
+
+const val CACHE_ENTRY_SYNCTIME_FC: UInt = 0x200u
+
+const val CACHE_ENTRY_HEADERINFO_FC: UInt = 0x400u
+
+const val CACHE_ENTRY_EXEMPT_DELTA_FC: UInt = 0x800u
+
+const val INTERNET_CACHE_GROUP_ADD: UInt = 0x0u
+
+const val INTERNET_CACHE_GROUP_REMOVE: UInt = 0x1u
+
+const val INTERNET_DIAL_FORCE_PROMPT: UInt = 0x2000u
+
+const val INTERNET_DIAL_SHOW_OFFLINE: UInt = 0x4000u
+
+const val INTERNET_DIAL_UNATTENDED: UInt = 0x8000u
+
+const val INTERENT_GOONLINE_REFRESH: UInt = 0x1u
+
+const val INTERENT_GOONLINE_NOPROMPT: UInt = 0x2u
+
+const val INTERENT_GOONLINE_MASK: UInt = 0x3u
+
+const val INTERNET_CUSTOMDIAL_CONNECT: UInt = 0x0u
+
+const val INTERNET_CUSTOMDIAL_UNATTENDED: UInt = 0x1u
+
+const val INTERNET_CUSTOMDIAL_DISCONNECT: UInt = 0x2u
+
+const val INTERNET_CUSTOMDIAL_SHOWOFFLINE: UInt = 0x4u
+
+const val INTERNET_CUSTOMDIAL_SAFE_FOR_UNATTENDED: UInt = 0x1u
+
+const val INTERNET_CUSTOMDIAL_WILL_SUPPLY_STATE: UInt = 0x2u
+
+const val INTERNET_CUSTOMDIAL_CAN_HANGUP: UInt = 0x4u
+
+const val INTERNET_DIALSTATE_DISCONNECTED: UInt = 0x1u
+
+const val INTERNET_IDENTITY_FLAG_PRIVATE_CACHE: UInt = 0x1u
+
+const val INTERNET_IDENTITY_FLAG_SHARED_CACHE: UInt = 0x2u
+
+const val INTERNET_IDENTITY_FLAG_CLEAR_DATA: UInt = 0x4u
+
+const val INTERNET_IDENTITY_FLAG_CLEAR_COOKIES: UInt = 0x8u
+
+const val INTERNET_IDENTITY_FLAG_CLEAR_HISTORY: UInt = 0x10u
+
+const val INTERNET_IDENTITY_FLAG_CLEAR_CONTENT: UInt = 0x20u
+
+const val INTERNET_SUPPRESS_RESET_ALL: UInt = 0x0u
+
+const val INTERNET_SUPPRESS_COOKIE_POLICY: UInt = 0x1u
+
+const val INTERNET_SUPPRESS_COOKIE_POLICY_RESET: UInt = 0x2u
+
+const val PRIVACY_TEMPLATE_NO_COOKIES: UInt = 0x0u
+
+const val PRIVACY_TEMPLATE_HIGH: UInt = 0x1u
+
+const val PRIVACY_TEMPLATE_MEDIUM_HIGH: UInt = 0x2u
+
+const val PRIVACY_TEMPLATE_MEDIUM: UInt = 0x3u
+
+const val PRIVACY_TEMPLATE_MEDIUM_LOW: UInt = 0x4u
+
+const val PRIVACY_TEMPLATE_LOW: UInt = 0x5u
+
+const val PRIVACY_TEMPLATE_CUSTOM: UInt = 0x64u
+
+const val PRIVACY_TEMPLATE_ADVANCED: UInt = 0x65u
+
+const val PRIVACY_TEMPLATE_MAX: UInt = 0x5u
+
+const val PRIVACY_TYPE_FIRST_PARTY: UInt = 0x0u
+
+const val PRIVACY_TYPE_THIRD_PARTY: UInt = 0x1u
+
+const val MAX_CACHE_ENTRY_INFO_SIZE: UInt = 0x1000u
+
+const val INTERNET_REQFLAG_FROM_APP_CACHE: UInt = 0x100u
+
+const val INTERNET_FLAG_BGUPDATE: UInt = 0x8u
+
+const val INTERNET_FLAG_FTP_FOLDER_VIEW: UInt = 0x4u
+
+const val INTERNET_PREFETCH_PROGRESS: UInt = 0x0u
+
+const val INTERNET_PREFETCH_COMPLETE: UInt = 0x1u
+
+const val INTERNET_PREFETCH_ABORTED: UInt = 0x2u
+
+const val ISO_FORCE_OFFLINE: UInt = 0x1u
+
+const val DLG_FLAGS_INVALID_CA: UInt = 0x1000000u
+
+const val DLG_FLAGS_SEC_CERT_CN_INVALID: UInt = 0x2000000u
+
+const val DLG_FLAGS_SEC_CERT_DATE_INVALID: UInt = 0x4000000u
+
+const val DLG_FLAGS_WEAK_SIGNATURE: UInt = 0x200000u
+
+const val DLG_FLAGS_INSECURE_FALLBACK: UInt = 0x400000u
+
+const val DLG_FLAGS_SEC_CERT_REV_FAILED: UInt = 0x800000u
+
+const val INTERNET_SERVICE_URL: UInt = 0x0u
+
+const val INTERNET_OPTION_CONTEXT_VALUE_OLD: UInt = 0xau
+
+const val INTERNET_OPTION_NET_SPEED: UInt = 0x3du
+
+const val INTERNET_OPTION_SECURITY_CONNECTION_INFO: UInt = 0x42u
+
+const val INTERNET_OPTION_DETECT_POST_SEND: UInt = 0x47u
+
+const val INTERNET_OPTION_DISABLE_NTLM_PREAUTH: UInt = 0x48u
+
+const val INTERNET_OPTION_ORIGINAL_CONNECT_FLAGS: UInt = 0x61u
+
+const val INTERNET_OPTION_CERT_ERROR_FLAGS: UInt = 0x62u
+
+const val INTERNET_OPTION_IGNORE_CERT_ERROR_FLAGS: UInt = 0x63u
+
+const val INTERNET_OPTION_SESSION_START_TIME: UInt = 0x6au
+
+const val INTERNET_OPTION_PROXY_CREDENTIALS: UInt = 0x6bu
+
+const val INTERNET_OPTION_EXTENDED_CALLBACKS: UInt = 0x6cu
+
+const val INTERNET_OPTION_PROXY_FROM_REQUEST: UInt = 0x6du
+
+const val INTERNET_OPTION_ALLOW_FAILED_CONNECT_CONTENT: UInt = 0x6eu
+
+const val INTERNET_OPTION_CACHE_PARTITION: UInt = 0x6fu
+
+const val INTERNET_OPTION_AUTODIAL_HWND: UInt = 0x70u
+
+const val INTERNET_OPTION_SERVER_CREDENTIALS: UInt = 0x71u
+
+const val INTERNET_OPTION_WPAD_SLEEP: UInt = 0x72u
+
+const val INTERNET_OPTION_FAIL_ON_CACHE_WRITE_ERROR: UInt = 0x73u
+
+const val INTERNET_OPTION_DOWNLOAD_MODE: UInt = 0x74u
+
+const val INTERNET_OPTION_RESPONSE_RESUMABLE: UInt = 0x75u
+
+const val INTERNET_OPTION_CM_HANDLE_COPY_REF: UInt = 0x76u
+
+const val INTERNET_OPTION_CONNECTION_INFO: UInt = 0x78u
+
+const val INTERNET_OPTION_BACKGROUND_CONNECTIONS: UInt = 0x79u
+
+const val INTERNET_OPTION_DO_NOT_TRACK: UInt = 0x7bu
+
+const val INTERNET_OPTION_USE_MODIFIED_HEADER_FILTER: UInt = 0x7cu
+
+const val INTERNET_OPTION_WWA_MODE: UInt = 0x7du
+
+const val INTERNET_OPTION_UPGRADE_TO_WEB_SOCKET: UInt = 0x7eu
+
+const val INTERNET_OPTION_WEB_SOCKET_KEEPALIVE_INTERVAL: UInt = 0x7fu
+
+const val INTERNET_OPTION_UNLOAD_NOTIFY_EVENT: UInt = 0x80u
+
+const val INTERNET_OPTION_SOCKET_NODELAY: UInt = 0x81u
+
+const val INTERNET_OPTION_APP_CACHE: UInt = 0x82u
+
+const val INTERNET_OPTION_DEPENDENCY_HANDLE: UInt = 0x83u
+
+const val INTERNET_OPTION_USE_FIRST_AVAILABLE_CONNECTION: UInt = 0x84u
+
+const val INTERNET_OPTION_TIMED_CONNECTION_LIMIT_BYPASS: UInt = 0x85u
+
+const val INTERNET_OPTION_WEB_SOCKET_CLOSE_TIMEOUT: UInt = 0x86u
+
+const val INTERNET_OPTION_FLUSH_STATE: UInt = 0x87u
+
+const val INTERNET_OPTION_DISALLOW_PREMATURE_EOF: UInt = 0x89u
+
+const val INTERNET_OPTION_SOCKET_NOTIFICATION_IOCTL: UInt = 0x8au
+
+const val INTERNET_OPTION_CACHE_ENTRY_EXTRA_DATA: UInt = 0x8bu
+
+const val INTERNET_OPTION_MAX_QUERY_BUFFER_SIZE: UInt = 0x8cu
+
+const val INTERNET_OPTION_FALSE_START: UInt = 0x8du
+
+const val INTERNET_OPTION_USER_PASS_SERVER_ONLY: UInt = 0x8eu
+
+const val INTERNET_OPTION_SERVER_AUTH_SCHEME: UInt = 0x8fu
+
+const val INTERNET_OPTION_PROXY_AUTH_SCHEME: UInt = 0x90u
+
+const val INTERNET_OPTION_TUNNEL_ONLY: UInt = 0x91u
+
+const val INTERNET_OPTION_SOURCE_PORT: UInt = 0x92u
+
+const val INTERNET_OPTION_ENABLE_DUO: UInt = 0x94u
+
+const val INTERNET_OPTION_DUO_USED: UInt = 0x95u
+
+const val INTERNET_OPTION_CHUNK_ENCODE_REQUEST: UInt = 0x96u
+
+const val INTERNET_OPTION_SECURE_FAILURE: UInt = 0x97u
+
+const val INTERNET_OPTION_NOTIFY_SENDING_COOKIE: UInt = 0x98u
+
+const val INTERNET_OPTION_CLIENT_CERT_ISSUER_LIST: UInt = 0x99u
+
+const val INTERNET_OPTION_RESET: UInt = 0x9au
+
+const val INTERNET_OPTION_SERVER_ADDRESS_INFO: UInt = 0x9cu
+
+const val INTERNET_OPTION_ENABLE_WBOEXT: UInt = 0x9eu
+
+const val INTERNET_OPTION_DISABLE_INSECURE_FALLBACK: UInt = 0xa0u
+
+const val INTERNET_OPTION_ALLOW_INSECURE_FALLBACK: UInt = 0xa1u
+
+const val INTERNET_OPTION_SET_IN_PRIVATE: UInt = 0xa4u
+
+const val INTERNET_OPTION_DOWNLOAD_MODE_HANDLE: UInt = 0xa5u
+
+const val INTERNET_OPTION_EDGE_COOKIES: UInt = 0xa6u
+
+const val INTERNET_OPTION_NO_HTTP_SERVER_AUTH: UInt = 0xa7u
+
+const val INTERNET_OPTION_ENABLE_HEADER_CALLBACKS: UInt = 0xa8u
+
+const val INTERNET_OPTION_PRESERVE_REQUEST_SERVER_CREDENTIALS_ON_REDIRECT: UInt = 0xa9u
+
+const val INTERNET_OPTION_PRESERVE_REFERER_ON_HTTPS_TO_HTTP_REDIRECT: UInt = 0xaau
+
+const val INTERNET_OPTION_TCP_FAST_OPEN: UInt = 0xabu
+
+const val INTERNET_OPTION_SYNC_MODE_AUTOMATIC_SESSION_DISABLED: UInt = 0xacu
+
+const val INTERNET_OPTION_ENABLE_ZLIB_DEFLATE: UInt = 0xadu
+
+const val INTERNET_OPTION_ENCODE_FALLBACK_FOR_REDIRECT_URI: UInt = 0xaeu
+
+const val INTERNET_OPTION_EDGE_COOKIES_TEMP: UInt = 0xafu
+
+const val INTERNET_OPTION_OPT_IN_WEAK_SIGNATURE: UInt = 0xb0u
+
+const val INTERNET_OPTION_PARSE_LINE_FOLDING: UInt = 0xb1u
+
+const val INTERNET_OPTION_FORCE_DECODE: UInt = 0xb2u
+
+const val INTERNET_OPTION_COOKIES_APPLY_HOST_ONLY: UInt = 0xb3u
+
+const val INTERNET_OPTION_EDGE_MODE: UInt = 0xb4u
+
+const val INTERNET_OPTION_CANCEL_CACHE_WRITE: UInt = 0xb6u
+
+const val INTERNET_OPTION_AUTH_SCHEME_SELECTED: UInt = 0xb7u
+
+const val INTERNET_OPTION_NOCACHE_WRITE_IN_PRIVATE: UInt = 0xb8u
+
+const val INTERNET_OPTION_ACTIVITY_ID: UInt = 0xb9u
+
+const val INTERNET_OPTION_REQUEST_TIMES: UInt = 0xbau
+
+const val INTERNET_OPTION_GLOBAL_CALLBACK: UInt = 0xbcu
+
+const val INTERNET_OPTION_ENABLE_TEST_SIGNING: UInt = 0xbdu
+
+const val INTERNET_OPTION_DISABLE_PROXY_LINK_LOCAL_NAME_RESOLUTION: UInt = 0xbeu
+
+const val INTERNET_OPTION_HTTP_09: UInt = 0xbfu
+
+const val INTERNET_OPTION_CALLER_MODULE: UInt = 0xc0u
+
+const val INTERNET_LAST_OPTION_INTERNAL: UInt = 0xc1u
+
+const val INTERNET_OPTION_OFFLINE_TIMEOUT: UInt = 0x31u
+
+const val INTERNET_OPTION_LINE_STATE: UInt = 0x32u
+
+const val DUO_PROTOCOL_FLAG_SPDY3: UInt = 0x1u
+
+const val DUO_PROTOCOL_MASK: UInt = 0x1u
+
+const val AUTH_FLAG_RESET: UInt = 0x0u
+
+const val INTERNET_AUTH_SCHEME_BASIC: UInt = 0x0u
+
+const val INTERNET_AUTH_SCHEME_DIGEST: UInt = 0x1u
+
+const val INTERNET_AUTH_SCHEME_NTLM: UInt = 0x2u
+
+const val INTERNET_AUTH_SCHEME_KERBEROS: UInt = 0x3u
+
+const val INTERNET_AUTH_SCHEME_NEGOTIATE: UInt = 0x4u
+
+const val INTERNET_AUTH_SCHEME_PASSPORT: UInt = 0x5u
+
+const val INTERNET_AUTH_SCHEME_UNKNOWN: UInt = 0x6u
+
+const val INTERNET_STATUS_SENDING_COOKIE: UInt = 0x148u
+
+const val INTERNET_STATUS_REQUEST_HEADERS_SET: UInt = 0x149u
+
+const val INTERNET_STATUS_RESPONSE_HEADERS_SET: UInt = 0x14au
+
+const val INTERNET_STATUS_PROXY_CREDENTIALS: UInt = 0x190u
+
+const val INTERNET_STATUS_SERVER_CREDENTIALS: UInt = 0x191u
+
+const val INTERNET_STATUS_SERVER_CONNECTION_STATE: UInt = 0x19au
+
+const val INTERNET_STATUS_END_BROWSER_SESSION: UInt = 0x1a4u
+
+const val INTERNET_STATUS_COOKIE: UInt = 0x1aeu
+
+const val COOKIE_STATE_LB: UInt = 0x0u
+
+const val COOKIE_STATE_UB: UInt = 0x5u
+
+const val MaxPrivacySettings: UInt = 0x4000u
+
+const val INTERNET_STATUS_FILTER_RESOLVING: UInt = 0x1u
+
+const val INTERNET_STATUS_FILTER_RESOLVED: UInt = 0x2u
+
+const val INTERNET_STATUS_FILTER_CONNECTING: UInt = 0x4u
+
+const val INTERNET_STATUS_FILTER_CONNECTED: UInt = 0x8u
+
+const val INTERNET_STATUS_FILTER_SENDING: UInt = 0x10u
+
+const val INTERNET_STATUS_FILTER_SENT: UInt = 0x20u
+
+const val INTERNET_STATUS_FILTER_RECEIVING: UInt = 0x40u
+
+const val INTERNET_STATUS_FILTER_RECEIVED: UInt = 0x80u
+
+const val INTERNET_STATUS_FILTER_CLOSING: UInt = 0x100u
+
+const val INTERNET_STATUS_FILTER_CLOSED: UInt = 0x200u
+
+const val INTERNET_STATUS_FILTER_HANDLE_CREATED: UInt = 0x400u
+
+const val INTERNET_STATUS_FILTER_HANDLE_CLOSING: UInt = 0x800u
+
+const val INTERNET_STATUS_FILTER_PREFETCH: UInt = 0x1000u
+
+const val INTERNET_STATUS_FILTER_REDIRECT: UInt = 0x2000u
+
+const val INTERNET_STATUS_FILTER_STATE_CHANGE: UInt = 0x4000u
+
+const val HTTP_ADDREQ_FLAG_RESPONSE_HEADERS: UInt = 0x2000000u
+
+const val HTTP_ADDREQ_FLAG_ALLOW_EMPTY_VALUES: UInt = 0x4000000u
+
+const val COOKIE_DONT_ALLOW: UInt = 0x1u
+
+const val COOKIE_ALLOW: UInt = 0x2u
+
+const val COOKIE_ALLOW_ALL: UInt = 0x4u
+
+const val COOKIE_DONT_ALLOW_ALL: UInt = 0x8u
+
+const val COOKIE_OP_SET: UInt = 0x1u
+
+const val COOKIE_OP_MODIFY: UInt = 0x2u
+
+const val COOKIE_OP_GET: UInt = 0x4u
+
+const val COOKIE_OP_SESSION: UInt = 0x8u
+
+const val COOKIE_OP_PERSISTENT: UInt = 0x10u
+
+const val COOKIE_OP_3RD_PARTY: UInt = 0x20u
+
+const val INTERNET_COOKIE_PERSISTENT_HOST_ONLY: UInt = 0x10000u
+
+const val INTERNET_COOKIE_RESTRICTED_ZONE: UInt = 0x20000u
+
+const val INTERNET_COOKIE_EDGE_COOKIES: UInt = 0x40000u
+
+const val INTERNET_COOKIE_ALL_COOKIES: UInt = 0x20000000u
+
+const val INTERNET_COOKIE_NO_CALLBACK: UInt = 0x40000000u
+
+const val INTERNET_COOKIE_ECTX_3RDPARTY: UInt = 0x80000000u
+
+const val FLAGS_ERROR_UI_SHOW_IDN_HOSTNAME: UInt = 0x20u
+
+const val ERROR_INTERNET_NO_NEW_CONTAINERS: UInt = 0x2f13u
+
+const val ERROR_INTERNET_SOURCE_PORT_IN_USE: UInt = 0x2f1au
+
+const val ERROR_INTERNET_INSECURE_FALLBACK_REQUIRED: UInt = 0x2f1bu
+
+const val ERROR_INTERNET_PROXY_ALERT: UInt = 0x2f1du
+
+const val ERROR_INTERNET_NO_CM_CONNECTION: UInt = 0x2f30u
+
+const val ERROR_HTTP_PUSH_STATUS_CODE_NOT_SUPPORTED: UInt = 0x2f73u
+
+const val ERROR_HTTP_PUSH_RETRY_NOT_SUPPORTED: UInt = 0x2f74u
+
+const val ERROR_HTTP_PUSH_ENABLE_FAILED: UInt = 0x2f75u
+
+const val ERROR_INTERNET_DISALLOW_INPRIVATE: UInt = 0x2f9du
+
+const val ERROR_INTERNET_OFFLINE: UInt = 0x2f83u
+
+const val INTERNET_INTERNAL_ERROR_BASE: UInt = 0x3264u
+
+const val ERROR_INTERNET_INTERNAL_SOCKET_ERROR: UInt = 0x3265u
+
+const val ERROR_INTERNET_CONNECTION_AVAILABLE: UInt = 0x3266u
+
+const val ERROR_INTERNET_NO_KNOWN_SERVERS: UInt = 0x3267u
+
+const val ERROR_INTERNET_PING_FAILED: UInt = 0x3268u
+
+const val ERROR_INTERNET_NO_PING_SUPPORT: UInt = 0x3269u
+
+const val ERROR_INTERNET_CACHE_SUCCESS: UInt = 0x326au
+
+const val ERROR_HTTP_COOKIE_NEEDS_CONFIRMATION_EX: UInt = 0x326bu
+
+const val HTTP_1_1_CACHE_ENTRY: UInt = 0x40u
+
+const val STATIC_CACHE_ENTRY: UInt = 0x80u
+
+const val MUST_REVALIDATE_CACHE_ENTRY: UInt = 0x100u
+
+const val SHORTPATH_CACHE_ENTRY: UInt = 0x200u
+
+const val DOWNLOAD_CACHE_ENTRY: UInt = 0x400u
+
+const val REDIRECT_CACHE_ENTRY: UInt = 0x800u
+
+const val COOKIE_ACCEPTED_CACHE_ENTRY: UInt = 0x1000u
+
+const val COOKIE_LEASHED_CACHE_ENTRY: UInt = 0x2000u
+
+const val COOKIE_DOWNGRADED_CACHE_ENTRY: UInt = 0x4000u
+
+const val COOKIE_REJECTED_CACHE_ENTRY: UInt = 0x8000u
+
+const val PRIVACY_MODE_CACHE_ENTRY: UInt = 0x20000u
+
+const val XDR_CACHE_ENTRY: UInt = 0x40000u
+
+const val IMMUTABLE_CACHE_ENTRY: UInt = 0x80000u
+
+const val PENDING_DELETE_CACHE_ENTRY: UInt = 0x400000u
+
+const val OTHER_USER_CACHE_ENTRY: UInt = 0x800000u
+
+const val PRIVACY_IMPACTED_CACHE_ENTRY: UInt = 0x2000000u
+
+const val POST_RESPONSE_CACHE_ENTRY: UInt = 0x4000000u
+
+const val INSTALLED_CACHE_ENTRY: UInt = 0x10000000u
+
+const val POST_CHECK_CACHE_ENTRY: UInt = 0x20000000u
+
+const val IDENTITY_CACHE_ENTRY: UInt = 0x80000000u
+
+const val ANY_CACHE_ENTRY: UInt = 0xffffffffu
+
+const val CACHEGROUP_FLAG_VALID: UInt = 0x7u
+
+const val CACHEGROUP_ID_BUILTIN_STICKY: ULong = 0x1000000000000007uL
+
+const val INTERNET_CACHE_FLAG_ALLOW_COLLISIONS: UInt = 0x100u
+
+const val INTERNET_CACHE_FLAG_INSTALLED_ENTRY: UInt = 0x200u
+
+const val INTERNET_CACHE_FLAG_ENTRY_OR_MAPPING: UInt = 0x400u
+
+const val INTERNET_CACHE_FLAG_ADD_FILENAME_ONLY: UInt = 0x800u
+
+const val INTERNET_CACHE_FLAG_GET_STRUCT_ONLY: UInt = 0x1000u
+
+const val CACHE_ENTRY_TYPE_FC: UInt = 0x1000u
+
+const val CACHE_ENTRY_MODIFY_DATA_FC: UInt = 0x80000000u
+
+const val INTERNET_CACHE_CONTAINER_NOSUBDIRS: UInt = 0x1u
+
+const val INTERNET_CACHE_CONTAINER_AUTODELETE: UInt = 0x2u
+
+const val INTERNET_CACHE_CONTAINER_RESERVED1: UInt = 0x4u
+
+const val INTERNET_CACHE_CONTAINER_NODESKTOPINIT: UInt = 0x8u
+
+const val INTERNET_CACHE_CONTAINER_MAP_ENABLED: UInt = 0x10u
+
+const val INTERNET_CACHE_CONTAINER_BLOOM_FILTER: UInt = 0x20u
+
+const val INTERNET_CACHE_CONTAINER_SHARE_READ: UInt = 0x100u
+
+const val INTERNET_CACHE_CONTAINER_SHARE_READ_WRITE: UInt = 0x300u
+
+const val CACHE_FIND_CONTAINER_RETURN_NOCHANGE: UInt = 0x1u
+
+const val CACHE_HEADER_DATA_CURRENT_SETTINGS_VERSION: UInt = 0x0u
+
+const val CACHE_HEADER_DATA_CONLIST_CHANGE_COUNT: UInt = 0x1u
+
+const val CACHE_HEADER_DATA_COOKIE_CHANGE_COUNT: UInt = 0x2u
+
+const val CACHE_HEADER_DATA_NOTIFICATION_HWND: UInt = 0x3u
+
+const val CACHE_HEADER_DATA_NOTIFICATION_MESG: UInt = 0x4u
+
+const val CACHE_HEADER_DATA_ROOTGROUP_OFFSET: UInt = 0x5u
+
+const val CACHE_HEADER_DATA_GID_LOW: UInt = 0x6u
+
+const val CACHE_HEADER_DATA_GID_HIGH: UInt = 0x7u
+
+const val CACHE_HEADER_DATA_LAST_SCAVENGE_TIMESTAMP: UInt = 0x8u
+
+const val CACHE_HEADER_DATA_CACHE_READ_COUNT_SINCE_LAST_SCAVENGE: UInt = 0x9u
+
+const val CACHE_HEADER_DATA_CACHE_WRITE_COUNT_SINCE_LAST_SCAVENGE: UInt = 0xau
+
+const val CACHE_HEADER_DATA_HSTS_CHANGE_COUNT: UInt = 0xbu
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_12: UInt = 0xcu
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_13: UInt = 0xdu
+
+const val CACHE_HEADER_DATA_SSL_STATE_COUNT: UInt = 0xeu
+
+const val CACHE_HEADER_DATA_DOWNLOAD_PARTIAL: UInt = 0xeu
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_15: UInt = 0xfu
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_16: UInt = 0x10u
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_17: UInt = 0x11u
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_18: UInt = 0x12u
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_19: UInt = 0x13u
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_20: UInt = 0x14u
+
+const val CACHE_HEADER_DATA_NOTIFICATION_FILTER: UInt = 0x15u
+
+const val CACHE_HEADER_DATA_ROOT_LEAK_OFFSET: UInt = 0x16u
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_23: UInt = 0x17u
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_24: UInt = 0x18u
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_25: UInt = 0x19u
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_26: UInt = 0x1au
+
+const val CACHE_HEADER_DATA_ROOT_GROUPLIST_OFFSET: UInt = 0x1bu
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_28: UInt = 0x1cu
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_29: UInt = 0x1du
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_30: UInt = 0x1eu
+
+const val CACHE_HEADER_DATA_CACHE_RESERVED_31: UInt = 0x1fu
+
+const val CACHE_HEADER_DATA_LAST: UInt = 0x1fu
+
+const val CACHE_NOTIFY_ADD_URL: UInt = 0x1u
+
+const val CACHE_NOTIFY_DELETE_URL: UInt = 0x2u
+
+const val CACHE_NOTIFY_UPDATE_URL: UInt = 0x4u
+
+const val CACHE_NOTIFY_DELETE_ALL: UInt = 0x8u
+
+const val CACHE_NOTIFY_URL_SET_STICKY: UInt = 0x10u
+
+const val CACHE_NOTIFY_URL_UNSET_STICKY: UInt = 0x20u
+
+const val CACHE_NOTIFY_SET_ONLINE: UInt = 0x100u
+
+const val CACHE_NOTIFY_SET_OFFLINE: UInt = 0x200u
+
+const val CACHE_NOTIFY_FILTER_CHANGED: UInt = 0x10000000u
+
+const val APP_CACHE_LOOKUP_NO_MASTER_ONLY: UInt = 0x1u
+
+const val APP_CACHE_ENTRY_TYPE_MASTER: UInt = 0x1u
+
+const val APP_CACHE_ENTRY_TYPE_EXPLICIT: UInt = 0x2u
+
+const val APP_CACHE_ENTRY_TYPE_FALLBACK: UInt = 0x4u
+
+const val APP_CACHE_ENTRY_TYPE_FOREIGN: UInt = 0x8u
+
+const val APP_CACHE_ENTRY_TYPE_MANIFEST: UInt = 0x10u
+
+const val CACHE_CONFIG_CONTENT_QUOTA_FC: UInt = 0x8000u
+
+const val CACHE_CONFIG_TOTAL_CONTENT_QUOTA_FC: UInt = 0x10000u
+
+const val CACHE_CONFIG_APPCONTAINER_CONTENT_QUOTA_FC: UInt = 0x20000u
+
+const val CACHE_CONFIG_APPCONTAINER_TOTAL_CONTENT_QUOTA_FC: UInt = 0x40000u
+
+const val INTERNET_AUTOPROXY_INIT_DEFAULT: UInt = 0x1u
+
+const val INTERNET_AUTOPROXY_INIT_DOWNLOADSYNC: UInt = 0x2u
+
+const val INTERNET_AUTOPROXY_INIT_QUERYSTATE: UInt = 0x4u
+
+const val INTERNET_AUTOPROXY_INIT_ONLYQUERY: UInt = 0x8u
+
+const val REGSTR_DIAL_AUTOCONNECT: String = "AutoConnect"
+
+const val REGSTR_LEASH_LEGACY_COOKIES: String = "LeashLegacyCookies"
+
+const val LOCAL_NAMESPACE_PREFIX: String = "Local\\"
+
+const val LOCAL_NAMESPACE_PREFIX_W: String = "Local\\"
+
+const val INTERNET_SUPPRESS_COOKIE_PERSIST: UInt = 0x3u
+
+const val INTERNET_SUPPRESS_COOKIE_PERSIST_RESET: UInt = 0x4u
+
+const val HTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH: UInt = 0x7bu
+
+const val HTTP_WEB_SOCKET_MIN_KEEPALIVE_VALUE: UInt = 0x2710u
+
+const val INTERNET_GLOBAL_CALLBACK_SENDING_HTTP_HEADERS: UInt = 0x1u
+
+const val INTERNET_GLOBAL_CALLBACK_DETECTING_PROXY: UInt = 0x2u
+
+fun InternetTimeFromSystemTimeA(pst: CPointer<*>?, dwRFC: UInt, lpszTime: CPointer<*>?, cbTime: UInt): Int = proc(procs, 0, "WININET.dll", "InternetTimeFromSystemTimeA").toCPointer<CFunction<(Long, Int, Long, Int) -> Int>>()!!(address(pst), dwRFC.toInt(), address(lpszTime), cbTime.toInt())
+
+fun InternetTimeFromSystemTimeA(pst: CValuesRef<*>?, dwRFC: UInt, lpszTime: CValuesRef<*>?, cbTime: UInt): Int = memScoped { InternetTimeFromSystemTimeA(pst?.getPointer(this), dwRFC, lpszTime?.getPointer(this), cbTime) }
+
+fun InternetTimeFromSystemTimeW(pst: CPointer<*>?, dwRFC: UInt, lpszTime: CPointer<*>?, cbTime: UInt): Int = proc(procs, 1, "WININET.dll", "InternetTimeFromSystemTimeW").toCPointer<CFunction<(Long, Int, Long, Int) -> Int>>()!!(address(pst), dwRFC.toInt(), address(lpszTime), cbTime.toInt())
+
+fun InternetTimeFromSystemTimeW(pst: CValuesRef<*>?, dwRFC: UInt, lpszTime: CValuesRef<*>?, cbTime: UInt): Int = memScoped { InternetTimeFromSystemTimeW(pst?.getPointer(this), dwRFC, lpszTime?.getPointer(this), cbTime) }
+
+fun InternetTimeFromSystemTime(pst: CPointer<*>?, dwRFC: UInt, lpszTime: CPointer<*>?, cbTime: UInt): Int = proc(procs, 2, "WININET.dll", "InternetTimeFromSystemTime").toCPointer<CFunction<(Long, Int, Long, Int) -> Int>>()!!(address(pst), dwRFC.toInt(), address(lpszTime), cbTime.toInt())
+
+fun InternetTimeFromSystemTime(pst: CValuesRef<*>?, dwRFC: UInt, lpszTime: CValuesRef<*>?, cbTime: UInt): Int = memScoped { InternetTimeFromSystemTime(pst?.getPointer(this), dwRFC, lpszTime?.getPointer(this), cbTime) }
+
+fun InternetTimeToSystemTimeA(lpszTime: CPointer<*>?, pst: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 3, "WININET.dll", "InternetTimeToSystemTimeA").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpszTime), address(pst), dwReserved.toInt())
+
+fun InternetTimeToSystemTimeA(lpszTime: CValuesRef<*>?, pst: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { InternetTimeToSystemTimeA(lpszTime?.getPointer(this), pst?.getPointer(this), dwReserved) }
+
+fun InternetTimeToSystemTimeW(lpszTime: CPointer<*>?, pst: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 4, "WININET.dll", "InternetTimeToSystemTimeW").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpszTime), address(pst), dwReserved.toInt())
+
+fun InternetTimeToSystemTimeW(lpszTime: CValuesRef<*>?, pst: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { InternetTimeToSystemTimeW(lpszTime?.getPointer(this), pst?.getPointer(this), dwReserved) }
+
+fun InternetTimeToSystemTime(lpszTime: CPointer<*>?, pst: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 5, "WININET.dll", "InternetTimeToSystemTime").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpszTime), address(pst), dwReserved.toInt())
+
+fun InternetTimeToSystemTime(lpszTime: CValuesRef<*>?, pst: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { InternetTimeToSystemTime(lpszTime?.getPointer(this), pst?.getPointer(this), dwReserved) }
+
+fun InternetCrackUrlA(lpszUrl: CPointer<*>?, dwUrlLength: UInt, dwFlags: UInt, lpUrlComponents: CPointer<*>?): Int = proc(procs, 6, "WININET.dll", "InternetCrackUrlA").toCPointer<CFunction<(Long, Int, Int, Long) -> Int>>()!!(address(lpszUrl), dwUrlLength.toInt(), dwFlags.toInt(), address(lpUrlComponents))
+
+fun InternetCrackUrlA(lpszUrl: CValuesRef<*>?, dwUrlLength: UInt, dwFlags: UInt, lpUrlComponents: CValuesRef<*>?): Int = memScoped { InternetCrackUrlA(lpszUrl?.getPointer(this), dwUrlLength, dwFlags, lpUrlComponents?.getPointer(this)) }
+
+fun InternetCrackUrlW(lpszUrl: CPointer<*>?, dwUrlLength: UInt, dwFlags: UInt, lpUrlComponents: CPointer<*>?): Int = proc(procs, 7, "WININET.dll", "InternetCrackUrlW").toCPointer<CFunction<(Long, Int, Int, Long) -> Int>>()!!(address(lpszUrl), dwUrlLength.toInt(), dwFlags.toInt(), address(lpUrlComponents))
+
+fun InternetCrackUrlW(lpszUrl: CValuesRef<*>?, dwUrlLength: UInt, dwFlags: UInt, lpUrlComponents: CValuesRef<*>?): Int = memScoped { InternetCrackUrlW(lpszUrl?.getPointer(this), dwUrlLength, dwFlags, lpUrlComponents?.getPointer(this)) }
+
+fun InternetCreateUrlA(lpUrlComponents: CPointer<*>?, dwFlags: UInt, lpszUrl: CPointer<*>?, lpdwUrlLength: CPointer<*>?): Int = proc(procs, 8, "WININET.dll", "InternetCreateUrlA").toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(lpUrlComponents), dwFlags.toInt(), address(lpszUrl), address(lpdwUrlLength))
+
+fun InternetCreateUrlA(lpUrlComponents: CValuesRef<*>?, dwFlags: UInt, lpszUrl: CValuesRef<*>?, lpdwUrlLength: CValuesRef<*>?): Int = memScoped { InternetCreateUrlA(lpUrlComponents?.getPointer(this), dwFlags, lpszUrl?.getPointer(this), lpdwUrlLength?.getPointer(this)) }
+
+fun InternetCreateUrlW(lpUrlComponents: CPointer<*>?, dwFlags: UInt, lpszUrl: CPointer<*>?, lpdwUrlLength: CPointer<*>?): Int = proc(procs, 9, "WININET.dll", "InternetCreateUrlW").toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(lpUrlComponents), dwFlags.toInt(), address(lpszUrl), address(lpdwUrlLength))
+
+fun InternetCreateUrlW(lpUrlComponents: CValuesRef<*>?, dwFlags: UInt, lpszUrl: CValuesRef<*>?, lpdwUrlLength: CValuesRef<*>?): Int = memScoped { InternetCreateUrlW(lpUrlComponents?.getPointer(this), dwFlags, lpszUrl?.getPointer(this), lpdwUrlLength?.getPointer(this)) }
+
+fun InternetCanonicalizeUrlA(lpszUrl: CPointer<*>?, lpszBuffer: CPointer<*>?, lpdwBufferLength: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 10, "WININET.dll", "InternetCanonicalizeUrlA").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(lpszUrl), address(lpszBuffer), address(lpdwBufferLength), dwFlags.toInt())
+
+fun InternetCanonicalizeUrlA(lpszUrl: CValuesRef<*>?, lpszBuffer: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { InternetCanonicalizeUrlA(lpszUrl?.getPointer(this), lpszBuffer?.getPointer(this), lpdwBufferLength?.getPointer(this), dwFlags) }
+
+fun InternetCanonicalizeUrlW(lpszUrl: CPointer<*>?, lpszBuffer: CPointer<*>?, lpdwBufferLength: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 11, "WININET.dll", "InternetCanonicalizeUrlW").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(lpszUrl), address(lpszBuffer), address(lpdwBufferLength), dwFlags.toInt())
+
+fun InternetCanonicalizeUrlW(lpszUrl: CValuesRef<*>?, lpszBuffer: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { InternetCanonicalizeUrlW(lpszUrl?.getPointer(this), lpszBuffer?.getPointer(this), lpdwBufferLength?.getPointer(this), dwFlags) }
+
+fun InternetCombineUrlA(lpszBaseUrl: CPointer<*>?, lpszRelativeUrl: CPointer<*>?, lpszBuffer: CPointer<*>?, lpdwBufferLength: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 12, "WININET.dll", "InternetCombineUrlA").toCPointer<CFunction<(Long, Long, Long, Long, Int) -> Int>>()!!(address(lpszBaseUrl), address(lpszRelativeUrl), address(lpszBuffer), address(lpdwBufferLength), dwFlags.toInt())
+
+fun InternetCombineUrlA(lpszBaseUrl: CValuesRef<*>?, lpszRelativeUrl: CValuesRef<*>?, lpszBuffer: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { InternetCombineUrlA(lpszBaseUrl?.getPointer(this), lpszRelativeUrl?.getPointer(this), lpszBuffer?.getPointer(this), lpdwBufferLength?.getPointer(this), dwFlags) }
+
+fun InternetCombineUrlW(lpszBaseUrl: CPointer<*>?, lpszRelativeUrl: CPointer<*>?, lpszBuffer: CPointer<*>?, lpdwBufferLength: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 13, "WININET.dll", "InternetCombineUrlW").toCPointer<CFunction<(Long, Long, Long, Long, Int) -> Int>>()!!(address(lpszBaseUrl), address(lpszRelativeUrl), address(lpszBuffer), address(lpdwBufferLength), dwFlags.toInt())
+
+fun InternetCombineUrlW(lpszBaseUrl: CValuesRef<*>?, lpszRelativeUrl: CValuesRef<*>?, lpszBuffer: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { InternetCombineUrlW(lpszBaseUrl?.getPointer(this), lpszRelativeUrl?.getPointer(this), lpszBuffer?.getPointer(this), lpdwBufferLength?.getPointer(this), dwFlags) }
+
+fun InternetOpenA(lpszAgent: CPointer<*>?, dwAccessType: UInt, lpszProxy: CPointer<*>?, lpszProxyBypass: CPointer<*>?, dwFlags: UInt): COpaquePointer? = proc(procs, 14, "WININET.dll", "InternetOpenA").toCPointer<CFunction<(Long, Int, Long, Long, Int) -> Long>>()!!(address(lpszAgent), dwAccessType.toInt(), address(lpszProxy), address(lpszProxyBypass), dwFlags.toInt()).toCPointer<COpaque>()
+
+fun InternetOpenA(lpszAgent: CValuesRef<*>?, dwAccessType: UInt, lpszProxy: CValuesRef<*>?, lpszProxyBypass: CValuesRef<*>?, dwFlags: UInt): COpaquePointer? = memScoped { InternetOpenA(lpszAgent?.getPointer(this), dwAccessType, lpszProxy?.getPointer(this), lpszProxyBypass?.getPointer(this), dwFlags) }
+
+fun InternetOpenW(lpszAgent: CPointer<*>?, dwAccessType: UInt, lpszProxy: CPointer<*>?, lpszProxyBypass: CPointer<*>?, dwFlags: UInt): COpaquePointer? = proc(procs, 15, "WININET.dll", "InternetOpenW").toCPointer<CFunction<(Long, Int, Long, Long, Int) -> Long>>()!!(address(lpszAgent), dwAccessType.toInt(), address(lpszProxy), address(lpszProxyBypass), dwFlags.toInt()).toCPointer<COpaque>()
+
+fun InternetOpenW(lpszAgent: CValuesRef<*>?, dwAccessType: UInt, lpszProxy: CValuesRef<*>?, lpszProxyBypass: CValuesRef<*>?, dwFlags: UInt): COpaquePointer? = memScoped { InternetOpenW(lpszAgent?.getPointer(this), dwAccessType, lpszProxy?.getPointer(this), lpszProxyBypass?.getPointer(this), dwFlags) }
+
+fun InternetCloseHandle(hInternet: CPointer<*>?): Int = proc(procs, 16, "WININET.dll", "InternetCloseHandle").toCPointer<CFunction<(Long) -> Int>>()!!(address(hInternet))
+
+fun InternetCloseHandle(hInternet: CValuesRef<*>?): Int = memScoped { InternetCloseHandle(hInternet?.getPointer(this)) }
+
+fun InternetConnectA(hInternet: CPointer<*>?, lpszServerName: CPointer<*>?, nServerPort: UShort, lpszUserName: CPointer<*>?, lpszPassword: CPointer<*>?, dwService: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 17, "WININET.dll", "InternetConnectA").toCPointer<CFunction<(Long, Long, Int, Long, Long, Int, Int, Long) -> Long>>()!!(address(hInternet), address(lpszServerName), nServerPort.toInt(), address(lpszUserName), address(lpszPassword), dwService.toInt(), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun InternetConnectA(hInternet: CValuesRef<*>?, lpszServerName: CValuesRef<*>?, nServerPort: UShort, lpszUserName: CValuesRef<*>?, lpszPassword: CValuesRef<*>?, dwService: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { InternetConnectA(hInternet?.getPointer(this), lpszServerName?.getPointer(this), nServerPort, lpszUserName?.getPointer(this), lpszPassword?.getPointer(this), dwService, dwFlags, dwContext) }
+
+fun InternetConnectW(hInternet: CPointer<*>?, lpszServerName: CPointer<*>?, nServerPort: UShort, lpszUserName: CPointer<*>?, lpszPassword: CPointer<*>?, dwService: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 18, "WININET.dll", "InternetConnectW").toCPointer<CFunction<(Long, Long, Int, Long, Long, Int, Int, Long) -> Long>>()!!(address(hInternet), address(lpszServerName), nServerPort.toInt(), address(lpszUserName), address(lpszPassword), dwService.toInt(), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun InternetConnectW(hInternet: CValuesRef<*>?, lpszServerName: CValuesRef<*>?, nServerPort: UShort, lpszUserName: CValuesRef<*>?, lpszPassword: CValuesRef<*>?, dwService: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { InternetConnectW(hInternet?.getPointer(this), lpszServerName?.getPointer(this), nServerPort, lpszUserName?.getPointer(this), lpszPassword?.getPointer(this), dwService, dwFlags, dwContext) }
+
+fun InternetOpenUrlA(hInternet: CPointer<*>?, lpszUrl: CPointer<*>?, lpszHeaders: CPointer<*>?, dwHeadersLength: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 19, "WININET.dll", "InternetOpenUrlA").toCPointer<CFunction<(Long, Long, Long, Int, Int, Long) -> Long>>()!!(address(hInternet), address(lpszUrl), address(lpszHeaders), dwHeadersLength.toInt(), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun InternetOpenUrlA(hInternet: CValuesRef<*>?, lpszUrl: CValuesRef<*>?, lpszHeaders: CValuesRef<*>?, dwHeadersLength: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { InternetOpenUrlA(hInternet?.getPointer(this), lpszUrl?.getPointer(this), lpszHeaders?.getPointer(this), dwHeadersLength, dwFlags, dwContext) }
+
+fun InternetOpenUrlW(hInternet: CPointer<*>?, lpszUrl: CPointer<*>?, lpszHeaders: CPointer<*>?, dwHeadersLength: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 20, "WININET.dll", "InternetOpenUrlW").toCPointer<CFunction<(Long, Long, Long, Int, Int, Long) -> Long>>()!!(address(hInternet), address(lpszUrl), address(lpszHeaders), dwHeadersLength.toInt(), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun InternetOpenUrlW(hInternet: CValuesRef<*>?, lpszUrl: CValuesRef<*>?, lpszHeaders: CValuesRef<*>?, dwHeadersLength: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { InternetOpenUrlW(hInternet?.getPointer(this), lpszUrl?.getPointer(this), lpszHeaders?.getPointer(this), dwHeadersLength, dwFlags, dwContext) }
+
+fun InternetReadFile(hFile: CPointer<*>?, lpBuffer: CPointer<*>?, dwNumberOfBytesToRead: UInt, lpdwNumberOfBytesRead: CPointer<*>?): Int = proc(procs, 21, "WININET.dll", "InternetReadFile").toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(hFile), address(lpBuffer), dwNumberOfBytesToRead.toInt(), address(lpdwNumberOfBytesRead))
+
+fun InternetReadFile(hFile: CValuesRef<*>?, lpBuffer: CValuesRef<*>?, dwNumberOfBytesToRead: UInt, lpdwNumberOfBytesRead: CValuesRef<*>?): Int = memScoped { InternetReadFile(hFile?.getPointer(this), lpBuffer?.getPointer(this), dwNumberOfBytesToRead, lpdwNumberOfBytesRead?.getPointer(this)) }
+
+fun InternetReadFileExA(hFile: CPointer<*>?, lpBuffersOut: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 22, "WININET.dll", "InternetReadFileExA").toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(hFile), address(lpBuffersOut), dwFlags.toInt(), dwContext.toLong())
+
+fun InternetReadFileExA(hFile: CValuesRef<*>?, lpBuffersOut: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { InternetReadFileExA(hFile?.getPointer(this), lpBuffersOut?.getPointer(this), dwFlags, dwContext) }
+
+fun InternetReadFileExW(hFile: CPointer<*>?, lpBuffersOut: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 23, "WININET.dll", "InternetReadFileExW").toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(hFile), address(lpBuffersOut), dwFlags.toInt(), dwContext.toLong())
+
+fun InternetReadFileExW(hFile: CValuesRef<*>?, lpBuffersOut: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { InternetReadFileExW(hFile?.getPointer(this), lpBuffersOut?.getPointer(this), dwFlags, dwContext) }
+
+fun InternetSetFilePointer(hFile: CPointer<*>?, lDistanceToMove: Int, lpDistanceToMoveHigh: CPointer<*>?, dwMoveMethod: UInt, dwContext: ULong): UInt = proc(procs, 24, "WININET.dll", "InternetSetFilePointer").toCPointer<CFunction<(Long, Int, Long, Int, Long) -> Int>>()!!(address(hFile), lDistanceToMove, address(lpDistanceToMoveHigh), dwMoveMethod.toInt(), dwContext.toLong()).toUInt()
+
+fun InternetSetFilePointer(hFile: CValuesRef<*>?, lDistanceToMove: Int, lpDistanceToMoveHigh: CValuesRef<*>?, dwMoveMethod: UInt, dwContext: ULong): UInt = memScoped { InternetSetFilePointer(hFile?.getPointer(this), lDistanceToMove, lpDistanceToMoveHigh?.getPointer(this), dwMoveMethod, dwContext) }
+
+fun InternetWriteFile(hFile: CPointer<*>?, lpBuffer: CPointer<*>?, dwNumberOfBytesToWrite: UInt, lpdwNumberOfBytesWritten: CPointer<*>?): Int = proc(procs, 25, "WININET.dll", "InternetWriteFile").toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(hFile), address(lpBuffer), dwNumberOfBytesToWrite.toInt(), address(lpdwNumberOfBytesWritten))
+
+fun InternetWriteFile(hFile: CValuesRef<*>?, lpBuffer: CValuesRef<*>?, dwNumberOfBytesToWrite: UInt, lpdwNumberOfBytesWritten: CValuesRef<*>?): Int = memScoped { InternetWriteFile(hFile?.getPointer(this), lpBuffer?.getPointer(this), dwNumberOfBytesToWrite, lpdwNumberOfBytesWritten?.getPointer(this)) }
+
+fun InternetQueryDataAvailable(hFile: CPointer<*>?, lpdwNumberOfBytesAvailable: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 26, "WININET.dll", "InternetQueryDataAvailable").toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(hFile), address(lpdwNumberOfBytesAvailable), dwFlags.toInt(), dwContext.toLong())
+
+fun InternetQueryDataAvailable(hFile: CValuesRef<*>?, lpdwNumberOfBytesAvailable: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { InternetQueryDataAvailable(hFile?.getPointer(this), lpdwNumberOfBytesAvailable?.getPointer(this), dwFlags, dwContext) }
+
+fun InternetFindNextFileA(hFind: CPointer<*>?, lpvFindData: CPointer<*>?): Int = proc(procs, 27, "WININET.dll", "InternetFindNextFileA").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hFind), address(lpvFindData))
+
+fun InternetFindNextFileA(hFind: CValuesRef<*>?, lpvFindData: CValuesRef<*>?): Int = memScoped { InternetFindNextFileA(hFind?.getPointer(this), lpvFindData?.getPointer(this)) }
+
+fun InternetFindNextFileW(hFind: CPointer<*>?, lpvFindData: CPointer<*>?): Int = proc(procs, 28, "WININET.dll", "InternetFindNextFileW").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hFind), address(lpvFindData))
+
+fun InternetFindNextFileW(hFind: CValuesRef<*>?, lpvFindData: CValuesRef<*>?): Int = memScoped { InternetFindNextFileW(hFind?.getPointer(this), lpvFindData?.getPointer(this)) }
+
+fun InternetQueryOptionA(hInternet: CPointer<*>?, dwOption: UInt, lpBuffer: CPointer<*>?, lpdwBufferLength: CPointer<*>?): Int = proc(procs, 29, "WININET.dll", "InternetQueryOptionA").toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(hInternet), dwOption.toInt(), address(lpBuffer), address(lpdwBufferLength))
+
+fun InternetQueryOptionA(hInternet: CValuesRef<*>?, dwOption: UInt, lpBuffer: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?): Int = memScoped { InternetQueryOptionA(hInternet?.getPointer(this), dwOption, lpBuffer?.getPointer(this), lpdwBufferLength?.getPointer(this)) }
+
+fun InternetQueryOptionW(hInternet: CPointer<*>?, dwOption: UInt, lpBuffer: CPointer<*>?, lpdwBufferLength: CPointer<*>?): Int = proc(procs, 30, "WININET.dll", "InternetQueryOptionW").toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(hInternet), dwOption.toInt(), address(lpBuffer), address(lpdwBufferLength))
+
+fun InternetQueryOptionW(hInternet: CValuesRef<*>?, dwOption: UInt, lpBuffer: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?): Int = memScoped { InternetQueryOptionW(hInternet?.getPointer(this), dwOption, lpBuffer?.getPointer(this), lpdwBufferLength?.getPointer(this)) }
+
+fun InternetSetOptionA(hInternet: CPointer<*>?, dwOption: UInt, lpBuffer: CPointer<*>?, dwBufferLength: UInt): Int = proc(procs, 31, "WININET.dll", "InternetSetOptionA").toCPointer<CFunction<(Long, Int, Long, Int) -> Int>>()!!(address(hInternet), dwOption.toInt(), address(lpBuffer), dwBufferLength.toInt())
+
+fun InternetSetOptionA(hInternet: CValuesRef<*>?, dwOption: UInt, lpBuffer: CValuesRef<*>?, dwBufferLength: UInt): Int = memScoped { InternetSetOptionA(hInternet?.getPointer(this), dwOption, lpBuffer?.getPointer(this), dwBufferLength) }
+
+fun InternetSetOptionW(hInternet: CPointer<*>?, dwOption: UInt, lpBuffer: CPointer<*>?, dwBufferLength: UInt): Int = proc(procs, 32, "WININET.dll", "InternetSetOptionW").toCPointer<CFunction<(Long, Int, Long, Int) -> Int>>()!!(address(hInternet), dwOption.toInt(), address(lpBuffer), dwBufferLength.toInt())
+
+fun InternetSetOptionW(hInternet: CValuesRef<*>?, dwOption: UInt, lpBuffer: CValuesRef<*>?, dwBufferLength: UInt): Int = memScoped { InternetSetOptionW(hInternet?.getPointer(this), dwOption, lpBuffer?.getPointer(this), dwBufferLength) }
+
+fun InternetSetOptionExA(hInternet: CPointer<*>?, dwOption: UInt, lpBuffer: CPointer<*>?, dwBufferLength: UInt, dwFlags: UInt): Int = proc(procs, 33, "WININET.dll", "InternetSetOptionExA").toCPointer<CFunction<(Long, Int, Long, Int, Int) -> Int>>()!!(address(hInternet), dwOption.toInt(), address(lpBuffer), dwBufferLength.toInt(), dwFlags.toInt())
+
+fun InternetSetOptionExA(hInternet: CValuesRef<*>?, dwOption: UInt, lpBuffer: CValuesRef<*>?, dwBufferLength: UInt, dwFlags: UInt): Int = memScoped { InternetSetOptionExA(hInternet?.getPointer(this), dwOption, lpBuffer?.getPointer(this), dwBufferLength, dwFlags) }
+
+fun InternetSetOptionExW(hInternet: CPointer<*>?, dwOption: UInt, lpBuffer: CPointer<*>?, dwBufferLength: UInt, dwFlags: UInt): Int = proc(procs, 34, "WININET.dll", "InternetSetOptionExW").toCPointer<CFunction<(Long, Int, Long, Int, Int) -> Int>>()!!(address(hInternet), dwOption.toInt(), address(lpBuffer), dwBufferLength.toInt(), dwFlags.toInt())
+
+fun InternetSetOptionExW(hInternet: CValuesRef<*>?, dwOption: UInt, lpBuffer: CValuesRef<*>?, dwBufferLength: UInt, dwFlags: UInt): Int = memScoped { InternetSetOptionExW(hInternet?.getPointer(this), dwOption, lpBuffer?.getPointer(this), dwBufferLength, dwFlags) }
+
+fun InternetLockRequestFile(hInternet: CPointer<*>?, lphLockRequestInfo: CPointer<*>?): Int = proc(procs, 35, "WININET.dll", "InternetLockRequestFile").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hInternet), address(lphLockRequestInfo))
+
+fun InternetLockRequestFile(hInternet: CValuesRef<*>?, lphLockRequestInfo: CValuesRef<*>?): Int = memScoped { InternetLockRequestFile(hInternet?.getPointer(this), lphLockRequestInfo?.getPointer(this)) }
+
+fun InternetUnlockRequestFile(hLockRequestInfo: CPointer<*>?): Int = proc(procs, 36, "WININET.dll", "InternetUnlockRequestFile").toCPointer<CFunction<(Long) -> Int>>()!!(address(hLockRequestInfo))
+
+fun InternetUnlockRequestFile(hLockRequestInfo: CValuesRef<*>?): Int = memScoped { InternetUnlockRequestFile(hLockRequestInfo?.getPointer(this)) }
+
+fun InternetGetLastResponseInfoA(lpdwError: CPointer<*>?, lpszBuffer: CPointer<*>?, lpdwBufferLength: CPointer<*>?): Int = proc(procs, 37, "WININET.dll", "InternetGetLastResponseInfoA").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpdwError), address(lpszBuffer), address(lpdwBufferLength))
+
+fun InternetGetLastResponseInfoA(lpdwError: CValuesRef<*>?, lpszBuffer: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?): Int = memScoped { InternetGetLastResponseInfoA(lpdwError?.getPointer(this), lpszBuffer?.getPointer(this), lpdwBufferLength?.getPointer(this)) }
+
+fun InternetGetLastResponseInfoW(lpdwError: CPointer<*>?, lpszBuffer: CPointer<*>?, lpdwBufferLength: CPointer<*>?): Int = proc(procs, 38, "WININET.dll", "InternetGetLastResponseInfoW").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpdwError), address(lpszBuffer), address(lpdwBufferLength))
+
+fun InternetGetLastResponseInfoW(lpdwError: CValuesRef<*>?, lpszBuffer: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?): Int = memScoped { InternetGetLastResponseInfoW(lpdwError?.getPointer(this), lpszBuffer?.getPointer(this), lpdwBufferLength?.getPointer(this)) }
+
+fun InternetSetStatusCallbackA(hInternet: CPointer<*>?, lpfnInternetCallback: CPointer<*>?): COpaquePointer? = proc(procs, 39, "WININET.dll", "InternetSetStatusCallbackA").toCPointer<CFunction<(Long, Long) -> Long>>()!!(address(hInternet), address(lpfnInternetCallback)).toCPointer<COpaque>()
+
+fun InternetSetStatusCallbackA(hInternet: CValuesRef<*>?, lpfnInternetCallback: CValuesRef<*>?): COpaquePointer? = memScoped { InternetSetStatusCallbackA(hInternet?.getPointer(this), lpfnInternetCallback?.getPointer(this)) }
+
+fun InternetSetStatusCallbackW(hInternet: CPointer<*>?, lpfnInternetCallback: CPointer<*>?): COpaquePointer? = proc(procs, 40, "WININET.dll", "InternetSetStatusCallbackW").toCPointer<CFunction<(Long, Long) -> Long>>()!!(address(hInternet), address(lpfnInternetCallback)).toCPointer<COpaque>()
+
+fun InternetSetStatusCallbackW(hInternet: CValuesRef<*>?, lpfnInternetCallback: CValuesRef<*>?): COpaquePointer? = memScoped { InternetSetStatusCallbackW(hInternet?.getPointer(this), lpfnInternetCallback?.getPointer(this)) }
+
+fun InternetSetStatusCallback(hInternet: CPointer<*>?, lpfnInternetCallback: CPointer<*>?): COpaquePointer? = proc(procs, 41, "WININET.dll", "InternetSetStatusCallback").toCPointer<CFunction<(Long, Long) -> Long>>()!!(address(hInternet), address(lpfnInternetCallback)).toCPointer<COpaque>()
+
+fun InternetSetStatusCallback(hInternet: CValuesRef<*>?, lpfnInternetCallback: CValuesRef<*>?): COpaquePointer? = memScoped { InternetSetStatusCallback(hInternet?.getPointer(this), lpfnInternetCallback?.getPointer(this)) }
+
+fun FtpFindFirstFileA(hConnect: CPointer<*>?, lpszSearchFile: CPointer<*>?, lpFindFileData: CPointer<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 42, "WININET.dll", "FtpFindFirstFileA").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Long>>()!!(address(hConnect), address(lpszSearchFile), address(lpFindFileData), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun FtpFindFirstFileA(hConnect: CValuesRef<*>?, lpszSearchFile: CValuesRef<*>?, lpFindFileData: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { FtpFindFirstFileA(hConnect?.getPointer(this), lpszSearchFile?.getPointer(this), lpFindFileData?.getPointer(this), dwFlags, dwContext) }
+
+fun FtpFindFirstFileW(hConnect: CPointer<*>?, lpszSearchFile: CPointer<*>?, lpFindFileData: CPointer<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 43, "WININET.dll", "FtpFindFirstFileW").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Long>>()!!(address(hConnect), address(lpszSearchFile), address(lpFindFileData), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun FtpFindFirstFileW(hConnect: CValuesRef<*>?, lpszSearchFile: CValuesRef<*>?, lpFindFileData: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { FtpFindFirstFileW(hConnect?.getPointer(this), lpszSearchFile?.getPointer(this), lpFindFileData?.getPointer(this), dwFlags, dwContext) }
+
+fun FtpGetFileA(hConnect: CPointer<*>?, lpszRemoteFile: CPointer<*>?, lpszNewFile: CPointer<*>?, fFailIfExists: Int, dwFlagsAndAttributes: UInt, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 44, "WININET.dll", "FtpGetFileA").toCPointer<CFunction<(Long, Long, Long, Int, Int, Int, Long) -> Int>>()!!(address(hConnect), address(lpszRemoteFile), address(lpszNewFile), fFailIfExists, dwFlagsAndAttributes.toInt(), dwFlags.toInt(), dwContext.toLong())
+
+fun FtpGetFileA(hConnect: CValuesRef<*>?, lpszRemoteFile: CValuesRef<*>?, lpszNewFile: CValuesRef<*>?, fFailIfExists: Int, dwFlagsAndAttributes: UInt, dwFlags: UInt, dwContext: ULong): Int = memScoped { FtpGetFileA(hConnect?.getPointer(this), lpszRemoteFile?.getPointer(this), lpszNewFile?.getPointer(this), fFailIfExists, dwFlagsAndAttributes, dwFlags, dwContext) }
+
+fun FtpGetFileW(hConnect: CPointer<*>?, lpszRemoteFile: CPointer<*>?, lpszNewFile: CPointer<*>?, fFailIfExists: Int, dwFlagsAndAttributes: UInt, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 45, "WININET.dll", "FtpGetFileW").toCPointer<CFunction<(Long, Long, Long, Int, Int, Int, Long) -> Int>>()!!(address(hConnect), address(lpszRemoteFile), address(lpszNewFile), fFailIfExists, dwFlagsAndAttributes.toInt(), dwFlags.toInt(), dwContext.toLong())
+
+fun FtpGetFileW(hConnect: CValuesRef<*>?, lpszRemoteFile: CValuesRef<*>?, lpszNewFile: CValuesRef<*>?, fFailIfExists: Int, dwFlagsAndAttributes: UInt, dwFlags: UInt, dwContext: ULong): Int = memScoped { FtpGetFileW(hConnect?.getPointer(this), lpszRemoteFile?.getPointer(this), lpszNewFile?.getPointer(this), fFailIfExists, dwFlagsAndAttributes, dwFlags, dwContext) }
+
+fun FtpPutFileA(hConnect: CPointer<*>?, lpszLocalFile: CPointer<*>?, lpszNewRemoteFile: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 46, "WININET.dll", "FtpPutFileA").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(hConnect), address(lpszLocalFile), address(lpszNewRemoteFile), dwFlags.toInt(), dwContext.toLong())
+
+fun FtpPutFileA(hConnect: CValuesRef<*>?, lpszLocalFile: CValuesRef<*>?, lpszNewRemoteFile: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { FtpPutFileA(hConnect?.getPointer(this), lpszLocalFile?.getPointer(this), lpszNewRemoteFile?.getPointer(this), dwFlags, dwContext) }
+
+fun FtpPutFileW(hConnect: CPointer<*>?, lpszLocalFile: CPointer<*>?, lpszNewRemoteFile: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 47, "WININET.dll", "FtpPutFileW").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(hConnect), address(lpszLocalFile), address(lpszNewRemoteFile), dwFlags.toInt(), dwContext.toLong())
+
+fun FtpPutFileW(hConnect: CValuesRef<*>?, lpszLocalFile: CValuesRef<*>?, lpszNewRemoteFile: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { FtpPutFileW(hConnect?.getPointer(this), lpszLocalFile?.getPointer(this), lpszNewRemoteFile?.getPointer(this), dwFlags, dwContext) }
+
+fun FtpGetFileEx(hFtpSession: CPointer<*>?, lpszRemoteFile: CPointer<*>?, lpszNewFile: CPointer<*>?, fFailIfExists: Int, dwFlagsAndAttributes: UInt, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 48, "WININET.dll", "FtpGetFileEx").toCPointer<CFunction<(Long, Long, Long, Int, Int, Int, Long) -> Int>>()!!(address(hFtpSession), address(lpszRemoteFile), address(lpszNewFile), fFailIfExists, dwFlagsAndAttributes.toInt(), dwFlags.toInt(), dwContext.toLong())
+
+fun FtpGetFileEx(hFtpSession: CValuesRef<*>?, lpszRemoteFile: CValuesRef<*>?, lpszNewFile: CValuesRef<*>?, fFailIfExists: Int, dwFlagsAndAttributes: UInt, dwFlags: UInt, dwContext: ULong): Int = memScoped { FtpGetFileEx(hFtpSession?.getPointer(this), lpszRemoteFile?.getPointer(this), lpszNewFile?.getPointer(this), fFailIfExists, dwFlagsAndAttributes, dwFlags, dwContext) }
+
+fun FtpPutFileEx(hFtpSession: CPointer<*>?, lpszLocalFile: CPointer<*>?, lpszNewRemoteFile: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 49, "WININET.dll", "FtpPutFileEx").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(hFtpSession), address(lpszLocalFile), address(lpszNewRemoteFile), dwFlags.toInt(), dwContext.toLong())
+
+fun FtpPutFileEx(hFtpSession: CValuesRef<*>?, lpszLocalFile: CValuesRef<*>?, lpszNewRemoteFile: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { FtpPutFileEx(hFtpSession?.getPointer(this), lpszLocalFile?.getPointer(this), lpszNewRemoteFile?.getPointer(this), dwFlags, dwContext) }
+
+fun FtpDeleteFileA(hConnect: CPointer<*>?, lpszFileName: CPointer<*>?): Int = proc(procs, 50, "WININET.dll", "FtpDeleteFileA").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hConnect), address(lpszFileName))
+
+fun FtpDeleteFileA(hConnect: CValuesRef<*>?, lpszFileName: CValuesRef<*>?): Int = memScoped { FtpDeleteFileA(hConnect?.getPointer(this), lpszFileName?.getPointer(this)) }
+
+fun FtpDeleteFileW(hConnect: CPointer<*>?, lpszFileName: CPointer<*>?): Int = proc(procs, 51, "WININET.dll", "FtpDeleteFileW").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hConnect), address(lpszFileName))
+
+fun FtpDeleteFileW(hConnect: CValuesRef<*>?, lpszFileName: CValuesRef<*>?): Int = memScoped { FtpDeleteFileW(hConnect?.getPointer(this), lpszFileName?.getPointer(this)) }
+
+fun FtpRenameFileA(hConnect: CPointer<*>?, lpszExisting: CPointer<*>?, lpszNew: CPointer<*>?): Int = proc(procs, 52, "WININET.dll", "FtpRenameFileA").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hConnect), address(lpszExisting), address(lpszNew))
+
+fun FtpRenameFileA(hConnect: CValuesRef<*>?, lpszExisting: CValuesRef<*>?, lpszNew: CValuesRef<*>?): Int = memScoped { FtpRenameFileA(hConnect?.getPointer(this), lpszExisting?.getPointer(this), lpszNew?.getPointer(this)) }
+
+fun FtpRenameFileW(hConnect: CPointer<*>?, lpszExisting: CPointer<*>?, lpszNew: CPointer<*>?): Int = proc(procs, 53, "WININET.dll", "FtpRenameFileW").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hConnect), address(lpszExisting), address(lpszNew))
+
+fun FtpRenameFileW(hConnect: CValuesRef<*>?, lpszExisting: CValuesRef<*>?, lpszNew: CValuesRef<*>?): Int = memScoped { FtpRenameFileW(hConnect?.getPointer(this), lpszExisting?.getPointer(this), lpszNew?.getPointer(this)) }
+
+fun FtpOpenFileA(hConnect: CPointer<*>?, lpszFileName: CPointer<*>?, dwAccess: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 54, "WININET.dll", "FtpOpenFileA").toCPointer<CFunction<(Long, Long, Int, Int, Long) -> Long>>()!!(address(hConnect), address(lpszFileName), dwAccess.toInt(), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun FtpOpenFileA(hConnect: CValuesRef<*>?, lpszFileName: CValuesRef<*>?, dwAccess: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { FtpOpenFileA(hConnect?.getPointer(this), lpszFileName?.getPointer(this), dwAccess, dwFlags, dwContext) }
+
+fun FtpOpenFileW(hConnect: CPointer<*>?, lpszFileName: CPointer<*>?, dwAccess: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 55, "WININET.dll", "FtpOpenFileW").toCPointer<CFunction<(Long, Long, Int, Int, Long) -> Long>>()!!(address(hConnect), address(lpszFileName), dwAccess.toInt(), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun FtpOpenFileW(hConnect: CValuesRef<*>?, lpszFileName: CValuesRef<*>?, dwAccess: UInt, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { FtpOpenFileW(hConnect?.getPointer(this), lpszFileName?.getPointer(this), dwAccess, dwFlags, dwContext) }
+
+fun FtpCreateDirectoryA(hConnect: CPointer<*>?, lpszDirectory: CPointer<*>?): Int = proc(procs, 56, "WININET.dll", "FtpCreateDirectoryA").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hConnect), address(lpszDirectory))
+
+fun FtpCreateDirectoryA(hConnect: CValuesRef<*>?, lpszDirectory: CValuesRef<*>?): Int = memScoped { FtpCreateDirectoryA(hConnect?.getPointer(this), lpszDirectory?.getPointer(this)) }
+
+fun FtpCreateDirectoryW(hConnect: CPointer<*>?, lpszDirectory: CPointer<*>?): Int = proc(procs, 57, "WININET.dll", "FtpCreateDirectoryW").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hConnect), address(lpszDirectory))
+
+fun FtpCreateDirectoryW(hConnect: CValuesRef<*>?, lpszDirectory: CValuesRef<*>?): Int = memScoped { FtpCreateDirectoryW(hConnect?.getPointer(this), lpszDirectory?.getPointer(this)) }
+
+fun FtpRemoveDirectoryA(hConnect: CPointer<*>?, lpszDirectory: CPointer<*>?): Int = proc(procs, 58, "WININET.dll", "FtpRemoveDirectoryA").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hConnect), address(lpszDirectory))
+
+fun FtpRemoveDirectoryA(hConnect: CValuesRef<*>?, lpszDirectory: CValuesRef<*>?): Int = memScoped { FtpRemoveDirectoryA(hConnect?.getPointer(this), lpszDirectory?.getPointer(this)) }
+
+fun FtpRemoveDirectoryW(hConnect: CPointer<*>?, lpszDirectory: CPointer<*>?): Int = proc(procs, 59, "WININET.dll", "FtpRemoveDirectoryW").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hConnect), address(lpszDirectory))
+
+fun FtpRemoveDirectoryW(hConnect: CValuesRef<*>?, lpszDirectory: CValuesRef<*>?): Int = memScoped { FtpRemoveDirectoryW(hConnect?.getPointer(this), lpszDirectory?.getPointer(this)) }
+
+fun FtpSetCurrentDirectoryA(hConnect: CPointer<*>?, lpszDirectory: CPointer<*>?): Int = proc(procs, 60, "WININET.dll", "FtpSetCurrentDirectoryA").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hConnect), address(lpszDirectory))
+
+fun FtpSetCurrentDirectoryA(hConnect: CValuesRef<*>?, lpszDirectory: CValuesRef<*>?): Int = memScoped { FtpSetCurrentDirectoryA(hConnect?.getPointer(this), lpszDirectory?.getPointer(this)) }
+
+fun FtpSetCurrentDirectoryW(hConnect: CPointer<*>?, lpszDirectory: CPointer<*>?): Int = proc(procs, 61, "WININET.dll", "FtpSetCurrentDirectoryW").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hConnect), address(lpszDirectory))
+
+fun FtpSetCurrentDirectoryW(hConnect: CValuesRef<*>?, lpszDirectory: CValuesRef<*>?): Int = memScoped { FtpSetCurrentDirectoryW(hConnect?.getPointer(this), lpszDirectory?.getPointer(this)) }
+
+fun FtpGetCurrentDirectoryA(hConnect: CPointer<*>?, lpszCurrentDirectory: CPointer<*>?, lpdwCurrentDirectory: CPointer<*>?): Int = proc(procs, 62, "WININET.dll", "FtpGetCurrentDirectoryA").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hConnect), address(lpszCurrentDirectory), address(lpdwCurrentDirectory))
+
+fun FtpGetCurrentDirectoryA(hConnect: CValuesRef<*>?, lpszCurrentDirectory: CValuesRef<*>?, lpdwCurrentDirectory: CValuesRef<*>?): Int = memScoped { FtpGetCurrentDirectoryA(hConnect?.getPointer(this), lpszCurrentDirectory?.getPointer(this), lpdwCurrentDirectory?.getPointer(this)) }
+
+fun FtpGetCurrentDirectoryW(hConnect: CPointer<*>?, lpszCurrentDirectory: CPointer<*>?, lpdwCurrentDirectory: CPointer<*>?): Int = proc(procs, 63, "WININET.dll", "FtpGetCurrentDirectoryW").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hConnect), address(lpszCurrentDirectory), address(lpdwCurrentDirectory))
+
+fun FtpGetCurrentDirectoryW(hConnect: CValuesRef<*>?, lpszCurrentDirectory: CValuesRef<*>?, lpdwCurrentDirectory: CValuesRef<*>?): Int = memScoped { FtpGetCurrentDirectoryW(hConnect?.getPointer(this), lpszCurrentDirectory?.getPointer(this), lpdwCurrentDirectory?.getPointer(this)) }
+
+fun FtpCommandA(hConnect: CPointer<*>?, fExpectResponse: Int, dwFlags: UInt, lpszCommand: CPointer<*>?, dwContext: ULong, phFtpCommand: CPointer<*>?): Int = proc(procs, 64, "WININET.dll", "FtpCommandA").toCPointer<CFunction<(Long, Int, Int, Long, Long, Long) -> Int>>()!!(address(hConnect), fExpectResponse, dwFlags.toInt(), address(lpszCommand), dwContext.toLong(), address(phFtpCommand))
+
+fun FtpCommandA(hConnect: CValuesRef<*>?, fExpectResponse: Int, dwFlags: UInt, lpszCommand: CValuesRef<*>?, dwContext: ULong, phFtpCommand: CValuesRef<*>?): Int = memScoped { FtpCommandA(hConnect?.getPointer(this), fExpectResponse, dwFlags, lpszCommand?.getPointer(this), dwContext, phFtpCommand?.getPointer(this)) }
+
+fun FtpCommandW(hConnect: CPointer<*>?, fExpectResponse: Int, dwFlags: UInt, lpszCommand: CPointer<*>?, dwContext: ULong, phFtpCommand: CPointer<*>?): Int = proc(procs, 65, "WININET.dll", "FtpCommandW").toCPointer<CFunction<(Long, Int, Int, Long, Long, Long) -> Int>>()!!(address(hConnect), fExpectResponse, dwFlags.toInt(), address(lpszCommand), dwContext.toLong(), address(phFtpCommand))
+
+fun FtpCommandW(hConnect: CValuesRef<*>?, fExpectResponse: Int, dwFlags: UInt, lpszCommand: CValuesRef<*>?, dwContext: ULong, phFtpCommand: CValuesRef<*>?): Int = memScoped { FtpCommandW(hConnect?.getPointer(this), fExpectResponse, dwFlags, lpszCommand?.getPointer(this), dwContext, phFtpCommand?.getPointer(this)) }
+
+fun FtpGetFileSize(hFile: CPointer<*>?, lpdwFileSizeHigh: CPointer<*>?): UInt = proc(procs, 66, "WININET.dll", "FtpGetFileSize").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hFile), address(lpdwFileSizeHigh)).toUInt()
+
+fun FtpGetFileSize(hFile: CValuesRef<*>?, lpdwFileSizeHigh: CValuesRef<*>?): UInt = memScoped { FtpGetFileSize(hFile?.getPointer(this), lpdwFileSizeHigh?.getPointer(this)) }
+
+fun GopherCreateLocatorA(lpszHost: CPointer<*>?, nServerPort: UShort, lpszDisplayString: CPointer<*>?, lpszSelectorString: CPointer<*>?, dwGopherType: UInt, lpszLocator: CPointer<*>?, lpdwBufferLength: CPointer<*>?): Int = proc(procs, 67, "WININET.dll", "GopherCreateLocatorA").toCPointer<CFunction<(Long, Int, Long, Long, Int, Long, Long) -> Int>>()!!(address(lpszHost), nServerPort.toInt(), address(lpszDisplayString), address(lpszSelectorString), dwGopherType.toInt(), address(lpszLocator), address(lpdwBufferLength))
+
+fun GopherCreateLocatorA(lpszHost: CValuesRef<*>?, nServerPort: UShort, lpszDisplayString: CValuesRef<*>?, lpszSelectorString: CValuesRef<*>?, dwGopherType: UInt, lpszLocator: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?): Int = memScoped { GopherCreateLocatorA(lpszHost?.getPointer(this), nServerPort, lpszDisplayString?.getPointer(this), lpszSelectorString?.getPointer(this), dwGopherType, lpszLocator?.getPointer(this), lpdwBufferLength?.getPointer(this)) }
+
+fun GopherCreateLocatorW(lpszHost: CPointer<*>?, nServerPort: UShort, lpszDisplayString: CPointer<*>?, lpszSelectorString: CPointer<*>?, dwGopherType: UInt, lpszLocator: CPointer<*>?, lpdwBufferLength: CPointer<*>?): Int = proc(procs, 68, "WININET.dll", "GopherCreateLocatorW").toCPointer<CFunction<(Long, Int, Long, Long, Int, Long, Long) -> Int>>()!!(address(lpszHost), nServerPort.toInt(), address(lpszDisplayString), address(lpszSelectorString), dwGopherType.toInt(), address(lpszLocator), address(lpdwBufferLength))
+
+fun GopherCreateLocatorW(lpszHost: CValuesRef<*>?, nServerPort: UShort, lpszDisplayString: CValuesRef<*>?, lpszSelectorString: CValuesRef<*>?, dwGopherType: UInt, lpszLocator: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?): Int = memScoped { GopherCreateLocatorW(lpszHost?.getPointer(this), nServerPort, lpszDisplayString?.getPointer(this), lpszSelectorString?.getPointer(this), dwGopherType, lpszLocator?.getPointer(this), lpdwBufferLength?.getPointer(this)) }
+
+fun GopherGetLocatorTypeA(lpszLocator: CPointer<*>?, lpdwGopherType: CPointer<*>?): Int = proc(procs, 69, "WININET.dll", "GopherGetLocatorTypeA").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(lpszLocator), address(lpdwGopherType))
+
+fun GopherGetLocatorTypeA(lpszLocator: CValuesRef<*>?, lpdwGopherType: CValuesRef<*>?): Int = memScoped { GopherGetLocatorTypeA(lpszLocator?.getPointer(this), lpdwGopherType?.getPointer(this)) }
+
+fun GopherGetLocatorTypeW(lpszLocator: CPointer<*>?, lpdwGopherType: CPointer<*>?): Int = proc(procs, 70, "WININET.dll", "GopherGetLocatorTypeW").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(lpszLocator), address(lpdwGopherType))
+
+fun GopherGetLocatorTypeW(lpszLocator: CValuesRef<*>?, lpdwGopherType: CValuesRef<*>?): Int = memScoped { GopherGetLocatorTypeW(lpszLocator?.getPointer(this), lpdwGopherType?.getPointer(this)) }
+
+fun GopherFindFirstFileA(hConnect: CPointer<*>?, lpszLocator: CPointer<*>?, lpszSearchString: CPointer<*>?, lpFindData: CPointer<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 71, "WININET.dll", "GopherFindFirstFileA").toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Long>>()!!(address(hConnect), address(lpszLocator), address(lpszSearchString), address(lpFindData), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun GopherFindFirstFileA(hConnect: CValuesRef<*>?, lpszLocator: CValuesRef<*>?, lpszSearchString: CValuesRef<*>?, lpFindData: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { GopherFindFirstFileA(hConnect?.getPointer(this), lpszLocator?.getPointer(this), lpszSearchString?.getPointer(this), lpFindData?.getPointer(this), dwFlags, dwContext) }
+
+fun GopherFindFirstFileW(hConnect: CPointer<*>?, lpszLocator: CPointer<*>?, lpszSearchString: CPointer<*>?, lpFindData: CPointer<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 72, "WININET.dll", "GopherFindFirstFileW").toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Long>>()!!(address(hConnect), address(lpszLocator), address(lpszSearchString), address(lpFindData), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun GopherFindFirstFileW(hConnect: CValuesRef<*>?, lpszLocator: CValuesRef<*>?, lpszSearchString: CValuesRef<*>?, lpFindData: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { GopherFindFirstFileW(hConnect?.getPointer(this), lpszLocator?.getPointer(this), lpszSearchString?.getPointer(this), lpFindData?.getPointer(this), dwFlags, dwContext) }
+
+fun GopherOpenFileA(hConnect: CPointer<*>?, lpszLocator: CPointer<*>?, lpszView: CPointer<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 73, "WININET.dll", "GopherOpenFileA").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Long>>()!!(address(hConnect), address(lpszLocator), address(lpszView), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun GopherOpenFileA(hConnect: CValuesRef<*>?, lpszLocator: CValuesRef<*>?, lpszView: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { GopherOpenFileA(hConnect?.getPointer(this), lpszLocator?.getPointer(this), lpszView?.getPointer(this), dwFlags, dwContext) }
+
+fun GopherOpenFileW(hConnect: CPointer<*>?, lpszLocator: CPointer<*>?, lpszView: CPointer<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 74, "WININET.dll", "GopherOpenFileW").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Long>>()!!(address(hConnect), address(lpszLocator), address(lpszView), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun GopherOpenFileW(hConnect: CValuesRef<*>?, lpszLocator: CValuesRef<*>?, lpszView: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { GopherOpenFileW(hConnect?.getPointer(this), lpszLocator?.getPointer(this), lpszView?.getPointer(this), dwFlags, dwContext) }
+
+fun GopherGetAttributeA(hConnect: CPointer<*>?, lpszLocator: CPointer<*>?, lpszAttributeName: CPointer<*>?, lpBuffer: CPointer<*>?, dwBufferLength: UInt, lpdwCharactersReturned: CPointer<*>?, lpfnEnumerator: CPointer<*>?, dwContext: ULong): Int = proc(procs, 75, "WININET.dll", "GopherGetAttributeA").toCPointer<CFunction<(Long, Long, Long, Long, Int, Long, Long, Long) -> Int>>()!!(address(hConnect), address(lpszLocator), address(lpszAttributeName), address(lpBuffer), dwBufferLength.toInt(), address(lpdwCharactersReturned), address(lpfnEnumerator), dwContext.toLong())
+
+fun GopherGetAttributeA(hConnect: CValuesRef<*>?, lpszLocator: CValuesRef<*>?, lpszAttributeName: CValuesRef<*>?, lpBuffer: CValuesRef<*>?, dwBufferLength: UInt, lpdwCharactersReturned: CValuesRef<*>?, lpfnEnumerator: CValuesRef<*>?, dwContext: ULong): Int = memScoped { GopherGetAttributeA(hConnect?.getPointer(this), lpszLocator?.getPointer(this), lpszAttributeName?.getPointer(this), lpBuffer?.getPointer(this), dwBufferLength, lpdwCharactersReturned?.getPointer(this), lpfnEnumerator?.getPointer(this), dwContext) }
+
+fun GopherGetAttributeW(hConnect: CPointer<*>?, lpszLocator: CPointer<*>?, lpszAttributeName: CPointer<*>?, lpBuffer: CPointer<*>?, dwBufferLength: UInt, lpdwCharactersReturned: CPointer<*>?, lpfnEnumerator: CPointer<*>?, dwContext: ULong): Int = proc(procs, 76, "WININET.dll", "GopherGetAttributeW").toCPointer<CFunction<(Long, Long, Long, Long, Int, Long, Long, Long) -> Int>>()!!(address(hConnect), address(lpszLocator), address(lpszAttributeName), address(lpBuffer), dwBufferLength.toInt(), address(lpdwCharactersReturned), address(lpfnEnumerator), dwContext.toLong())
+
+fun GopherGetAttributeW(hConnect: CValuesRef<*>?, lpszLocator: CValuesRef<*>?, lpszAttributeName: CValuesRef<*>?, lpBuffer: CValuesRef<*>?, dwBufferLength: UInt, lpdwCharactersReturned: CValuesRef<*>?, lpfnEnumerator: CValuesRef<*>?, dwContext: ULong): Int = memScoped { GopherGetAttributeW(hConnect?.getPointer(this), lpszLocator?.getPointer(this), lpszAttributeName?.getPointer(this), lpBuffer?.getPointer(this), dwBufferLength, lpdwCharactersReturned?.getPointer(this), lpfnEnumerator?.getPointer(this), dwContext) }
+
+fun HttpOpenRequestA(hConnect: CPointer<*>?, lpszVerb: CPointer<*>?, lpszObjectName: CPointer<*>?, lpszVersion: CPointer<*>?, lpszReferrer: CPointer<*>?, lplpszAcceptTypes: CPointer<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 77, "WININET.dll", "HttpOpenRequestA").toCPointer<CFunction<(Long, Long, Long, Long, Long, Long, Int, Long) -> Long>>()!!(address(hConnect), address(lpszVerb), address(lpszObjectName), address(lpszVersion), address(lpszReferrer), address(lplpszAcceptTypes), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun HttpOpenRequestA(hConnect: CValuesRef<*>?, lpszVerb: CValuesRef<*>?, lpszObjectName: CValuesRef<*>?, lpszVersion: CValuesRef<*>?, lpszReferrer: CValuesRef<*>?, lplpszAcceptTypes: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { HttpOpenRequestA(hConnect?.getPointer(this), lpszVerb?.getPointer(this), lpszObjectName?.getPointer(this), lpszVersion?.getPointer(this), lpszReferrer?.getPointer(this), lplpszAcceptTypes?.getPointer(this), dwFlags, dwContext) }
+
+fun HttpOpenRequestW(hConnect: CPointer<*>?, lpszVerb: CPointer<*>?, lpszObjectName: CPointer<*>?, lpszVersion: CPointer<*>?, lpszReferrer: CPointer<*>?, lplpszAcceptTypes: CPointer<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = proc(procs, 78, "WININET.dll", "HttpOpenRequestW").toCPointer<CFunction<(Long, Long, Long, Long, Long, Long, Int, Long) -> Long>>()!!(address(hConnect), address(lpszVerb), address(lpszObjectName), address(lpszVersion), address(lpszReferrer), address(lplpszAcceptTypes), dwFlags.toInt(), dwContext.toLong()).toCPointer<COpaque>()
+
+fun HttpOpenRequestW(hConnect: CValuesRef<*>?, lpszVerb: CValuesRef<*>?, lpszObjectName: CValuesRef<*>?, lpszVersion: CValuesRef<*>?, lpszReferrer: CValuesRef<*>?, lplpszAcceptTypes: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): COpaquePointer? = memScoped { HttpOpenRequestW(hConnect?.getPointer(this), lpszVerb?.getPointer(this), lpszObjectName?.getPointer(this), lpszVersion?.getPointer(this), lpszReferrer?.getPointer(this), lplpszAcceptTypes?.getPointer(this), dwFlags, dwContext) }
+
+fun HttpAddRequestHeadersA(hRequest: CPointer<*>?, lpszHeaders: CPointer<*>?, dwHeadersLength: UInt, dwModifiers: UInt): Int = proc(procs, 79, "WININET.dll", "HttpAddRequestHeadersA").toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(hRequest), address(lpszHeaders), dwHeadersLength.toInt(), dwModifiers.toInt())
+
+fun HttpAddRequestHeadersA(hRequest: CValuesRef<*>?, lpszHeaders: CValuesRef<*>?, dwHeadersLength: UInt, dwModifiers: UInt): Int = memScoped { HttpAddRequestHeadersA(hRequest?.getPointer(this), lpszHeaders?.getPointer(this), dwHeadersLength, dwModifiers) }
+
+fun HttpAddRequestHeadersW(hRequest: CPointer<*>?, lpszHeaders: CPointer<*>?, dwHeadersLength: UInt, dwModifiers: UInt): Int = proc(procs, 80, "WININET.dll", "HttpAddRequestHeadersW").toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(hRequest), address(lpszHeaders), dwHeadersLength.toInt(), dwModifiers.toInt())
+
+fun HttpAddRequestHeadersW(hRequest: CValuesRef<*>?, lpszHeaders: CValuesRef<*>?, dwHeadersLength: UInt, dwModifiers: UInt): Int = memScoped { HttpAddRequestHeadersW(hRequest?.getPointer(this), lpszHeaders?.getPointer(this), dwHeadersLength, dwModifiers) }
+
+fun HttpSendRequestA(hRequest: CPointer<*>?, lpszHeaders: CPointer<*>?, dwHeadersLength: UInt, lpOptional: CPointer<*>?, dwOptionalLength: UInt): Int = proc(procs, 81, "WININET.dll", "HttpSendRequestA").toCPointer<CFunction<(Long, Long, Int, Long, Int) -> Int>>()!!(address(hRequest), address(lpszHeaders), dwHeadersLength.toInt(), address(lpOptional), dwOptionalLength.toInt())
+
+fun HttpSendRequestA(hRequest: CValuesRef<*>?, lpszHeaders: CValuesRef<*>?, dwHeadersLength: UInt, lpOptional: CValuesRef<*>?, dwOptionalLength: UInt): Int = memScoped { HttpSendRequestA(hRequest?.getPointer(this), lpszHeaders?.getPointer(this), dwHeadersLength, lpOptional?.getPointer(this), dwOptionalLength) }
+
+fun HttpSendRequestW(hRequest: CPointer<*>?, lpszHeaders: CPointer<*>?, dwHeadersLength: UInt, lpOptional: CPointer<*>?, dwOptionalLength: UInt): Int = proc(procs, 82, "WININET.dll", "HttpSendRequestW").toCPointer<CFunction<(Long, Long, Int, Long, Int) -> Int>>()!!(address(hRequest), address(lpszHeaders), dwHeadersLength.toInt(), address(lpOptional), dwOptionalLength.toInt())
+
+fun HttpSendRequestW(hRequest: CValuesRef<*>?, lpszHeaders: CValuesRef<*>?, dwHeadersLength: UInt, lpOptional: CValuesRef<*>?, dwOptionalLength: UInt): Int = memScoped { HttpSendRequestW(hRequest?.getPointer(this), lpszHeaders?.getPointer(this), dwHeadersLength, lpOptional?.getPointer(this), dwOptionalLength) }
+
+fun HttpSendRequestExA(hRequest: CPointer<*>?, lpBuffersIn: CPointer<*>?, lpBuffersOut: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 83, "WININET.dll", "HttpSendRequestExA").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(hRequest), address(lpBuffersIn), address(lpBuffersOut), dwFlags.toInt(), dwContext.toLong())
+
+fun HttpSendRequestExA(hRequest: CValuesRef<*>?, lpBuffersIn: CValuesRef<*>?, lpBuffersOut: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { HttpSendRequestExA(hRequest?.getPointer(this), lpBuffersIn?.getPointer(this), lpBuffersOut?.getPointer(this), dwFlags, dwContext) }
+
+fun HttpSendRequestExW(hRequest: CPointer<*>?, lpBuffersIn: CPointer<*>?, lpBuffersOut: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 84, "WININET.dll", "HttpSendRequestExW").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(hRequest), address(lpBuffersIn), address(lpBuffersOut), dwFlags.toInt(), dwContext.toLong())
+
+fun HttpSendRequestExW(hRequest: CValuesRef<*>?, lpBuffersIn: CValuesRef<*>?, lpBuffersOut: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { HttpSendRequestExW(hRequest?.getPointer(this), lpBuffersIn?.getPointer(this), lpBuffersOut?.getPointer(this), dwFlags, dwContext) }
+
+fun HttpEndRequestA(hRequest: CPointer<*>?, lpBuffersOut: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 85, "WININET.dll", "HttpEndRequestA").toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(hRequest), address(lpBuffersOut), dwFlags.toInt(), dwContext.toLong())
+
+fun HttpEndRequestA(hRequest: CValuesRef<*>?, lpBuffersOut: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { HttpEndRequestA(hRequest?.getPointer(this), lpBuffersOut?.getPointer(this), dwFlags, dwContext) }
+
+fun HttpEndRequestW(hRequest: CPointer<*>?, lpBuffersOut: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 86, "WININET.dll", "HttpEndRequestW").toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(hRequest), address(lpBuffersOut), dwFlags.toInt(), dwContext.toLong())
+
+fun HttpEndRequestW(hRequest: CValuesRef<*>?, lpBuffersOut: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { HttpEndRequestW(hRequest?.getPointer(this), lpBuffersOut?.getPointer(this), dwFlags, dwContext) }
+
+fun HttpQueryInfoA(hRequest: CPointer<*>?, dwInfoLevel: UInt, lpBuffer: CPointer<*>?, lpdwBufferLength: CPointer<*>?, lpdwIndex: CPointer<*>?): Int = proc(procs, 87, "WININET.dll", "HttpQueryInfoA").toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(hRequest), dwInfoLevel.toInt(), address(lpBuffer), address(lpdwBufferLength), address(lpdwIndex))
+
+fun HttpQueryInfoA(hRequest: CValuesRef<*>?, dwInfoLevel: UInt, lpBuffer: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?, lpdwIndex: CValuesRef<*>?): Int = memScoped { HttpQueryInfoA(hRequest?.getPointer(this), dwInfoLevel, lpBuffer?.getPointer(this), lpdwBufferLength?.getPointer(this), lpdwIndex?.getPointer(this)) }
+
+fun HttpQueryInfoW(hRequest: CPointer<*>?, dwInfoLevel: UInt, lpBuffer: CPointer<*>?, lpdwBufferLength: CPointer<*>?, lpdwIndex: CPointer<*>?): Int = proc(procs, 88, "WININET.dll", "HttpQueryInfoW").toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(hRequest), dwInfoLevel.toInt(), address(lpBuffer), address(lpdwBufferLength), address(lpdwIndex))
+
+fun HttpQueryInfoW(hRequest: CValuesRef<*>?, dwInfoLevel: UInt, lpBuffer: CValuesRef<*>?, lpdwBufferLength: CValuesRef<*>?, lpdwIndex: CValuesRef<*>?): Int = memScoped { HttpQueryInfoW(hRequest?.getPointer(this), dwInfoLevel, lpBuffer?.getPointer(this), lpdwBufferLength?.getPointer(this), lpdwIndex?.getPointer(this)) }
+
+fun InternetSetCookieA(lpszUrl: CPointer<*>?, lpszCookieName: CPointer<*>?, lpszCookieData: CPointer<*>?): Int = proc(procs, 89, "WININET.dll", "InternetSetCookieA").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpszUrl), address(lpszCookieName), address(lpszCookieData))
+
+fun InternetSetCookieA(lpszUrl: CValuesRef<*>?, lpszCookieName: CValuesRef<*>?, lpszCookieData: CValuesRef<*>?): Int = memScoped { InternetSetCookieA(lpszUrl?.getPointer(this), lpszCookieName?.getPointer(this), lpszCookieData?.getPointer(this)) }
+
+fun InternetSetCookieW(lpszUrl: CPointer<*>?, lpszCookieName: CPointer<*>?, lpszCookieData: CPointer<*>?): Int = proc(procs, 90, "WININET.dll", "InternetSetCookieW").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpszUrl), address(lpszCookieName), address(lpszCookieData))
+
+fun InternetSetCookieW(lpszUrl: CValuesRef<*>?, lpszCookieName: CValuesRef<*>?, lpszCookieData: CValuesRef<*>?): Int = memScoped { InternetSetCookieW(lpszUrl?.getPointer(this), lpszCookieName?.getPointer(this), lpszCookieData?.getPointer(this)) }
+
+fun InternetGetCookieA(lpszUrl: CPointer<*>?, lpszCookieName: CPointer<*>?, lpszCookieData: CPointer<*>?, lpdwSize: CPointer<*>?): Int = proc(procs, 91, "WININET.dll", "InternetGetCookieA").toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(lpszUrl), address(lpszCookieName), address(lpszCookieData), address(lpdwSize))
+
+fun InternetGetCookieA(lpszUrl: CValuesRef<*>?, lpszCookieName: CValuesRef<*>?, lpszCookieData: CValuesRef<*>?, lpdwSize: CValuesRef<*>?): Int = memScoped { InternetGetCookieA(lpszUrl?.getPointer(this), lpszCookieName?.getPointer(this), lpszCookieData?.getPointer(this), lpdwSize?.getPointer(this)) }
+
+fun InternetGetCookieW(lpszUrl: CPointer<*>?, lpszCookieName: CPointer<*>?, lpszCookieData: CPointer<*>?, lpdwSize: CPointer<*>?): Int = proc(procs, 92, "WININET.dll", "InternetGetCookieW").toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(lpszUrl), address(lpszCookieName), address(lpszCookieData), address(lpdwSize))
+
+fun InternetGetCookieW(lpszUrl: CValuesRef<*>?, lpszCookieName: CValuesRef<*>?, lpszCookieData: CValuesRef<*>?, lpdwSize: CValuesRef<*>?): Int = memScoped { InternetGetCookieW(lpszUrl?.getPointer(this), lpszCookieName?.getPointer(this), lpszCookieData?.getPointer(this), lpdwSize?.getPointer(this)) }
+
+fun InternetSetCookieExA(lpszUrl: CPointer<*>?, lpszCookieName: CPointer<*>?, lpszCookieData: CPointer<*>?, dwFlags: UInt, dwReserved: ULong): UInt = proc(procs, 93, "WININET.dll", "InternetSetCookieExA").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(lpszUrl), address(lpszCookieName), address(lpszCookieData), dwFlags.toInt(), dwReserved.toLong()).toUInt()
+
+fun InternetSetCookieExA(lpszUrl: CValuesRef<*>?, lpszCookieName: CValuesRef<*>?, lpszCookieData: CValuesRef<*>?, dwFlags: UInt, dwReserved: ULong): UInt = memScoped { InternetSetCookieExA(lpszUrl?.getPointer(this), lpszCookieName?.getPointer(this), lpszCookieData?.getPointer(this), dwFlags, dwReserved) }
+
+fun InternetSetCookieExW(lpszUrl: CPointer<*>?, lpszCookieName: CPointer<*>?, lpszCookieData: CPointer<*>?, dwFlags: UInt, dwReserved: ULong): UInt = proc(procs, 94, "WININET.dll", "InternetSetCookieExW").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(lpszUrl), address(lpszCookieName), address(lpszCookieData), dwFlags.toInt(), dwReserved.toLong()).toUInt()
+
+fun InternetSetCookieExW(lpszUrl: CValuesRef<*>?, lpszCookieName: CValuesRef<*>?, lpszCookieData: CValuesRef<*>?, dwFlags: UInt, dwReserved: ULong): UInt = memScoped { InternetSetCookieExW(lpszUrl?.getPointer(this), lpszCookieName?.getPointer(this), lpszCookieData?.getPointer(this), dwFlags, dwReserved) }
+
+fun InternetGetCookieExA(lpszUrl: CPointer<*>?, lpszCookieName: CPointer<*>?, lpszCookieData: CPointer<*>?, lpdwSize: CPointer<*>?, dwFlags: UInt, lpReserved: CPointer<*>?): Int = proc(procs, 95, "WININET.dll", "InternetGetCookieExA").toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(lpszUrl), address(lpszCookieName), address(lpszCookieData), address(lpdwSize), dwFlags.toInt(), address(lpReserved))
+
+fun InternetGetCookieExA(lpszUrl: CValuesRef<*>?, lpszCookieName: CValuesRef<*>?, lpszCookieData: CValuesRef<*>?, lpdwSize: CValuesRef<*>?, dwFlags: UInt, lpReserved: CValuesRef<*>?): Int = memScoped { InternetGetCookieExA(lpszUrl?.getPointer(this), lpszCookieName?.getPointer(this), lpszCookieData?.getPointer(this), lpdwSize?.getPointer(this), dwFlags, lpReserved?.getPointer(this)) }
+
+fun InternetGetCookieExW(lpszUrl: CPointer<*>?, lpszCookieName: CPointer<*>?, lpszCookieData: CPointer<*>?, lpdwSize: CPointer<*>?, dwFlags: UInt, lpReserved: CPointer<*>?): Int = proc(procs, 96, "WININET.dll", "InternetGetCookieExW").toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(lpszUrl), address(lpszCookieName), address(lpszCookieData), address(lpdwSize), dwFlags.toInt(), address(lpReserved))
+
+fun InternetGetCookieExW(lpszUrl: CValuesRef<*>?, lpszCookieName: CValuesRef<*>?, lpszCookieData: CValuesRef<*>?, lpdwSize: CValuesRef<*>?, dwFlags: UInt, lpReserved: CValuesRef<*>?): Int = memScoped { InternetGetCookieExW(lpszUrl?.getPointer(this), lpszCookieName?.getPointer(this), lpszCookieData?.getPointer(this), lpdwSize?.getPointer(this), dwFlags, lpReserved?.getPointer(this)) }
+
+fun InternetFreeCookies(pCookies: CPointer<*>?, dwCookieCount: UInt): Unit = proc(procs, 97, "WININET.dll", "InternetFreeCookies").toCPointer<CFunction<(Long, Int) -> Unit>>()!!(address(pCookies), dwCookieCount.toInt())
+
+fun InternetFreeCookies(pCookies: CValuesRef<*>?, dwCookieCount: UInt): Unit = memScoped { InternetFreeCookies(pCookies?.getPointer(this), dwCookieCount) }
+
+fun InternetGetCookieEx2(pcwszUrl: CPointer<*>?, pcwszCookieName: CPointer<*>?, dwFlags: UInt, ppCookies: CPointer<*>?, pdwCookieCount: CPointer<*>?): UInt = proc(procs, 98, "WININET.dll", "InternetGetCookieEx2").toCPointer<CFunction<(Long, Long, Int, Long, Long) -> Int>>()!!(address(pcwszUrl), address(pcwszCookieName), dwFlags.toInt(), address(ppCookies), address(pdwCookieCount)).toUInt()
+
+fun InternetGetCookieEx2(pcwszUrl: CValuesRef<*>?, pcwszCookieName: CValuesRef<*>?, dwFlags: UInt, ppCookies: CValuesRef<*>?, pdwCookieCount: CValuesRef<*>?): UInt = memScoped { InternetGetCookieEx2(pcwszUrl?.getPointer(this), pcwszCookieName?.getPointer(this), dwFlags, ppCookies?.getPointer(this), pdwCookieCount?.getPointer(this)) }
+
+fun InternetSetCookieEx2(pcwszUrl: CPointer<*>?, pCookie: CPointer<*>?, pcwszP3PPolicy: CPointer<*>?, dwFlags: UInt, pdwCookieState: CPointer<*>?): UInt = proc(procs, 99, "WININET.dll", "InternetSetCookieEx2").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(pcwszUrl), address(pCookie), address(pcwszP3PPolicy), dwFlags.toInt(), address(pdwCookieState)).toUInt()
+
+fun InternetSetCookieEx2(pcwszUrl: CValuesRef<*>?, pCookie: CValuesRef<*>?, pcwszP3PPolicy: CValuesRef<*>?, dwFlags: UInt, pdwCookieState: CValuesRef<*>?): UInt = memScoped { InternetSetCookieEx2(pcwszUrl?.getPointer(this), pCookie?.getPointer(this), pcwszP3PPolicy?.getPointer(this), dwFlags, pdwCookieState?.getPointer(this)) }
+
+fun InternetAttemptConnect(dwReserved: UInt): UInt = proc(procs, 100, "WININET.dll", "InternetAttemptConnect").toCPointer<CFunction<(Int) -> Int>>()!!(dwReserved.toInt()).toUInt()
+
+fun InternetCheckConnectionA(lpszUrl: CPointer<*>?, dwFlags: UInt, dwReserved: UInt): Int = proc(procs, 101, "WININET.dll", "InternetCheckConnectionA").toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(lpszUrl), dwFlags.toInt(), dwReserved.toInt())
+
+fun InternetCheckConnectionA(lpszUrl: CValuesRef<*>?, dwFlags: UInt, dwReserved: UInt): Int = memScoped { InternetCheckConnectionA(lpszUrl?.getPointer(this), dwFlags, dwReserved) }
+
+fun InternetCheckConnectionW(lpszUrl: CPointer<*>?, dwFlags: UInt, dwReserved: UInt): Int = proc(procs, 102, "WININET.dll", "InternetCheckConnectionW").toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(lpszUrl), dwFlags.toInt(), dwReserved.toInt())
+
+fun InternetCheckConnectionW(lpszUrl: CValuesRef<*>?, dwFlags: UInt, dwReserved: UInt): Int = memScoped { InternetCheckConnectionW(lpszUrl?.getPointer(this), dwFlags, dwReserved) }
+
+fun ResumeSuspendedDownload(hRequest: CPointer<*>?, dwResultCode: UInt): Int = proc(procs, 103, "WININET.dll", "ResumeSuspendedDownload").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(hRequest), dwResultCode.toInt())
+
+fun ResumeSuspendedDownload(hRequest: CValuesRef<*>?, dwResultCode: UInt): Int = memScoped { ResumeSuspendedDownload(hRequest?.getPointer(this), dwResultCode) }
+
+fun InternetErrorDlg(hWnd: CPointer<*>?, hRequest: CPointer<*>?, dwError: UInt, dwFlags: UInt, lppvData: CPointer<*>?): UInt = proc(procs, 104, "WININET.dll", "InternetErrorDlg").toCPointer<CFunction<(Long, Long, Int, Int, Long) -> Int>>()!!(address(hWnd), address(hRequest), dwError.toInt(), dwFlags.toInt(), address(lppvData)).toUInt()
+
+fun InternetErrorDlg(hWnd: CValuesRef<*>?, hRequest: CValuesRef<*>?, dwError: UInt, dwFlags: UInt, lppvData: CValuesRef<*>?): UInt = memScoped { InternetErrorDlg(hWnd?.getPointer(this), hRequest?.getPointer(this), dwError, dwFlags, lppvData?.getPointer(this)) }
+
+fun InternetConfirmZoneCrossingA(hWnd: CPointer<*>?, szUrlPrev: CPointer<*>?, szUrlNew: CPointer<*>?, bPost: Int): UInt = proc(procs, 105, "WININET.dll", "InternetConfirmZoneCrossingA").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(hWnd), address(szUrlPrev), address(szUrlNew), bPost).toUInt()
+
+fun InternetConfirmZoneCrossingA(hWnd: CValuesRef<*>?, szUrlPrev: CValuesRef<*>?, szUrlNew: CValuesRef<*>?, bPost: Int): UInt = memScoped { InternetConfirmZoneCrossingA(hWnd?.getPointer(this), szUrlPrev?.getPointer(this), szUrlNew?.getPointer(this), bPost) }
+
+fun InternetConfirmZoneCrossingW(hWnd: CPointer<*>?, szUrlPrev: CPointer<*>?, szUrlNew: CPointer<*>?, bPost: Int): UInt = proc(procs, 106, "WININET.dll", "InternetConfirmZoneCrossingW").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(hWnd), address(szUrlPrev), address(szUrlNew), bPost).toUInt()
+
+fun InternetConfirmZoneCrossingW(hWnd: CValuesRef<*>?, szUrlPrev: CValuesRef<*>?, szUrlNew: CValuesRef<*>?, bPost: Int): UInt = memScoped { InternetConfirmZoneCrossingW(hWnd?.getPointer(this), szUrlPrev?.getPointer(this), szUrlNew?.getPointer(this), bPost) }
+
+fun InternetConfirmZoneCrossing(hWnd: CPointer<*>?, szUrlPrev: CPointer<*>?, szUrlNew: CPointer<*>?, bPost: Int): UInt = proc(procs, 107, "WININET.dll", "InternetConfirmZoneCrossing").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(hWnd), address(szUrlPrev), address(szUrlNew), bPost).toUInt()
+
+fun InternetConfirmZoneCrossing(hWnd: CValuesRef<*>?, szUrlPrev: CValuesRef<*>?, szUrlNew: CValuesRef<*>?, bPost: Int): UInt = memScoped { InternetConfirmZoneCrossing(hWnd?.getPointer(this), szUrlPrev?.getPointer(this), szUrlNew?.getPointer(this), bPost) }
+
+fun CreateUrlCacheEntryA(lpszUrlName: CPointer<*>?, dwExpectedFileSize: UInt, lpszFileExtension: CPointer<*>?, lpszFileName: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 108, "WININET.dll", "CreateUrlCacheEntryA").toCPointer<CFunction<(Long, Int, Long, Long, Int) -> Int>>()!!(address(lpszUrlName), dwExpectedFileSize.toInt(), address(lpszFileExtension), address(lpszFileName), dwReserved.toInt())
+
+fun CreateUrlCacheEntryA(lpszUrlName: CValuesRef<*>?, dwExpectedFileSize: UInt, lpszFileExtension: CValuesRef<*>?, lpszFileName: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { CreateUrlCacheEntryA(lpszUrlName?.getPointer(this), dwExpectedFileSize, lpszFileExtension?.getPointer(this), lpszFileName?.getPointer(this), dwReserved) }
+
+fun CreateUrlCacheEntryW(lpszUrlName: CPointer<*>?, dwExpectedFileSize: UInt, lpszFileExtension: CPointer<*>?, lpszFileName: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 109, "WININET.dll", "CreateUrlCacheEntryW").toCPointer<CFunction<(Long, Int, Long, Long, Int) -> Int>>()!!(address(lpszUrlName), dwExpectedFileSize.toInt(), address(lpszFileExtension), address(lpszFileName), dwReserved.toInt())
+
+fun CreateUrlCacheEntryW(lpszUrlName: CValuesRef<*>?, dwExpectedFileSize: UInt, lpszFileExtension: CValuesRef<*>?, lpszFileName: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { CreateUrlCacheEntryW(lpszUrlName?.getPointer(this), dwExpectedFileSize, lpszFileExtension?.getPointer(this), lpszFileName?.getPointer(this), dwReserved) }
+
+fun CommitUrlCacheEntryA(lpszUrlName: CPointer<*>?, lpszLocalFileName: CPointer<*>?, ExpireTime: CValue<platform.windows.FILETIME>, LastModifiedTime: CValue<platform.windows.FILETIME>, CacheEntryType: UInt, lpHeaderInfo: CPointer<*>?, cchHeaderInfo: UInt, lpszFileExtension: CPointer<*>?, lpszOriginalUrl: CPointer<*>?): Int = memScoped { proc(procs, 110, "WININET.dll", "CommitUrlCacheEntryA").toCPointer<CFunction<(Long, Long, Long, Long, Int, Long, Int, Long, Long) -> Int>>()!!(address(lpszUrlName), address(lpszLocalFileName), byValue(ExpireTime.getPointer(this), sizeOf<platform.windows.FILETIME>()), byValue(LastModifiedTime.getPointer(this), sizeOf<platform.windows.FILETIME>()), CacheEntryType.toInt(), address(lpHeaderInfo), cchHeaderInfo.toInt(), address(lpszFileExtension), address(lpszOriginalUrl)) }
+
+fun CommitUrlCacheEntryA(lpszUrlName: CValuesRef<*>?, lpszLocalFileName: CValuesRef<*>?, ExpireTime: CValue<platform.windows.FILETIME>, LastModifiedTime: CValue<platform.windows.FILETIME>, CacheEntryType: UInt, lpHeaderInfo: CValuesRef<*>?, cchHeaderInfo: UInt, lpszFileExtension: CValuesRef<*>?, lpszOriginalUrl: CValuesRef<*>?): Int = memScoped { CommitUrlCacheEntryA(lpszUrlName?.getPointer(this), lpszLocalFileName?.getPointer(this), ExpireTime, LastModifiedTime, CacheEntryType, lpHeaderInfo?.getPointer(this), cchHeaderInfo, lpszFileExtension?.getPointer(this), lpszOriginalUrl?.getPointer(this)) }
+
+fun CommitUrlCacheEntryW(lpszUrlName: CPointer<*>?, lpszLocalFileName: CPointer<*>?, ExpireTime: CValue<platform.windows.FILETIME>, LastModifiedTime: CValue<platform.windows.FILETIME>, CacheEntryType: UInt, lpszHeaderInfo: CPointer<*>?, cchHeaderInfo: UInt, lpszFileExtension: CPointer<*>?, lpszOriginalUrl: CPointer<*>?): Int = memScoped { proc(procs, 111, "WININET.dll", "CommitUrlCacheEntryW").toCPointer<CFunction<(Long, Long, Long, Long, Int, Long, Int, Long, Long) -> Int>>()!!(address(lpszUrlName), address(lpszLocalFileName), byValue(ExpireTime.getPointer(this), sizeOf<platform.windows.FILETIME>()), byValue(LastModifiedTime.getPointer(this), sizeOf<platform.windows.FILETIME>()), CacheEntryType.toInt(), address(lpszHeaderInfo), cchHeaderInfo.toInt(), address(lpszFileExtension), address(lpszOriginalUrl)) }
+
+fun CommitUrlCacheEntryW(lpszUrlName: CValuesRef<*>?, lpszLocalFileName: CValuesRef<*>?, ExpireTime: CValue<platform.windows.FILETIME>, LastModifiedTime: CValue<platform.windows.FILETIME>, CacheEntryType: UInt, lpszHeaderInfo: CValuesRef<*>?, cchHeaderInfo: UInt, lpszFileExtension: CValuesRef<*>?, lpszOriginalUrl: CValuesRef<*>?): Int = memScoped { CommitUrlCacheEntryW(lpszUrlName?.getPointer(this), lpszLocalFileName?.getPointer(this), ExpireTime, LastModifiedTime, CacheEntryType, lpszHeaderInfo?.getPointer(this), cchHeaderInfo, lpszFileExtension?.getPointer(this), lpszOriginalUrl?.getPointer(this)) }
+
+fun RetrieveUrlCacheEntryFileA(lpszUrlName: CPointer<*>?, lpCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 112, "WININET.dll", "RetrieveUrlCacheEntryFileA").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(lpszUrlName), address(lpCacheEntryInfo), address(lpcbCacheEntryInfo), dwReserved.toInt())
+
+fun RetrieveUrlCacheEntryFileA(lpszUrlName: CValuesRef<*>?, lpCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { RetrieveUrlCacheEntryFileA(lpszUrlName?.getPointer(this), lpCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this), dwReserved) }
+
+fun RetrieveUrlCacheEntryFileW(lpszUrlName: CPointer<*>?, lpCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 113, "WININET.dll", "RetrieveUrlCacheEntryFileW").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(lpszUrlName), address(lpCacheEntryInfo), address(lpcbCacheEntryInfo), dwReserved.toInt())
+
+fun RetrieveUrlCacheEntryFileW(lpszUrlName: CValuesRef<*>?, lpCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { RetrieveUrlCacheEntryFileW(lpszUrlName?.getPointer(this), lpCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this), dwReserved) }
+
+fun UnlockUrlCacheEntryFileA(lpszUrlName: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 114, "WININET.dll", "UnlockUrlCacheEntryFileA").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(lpszUrlName), dwReserved.toInt())
+
+fun UnlockUrlCacheEntryFileA(lpszUrlName: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { UnlockUrlCacheEntryFileA(lpszUrlName?.getPointer(this), dwReserved) }
+
+fun UnlockUrlCacheEntryFileW(lpszUrlName: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 115, "WININET.dll", "UnlockUrlCacheEntryFileW").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(lpszUrlName), dwReserved.toInt())
+
+fun UnlockUrlCacheEntryFileW(lpszUrlName: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { UnlockUrlCacheEntryFileW(lpszUrlName?.getPointer(this), dwReserved) }
+
+fun UnlockUrlCacheEntryFile(lpszUrlName: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 116, "WININET.dll", "UnlockUrlCacheEntryFile").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(lpszUrlName), dwReserved.toInt())
+
+fun UnlockUrlCacheEntryFile(lpszUrlName: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { UnlockUrlCacheEntryFile(lpszUrlName?.getPointer(this), dwReserved) }
+
+fun RetrieveUrlCacheEntryStreamA(lpszUrlName: CPointer<*>?, lpCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?, fRandomRead: Int, dwReserved: UInt): COpaquePointer? = proc(procs, 117, "WININET.dll", "RetrieveUrlCacheEntryStreamA").toCPointer<CFunction<(Long, Long, Long, Int, Int) -> Long>>()!!(address(lpszUrlName), address(lpCacheEntryInfo), address(lpcbCacheEntryInfo), fRandomRead, dwReserved.toInt()).toCPointer<COpaque>()
+
+fun RetrieveUrlCacheEntryStreamA(lpszUrlName: CValuesRef<*>?, lpCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?, fRandomRead: Int, dwReserved: UInt): COpaquePointer? = memScoped { RetrieveUrlCacheEntryStreamA(lpszUrlName?.getPointer(this), lpCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this), fRandomRead, dwReserved) }
+
+fun RetrieveUrlCacheEntryStreamW(lpszUrlName: CPointer<*>?, lpCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?, fRandomRead: Int, dwReserved: UInt): COpaquePointer? = proc(procs, 118, "WININET.dll", "RetrieveUrlCacheEntryStreamW").toCPointer<CFunction<(Long, Long, Long, Int, Int) -> Long>>()!!(address(lpszUrlName), address(lpCacheEntryInfo), address(lpcbCacheEntryInfo), fRandomRead, dwReserved.toInt()).toCPointer<COpaque>()
+
+fun RetrieveUrlCacheEntryStreamW(lpszUrlName: CValuesRef<*>?, lpCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?, fRandomRead: Int, dwReserved: UInt): COpaquePointer? = memScoped { RetrieveUrlCacheEntryStreamW(lpszUrlName?.getPointer(this), lpCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this), fRandomRead, dwReserved) }
+
+fun ReadUrlCacheEntryStream(hUrlCacheStream: CPointer<*>?, dwLocation: UInt, lpBuffer: CPointer<*>?, lpdwLen: CPointer<*>?, Reserved: UInt): Int = proc(procs, 119, "WININET.dll", "ReadUrlCacheEntryStream").toCPointer<CFunction<(Long, Int, Long, Long, Int) -> Int>>()!!(address(hUrlCacheStream), dwLocation.toInt(), address(lpBuffer), address(lpdwLen), Reserved.toInt())
+
+fun ReadUrlCacheEntryStream(hUrlCacheStream: CValuesRef<*>?, dwLocation: UInt, lpBuffer: CValuesRef<*>?, lpdwLen: CValuesRef<*>?, Reserved: UInt): Int = memScoped { ReadUrlCacheEntryStream(hUrlCacheStream?.getPointer(this), dwLocation, lpBuffer?.getPointer(this), lpdwLen?.getPointer(this), Reserved) }
+
+fun ReadUrlCacheEntryStreamEx(hUrlCacheStream: CPointer<*>?, qwLocation: ULong, lpBuffer: CPointer<*>?, lpdwLen: CPointer<*>?): Int = proc(procs, 120, "WININET.dll", "ReadUrlCacheEntryStreamEx").toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(hUrlCacheStream), qwLocation.toLong(), address(lpBuffer), address(lpdwLen))
+
+fun ReadUrlCacheEntryStreamEx(hUrlCacheStream: CValuesRef<*>?, qwLocation: ULong, lpBuffer: CValuesRef<*>?, lpdwLen: CValuesRef<*>?): Int = memScoped { ReadUrlCacheEntryStreamEx(hUrlCacheStream?.getPointer(this), qwLocation, lpBuffer?.getPointer(this), lpdwLen?.getPointer(this)) }
+
+fun UnlockUrlCacheEntryStream(hUrlCacheStream: CPointer<*>?, Reserved: UInt): Int = proc(procs, 121, "WININET.dll", "UnlockUrlCacheEntryStream").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(hUrlCacheStream), Reserved.toInt())
+
+fun UnlockUrlCacheEntryStream(hUrlCacheStream: CValuesRef<*>?, Reserved: UInt): Int = memScoped { UnlockUrlCacheEntryStream(hUrlCacheStream?.getPointer(this), Reserved) }
+
+fun GetUrlCacheEntryInfoA(lpszUrlName: CPointer<*>?, lpCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?): Int = proc(procs, 122, "WININET.dll", "GetUrlCacheEntryInfoA").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpszUrlName), address(lpCacheEntryInfo), address(lpcbCacheEntryInfo))
+
+fun GetUrlCacheEntryInfoA(lpszUrlName: CValuesRef<*>?, lpCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?): Int = memScoped { GetUrlCacheEntryInfoA(lpszUrlName?.getPointer(this), lpCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this)) }
+
+fun GetUrlCacheEntryInfoW(lpszUrlName: CPointer<*>?, lpCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?): Int = proc(procs, 123, "WININET.dll", "GetUrlCacheEntryInfoW").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpszUrlName), address(lpCacheEntryInfo), address(lpcbCacheEntryInfo))
+
+fun GetUrlCacheEntryInfoW(lpszUrlName: CValuesRef<*>?, lpCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?): Int = memScoped { GetUrlCacheEntryInfoW(lpszUrlName?.getPointer(this), lpCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this)) }
+
+fun FindFirstUrlCacheGroup(dwFlags: UInt, dwFilter: UInt, lpSearchCondition: CPointer<*>?, dwSearchCondition: UInt, lpGroupId: CPointer<*>?, lpReserved: CPointer<*>?): COpaquePointer? = proc(procs, 124, "WININET.dll", "FindFirstUrlCacheGroup").toCPointer<CFunction<(Int, Int, Long, Int, Long, Long) -> Long>>()!!(dwFlags.toInt(), dwFilter.toInt(), address(lpSearchCondition), dwSearchCondition.toInt(), address(lpGroupId), address(lpReserved)).toCPointer<COpaque>()
+
+fun FindFirstUrlCacheGroup(dwFlags: UInt, dwFilter: UInt, lpSearchCondition: CValuesRef<*>?, dwSearchCondition: UInt, lpGroupId: CValuesRef<*>?, lpReserved: CValuesRef<*>?): COpaquePointer? = memScoped { FindFirstUrlCacheGroup(dwFlags, dwFilter, lpSearchCondition?.getPointer(this), dwSearchCondition, lpGroupId?.getPointer(this), lpReserved?.getPointer(this)) }
+
+fun FindNextUrlCacheGroup(hFind: CPointer<*>?, lpGroupId: CPointer<*>?, lpReserved: CPointer<*>?): Int = proc(procs, 125, "WININET.dll", "FindNextUrlCacheGroup").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hFind), address(lpGroupId), address(lpReserved))
+
+fun FindNextUrlCacheGroup(hFind: CValuesRef<*>?, lpGroupId: CValuesRef<*>?, lpReserved: CValuesRef<*>?): Int = memScoped { FindNextUrlCacheGroup(hFind?.getPointer(this), lpGroupId?.getPointer(this), lpReserved?.getPointer(this)) }
+
+fun GetUrlCacheGroupAttributeA(gid: Long, dwFlags: UInt, dwAttributes: UInt, lpGroupInfo: CPointer<*>?, lpcbGroupInfo: CPointer<*>?, lpReserved: CPointer<*>?): Int = proc(procs, 126, "WININET.dll", "GetUrlCacheGroupAttributeA").toCPointer<CFunction<(Long, Int, Int, Long, Long, Long) -> Int>>()!!(gid, dwFlags.toInt(), dwAttributes.toInt(), address(lpGroupInfo), address(lpcbGroupInfo), address(lpReserved))
+
+fun GetUrlCacheGroupAttributeA(gid: Long, dwFlags: UInt, dwAttributes: UInt, lpGroupInfo: CValuesRef<*>?, lpcbGroupInfo: CValuesRef<*>?, lpReserved: CValuesRef<*>?): Int = memScoped { GetUrlCacheGroupAttributeA(gid, dwFlags, dwAttributes, lpGroupInfo?.getPointer(this), lpcbGroupInfo?.getPointer(this), lpReserved?.getPointer(this)) }
+
+fun GetUrlCacheGroupAttributeW(gid: Long, dwFlags: UInt, dwAttributes: UInt, lpGroupInfo: CPointer<*>?, lpcbGroupInfo: CPointer<*>?, lpReserved: CPointer<*>?): Int = proc(procs, 127, "WININET.dll", "GetUrlCacheGroupAttributeW").toCPointer<CFunction<(Long, Int, Int, Long, Long, Long) -> Int>>()!!(gid, dwFlags.toInt(), dwAttributes.toInt(), address(lpGroupInfo), address(lpcbGroupInfo), address(lpReserved))
+
+fun GetUrlCacheGroupAttributeW(gid: Long, dwFlags: UInt, dwAttributes: UInt, lpGroupInfo: CValuesRef<*>?, lpcbGroupInfo: CValuesRef<*>?, lpReserved: CValuesRef<*>?): Int = memScoped { GetUrlCacheGroupAttributeW(gid, dwFlags, dwAttributes, lpGroupInfo?.getPointer(this), lpcbGroupInfo?.getPointer(this), lpReserved?.getPointer(this)) }
+
+fun SetUrlCacheGroupAttributeA(gid: Long, dwFlags: UInt, dwAttributes: UInt, lpGroupInfo: CPointer<*>?, lpReserved: CPointer<*>?): Int = proc(procs, 128, "WININET.dll", "SetUrlCacheGroupAttributeA").toCPointer<CFunction<(Long, Int, Int, Long, Long) -> Int>>()!!(gid, dwFlags.toInt(), dwAttributes.toInt(), address(lpGroupInfo), address(lpReserved))
+
+fun SetUrlCacheGroupAttributeA(gid: Long, dwFlags: UInt, dwAttributes: UInt, lpGroupInfo: CValuesRef<*>?, lpReserved: CValuesRef<*>?): Int = memScoped { SetUrlCacheGroupAttributeA(gid, dwFlags, dwAttributes, lpGroupInfo?.getPointer(this), lpReserved?.getPointer(this)) }
+
+fun SetUrlCacheGroupAttributeW(gid: Long, dwFlags: UInt, dwAttributes: UInt, lpGroupInfo: CPointer<*>?, lpReserved: CPointer<*>?): Int = proc(procs, 129, "WININET.dll", "SetUrlCacheGroupAttributeW").toCPointer<CFunction<(Long, Int, Int, Long, Long) -> Int>>()!!(gid, dwFlags.toInt(), dwAttributes.toInt(), address(lpGroupInfo), address(lpReserved))
+
+fun SetUrlCacheGroupAttributeW(gid: Long, dwFlags: UInt, dwAttributes: UInt, lpGroupInfo: CValuesRef<*>?, lpReserved: CValuesRef<*>?): Int = memScoped { SetUrlCacheGroupAttributeW(gid, dwFlags, dwAttributes, lpGroupInfo?.getPointer(this), lpReserved?.getPointer(this)) }
+
+fun GetUrlCacheEntryInfoExA(lpszUrl: CPointer<*>?, lpCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?, lpszRedirectUrl: CPointer<*>?, lpcbRedirectUrl: CPointer<*>?, lpReserved: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 130, "WININET.dll", "GetUrlCacheEntryInfoExA").toCPointer<CFunction<(Long, Long, Long, Long, Long, Long, Int) -> Int>>()!!(address(lpszUrl), address(lpCacheEntryInfo), address(lpcbCacheEntryInfo), address(lpszRedirectUrl), address(lpcbRedirectUrl), address(lpReserved), dwFlags.toInt())
+
+fun GetUrlCacheEntryInfoExA(lpszUrl: CValuesRef<*>?, lpCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?, lpszRedirectUrl: CValuesRef<*>?, lpcbRedirectUrl: CValuesRef<*>?, lpReserved: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { GetUrlCacheEntryInfoExA(lpszUrl?.getPointer(this), lpCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this), lpszRedirectUrl?.getPointer(this), lpcbRedirectUrl?.getPointer(this), lpReserved?.getPointer(this), dwFlags) }
+
+fun GetUrlCacheEntryInfoExW(lpszUrl: CPointer<*>?, lpCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?, lpszRedirectUrl: CPointer<*>?, lpcbRedirectUrl: CPointer<*>?, lpReserved: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 131, "WININET.dll", "GetUrlCacheEntryInfoExW").toCPointer<CFunction<(Long, Long, Long, Long, Long, Long, Int) -> Int>>()!!(address(lpszUrl), address(lpCacheEntryInfo), address(lpcbCacheEntryInfo), address(lpszRedirectUrl), address(lpcbRedirectUrl), address(lpReserved), dwFlags.toInt())
+
+fun GetUrlCacheEntryInfoExW(lpszUrl: CValuesRef<*>?, lpCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?, lpszRedirectUrl: CValuesRef<*>?, lpcbRedirectUrl: CValuesRef<*>?, lpReserved: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { GetUrlCacheEntryInfoExW(lpszUrl?.getPointer(this), lpCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this), lpszRedirectUrl?.getPointer(this), lpcbRedirectUrl?.getPointer(this), lpReserved?.getPointer(this), dwFlags) }
+
+fun SetUrlCacheEntryInfoA(lpszUrlName: CPointer<*>?, lpCacheEntryInfo: CPointer<*>?, dwFieldControl: UInt): Int = proc(procs, 132, "WININET.dll", "SetUrlCacheEntryInfoA").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpszUrlName), address(lpCacheEntryInfo), dwFieldControl.toInt())
+
+fun SetUrlCacheEntryInfoA(lpszUrlName: CValuesRef<*>?, lpCacheEntryInfo: CValuesRef<*>?, dwFieldControl: UInt): Int = memScoped { SetUrlCacheEntryInfoA(lpszUrlName?.getPointer(this), lpCacheEntryInfo?.getPointer(this), dwFieldControl) }
+
+fun SetUrlCacheEntryInfoW(lpszUrlName: CPointer<*>?, lpCacheEntryInfo: CPointer<*>?, dwFieldControl: UInt): Int = proc(procs, 133, "WININET.dll", "SetUrlCacheEntryInfoW").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpszUrlName), address(lpCacheEntryInfo), dwFieldControl.toInt())
+
+fun SetUrlCacheEntryInfoW(lpszUrlName: CValuesRef<*>?, lpCacheEntryInfo: CValuesRef<*>?, dwFieldControl: UInt): Int = memScoped { SetUrlCacheEntryInfoW(lpszUrlName?.getPointer(this), lpCacheEntryInfo?.getPointer(this), dwFieldControl) }
+
+fun CreateUrlCacheGroup(dwFlags: UInt, lpReserved: CPointer<*>?): Long = proc(procs, 134, "WININET.dll", "CreateUrlCacheGroup").toCPointer<CFunction<(Int, Long) -> Long>>()!!(dwFlags.toInt(), address(lpReserved))
+
+fun CreateUrlCacheGroup(dwFlags: UInt, lpReserved: CValuesRef<*>?): Long = memScoped { CreateUrlCacheGroup(dwFlags, lpReserved?.getPointer(this)) }
+
+fun DeleteUrlCacheGroup(GroupId: Long, dwFlags: UInt, lpReserved: CPointer<*>?): Int = proc(procs, 135, "WININET.dll", "DeleteUrlCacheGroup").toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(GroupId, dwFlags.toInt(), address(lpReserved))
+
+fun DeleteUrlCacheGroup(GroupId: Long, dwFlags: UInt, lpReserved: CValuesRef<*>?): Int = memScoped { DeleteUrlCacheGroup(GroupId, dwFlags, lpReserved?.getPointer(this)) }
+
+fun SetUrlCacheEntryGroupA(lpszUrlName: CPointer<*>?, dwFlags: UInt, GroupId: Long, pbGroupAttributes: CPointer<*>?, cbGroupAttributes: UInt, lpReserved: CPointer<*>?): Int = proc(procs, 136, "WININET.dll", "SetUrlCacheEntryGroupA").toCPointer<CFunction<(Long, Int, Long, Long, Int, Long) -> Int>>()!!(address(lpszUrlName), dwFlags.toInt(), GroupId, address(pbGroupAttributes), cbGroupAttributes.toInt(), address(lpReserved))
+
+fun SetUrlCacheEntryGroupA(lpszUrlName: CValuesRef<*>?, dwFlags: UInt, GroupId: Long, pbGroupAttributes: CValuesRef<*>?, cbGroupAttributes: UInt, lpReserved: CValuesRef<*>?): Int = memScoped { SetUrlCacheEntryGroupA(lpszUrlName?.getPointer(this), dwFlags, GroupId, pbGroupAttributes?.getPointer(this), cbGroupAttributes, lpReserved?.getPointer(this)) }
+
+fun SetUrlCacheEntryGroupW(lpszUrlName: CPointer<*>?, dwFlags: UInt, GroupId: Long, pbGroupAttributes: CPointer<*>?, cbGroupAttributes: UInt, lpReserved: CPointer<*>?): Int = proc(procs, 137, "WININET.dll", "SetUrlCacheEntryGroupW").toCPointer<CFunction<(Long, Int, Long, Long, Int, Long) -> Int>>()!!(address(lpszUrlName), dwFlags.toInt(), GroupId, address(pbGroupAttributes), cbGroupAttributes.toInt(), address(lpReserved))
+
+fun SetUrlCacheEntryGroupW(lpszUrlName: CValuesRef<*>?, dwFlags: UInt, GroupId: Long, pbGroupAttributes: CValuesRef<*>?, cbGroupAttributes: UInt, lpReserved: CValuesRef<*>?): Int = memScoped { SetUrlCacheEntryGroupW(lpszUrlName?.getPointer(this), dwFlags, GroupId, pbGroupAttributes?.getPointer(this), cbGroupAttributes, lpReserved?.getPointer(this)) }
+
+fun SetUrlCacheEntryGroup(lpszUrlName: CPointer<*>?, dwFlags: UInt, GroupId: Long, pbGroupAttributes: CPointer<*>?, cbGroupAttributes: UInt, lpReserved: CPointer<*>?): Int = proc(procs, 138, "WININET.dll", "SetUrlCacheEntryGroup").toCPointer<CFunction<(Long, Int, Long, Long, Int, Long) -> Int>>()!!(address(lpszUrlName), dwFlags.toInt(), GroupId, address(pbGroupAttributes), cbGroupAttributes.toInt(), address(lpReserved))
+
+fun SetUrlCacheEntryGroup(lpszUrlName: CValuesRef<*>?, dwFlags: UInt, GroupId: Long, pbGroupAttributes: CValuesRef<*>?, cbGroupAttributes: UInt, lpReserved: CValuesRef<*>?): Int = memScoped { SetUrlCacheEntryGroup(lpszUrlName?.getPointer(this), dwFlags, GroupId, pbGroupAttributes?.getPointer(this), cbGroupAttributes, lpReserved?.getPointer(this)) }
+
+fun FindFirstUrlCacheEntryExA(lpszUrlSearchPattern: CPointer<*>?, dwFlags: UInt, dwFilter: UInt, GroupId: Long, lpFirstCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?, lpGroupAttributes: CPointer<*>?, lpcbGroupAttributes: CPointer<*>?, lpReserved: CPointer<*>?): COpaquePointer? = proc(procs, 139, "WININET.dll", "FindFirstUrlCacheEntryExA").toCPointer<CFunction<(Long, Int, Int, Long, Long, Long, Long, Long, Long) -> Long>>()!!(address(lpszUrlSearchPattern), dwFlags.toInt(), dwFilter.toInt(), GroupId, address(lpFirstCacheEntryInfo), address(lpcbCacheEntryInfo), address(lpGroupAttributes), address(lpcbGroupAttributes), address(lpReserved)).toCPointer<COpaque>()
+
+fun FindFirstUrlCacheEntryExA(lpszUrlSearchPattern: CValuesRef<*>?, dwFlags: UInt, dwFilter: UInt, GroupId: Long, lpFirstCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?, lpGroupAttributes: CValuesRef<*>?, lpcbGroupAttributes: CValuesRef<*>?, lpReserved: CValuesRef<*>?): COpaquePointer? = memScoped { FindFirstUrlCacheEntryExA(lpszUrlSearchPattern?.getPointer(this), dwFlags, dwFilter, GroupId, lpFirstCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this), lpGroupAttributes?.getPointer(this), lpcbGroupAttributes?.getPointer(this), lpReserved?.getPointer(this)) }
+
+fun FindFirstUrlCacheEntryExW(lpszUrlSearchPattern: CPointer<*>?, dwFlags: UInt, dwFilter: UInt, GroupId: Long, lpFirstCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?, lpGroupAttributes: CPointer<*>?, lpcbGroupAttributes: CPointer<*>?, lpReserved: CPointer<*>?): COpaquePointer? = proc(procs, 140, "WININET.dll", "FindFirstUrlCacheEntryExW").toCPointer<CFunction<(Long, Int, Int, Long, Long, Long, Long, Long, Long) -> Long>>()!!(address(lpszUrlSearchPattern), dwFlags.toInt(), dwFilter.toInt(), GroupId, address(lpFirstCacheEntryInfo), address(lpcbCacheEntryInfo), address(lpGroupAttributes), address(lpcbGroupAttributes), address(lpReserved)).toCPointer<COpaque>()
+
+fun FindFirstUrlCacheEntryExW(lpszUrlSearchPattern: CValuesRef<*>?, dwFlags: UInt, dwFilter: UInt, GroupId: Long, lpFirstCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?, lpGroupAttributes: CValuesRef<*>?, lpcbGroupAttributes: CValuesRef<*>?, lpReserved: CValuesRef<*>?): COpaquePointer? = memScoped { FindFirstUrlCacheEntryExW(lpszUrlSearchPattern?.getPointer(this), dwFlags, dwFilter, GroupId, lpFirstCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this), lpGroupAttributes?.getPointer(this), lpcbGroupAttributes?.getPointer(this), lpReserved?.getPointer(this)) }
+
+fun FindNextUrlCacheEntryExA(hEnumHandle: CPointer<*>?, lpNextCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?, lpGroupAttributes: CPointer<*>?, lpcbGroupAttributes: CPointer<*>?, lpReserved: CPointer<*>?): Int = proc(procs, 141, "WININET.dll", "FindNextUrlCacheEntryExA").toCPointer<CFunction<(Long, Long, Long, Long, Long, Long) -> Int>>()!!(address(hEnumHandle), address(lpNextCacheEntryInfo), address(lpcbCacheEntryInfo), address(lpGroupAttributes), address(lpcbGroupAttributes), address(lpReserved))
+
+fun FindNextUrlCacheEntryExA(hEnumHandle: CValuesRef<*>?, lpNextCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?, lpGroupAttributes: CValuesRef<*>?, lpcbGroupAttributes: CValuesRef<*>?, lpReserved: CValuesRef<*>?): Int = memScoped { FindNextUrlCacheEntryExA(hEnumHandle?.getPointer(this), lpNextCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this), lpGroupAttributes?.getPointer(this), lpcbGroupAttributes?.getPointer(this), lpReserved?.getPointer(this)) }
+
+fun FindNextUrlCacheEntryExW(hEnumHandle: CPointer<*>?, lpNextCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?, lpGroupAttributes: CPointer<*>?, lpcbGroupAttributes: CPointer<*>?, lpReserved: CPointer<*>?): Int = proc(procs, 142, "WININET.dll", "FindNextUrlCacheEntryExW").toCPointer<CFunction<(Long, Long, Long, Long, Long, Long) -> Int>>()!!(address(hEnumHandle), address(lpNextCacheEntryInfo), address(lpcbCacheEntryInfo), address(lpGroupAttributes), address(lpcbGroupAttributes), address(lpReserved))
+
+fun FindNextUrlCacheEntryExW(hEnumHandle: CValuesRef<*>?, lpNextCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?, lpGroupAttributes: CValuesRef<*>?, lpcbGroupAttributes: CValuesRef<*>?, lpReserved: CValuesRef<*>?): Int = memScoped { FindNextUrlCacheEntryExW(hEnumHandle?.getPointer(this), lpNextCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this), lpGroupAttributes?.getPointer(this), lpcbGroupAttributes?.getPointer(this), lpReserved?.getPointer(this)) }
+
+fun FindFirstUrlCacheEntryA(lpszUrlSearchPattern: CPointer<*>?, lpFirstCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?): COpaquePointer? = proc(procs, 143, "WININET.dll", "FindFirstUrlCacheEntryA").toCPointer<CFunction<(Long, Long, Long) -> Long>>()!!(address(lpszUrlSearchPattern), address(lpFirstCacheEntryInfo), address(lpcbCacheEntryInfo)).toCPointer<COpaque>()
+
+fun FindFirstUrlCacheEntryA(lpszUrlSearchPattern: CValuesRef<*>?, lpFirstCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?): COpaquePointer? = memScoped { FindFirstUrlCacheEntryA(lpszUrlSearchPattern?.getPointer(this), lpFirstCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this)) }
+
+fun FindFirstUrlCacheEntryW(lpszUrlSearchPattern: CPointer<*>?, lpFirstCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?): COpaquePointer? = proc(procs, 144, "WININET.dll", "FindFirstUrlCacheEntryW").toCPointer<CFunction<(Long, Long, Long) -> Long>>()!!(address(lpszUrlSearchPattern), address(lpFirstCacheEntryInfo), address(lpcbCacheEntryInfo)).toCPointer<COpaque>()
+
+fun FindFirstUrlCacheEntryW(lpszUrlSearchPattern: CValuesRef<*>?, lpFirstCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?): COpaquePointer? = memScoped { FindFirstUrlCacheEntryW(lpszUrlSearchPattern?.getPointer(this), lpFirstCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this)) }
+
+fun FindNextUrlCacheEntryA(hEnumHandle: CPointer<*>?, lpNextCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?): Int = proc(procs, 145, "WININET.dll", "FindNextUrlCacheEntryA").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hEnumHandle), address(lpNextCacheEntryInfo), address(lpcbCacheEntryInfo))
+
+fun FindNextUrlCacheEntryA(hEnumHandle: CValuesRef<*>?, lpNextCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?): Int = memScoped { FindNextUrlCacheEntryA(hEnumHandle?.getPointer(this), lpNextCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this)) }
+
+fun FindNextUrlCacheEntryW(hEnumHandle: CPointer<*>?, lpNextCacheEntryInfo: CPointer<*>?, lpcbCacheEntryInfo: CPointer<*>?): Int = proc(procs, 146, "WININET.dll", "FindNextUrlCacheEntryW").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hEnumHandle), address(lpNextCacheEntryInfo), address(lpcbCacheEntryInfo))
+
+fun FindNextUrlCacheEntryW(hEnumHandle: CValuesRef<*>?, lpNextCacheEntryInfo: CValuesRef<*>?, lpcbCacheEntryInfo: CValuesRef<*>?): Int = memScoped { FindNextUrlCacheEntryW(hEnumHandle?.getPointer(this), lpNextCacheEntryInfo?.getPointer(this), lpcbCacheEntryInfo?.getPointer(this)) }
+
+fun FindCloseUrlCache(hEnumHandle: CPointer<*>?): Int = proc(procs, 147, "WININET.dll", "FindCloseUrlCache").toCPointer<CFunction<(Long) -> Int>>()!!(address(hEnumHandle))
+
+fun FindCloseUrlCache(hEnumHandle: CValuesRef<*>?): Int = memScoped { FindCloseUrlCache(hEnumHandle?.getPointer(this)) }
+
+fun DeleteUrlCacheEntryA(lpszUrlName: CPointer<*>?): Int = proc(procs, 148, "WININET.dll", "DeleteUrlCacheEntryA").toCPointer<CFunction<(Long) -> Int>>()!!(address(lpszUrlName))
+
+fun DeleteUrlCacheEntryA(lpszUrlName: CValuesRef<*>?): Int = memScoped { DeleteUrlCacheEntryA(lpszUrlName?.getPointer(this)) }
+
+fun DeleteUrlCacheEntryW(lpszUrlName: CPointer<*>?): Int = proc(procs, 149, "WININET.dll", "DeleteUrlCacheEntryW").toCPointer<CFunction<(Long) -> Int>>()!!(address(lpszUrlName))
+
+fun DeleteUrlCacheEntryW(lpszUrlName: CValuesRef<*>?): Int = memScoped { DeleteUrlCacheEntryW(lpszUrlName?.getPointer(this)) }
+
+fun DeleteUrlCacheEntry(lpszUrlName: CPointer<*>?): Int = proc(procs, 150, "WININET.dll", "DeleteUrlCacheEntry").toCPointer<CFunction<(Long) -> Int>>()!!(address(lpszUrlName))
+
+fun DeleteUrlCacheEntry(lpszUrlName: CValuesRef<*>?): Int = memScoped { DeleteUrlCacheEntry(lpszUrlName?.getPointer(this)) }
+
+fun InternetDialA(hwndParent: CPointer<*>?, lpszConnectoid: CPointer<*>?, dwFlags: UInt, lpdwConnection: CPointer<*>?, dwReserved: UInt): UInt = proc(procs, 151, "WININET.dll", "InternetDialA").toCPointer<CFunction<(Long, Long, Int, Long, Int) -> Int>>()!!(address(hwndParent), address(lpszConnectoid), dwFlags.toInt(), address(lpdwConnection), dwReserved.toInt()).toUInt()
+
+fun InternetDialA(hwndParent: CValuesRef<*>?, lpszConnectoid: CValuesRef<*>?, dwFlags: UInt, lpdwConnection: CValuesRef<*>?, dwReserved: UInt): UInt = memScoped { InternetDialA(hwndParent?.getPointer(this), lpszConnectoid?.getPointer(this), dwFlags, lpdwConnection?.getPointer(this), dwReserved) }
+
+fun InternetDialW(hwndParent: CPointer<*>?, lpszConnectoid: CPointer<*>?, dwFlags: UInt, lpdwConnection: CPointer<*>?, dwReserved: UInt): UInt = proc(procs, 152, "WININET.dll", "InternetDialW").toCPointer<CFunction<(Long, Long, Int, Long, Int) -> Int>>()!!(address(hwndParent), address(lpszConnectoid), dwFlags.toInt(), address(lpdwConnection), dwReserved.toInt()).toUInt()
+
+fun InternetDialW(hwndParent: CValuesRef<*>?, lpszConnectoid: CValuesRef<*>?, dwFlags: UInt, lpdwConnection: CValuesRef<*>?, dwReserved: UInt): UInt = memScoped { InternetDialW(hwndParent?.getPointer(this), lpszConnectoid?.getPointer(this), dwFlags, lpdwConnection?.getPointer(this), dwReserved) }
+
+fun InternetDial(hwndParent: CPointer<*>?, lpszConnectoid: CPointer<*>?, dwFlags: UInt, lpdwConnection: CPointer<*>?, dwReserved: UInt): UInt = proc(procs, 153, "WININET.dll", "InternetDial").toCPointer<CFunction<(Long, Long, Int, Long, Int) -> Int>>()!!(address(hwndParent), address(lpszConnectoid), dwFlags.toInt(), address(lpdwConnection), dwReserved.toInt()).toUInt()
+
+fun InternetDial(hwndParent: CValuesRef<*>?, lpszConnectoid: CValuesRef<*>?, dwFlags: UInt, lpdwConnection: CValuesRef<*>?, dwReserved: UInt): UInt = memScoped { InternetDial(hwndParent?.getPointer(this), lpszConnectoid?.getPointer(this), dwFlags, lpdwConnection?.getPointer(this), dwReserved) }
+
+fun InternetHangUp(dwConnection: ULong, dwReserved: UInt): UInt = proc(procs, 154, "WININET.dll", "InternetHangUp").toCPointer<CFunction<(Long, Int) -> Int>>()!!(dwConnection.toLong(), dwReserved.toInt()).toUInt()
+
+fun InternetGoOnlineA(lpszURL: CPointer<*>?, hwndParent: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 155, "WININET.dll", "InternetGoOnlineA").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpszURL), address(hwndParent), dwFlags.toInt())
+
+fun InternetGoOnlineA(lpszURL: CValuesRef<*>?, hwndParent: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { InternetGoOnlineA(lpszURL?.getPointer(this), hwndParent?.getPointer(this), dwFlags) }
+
+fun InternetGoOnlineW(lpszURL: CPointer<*>?, hwndParent: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 156, "WININET.dll", "InternetGoOnlineW").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpszURL), address(hwndParent), dwFlags.toInt())
+
+fun InternetGoOnlineW(lpszURL: CValuesRef<*>?, hwndParent: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { InternetGoOnlineW(lpszURL?.getPointer(this), hwndParent?.getPointer(this), dwFlags) }
+
+fun InternetGoOnline(lpszURL: CPointer<*>?, hwndParent: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 157, "WININET.dll", "InternetGoOnline").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpszURL), address(hwndParent), dwFlags.toInt())
+
+fun InternetGoOnline(lpszURL: CValuesRef<*>?, hwndParent: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { InternetGoOnline(lpszURL?.getPointer(this), hwndParent?.getPointer(this), dwFlags) }
+
+fun InternetAutodial(dwFlags: UInt, hwndParent: CPointer<*>?): Int = proc(procs, 158, "WININET.dll", "InternetAutodial").toCPointer<CFunction<(Int, Long) -> Int>>()!!(dwFlags.toInt(), address(hwndParent))
+
+fun InternetAutodial(dwFlags: UInt, hwndParent: CValuesRef<*>?): Int = memScoped { InternetAutodial(dwFlags, hwndParent?.getPointer(this)) }
+
+fun InternetAutodialHangup(dwReserved: UInt): Int = proc(procs, 159, "WININET.dll", "InternetAutodialHangup").toCPointer<CFunction<(Int) -> Int>>()!!(dwReserved.toInt())
+
+fun InternetGetConnectedState(lpdwFlags: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 160, "WININET.dll", "InternetGetConnectedState").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(lpdwFlags), dwReserved.toInt())
+
+fun InternetGetConnectedState(lpdwFlags: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { InternetGetConnectedState(lpdwFlags?.getPointer(this), dwReserved) }
+
+fun InternetGetConnectedStateExA(lpdwFlags: CPointer<*>?, lpszConnectionName: CPointer<*>?, cchNameLen: UInt, dwReserved: UInt): Int = proc(procs, 161, "WININET.dll", "InternetGetConnectedStateExA").toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(lpdwFlags), address(lpszConnectionName), cchNameLen.toInt(), dwReserved.toInt())
+
+fun InternetGetConnectedStateExA(lpdwFlags: CValuesRef<*>?, lpszConnectionName: CValuesRef<*>?, cchNameLen: UInt, dwReserved: UInt): Int = memScoped { InternetGetConnectedStateExA(lpdwFlags?.getPointer(this), lpszConnectionName?.getPointer(this), cchNameLen, dwReserved) }
+
+fun InternetGetConnectedStateExW(lpdwFlags: CPointer<*>?, lpszConnectionName: CPointer<*>?, cchNameLen: UInt, dwReserved: UInt): Int = proc(procs, 162, "WININET.dll", "InternetGetConnectedStateExW").toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(lpdwFlags), address(lpszConnectionName), cchNameLen.toInt(), dwReserved.toInt())
+
+fun InternetGetConnectedStateExW(lpdwFlags: CValuesRef<*>?, lpszConnectionName: CValuesRef<*>?, cchNameLen: UInt, dwReserved: UInt): Int = memScoped { InternetGetConnectedStateExW(lpdwFlags?.getPointer(this), lpszConnectionName?.getPointer(this), cchNameLen, dwReserved) }
+
+fun DeleteWpadCacheForNetworks(param0: Int): Int = proc(procs, 163, "WININET.dll", "DeleteWpadCacheForNetworks").toCPointer<CFunction<(Int) -> Int>>()!!(param0)
+
+fun InternetInitializeAutoProxyDll(dwReserved: UInt): Int = proc(procs, 164, "WININET.dll", "InternetInitializeAutoProxyDll").toCPointer<CFunction<(Int) -> Int>>()!!(dwReserved.toInt())
+
+fun DetectAutoProxyUrl(pszAutoProxyUrl: CPointer<*>?, cchAutoProxyUrl: UInt, dwDetectFlags: UInt): Int = proc(procs, 165, "WININET.dll", "DetectAutoProxyUrl").toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(pszAutoProxyUrl), cchAutoProxyUrl.toInt(), dwDetectFlags.toInt())
+
+fun DetectAutoProxyUrl(pszAutoProxyUrl: CValuesRef<*>?, cchAutoProxyUrl: UInt, dwDetectFlags: UInt): Int = memScoped { DetectAutoProxyUrl(pszAutoProxyUrl?.getPointer(this), cchAutoProxyUrl, dwDetectFlags) }
+
+fun CreateMD5SSOHash(pszChallengeInfo: CPointer<*>?, pwszRealm: CPointer<*>?, pwszTarget: CPointer<*>?, pbHexHash: CPointer<*>?): Int = proc(procs, 166, "WININET.dll", "CreateMD5SSOHash").toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(pszChallengeInfo), address(pwszRealm), address(pwszTarget), address(pbHexHash))
+
+fun CreateMD5SSOHash(pszChallengeInfo: CValuesRef<*>?, pwszRealm: CValuesRef<*>?, pwszTarget: CValuesRef<*>?, pbHexHash: CValuesRef<*>?): Int = memScoped { CreateMD5SSOHash(pszChallengeInfo?.getPointer(this), pwszRealm?.getPointer(this), pwszTarget?.getPointer(this), pbHexHash?.getPointer(this)) }
+
+fun InternetGetConnectedStateEx(lpdwFlags: CPointer<*>?, lpszConnectionName: CPointer<*>?, dwNameLen: UInt, dwReserved: UInt): Int = proc(procs, 167, "WININET.dll", "InternetGetConnectedStateEx").toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(lpdwFlags), address(lpszConnectionName), dwNameLen.toInt(), dwReserved.toInt())
+
+fun InternetGetConnectedStateEx(lpdwFlags: CValuesRef<*>?, lpszConnectionName: CValuesRef<*>?, dwNameLen: UInt, dwReserved: UInt): Int = memScoped { InternetGetConnectedStateEx(lpdwFlags?.getPointer(this), lpszConnectionName?.getPointer(this), dwNameLen, dwReserved) }
+
+fun InternetSetDialStateA(lpszConnectoid: CPointer<*>?, dwState: UInt, dwReserved: UInt): Int = proc(procs, 168, "WININET.dll", "InternetSetDialStateA").toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(lpszConnectoid), dwState.toInt(), dwReserved.toInt())
+
+fun InternetSetDialStateA(lpszConnectoid: CValuesRef<*>?, dwState: UInt, dwReserved: UInt): Int = memScoped { InternetSetDialStateA(lpszConnectoid?.getPointer(this), dwState, dwReserved) }
+
+fun InternetSetDialStateW(lpszConnectoid: CPointer<*>?, dwState: UInt, dwReserved: UInt): Int = proc(procs, 169, "WININET.dll", "InternetSetDialStateW").toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(lpszConnectoid), dwState.toInt(), dwReserved.toInt())
+
+fun InternetSetDialStateW(lpszConnectoid: CValuesRef<*>?, dwState: UInt, dwReserved: UInt): Int = memScoped { InternetSetDialStateW(lpszConnectoid?.getPointer(this), dwState, dwReserved) }
+
+fun InternetSetDialState(lpszConnectoid: CPointer<*>?, dwState: UInt, dwReserved: UInt): Int = proc(procs, 170, "WININET.dll", "InternetSetDialState").toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(lpszConnectoid), dwState.toInt(), dwReserved.toInt())
+
+fun InternetSetDialState(lpszConnectoid: CValuesRef<*>?, dwState: UInt, dwReserved: UInt): Int = memScoped { InternetSetDialState(lpszConnectoid?.getPointer(this), dwState, dwReserved) }
+
+fun InternetSetPerSiteCookieDecisionA(pchHostName: CPointer<*>?, dwDecision: UInt): Int = proc(procs, 171, "WININET.dll", "InternetSetPerSiteCookieDecisionA").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(pchHostName), dwDecision.toInt())
+
+fun InternetSetPerSiteCookieDecisionA(pchHostName: CValuesRef<*>?, dwDecision: UInt): Int = memScoped { InternetSetPerSiteCookieDecisionA(pchHostName?.getPointer(this), dwDecision) }
+
+fun InternetSetPerSiteCookieDecisionW(pchHostName: CPointer<*>?, dwDecision: UInt): Int = proc(procs, 172, "WININET.dll", "InternetSetPerSiteCookieDecisionW").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(pchHostName), dwDecision.toInt())
+
+fun InternetSetPerSiteCookieDecisionW(pchHostName: CValuesRef<*>?, dwDecision: UInt): Int = memScoped { InternetSetPerSiteCookieDecisionW(pchHostName?.getPointer(this), dwDecision) }
+
+fun InternetGetPerSiteCookieDecisionA(pchHostName: CPointer<*>?, pResult: CPointer<*>?): Int = proc(procs, 173, "WININET.dll", "InternetGetPerSiteCookieDecisionA").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(pchHostName), address(pResult))
+
+fun InternetGetPerSiteCookieDecisionA(pchHostName: CValuesRef<*>?, pResult: CValuesRef<*>?): Int = memScoped { InternetGetPerSiteCookieDecisionA(pchHostName?.getPointer(this), pResult?.getPointer(this)) }
+
+fun InternetGetPerSiteCookieDecisionW(pchHostName: CPointer<*>?, pResult: CPointer<*>?): Int = proc(procs, 174, "WININET.dll", "InternetGetPerSiteCookieDecisionW").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(pchHostName), address(pResult))
+
+fun InternetGetPerSiteCookieDecisionW(pchHostName: CValuesRef<*>?, pResult: CValuesRef<*>?): Int = memScoped { InternetGetPerSiteCookieDecisionW(pchHostName?.getPointer(this), pResult?.getPointer(this)) }
+
+fun InternetClearAllPerSiteCookieDecisions(): Int = proc(procs, 175, "WININET.dll", "InternetClearAllPerSiteCookieDecisions").toCPointer<CFunction<() -> Int>>()!!()
+
+fun InternetEnumPerSiteCookieDecisionA(pszSiteName: CPointer<*>?, pcSiteNameSize: CPointer<*>?, pdwDecision: CPointer<*>?, dwIndex: UInt): Int = proc(procs, 176, "WININET.dll", "InternetEnumPerSiteCookieDecisionA").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(pszSiteName), address(pcSiteNameSize), address(pdwDecision), dwIndex.toInt())
+
+fun InternetEnumPerSiteCookieDecisionA(pszSiteName: CValuesRef<*>?, pcSiteNameSize: CValuesRef<*>?, pdwDecision: CValuesRef<*>?, dwIndex: UInt): Int = memScoped { InternetEnumPerSiteCookieDecisionA(pszSiteName?.getPointer(this), pcSiteNameSize?.getPointer(this), pdwDecision?.getPointer(this), dwIndex) }
+
+fun InternetEnumPerSiteCookieDecisionW(pszSiteName: CPointer<*>?, pcSiteNameSize: CPointer<*>?, pdwDecision: CPointer<*>?, dwIndex: UInt): Int = proc(procs, 177, "WININET.dll", "InternetEnumPerSiteCookieDecisionW").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(pszSiteName), address(pcSiteNameSize), address(pdwDecision), dwIndex.toInt())
+
+fun InternetEnumPerSiteCookieDecisionW(pszSiteName: CValuesRef<*>?, pcSiteNameSize: CValuesRef<*>?, pdwDecision: CValuesRef<*>?, dwIndex: UInt): Int = memScoped { InternetEnumPerSiteCookieDecisionW(pszSiteName?.getPointer(this), pcSiteNameSize?.getPointer(this), pdwDecision?.getPointer(this), dwIndex) }
+
+fun PrivacySetZonePreferenceW(dwZone: UInt, dwType: UInt, dwTemplate: UInt, pszPreference: CPointer<*>?): UInt = proc(procs, 178, "WININET.dll", "PrivacySetZonePreferenceW").toCPointer<CFunction<(Int, Int, Int, Long) -> Int>>()!!(dwZone.toInt(), dwType.toInt(), dwTemplate.toInt(), address(pszPreference)).toUInt()
+
+fun PrivacySetZonePreferenceW(dwZone: UInt, dwType: UInt, dwTemplate: UInt, pszPreference: CValuesRef<*>?): UInt = memScoped { PrivacySetZonePreferenceW(dwZone, dwType, dwTemplate, pszPreference?.getPointer(this)) }
+
+fun PrivacyGetZonePreferenceW(dwZone: UInt, dwType: UInt, pdwTemplate: CPointer<*>?, pszBuffer: CPointer<*>?, pdwBufferLength: CPointer<*>?): UInt = proc(procs, 179, "WININET.dll", "PrivacyGetZonePreferenceW").toCPointer<CFunction<(Int, Int, Long, Long, Long) -> Int>>()!!(dwZone.toInt(), dwType.toInt(), address(pdwTemplate), address(pszBuffer), address(pdwBufferLength)).toUInt()
+
+fun PrivacyGetZonePreferenceW(dwZone: UInt, dwType: UInt, pdwTemplate: CValuesRef<*>?, pszBuffer: CValuesRef<*>?, pdwBufferLength: CValuesRef<*>?): UInt = memScoped { PrivacyGetZonePreferenceW(dwZone, dwType, pdwTemplate?.getPointer(this), pszBuffer?.getPointer(this), pdwBufferLength?.getPointer(this)) }
+
+fun HttpIsHostHstsEnabled(pcwszUrl: CPointer<*>?, pfIsHsts: CPointer<*>?): UInt = proc(procs, 180, "WININET.dll", "HttpIsHostHstsEnabled").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(pcwszUrl), address(pfIsHsts)).toUInt()
+
+fun HttpIsHostHstsEnabled(pcwszUrl: CValuesRef<*>?, pfIsHsts: CValuesRef<*>?): UInt = memScoped { HttpIsHostHstsEnabled(pcwszUrl?.getPointer(this), pfIsHsts?.getPointer(this)) }
+
+fun InternetAlgIdToStringA(ai: UInt, lpstr: CPointer<*>?, lpdwstrLength: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 181, "WININET.dll", "InternetAlgIdToStringA").toCPointer<CFunction<(Int, Long, Long, Int) -> Int>>()!!(ai.toInt(), address(lpstr), address(lpdwstrLength), dwReserved.toInt())
+
+fun InternetAlgIdToStringA(ai: UInt, lpstr: CValuesRef<*>?, lpdwstrLength: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { InternetAlgIdToStringA(ai, lpstr?.getPointer(this), lpdwstrLength?.getPointer(this), dwReserved) }
+
+fun InternetAlgIdToStringW(ai: UInt, lpstr: CPointer<*>?, lpdwstrLength: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 182, "WININET.dll", "InternetAlgIdToStringW").toCPointer<CFunction<(Int, Long, Long, Int) -> Int>>()!!(ai.toInt(), address(lpstr), address(lpdwstrLength), dwReserved.toInt())
+
+fun InternetAlgIdToStringW(ai: UInt, lpstr: CValuesRef<*>?, lpdwstrLength: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { InternetAlgIdToStringW(ai, lpstr?.getPointer(this), lpdwstrLength?.getPointer(this), dwReserved) }
+
+fun InternetSecurityProtocolToStringA(dwProtocol: UInt, lpstr: CPointer<*>?, lpdwstrLength: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 183, "WININET.dll", "InternetSecurityProtocolToStringA").toCPointer<CFunction<(Int, Long, Long, Int) -> Int>>()!!(dwProtocol.toInt(), address(lpstr), address(lpdwstrLength), dwReserved.toInt())
+
+fun InternetSecurityProtocolToStringA(dwProtocol: UInt, lpstr: CValuesRef<*>?, lpdwstrLength: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { InternetSecurityProtocolToStringA(dwProtocol, lpstr?.getPointer(this), lpdwstrLength?.getPointer(this), dwReserved) }
+
+fun InternetSecurityProtocolToStringW(dwProtocol: UInt, lpstr: CPointer<*>?, lpdwstrLength: CPointer<*>?, dwReserved: UInt): Int = proc(procs, 184, "WININET.dll", "InternetSecurityProtocolToStringW").toCPointer<CFunction<(Int, Long, Long, Int) -> Int>>()!!(dwProtocol.toInt(), address(lpstr), address(lpdwstrLength), dwReserved.toInt())
+
+fun InternetSecurityProtocolToStringW(dwProtocol: UInt, lpstr: CValuesRef<*>?, lpdwstrLength: CValuesRef<*>?, dwReserved: UInt): Int = memScoped { InternetSecurityProtocolToStringW(dwProtocol, lpstr?.getPointer(this), lpdwstrLength?.getPointer(this), dwReserved) }
+
+fun InternetGetSecurityInfoByURLA(lpszURL: CPointer<*>?, ppCertChain: CPointer<*>?, pdwSecureFlags: CPointer<*>?): Int = proc(procs, 185, "WININET.dll", "InternetGetSecurityInfoByURLA").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpszURL), address(ppCertChain), address(pdwSecureFlags))
+
+fun InternetGetSecurityInfoByURLA(lpszURL: CValuesRef<*>?, ppCertChain: CValuesRef<*>?, pdwSecureFlags: CValuesRef<*>?): Int = memScoped { InternetGetSecurityInfoByURLA(lpszURL?.getPointer(this), ppCertChain?.getPointer(this), pdwSecureFlags?.getPointer(this)) }
+
+fun InternetGetSecurityInfoByURLW(lpszURL: CPointer<*>?, ppCertChain: CPointer<*>?, pdwSecureFlags: CPointer<*>?): Int = proc(procs, 186, "WININET.dll", "InternetGetSecurityInfoByURLW").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpszURL), address(ppCertChain), address(pdwSecureFlags))
+
+fun InternetGetSecurityInfoByURLW(lpszURL: CValuesRef<*>?, ppCertChain: CValuesRef<*>?, pdwSecureFlags: CValuesRef<*>?): Int = memScoped { InternetGetSecurityInfoByURLW(lpszURL?.getPointer(this), ppCertChain?.getPointer(this), pdwSecureFlags?.getPointer(this)) }
+
+fun InternetGetSecurityInfoByURL(lpszURL: CPointer<*>?, ppCertChain: CPointer<*>?, pdwSecureFlags: CPointer<*>?): Int = proc(procs, 187, "WININET.dll", "InternetGetSecurityInfoByURL").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpszURL), address(ppCertChain), address(pdwSecureFlags))
+
+fun InternetGetSecurityInfoByURL(lpszURL: CValuesRef<*>?, ppCertChain: CValuesRef<*>?, pdwSecureFlags: CValuesRef<*>?): Int = memScoped { InternetGetSecurityInfoByURL(lpszURL?.getPointer(this), ppCertChain?.getPointer(this), pdwSecureFlags?.getPointer(this)) }
+
+fun ShowSecurityInfo(hWndParent: CPointer<*>?, pSecurityInfo: CPointer<*>?): UInt = proc(procs, 188, "WININET.dll", "ShowSecurityInfo").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hWndParent), address(pSecurityInfo)).toUInt()
+
+fun ShowSecurityInfo(hWndParent: CValuesRef<*>?, pSecurityInfo: CValuesRef<*>?): UInt = memScoped { ShowSecurityInfo(hWndParent?.getPointer(this), pSecurityInfo?.getPointer(this)) }
+
+fun ShowX509EncodedCertificate(hWndParent: CPointer<*>?, lpCert: CPointer<*>?, cbCert: UInt): UInt = proc(procs, 189, "WININET.dll", "ShowX509EncodedCertificate").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(hWndParent), address(lpCert), cbCert.toInt()).toUInt()
+
+fun ShowX509EncodedCertificate(hWndParent: CValuesRef<*>?, lpCert: CValuesRef<*>?, cbCert: UInt): UInt = memScoped { ShowX509EncodedCertificate(hWndParent?.getPointer(this), lpCert?.getPointer(this), cbCert) }
+
+fun ShowClientAuthCerts(hWndParent: CPointer<*>?): UInt = proc(procs, 190, "WININET.dll", "ShowClientAuthCerts").toCPointer<CFunction<(Long) -> Int>>()!!(address(hWndParent)).toUInt()
+
+fun ShowClientAuthCerts(hWndParent: CValuesRef<*>?): UInt = memScoped { ShowClientAuthCerts(hWndParent?.getPointer(this)) }
+
+fun ParseX509EncodedCertificateForListBoxEntry(lpCert: CPointer<*>?, cbCert: UInt, lpszListBoxEntry: CPointer<*>?, lpdwListBoxEntry: CPointer<*>?): UInt = proc(procs, 191, "WININET.dll", "ParseX509EncodedCertificateForListBoxEntry").toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(lpCert), cbCert.toInt(), address(lpszListBoxEntry), address(lpdwListBoxEntry)).toUInt()
+
+fun ParseX509EncodedCertificateForListBoxEntry(lpCert: CValuesRef<*>?, cbCert: UInt, lpszListBoxEntry: CValuesRef<*>?, lpdwListBoxEntry: CValuesRef<*>?): UInt = memScoped { ParseX509EncodedCertificateForListBoxEntry(lpCert?.getPointer(this), cbCert, lpszListBoxEntry?.getPointer(this), lpdwListBoxEntry?.getPointer(this)) }
+
+fun InternetShowSecurityInfoByURLA(lpszURL: CPointer<*>?, hwndParent: CPointer<*>?): Int = proc(procs, 192, "WININET.dll", "InternetShowSecurityInfoByURLA").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(lpszURL), address(hwndParent))
+
+fun InternetShowSecurityInfoByURLA(lpszURL: CValuesRef<*>?, hwndParent: CValuesRef<*>?): Int = memScoped { InternetShowSecurityInfoByURLA(lpszURL?.getPointer(this), hwndParent?.getPointer(this)) }
+
+fun InternetShowSecurityInfoByURLW(lpszURL: CPointer<*>?, hwndParent: CPointer<*>?): Int = proc(procs, 193, "WININET.dll", "InternetShowSecurityInfoByURLW").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(lpszURL), address(hwndParent))
+
+fun InternetShowSecurityInfoByURLW(lpszURL: CValuesRef<*>?, hwndParent: CValuesRef<*>?): Int = memScoped { InternetShowSecurityInfoByURLW(lpszURL?.getPointer(this), hwndParent?.getPointer(this)) }
+
+fun InternetShowSecurityInfoByURL(lpszURL: CPointer<*>?, hwndParent: CPointer<*>?): Int = proc(procs, 194, "WININET.dll", "InternetShowSecurityInfoByURL").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(lpszURL), address(hwndParent))
+
+fun InternetShowSecurityInfoByURL(lpszURL: CValuesRef<*>?, hwndParent: CValuesRef<*>?): Int = memScoped { InternetShowSecurityInfoByURL(lpszURL?.getPointer(this), hwndParent?.getPointer(this)) }
+
+fun InternetFortezzaCommand(dwCommand: UInt, hwnd: CPointer<*>?, dwReserved: ULong): Int = proc(procs, 195, "WININET.dll", "InternetFortezzaCommand").toCPointer<CFunction<(Int, Long, Long) -> Int>>()!!(dwCommand.toInt(), address(hwnd), dwReserved.toLong())
+
+fun InternetFortezzaCommand(dwCommand: UInt, hwnd: CValuesRef<*>?, dwReserved: ULong): Int = memScoped { InternetFortezzaCommand(dwCommand, hwnd?.getPointer(this), dwReserved) }
+
+fun InternetQueryFortezzaStatus(pdwStatus: CPointer<*>?, dwReserved: ULong): Int = proc(procs, 196, "WININET.dll", "InternetQueryFortezzaStatus").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(pdwStatus), dwReserved.toLong())
+
+fun InternetQueryFortezzaStatus(pdwStatus: CValuesRef<*>?, dwReserved: ULong): Int = memScoped { InternetQueryFortezzaStatus(pdwStatus?.getPointer(this), dwReserved) }
+
+fun InternetWriteFileExA(hFile: CPointer<*>?, lpBuffersIn: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 197, "WININET.dll", "InternetWriteFileExA").toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(hFile), address(lpBuffersIn), dwFlags.toInt(), dwContext.toLong())
+
+fun InternetWriteFileExA(hFile: CValuesRef<*>?, lpBuffersIn: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { InternetWriteFileExA(hFile?.getPointer(this), lpBuffersIn?.getPointer(this), dwFlags, dwContext) }
+
+fun InternetWriteFileExW(hFile: CPointer<*>?, lpBuffersIn: CPointer<*>?, dwFlags: UInt, dwContext: ULong): Int = proc(procs, 198, "WININET.dll", "InternetWriteFileExW").toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(hFile), address(lpBuffersIn), dwFlags.toInt(), dwContext.toLong())
+
+fun InternetWriteFileExW(hFile: CValuesRef<*>?, lpBuffersIn: CValuesRef<*>?, dwFlags: UInt, dwContext: ULong): Int = memScoped { InternetWriteFileExW(hFile?.getPointer(this), lpBuffersIn?.getPointer(this), dwFlags, dwContext) }
+
+fun FindP3PPolicySymbol(pszSymbol: CPointer<*>?): Int = proc(procs, 199, "WININET.dll", "FindP3PPolicySymbol").toCPointer<CFunction<(Long) -> Int>>()!!(address(pszSymbol))
+
+fun FindP3PPolicySymbol(pszSymbol: CValuesRef<*>?): Int = memScoped { FindP3PPolicySymbol(pszSymbol?.getPointer(this)) }
+
+fun HttpGetServerCredentials(pwszUrl: CPointer<*>?, ppwszUserName: CPointer<*>?, ppwszPassword: CPointer<*>?): UInt = proc(procs, 200, "WININET.dll", "HttpGetServerCredentials").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(pwszUrl), address(ppwszUserName), address(ppwszPassword)).toUInt()
+
+fun HttpGetServerCredentials(pwszUrl: CValuesRef<*>?, ppwszUserName: CValuesRef<*>?, ppwszPassword: CValuesRef<*>?): UInt = memScoped { HttpGetServerCredentials(pwszUrl?.getPointer(this), ppwszUserName?.getPointer(this), ppwszPassword?.getPointer(this)) }
+
+fun HttpPushEnable(hRequest: CPointer<*>?, pTransportSetting: CPointer<*>?, phWait: CPointer<*>?): UInt = proc(procs, 201, "WININET.dll", "HttpPushEnable").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hRequest), address(pTransportSetting), address(phWait)).toUInt()
+
+fun HttpPushEnable(hRequest: CValuesRef<*>?, pTransportSetting: CValuesRef<*>?, phWait: CValuesRef<*>?): UInt = memScoped { HttpPushEnable(hRequest?.getPointer(this), pTransportSetting?.getPointer(this), phWait?.getPointer(this)) }
+
+fun HttpPushWait(hWait: CPointer<*>?, eType: Int, pNotificationStatus: CPointer<*>?): UInt = proc(procs, 202, "WININET.dll", "HttpPushWait").toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(hWait), eType, address(pNotificationStatus)).toUInt()
+
+fun HttpPushWait(hWait: CValuesRef<*>?, eType: Int, pNotificationStatus: CValuesRef<*>?): UInt = memScoped { HttpPushWait(hWait?.getPointer(this), eType, pNotificationStatus?.getPointer(this)) }
+
+fun HttpPushClose(hWait: CPointer<*>?): Unit = proc(procs, 203, "WININET.dll", "HttpPushClose").toCPointer<CFunction<(Long) -> Unit>>()!!(address(hWait))
+
+fun HttpPushClose(hWait: CValuesRef<*>?): Unit = memScoped { HttpPushClose(hWait?.getPointer(this)) }
+
+fun HttpCheckDavComplianceA(lpszUrl: CPointer<*>?, lpszComplianceToken: CPointer<*>?, lpfFound: CPointer<*>?, hWnd: CPointer<*>?, lpvReserved: CPointer<*>?): Int = proc(procs, 204, "WININET.dll", "HttpCheckDavComplianceA").toCPointer<CFunction<(Long, Long, Long, Long, Long) -> Int>>()!!(address(lpszUrl), address(lpszComplianceToken), address(lpfFound), address(hWnd), address(lpvReserved))
+
+fun HttpCheckDavComplianceA(lpszUrl: CValuesRef<*>?, lpszComplianceToken: CValuesRef<*>?, lpfFound: CValuesRef<*>?, hWnd: CValuesRef<*>?, lpvReserved: CValuesRef<*>?): Int = memScoped { HttpCheckDavComplianceA(lpszUrl?.getPointer(this), lpszComplianceToken?.getPointer(this), lpfFound?.getPointer(this), hWnd?.getPointer(this), lpvReserved?.getPointer(this)) }
+
+fun HttpCheckDavComplianceW(lpszUrl: CPointer<*>?, lpszComplianceToken: CPointer<*>?, lpfFound: CPointer<*>?, hWnd: CPointer<*>?, lpvReserved: CPointer<*>?): Int = proc(procs, 205, "WININET.dll", "HttpCheckDavComplianceW").toCPointer<CFunction<(Long, Long, Long, Long, Long) -> Int>>()!!(address(lpszUrl), address(lpszComplianceToken), address(lpfFound), address(hWnd), address(lpvReserved))
+
+fun HttpCheckDavComplianceW(lpszUrl: CValuesRef<*>?, lpszComplianceToken: CValuesRef<*>?, lpfFound: CValuesRef<*>?, hWnd: CValuesRef<*>?, lpvReserved: CValuesRef<*>?): Int = memScoped { HttpCheckDavComplianceW(lpszUrl?.getPointer(this), lpszComplianceToken?.getPointer(this), lpfFound?.getPointer(this), hWnd?.getPointer(this), lpvReserved?.getPointer(this)) }
+
+fun IsUrlCacheEntryExpiredA(lpszUrlName: CPointer<*>?, dwFlags: UInt, pftLastModified: CPointer<*>?): Int = proc(procs, 206, "WININET.dll", "IsUrlCacheEntryExpiredA").toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(lpszUrlName), dwFlags.toInt(), address(pftLastModified))
+
+fun IsUrlCacheEntryExpiredA(lpszUrlName: CValuesRef<*>?, dwFlags: UInt, pftLastModified: CValuesRef<*>?): Int = memScoped { IsUrlCacheEntryExpiredA(lpszUrlName?.getPointer(this), dwFlags, pftLastModified?.getPointer(this)) }
+
+fun IsUrlCacheEntryExpiredW(lpszUrlName: CPointer<*>?, dwFlags: UInt, pftLastModified: CPointer<*>?): Int = proc(procs, 207, "WININET.dll", "IsUrlCacheEntryExpiredW").toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(lpszUrlName), dwFlags.toInt(), address(pftLastModified))
+
+fun IsUrlCacheEntryExpiredW(lpszUrlName: CValuesRef<*>?, dwFlags: UInt, pftLastModified: CValuesRef<*>?): Int = memScoped { IsUrlCacheEntryExpiredW(lpszUrlName?.getPointer(this), dwFlags, pftLastModified?.getPointer(this)) }
+
+fun CreateUrlCacheEntryExW(lpszUrlName: CPointer<*>?, dwExpectedFileSize: UInt, lpszFileExtension: CPointer<*>?, lpszFileName: CPointer<*>?, dwReserved: UInt, fPreserveIncomingFileName: Int): Int = proc(procs, 208, "WININET.dll", "CreateUrlCacheEntryExW").toCPointer<CFunction<(Long, Int, Long, Long, Int, Int) -> Int>>()!!(address(lpszUrlName), dwExpectedFileSize.toInt(), address(lpszFileExtension), address(lpszFileName), dwReserved.toInt(), fPreserveIncomingFileName)
+
+fun CreateUrlCacheEntryExW(lpszUrlName: CValuesRef<*>?, dwExpectedFileSize: UInt, lpszFileExtension: CValuesRef<*>?, lpszFileName: CValuesRef<*>?, dwReserved: UInt, fPreserveIncomingFileName: Int): Int = memScoped { CreateUrlCacheEntryExW(lpszUrlName?.getPointer(this), dwExpectedFileSize, lpszFileExtension?.getPointer(this), lpszFileName?.getPointer(this), dwReserved, fPreserveIncomingFileName) }
+
+fun GetUrlCacheEntryBinaryBlob(pwszUrlName: CPointer<*>?, dwType: CPointer<*>?, pftExpireTime: CPointer<*>?, pftAccessTime: CPointer<*>?, pftModifiedTime: CPointer<*>?, ppbBlob: CPointer<*>?, pcbBlob: CPointer<*>?): UInt = proc(procs, 209, "WININET.dll", "GetUrlCacheEntryBinaryBlob").toCPointer<CFunction<(Long, Long, Long, Long, Long, Long, Long) -> Int>>()!!(address(pwszUrlName), address(dwType), address(pftExpireTime), address(pftAccessTime), address(pftModifiedTime), address(ppbBlob), address(pcbBlob)).toUInt()
+
+fun GetUrlCacheEntryBinaryBlob(pwszUrlName: CValuesRef<*>?, dwType: CValuesRef<*>?, pftExpireTime: CValuesRef<*>?, pftAccessTime: CValuesRef<*>?, pftModifiedTime: CValuesRef<*>?, ppbBlob: CValuesRef<*>?, pcbBlob: CValuesRef<*>?): UInt = memScoped { GetUrlCacheEntryBinaryBlob(pwszUrlName?.getPointer(this), dwType?.getPointer(this), pftExpireTime?.getPointer(this), pftAccessTime?.getPointer(this), pftModifiedTime?.getPointer(this), ppbBlob?.getPointer(this), pcbBlob?.getPointer(this)) }
+
+fun CommitUrlCacheEntryBinaryBlob(pwszUrlName: CPointer<*>?, dwType: UInt, ftExpireTime: CValue<platform.windows.FILETIME>, ftModifiedTime: CValue<platform.windows.FILETIME>, pbBlob: CPointer<*>?, cbBlob: UInt): UInt = memScoped { proc(procs, 210, "WININET.dll", "CommitUrlCacheEntryBinaryBlob").toCPointer<CFunction<(Long, Int, Long, Long, Long, Int) -> Int>>()!!(address(pwszUrlName), dwType.toInt(), byValue(ftExpireTime.getPointer(this), sizeOf<platform.windows.FILETIME>()), byValue(ftModifiedTime.getPointer(this), sizeOf<platform.windows.FILETIME>()), address(pbBlob), cbBlob.toInt()).toUInt() }
+
+fun CommitUrlCacheEntryBinaryBlob(pwszUrlName: CValuesRef<*>?, dwType: UInt, ftExpireTime: CValue<platform.windows.FILETIME>, ftModifiedTime: CValue<platform.windows.FILETIME>, pbBlob: CValuesRef<*>?, cbBlob: UInt): UInt = memScoped { CommitUrlCacheEntryBinaryBlob(pwszUrlName?.getPointer(this), dwType, ftExpireTime, ftModifiedTime, pbBlob?.getPointer(this), cbBlob) }
+
+fun CreateUrlCacheContainerA(Name: CPointer<*>?, lpCachePrefix: CPointer<*>?, lpszCachePath: CPointer<*>?, KBCacheLimit: UInt, dwContainerType: UInt, dwOptions: UInt, pvBuffer: CPointer<*>?, cbBuffer: CPointer<*>?): Int = proc(procs, 211, "WININET.dll", "CreateUrlCacheContainerA").toCPointer<CFunction<(Long, Long, Long, Int, Int, Int, Long, Long) -> Int>>()!!(address(Name), address(lpCachePrefix), address(lpszCachePath), KBCacheLimit.toInt(), dwContainerType.toInt(), dwOptions.toInt(), address(pvBuffer), address(cbBuffer))
+
+fun CreateUrlCacheContainerA(Name: CValuesRef<*>?, lpCachePrefix: CValuesRef<*>?, lpszCachePath: CValuesRef<*>?, KBCacheLimit: UInt, dwContainerType: UInt, dwOptions: UInt, pvBuffer: CValuesRef<*>?, cbBuffer: CValuesRef<*>?): Int = memScoped { CreateUrlCacheContainerA(Name?.getPointer(this), lpCachePrefix?.getPointer(this), lpszCachePath?.getPointer(this), KBCacheLimit, dwContainerType, dwOptions, pvBuffer?.getPointer(this), cbBuffer?.getPointer(this)) }
+
+fun CreateUrlCacheContainerW(Name: CPointer<*>?, lpCachePrefix: CPointer<*>?, lpszCachePath: CPointer<*>?, KBCacheLimit: UInt, dwContainerType: UInt, dwOptions: UInt, pvBuffer: CPointer<*>?, cbBuffer: CPointer<*>?): Int = proc(procs, 212, "WININET.dll", "CreateUrlCacheContainerW").toCPointer<CFunction<(Long, Long, Long, Int, Int, Int, Long, Long) -> Int>>()!!(address(Name), address(lpCachePrefix), address(lpszCachePath), KBCacheLimit.toInt(), dwContainerType.toInt(), dwOptions.toInt(), address(pvBuffer), address(cbBuffer))
+
+fun CreateUrlCacheContainerW(Name: CValuesRef<*>?, lpCachePrefix: CValuesRef<*>?, lpszCachePath: CValuesRef<*>?, KBCacheLimit: UInt, dwContainerType: UInt, dwOptions: UInt, pvBuffer: CValuesRef<*>?, cbBuffer: CValuesRef<*>?): Int = memScoped { CreateUrlCacheContainerW(Name?.getPointer(this), lpCachePrefix?.getPointer(this), lpszCachePath?.getPointer(this), KBCacheLimit, dwContainerType, dwOptions, pvBuffer?.getPointer(this), cbBuffer?.getPointer(this)) }
+
+fun DeleteUrlCacheContainerA(Name: CPointer<*>?, dwOptions: UInt): Int = proc(procs, 213, "WININET.dll", "DeleteUrlCacheContainerA").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(Name), dwOptions.toInt())
+
+fun DeleteUrlCacheContainerA(Name: CValuesRef<*>?, dwOptions: UInt): Int = memScoped { DeleteUrlCacheContainerA(Name?.getPointer(this), dwOptions) }
+
+fun DeleteUrlCacheContainerW(Name: CPointer<*>?, dwOptions: UInt): Int = proc(procs, 214, "WININET.dll", "DeleteUrlCacheContainerW").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(Name), dwOptions.toInt())
+
+fun DeleteUrlCacheContainerW(Name: CValuesRef<*>?, dwOptions: UInt): Int = memScoped { DeleteUrlCacheContainerW(Name?.getPointer(this), dwOptions) }
+
+fun FindFirstUrlCacheContainerA(pdwModified: CPointer<*>?, lpContainerInfo: CPointer<*>?, lpcbContainerInfo: CPointer<*>?, dwOptions: UInt): COpaquePointer? = proc(procs, 215, "WININET.dll", "FindFirstUrlCacheContainerA").toCPointer<CFunction<(Long, Long, Long, Int) -> Long>>()!!(address(pdwModified), address(lpContainerInfo), address(lpcbContainerInfo), dwOptions.toInt()).toCPointer<COpaque>()
+
+fun FindFirstUrlCacheContainerA(pdwModified: CValuesRef<*>?, lpContainerInfo: CValuesRef<*>?, lpcbContainerInfo: CValuesRef<*>?, dwOptions: UInt): COpaquePointer? = memScoped { FindFirstUrlCacheContainerA(pdwModified?.getPointer(this), lpContainerInfo?.getPointer(this), lpcbContainerInfo?.getPointer(this), dwOptions) }
+
+fun FindFirstUrlCacheContainerW(pdwModified: CPointer<*>?, lpContainerInfo: CPointer<*>?, lpcbContainerInfo: CPointer<*>?, dwOptions: UInt): COpaquePointer? = proc(procs, 216, "WININET.dll", "FindFirstUrlCacheContainerW").toCPointer<CFunction<(Long, Long, Long, Int) -> Long>>()!!(address(pdwModified), address(lpContainerInfo), address(lpcbContainerInfo), dwOptions.toInt()).toCPointer<COpaque>()
+
+fun FindFirstUrlCacheContainerW(pdwModified: CValuesRef<*>?, lpContainerInfo: CValuesRef<*>?, lpcbContainerInfo: CValuesRef<*>?, dwOptions: UInt): COpaquePointer? = memScoped { FindFirstUrlCacheContainerW(pdwModified?.getPointer(this), lpContainerInfo?.getPointer(this), lpcbContainerInfo?.getPointer(this), dwOptions) }
+
+fun FindNextUrlCacheContainerA(hEnumHandle: CPointer<*>?, lpContainerInfo: CPointer<*>?, lpcbContainerInfo: CPointer<*>?): Int = proc(procs, 217, "WININET.dll", "FindNextUrlCacheContainerA").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hEnumHandle), address(lpContainerInfo), address(lpcbContainerInfo))
+
+fun FindNextUrlCacheContainerA(hEnumHandle: CValuesRef<*>?, lpContainerInfo: CValuesRef<*>?, lpcbContainerInfo: CValuesRef<*>?): Int = memScoped { FindNextUrlCacheContainerA(hEnumHandle?.getPointer(this), lpContainerInfo?.getPointer(this), lpcbContainerInfo?.getPointer(this)) }
+
+fun FindNextUrlCacheContainerW(hEnumHandle: CPointer<*>?, lpContainerInfo: CPointer<*>?, lpcbContainerInfo: CPointer<*>?): Int = proc(procs, 218, "WININET.dll", "FindNextUrlCacheContainerW").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hEnumHandle), address(lpContainerInfo), address(lpcbContainerInfo))
+
+fun FindNextUrlCacheContainerW(hEnumHandle: CValuesRef<*>?, lpContainerInfo: CValuesRef<*>?, lpcbContainerInfo: CValuesRef<*>?): Int = memScoped { FindNextUrlCacheContainerW(hEnumHandle?.getPointer(this), lpContainerInfo?.getPointer(this), lpcbContainerInfo?.getPointer(this)) }
+
+fun FreeUrlCacheSpaceA(lpszCachePath: CPointer<*>?, dwSize: UInt, dwFilter: UInt): Int = proc(procs, 219, "WININET.dll", "FreeUrlCacheSpaceA").toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(lpszCachePath), dwSize.toInt(), dwFilter.toInt())
+
+fun FreeUrlCacheSpaceA(lpszCachePath: CValuesRef<*>?, dwSize: UInt, dwFilter: UInt): Int = memScoped { FreeUrlCacheSpaceA(lpszCachePath?.getPointer(this), dwSize, dwFilter) }
+
+fun FreeUrlCacheSpaceW(lpszCachePath: CPointer<*>?, dwSize: UInt, dwFilter: UInt): Int = proc(procs, 220, "WININET.dll", "FreeUrlCacheSpaceW").toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(lpszCachePath), dwSize.toInt(), dwFilter.toInt())
+
+fun FreeUrlCacheSpaceW(lpszCachePath: CValuesRef<*>?, dwSize: UInt, dwFilter: UInt): Int = memScoped { FreeUrlCacheSpaceW(lpszCachePath?.getPointer(this), dwSize, dwFilter) }
+
+fun UrlCacheFreeGlobalSpace(ullTargetSize: ULong, dwFilter: UInt): UInt = proc(procs, 221, "WININET.dll", "UrlCacheFreeGlobalSpace").toCPointer<CFunction<(Long, Int) -> Int>>()!!(ullTargetSize.toLong(), dwFilter.toInt()).toUInt()
+
+fun UrlCacheGetGlobalCacheSize(dwFilter: UInt, pullSize: CPointer<*>?, pullLimit: CPointer<*>?): UInt = proc(procs, 222, "WININET.dll", "UrlCacheGetGlobalCacheSize").toCPointer<CFunction<(Int, Long, Long) -> Int>>()!!(dwFilter.toInt(), address(pullSize), address(pullLimit)).toUInt()
+
+fun UrlCacheGetGlobalCacheSize(dwFilter: UInt, pullSize: CValuesRef<*>?, pullLimit: CValuesRef<*>?): UInt = memScoped { UrlCacheGetGlobalCacheSize(dwFilter, pullSize?.getPointer(this), pullLimit?.getPointer(this)) }
+
+fun GetUrlCacheConfigInfoA(lpCacheConfigInfo: CPointer<*>?, lpcbCacheConfigInfo: CPointer<*>?, dwFieldControl: UInt): Int = proc(procs, 223, "WININET.dll", "GetUrlCacheConfigInfoA").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpCacheConfigInfo), address(lpcbCacheConfigInfo), dwFieldControl.toInt())
+
+fun GetUrlCacheConfigInfoA(lpCacheConfigInfo: CValuesRef<*>?, lpcbCacheConfigInfo: CValuesRef<*>?, dwFieldControl: UInt): Int = memScoped { GetUrlCacheConfigInfoA(lpCacheConfigInfo?.getPointer(this), lpcbCacheConfigInfo?.getPointer(this), dwFieldControl) }
+
+fun GetUrlCacheConfigInfoW(lpCacheConfigInfo: CPointer<*>?, lpcbCacheConfigInfo: CPointer<*>?, dwFieldControl: UInt): Int = proc(procs, 224, "WININET.dll", "GetUrlCacheConfigInfoW").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpCacheConfigInfo), address(lpcbCacheConfigInfo), dwFieldControl.toInt())
+
+fun GetUrlCacheConfigInfoW(lpCacheConfigInfo: CValuesRef<*>?, lpcbCacheConfigInfo: CValuesRef<*>?, dwFieldControl: UInt): Int = memScoped { GetUrlCacheConfigInfoW(lpCacheConfigInfo?.getPointer(this), lpcbCacheConfigInfo?.getPointer(this), dwFieldControl) }
+
+fun SetUrlCacheConfigInfoA(lpCacheConfigInfo: CPointer<*>?, dwFieldControl: UInt): Int = proc(procs, 225, "WININET.dll", "SetUrlCacheConfigInfoA").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(lpCacheConfigInfo), dwFieldControl.toInt())
+
+fun SetUrlCacheConfigInfoA(lpCacheConfigInfo: CValuesRef<*>?, dwFieldControl: UInt): Int = memScoped { SetUrlCacheConfigInfoA(lpCacheConfigInfo?.getPointer(this), dwFieldControl) }
+
+fun SetUrlCacheConfigInfoW(lpCacheConfigInfo: CPointer<*>?, dwFieldControl: UInt): Int = proc(procs, 226, "WININET.dll", "SetUrlCacheConfigInfoW").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(lpCacheConfigInfo), dwFieldControl.toInt())
+
+fun SetUrlCacheConfigInfoW(lpCacheConfigInfo: CValuesRef<*>?, dwFieldControl: UInt): Int = memScoped { SetUrlCacheConfigInfoW(lpCacheConfigInfo?.getPointer(this), dwFieldControl) }
+
+fun RunOnceUrlCache(hwnd: CPointer<*>?, hinst: CPointer<*>?, lpszCmd: CPointer<*>?, nCmdShow: Int): UInt = proc(procs, 227, "WININET.dll", "RunOnceUrlCache").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(hwnd), address(hinst), address(lpszCmd), nCmdShow).toUInt()
+
+fun RunOnceUrlCache(hwnd: CValuesRef<*>?, hinst: CValuesRef<*>?, lpszCmd: CValuesRef<*>?, nCmdShow: Int): UInt = memScoped { RunOnceUrlCache(hwnd?.getPointer(this), hinst?.getPointer(this), lpszCmd?.getPointer(this), nCmdShow) }
+
+fun DeleteIE3Cache(hwnd: CPointer<*>?, hinst: CPointer<*>?, lpszCmd: CPointer<*>?, nCmdShow: Int): UInt = proc(procs, 228, "WININET.dll", "DeleteIE3Cache").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(hwnd), address(hinst), address(lpszCmd), nCmdShow).toUInt()
+
+fun DeleteIE3Cache(hwnd: CValuesRef<*>?, hinst: CValuesRef<*>?, lpszCmd: CValuesRef<*>?, nCmdShow: Int): UInt = memScoped { DeleteIE3Cache(hwnd?.getPointer(this), hinst?.getPointer(this), lpszCmd?.getPointer(this), nCmdShow) }
+
+fun UpdateUrlCacheContentPath(szNewPath: CPointer<*>?): Int = proc(procs, 229, "WININET.dll", "UpdateUrlCacheContentPath").toCPointer<CFunction<(Long) -> Int>>()!!(address(szNewPath))
+
+fun UpdateUrlCacheContentPath(szNewPath: CValuesRef<*>?): Int = memScoped { UpdateUrlCacheContentPath(szNewPath?.getPointer(this)) }
+
+fun RegisterUrlCacheNotification(hWnd: CPointer<*>?, uMsg: UInt, gid: Long, dwOpsFilter: UInt, dwReserved: UInt): Int = proc(procs, 230, "WININET.dll", "RegisterUrlCacheNotification").toCPointer<CFunction<(Long, Int, Long, Int, Int) -> Int>>()!!(address(hWnd), uMsg.toInt(), gid, dwOpsFilter.toInt(), dwReserved.toInt())
+
+fun RegisterUrlCacheNotification(hWnd: CValuesRef<*>?, uMsg: UInt, gid: Long, dwOpsFilter: UInt, dwReserved: UInt): Int = memScoped { RegisterUrlCacheNotification(hWnd?.getPointer(this), uMsg, gid, dwOpsFilter, dwReserved) }
+
+fun GetUrlCacheHeaderData(nIdx: UInt, lpdwData: CPointer<*>?): Int = proc(procs, 231, "WININET.dll", "GetUrlCacheHeaderData").toCPointer<CFunction<(Int, Long) -> Int>>()!!(nIdx.toInt(), address(lpdwData))
+
+fun GetUrlCacheHeaderData(nIdx: UInt, lpdwData: CValuesRef<*>?): Int = memScoped { GetUrlCacheHeaderData(nIdx, lpdwData?.getPointer(this)) }
+
+fun SetUrlCacheHeaderData(nIdx: UInt, dwData: UInt): Int = proc(procs, 232, "WININET.dll", "SetUrlCacheHeaderData").toCPointer<CFunction<(Int, Int) -> Int>>()!!(nIdx.toInt(), dwData.toInt())
+
+fun IncrementUrlCacheHeaderData(nIdx: UInt, lpdwData: CPointer<*>?): Int = proc(procs, 233, "WININET.dll", "IncrementUrlCacheHeaderData").toCPointer<CFunction<(Int, Long) -> Int>>()!!(nIdx.toInt(), address(lpdwData))
+
+fun IncrementUrlCacheHeaderData(nIdx: UInt, lpdwData: CValuesRef<*>?): Int = memScoped { IncrementUrlCacheHeaderData(nIdx, lpdwData?.getPointer(this)) }
+
+fun LoadUrlCacheContent(): Int = proc(procs, 234, "WININET.dll", "LoadUrlCacheContent").toCPointer<CFunction<() -> Int>>()!!()
+
+fun AppCacheLookup(pwszUrl: CPointer<*>?, dwFlags: UInt, phAppCache: CPointer<*>?): UInt = proc(procs, 235, "WININET.dll", "AppCacheLookup").toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(pwszUrl), dwFlags.toInt(), address(phAppCache)).toUInt()
+
+fun AppCacheLookup(pwszUrl: CValuesRef<*>?, dwFlags: UInt, phAppCache: CValuesRef<*>?): UInt = memScoped { AppCacheLookup(pwszUrl?.getPointer(this), dwFlags, phAppCache?.getPointer(this)) }
+
+fun AppCacheCheckManifest(pwszMasterUrl: CPointer<*>?, pwszManifestUrl: CPointer<*>?, pbManifestData: CPointer<*>?, dwManifestDataSize: UInt, pbManifestResponseHeaders: CPointer<*>?, dwManifestResponseHeadersSize: UInt, peState: CPointer<*>?, phNewAppCache: CPointer<*>?): UInt = proc(procs, 236, "WININET.dll", "AppCacheCheckManifest").toCPointer<CFunction<(Long, Long, Long, Int, Long, Int, Long, Long) -> Int>>()!!(address(pwszMasterUrl), address(pwszManifestUrl), address(pbManifestData), dwManifestDataSize.toInt(), address(pbManifestResponseHeaders), dwManifestResponseHeadersSize.toInt(), address(peState), address(phNewAppCache)).toUInt()
+
+fun AppCacheCheckManifest(pwszMasterUrl: CValuesRef<*>?, pwszManifestUrl: CValuesRef<*>?, pbManifestData: CValuesRef<*>?, dwManifestDataSize: UInt, pbManifestResponseHeaders: CValuesRef<*>?, dwManifestResponseHeadersSize: UInt, peState: CValuesRef<*>?, phNewAppCache: CValuesRef<*>?): UInt = memScoped { AppCacheCheckManifest(pwszMasterUrl?.getPointer(this), pwszManifestUrl?.getPointer(this), pbManifestData?.getPointer(this), dwManifestDataSize, pbManifestResponseHeaders?.getPointer(this), dwManifestResponseHeadersSize, peState?.getPointer(this), phNewAppCache?.getPointer(this)) }
+
+fun AppCacheGetDownloadList(hAppCache: CPointer<*>?, pDownloadList: CPointer<*>?): UInt = proc(procs, 237, "WININET.dll", "AppCacheGetDownloadList").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hAppCache), address(pDownloadList)).toUInt()
+
+fun AppCacheGetDownloadList(hAppCache: CValuesRef<*>?, pDownloadList: CValuesRef<*>?): UInt = memScoped { AppCacheGetDownloadList(hAppCache?.getPointer(this), pDownloadList?.getPointer(this)) }
+
+fun AppCacheFreeDownloadList(pDownloadList: CPointer<*>?): Unit = proc(procs, 238, "WININET.dll", "AppCacheFreeDownloadList").toCPointer<CFunction<(Long) -> Unit>>()!!(address(pDownloadList))
+
+fun AppCacheFreeDownloadList(pDownloadList: CValuesRef<*>?): Unit = memScoped { AppCacheFreeDownloadList(pDownloadList?.getPointer(this)) }
+
+fun AppCacheFinalize(hAppCache: CPointer<*>?, pbManifestData: CPointer<*>?, dwManifestDataSize: UInt, peState: CPointer<*>?): UInt = proc(procs, 239, "WININET.dll", "AppCacheFinalize").toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(hAppCache), address(pbManifestData), dwManifestDataSize.toInt(), address(peState)).toUInt()
+
+fun AppCacheFinalize(hAppCache: CValuesRef<*>?, pbManifestData: CValuesRef<*>?, dwManifestDataSize: UInt, peState: CValuesRef<*>?): UInt = memScoped { AppCacheFinalize(hAppCache?.getPointer(this), pbManifestData?.getPointer(this), dwManifestDataSize, peState?.getPointer(this)) }
+
+fun AppCacheGetFallbackUrl(hAppCache: CPointer<*>?, pwszUrl: CPointer<*>?, ppwszFallbackUrl: CPointer<*>?): UInt = proc(procs, 240, "WININET.dll", "AppCacheGetFallbackUrl").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hAppCache), address(pwszUrl), address(ppwszFallbackUrl)).toUInt()
+
+fun AppCacheGetFallbackUrl(hAppCache: CValuesRef<*>?, pwszUrl: CValuesRef<*>?, ppwszFallbackUrl: CValuesRef<*>?): UInt = memScoped { AppCacheGetFallbackUrl(hAppCache?.getPointer(this), pwszUrl?.getPointer(this), ppwszFallbackUrl?.getPointer(this)) }
+
+fun AppCacheGetManifestUrl(hAppCache: CPointer<*>?, ppwszManifestUrl: CPointer<*>?): UInt = proc(procs, 241, "WININET.dll", "AppCacheGetManifestUrl").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hAppCache), address(ppwszManifestUrl)).toUInt()
+
+fun AppCacheGetManifestUrl(hAppCache: CValuesRef<*>?, ppwszManifestUrl: CValuesRef<*>?): UInt = memScoped { AppCacheGetManifestUrl(hAppCache?.getPointer(this), ppwszManifestUrl?.getPointer(this)) }
+
+fun AppCacheDuplicateHandle(hAppCache: CPointer<*>?, phDuplicatedAppCache: CPointer<*>?): UInt = proc(procs, 242, "WININET.dll", "AppCacheDuplicateHandle").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hAppCache), address(phDuplicatedAppCache)).toUInt()
+
+fun AppCacheDuplicateHandle(hAppCache: CValuesRef<*>?, phDuplicatedAppCache: CValuesRef<*>?): UInt = memScoped { AppCacheDuplicateHandle(hAppCache?.getPointer(this), phDuplicatedAppCache?.getPointer(this)) }
+
+fun AppCacheCloseHandle(hAppCache: CPointer<*>?): Unit = proc(procs, 243, "WININET.dll", "AppCacheCloseHandle").toCPointer<CFunction<(Long) -> Unit>>()!!(address(hAppCache))
+
+fun AppCacheCloseHandle(hAppCache: CValuesRef<*>?): Unit = memScoped { AppCacheCloseHandle(hAppCache?.getPointer(this)) }
+
+fun AppCacheFreeGroupList(pAppCacheGroupList: CPointer<*>?): Unit = proc(procs, 244, "WININET.dll", "AppCacheFreeGroupList").toCPointer<CFunction<(Long) -> Unit>>()!!(address(pAppCacheGroupList))
+
+fun AppCacheFreeGroupList(pAppCacheGroupList: CValuesRef<*>?): Unit = memScoped { AppCacheFreeGroupList(pAppCacheGroupList?.getPointer(this)) }
+
+fun AppCacheGetGroupList(pAppCacheGroupList: CPointer<*>?): UInt = proc(procs, 245, "WININET.dll", "AppCacheGetGroupList").toCPointer<CFunction<(Long) -> Int>>()!!(address(pAppCacheGroupList)).toUInt()
+
+fun AppCacheGetGroupList(pAppCacheGroupList: CValuesRef<*>?): UInt = memScoped { AppCacheGetGroupList(pAppCacheGroupList?.getPointer(this)) }
+
+fun AppCacheGetInfo(hAppCache: CPointer<*>?, pAppCacheInfo: CPointer<*>?): UInt = proc(procs, 246, "WININET.dll", "AppCacheGetInfo").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hAppCache), address(pAppCacheInfo)).toUInt()
+
+fun AppCacheGetInfo(hAppCache: CValuesRef<*>?, pAppCacheInfo: CValuesRef<*>?): UInt = memScoped { AppCacheGetInfo(hAppCache?.getPointer(this), pAppCacheInfo?.getPointer(this)) }
+
+fun AppCacheDeleteGroup(pwszManifestUrl: CPointer<*>?): UInt = proc(procs, 247, "WININET.dll", "AppCacheDeleteGroup").toCPointer<CFunction<(Long) -> Int>>()!!(address(pwszManifestUrl)).toUInt()
+
+fun AppCacheDeleteGroup(pwszManifestUrl: CValuesRef<*>?): UInt = memScoped { AppCacheDeleteGroup(pwszManifestUrl?.getPointer(this)) }
+
+fun AppCacheFreeSpace(ftCutOff: CValue<platform.windows.FILETIME>): UInt = memScoped { proc(procs, 248, "WININET.dll", "AppCacheFreeSpace").toCPointer<CFunction<(Long) -> Int>>()!!(byValue(ftCutOff.getPointer(this), sizeOf<platform.windows.FILETIME>())).toUInt() }
+
+fun AppCacheGetIEGroupList(pAppCacheGroupList: CPointer<*>?): UInt = proc(procs, 249, "WININET.dll", "AppCacheGetIEGroupList").toCPointer<CFunction<(Long) -> Int>>()!!(address(pAppCacheGroupList)).toUInt()
+
+fun AppCacheGetIEGroupList(pAppCacheGroupList: CValuesRef<*>?): UInt = memScoped { AppCacheGetIEGroupList(pAppCacheGroupList?.getPointer(this)) }
+
+fun AppCacheDeleteIEGroup(pwszManifestUrl: CPointer<*>?): UInt = proc(procs, 250, "WININET.dll", "AppCacheDeleteIEGroup").toCPointer<CFunction<(Long) -> Int>>()!!(address(pwszManifestUrl)).toUInt()
+
+fun AppCacheDeleteIEGroup(pwszManifestUrl: CValuesRef<*>?): UInt = memScoped { AppCacheDeleteIEGroup(pwszManifestUrl?.getPointer(this)) }
+
+fun AppCacheFreeIESpace(ftCutOff: CValue<platform.windows.FILETIME>): UInt = memScoped { proc(procs, 251, "WININET.dll", "AppCacheFreeIESpace").toCPointer<CFunction<(Long) -> Int>>()!!(byValue(ftCutOff.getPointer(this), sizeOf<platform.windows.FILETIME>())).toUInt() }
+
+fun AppCacheCreateAndCommitFile(hAppCache: CPointer<*>?, pwszSourceFilePath: CPointer<*>?, pwszUrl: CPointer<*>?, pbResponseHeaders: CPointer<*>?, dwResponseHeadersSize: UInt): UInt = proc(procs, 252, "WININET.dll", "AppCacheCreateAndCommitFile").toCPointer<CFunction<(Long, Long, Long, Long, Int) -> Int>>()!!(address(hAppCache), address(pwszSourceFilePath), address(pwszUrl), address(pbResponseHeaders), dwResponseHeadersSize.toInt()).toUInt()
+
+fun AppCacheCreateAndCommitFile(hAppCache: CValuesRef<*>?, pwszSourceFilePath: CValuesRef<*>?, pwszUrl: CValuesRef<*>?, pbResponseHeaders: CValuesRef<*>?, dwResponseHeadersSize: UInt): UInt = memScoped { AppCacheCreateAndCommitFile(hAppCache?.getPointer(this), pwszSourceFilePath?.getPointer(this), pwszUrl?.getPointer(this), pbResponseHeaders?.getPointer(this), dwResponseHeadersSize) }
+
+fun HttpOpenDependencyHandle(hRequestHandle: CPointer<*>?, fBackground: Int, phDependencyHandle: CPointer<*>?): UInt = proc(procs, 253, "WININET.dll", "HttpOpenDependencyHandle").toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(hRequestHandle), fBackground, address(phDependencyHandle)).toUInt()
+
+fun HttpOpenDependencyHandle(hRequestHandle: CValuesRef<*>?, fBackground: Int, phDependencyHandle: CValuesRef<*>?): UInt = memScoped { HttpOpenDependencyHandle(hRequestHandle?.getPointer(this), fBackground, phDependencyHandle?.getPointer(this)) }
+
+fun HttpCloseDependencyHandle(hDependencyHandle: CPointer<*>?): Unit = proc(procs, 254, "WININET.dll", "HttpCloseDependencyHandle").toCPointer<CFunction<(Long) -> Unit>>()!!(address(hDependencyHandle))
+
+fun HttpCloseDependencyHandle(hDependencyHandle: CValuesRef<*>?): Unit = memScoped { HttpCloseDependencyHandle(hDependencyHandle?.getPointer(this)) }
+
+fun HttpDuplicateDependencyHandle(hDependencyHandle: CPointer<*>?, phDuplicatedDependencyHandle: CPointer<*>?): UInt = proc(procs, 255, "WININET.dll", "HttpDuplicateDependencyHandle").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hDependencyHandle), address(phDuplicatedDependencyHandle)).toUInt()
+
+fun HttpDuplicateDependencyHandle(hDependencyHandle: CValuesRef<*>?, phDuplicatedDependencyHandle: CValuesRef<*>?): UInt = memScoped { HttpDuplicateDependencyHandle(hDependencyHandle?.getPointer(this), phDuplicatedDependencyHandle?.getPointer(this)) }
+
+fun HttpIndicatePageLoadComplete(hDependencyHandle: CPointer<*>?): UInt = proc(procs, 256, "WININET.dll", "HttpIndicatePageLoadComplete").toCPointer<CFunction<(Long) -> Int>>()!!(address(hDependencyHandle)).toUInt()
+
+fun HttpIndicatePageLoadComplete(hDependencyHandle: CValuesRef<*>?): UInt = memScoped { HttpIndicatePageLoadComplete(hDependencyHandle?.getPointer(this)) }
+
+fun UrlCacheFreeEntryInfo(pCacheEntryInfo: CPointer<*>?): Unit = proc(procs, 257, "WININET.dll", "UrlCacheFreeEntryInfo").toCPointer<CFunction<(Long) -> Unit>>()!!(address(pCacheEntryInfo))
+
+fun UrlCacheFreeEntryInfo(pCacheEntryInfo: CValuesRef<*>?): Unit = memScoped { UrlCacheFreeEntryInfo(pCacheEntryInfo?.getPointer(this)) }
+
+fun UrlCacheGetEntryInfo(hAppCache: CPointer<*>?, pcwszUrl: CPointer<*>?, pCacheEntryInfo: CPointer<*>?): UInt = proc(procs, 258, "WININET.dll", "UrlCacheGetEntryInfo").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hAppCache), address(pcwszUrl), address(pCacheEntryInfo)).toUInt()
+
+fun UrlCacheGetEntryInfo(hAppCache: CValuesRef<*>?, pcwszUrl: CValuesRef<*>?, pCacheEntryInfo: CValuesRef<*>?): UInt = memScoped { UrlCacheGetEntryInfo(hAppCache?.getPointer(this), pcwszUrl?.getPointer(this), pCacheEntryInfo?.getPointer(this)) }
+
+fun UrlCacheCloseEntryHandle(hEntryFile: CPointer<*>?): Unit = proc(procs, 259, "WININET.dll", "UrlCacheCloseEntryHandle").toCPointer<CFunction<(Long) -> Unit>>()!!(address(hEntryFile))
+
+fun UrlCacheCloseEntryHandle(hEntryFile: CValuesRef<*>?): Unit = memScoped { UrlCacheCloseEntryHandle(hEntryFile?.getPointer(this)) }
+
+fun UrlCacheRetrieveEntryFile(hAppCache: CPointer<*>?, pcwszUrl: CPointer<*>?, pCacheEntryInfo: CPointer<*>?, phEntryFile: CPointer<*>?): UInt = proc(procs, 260, "WININET.dll", "UrlCacheRetrieveEntryFile").toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(hAppCache), address(pcwszUrl), address(pCacheEntryInfo), address(phEntryFile)).toUInt()
+
+fun UrlCacheRetrieveEntryFile(hAppCache: CValuesRef<*>?, pcwszUrl: CValuesRef<*>?, pCacheEntryInfo: CValuesRef<*>?, phEntryFile: CValuesRef<*>?): UInt = memScoped { UrlCacheRetrieveEntryFile(hAppCache?.getPointer(this), pcwszUrl?.getPointer(this), pCacheEntryInfo?.getPointer(this), phEntryFile?.getPointer(this)) }
+
+fun UrlCacheReadEntryStream(hUrlCacheStream: CPointer<*>?, ullLocation: ULong, pBuffer: CPointer<*>?, dwBufferLen: UInt, pdwBufferLen: CPointer<*>?): UInt = proc(procs, 261, "WININET.dll", "UrlCacheReadEntryStream").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(hUrlCacheStream), ullLocation.toLong(), address(pBuffer), dwBufferLen.toInt(), address(pdwBufferLen)).toUInt()
+
+fun UrlCacheReadEntryStream(hUrlCacheStream: CValuesRef<*>?, ullLocation: ULong, pBuffer: CValuesRef<*>?, dwBufferLen: UInt, pdwBufferLen: CValuesRef<*>?): UInt = memScoped { UrlCacheReadEntryStream(hUrlCacheStream?.getPointer(this), ullLocation, pBuffer?.getPointer(this), dwBufferLen, pdwBufferLen?.getPointer(this)) }
+
+fun UrlCacheRetrieveEntryStream(hAppCache: CPointer<*>?, pcwszUrl: CPointer<*>?, fRandomRead: Int, pCacheEntryInfo: CPointer<*>?, phEntryStream: CPointer<*>?): UInt = proc(procs, 262, "WININET.dll", "UrlCacheRetrieveEntryStream").toCPointer<CFunction<(Long, Long, Int, Long, Long) -> Int>>()!!(address(hAppCache), address(pcwszUrl), fRandomRead, address(pCacheEntryInfo), address(phEntryStream)).toUInt()
+
+fun UrlCacheRetrieveEntryStream(hAppCache: CValuesRef<*>?, pcwszUrl: CValuesRef<*>?, fRandomRead: Int, pCacheEntryInfo: CValuesRef<*>?, phEntryStream: CValuesRef<*>?): UInt = memScoped { UrlCacheRetrieveEntryStream(hAppCache?.getPointer(this), pcwszUrl?.getPointer(this), fRandomRead, pCacheEntryInfo?.getPointer(this), phEntryStream?.getPointer(this)) }
+
+fun UrlCacheUpdateEntryExtraData(hAppCache: CPointer<*>?, pcwszUrl: CPointer<*>?, pbExtraData: CPointer<*>?, cbExtraData: UInt): UInt = proc(procs, 263, "WININET.dll", "UrlCacheUpdateEntryExtraData").toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(hAppCache), address(pcwszUrl), address(pbExtraData), cbExtraData.toInt()).toUInt()
+
+fun UrlCacheUpdateEntryExtraData(hAppCache: CValuesRef<*>?, pcwszUrl: CValuesRef<*>?, pbExtraData: CValuesRef<*>?, cbExtraData: UInt): UInt = memScoped { UrlCacheUpdateEntryExtraData(hAppCache?.getPointer(this), pcwszUrl?.getPointer(this), pbExtraData?.getPointer(this), cbExtraData) }
+
+fun UrlCacheCreateContainer(pwszName: CPointer<*>?, pwszPrefix: CPointer<*>?, pwszDirectory: CPointer<*>?, ullLimit: ULong, dwOptions: UInt): UInt = proc(procs, 264, "WININET.dll", "UrlCacheCreateContainer").toCPointer<CFunction<(Long, Long, Long, Long, Int) -> Int>>()!!(address(pwszName), address(pwszPrefix), address(pwszDirectory), ullLimit.toLong(), dwOptions.toInt()).toUInt()
+
+fun UrlCacheCreateContainer(pwszName: CValuesRef<*>?, pwszPrefix: CValuesRef<*>?, pwszDirectory: CValuesRef<*>?, ullLimit: ULong, dwOptions: UInt): UInt = memScoped { UrlCacheCreateContainer(pwszName?.getPointer(this), pwszPrefix?.getPointer(this), pwszDirectory?.getPointer(this), ullLimit, dwOptions) }
+
+fun UrlCacheCheckEntriesExist(rgpwszUrls: CPointer<*>?, cEntries: UInt, rgfExist: CPointer<*>?): UInt = proc(procs, 265, "WININET.dll", "UrlCacheCheckEntriesExist").toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(rgpwszUrls), cEntries.toInt(), address(rgfExist)).toUInt()
+
+fun UrlCacheCheckEntriesExist(rgpwszUrls: CValuesRef<*>?, cEntries: UInt, rgfExist: CValuesRef<*>?): UInt = memScoped { UrlCacheCheckEntriesExist(rgpwszUrls?.getPointer(this), cEntries, rgfExist?.getPointer(this)) }
+
+fun UrlCacheGetContentPaths(pppwszDirectories: CPointer<*>?, pcDirectories: CPointer<*>?): UInt = proc(procs, 266, "WININET.dll", "UrlCacheGetContentPaths").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(pppwszDirectories), address(pcDirectories)).toUInt()
+
+fun UrlCacheGetContentPaths(pppwszDirectories: CValuesRef<*>?, pcDirectories: CValuesRef<*>?): UInt = memScoped { UrlCacheGetContentPaths(pppwszDirectories?.getPointer(this), pcDirectories?.getPointer(this)) }
+
+fun UrlCacheGetGlobalLimit(limitType: Int, pullLimit: CPointer<*>?): UInt = proc(procs, 267, "WININET.dll", "UrlCacheGetGlobalLimit").toCPointer<CFunction<(Int, Long) -> Int>>()!!(limitType, address(pullLimit)).toUInt()
+
+fun UrlCacheGetGlobalLimit(limitType: Int, pullLimit: CValuesRef<*>?): UInt = memScoped { UrlCacheGetGlobalLimit(limitType, pullLimit?.getPointer(this)) }
+
+fun UrlCacheSetGlobalLimit(limitType: Int, ullLimit: ULong): UInt = proc(procs, 268, "WININET.dll", "UrlCacheSetGlobalLimit").toCPointer<CFunction<(Int, Long) -> Int>>()!!(limitType, ullLimit.toLong()).toUInt()
+
+fun UrlCacheReloadSettings(): UInt = proc(procs, 269, "WININET.dll", "UrlCacheReloadSettings").toCPointer<CFunction<() -> Int>>()!!().toUInt()
+
+fun UrlCacheContainerSetEntryMaximumAge(pwszPrefix: CPointer<*>?, dwEntryMaxAge: UInt): UInt = proc(procs, 270, "WININET.dll", "UrlCacheContainerSetEntryMaximumAge").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(pwszPrefix), dwEntryMaxAge.toInt()).toUInt()
+
+fun UrlCacheContainerSetEntryMaximumAge(pwszPrefix: CValuesRef<*>?, dwEntryMaxAge: UInt): UInt = memScoped { UrlCacheContainerSetEntryMaximumAge(pwszPrefix?.getPointer(this), dwEntryMaxAge) }
+
+fun UrlCacheFindFirstEntry(pwszPrefix: CPointer<*>?, dwFlags: UInt, dwFilter: UInt, GroupId: Long, pCacheEntryInfo: CPointer<*>?, phFind: CPointer<*>?): UInt = proc(procs, 271, "WININET.dll", "UrlCacheFindFirstEntry").toCPointer<CFunction<(Long, Int, Int, Long, Long, Long) -> Int>>()!!(address(pwszPrefix), dwFlags.toInt(), dwFilter.toInt(), GroupId, address(pCacheEntryInfo), address(phFind)).toUInt()
+
+fun UrlCacheFindFirstEntry(pwszPrefix: CValuesRef<*>?, dwFlags: UInt, dwFilter: UInt, GroupId: Long, pCacheEntryInfo: CValuesRef<*>?, phFind: CValuesRef<*>?): UInt = memScoped { UrlCacheFindFirstEntry(pwszPrefix?.getPointer(this), dwFlags, dwFilter, GroupId, pCacheEntryInfo?.getPointer(this), phFind?.getPointer(this)) }
+
+fun UrlCacheFindNextEntry(hFind: CPointer<*>?, pCacheEntryInfo: CPointer<*>?): UInt = proc(procs, 272, "WININET.dll", "UrlCacheFindNextEntry").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(hFind), address(pCacheEntryInfo)).toUInt()
+
+fun UrlCacheFindNextEntry(hFind: CValuesRef<*>?, pCacheEntryInfo: CValuesRef<*>?): UInt = memScoped { UrlCacheFindNextEntry(hFind?.getPointer(this), pCacheEntryInfo?.getPointer(this)) }
+
+fun UrlCacheServer(): UInt = proc(procs, 273, "WININET.dll", "UrlCacheServer").toCPointer<CFunction<() -> Int>>()!!().toUInt()
+
+fun ReadGuidsForConnectedNetworks(pcNetworks: CPointer<*>?, pppwszNetworkGuids: CPointer<*>?, pppbstrNetworkNames: CPointer<*>?, pppwszGWMacs: CPointer<*>?, pcGatewayMacs: CPointer<*>?, pdwFlags: CPointer<*>?): Int = proc(procs, 274, "WININET.dll", "ReadGuidsForConnectedNetworks").toCPointer<CFunction<(Long, Long, Long, Long, Long, Long) -> Int>>()!!(address(pcNetworks), address(pppwszNetworkGuids), address(pppbstrNetworkNames), address(pppwszGWMacs), address(pcGatewayMacs), address(pdwFlags))
+
+fun ReadGuidsForConnectedNetworks(pcNetworks: CValuesRef<*>?, pppwszNetworkGuids: CValuesRef<*>?, pppbstrNetworkNames: CValuesRef<*>?, pppwszGWMacs: CValuesRef<*>?, pcGatewayMacs: CValuesRef<*>?, pdwFlags: CValuesRef<*>?): Int = memScoped { ReadGuidsForConnectedNetworks(pcNetworks?.getPointer(this), pppwszNetworkGuids?.getPointer(this), pppbstrNetworkNames?.getPointer(this), pppwszGWMacs?.getPointer(this), pcGatewayMacs?.getPointer(this), pdwFlags?.getPointer(this)) }
+
+fun IsHostInProxyBypassList(tScheme: Int, lpszHost: CPointer<*>?, cchHost: UInt): Int = proc(procs, 275, "WININET.dll", "IsHostInProxyBypassList").toCPointer<CFunction<(Int, Long, Int) -> Int>>()!!(tScheme, address(lpszHost), cchHost.toInt())
+
+fun IsHostInProxyBypassList(tScheme: Int, lpszHost: CValuesRef<*>?, cchHost: UInt): Int = memScoped { IsHostInProxyBypassList(tScheme, lpszHost?.getPointer(this), cchHost) }
+
+fun InternetFreeProxyInfoList(pProxyInfoList: CPointer<*>?): Unit = proc(procs, 276, "WININET.dll", "InternetFreeProxyInfoList").toCPointer<CFunction<(Long) -> Unit>>()!!(address(pProxyInfoList))
+
+fun InternetFreeProxyInfoList(pProxyInfoList: CValuesRef<*>?): Unit = memScoped { InternetFreeProxyInfoList(pProxyInfoList?.getPointer(this)) }
+
+fun InternetGetProxyForUrl(hInternet: CPointer<*>?, pcwszUrl: CPointer<*>?, pProxyInfoList: CPointer<*>?): UInt = proc(procs, 277, "WININET.dll", "InternetGetProxyForUrl").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(hInternet), address(pcwszUrl), address(pProxyInfoList)).toUInt()
+
+fun InternetGetProxyForUrl(hInternet: CValuesRef<*>?, pcwszUrl: CValuesRef<*>?, pProxyInfoList: CValuesRef<*>?): UInt = memScoped { InternetGetProxyForUrl(hInternet?.getPointer(this), pcwszUrl?.getPointer(this), pProxyInfoList?.getPointer(this)) }
+
+fun DoConnectoidsExist(): Int = proc(procs, 278, "WININET.dll", "DoConnectoidsExist").toCPointer<CFunction<() -> Int>>()!!()
+
+fun GetDiskInfoA(pszPath: CPointer<*>?, pdwClusterSize: CPointer<*>?, pdlAvail: CPointer<*>?, pdlTotal: CPointer<*>?): Int = proc(procs, 279, "WININET.dll", "GetDiskInfoA").toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(pszPath), address(pdwClusterSize), address(pdlAvail), address(pdlTotal))
+
+fun GetDiskInfoA(pszPath: CValuesRef<*>?, pdwClusterSize: CValuesRef<*>?, pdlAvail: CValuesRef<*>?, pdlTotal: CValuesRef<*>?): Int = memScoped { GetDiskInfoA(pszPath?.getPointer(this), pdwClusterSize?.getPointer(this), pdlAvail?.getPointer(this), pdlTotal?.getPointer(this)) }
+
+fun PerformOperationOverUrlCacheA(pszUrlSearchPattern: CPointer<*>?, dwFlags: UInt, dwFilter: UInt, GroupId: Long, pReserved1: CPointer<*>?, pdwReserved2: CPointer<*>?, pReserved3: CPointer<*>?, op0: CPointer<*>?, pOperatorData: CPointer<*>?): Int = proc(procs, 280, "WININET.dll", "PerformOperationOverUrlCacheA").toCPointer<CFunction<(Long, Int, Int, Long, Long, Long, Long, Long, Long) -> Int>>()!!(address(pszUrlSearchPattern), dwFlags.toInt(), dwFilter.toInt(), GroupId, address(pReserved1), address(pdwReserved2), address(pReserved3), address(op0), address(pOperatorData))
+
+fun PerformOperationOverUrlCacheA(pszUrlSearchPattern: CValuesRef<*>?, dwFlags: UInt, dwFilter: UInt, GroupId: Long, pReserved1: CValuesRef<*>?, pdwReserved2: CValuesRef<*>?, pReserved3: CValuesRef<*>?, op0: CValuesRef<*>?, pOperatorData: CValuesRef<*>?): Int = memScoped { PerformOperationOverUrlCacheA(pszUrlSearchPattern?.getPointer(this), dwFlags, dwFilter, GroupId, pReserved1?.getPointer(this), pdwReserved2?.getPointer(this), pReserved3?.getPointer(this), op0?.getPointer(this), pOperatorData?.getPointer(this)) }
+
+fun IsProfilesEnabled(): Int = proc(procs, 281, "WININET.dll", "IsProfilesEnabled").toCPointer<CFunction<() -> Int>>()!!()
+
+fun InternalInternetGetCookie(lpszUrl: CPointer<*>?, lpszCookieData: CPointer<*>?, lpdwDataSize: CPointer<*>?): UInt = proc(procs, 282, "WININET.dll", "InternalInternetGetCookie").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpszUrl), address(lpszCookieData), address(lpdwDataSize)).toUInt()
+
+fun InternalInternetGetCookie(lpszUrl: CValuesRef<*>?, lpszCookieData: CValuesRef<*>?, lpdwDataSize: CValuesRef<*>?): UInt = memScoped { InternalInternetGetCookie(lpszUrl?.getPointer(this), lpszCookieData?.getPointer(this), lpdwDataSize?.getPointer(this)) }
+
+fun ImportCookieFileA(szFilename: CPointer<*>?): Int = proc(procs, 283, "WININET.dll", "ImportCookieFileA").toCPointer<CFunction<(Long) -> Int>>()!!(address(szFilename))
+
+fun ImportCookieFileA(szFilename: CValuesRef<*>?): Int = memScoped { ImportCookieFileA(szFilename?.getPointer(this)) }
+
+fun ImportCookieFileW(szFilename: CPointer<*>?): Int = proc(procs, 284, "WININET.dll", "ImportCookieFileW").toCPointer<CFunction<(Long) -> Int>>()!!(address(szFilename))
+
+fun ImportCookieFileW(szFilename: CValuesRef<*>?): Int = memScoped { ImportCookieFileW(szFilename?.getPointer(this)) }
+
+fun ExportCookieFileA(szFilename: CPointer<*>?, fAppend: Int): Int = proc(procs, 285, "WININET.dll", "ExportCookieFileA").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(szFilename), fAppend)
+
+fun ExportCookieFileA(szFilename: CValuesRef<*>?, fAppend: Int): Int = memScoped { ExportCookieFileA(szFilename?.getPointer(this), fAppend) }
+
+fun ExportCookieFileW(szFilename: CPointer<*>?, fAppend: Int): Int = proc(procs, 286, "WININET.dll", "ExportCookieFileW").toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(szFilename), fAppend)
+
+fun ExportCookieFileW(szFilename: CValuesRef<*>?, fAppend: Int): Int = memScoped { ExportCookieFileW(szFilename?.getPointer(this), fAppend) }
+
+fun IsDomainLegalCookieDomainA(pchDomain: CPointer<*>?, pchFullDomain: CPointer<*>?): Int = proc(procs, 287, "WININET.dll", "IsDomainLegalCookieDomainA").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(pchDomain), address(pchFullDomain))
+
+fun IsDomainLegalCookieDomainA(pchDomain: CValuesRef<*>?, pchFullDomain: CValuesRef<*>?): Int = memScoped { IsDomainLegalCookieDomainA(pchDomain?.getPointer(this), pchFullDomain?.getPointer(this)) }
+
+fun IsDomainLegalCookieDomainW(pchDomain: CPointer<*>?, pchFullDomain: CPointer<*>?): Int = proc(procs, 288, "WININET.dll", "IsDomainLegalCookieDomainW").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(pchDomain), address(pchFullDomain))
+
+fun IsDomainLegalCookieDomainW(pchDomain: CValuesRef<*>?, pchFullDomain: CValuesRef<*>?): Int = memScoped { IsDomainLegalCookieDomainW(pchDomain?.getPointer(this), pchFullDomain?.getPointer(this)) }
+
+fun HttpWebSocketCompleteUpgrade(hRequest: CPointer<*>?, dwContext: ULong): COpaquePointer? = proc(procs, 289, "WININET.dll", "HttpWebSocketCompleteUpgrade").toCPointer<CFunction<(Long, Long) -> Long>>()!!(address(hRequest), dwContext.toLong()).toCPointer<COpaque>()
+
+fun HttpWebSocketCompleteUpgrade(hRequest: CValuesRef<*>?, dwContext: ULong): COpaquePointer? = memScoped { HttpWebSocketCompleteUpgrade(hRequest?.getPointer(this), dwContext) }
+
+fun HttpWebSocketSend(hWebSocket: CPointer<*>?, BufferType: Int, pvBuffer: CPointer<*>?, dwBufferLength: UInt): Int = proc(procs, 290, "WININET.dll", "HttpWebSocketSend").toCPointer<CFunction<(Long, Int, Long, Int) -> Int>>()!!(address(hWebSocket), BufferType, address(pvBuffer), dwBufferLength.toInt())
+
+fun HttpWebSocketSend(hWebSocket: CValuesRef<*>?, BufferType: Int, pvBuffer: CValuesRef<*>?, dwBufferLength: UInt): Int = memScoped { HttpWebSocketSend(hWebSocket?.getPointer(this), BufferType, pvBuffer?.getPointer(this), dwBufferLength) }
+
+fun HttpWebSocketReceive(hWebSocket: CPointer<*>?, pvBuffer: CPointer<*>?, dwBufferLength: UInt, pdwBytesRead: CPointer<*>?, pBufferType: CPointer<*>?): Int = proc(procs, 291, "WININET.dll", "HttpWebSocketReceive").toCPointer<CFunction<(Long, Long, Int, Long, Long) -> Int>>()!!(address(hWebSocket), address(pvBuffer), dwBufferLength.toInt(), address(pdwBytesRead), address(pBufferType))
+
+fun HttpWebSocketReceive(hWebSocket: CValuesRef<*>?, pvBuffer: CValuesRef<*>?, dwBufferLength: UInt, pdwBytesRead: CValuesRef<*>?, pBufferType: CValuesRef<*>?): Int = memScoped { HttpWebSocketReceive(hWebSocket?.getPointer(this), pvBuffer?.getPointer(this), dwBufferLength, pdwBytesRead?.getPointer(this), pBufferType?.getPointer(this)) }
+
+fun HttpWebSocketClose(hWebSocket: CPointer<*>?, usStatus: UShort, pvReason: CPointer<*>?, dwReasonLength: UInt): Int = proc(procs, 292, "WININET.dll", "HttpWebSocketClose").toCPointer<CFunction<(Long, Int, Long, Int) -> Int>>()!!(address(hWebSocket), usStatus.toInt(), address(pvReason), dwReasonLength.toInt())
+
+fun HttpWebSocketClose(hWebSocket: CValuesRef<*>?, usStatus: UShort, pvReason: CValuesRef<*>?, dwReasonLength: UInt): Int = memScoped { HttpWebSocketClose(hWebSocket?.getPointer(this), usStatus, pvReason?.getPointer(this), dwReasonLength) }
+
+fun HttpWebSocketShutdown(hWebSocket: CPointer<*>?, usStatus: UShort, pvReason: CPointer<*>?, dwReasonLength: UInt): Int = proc(procs, 293, "WININET.dll", "HttpWebSocketShutdown").toCPointer<CFunction<(Long, Int, Long, Int) -> Int>>()!!(address(hWebSocket), usStatus.toInt(), address(pvReason), dwReasonLength.toInt())
+
+fun HttpWebSocketShutdown(hWebSocket: CValuesRef<*>?, usStatus: UShort, pvReason: CValuesRef<*>?, dwReasonLength: UInt): Int = memScoped { HttpWebSocketShutdown(hWebSocket?.getPointer(this), usStatus, pvReason?.getPointer(this), dwReasonLength) }
+
+fun HttpWebSocketQueryCloseStatus(hWebSocket: CPointer<*>?, pusStatus: CPointer<*>?, pvReason: CPointer<*>?, dwReasonLength: UInt, pdwReasonLengthConsumed: CPointer<*>?): Int = proc(procs, 294, "WININET.dll", "HttpWebSocketQueryCloseStatus").toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(hWebSocket), address(pusStatus), address(pvReason), dwReasonLength.toInt(), address(pdwReasonLengthConsumed))
+
+fun HttpWebSocketQueryCloseStatus(hWebSocket: CValuesRef<*>?, pusStatus: CValuesRef<*>?, pvReason: CValuesRef<*>?, dwReasonLength: UInt, pdwReasonLengthConsumed: CValuesRef<*>?): Int = memScoped { HttpWebSocketQueryCloseStatus(hWebSocket?.getPointer(this), pusStatus?.getPointer(this), pvReason?.getPointer(this), dwReasonLength, pdwReasonLengthConsumed?.getPointer(this)) }
+
+fun InternetConvertUrlFromWireToWideChar(pcszUrl: CPointer<*>?, cchUrl: UInt, pcwszBaseUrl: CPointer<*>?, dwCodePageHost: UInt, dwCodePagePath: UInt, fEncodePathExtra: Int, dwCodePageExtra: UInt, ppwszConvertedUrl: CPointer<*>?): UInt = proc(procs, 295, "WININET.dll", "InternetConvertUrlFromWireToWideChar").toCPointer<CFunction<(Long, Int, Long, Int, Int, Int, Int, Long) -> Int>>()!!(address(pcszUrl), cchUrl.toInt(), address(pcwszBaseUrl), dwCodePageHost.toInt(), dwCodePagePath.toInt(), fEncodePathExtra, dwCodePageExtra.toInt(), address(ppwszConvertedUrl)).toUInt()
+
+fun InternetConvertUrlFromWireToWideChar(pcszUrl: CValuesRef<*>?, cchUrl: UInt, pcwszBaseUrl: CValuesRef<*>?, dwCodePageHost: UInt, dwCodePagePath: UInt, fEncodePathExtra: Int, dwCodePageExtra: UInt, ppwszConvertedUrl: CValuesRef<*>?): UInt = memScoped { InternetConvertUrlFromWireToWideChar(pcszUrl?.getPointer(this), cchUrl, pcwszBaseUrl?.getPointer(this), dwCodePageHost, dwCodePagePath, fEncodePathExtra, dwCodePageExtra, ppwszConvertedUrl?.getPointer(this)) }
+
+class AutoProxyHelperFunctions(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var lpVtbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class AutoProxyHelperVtbl(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    var IsResolvable: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var GetIPAddress: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var ResolveHostName: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var IsInNet: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var IsResolvableEx: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var GetIPAddressEx: Long
+        get() = memberAt<LongVar>(40L).value
+        set(value) {
+            memberAt<LongVar>(40L).value = value
+        }
+    var ResolveHostNameEx: Long
+        get() = memberAt<LongVar>(48L).value
+        set(value) {
+            memberAt<LongVar>(48L).value = value
+        }
+    var IsInNetEx: Long
+        get() = memberAt<LongVar>(56L).value
+        set(value) {
+            memberAt<LongVar>(56L).value = value
+        }
+    var SortIpList: Long
+        get() = memberAt<LongVar>(64L).value
+        set(value) {
+            memberAt<LongVar>(64L).value = value
+        }
+}
+
+typealias CACHE_CONFIG = UInt
+
+const val CACHE_CONFIG_FORCE_CLEANUP_FC: UInt = 0x20u
+
+const val CACHE_CONFIG_DISK_CACHE_PATHS_FC: UInt = 0x40u
+
+const val CACHE_CONFIG_SYNC_MODE_FC: UInt = 0x80u
+
+const val CACHE_CONFIG_CONTENT_PATHS_FC: UInt = 0x100u
+
+const val CACHE_CONFIG_HISTORY_PATHS_FC: UInt = 0x400u
+
+const val CACHE_CONFIG_COOKIES_PATHS_FC: UInt = 0x200u
+
+const val CACHE_CONFIG_QUOTA_FC: UInt = 0x800u
+
+const val CACHE_CONFIG_USER_MODE_FC: UInt = 0x1000u
+
+const val CACHE_CONFIG_CONTENT_USAGE_FC: UInt = 0x2000u
+
+const val CACHE_CONFIG_STICKY_CONTENT_USAGE_FC: UInt = 0x4000u
+
+class COOKIE_DLG_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var pszServer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var pic: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwStopWarning: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var cx: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var cy: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var pszHeader: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwOperation: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+}
+
+class CookieDecision(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var dwCookieState: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var fAllowSession: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+}
+
+typealias FORTCMD = Int
+
+const val FORTCMD_LOGON: Int = 1
+
+const val FORTCMD_LOGOFF: Int = 2
+
+const val FORTCMD_CHG_PERSONALITY: Int = 3
+
+typealias FORTSTAT = Int
+
+const val FORTSTAT_INSTALLED: Int = 1
+
+const val FORTSTAT_LOGGEDON: Int = 2
+
+typealias FTP_FLAGS = UInt
+
+const val FTP_TRANSFER_TYPE_ASCII: UInt = 0x1u
+
+const val FTP_TRANSFER_TYPE_BINARY: UInt = 0x2u
+
+const val FTP_TRANSFER_TYPE_UNKNOWN: UInt = 0x0u
+
+const val INTERNET_FLAG_TRANSFER_ASCII: UInt = 0x1u
+
+const val INTERNET_FLAG_TRANSFER_BINARY: UInt = 0x2u
+
+class GOPHER_ABSTRACT_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var ShortAbstract: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var AbstractFile: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+class GOPHER_ADMIN_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Comment: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var EmailAddress: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+class GOPHER_ASK_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var QuestionType: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var QuestionText: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+class GOPHER_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    class _AttributeType_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(24, 8)
+
+        val Admin: GOPHER_ADMIN_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val ModDate: GOPHER_MOD_DATE_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Ttl: GOPHER_TTL_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Score: GOPHER_SCORE_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val ScoreRange: GOPHER_SCORE_RANGE_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Site: GOPHER_SITE_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Organization: GOPHER_ORGANIZATION_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Location: GOPHER_LOCATION_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val GeographicalLocation: GOPHER_GEOGRAPHICAL_LOCATION_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val TimeZone: GOPHER_TIMEZONE_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Provider: GOPHER_PROVIDER_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Version: GOPHER_VERSION_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Abstract: GOPHER_ABSTRACT_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val View: GOPHER_VIEW_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Veronica: GOPHER_VERONICA_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Ask: GOPHER_ASK_ATTRIBUTE_TYPE get() = memberAt(0L)
+        val Unknown: GOPHER_UNKNOWN_ATTRIBUTE_TYPE get() = memberAt(0L)
+    }
+
+    var CategoryId: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var AttributeId: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val AttributeType: _AttributeType_e__Union get() = memberAt(8L)
+}
+
+class GOPHER_FIND_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(808, 4)
+
+    val DisplayString: CPointer<ByteVar> get() = arrayMemberAt(0L)
+    var GopherType: UInt
+        get() = memberAt<UIntVar>(132L).value
+        set(value) {
+            memberAt<UIntVar>(132L).value = value
+        }
+    var SizeLow: UInt
+        get() = memberAt<UIntVar>(136L).value
+        set(value) {
+            memberAt<UIntVar>(136L).value = value
+        }
+    var SizeHigh: UInt
+        get() = memberAt<UIntVar>(140L).value
+        set(value) {
+            memberAt<UIntVar>(140L).value = value
+        }
+    val LastModificationTime: platform.windows.FILETIME get() = memberAt(144L)
+    val Locator: CPointer<ByteVar> get() = arrayMemberAt(152L)
+}
+
+class GOPHER_FIND_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1588, 4)
+
+    val DisplayString: CPointer<UShortVar> get() = arrayMemberAt(0L)
+    var GopherType: UInt
+        get() = memberAt<UIntVar>(260L).value
+        set(value) {
+            memberAt<UIntVar>(260L).value = value
+        }
+    var SizeLow: UInt
+        get() = memberAt<UIntVar>(264L).value
+        set(value) {
+            memberAt<UIntVar>(264L).value = value
+        }
+    var SizeHigh: UInt
+        get() = memberAt<UIntVar>(268L).value
+        set(value) {
+            memberAt<UIntVar>(268L).value = value
+        }
+    val LastModificationTime: platform.windows.FILETIME get() = memberAt(272L)
+    val Locator: CPointer<UShortVar> get() = arrayMemberAt(280L)
+}
+
+class GOPHER_GEOGRAPHICAL_LOCATION_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    var DegreesNorth: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var MinutesNorth: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var SecondsNorth: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var DegreesEast: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var MinutesEast: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var SecondsEast: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+}
+
+class GOPHER_LOCATION_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var Location: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class GOPHER_MOD_DATE_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    val DateAndTime: platform.windows.FILETIME get() = memberAt(0L)
+}
+
+class GOPHER_ORGANIZATION_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var Organization: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class GOPHER_PROVIDER_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var Provider: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class GOPHER_SCORE_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Score: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+}
+
+class GOPHER_SCORE_RANGE_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var LowerBound: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var UpperBound: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+}
+
+class GOPHER_SITE_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var Site: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class GOPHER_TIMEZONE_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Zone: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+}
+
+class GOPHER_TTL_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Ttl: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias GOPHER_TYPE = UInt
+
+const val GOPHER_TYPE_ASK: UInt = 0x40000000u
+
+const val GOPHER_TYPE_BINARY: UInt = 0x200u
+
+const val GOPHER_TYPE_BITMAP: UInt = 0x4000u
+
+const val GOPHER_TYPE_CALENDAR: UInt = 0x80000u
+
+const val GOPHER_TYPE_CSO: UInt = 0x4u
+
+const val GOPHER_TYPE_DIRECTORY: UInt = 0x2u
+
+const val GOPHER_TYPE_DOS_ARCHIVE: UInt = 0x20u
+
+const val GOPHER_TYPE_ERROR: UInt = 0x8u
+
+const val GOPHER_TYPE_GIF: UInt = 0x1000u
+
+const val GOPHER_TYPE_GOPHER_PLUS: UInt = 0x80000000u
+
+const val GOPHER_TYPE_HTML: UInt = 0x20000u
+
+const val GOPHER_TYPE_IMAGE: UInt = 0x2000u
+
+const val GOPHER_TYPE_INDEX_SERVER: UInt = 0x80u
+
+const val GOPHER_TYPE_INLINE: UInt = 0x100000u
+
+const val GOPHER_TYPE_MAC_BINHEX: UInt = 0x10u
+
+const val GOPHER_TYPE_MOVIE: UInt = 0x8000u
+
+const val GOPHER_TYPE_PDF: UInt = 0x40000u
+
+const val GOPHER_TYPE_REDUNDANT: UInt = 0x400u
+
+const val GOPHER_TYPE_SOUND: UInt = 0x10000u
+
+const val GOPHER_TYPE_TELNET: UInt = 0x100u
+
+const val GOPHER_TYPE_TEXT_FILE: UInt = 0x1u
+
+const val GOPHER_TYPE_TN3270: UInt = 0x800u
+
+const val GOPHER_TYPE_UNIX_UUENCODED: UInt = 0x40u
+
+const val GOPHER_TYPE_UNKNOWN: UInt = 0x20000000u
+
+class GOPHER_UNKNOWN_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var Text: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class GOPHER_VERONICA_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var TreeWalk: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+}
+
+class GOPHER_VERSION_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var Version: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class GOPHER_VIEW_ATTRIBUTE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var ContentType: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var Language: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+typealias HTTP_ADDREQ_FLAG = UInt
+
+const val HTTP_ADDREQ_FLAG_ADD: UInt = 0x20000000u
+
+const val HTTP_ADDREQ_FLAG_ADD_IF_NEW: UInt = 0x10000000u
+
+const val HTTP_ADDREQ_FLAG_COALESCE: UInt = 0x40000000u
+
+const val HTTP_ADDREQ_FLAG_COALESCE_WITH_COMMA: UInt = 0x40000000u
+
+const val HTTP_ADDREQ_FLAG_COALESCE_WITH_SEMICOLON: UInt = 0x1000000u
+
+const val HTTP_ADDREQ_FLAG_REPLACE: UInt = 0x80000000u
+
+typealias HTTP_POLICY_EXTENSION_TYPE = Int
+
+const val POLICY_EXTENSION_TYPE_NONE: Int = 0
+
+const val POLICY_EXTENSION_TYPE_WINHTTP: Int = 1
+
+const val POLICY_EXTENSION_TYPE_WININET: Int = 2
+
+typealias HTTP_POLICY_EXTENSION_VERSION = Int
+
+const val POLICY_EXTENSION_VERSION1: Int = 1
+
+class HTTP_PUSH_NOTIFICATION_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var ChannelStatusValid: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var ChannelStatus: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class HTTP_PUSH_TRANSPORT_SETTING(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    val TransportSettingId: GUID get() = memberAt(0L)
+    val BrokerEventId: GUID get() = memberAt(16L)
+}
+
+typealias HTTP_PUSH_WAIT_HANDLE = COpaquePointer?
+
+typealias HTTP_PUSH_WAIT_TYPE = Int
+
+const val HttpPushWaitEnableComplete: Int = 0
+
+const val HttpPushWaitReceiveComplete: Int = 1
+
+const val HttpPushWaitSendComplete: Int = 2
+
+class HTTP_REQUEST_TIMES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(264, 8)
+
+    var cTimes: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val rgTimes: CPointer<ULongVar> get() = arrayMemberAt(8L)
+}
+
+class HTTP_WEB_SOCKET_ASYNC_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    val AsyncResult: INTERNET_ASYNC_RESULT get() = memberAt(0L)
+    var Operation: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var BufferType: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var dwBytesTransferred: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+typealias HTTP_WEB_SOCKET_BUFFER_TYPE = Int
+
+const val HTTP_WEB_SOCKET_BINARY_MESSAGE_TYPE: Int = 0
+
+const val HTTP_WEB_SOCKET_BINARY_FRAGMENT_TYPE: Int = 1
+
+const val HTTP_WEB_SOCKET_UTF8_MESSAGE_TYPE: Int = 2
+
+const val HTTP_WEB_SOCKET_UTF8_FRAGMENT_TYPE: Int = 3
+
+const val HTTP_WEB_SOCKET_CLOSE_TYPE: Int = 4
+
+const val HTTP_WEB_SOCKET_PING_TYPE: Int = 5
+
+typealias HTTP_WEB_SOCKET_CLOSE_STATUS = Int
+
+const val HTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS: Int = 1000
+
+const val HTTP_WEB_SOCKET_ENDPOINT_TERMINATED_CLOSE_STATUS: Int = 1001
+
+const val HTTP_WEB_SOCKET_PROTOCOL_ERROR_CLOSE_STATUS: Int = 1002
+
+const val HTTP_WEB_SOCKET_INVALID_DATA_TYPE_CLOSE_STATUS: Int = 1003
+
+const val HTTP_WEB_SOCKET_EMPTY_CLOSE_STATUS: Int = 1005
+
+const val HTTP_WEB_SOCKET_ABORTED_CLOSE_STATUS: Int = 1006
+
+const val HTTP_WEB_SOCKET_INVALID_PAYLOAD_CLOSE_STATUS: Int = 1007
+
+const val HTTP_WEB_SOCKET_POLICY_VIOLATION_CLOSE_STATUS: Int = 1008
+
+const val HTTP_WEB_SOCKET_MESSAGE_TOO_BIG_CLOSE_STATUS: Int = 1009
+
+const val HTTP_WEB_SOCKET_UNSUPPORTED_EXTENSIONS_CLOSE_STATUS: Int = 1010
+
+const val HTTP_WEB_SOCKET_SERVER_ERROR_CLOSE_STATUS: Int = 1011
+
+const val HTTP_WEB_SOCKET_SECURE_HANDSHAKE_ERROR_CLOSE_STATUS: Int = 1015
+
+typealias HTTP_WEB_SOCKET_OPERATION = Int
+
+const val HTTP_WEB_SOCKET_SEND_OPERATION: Int = 0
+
+const val HTTP_WEB_SOCKET_RECEIVE_OPERATION: Int = 1
+
+const val HTTP_WEB_SOCKET_CLOSE_OPERATION: Int = 2
+
+const val HTTP_WEB_SOCKET_SHUTDOWN_OPERATION: Int = 3
+
+private fun abiIDialBranding_3(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDialBranding_4(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+open class IDialBranding(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun Initialize(pwzConnectoid: CPointer<*>?): Int = checkHresult(abiIDialBranding_3(ptr, pwzConnectoid))
+    fun Initialize(pwzConnectoid: CValuesRef<*>?): Int = memScoped { Initialize(pwzConnectoid?.getPointer(this)) }
+    fun GetBitmap(dwIndex: UInt, phBitmap: CPointer<*>?): Int = checkHresult(abiIDialBranding_4(ptr, dwIndex, phBitmap))
+    fun GetBitmap(dwIndex: UInt, phBitmap: CValuesRef<*>?): Int = memScoped { GetBitmap(dwIndex, phBitmap?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x8aecafa9u, 0x4306u, 0x43ccu, 0x8c5a765f2979cc16uL)
+    }
+}
+
+interface IDialBrandingImpl {
+    fun Initialize(pwzConnectoid: COpaquePointer?): Int
+    fun GetBitmap(dwIndex: UInt, phBitmap: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x8aecafa9u, 0x4306u, 0x43ccu, 0x8c5a765f2979cc16uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x8aecafa9u, 0x4306u, 0x43ccu, 0x8c5a765f2979cc16uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDialBrandingImpl).Initialize(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDialBrandingImpl).GetBitmap(a0, a1) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDialEngine_3(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDialEngine_4(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: UInt): Int = method(self, 4).toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(self), address(a0), address(a1), a2.toInt())
+
+private fun abiIDialEngine_5(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDialEngine_6(self: COpaquePointer?): Int = method(self, 6).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDialEngine_7(self: COpaquePointer?): Int = method(self, 7).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDialEngine_8(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDialEngine_9(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+open class IDialEngine(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun Initialize(pwzConnectoid: CPointer<*>?, pIDES: CPointer<*>?): Int = checkHresult(abiIDialEngine_3(ptr, pwzConnectoid, pIDES))
+    fun Initialize(pwzConnectoid: CValuesRef<*>?, pIDES: CValuesRef<*>?): Int = memScoped { Initialize(pwzConnectoid?.getPointer(this), pIDES?.getPointer(this)) }
+    fun GetProperty(pwzProperty: CPointer<*>?, pwzValue: CPointer<*>?, dwBufSize: UInt): Int = checkHresult(abiIDialEngine_4(ptr, pwzProperty, pwzValue, dwBufSize))
+    fun GetProperty(pwzProperty: CValuesRef<*>?, pwzValue: CValuesRef<*>?, dwBufSize: UInt): Int = memScoped { GetProperty(pwzProperty?.getPointer(this), pwzValue?.getPointer(this), dwBufSize) }
+    fun SetProperty(pwzProperty: CPointer<*>?, pwzValue: CPointer<*>?): Int = checkHresult(abiIDialEngine_5(ptr, pwzProperty, pwzValue))
+    fun SetProperty(pwzProperty: CValuesRef<*>?, pwzValue: CValuesRef<*>?): Int = memScoped { SetProperty(pwzProperty?.getPointer(this), pwzValue?.getPointer(this)) }
+    fun Dial(): Int = checkHresult(abiIDialEngine_6(ptr))
+    fun HangUp(): Int = checkHresult(abiIDialEngine_7(ptr))
+    fun GetConnectedState(pdwState: CPointer<*>?): Int = checkHresult(abiIDialEngine_8(ptr, pdwState))
+    fun GetConnectedState(pdwState: CValuesRef<*>?): Int = memScoped { GetConnectedState(pdwState?.getPointer(this)) }
+    fun GetConnectHandle(pdwHandle: CPointer<*>?): Int = checkHresult(abiIDialEngine_9(ptr, pdwHandle))
+    fun GetConnectHandle(pdwHandle: CValuesRef<*>?): Int = memScoped { GetConnectHandle(pdwHandle?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x39fd782bu, 0x7905u, 0x40d5u, 0x91483c9b190423d5uL)
+    }
+}
+
+interface IDialEngineImpl {
+    fun Initialize(pwzConnectoid: COpaquePointer?, pIDES: COpaquePointer?): Int
+    fun GetProperty(pwzProperty: COpaquePointer?, pwzValue: COpaquePointer?, dwBufSize: UInt): Int
+    fun SetProperty(pwzProperty: COpaquePointer?, pwzValue: COpaquePointer?): Int
+    fun Dial(): Int
+    fun HangUp(): Int
+    fun GetConnectedState(pdwState: COpaquePointer?): Int
+    fun GetConnectHandle(pdwHandle: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x39fd782bu, 0x7905u, 0x40d5u, 0x91483c9b190423d5uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x39fd782bu, 0x7905u, 0x40d5u, 0x91483c9b190423d5uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDialEngineImpl).Initialize(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: UInt -> implemented(self) { (it as IDialEngineImpl).GetProperty(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDialEngineImpl).SetProperty(a0, a1) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDialEngineImpl).Dial() } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDialEngineImpl).HangUp() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDialEngineImpl).GetConnectedState(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDialEngineImpl).GetConnectHandle(a0) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDialEventSink_3(self: COpaquePointer?, a0: UInt, a1: UInt): Int = method(self, 3).toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt())
+
+open class IDialEventSink(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun OnEvent(dwEvent: UInt, dwStatus: UInt): Int = checkHresult(abiIDialEventSink_3(ptr, dwEvent, dwStatus))
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x2d86f4ffu, 0x6e2du, 0x4488u, 0xb2e96934afd41beauL)
+    }
+}
+
+interface IDialEventSinkImpl {
+    fun OnEvent(dwEvent: UInt, dwStatus: UInt): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x2d86f4ffu, 0x6e2du, 0x4488u, 0xb2e96934afd41beauL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x2d86f4ffu, 0x6e2du, 0x4488u, 0xb2e96934afd41beauL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt -> implemented(self) { (it as IDialEventSinkImpl).OnEvent(a0, a1) } },
+            ))
+        }
+    }
+}
+
+typealias INTERNET_ACCESS_TYPE = UInt
+
+const val INTERNET_OPEN_TYPE_DIRECT: UInt = 0x1u
+
+const val INTERNET_OPEN_TYPE_PRECONFIG: UInt = 0x0u
+
+const val INTERNET_OPEN_TYPE_PROXY: UInt = 0x3u
+
+class INTERNET_ASYNC_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var dwResult: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var dwError: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class INTERNET_AUTH_NOTIFY_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var cbStruct: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwOptions: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var pfnNotify: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwContext: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+}
+
+typealias INTERNET_AUTODIAL = UInt
+
+const val INTERNET_AUTODIAL_FAILIFSECURITYCHECK: UInt = 0x4u
+
+const val INTERNET_AUTODIAL_FORCE_ONLINE: UInt = 0x1u
+
+const val INTERNET_AUTODIAL_FORCE_UNATTENDED: UInt = 0x2u
+
+const val INTERNET_AUTODIAL_OVERRIDE_NET_PRESENT: UInt = 0x8u
+
+class INTERNET_BUFFERSA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var dwStructSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Next: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpcszHeader: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwHeadersLength: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwHeadersTotal: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var lpvBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwBufferLength: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwBufferTotal: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwOffsetLow: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwOffsetHigh: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+}
+
+class INTERNET_BUFFERSW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var dwStructSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Next: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpcszHeader: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwHeadersLength: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwHeadersTotal: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var lpvBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwBufferLength: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwBufferTotal: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwOffsetLow: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwOffsetHigh: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+}
+
+class INTERNET_CACHE_CONFIG_INFOA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(300, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(264, 4)
+
+        class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(264, 4)
+
+            val CachePath: CPointer<ByteVar> get() = arrayMemberAt(0L)
+            var dwCacheSize: UInt
+                get() = memberAt<UIntVar>(260L).value
+                set(value) {
+                    memberAt<UIntVar>(260L).value = value
+                }
+        }
+
+        val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+        val CachePaths: CPointer<INTERNET_CACHE_CONFIG_PATH_ENTRYA> get() = arrayMemberAt(0L)
+    }
+
+    var dwStructSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwContainer: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwQuota: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwReserved4: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var fPerUser: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var dwSyncMode: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwNumCachePaths: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(28L)
+    var dwNormalUsage: UInt
+        get() = memberAt<UIntVar>(292L).value
+        set(value) {
+            memberAt<UIntVar>(292L).value = value
+        }
+    var dwExemptUsage: UInt
+        get() = memberAt<UIntVar>(296L).value
+        set(value) {
+            memberAt<UIntVar>(296L).value = value
+        }
+}
+
+class INTERNET_CACHE_CONFIG_INFOW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(560, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(524, 4)
+
+        class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(524, 4)
+
+            val CachePath: CPointer<UShortVar> get() = arrayMemberAt(0L)
+            var dwCacheSize: UInt
+                get() = memberAt<UIntVar>(520L).value
+                set(value) {
+                    memberAt<UIntVar>(520L).value = value
+                }
+        }
+
+        val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+        val CachePaths: CPointer<INTERNET_CACHE_CONFIG_PATH_ENTRYW> get() = arrayMemberAt(0L)
+    }
+
+    var dwStructSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwContainer: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwQuota: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwReserved4: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var fPerUser: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var dwSyncMode: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwNumCachePaths: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(28L)
+    var dwNormalUsage: UInt
+        get() = memberAt<UIntVar>(552L).value
+        set(value) {
+            memberAt<UIntVar>(552L).value = value
+        }
+    var dwExemptUsage: UInt
+        get() = memberAt<UIntVar>(556L).value
+        set(value) {
+            memberAt<UIntVar>(556L).value = value
+        }
+}
+
+class INTERNET_CACHE_CONFIG_PATH_ENTRYA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(264, 4)
+
+    val CachePath: CPointer<ByteVar> get() = arrayMemberAt(0L)
+    var dwCacheSize: UInt
+        get() = memberAt<UIntVar>(260L).value
+        set(value) {
+            memberAt<UIntVar>(260L).value = value
+        }
+}
+
+class INTERNET_CACHE_CONFIG_PATH_ENTRYW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(524, 4)
+
+    val CachePath: CPointer<UShortVar> get() = arrayMemberAt(0L)
+    var dwCacheSize: UInt
+        get() = memberAt<UIntVar>(520L).value
+        set(value) {
+            memberAt<UIntVar>(520L).value = value
+        }
+}
+
+class INTERNET_CACHE_CONTAINER_INFOA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var dwCacheVersion: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpszName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpszCachePrefix: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lpszVolumeLabel: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var lpszVolumeTitle: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class INTERNET_CACHE_CONTAINER_INFOW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var dwCacheVersion: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpszName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpszCachePrefix: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lpszVolumeLabel: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var lpszVolumeTitle: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class INTERNET_CACHE_ENTRY_INFOA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(112, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwReserved: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwExemptDelta: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var dwStructSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpszSourceUrlName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpszLocalFileName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var CacheEntryType: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwUseCount: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwHitRate: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwSizeLow: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwSizeHigh: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    val LastModifiedTime: platform.windows.FILETIME get() = memberAt(44L)
+    val ExpireTime: platform.windows.FILETIME get() = memberAt(52L)
+    val LastAccessTime: platform.windows.FILETIME get() = memberAt(60L)
+    val LastSyncTime: platform.windows.FILETIME get() = memberAt(68L)
+    var lpHeaderInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var dwHeaderInfoSize: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var lpszFileExtension: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(96L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(96L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(104L)
+}
+
+class INTERNET_CACHE_ENTRY_INFOW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(112, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwReserved: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwExemptDelta: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var dwStructSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpszSourceUrlName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpszLocalFileName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var CacheEntryType: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwUseCount: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwHitRate: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwSizeLow: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwSizeHigh: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    val LastModifiedTime: platform.windows.FILETIME get() = memberAt(44L)
+    val ExpireTime: platform.windows.FILETIME get() = memberAt(52L)
+    val LastAccessTime: platform.windows.FILETIME get() = memberAt(60L)
+    val LastSyncTime: platform.windows.FILETIME get() = memberAt(68L)
+    var lpHeaderInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var dwHeaderInfoSize: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var lpszFileExtension: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(96L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(96L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(104L)
+}
+
+class INTERNET_CACHE_GROUP_INFOA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(156, 4)
+
+    var dwGroupSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwGroupFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwGroupType: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwDiskUsage: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwDiskQuota: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val dwOwnerStorage: CPointer<UIntVar> get() = arrayMemberAt(20L)
+    val szGroupName: CPointer<ByteVar> get() = arrayMemberAt(36L)
+}
+
+class INTERNET_CACHE_GROUP_INFOW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(276, 4)
+
+    var dwGroupSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwGroupFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwGroupType: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwDiskUsage: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwDiskQuota: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val dwOwnerStorage: CPointer<UIntVar> get() = arrayMemberAt(20L)
+    val szGroupName: CPointer<UShortVar> get() = arrayMemberAt(36L)
+}
+
+class INTERNET_CACHE_TIMESTAMPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    val ftExpires: platform.windows.FILETIME get() = memberAt(0L)
+    val ftLastModified: platform.windows.FILETIME get() = memberAt(8L)
+}
+
+class INTERNET_CALLBACK_COOKIE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var pcwszName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var pcwszValue: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var pcwszDomain: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var pcwszPath: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    val ftExpires: platform.windows.FILETIME get() = memberAt(32L)
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+}
+
+class INTERNET_CERTIFICATE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    val ftExpiry: platform.windows.FILETIME get() = memberAt(0L)
+    val ftStart: platform.windows.FILETIME get() = memberAt(8L)
+    var lpszSubjectInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lpszIssuerInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var lpszProtocolName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var lpszSignatureAlgName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var lpszEncryptionAlgName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var dwKeySize: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+}
+
+class INTERNET_CONNECTED_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var dwConnectedState: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+typealias INTERNET_CONNECTION = UInt
+
+const val INTERNET_CONNECTION_CONFIGURED: UInt = 0x40u
+
+const val INTERNET_CONNECTION_LAN: UInt = 0x2u
+
+const val INTERNET_CONNECTION_MODEM: UInt = 0x1u
+
+const val INTERNET_CONNECTION_MODEM_BUSY: UInt = 0x8u
+
+const val INTERNET_CONNECTION_OFFLINE: UInt = 0x20u
+
+const val INTERNET_CONNECTION_PROXY: UInt = 0x4u
+
+const val INTERNET_RAS_INSTALLED: UInt = 0x10u
+
+class INTERNET_COOKIE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    var cbSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var pszName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var pszData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var pszDomain: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var pszPath: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var pftExpires: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var pszUrl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var pszP3PPolicy: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+}
+
+class INTERNET_COOKIE2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var pwszName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var pwszValue: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var pwszDomain: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var pwszPath: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    val ftExpires: platform.windows.FILETIME get() = memberAt(36L)
+    var fExpiresSet: Int
+        get() = memberAt<IntVar>(44L).value
+        set(value) {
+            memberAt<IntVar>(44L).value = value
+        }
+}
+
+typealias INTERNET_COOKIE_FLAGS = UInt
+
+const val INTERNET_COOKIE_HTTPONLY: UInt = 0x2000u
+
+const val INTERNET_COOKIE_THIRD_PARTY: UInt = 0x10u
+
+const val INTERNET_FLAG_RESTRICTED_ZONE: UInt = 0x20000u
+
+class INTERNET_CREDENTIALS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 8)
+
+        class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(16, 8)
+
+            var lpcwszUserName: COpaquePointer?
+                get() = memberAt<COpaquePointerVar>(0L).value
+                set(value) {
+                    memberAt<COpaquePointerVar>(0L).value = value
+                }
+            var lpcwszPassword: COpaquePointer?
+                get() = memberAt<COpaquePointerVar>(8L).value
+                set(value) {
+                    memberAt<COpaquePointerVar>(8L).value = value
+                }
+        }
+
+        val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+        var pAuthIdentityOpaque: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    var lpcwszHostName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwPort: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwScheme: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var lpcwszUrl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lpcwszRealm: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var fAuthIdentity: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(40L)
+}
+
+class INTERNET_DIAGNOSTIC_SOCKET_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Socket: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var SourcePort: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var DestPort: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class INTERNET_DOWNLOAD_MODE_HANDLE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var pcwszFileName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var phFile: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+class INTERNET_END_BROWSER_SESSION_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var lpBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwBufferLength: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+typealias INTERNET_PER_CONN = UInt
+
+const val INTERNET_PER_CONN_AUTOCONFIG_URL: UInt = 0x4u
+
+const val INTERNET_PER_CONN_AUTODISCOVERY_FLAGS: UInt = 0x5u
+
+const val INTERNET_PER_CONN_FLAGS: UInt = 0x1u
+
+const val INTERNET_PER_CONN_PROXY_BYPASS: UInt = 0x3u
+
+const val INTERNET_PER_CONN_PROXY_SERVER: UInt = 0x2u
+
+const val INTERNET_PER_CONN_AUTOCONFIG_SECONDARY_URL: UInt = 0x6u
+
+const val INTERNET_PER_CONN_AUTOCONFIG_RELOAD_DELAY_MINS: UInt = 0x7u
+
+const val INTERNET_PER_CONN_AUTOCONFIG_LAST_DETECT_TIME: UInt = 0x8u
+
+const val INTERNET_PER_CONN_AUTOCONFIG_LAST_DETECT_URL: UInt = 0x9u
+
+class INTERNET_PER_CONN_OPTIONA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    class _Value_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwValue: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var pszValue: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        val ftValue: platform.windows.FILETIME get() = memberAt(0L)
+    }
+
+    var dwOption: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val Value: _Value_e__Union get() = memberAt(8L)
+}
+
+class INTERNET_PER_CONN_OPTIONW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    class _Value_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwValue: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var pszValue: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        val ftValue: platform.windows.FILETIME get() = memberAt(0L)
+    }
+
+    var dwOption: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val Value: _Value_e__Union get() = memberAt(8L)
+}
+
+class INTERNET_PER_CONN_OPTION_LISTA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var pszConnection: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwOptionCount: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwOptionError: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var pOptions: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class INTERNET_PER_CONN_OPTION_LISTW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var pszConnection: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwOptionCount: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwOptionError: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var pOptions: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class INTERNET_PREFETCH_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var dwStatus: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class INTERNET_PROXY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwAccessType: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpszProxy: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpszProxyBypass: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+typealias INTERNET_SCHEME = Int
+
+const val INTERNET_SCHEME_PARTIAL: Int = -2
+
+const val INTERNET_SCHEME_UNKNOWN: Int = -1
+
+const val INTERNET_SCHEME_DEFAULT: Int = 0
+
+const val INTERNET_SCHEME_FTP: Int = 1
+
+const val INTERNET_SCHEME_GOPHER: Int = 2
+
+const val INTERNET_SCHEME_HTTP: Int = 3
+
+const val INTERNET_SCHEME_HTTPS: Int = 4
+
+const val INTERNET_SCHEME_FILE: Int = 5
+
+const val INTERNET_SCHEME_NEWS: Int = 6
+
+const val INTERNET_SCHEME_MAILTO: Int = 7
+
+const val INTERNET_SCHEME_SOCKS: Int = 8
+
+const val INTERNET_SCHEME_JAVASCRIPT: Int = 9
+
+const val INTERNET_SCHEME_VBSCRIPT: Int = 10
+
+const val INTERNET_SCHEME_RES: Int = 11
+
+const val INTERNET_SCHEME_FIRST: Int = 1
+
+const val INTERNET_SCHEME_LAST: Int = 11
+
+class INTERNET_SECURITY_CONNECTION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(716, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var fSecure: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    val connectionInfo: windows.win32.security.authentication.identity.SecPkgContext_ConnectionInfo get() = memberAt(8L)
+    val cipherInfo: windows.win32.security.authentication.identity.SecPkgContext_CipherInfo get() = memberAt(36L)
+}
+
+class INTERNET_SECURITY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(760, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var pCertificate: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var pcCertChain: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    val connectionInfo: windows.win32.security.authentication.identity.SecPkgContext_ConnectionInfo get() = memberAt(24L)
+    val cipherInfo: windows.win32.security.authentication.identity.SecPkgContext_CipherInfo get() = memberAt(52L)
+    var pcUnverifiedCertChain: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(736L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(736L).value = value
+        }
+    val channelBindingToken: windows.win32.security.authentication.identity.SecPkgContext_Bindings get() = memberAt(744L)
+}
+
+class INTERNET_SERVER_CONNECTION_STATE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpcwszHostName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var fProxy: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var dwCounter: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwConnectionLimit: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwAvailableCreates: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwAvailableKeepAlives: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwActiveConnections: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwWaiters: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+}
+
+typealias INTERNET_STATE = UInt
+
+const val INTERNET_STATE_CONNECTED: UInt = 0x1u
+
+const val INTERNET_STATE_DISCONNECTED: UInt = 0x2u
+
+const val INTERNET_STATE_DISCONNECTED_BY_USER: UInt = 0x10u
+
+const val INTERNET_STATE_IDLE: UInt = 0x100u
+
+const val INTERNET_STATE_BUSY: UInt = 0x200u
+
+class INTERNET_VERSION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var dwMajorVersion: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwMinorVersion: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+private fun abiIProofOfPossessionCookieInfoManager_3(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+open class IProofOfPossessionCookieInfoManager(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun GetCookieInfoForUri(uri: CPointer<*>?, cookieInfoCount: CPointer<*>?, cookieInfo: CPointer<*>?): Int = checkHresult(abiIProofOfPossessionCookieInfoManager_3(ptr, uri, cookieInfoCount, cookieInfo))
+    fun GetCookieInfoForUri(uri: CValuesRef<*>?, cookieInfoCount: CValuesRef<*>?, cookieInfo: CValuesRef<*>?): Int = memScoped { GetCookieInfoForUri(uri?.getPointer(this), cookieInfoCount?.getPointer(this), cookieInfo?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xcdaece56u, 0x4edfu, 0x43dfu, 0xb11388e4556fa1bbuL)
+    }
+}
+
+interface IProofOfPossessionCookieInfoManagerImpl {
+    fun GetCookieInfoForUri(uri: COpaquePointer?, cookieInfoCount: COpaquePointer?, cookieInfo: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xcdaece56u, 0x4edfu, 0x43dfu, 0xb11388e4556fa1bbuL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0xcdaece56u, 0x4edfu, 0x43dfu, 0xb11388e4556fa1bbuL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IProofOfPossessionCookieInfoManagerImpl).GetCookieInfoForUri(a0, a1, a2) } },
+            ))
+        }
+    }
+}
+
+private fun abiIProofOfPossessionCookieInfoManager2_3(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), address(a3))
+
+open class IProofOfPossessionCookieInfoManager2(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun GetCookieInfoWithUriForAccount(webAccount: CPointer<*>?, uri: CPointer<*>?, cookieInfoCount: CPointer<*>?, cookieInfo: CPointer<*>?): Int = checkHresult(abiIProofOfPossessionCookieInfoManager2_3(ptr, webAccount, uri, cookieInfoCount, cookieInfo))
+    fun GetCookieInfoWithUriForAccount(webAccount: CValuesRef<*>?, uri: CValuesRef<*>?, cookieInfoCount: CValuesRef<*>?, cookieInfo: CValuesRef<*>?): Int = memScoped { GetCookieInfoWithUriForAccount(webAccount?.getPointer(this), uri?.getPointer(this), cookieInfoCount?.getPointer(this), cookieInfo?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x15e41407u, 0xb42fu, 0x4ae7u, 0x996634a087b2d713uL)
+    }
+}
+
+interface IProofOfPossessionCookieInfoManager2Impl {
+    fun GetCookieInfoWithUriForAccount(webAccount: COpaquePointer?, uri: COpaquePointer?, cookieInfoCount: COpaquePointer?, cookieInfo: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x15e41407u, 0xb42fu, 0x4ae7u, 0x996634a087b2d713uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x15e41407u, 0xb42fu, 0x4ae7u, 0x996634a087b2d713uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IProofOfPossessionCookieInfoManager2Impl).GetCookieInfoWithUriForAccount(a0, a1, a2, a3) } },
+            ))
+        }
+    }
+}
+
+private fun abiIProofOfPossessionCookieInfoManager3_3(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long, Int, Long, Long) -> Int>>()!!(address(self), address(a0), a1.toInt(), address(a2), address(a3))
+
+open class IProofOfPossessionCookieInfoManager3(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun GetCookieInfoForUriWithOptions(uri: CPointer<*>?, options: UInt, cookieInfoCount: CPointer<*>?, cookieInfo: CPointer<*>?): Int = checkHresult(abiIProofOfPossessionCookieInfoManager3_3(ptr, uri, options, cookieInfoCount, cookieInfo))
+    fun GetCookieInfoForUriWithOptions(uri: CValuesRef<*>?, options: UInt, cookieInfoCount: CValuesRef<*>?, cookieInfo: CValuesRef<*>?): Int = memScoped { GetCookieInfoForUriWithOptions(uri?.getPointer(this), options, cookieInfoCount?.getPointer(this), cookieInfo?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xc8891744u, 0x32bdu, 0x4a77u, 0xb92c0e79a2823b96uL)
+    }
+}
+
+interface IProofOfPossessionCookieInfoManager3Impl {
+    fun GetCookieInfoForUriWithOptions(uri: COpaquePointer?, options: UInt, cookieInfoCount: COpaquePointer?, cookieInfo: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xc8891744u, 0x32bdu, 0x4a77u, 0xb92c0e79a2823b96uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0xc8891744u, 0x32bdu, 0x4a77u, 0xb92c0e79a2823b96uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IProofOfPossessionCookieInfoManager3Impl).GetCookieInfoForUriWithOptions(a0, a1, a2, a3) } },
+            ))
+        }
+    }
+}
+
+private fun abiIProofOfPossessionCookieInfoManager4_3(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), address(a3))
+
+private fun abiIProofOfPossessionCookieInfoManager4_4(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?, a4: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long, Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), address(a3), address(a4))
+
+open class IProofOfPossessionCookieInfoManager4(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun GetCookieInfoForUriWithUserAgentId(uri: CPointer<*>?, uaClientId: CPointer<*>?, cookieInfoCount: CPointer<*>?, cookieInfo: CPointer<*>?): Int = checkHresult(abiIProofOfPossessionCookieInfoManager4_3(ptr, uri, uaClientId, cookieInfoCount, cookieInfo))
+    fun GetCookieInfoForUriWithUserAgentId(uri: CValuesRef<*>?, uaClientId: CValuesRef<*>?, cookieInfoCount: CValuesRef<*>?, cookieInfo: CValuesRef<*>?): Int = memScoped { GetCookieInfoForUriWithUserAgentId(uri?.getPointer(this), uaClientId?.getPointer(this), cookieInfoCount?.getPointer(this), cookieInfo?.getPointer(this)) }
+    fun GetCookieInfoWithUriAndUserAgentIdForAccount(webAccount: CPointer<*>?, uri: CPointer<*>?, uaClientId: CPointer<*>?, cookieInfoCount: CPointer<*>?, cookieInfo: CPointer<*>?): Int = checkHresult(abiIProofOfPossessionCookieInfoManager4_4(ptr, webAccount, uri, uaClientId, cookieInfoCount, cookieInfo))
+    fun GetCookieInfoWithUriAndUserAgentIdForAccount(webAccount: CValuesRef<*>?, uri: CValuesRef<*>?, uaClientId: CValuesRef<*>?, cookieInfoCount: CValuesRef<*>?, cookieInfo: CValuesRef<*>?): Int = memScoped { GetCookieInfoWithUriAndUserAgentIdForAccount(webAccount?.getPointer(this), uri?.getPointer(this), uaClientId?.getPointer(this), cookieInfoCount?.getPointer(this), cookieInfo?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x3b74c75bu, 0x6e3fu, 0x494eu, 0x95ec13174e12a89fuL)
+    }
+}
+
+interface IProofOfPossessionCookieInfoManager4Impl {
+    fun GetCookieInfoForUriWithUserAgentId(uri: COpaquePointer?, uaClientId: COpaquePointer?, cookieInfoCount: COpaquePointer?, cookieInfo: COpaquePointer?): Int
+    fun GetCookieInfoWithUriAndUserAgentIdForAccount(webAccount: COpaquePointer?, uri: COpaquePointer?, uaClientId: COpaquePointer?, cookieInfoCount: COpaquePointer?, cookieInfo: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x3b74c75bu, 0x6e3fu, 0x494eu, 0x95ec13174e12a89fuL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x3b74c75bu, 0x6e3fu, 0x494eu, 0x95ec13174e12a89fuL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IProofOfPossessionCookieInfoManager4Impl).GetCookieInfoForUriWithUserAgentId(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer?, a4: COpaquePointer? -> implemented(self) { (it as IProofOfPossessionCookieInfoManager4Impl).GetCookieInfoWithUriAndUserAgentIdForAccount(a0, a1, a2, a3, a4) } },
+            ))
+        }
+    }
+}
+
+class IncomingCookieState(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var cSession: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var cPersistent: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var cAccepted: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var cLeashed: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var cDowngraded: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var cBlocked: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var pszLocation: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class InternetCookieHistory(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var fAccepted: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var fLeashed: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var fDowngraded: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var fRejected: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+}
+
+typealias InternetCookieState = Int
+
+const val COOKIE_STATE_UNKNOWN: Int = 0
+
+const val COOKIE_STATE_ACCEPT: Int = 1
+
+const val COOKIE_STATE_PROMPT: Int = 2
+
+const val COOKIE_STATE_LEASH: Int = 3
+
+const val COOKIE_STATE_DOWNGRADE: Int = 4
+
+const val COOKIE_STATE_REJECT: Int = 5
+
+const val COOKIE_STATE_MAX: Int = 5
+
+class OutgoingCookieState(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var cSent: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var cSuppressed: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var pszLocation: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+typealias PROOF_OF_POSSESSION_FLAGS = UInt
+
+const val PROOF_OF_POSSESSION_DEFAULT: UInt = 0x0u
+
+const val PROOF_OF_POSSESSION_ALLOW_SILENT_REQUESTS: UInt = 0x1u
+
+typealias PROXY_AUTO_DETECT_TYPE = UInt
+
+const val PROXY_AUTO_DETECT_TYPE_DHCP: UInt = 0x1u
+
+const val PROXY_AUTO_DETECT_TYPE_DNS_A: UInt = 0x2u
+
+class ProofOfPossessionCookieInfo(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var name: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var data: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var flags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var p3pHeader: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+val ProofOfPossessionCookieInfoManager: CValue<GUID> get() = guidOf(0xa9927f85u, 0xa304u, 0x4390u, 0x8b23a75f1c668600uL)
+
+typealias REQUEST_TIMES = Int
+
+const val NameResolutionStart: Int = 0
+
+const val NameResolutionEnd: Int = 1
+
+const val ConnectionEstablishmentStart: Int = 2
+
+const val ConnectionEstablishmentEnd: Int = 3
+
+const val TLSHandshakeStart: Int = 4
+
+const val TLSHandshakeEnd: Int = 5
+
+const val HttpRequestTimeMax: Int = 32
+
+class URLCACHE_ENTRY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(104, 8)
+
+    var pwszSourceUrlName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var pwszLocalFileName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwCacheEntryType: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwUseCount: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwHitRate: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwSizeLow: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwSizeHigh: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    val ftLastModifiedTime: platform.windows.FILETIME get() = memberAt(36L)
+    val ftExpireTime: platform.windows.FILETIME get() = memberAt(44L)
+    val ftLastAccessTime: platform.windows.FILETIME get() = memberAt(52L)
+    val ftLastSyncTime: platform.windows.FILETIME get() = memberAt(60L)
+    var pbHeaderInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var cbHeaderInfoSize: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var pbExtraData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    var cbExtraDataSize: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+}
+
+typealias URL_CACHE_LIMIT_TYPE = Int
+
+const val UrlCacheLimitTypeIE: Int = 0
+
+const val UrlCacheLimitTypeIETotal: Int = 1
+
+const val UrlCacheLimitTypeAppContainer: Int = 2
+
+const val UrlCacheLimitTypeAppContainerTotal: Int = 3
+
+const val UrlCacheLimitTypeNum: Int = 4
+
+class URL_COMPONENTSA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(104, 8)
+
+    var dwStructSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpszScheme: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwSchemeLength: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var nScheme: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var lpszHostName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var dwHostNameLength: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var nPort: UShort
+        get() = memberAt<UShortVar>(36L).value
+        set(value) {
+            memberAt<UShortVar>(36L).value = value
+        }
+    var lpszUserName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var dwUserNameLength: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var lpszPassword: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var dwPasswordLength: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var lpszUrlPath: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var dwUrlPathLength: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var lpszExtraInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    var dwExtraInfoLength: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+}
+
+class URL_COMPONENTSW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(104, 8)
+
+    var dwStructSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpszScheme: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwSchemeLength: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var nScheme: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var lpszHostName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var dwHostNameLength: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var nPort: UShort
+        get() = memberAt<UShortVar>(36L).value
+        set(value) {
+            memberAt<UShortVar>(36L).value = value
+        }
+    var lpszUserName: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var dwUserNameLength: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var lpszPassword: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var dwPasswordLength: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var lpszUrlPath: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var dwUrlPathLength: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var lpszExtraInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    var dwExtraInfoLength: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+}
+
+class WININET_PROXY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var fProxy: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var fBypass: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var ProxyScheme: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var pwszProxy: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ProxyPort: UShort
+        get() = memberAt<UShortVar>(24L).value
+        set(value) {
+            memberAt<UShortVar>(24L).value = value
+        }
+}
+
+class WININET_PROXY_INFO_LIST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var dwProxyInfoCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var pProxyInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+typealias WININET_SYNC_MODE = Int
+
+const val WININET_SYNC_MODE_NEVER: Int = 0
+
+const val WININET_SYNC_MODE_ON_EXPIRY: Int = 1
+
+const val WININET_SYNC_MODE_ONCE_PER_SESSION: Int = 2
+
+const val WININET_SYNC_MODE_ALWAYS: Int = 3
+
+const val WININET_SYNC_MODE_AUTOMATIC: Int = 4
+
+const val WININET_SYNC_MODE_DEFAULT: Int = 4
+
+typealias WPAD_CACHE_DELETE = Int
+
+const val WPAD_CACHE_DELETE_CURRENT: Int = 0
+
+const val WPAD_CACHE_DELETE_ALL: Int = 1
+

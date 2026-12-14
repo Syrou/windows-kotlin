@@ -1,0 +1,11 @@
+[module]
+name = "windows-win32-system-winrt-printing"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-system-com = { path = "../windows-win32-system-com" }
+windows-win32-system-winrt = { path = "../windows-win32-system-winrt" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.System.WinRT.Printing"

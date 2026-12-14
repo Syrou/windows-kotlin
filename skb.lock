@@ -1,0 +1,17 @@
+version = 1
+roots = [
+]
+
+[[archive]]
+url = "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.win32metadata/71.0.37-preview/microsoft.windows.sdk.win32metadata.71.0.37-preview.nupkg"
+sha256 = "fdc95c25641c6d69e9766408b328f9e4c3d1e63a0a319277bcdb9e4550496e45"
+members = [
+    "3d4f778de67a57334186fdba95c85dab2fc94961d19a5945c9ac5d04a45976bc /",
+]
+
+[[archive]]
+url = "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.contracts/10.0.28000.2705/microsoft.windows.sdk.contracts.10.0.28000.2705.nupkg"
+sha256 = "a6788a9e0c46354200576c48ae27371d5e188ad1a6417baff896fd7eaf510771"
+members = [
+    "577e857134e7c3153a9604c4c23f056acef99f54a3cfb813e061830ec32a1cb9 /",
+]

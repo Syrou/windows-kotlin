@@ -1,0 +1,11 @@
+[module]
+name = "windows-media-transcoding"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-foundation = { path = "../windows-foundation" }
+windows-media-audio = { path = "../windows-media-audio" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Media.Transcoding"

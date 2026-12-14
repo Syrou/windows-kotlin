@@ -1,0 +1,9 @@
+[module]
+name = "windows-ui-composition-desktop"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.UI.Composition.Desktop"

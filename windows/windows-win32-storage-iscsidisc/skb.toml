@@ -1,0 +1,10 @@
+[module]
+name = "windows-win32-storage-iscsidisc"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-system-ioctl = { path = "../windows-win32-system-ioctl" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.Storage.IscsiDisc"

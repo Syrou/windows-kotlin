@@ -1,0 +1,10 @@
+[module]
+name = "windows-ui-notifications-preview"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-ui = { path = "../windows-ui" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.UI.Notifications.Preview"

@@ -1,0 +1,6 @@
+[module]
+name = "windows-runtime"
+kind = "lib"
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: the runtime every namespace module uses"

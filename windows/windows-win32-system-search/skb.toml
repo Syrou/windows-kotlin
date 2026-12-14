@@ -1,0 +1,13 @@
+[module]
+name = "windows-win32-system-search"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-storage-indexserver = { path = "../windows-win32-storage-indexserver" }
+windows-win32-system-com = { path = "../windows-win32-system-com" }
+windows-win32-system-com-structuredstorage = { path = "../windows-win32-system-com-structuredstorage" }
+windows-win32-system-distributedtransactioncoordinator = { path = "../windows-win32-system-distributedtransactioncoordinator" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.System.Search"

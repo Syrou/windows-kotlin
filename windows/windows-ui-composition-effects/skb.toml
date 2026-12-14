@@ -1,0 +1,10 @@
+[module]
+name = "windows-ui-composition-effects"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-graphics-effects = { path = "../windows-graphics-effects" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.UI.Composition.Effects"

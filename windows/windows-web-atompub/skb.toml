@@ -1,0 +1,13 @@
+[module]
+name = "windows-web-atompub"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-data-xml-dom = { path = "../windows-data-xml-dom" }
+windows-foundation = { path = "../windows-foundation" }
+windows-web-syndication = { path = "../windows-web-syndication" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Web.AtomPub"

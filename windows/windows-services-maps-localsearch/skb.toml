@@ -1,0 +1,12 @@
+[module]
+name = "windows-services-maps-localsearch"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-devices-geolocation = { path = "../windows-devices-geolocation" }
+windows-foundation = { path = "../windows-foundation" }
+windows-services-maps = { path = "../windows-services-maps" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Services.Maps.LocalSearch"

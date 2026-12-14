@@ -1,0 +1,10 @@
+[module]
+name = "windows-data-xml-xsl"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-data-xml-dom = { path = "../windows-data-xml-dom" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Data.Xml.Xsl"

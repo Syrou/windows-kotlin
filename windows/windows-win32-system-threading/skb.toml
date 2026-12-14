@@ -1,0 +1,12 @@
+[module]
+name = "windows-win32-system-threading"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-foundation = { path = "../windows-win32-foundation" }
+windows-win32-system-com = { path = "../windows-win32-system-com" }
+windows-win32-system-kernel = { path = "../windows-win32-system-kernel" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.System.Threading"

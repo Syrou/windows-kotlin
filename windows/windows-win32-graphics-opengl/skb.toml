@@ -1,0 +1,10 @@
+[module]
+name = "windows-win32-graphics-opengl"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-graphics-gdi = { path = "../windows-win32-graphics-gdi" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.Graphics.OpenGL"

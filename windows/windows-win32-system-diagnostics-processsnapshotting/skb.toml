@@ -1,0 +1,10 @@
+[module]
+name = "windows-win32-system-diagnostics-processsnapshotting"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-system-memory = { path = "../windows-win32-system-memory" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.System.Diagnostics.ProcessSnapshotting"

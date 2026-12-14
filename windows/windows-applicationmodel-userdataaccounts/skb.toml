@@ -1,0 +1,14 @@
+[module]
+name = "windows-applicationmodel-userdataaccounts"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-applicationmodel-email = { path = "../windows-applicationmodel-email" }
+windows-applicationmodel-userdatatasks = { path = "../windows-applicationmodel-userdatatasks" }
+windows-foundation = { path = "../windows-foundation" }
+windows-foundation-collections = { path = "../windows-foundation-collections" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.ApplicationModel.UserDataAccounts"

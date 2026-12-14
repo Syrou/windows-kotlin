@@ -1,0 +1,10 @@
+[module]
+name = "windows-ai-actions-provider"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-ai-actions = { path = "../windows-ai-actions" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.AI.Actions.Provider"

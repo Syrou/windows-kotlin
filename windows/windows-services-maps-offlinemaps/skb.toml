@@ -1,0 +1,10 @@
+[module]
+name = "windows-services-maps-offlinemaps"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-devices-geolocation = { path = "../windows-devices-geolocation" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Services.Maps.OfflineMaps"

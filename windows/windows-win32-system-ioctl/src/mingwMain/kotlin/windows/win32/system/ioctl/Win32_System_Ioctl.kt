@@ -1,0 +1,19050 @@
+@file:OptIn(ExperimentalForeignApi::class)
+@file:Suppress("DEPRECATION")
+
+package windows.win32.system.ioctl
+
+import kotlinx.cinterop.*
+import windows.runtime.*
+
+class ASYNC_DUPLICATE_EXTENTS_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var State: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var SourceFileOffset: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var TargetFileOffset: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var ByteCount: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var BytesDuplicated: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+}
+
+const val IOCTL_STORAGE_BASE: UInt = 0x2du
+
+const val IOCTL_SCMBUS_BASE: UInt = 0x59u
+
+const val IOCTL_DISK_BASE: UInt = 0x7u
+
+const val IOCTL_CHANGER_BASE: UInt = 0x30u
+
+const val FILE_SPECIAL_ACCESS: UInt = 0x0u
+
+const val FILE_DEVICE_UNKNOWN: UInt = 0x22u
+
+val GUID_DEVINTERFACE_DISK: CValue<GUID> get() = guidOf(0x53f56307u, 0xb6bfu, 0x11d0u, 0x94f200a0c91efb8buL)
+
+val GUID_DEVINTERFACE_CDROM: CValue<GUID> get() = guidOf(0x53f56308u, 0xb6bfu, 0x11d0u, 0x94f200a0c91efb8buL)
+
+val GUID_DEVINTERFACE_PARTITION: CValue<GUID> get() = guidOf(0x53f5630au, 0xb6bfu, 0x11d0u, 0x94f200a0c91efb8buL)
+
+val GUID_DEVINTERFACE_TAPE: CValue<GUID> get() = guidOf(0x53f5630bu, 0xb6bfu, 0x11d0u, 0x94f200a0c91efb8buL)
+
+val GUID_DEVINTERFACE_WRITEONCEDISK: CValue<GUID> get() = guidOf(0x53f5630cu, 0xb6bfu, 0x11d0u, 0x94f200a0c91efb8buL)
+
+val GUID_DEVINTERFACE_VOLUME: CValue<GUID> get() = guidOf(0x53f5630du, 0xb6bfu, 0x11d0u, 0x94f200a0c91efb8buL)
+
+val GUID_DEVINTERFACE_MEDIUMCHANGER: CValue<GUID> get() = guidOf(0x53f56310u, 0xb6bfu, 0x11d0u, 0x94f200a0c91efb8buL)
+
+val GUID_DEVINTERFACE_FLOPPY: CValue<GUID> get() = guidOf(0x53f56311u, 0xb6bfu, 0x11d0u, 0x94f200a0c91efb8buL)
+
+val GUID_DEVINTERFACE_CDCHANGER: CValue<GUID> get() = guidOf(0x53f56312u, 0xb6bfu, 0x11d0u, 0x94f200a0c91efb8buL)
+
+val GUID_DEVINTERFACE_STORAGEPORT: CValue<GUID> get() = guidOf(0x2accfe60u, 0xc130u, 0x11d2u, 0xb08200a0c91efb8buL)
+
+val GUID_DEVINTERFACE_VMLUN: CValue<GUID> get() = guidOf(0x6f416619u, 0x9f29u, 0x42a5u, 0xb20b37e219ca02b0uL)
+
+val GUID_DEVINTERFACE_SES: CValue<GUID> get() = guidOf(0x1790c9ecu, 0x47d5u, 0x4df3u, 0xb5af9adf3cf23e48uL)
+
+val GUID_DEVINTERFACE_ZNSDISK: CValue<GUID> get() = guidOf(0xb87941c5u, 0xffdbu, 0x43c7u, 0xb6b120b632f0b109uL)
+
+val GUID_DEVINTERFACE_HIDDEN_DISK: CValue<GUID> get() = guidOf(0x7fccc86cu, 0x228au, 0x40adu, 0x8a58f590af7bfdceuL)
+
+val GUID_DEVINTERFACE_SERVICE_VOLUME: CValue<GUID> get() = guidOf(0x6ead3d82u, 0x25ecu, 0x46bcu, 0xb7fdc1f0df8f5037uL)
+
+val GUID_DEVINTERFACE_HIDDEN_VOLUME: CValue<GUID> get() = guidOf(0x7f108a28u, 0x9833u, 0x4b3bu, 0xb7802c6b5fa5c062uL)
+
+val GUID_DEVINTERFACE_UNIFIED_ACCESS_RPMB: CValue<GUID> get() = guidOf(0x27447c21u, 0xbcc3u, 0x4d07u, 0xa05ba3395bb4eee7uL)
+
+val GUID_DEVICEDUMP_STORAGE_DEVICE: CValue<GUID> get() = guidOf(0xd8e2592fu, 0x1aabu, 0x4d56u, 0xa7461f7585df40f4uL)
+
+val GUID_DEVICEDUMP_DRIVER_STORAGE_PORT: CValue<GUID> get() = guidOf(0xda82441du, 0x7142u, 0x4bc1u, 0xb8440807c5a4b67fuL)
+
+val GUID_STORPORT_PAGING_DEVICE_DUMP: CValue<GUID> get() = guidOf(0xc939c73bu, 0x17dcu, 0x4a44u, 0x904ce2d987f52649uL)
+
+val DEVPKEY_Storage_Portable: CValue<windows.win32.foundation.DEVPROPKEY> get() = cValue {
+    guidOf(0x4d1ebee8u, 0x803u, 0x4774u, 0x9842b77db50265e9uL).place(fmtid.ptr)
+    pid = 0x2u
+}
+
+val DEVPKEY_Storage_Removable_Media: CValue<windows.win32.foundation.DEVPROPKEY> get() = cValue {
+    guidOf(0x4d1ebee8u, 0x803u, 0x4774u, 0x9842b77db50265e9uL).place(fmtid.ptr)
+    pid = 0x3u
+}
+
+val DEVPKEY_Storage_System_Critical: CValue<windows.win32.foundation.DEVPROPKEY> get() = cValue {
+    guidOf(0x4d1ebee8u, 0x803u, 0x4774u, 0x9842b77db50265e9uL).place(fmtid.ptr)
+    pid = 0x4u
+}
+
+val DEVPKEY_Storage_Disk_Number: CValue<windows.win32.foundation.DEVPROPKEY> get() = cValue {
+    guidOf(0x4d1ebee8u, 0x803u, 0x4774u, 0x9842b77db50265e9uL).place(fmtid.ptr)
+    pid = 0x5u
+}
+
+val DEVPKEY_Storage_Partition_Number: CValue<windows.win32.foundation.DEVPROPKEY> get() = cValue {
+    guidOf(0x4d1ebee8u, 0x803u, 0x4774u, 0x9842b77db50265e9uL).place(fmtid.ptr)
+    pid = 0x6u
+}
+
+val DEVPKEY_Storage_Mbr_Type: CValue<windows.win32.foundation.DEVPROPKEY> get() = cValue {
+    guidOf(0x4d1ebee8u, 0x803u, 0x4774u, 0x9842b77db50265e9uL).place(fmtid.ptr)
+    pid = 0x7u
+}
+
+val DEVPKEY_Storage_Gpt_Type: CValue<windows.win32.foundation.DEVPROPKEY> get() = cValue {
+    guidOf(0x4d1ebee8u, 0x803u, 0x4774u, 0x9842b77db50265e9uL).place(fmtid.ptr)
+    pid = 0x8u
+}
+
+val DEVPKEY_Storage_Gpt_Name: CValue<windows.win32.foundation.DEVPROPKEY> get() = cValue {
+    guidOf(0x4d1ebee8u, 0x803u, 0x4774u, 0x9842b77db50265e9uL).place(fmtid.ptr)
+    pid = 0x9u
+}
+
+const val IOCTL_STORAGE_CHECK_VERIFY: UInt = 0x2d4800u
+
+const val IOCTL_STORAGE_CHECK_VERIFY2: UInt = 0x2d0800u
+
+const val IOCTL_STORAGE_MEDIA_REMOVAL: UInt = 0x2d4804u
+
+const val IOCTL_STORAGE_EJECT_MEDIA: UInt = 0x2d4808u
+
+const val IOCTL_STORAGE_LOAD_MEDIA: UInt = 0x2d480cu
+
+const val IOCTL_STORAGE_LOAD_MEDIA2: UInt = 0x2d080cu
+
+const val IOCTL_STORAGE_RESERVE: UInt = 0x2d4810u
+
+const val IOCTL_STORAGE_RELEASE: UInt = 0x2d4814u
+
+const val IOCTL_STORAGE_FIND_NEW_DEVICES: UInt = 0x2d4818u
+
+const val IOCTL_STORAGE_MANAGE_BYPASS_IO: UInt = 0x2d08c0u
+
+const val IOCTL_STORAGE_EJECTION_CONTROL: UInt = 0x2d0940u
+
+const val IOCTL_STORAGE_MCN_CONTROL: UInt = 0x2d0944u
+
+const val IOCTL_STORAGE_GET_MEDIA_TYPES: UInt = 0x2d0c00u
+
+const val IOCTL_STORAGE_GET_MEDIA_TYPES_EX: UInt = 0x2d0c04u
+
+const val IOCTL_STORAGE_GET_MEDIA_SERIAL_NUMBER: UInt = 0x2d0c10u
+
+const val IOCTL_STORAGE_GET_HOTPLUG_INFO: UInt = 0x2d0c14u
+
+const val IOCTL_STORAGE_SET_HOTPLUG_INFO: UInt = 0x2dcc18u
+
+const val IOCTL_STORAGE_GET_SYSTEM_FEATURE_SUPPORT: UInt = 0x2d4c1cu
+
+const val IOCTL_STORAGE_RESET_BUS: UInt = 0x2d5000u
+
+const val IOCTL_STORAGE_RESET_DEVICE: UInt = 0x2d5004u
+
+const val IOCTL_STORAGE_BREAK_RESERVATION: UInt = 0x2d5014u
+
+const val IOCTL_STORAGE_PERSISTENT_RESERVE_IN: UInt = 0x2d5018u
+
+const val IOCTL_STORAGE_PERSISTENT_RESERVE_OUT: UInt = 0x2dd01cu
+
+const val IOCTL_STORAGE_MINIPORT_PASSTHROUGH_REQUEST: UInt = 0x2dd050u
+
+const val IOCTL_STORAGE_GET_DEVICE_NUMBER: UInt = 0x2d1080u
+
+const val IOCTL_STORAGE_GET_DEVICE_NUMBER_EX: UInt = 0x2d1084u
+
+const val IOCTL_STORAGE_PREDICT_FAILURE: UInt = 0x2d1100u
+
+const val IOCTL_STORAGE_FAILURE_PREDICTION_CONFIG: UInt = 0x2d1104u
+
+const val IOCTL_STORAGE_GET_COUNTERS: UInt = 0x2d1108u
+
+const val IOCTL_STORAGE_READ_CAPACITY: UInt = 0x2d5140u
+
+const val IOCTL_STORAGE_GET_DEVICE_TELEMETRY: UInt = 0x2dd1c0u
+
+const val IOCTL_STORAGE_DEVICE_TELEMETRY_NOTIFY: UInt = 0x2dd1c4u
+
+const val IOCTL_STORAGE_DEVICE_TELEMETRY_QUERY_CAPS: UInt = 0x2dd1c8u
+
+const val IOCTL_STORAGE_GET_DEVICE_TELEMETRY_RAW: UInt = 0x2dd1ccu
+
+const val IOCTL_STORAGE_SET_TEMPERATURE_THRESHOLD: UInt = 0x2dd200u
+
+const val IOCTL_STORAGE_PROTOCOL_COMMAND: UInt = 0x2dd3c0u
+
+const val IOCTL_STORAGE_SET_PROPERTY: UInt = 0x2d93fcu
+
+const val IOCTL_STORAGE_QUERY_PROPERTY: UInt = 0x2d1400u
+
+const val IOCTL_STORAGE_MANAGE_DATA_SET_ATTRIBUTES: UInt = 0x2d9404u
+
+const val IOCTL_STORAGE_GET_LB_PROVISIONING_MAP_RESOURCES: UInt = 0x2d5408u
+
+const val IOCTL_STORAGE_REINITIALIZE_MEDIA: UInt = 0x2d9640u
+
+const val IOCTL_STORAGE_GET_BC_PROPERTIES: UInt = 0x2d5800u
+
+const val IOCTL_STORAGE_ALLOCATE_BC_STREAM: UInt = 0x2dd804u
+
+const val IOCTL_STORAGE_FREE_BC_STREAM: UInt = 0x2dd808u
+
+const val IOCTL_STORAGE_CHECK_PRIORITY_HINT_SUPPORT: UInt = 0x2d1880u
+
+const val IOCTL_STORAGE_START_DATA_INTEGRITY_CHECK: UInt = 0x2dd884u
+
+const val IOCTL_STORAGE_STOP_DATA_INTEGRITY_CHECK: UInt = 0x2dd888u
+
+const val OBSOLETE_IOCTL_STORAGE_RESET_BUS: UInt = 0x2dd000u
+
+const val OBSOLETE_IOCTL_STORAGE_RESET_DEVICE: UInt = 0x2dd004u
+
+const val IOCTL_STORAGE_FIRMWARE_GET_INFO: UInt = 0x2d1c00u
+
+const val IOCTL_STORAGE_FIRMWARE_DOWNLOAD: UInt = 0x2ddc04u
+
+const val IOCTL_STORAGE_FIRMWARE_ACTIVATE: UInt = 0x2ddc08u
+
+const val IOCTL_STORAGE_BOOT_PARTITION_DOWNLOAD: UInt = 0x2ddc0cu
+
+const val IOCTL_STORAGE_BOOT_PARTITION_ACTIVATE: UInt = 0x2ddc10u
+
+const val IOCTL_STORAGE_BOOT_PARTITION_GET_INFO: UInt = 0x2d1c14u
+
+const val IOCTL_STORAGE_ENABLE_IDLE_POWER: UInt = 0x2d1c80u
+
+const val IOCTL_STORAGE_GET_IDLE_POWERUP_REASON: UInt = 0x2d1c84u
+
+const val IOCTL_STORAGE_POWER_ACTIVE: UInt = 0x2d1c88u
+
+const val IOCTL_STORAGE_POWER_IDLE: UInt = 0x2d1c8cu
+
+const val IOCTL_STORAGE_EVENT_NOTIFICATION: UInt = 0x2d1c90u
+
+const val IOCTL_STORAGE_DEVICE_POWER_CAP: UInt = 0x2d1c94u
+
+const val IOCTL_STORAGE_RPMB_COMMAND: UInt = 0x2d1c98u
+
+const val IOCTL_STORAGE_ATTRIBUTE_MANAGEMENT: UInt = 0x2ddc9cu
+
+const val IOCTL_STORAGE_DIAGNOSTIC: UInt = 0x2d1ca0u
+
+const val IOCTL_STORAGE_GET_PHYSICAL_ELEMENT_STATUS: UInt = 0x2d1ca4u
+
+const val IOCTL_STORAGE_REMOVE_ELEMENT_AND_TRUNCATE: UInt = 0x2d1cc0u
+
+const val IOCTL_STORAGE_GET_DEVICE_INTERNAL_LOG: UInt = 0x2d1cc4u
+
+const val STORAGE_FEATURE_SUPPORT_V1: UInt = 0x1u
+
+const val STORAGE_DEVICE_FLAGS_RANDOM_DEVICEGUID_REASON_CONFLICT: UInt = 0x1u
+
+const val STORAGE_DEVICE_FLAGS_RANDOM_DEVICEGUID_REASON_NOHWID: UInt = 0x2u
+
+const val STORAGE_DEVICE_FLAGS_PAGE_83_DEVICEGUID: UInt = 0x4u
+
+const val RECOVERED_WRITES_VALID: UInt = 0x1u
+
+const val UNRECOVERED_WRITES_VALID: UInt = 0x2u
+
+const val RECOVERED_READS_VALID: UInt = 0x4u
+
+const val UNRECOVERED_READS_VALID: UInt = 0x8u
+
+const val WRITE_COMPRESSION_INFO_VALID: UInt = 0x10u
+
+const val READ_COMPRESSION_INFO_VALID: UInt = 0x20u
+
+const val TAPE_RETURN_STATISTICS: Int = 0
+
+const val TAPE_RETURN_ENV_INFO: Int = 1
+
+const val TAPE_RESET_STATISTICS: Int = 2
+
+const val MEDIA_ERASEABLE: UInt = 0x1u
+
+const val MEDIA_WRITE_ONCE: UInt = 0x2u
+
+const val MEDIA_READ_ONLY: UInt = 0x4u
+
+const val MEDIA_READ_WRITE: UInt = 0x8u
+
+const val MEDIA_WRITE_PROTECTED: UInt = 0x100u
+
+const val MEDIA_CURRENTLY_MOUNTED: UInt = 0x80000000u
+
+const val STORAGE_FAILURE_PREDICTION_CONFIG_V1: UInt = 0x1u
+
+const val SRB_TYPE_SCSI_REQUEST_BLOCK: UInt = 0x0u
+
+const val SRB_TYPE_STORAGE_REQUEST_BLOCK: UInt = 0x1u
+
+const val STORAGE_ADDRESS_TYPE_BTL8: UInt = 0x0u
+
+const val STORAGE_RPMB_DESCRIPTOR_VERSION_1: UInt = 0x1u
+
+const val STORAGE_RPMB_MINIMUM_RELIABLE_WRITE_SIZE: UInt = 0x200u
+
+const val STORAGE_CRYPTO_CAPABILITY_VERSION_1: UInt = 0x1u
+
+const val STORAGE_CRYPTO_CAPABILITY_VERSION_2: UInt = 0x2u
+
+const val STORAGE_CRYPTO_DESCRIPTOR_VERSION_1: UInt = 0x1u
+
+const val STORAGE_CRYPTO_DESCRIPTOR_VERSION_2: UInt = 0x2u
+
+const val STORAGE_HW_CRYPTO_CAPABILITY_VERSION_1: UInt = 0x1u
+
+const val STORAGE_HW_CRYPTO_DESCRIPTOR_VERSION_1: UInt = 0x1u
+
+const val STORAGE_TIER_NAME_LENGTH: UInt = 0x100u
+
+const val STORAGE_TIER_DESCRIPTION_LENGTH: UInt = 0x200u
+
+const val STORAGE_TIER_FLAG_NO_SEEK_PENALTY: UInt = 0x20000u
+
+const val STORAGE_TIER_FLAG_WRITE_BACK_CACHE: UInt = 0x200000u
+
+const val STORAGE_TIER_FLAG_READ_CACHE: UInt = 0x400000u
+
+const val STORAGE_TIER_FLAG_PARITY: UInt = 0x800000u
+
+const val STORAGE_TIER_FLAG_SMR: UInt = 0x1000000u
+
+const val STORAGE_PROTOCOL_DATA_DESCRIPTOR_EXT_VERSION: UInt = 0x1u
+
+const val STORAGE_TEMPERATURE_VALUE_NOT_REPORTED: UInt = 0x8000u
+
+const val STORAGE_TEMPERATURE_THRESHOLD_FLAG_ADAPTER_REQUEST: UInt = 0x1u
+
+const val STORAGE_COMPONENT_ROLE_CACHE: UInt = 0x1u
+
+const val STORAGE_COMPONENT_ROLE_TIERING: UInt = 0x2u
+
+const val STORAGE_COMPONENT_ROLE_DATA: UInt = 0x4u
+
+const val STORAGE_ATTRIBUTE_BYTE_ADDRESSABLE_IO: UInt = 0x1u
+
+const val STORAGE_ATTRIBUTE_BLOCK_IO: UInt = 0x2u
+
+const val STORAGE_ATTRIBUTE_DYNAMIC_PERSISTENCE: UInt = 0x4u
+
+const val STORAGE_ATTRIBUTE_VOLATILE: UInt = 0x8u
+
+const val STORAGE_ATTRIBUTE_ASYNC_EVENT_NOTIFICATION: UInt = 0x10u
+
+const val STORAGE_ATTRIBUTE_PERF_SIZE_INDEPENDENT: UInt = 0x20u
+
+const val STORAGE_DEVICE_MAX_OPERATIONAL_STATUS: UInt = 0x10u
+
+const val STORAGE_ADAPTER_SERIAL_NUMBER_V1_MAX_LENGTH: UInt = 0x80u
+
+const val DeviceDsmActionFlag_NonDestructive: UInt = 0x80000000u
+
+const val DEVICE_DSM_FLAG_ENTIRE_DATA_SET_RANGE: UInt = 0x1u
+
+const val DEVICE_DSM_FLAG_TRIM_NOT_FS_ALLOCATED: UInt = 0x80000000u
+
+const val DEVICE_DSM_FLAG_TRIM_BYPASS_RZAT: UInt = 0x40000000u
+
+const val DEVICE_DSM_NOTIFY_FLAG_BEGIN: UInt = 0x1u
+
+const val DEVICE_DSM_NOTIFY_FLAG_END: UInt = 0x2u
+
+const val STORAGE_OFFLOAD_MAX_TOKEN_LENGTH: UInt = 0x200u
+
+const val STORAGE_OFFLOAD_TOKEN_ID_LENGTH: UInt = 0x1f8u
+
+const val STORAGE_OFFLOAD_TOKEN_TYPE_ZERO_DATA: UInt = 0xffff0001u
+
+const val STORAGE_OFFLOAD_READ_RANGE_TRUNCATED: UInt = 0x1u
+
+const val STORAGE_OFFLOAD_WRITE_RANGE_TRUNCATED: UInt = 0x1u
+
+const val STORAGE_OFFLOAD_TOKEN_INVALID: UInt = 0x2u
+
+const val DEVICE_DSM_FLAG_ALLOCATION_CONSOLIDATEABLE_ONLY: UInt = 0x40000000u
+
+const val DEVICE_DSM_PARAMETERS_V1: UInt = 0x1u
+
+const val DEVICE_DATA_SET_LBP_STATE_PARAMETERS_VERSION_V1: UInt = 0x1u
+
+const val DEVICE_DSM_FLAG_REPAIR_INPUT_TOPOLOGY_ID_PRESENT: UInt = 0x40000000u
+
+const val DEVICE_DSM_FLAG_REPAIR_OUTPUT_PARITY_EXTENT: UInt = 0x20000000u
+
+const val DEVICE_DSM_FLAG_SCRUB_SKIP_IN_SYNC: UInt = 0x10000000u
+
+const val DEVICE_DSM_FLAG_SCRUB_OUTPUT_PARITY_EXTENT: UInt = 0x20000000u
+
+const val DEVICE_DSM_FLAG_PHYSICAL_ADDRESSES_OMIT_TOTAL_RANGES: UInt = 0x10000000u
+
+const val DEVICE_DSM_PHYSICAL_ADDRESSES_OUTPUT_V1: UInt = 0x1u
+
+const val DEVICE_DSM_PHYSICAL_ADDRESSES_OUTPUT_VERSION_V1: UInt = 0x1u
+
+const val DEVICE_STORAGE_NO_ERRORS: UInt = 0x1u
+
+const val DEVICE_DSM_RANGE_ERROR_OUTPUT_V1: UInt = 0x1u
+
+const val DEVICE_DSM_RANGE_ERROR_INFO_VERSION_V1: UInt = 0x1u
+
+const val IOCTL_STORAGE_BC_VERSION: UInt = 0x1u
+
+const val STORAGE_PRIORITY_HINT_SUPPORTED: UInt = 0x1u
+
+const val STORAGE_DIAGNOSTIC_FLAG_ADAPTER_REQUEST: UInt = 0x1u
+
+const val ERROR_HISTORY_DIRECTORY_ENTRY_DEFAULT_COUNT: UInt = 0x8u
+
+const val DEVICEDUMP_STRUCTURE_VERSION_V1: UInt = 0x1u
+
+const val DEVICEDUMP_MAX_IDSTRING: UInt = 0x20u
+
+const val MAX_FW_BUCKET_ID_LENGTH: UInt = 0x84u
+
+const val STORAGE_CRASH_TELEMETRY_REGKEY: String = "\\Registry\\Machine\\System\\CurrentControlSet\\Control\\CrashControl\\StorageTelemetry"
+
+const val STORAGE_DEVICE_TELEMETRY_REGKEY: String = "\\Registry\\Machine\\System\\CurrentControlSet\\Control\\Storage\\StorageTelemetry"
+
+const val DDUMP_FLAG_DATA_READ_FROM_DEVICE: UInt = 0x1u
+
+const val FW_ISSUEID_NO_ISSUE: UInt = 0x0u
+
+const val FW_ISSUEID_UNKNOWN: UInt = 0xffffffffu
+
+const val TC_PUBLIC_DEVICEDUMP_CONTENT_SMART: UInt = 0x1u
+
+const val TC_PUBLIC_DEVICEDUMP_CONTENT_GPLOG: UInt = 0x2u
+
+const val TC_PUBLIC_DEVICEDUMP_CONTENT_GPLOG_MAX: UInt = 0x10u
+
+const val TC_DEVICEDUMP_SUBSECTION_DESC_LENGTH: UInt = 0x10u
+
+const val TC_PUBLIC_DATA_TYPE_ATAGP: String = "ATAGPLogPages"
+
+const val TC_PUBLIC_DATA_TYPE_ATASMART: String = "ATASMARTPages"
+
+const val CDB_SIZE: UInt = 0x10u
+
+const val TELEMETRY_COMMAND_SIZE: UInt = 0x10u
+
+const val STOR_MAX_PAGING_DEVICES: UInt = 0x10u
+
+const val STOR_PAGING_DEVICE_MINIPORT_NAME_LENGTH: UInt = 0x20u
+
+const val STOR_PAGING_DEVICE_MODEL_NAME_LENGTH: UInt = 0x40u
+
+const val STOR_PAGING_DEVICE_FW_REVISION_LENGTH: UInt = 0x10u
+
+const val DEVICEDUMP_CAP_PRIVATE_SECTION: UInt = 0x1u
+
+const val DEVICEDUMP_CAP_RESTRICTED_SECTION: UInt = 0x2u
+
+const val STORAGE_IDLE_POWERUP_REASON_VERSION_V1: UInt = 0x1u
+
+const val STORAGE_DEVICE_POWER_CAP_VERSION_V1: UInt = 0x1u
+
+const val STORAGE_EVENT_NOTIFICATION_VERSION_V1: UInt = 0x1u
+
+const val STORAGE_EVENT_MEDIA_STATUS: ULong = 0x1uL
+
+const val STORAGE_EVENT_DEVICE_STATUS: ULong = 0x2uL
+
+const val STORAGE_EVENT_DEVICE_OPERATION: ULong = 0x4uL
+
+const val READ_COPY_NUMBER_KEY: UInt = 0x52434e00u
+
+const val READ_COPY_NUMBER_BYPASS_CACHE_FLAG: UInt = 0x100u
+
+const val STORAGE_HW_FIRMWARE_REQUEST_FLAG_CONTROLLER: UInt = 0x1u
+
+const val STORAGE_HW_FIRMWARE_REQUEST_FLAG_LAST_SEGMENT: UInt = 0x2u
+
+const val STORAGE_HW_FIRMWARE_REQUEST_FLAG_FIRST_SEGMENT: UInt = 0x4u
+
+const val STORAGE_HW_FIRMWARE_REQUEST_FLAG_SWITCH_TO_FIRMWARE_WITHOUT_RESET: UInt = 0x10000000u
+
+const val STORAGE_HW_FIRMWARE_REQUEST_FLAG_REPLACE_AND_SWITCH_UPON_RESET: UInt = 0x20000000u
+
+const val STORAGE_HW_FIRMWARE_REQUEST_FLAG_REPLACE_EXISTING_IMAGE: UInt = 0x40000000u
+
+const val STORAGE_HW_FIRMWARE_REQUEST_FLAG_SWITCH_TO_EXISTING_FIRMWARE: UInt = 0x80000000u
+
+const val STORAGE_HW_FIRMWARE_INVALID_SLOT: UInt = 0xffu
+
+const val STORAGE_HW_FIRMWARE_REVISION_LENGTH: UInt = 0x10u
+
+const val STORAGE_HW_BOOT_PARTITION_REQUEST_FLAG_CONTROLLER: UInt = 0x1u
+
+const val STORAGE_HW_BOOT_PARTITION_REQUEST_REPLACE_EXISTING_BOOT_PARTITION: UInt = 0x40000000u
+
+const val STORAGE_HW_BOOT_PARTITION_REQUEST_ACTIVATE_EXISTING_BOOT_PARTITION: UInt = 0x80000000u
+
+const val STORAGE_HW_BOOT_PARTITION_ACTIVATE_STRUCTURE_VERSION: UInt = 0x1u
+
+const val STORAGE_HW_BOOT_PARTITION_DOWNLOAD_STRUCTURE_VERSION: UInt = 0x1u
+
+const val STORAGE_HW_BOOT_PARTITION_INFO_STRUCTURE_VERSION_V1: UInt = 0x1u
+
+const val STORAGE_PROTOCOL_STRUCTURE_VERSION: UInt = 0x1u
+
+const val STORAGE_PROTOCOL_COMMAND_FLAG_ADAPTER_REQUEST: UInt = 0x80000000u
+
+const val STORAGE_PROTOCOL_STATUS_PENDING: UInt = 0x0u
+
+const val STORAGE_PROTOCOL_STATUS_SUCCESS: UInt = 0x1u
+
+const val STORAGE_PROTOCOL_STATUS_ERROR: UInt = 0x2u
+
+const val STORAGE_PROTOCOL_STATUS_INVALID_REQUEST: UInt = 0x3u
+
+const val STORAGE_PROTOCOL_STATUS_NO_DEVICE: UInt = 0x4u
+
+const val STORAGE_PROTOCOL_STATUS_BUSY: UInt = 0x5u
+
+const val STORAGE_PROTOCOL_STATUS_DATA_OVERRUN: UInt = 0x6u
+
+const val STORAGE_PROTOCOL_STATUS_INSUFFICIENT_RESOURCES: UInt = 0x7u
+
+const val STORAGE_PROTOCOL_STATUS_THROTTLED_REQUEST: UInt = 0x8u
+
+const val STORAGE_PROTOCOL_STATUS_NOT_SUPPORTED: UInt = 0xffu
+
+const val STORAGE_PROTOCOL_COMMAND_LENGTH_NVME: UInt = 0x40u
+
+const val STORAGE_PROTOCOL_SPECIFIC_NVME_ADMIN_COMMAND: UInt = 0x1u
+
+const val STORAGE_PROTOCOL_SPECIFIC_NVME_NVM_COMMAND: UInt = 0x2u
+
+const val STORATTRIBUTE_NONE: UInt = 0x0u
+
+const val STORATTRIBUTE_MANAGEMENT_STATE: UInt = 0x1u
+
+const val STORAGE_SUPPORTED_FEATURES_BYPASS_IO: UInt = 0x1u
+
+const val STORAGE_SUPPORTED_FEATURES_MASK: UInt = 0x1u
+
+val GUID_DEVINTERFACE_SCM_PHYSICAL_DEVICE: CValue<GUID> get() = guidOf(0x4283609du, 0x4dc2u, 0x43beu, 0xbbb44f15dfce2c61uL)
+
+val GUID_SCM_PD_HEALTH_NOTIFICATION: CValue<GUID> get() = guidOf(0x9da2d386u, 0x72f5u, 0x4ee3u, 0x8155eca0678e3b06uL)
+
+val GUID_SCM_PD_PASSTHROUGH_INVDIMM: CValue<GUID> get() = guidOf(0x4309ac30u, 0xd11u, 0x11e4u, 0x91910800200c9a66uL)
+
+val GUID_DEVINTERFACE_COMPORT: CValue<GUID> get() = guidOf(0x86e0d1e0u, 0x8089u, 0x11d0u, 0x9ce408003e301f73uL)
+
+val GUID_DEVINTERFACE_SERENUM_BUS_ENUMERATOR: CValue<GUID> get() = guidOf(0x4d36e978u, 0xe325u, 0x11ceu, 0xbfc108002be10318uL)
+
+const val FILE_DEVICE_BEEP: UInt = 0x1u
+
+const val FILE_DEVICE_CD_ROM_FILE_SYSTEM: UInt = 0x3u
+
+const val FILE_DEVICE_CONTROLLER: UInt = 0x4u
+
+const val FILE_DEVICE_DATALINK: UInt = 0x5u
+
+const val FILE_DEVICE_DFS: UInt = 0x6u
+
+const val FILE_DEVICE_DISK_FILE_SYSTEM: UInt = 0x8u
+
+const val FILE_DEVICE_FILE_SYSTEM: UInt = 0x9u
+
+const val FILE_DEVICE_INPORT_PORT: UInt = 0xau
+
+const val FILE_DEVICE_KEYBOARD: UInt = 0xbu
+
+const val FILE_DEVICE_MAILSLOT: UInt = 0xcu
+
+const val FILE_DEVICE_MIDI_IN: UInt = 0xdu
+
+const val FILE_DEVICE_MIDI_OUT: UInt = 0xeu
+
+const val FILE_DEVICE_MOUSE: UInt = 0xfu
+
+const val FILE_DEVICE_MULTI_UNC_PROVIDER: UInt = 0x10u
+
+const val FILE_DEVICE_NAMED_PIPE: UInt = 0x11u
+
+const val FILE_DEVICE_NETWORK: UInt = 0x12u
+
+const val FILE_DEVICE_NETWORK_BROWSER: UInt = 0x13u
+
+const val FILE_DEVICE_NETWORK_FILE_SYSTEM: UInt = 0x14u
+
+const val FILE_DEVICE_NULL: UInt = 0x15u
+
+const val FILE_DEVICE_PARALLEL_PORT: UInt = 0x16u
+
+const val FILE_DEVICE_PHYSICAL_NETCARD: UInt = 0x17u
+
+const val FILE_DEVICE_PRINTER: UInt = 0x18u
+
+const val FILE_DEVICE_SCANNER: UInt = 0x19u
+
+const val FILE_DEVICE_SERIAL_MOUSE_PORT: UInt = 0x1au
+
+const val FILE_DEVICE_SERIAL_PORT: UInt = 0x1bu
+
+const val FILE_DEVICE_SCREEN: UInt = 0x1cu
+
+const val FILE_DEVICE_SOUND: UInt = 0x1du
+
+const val FILE_DEVICE_STREAMS: UInt = 0x1eu
+
+const val FILE_DEVICE_TAPE_FILE_SYSTEM: UInt = 0x20u
+
+const val FILE_DEVICE_TRANSPORT: UInt = 0x21u
+
+const val FILE_DEVICE_VIDEO: UInt = 0x23u
+
+const val FILE_DEVICE_VIRTUAL_DISK: UInt = 0x24u
+
+const val FILE_DEVICE_WAVE_IN: UInt = 0x25u
+
+const val FILE_DEVICE_WAVE_OUT: UInt = 0x26u
+
+const val FILE_DEVICE_8042_PORT: UInt = 0x27u
+
+const val FILE_DEVICE_NETWORK_REDIRECTOR: UInt = 0x28u
+
+const val FILE_DEVICE_BATTERY: UInt = 0x29u
+
+const val FILE_DEVICE_BUS_EXTENDER: UInt = 0x2au
+
+const val FILE_DEVICE_MODEM: UInt = 0x2bu
+
+const val FILE_DEVICE_VDM: UInt = 0x2cu
+
+const val FILE_DEVICE_MASS_STORAGE: UInt = 0x2du
+
+const val FILE_DEVICE_SMB: UInt = 0x2eu
+
+const val FILE_DEVICE_KS: UInt = 0x2fu
+
+const val FILE_DEVICE_CHANGER: UInt = 0x30u
+
+const val FILE_DEVICE_ACPI: UInt = 0x32u
+
+const val FILE_DEVICE_FULLSCREEN_VIDEO: UInt = 0x34u
+
+const val FILE_DEVICE_DFS_FILE_SYSTEM: UInt = 0x35u
+
+const val FILE_DEVICE_DFS_VOLUME: UInt = 0x36u
+
+const val FILE_DEVICE_SERENUM: UInt = 0x37u
+
+const val FILE_DEVICE_TERMSRV: UInt = 0x38u
+
+const val FILE_DEVICE_KSEC: UInt = 0x39u
+
+const val FILE_DEVICE_FIPS: UInt = 0x3au
+
+const val FILE_DEVICE_INFINIBAND: UInt = 0x3bu
+
+const val FILE_DEVICE_VMBUS: UInt = 0x3eu
+
+const val FILE_DEVICE_CRYPT_PROVIDER: UInt = 0x3fu
+
+const val FILE_DEVICE_WPD: UInt = 0x40u
+
+const val FILE_DEVICE_BLUETOOTH: UInt = 0x41u
+
+const val FILE_DEVICE_MT_COMPOSITE: UInt = 0x42u
+
+const val FILE_DEVICE_MT_TRANSPORT: UInt = 0x43u
+
+const val FILE_DEVICE_BIOMETRIC: UInt = 0x44u
+
+const val FILE_DEVICE_PMI: UInt = 0x45u
+
+const val FILE_DEVICE_EHSTOR: UInt = 0x46u
+
+const val FILE_DEVICE_DEVAPI: UInt = 0x47u
+
+const val FILE_DEVICE_GPIO: UInt = 0x48u
+
+const val FILE_DEVICE_USBEX: UInt = 0x49u
+
+const val FILE_DEVICE_CONSOLE: UInt = 0x50u
+
+const val FILE_DEVICE_NFP: UInt = 0x51u
+
+const val FILE_DEVICE_SYSENV: UInt = 0x52u
+
+const val FILE_DEVICE_VIRTUAL_BLOCK: UInt = 0x53u
+
+const val FILE_DEVICE_POINT_OF_SERVICE: UInt = 0x54u
+
+const val FILE_DEVICE_STORAGE_REPLICATION: UInt = 0x55u
+
+const val FILE_DEVICE_TRUST_ENV: UInt = 0x56u
+
+const val FILE_DEVICE_UCM: UInt = 0x57u
+
+const val FILE_DEVICE_UCMTCPCI: UInt = 0x58u
+
+const val FILE_DEVICE_PERSISTENT_MEMORY: UInt = 0x59u
+
+const val FILE_DEVICE_NVDIMM: UInt = 0x5au
+
+const val FILE_DEVICE_HOLOGRAPHIC: UInt = 0x5bu
+
+const val FILE_DEVICE_SDFXHCI: UInt = 0x5cu
+
+const val FILE_DEVICE_UCMUCSI: UInt = 0x5du
+
+const val FILE_DEVICE_PRM: UInt = 0x5eu
+
+const val FILE_DEVICE_EVENT_COLLECTOR: UInt = 0x5fu
+
+const val FILE_DEVICE_USB4: UInt = 0x60u
+
+const val FILE_DEVICE_SOUNDWIRE: UInt = 0x61u
+
+const val FILE_DEVICE_FABRIC_NVME: UInt = 0x62u
+
+const val FILE_DEVICE_SVM: UInt = 0x63u
+
+const val FILE_DEVICE_HARDWARE_ACCELERATOR: UInt = 0x64u
+
+const val FILE_DEVICE_I3C: UInt = 0x65u
+
+const val FILE_DEVICE_MULTITIER_MEMORY: UInt = 0x66u
+
+const val FILE_DEVICE_CXL_TYPE3: UInt = 0x67u
+
+const val METHOD_BUFFERED: UInt = 0x0u
+
+const val METHOD_IN_DIRECT: UInt = 0x1u
+
+const val METHOD_OUT_DIRECT: UInt = 0x2u
+
+const val METHOD_NEITHER: UInt = 0x3u
+
+const val METHOD_DIRECT_TO_HARDWARE: UInt = 0x1u
+
+const val METHOD_DIRECT_FROM_HARDWARE: UInt = 0x2u
+
+const val FILE_ANY_ACCESS: UInt = 0x0u
+
+const val FILE_READ_ACCESS: UInt = 0x1u
+
+const val FILE_WRITE_ACCESS: UInt = 0x2u
+
+const val STORAGE_DEVICE_NUMA_NODE_UNKNOWN: UInt = 0xffffffffu
+
+const val IOCTL_SCMBUS_DEVICE_FUNCTION_BASE: UInt = 0x0u
+
+const val IOCTL_SCM_LOGICAL_DEVICE_FUNCTION_BASE: UInt = 0x300u
+
+const val IOCTL_SCM_PHYSICAL_DEVICE_FUNCTION_BASE: UInt = 0x600u
+
+const val IOCTL_SCM_BUS_GET_LOGICAL_DEVICES: UInt = 0x590000u
+
+const val IOCTL_SCM_BUS_GET_PHYSICAL_DEVICES: UInt = 0x590004u
+
+const val IOCTL_SCM_BUS_GET_REGIONS: UInt = 0x590008u
+
+const val IOCTL_SCM_BUS_QUERY_PROPERTY: UInt = 0x59000cu
+
+const val IOCTL_SCM_BUS_SET_PROPERTY: UInt = 0x598014u
+
+const val IOCTL_SCM_BUS_RUNTIME_FW_ACTIVATE: UInt = 0x598010u
+
+const val IOCTL_SCM_BUS_REFRESH_NAMESPACE: UInt = 0x590018u
+
+const val IOCTL_SCM_LD_GET_INTERLEAVE_SET: UInt = 0x590c00u
+
+const val IOCTL_SCM_PD_QUERY_PROPERTY: UInt = 0x591800u
+
+const val IOCTL_SCM_PD_FIRMWARE_DOWNLOAD: UInt = 0x599804u
+
+const val IOCTL_SCM_PD_FIRMWARE_ACTIVATE: UInt = 0x599808u
+
+const val IOCTL_SCM_PD_PASSTHROUGH: UInt = 0x59d80cu
+
+const val IOCTL_SCM_PD_UPDATE_MANAGEMENT_STATUS: UInt = 0x591810u
+
+const val IOCTL_SCM_PD_REINITIALIZE_MEDIA: UInt = 0x599814u
+
+const val IOCTL_SCM_PD_SET_PROPERTY: UInt = 0x599818u
+
+const val SCM_MAX_SYMLINK_LEN_IN_CHARS: UInt = 0x100u
+
+const val MAX_INTERFACE_CODES: UInt = 0x8u
+
+const val SCM_PD_FIRMWARE_REVISION_LENGTH_BYTES: UInt = 0x20u
+
+const val SCM_PD_PROPERTY_NAME_LENGTH_IN_CHARS: UInt = 0x80u
+
+const val SCM_PD_MAX_OPERATIONAL_STATUS: UInt = 0x10u
+
+const val SCM_PD_FIRMWARE_LAST_DOWNLOAD: UInt = 0x1u
+
+const val IOCTL_DISK_GET_DRIVE_GEOMETRY: UInt = 0x70000u
+
+const val IOCTL_DISK_GET_PARTITION_INFO: UInt = 0x74004u
+
+const val IOCTL_DISK_SET_PARTITION_INFO: UInt = 0x7c008u
+
+const val IOCTL_DISK_GET_DRIVE_LAYOUT: UInt = 0x7400cu
+
+const val IOCTL_DISK_SET_DRIVE_LAYOUT: UInt = 0x7c010u
+
+const val IOCTL_DISK_VERIFY: UInt = 0x70014u
+
+const val IOCTL_DISK_FORMAT_TRACKS: UInt = 0x7c018u
+
+const val IOCTL_DISK_REASSIGN_BLOCKS: UInt = 0x7c01cu
+
+const val IOCTL_DISK_PERFORMANCE: UInt = 0x70020u
+
+const val IOCTL_DISK_IS_WRITABLE: UInt = 0x70024u
+
+const val IOCTL_DISK_LOGGING: UInt = 0x70028u
+
+const val IOCTL_DISK_FORMAT_TRACKS_EX: UInt = 0x7c02cu
+
+const val IOCTL_DISK_HISTOGRAM_STRUCTURE: UInt = 0x70030u
+
+const val IOCTL_DISK_HISTOGRAM_DATA: UInt = 0x70034u
+
+const val IOCTL_DISK_HISTOGRAM_RESET: UInt = 0x70038u
+
+const val IOCTL_DISK_REQUEST_STRUCTURE: UInt = 0x7003cu
+
+const val IOCTL_DISK_REQUEST_DATA: UInt = 0x70040u
+
+const val IOCTL_DISK_PERFORMANCE_OFF: UInt = 0x70060u
+
+const val IOCTL_DISK_CONTROLLER_NUMBER: UInt = 0x70044u
+
+const val SMART_GET_VERSION: UInt = 0x74080u
+
+const val SMART_SEND_DRIVE_COMMAND: UInt = 0x7c084u
+
+const val SMART_RCV_DRIVE_DATA: UInt = 0x7c088u
+
+const val SMART_RCV_DRIVE_DATA_EX: UInt = 0x7008cu
+
+const val IOCTL_DISK_GET_PARTITION_INFO_EX: UInt = 0x70048u
+
+const val IOCTL_DISK_SET_PARTITION_INFO_EX: UInt = 0x7c04cu
+
+const val IOCTL_DISK_GET_DRIVE_LAYOUT_EX: UInt = 0x70050u
+
+const val IOCTL_DISK_SET_DRIVE_LAYOUT_EX: UInt = 0x7c054u
+
+const val IOCTL_DISK_CREATE_DISK: UInt = 0x7c058u
+
+const val IOCTL_DISK_GET_LENGTH_INFO: UInt = 0x7405cu
+
+const val IOCTL_DISK_GET_DRIVE_GEOMETRY_EX: UInt = 0x700a0u
+
+const val IOCTL_DISK_REASSIGN_BLOCKS_EX: UInt = 0x7c0a4u
+
+const val IOCTL_DISK_UPDATE_DRIVE_SIZE: UInt = 0x7c0c8u
+
+const val IOCTL_DISK_GROW_PARTITION: UInt = 0x7c0d0u
+
+const val IOCTL_DISK_GET_CACHE_INFORMATION: UInt = 0x740d4u
+
+const val IOCTL_DISK_SET_CACHE_INFORMATION: UInt = 0x7c0d8u
+
+const val IOCTL_DISK_GET_WRITE_CACHE_STATE: UInt = 0x740dcu
+
+const val OBSOLETE_DISK_GET_WRITE_CACHE_STATE: UInt = 0x740dcu
+
+const val IOCTL_DISK_DELETE_DRIVE_LAYOUT: UInt = 0x7c100u
+
+const val IOCTL_DISK_UPDATE_PROPERTIES: UInt = 0x70140u
+
+const val IOCTL_DISK_FORMAT_DRIVE: UInt = 0x7c3ccu
+
+const val IOCTL_DISK_SENSE_DEVICE: UInt = 0x703e0u
+
+const val IOCTL_DISK_CHECK_VERIFY: UInt = 0x74800u
+
+const val IOCTL_DISK_MEDIA_REMOVAL: UInt = 0x74804u
+
+const val IOCTL_DISK_EJECT_MEDIA: UInt = 0x74808u
+
+const val IOCTL_DISK_LOAD_MEDIA: UInt = 0x7480cu
+
+const val IOCTL_DISK_RESERVE: UInt = 0x74810u
+
+const val IOCTL_DISK_RELEASE: UInt = 0x74814u
+
+const val IOCTL_DISK_FIND_NEW_DEVICES: UInt = 0x74818u
+
+const val IOCTL_DISK_GET_MEDIA_TYPES: UInt = 0x70c00u
+
+const val PARTITION_ENTRY_UNUSED: UInt = 0x0u
+
+const val PARTITION_FAT_12: UInt = 0x1u
+
+const val PARTITION_XENIX_1: UInt = 0x2u
+
+const val PARTITION_XENIX_2: UInt = 0x3u
+
+const val PARTITION_FAT_16: UInt = 0x4u
+
+const val PARTITION_EXTENDED: UInt = 0x5u
+
+const val PARTITION_HUGE: UInt = 0x6u
+
+const val PARTITION_IFS: UInt = 0x7u
+
+const val PARTITION_OS2BOOTMGR: UInt = 0xau
+
+const val PARTITION_FAT32: UInt = 0xbu
+
+const val PARTITION_FAT32_XINT13: UInt = 0xcu
+
+const val PARTITION_XINT13: UInt = 0xeu
+
+const val PARTITION_XINT13_EXTENDED: UInt = 0xfu
+
+const val PARTITION_MSFT_RECOVERY: UInt = 0x27u
+
+const val PARTITION_MAIN_OS: UInt = 0x28u
+
+const val PARTIITON_OS_DATA: UInt = 0x29u
+
+const val PARTITION_PRE_INSTALLED: UInt = 0x2au
+
+const val PARTITION_BSP: UInt = 0x2bu
+
+const val PARTITION_DPP: UInt = 0x2cu
+
+const val PARTITION_WINDOWS_SYSTEM: UInt = 0x2du
+
+const val PARTITION_PREP: UInt = 0x41u
+
+const val PARTITION_LDM: UInt = 0x42u
+
+const val PARTITION_DM: UInt = 0x54u
+
+const val PARTITION_EZDRIVE: UInt = 0x55u
+
+const val PARTITION_UNIX: UInt = 0x63u
+
+const val PARTITION_SPACES_DATA: UInt = 0xd7u
+
+const val PARTITION_SPACES: UInt = 0xe7u
+
+const val PARTITION_GPT: UInt = 0xeeu
+
+const val PARTITION_SYSTEM: UInt = 0xefu
+
+const val VALID_NTFT: UInt = 0xc0u
+
+const val PARTITION_NTFT: UInt = 0x80u
+
+val WMI_DISK_GEOMETRY_GUID: CValue<GUID> get() = guidOf(0x25007f51u, 0x57c2u, 0x11d1u, 0xa52800a0c9062910uL)
+
+const val GPT_ATTRIBUTE_NO_BLOCK_IO_PROTOCOL: ULong = 0x2uL
+
+const val GPT_ATTRIBUTE_LEGACY_BIOS_BOOTABLE: ULong = 0x4uL
+
+const val GPT_BASIC_DATA_ATTRIBUTE_OFFLINE: ULong = 0x800000000000000uL
+
+const val GPT_BASIC_DATA_ATTRIBUTE_DAX: ULong = 0x400000000000000uL
+
+const val GPT_BASIC_DATA_ATTRIBUTE_SERVICE: ULong = 0x200000000000000uL
+
+const val GPT_SPACES_ATTRIBUTE_NO_METADATA: ULong = 0x8000000000000000uL
+
+const val HIST_NO_OF_BUCKETS: UInt = 0x18u
+
+const val DISK_LOGGING_START: UInt = 0x0u
+
+const val DISK_LOGGING_STOP: UInt = 0x1u
+
+const val DISK_LOGGING_DUMP: UInt = 0x2u
+
+const val DISK_BINNING: UInt = 0x3u
+
+const val CAP_ATA_ID_CMD: UInt = 0x1u
+
+const val CAP_ATAPI_ID_CMD: UInt = 0x2u
+
+const val CAP_SMART_CMD: UInt = 0x4u
+
+const val ATAPI_ID_CMD: UInt = 0xa1u
+
+const val ID_CMD: UInt = 0xecu
+
+const val SMART_CMD: UInt = 0xb0u
+
+const val SMART_CYL_LOW: UInt = 0x4fu
+
+const val SMART_CYL_HI: UInt = 0xc2u
+
+const val SMART_NO_ERROR: UInt = 0x0u
+
+const val SMART_IDE_ERROR: UInt = 0x1u
+
+const val SMART_INVALID_FLAG: UInt = 0x2u
+
+const val SMART_INVALID_COMMAND: UInt = 0x3u
+
+const val SMART_INVALID_BUFFER: UInt = 0x4u
+
+const val SMART_INVALID_DRIVE: UInt = 0x5u
+
+const val SMART_INVALID_IOCTL: UInt = 0x6u
+
+const val SMART_ERROR_NO_MEM: UInt = 0x7u
+
+const val SMART_INVALID_REGISTER: UInt = 0x8u
+
+const val SMART_NOT_SUPPORTED: UInt = 0x9u
+
+const val SMART_NO_IDE_DEVICE: UInt = 0xau
+
+const val SMART_OFFLINE_ROUTINE_OFFLINE: UInt = 0x0u
+
+const val SMART_SHORT_SELFTEST_OFFLINE: UInt = 0x1u
+
+const val SMART_EXTENDED_SELFTEST_OFFLINE: UInt = 0x2u
+
+const val SMART_ABORT_OFFLINE_SELFTEST: UInt = 0x7fu
+
+const val SMART_SHORT_SELFTEST_CAPTIVE: UInt = 0x81u
+
+const val SMART_EXTENDED_SELFTEST_CAPTIVE: UInt = 0x82u
+
+const val READ_ATTRIBUTE_BUFFER_SIZE: UInt = 0x200u
+
+const val IDENTIFY_BUFFER_SIZE: UInt = 0x200u
+
+const val READ_THRESHOLD_BUFFER_SIZE: UInt = 0x200u
+
+const val SMART_LOG_SECTOR_SIZE: UInt = 0x200u
+
+const val READ_ATTRIBUTES: UInt = 0xd0u
+
+const val READ_THRESHOLDS: UInt = 0xd1u
+
+const val ENABLE_DISABLE_AUTOSAVE: UInt = 0xd2u
+
+const val SAVE_ATTRIBUTE_VALUES: UInt = 0xd3u
+
+const val EXECUTE_OFFLINE_DIAGS: UInt = 0xd4u
+
+const val SMART_READ_LOG: UInt = 0xd5u
+
+const val SMART_WRITE_LOG: UInt = 0xd6u
+
+const val ENABLE_SMART: UInt = 0xd8u
+
+const val DISABLE_SMART: UInt = 0xd9u
+
+const val RETURN_SMART_STATUS: UInt = 0xdau
+
+const val ENABLE_DISABLE_AUTO_OFFLINE: UInt = 0xdbu
+
+const val IOCTL_DISK_GET_DISK_ATTRIBUTES: UInt = 0x700f0u
+
+const val IOCTL_DISK_SET_DISK_ATTRIBUTES: UInt = 0x7c0f4u
+
+const val DISK_ATTRIBUTE_OFFLINE: ULong = 0x1uL
+
+const val DISK_ATTRIBUTE_READ_ONLY: ULong = 0x2uL
+
+const val IOCTL_DISK_RESET_SNAPSHOT_INFO: UInt = 0x7c210u
+
+const val IOCTL_CHANGER_GET_PARAMETERS: UInt = 0x304000u
+
+const val IOCTL_CHANGER_GET_STATUS: UInt = 0x304004u
+
+const val IOCTL_CHANGER_GET_PRODUCT_DATA: UInt = 0x304008u
+
+const val IOCTL_CHANGER_SET_ACCESS: UInt = 0x30c010u
+
+const val IOCTL_CHANGER_GET_ELEMENT_STATUS: UInt = 0x30c014u
+
+const val IOCTL_CHANGER_INITIALIZE_ELEMENT_STATUS: UInt = 0x304018u
+
+const val IOCTL_CHANGER_SET_POSITION: UInt = 0x30401cu
+
+const val IOCTL_CHANGER_EXCHANGE_MEDIUM: UInt = 0x304020u
+
+const val IOCTL_CHANGER_MOVE_MEDIUM: UInt = 0x304024u
+
+const val IOCTL_CHANGER_REINITIALIZE_TRANSPORT: UInt = 0x304028u
+
+const val IOCTL_CHANGER_QUERY_VOLUME_TAGS: UInt = 0x30c02cu
+
+const val MAX_VOLUME_ID_SIZE: UInt = 0x24u
+
+const val MAX_VOLUME_TEMPLATE_SIZE: UInt = 0x28u
+
+const val VENDOR_ID_LENGTH: UInt = 0x8u
+
+const val PRODUCT_ID_LENGTH: UInt = 0x10u
+
+const val REVISION_LENGTH: UInt = 0x4u
+
+const val SERIAL_NUMBER_LENGTH: UInt = 0x20u
+
+const val CHANGER_RESERVED_BIT: UInt = 0x80000000u
+
+const val CHANGER_TO_TRANSPORT: UInt = 0x1u
+
+const val CHANGER_TO_SLOT: UInt = 0x2u
+
+const val CHANGER_TO_IEPORT: UInt = 0x4u
+
+const val CHANGER_TO_DRIVE: UInt = 0x8u
+
+const val LOCK_UNLOCK_IEPORT: UInt = 0x1u
+
+const val LOCK_UNLOCK_DOOR: UInt = 0x2u
+
+const val LOCK_UNLOCK_KEYPAD: UInt = 0x4u
+
+const val LOCK_ELEMENT: UInt = 0x0u
+
+const val UNLOCK_ELEMENT: UInt = 0x1u
+
+const val EXTEND_IEPORT: UInt = 0x2u
+
+const val RETRACT_IEPORT: UInt = 0x3u
+
+const val ERROR_LABEL_UNREADABLE: UInt = 0x1u
+
+const val ERROR_LABEL_QUESTIONABLE: UInt = 0x2u
+
+const val ERROR_SLOT_NOT_PRESENT: UInt = 0x4u
+
+const val ERROR_DRIVE_NOT_INSTALLED: UInt = 0x8u
+
+const val ERROR_TRAY_MALFUNCTION: UInt = 0x10u
+
+const val ERROR_INIT_STATUS_NEEDED: UInt = 0x11u
+
+const val ERROR_UNHANDLED_ERROR: UInt = 0xffffffffu
+
+const val SEARCH_ALL: UInt = 0x0u
+
+const val SEARCH_PRIMARY: UInt = 0x1u
+
+const val SEARCH_ALTERNATE: UInt = 0x2u
+
+const val SEARCH_ALL_NO_SEQ: UInt = 0x4u
+
+const val SEARCH_PRI_NO_SEQ: UInt = 0x5u
+
+const val SEARCH_ALT_NO_SEQ: UInt = 0x6u
+
+const val ASSERT_PRIMARY: UInt = 0x8u
+
+const val ASSERT_ALTERNATE: UInt = 0x9u
+
+const val REPLACE_PRIMARY: UInt = 0xau
+
+const val REPLACE_ALTERNATE: UInt = 0xbu
+
+const val UNDEFINE_PRIMARY: UInt = 0xcu
+
+const val UNDEFINE_ALTERNATE: UInt = 0xdu
+
+const val IOCTL_SERIAL_LSRMST_INSERT: UInt = 0x1b007cu
+
+const val IOCTL_SERENUM_EXPOSE_HARDWARE: UInt = 0x370200u
+
+const val IOCTL_SERENUM_REMOVE_HARDWARE: UInt = 0x370204u
+
+const val IOCTL_SERENUM_PORT_DESC: UInt = 0x370208u
+
+const val IOCTL_SERENUM_GET_PORT_NAME: UInt = 0x37020cu
+
+const val SERIAL_IOC_FCR_FIFO_ENABLE: UInt = 0x1u
+
+const val SERIAL_IOC_FCR_RCVR_RESET: UInt = 0x2u
+
+const val SERIAL_IOC_FCR_XMIT_RESET: UInt = 0x4u
+
+const val SERIAL_IOC_FCR_DMA_MODE: UInt = 0x8u
+
+const val SERIAL_IOC_FCR_RES1: UInt = 0x10u
+
+const val SERIAL_IOC_FCR_RES2: UInt = 0x20u
+
+const val SERIAL_IOC_FCR_RCVR_TRIGGER_LSB: UInt = 0x40u
+
+const val SERIAL_IOC_FCR_RCVR_TRIGGER_MSB: UInt = 0x80u
+
+const val SERIAL_IOC_MCR_DTR: UInt = 0x1u
+
+const val SERIAL_IOC_MCR_RTS: UInt = 0x2u
+
+const val SERIAL_IOC_MCR_OUT1: UInt = 0x4u
+
+const val SERIAL_IOC_MCR_OUT2: UInt = 0x8u
+
+const val SERIAL_IOC_MCR_LOOP: UInt = 0x10u
+
+const val FSCTL_REQUEST_OPLOCK_LEVEL_1: UInt = 0x90000u
+
+const val FSCTL_REQUEST_OPLOCK_LEVEL_2: UInt = 0x90004u
+
+const val FSCTL_REQUEST_BATCH_OPLOCK: UInt = 0x90008u
+
+const val FSCTL_OPLOCK_BREAK_ACKNOWLEDGE: UInt = 0x9000cu
+
+const val FSCTL_OPBATCH_ACK_CLOSE_PENDING: UInt = 0x90010u
+
+const val FSCTL_OPLOCK_BREAK_NOTIFY: UInt = 0x90014u
+
+const val FSCTL_LOCK_VOLUME: UInt = 0x90018u
+
+const val FSCTL_UNLOCK_VOLUME: UInt = 0x9001cu
+
+const val FSCTL_DISMOUNT_VOLUME: UInt = 0x90020u
+
+const val FSCTL_IS_VOLUME_MOUNTED: UInt = 0x90028u
+
+const val FSCTL_IS_PATHNAME_VALID: UInt = 0x9002cu
+
+const val FSCTL_MARK_VOLUME_DIRTY: UInt = 0x90030u
+
+const val FSCTL_QUERY_RETRIEVAL_POINTERS: UInt = 0x9003bu
+
+const val FSCTL_GET_COMPRESSION: UInt = 0x9003cu
+
+const val FSCTL_SET_COMPRESSION: UInt = 0x9c040u
+
+const val FSCTL_SET_BOOTLOADER_ACCESSED: UInt = 0x9004fu
+
+const val FSCTL_MARK_AS_SYSTEM_HIVE: UInt = 0x9004fu
+
+const val FSCTL_OPLOCK_BREAK_ACK_NO_2: UInt = 0x90050u
+
+const val FSCTL_INVALIDATE_VOLUMES: UInt = 0x90054u
+
+const val FSCTL_QUERY_FAT_BPB: UInt = 0x90058u
+
+const val FSCTL_REQUEST_FILTER_OPLOCK: UInt = 0x9005cu
+
+const val FSCTL_FILESYSTEM_GET_STATISTICS: UInt = 0x90060u
+
+const val FSCTL_GET_NTFS_VOLUME_DATA: UInt = 0x90064u
+
+const val FSCTL_GET_NTFS_FILE_RECORD: UInt = 0x90068u
+
+const val FSCTL_GET_VOLUME_BITMAP: UInt = 0x9006fu
+
+const val FSCTL_GET_RETRIEVAL_POINTERS: UInt = 0x90073u
+
+const val FSCTL_MOVE_FILE: UInt = 0x90074u
+
+const val FSCTL_IS_VOLUME_DIRTY: UInt = 0x90078u
+
+const val FSCTL_ALLOW_EXTENDED_DASD_IO: UInt = 0x90083u
+
+const val FSCTL_FIND_FILES_BY_SID: UInt = 0x9008fu
+
+const val FSCTL_SET_OBJECT_ID: UInt = 0x90098u
+
+const val FSCTL_GET_OBJECT_ID: UInt = 0x9009cu
+
+const val FSCTL_DELETE_OBJECT_ID: UInt = 0x900a0u
+
+const val FSCTL_SET_REPARSE_POINT: UInt = 0x900a4u
+
+const val FSCTL_GET_REPARSE_POINT: UInt = 0x900a8u
+
+const val FSCTL_DELETE_REPARSE_POINT: UInt = 0x900acu
+
+const val FSCTL_ENUM_USN_DATA: UInt = 0x900b3u
+
+const val FSCTL_SECURITY_ID_CHECK: UInt = 0x940b7u
+
+const val FSCTL_READ_USN_JOURNAL: UInt = 0x900bbu
+
+const val FSCTL_SET_OBJECT_ID_EXTENDED: UInt = 0x900bcu
+
+const val FSCTL_CREATE_OR_GET_OBJECT_ID: UInt = 0x900c0u
+
+const val FSCTL_SET_SPARSE: UInt = 0x900c4u
+
+const val FSCTL_SET_ZERO_DATA: UInt = 0x980c8u
+
+const val FSCTL_QUERY_ALLOCATED_RANGES: UInt = 0x940cfu
+
+const val FSCTL_ENABLE_UPGRADE: UInt = 0x980d0u
+
+const val FSCTL_SET_ENCRYPTION: UInt = 0x900d7u
+
+const val FSCTL_ENCRYPTION_FSCTL_IO: UInt = 0x900dbu
+
+const val FSCTL_WRITE_RAW_ENCRYPTED: UInt = 0x900dfu
+
+const val FSCTL_READ_RAW_ENCRYPTED: UInt = 0x900e3u
+
+const val FSCTL_CREATE_USN_JOURNAL: UInt = 0x900e7u
+
+const val FSCTL_READ_FILE_USN_DATA: UInt = 0x900ebu
+
+const val FSCTL_WRITE_USN_CLOSE_RECORD: UInt = 0x900efu
+
+const val FSCTL_EXTEND_VOLUME: UInt = 0x900f0u
+
+const val FSCTL_QUERY_USN_JOURNAL: UInt = 0x900f4u
+
+const val FSCTL_DELETE_USN_JOURNAL: UInt = 0x900f8u
+
+const val FSCTL_MARK_HANDLE: UInt = 0x900fcu
+
+const val FSCTL_SIS_COPYFILE: UInt = 0x90100u
+
+const val FSCTL_SIS_LINK_FILES: UInt = 0x9c104u
+
+const val FSCTL_RECALL_FILE: UInt = 0x90117u
+
+const val FSCTL_READ_FROM_PLEX: UInt = 0x9411eu
+
+const val FSCTL_FILE_PREFETCH: UInt = 0x90120u
+
+const val FSCTL_MAKE_MEDIA_COMPATIBLE: UInt = 0x98130u
+
+const val FSCTL_SET_DEFECT_MANAGEMENT: UInt = 0x98134u
+
+const val FSCTL_QUERY_SPARING_INFO: UInt = 0x90138u
+
+const val FSCTL_QUERY_ON_DISK_VOLUME_INFO: UInt = 0x9013cu
+
+const val FSCTL_SET_VOLUME_COMPRESSION_STATE: UInt = 0x90140u
+
+const val FSCTL_TXFS_MODIFY_RM: UInt = 0x98144u
+
+const val FSCTL_TXFS_QUERY_RM_INFORMATION: UInt = 0x94148u
+
+const val FSCTL_TXFS_ROLLFORWARD_REDO: UInt = 0x98150u
+
+const val FSCTL_TXFS_ROLLFORWARD_UNDO: UInt = 0x98154u
+
+const val FSCTL_TXFS_START_RM: UInt = 0x98158u
+
+const val FSCTL_TXFS_SHUTDOWN_RM: UInt = 0x9815cu
+
+const val FSCTL_TXFS_READ_BACKUP_INFORMATION: UInt = 0x94160u
+
+const val FSCTL_TXFS_WRITE_BACKUP_INFORMATION: UInt = 0x98164u
+
+const val FSCTL_TXFS_CREATE_SECONDARY_RM: UInt = 0x98168u
+
+const val FSCTL_TXFS_GET_METADATA_INFO: UInt = 0x9416cu
+
+const val FSCTL_TXFS_GET_TRANSACTED_VERSION: UInt = 0x94170u
+
+const val FSCTL_TXFS_SAVEPOINT_INFORMATION: UInt = 0x98178u
+
+const val FSCTL_TXFS_CREATE_MINIVERSION: UInt = 0x9817cu
+
+const val FSCTL_TXFS_TRANSACTION_ACTIVE: UInt = 0x9418cu
+
+const val FSCTL_SET_ZERO_ON_DEALLOCATION: UInt = 0x90194u
+
+const val FSCTL_SET_REPAIR: UInt = 0x90198u
+
+const val FSCTL_GET_REPAIR: UInt = 0x9019cu
+
+const val FSCTL_WAIT_FOR_REPAIR: UInt = 0x901a0u
+
+const val FSCTL_INITIATE_REPAIR: UInt = 0x901a8u
+
+const val FSCTL_CSC_INTERNAL: UInt = 0x901afu
+
+const val FSCTL_SHRINK_VOLUME: UInt = 0x901b0u
+
+const val FSCTL_SET_SHORT_NAME_BEHAVIOR: UInt = 0x901b4u
+
+const val FSCTL_DFSR_SET_GHOST_HANDLE_STATE: UInt = 0x901b8u
+
+const val FSCTL_TXFS_LIST_TRANSACTION_LOCKED_FILES: UInt = 0x941e0u
+
+const val FSCTL_TXFS_LIST_TRANSACTIONS: UInt = 0x941e4u
+
+const val FSCTL_QUERY_PAGEFILE_ENCRYPTION: UInt = 0x901e8u
+
+const val FSCTL_RESET_VOLUME_ALLOCATION_HINTS: UInt = 0x901ecu
+
+const val FSCTL_QUERY_DEPENDENT_VOLUME: UInt = 0x901f0u
+
+const val FSCTL_SD_GLOBAL_CHANGE: UInt = 0x901f4u
+
+const val FSCTL_TXFS_READ_BACKUP_INFORMATION2: UInt = 0x901f8u
+
+const val FSCTL_LOOKUP_STREAM_FROM_CLUSTER: UInt = 0x901fcu
+
+const val FSCTL_TXFS_WRITE_BACKUP_INFORMATION2: UInt = 0x90200u
+
+const val FSCTL_FILE_TYPE_NOTIFICATION: UInt = 0x90204u
+
+const val FSCTL_FILE_LEVEL_TRIM: UInt = 0x98208u
+
+const val FSCTL_GET_BOOT_AREA_INFO: UInt = 0x90230u
+
+const val FSCTL_GET_RETRIEVAL_POINTER_BASE: UInt = 0x90234u
+
+const val FSCTL_SET_PERSISTENT_VOLUME_STATE: UInt = 0x90238u
+
+const val FSCTL_QUERY_PERSISTENT_VOLUME_STATE: UInt = 0x9023cu
+
+const val FSCTL_REQUEST_OPLOCK: UInt = 0x90240u
+
+const val FSCTL_CSV_TUNNEL_REQUEST: UInt = 0x90244u
+
+const val FSCTL_IS_CSV_FILE: UInt = 0x90248u
+
+const val FSCTL_QUERY_FILE_SYSTEM_RECOGNITION: UInt = 0x9024cu
+
+const val FSCTL_CSV_GET_VOLUME_PATH_NAME: UInt = 0x90250u
+
+const val FSCTL_CSV_GET_VOLUME_NAME_FOR_VOLUME_MOUNT_POINT: UInt = 0x90254u
+
+const val FSCTL_CSV_GET_VOLUME_PATH_NAMES_FOR_VOLUME_NAME: UInt = 0x90258u
+
+const val FSCTL_IS_FILE_ON_CSV_VOLUME: UInt = 0x9025cu
+
+const val FSCTL_CORRUPTION_HANDLING: UInt = 0x90260u
+
+const val FSCTL_OFFLOAD_READ: UInt = 0x94264u
+
+const val FSCTL_OFFLOAD_WRITE: UInt = 0x98268u
+
+const val FSCTL_CSV_INTERNAL: UInt = 0x9026cu
+
+const val FSCTL_SET_PURGE_FAILURE_MODE: UInt = 0x90270u
+
+const val FSCTL_QUERY_FILE_LAYOUT: UInt = 0x90277u
+
+const val FSCTL_IS_VOLUME_OWNED_BYCSVFS: UInt = 0x90278u
+
+const val FSCTL_GET_INTEGRITY_INFORMATION: UInt = 0x9027cu
+
+const val FSCTL_SET_INTEGRITY_INFORMATION: UInt = 0x9c280u
+
+const val FSCTL_QUERY_FILE_REGIONS: UInt = 0x90284u
+
+const val FSCTL_RKF_INTERNAL: UInt = 0x902afu
+
+const val FSCTL_SCRUB_DATA: UInt = 0x902b0u
+
+const val FSCTL_REPAIR_COPIES: UInt = 0x9c2b4u
+
+const val FSCTL_DISABLE_LOCAL_BUFFERING: UInt = 0x902b8u
+
+const val FSCTL_CSV_MGMT_LOCK: UInt = 0x902bcu
+
+const val FSCTL_CSV_QUERY_DOWN_LEVEL_FILE_SYSTEM_CHARACTERISTICS: UInt = 0x902c0u
+
+const val FSCTL_ADVANCE_FILE_ID: UInt = 0x902c4u
+
+const val FSCTL_CSV_SYNC_TUNNEL_REQUEST: UInt = 0x902c8u
+
+const val FSCTL_CSV_QUERY_VETO_FILE_DIRECT_IO: UInt = 0x902ccu
+
+const val FSCTL_WRITE_USN_REASON: UInt = 0x902d0u
+
+const val FSCTL_CSV_CONTROL: UInt = 0x902d4u
+
+const val FSCTL_GET_REFS_VOLUME_DATA: UInt = 0x902d8u
+
+const val FSCTL_CSV_H_BREAKING_SYNC_TUNNEL_REQUEST: UInt = 0x902e4u
+
+const val FSCTL_QUERY_STORAGE_CLASSES: UInt = 0x902ecu
+
+const val FSCTL_QUERY_REGION_INFO: UInt = 0x902f0u
+
+const val FSCTL_USN_TRACK_MODIFIED_RANGES: UInt = 0x902f4u
+
+const val FSCTL_QUERY_SHARED_VIRTUAL_DISK_SUPPORT: UInt = 0x90300u
+
+const val FSCTL_SVHDX_SYNC_TUNNEL_REQUEST: UInt = 0x90304u
+
+const val FSCTL_SVHDX_SET_INITIATOR_INFORMATION: UInt = 0x90308u
+
+const val FSCTL_SET_EXTERNAL_BACKING: UInt = 0x9030cu
+
+const val FSCTL_GET_EXTERNAL_BACKING: UInt = 0x90310u
+
+const val FSCTL_DELETE_EXTERNAL_BACKING: UInt = 0x90314u
+
+const val FSCTL_ENUM_EXTERNAL_BACKING: UInt = 0x90318u
+
+const val FSCTL_ENUM_OVERLAY: UInt = 0x9031fu
+
+const val FSCTL_ADD_OVERLAY: UInt = 0x98330u
+
+const val FSCTL_REMOVE_OVERLAY: UInt = 0x98334u
+
+const val FSCTL_UPDATE_OVERLAY: UInt = 0x98338u
+
+const val FSCTL_SHUFFLE_FILE: UInt = 0x9c340u
+
+const val FSCTL_DUPLICATE_EXTENTS_TO_FILE: UInt = 0x98344u
+
+const val FSCTL_SPARSE_OVERALLOCATE: UInt = 0x9034cu
+
+const val FSCTL_STORAGE_QOS_CONTROL: UInt = 0x90350u
+
+const val FSCTL_INITIATE_FILE_METADATA_OPTIMIZATION: UInt = 0x9035cu
+
+const val FSCTL_QUERY_FILE_METADATA_OPTIMIZATION: UInt = 0x90360u
+
+const val FSCTL_SVHDX_ASYNC_TUNNEL_REQUEST: UInt = 0x90364u
+
+const val FSCTL_GET_WOF_VERSION: UInt = 0x90368u
+
+const val FSCTL_HCS_SYNC_TUNNEL_REQUEST: UInt = 0x9036cu
+
+const val FSCTL_HCS_ASYNC_TUNNEL_REQUEST: UInt = 0x90370u
+
+const val FSCTL_QUERY_EXTENT_READ_CACHE_INFO: UInt = 0x90377u
+
+const val FSCTL_QUERY_REFS_VOLUME_COUNTER_INFO: UInt = 0x9037bu
+
+const val FSCTL_CLEAN_VOLUME_METADATA: UInt = 0x9037cu
+
+const val FSCTL_SET_INTEGRITY_INFORMATION_EX: UInt = 0x90380u
+
+const val FSCTL_SUSPEND_OVERLAY: UInt = 0x90384u
+
+const val FSCTL_VIRTUAL_STORAGE_QUERY_PROPERTY: UInt = 0x90388u
+
+const val FSCTL_FILESYSTEM_GET_STATISTICS_EX: UInt = 0x9038cu
+
+const val FSCTL_QUERY_VOLUME_CONTAINER_STATE: UInt = 0x90390u
+
+const val FSCTL_SET_LAYER_ROOT: UInt = 0x90394u
+
+const val FSCTL_QUERY_DIRECT_ACCESS_EXTENTS: UInt = 0x9039bu
+
+const val FSCTL_NOTIFY_STORAGE_SPACE_ALLOCATION: UInt = 0x9039cu
+
+const val FSCTL_SSDI_STORAGE_REQUEST: UInt = 0x903a0u
+
+const val FSCTL_QUERY_DIRECT_IMAGE_ORIGINAL_BASE: UInt = 0x903a4u
+
+const val FSCTL_READ_UNPRIVILEGED_USN_JOURNAL: UInt = 0x903abu
+
+const val FSCTL_GHOST_FILE_EXTENTS: UInt = 0x983acu
+
+const val FSCTL_QUERY_GHOSTED_FILE_EXTENTS: UInt = 0x903b0u
+
+const val FSCTL_UNMAP_SPACE: UInt = 0x903b4u
+
+const val FSCTL_HCS_SYNC_NO_WRITE_TUNNEL_REQUEST: UInt = 0x903b8u
+
+const val FSCTL_START_VIRTUALIZATION_INSTANCE: UInt = 0x903c0u
+
+const val FSCTL_GET_FILTER_FILE_IDENTIFIER: UInt = 0x903c4u
+
+const val FSCTL_STREAMS_QUERY_PARAMETERS: UInt = 0x903c4u
+
+const val FSCTL_STREAMS_ASSOCIATE_ID: UInt = 0x903c8u
+
+const val FSCTL_STREAMS_QUERY_ID: UInt = 0x903ccu
+
+const val FSCTL_GET_RETRIEVAL_POINTERS_AND_REFCOUNT: UInt = 0x903d3u
+
+const val FSCTL_QUERY_VOLUME_NUMA_INFO: UInt = 0x903d4u
+
+const val FSCTL_REFS_DEALLOCATE_RANGES: UInt = 0x903d8u
+
+const val FSCTL_QUERY_REFS_SMR_VOLUME_INFO: UInt = 0x903dcu
+
+const val FSCTL_SET_REFS_SMR_VOLUME_GC_PARAMETERS: UInt = 0x903e0u
+
+const val FSCTL_SET_REFS_FILE_STRICTLY_SEQUENTIAL: UInt = 0x903e4u
+
+const val FSCTL_DUPLICATE_EXTENTS_TO_FILE_EX: UInt = 0x983e8u
+
+const val FSCTL_QUERY_BAD_RANGES: UInt = 0x903ecu
+
+const val FSCTL_SET_DAX_ALLOC_ALIGNMENT_HINT: UInt = 0x903f0u
+
+const val FSCTL_DELETE_CORRUPTED_REFS_CONTAINER: UInt = 0x903f4u
+
+const val FSCTL_SCRUB_UNDISCOVERABLE_ID: UInt = 0x903f8u
+
+const val FSCTL_NOTIFY_DATA_CHANGE: UInt = 0x903fcu
+
+const val FSCTL_START_VIRTUALIZATION_INSTANCE_EX: UInt = 0x90400u
+
+const val FSCTL_ENCRYPTION_KEY_CONTROL: UInt = 0x90404u
+
+const val FSCTL_VIRTUAL_STORAGE_SET_BEHAVIOR: UInt = 0x90408u
+
+const val FSCTL_SET_REPARSE_POINT_EX: UInt = 0x9040cu
+
+const val FSCTL_REARRANGE_FILE: UInt = 0x9c420u
+
+const val FSCTL_VIRTUAL_STORAGE_PASSTHROUGH: UInt = 0x90424u
+
+const val FSCTL_GET_RETRIEVAL_POINTER_COUNT: UInt = 0x9042bu
+
+const val FSCTL_ENABLE_PER_IO_FLAGS: UInt = 0x9042cu
+
+const val FSCTL_QUERY_ASYNC_DUPLICATE_EXTENTS_STATUS: UInt = 0x90430u
+
+const val FSCTL_SMB_SHARE_FLUSH_AND_PURGE: UInt = 0x9043cu
+
+const val FSCTL_REFS_STREAM_SNAPSHOT_MANAGEMENT: UInt = 0x90440u
+
+const val FSCTL_MANAGE_BYPASS_IO: UInt = 0x90448u
+
+const val FSCTL_REFS_DEALLOCATE_RANGES_EX: UInt = 0x9044cu
+
+const val FSCTL_SET_CACHED_RUNS_STATE: UInt = 0x90450u
+
+const val FSCTL_REFS_SET_VOLUME_COMPRESSION_INFO: UInt = 0x90454u
+
+const val FSCTL_REFS_QUERY_VOLUME_COMPRESSION_INFO: UInt = 0x90458u
+
+const val FSCTL_DUPLICATE_CLUSTER: UInt = 0x9045cu
+
+const val FSCTL_CREATE_LCN_WEAK_REFERENCE: UInt = 0x90460u
+
+const val FSCTL_CLEAR_LCN_WEAK_REFERENCE: UInt = 0x90464u
+
+const val FSCTL_QUERY_LCN_WEAK_REFERENCE: UInt = 0x90468u
+
+const val FSCTL_CLEAR_ALL_LCN_WEAK_REFERENCES: UInt = 0x9046cu
+
+const val FSCTL_REFS_SET_VOLUME_DEDUP_INFO: UInt = 0x90470u
+
+const val FSCTL_REFS_QUERY_VOLUME_DEDUP_INFO: UInt = 0x90474u
+
+const val FSCTL_LMR_QUERY_INFO: UInt = 0x90478u
+
+const val FSCTL_REFS_CHECKPOINT_VOLUME: UInt = 0x9047cu
+
+const val FSCTL_REFS_QUERY_VOLUME_TOTAL_SHARED_LCNS: UInt = 0x90480u
+
+const val FSCTL_UPGRADE_VOLUME: UInt = 0x90484u
+
+const val FSCTL_REFS_SET_VOLUME_IO_METRICS_INFO: UInt = 0x90488u
+
+const val FSCTL_REFS_QUERY_VOLUME_IO_METRICS_INFO: UInt = 0x9048cu
+
+const val FSCTL_REFS_SET_ROLLBACK_PROTECTION_INFO: UInt = 0x90490u
+
+const val FSCTL_REFS_QUERY_ROLLBACK_PROTECTION_INFO: UInt = 0x90494u
+
+const val FSCTL_FILE_SOV_CHECK_RANGE: UInt = 0x90498u
+
+const val FSCTL_CASCADES_REFS_SET_FILE_REMOTE: UInt = 0x9049cu
+
+const val FSCTL_CIMFS_QUERY_BACKING_REGION_NAMES: UInt = 0x904a0u
+
+const val FSCTL_REFS_VOLUME_ATTESTATION_PREPARE_TO_SIGN: UInt = 0x904a4u
+
+const val FSCTL_REFS_VOLUME_ATTESTATION_INJECT_CERTIFICATE: UInt = 0x904a8u
+
+const val FSCTL_REFS_VOLUME_ATTESTATION_BIND_TO_TPM: UInt = 0x904acu
+
+const val FSCTL_REFS_VOLUME_ATTESTATION_QUERY_STATUS: UInt = 0x904b0u
+
+const val FSCTL_REFS_VOLUME_ATTESTATION_RESET: UInt = 0x904b4u
+
+const val GET_VOLUME_BITMAP_FLAG_MASK_METADATA: UInt = 0x1u
+
+const val FLAG_USN_TRACK_MODIFIED_RANGES_ENABLE: UInt = 0x1u
+
+const val USN_PAGE_SIZE: UInt = 0x1000u
+
+const val USN_REASON_DATA_OVERWRITE: UInt = 0x1u
+
+const val USN_REASON_DATA_EXTEND: UInt = 0x2u
+
+const val USN_REASON_DATA_TRUNCATION: UInt = 0x4u
+
+const val USN_REASON_NAMED_DATA_OVERWRITE: UInt = 0x10u
+
+const val USN_REASON_NAMED_DATA_EXTEND: UInt = 0x20u
+
+const val USN_REASON_NAMED_DATA_TRUNCATION: UInt = 0x40u
+
+const val USN_REASON_FILE_CREATE: UInt = 0x100u
+
+const val USN_REASON_FILE_DELETE: UInt = 0x200u
+
+const val USN_REASON_EA_CHANGE: UInt = 0x400u
+
+const val USN_REASON_SECURITY_CHANGE: UInt = 0x800u
+
+const val USN_REASON_RENAME_OLD_NAME: UInt = 0x1000u
+
+const val USN_REASON_RENAME_NEW_NAME: UInt = 0x2000u
+
+const val USN_REASON_INDEXABLE_CHANGE: UInt = 0x4000u
+
+const val USN_REASON_BASIC_INFO_CHANGE: UInt = 0x8000u
+
+const val USN_REASON_HARD_LINK_CHANGE: UInt = 0x10000u
+
+const val USN_REASON_COMPRESSION_CHANGE: UInt = 0x20000u
+
+const val USN_REASON_ENCRYPTION_CHANGE: UInt = 0x40000u
+
+const val USN_REASON_OBJECT_ID_CHANGE: UInt = 0x80000u
+
+const val USN_REASON_REPARSE_POINT_CHANGE: UInt = 0x100000u
+
+const val USN_REASON_STREAM_CHANGE: UInt = 0x200000u
+
+const val USN_REASON_TRANSACTED_CHANGE: UInt = 0x400000u
+
+const val USN_REASON_INTEGRITY_CHANGE: UInt = 0x800000u
+
+const val USN_REASON_DESIRED_STORAGE_CLASS_CHANGE: UInt = 0x1000000u
+
+const val USN_REASON_CLOSE: UInt = 0x80000000u
+
+const val USN_DELETE_VALID_FLAGS: UInt = 0x3u
+
+const val MARK_HANDLE_PROTECT_CLUSTERS: UInt = 0x1u
+
+const val MARK_HANDLE_TXF_SYSTEM_LOG: UInt = 0x4u
+
+const val MARK_HANDLE_NOT_TXF_SYSTEM_LOG: UInt = 0x8u
+
+const val MARK_HANDLE_REALTIME: UInt = 0x20u
+
+const val MARK_HANDLE_NOT_REALTIME: UInt = 0x40u
+
+const val MARK_HANDLE_CLOUD_SYNC: UInt = 0x800u
+
+const val MARK_HANDLE_READ_COPY: UInt = 0x80u
+
+const val MARK_HANDLE_NOT_READ_COPY: UInt = 0x100u
+
+const val MARK_HANDLE_FILTER_METADATA: UInt = 0x200u
+
+const val MARK_HANDLE_RETURN_PURGE_FAILURE: UInt = 0x400u
+
+const val MARK_HANDLE_DISABLE_FILE_METADATA_OPTIMIZATION: UInt = 0x1000u
+
+const val MARK_HANDLE_ENABLE_USN_SOURCE_ON_PAGING_IO: UInt = 0x2000u
+
+const val MARK_HANDLE_SKIP_COHERENCY_SYNC_DISALLOW_WRITES: UInt = 0x4000u
+
+const val MARK_HANDLE_SUPPRESS_VOLUME_OPEN_FLUSH: UInt = 0x8000u
+
+const val MARK_HANDLE_ENABLE_CPU_CACHE: UInt = 0x10000000u
+
+const val VOLUME_IS_DIRTY: UInt = 0x1u
+
+const val VOLUME_UPGRADE_SCHEDULED: UInt = 0x2u
+
+const val VOLUME_SESSION_OPEN: UInt = 0x4u
+
+const val FILE_PREFETCH_TYPE_FOR_CREATE: UInt = 0x1u
+
+const val FILE_PREFETCH_TYPE_FOR_DIRENUM: UInt = 0x2u
+
+const val FILE_PREFETCH_TYPE_FOR_CREATE_EX: UInt = 0x3u
+
+const val FILE_PREFETCH_TYPE_FOR_DIRENUM_EX: UInt = 0x4u
+
+const val FILE_PREFETCH_TYPE_MAX: UInt = 0x4u
+
+const val FILESYSTEM_STATISTICS_TYPE_REFS: UInt = 0x4u
+
+const val FILE_ZERO_DATA_INFORMATION_FLAG_PRESERVE_CACHED_DATA: UInt = 0x1u
+
+const val FILE_SET_ENCRYPTION: UInt = 0x1u
+
+const val FILE_CLEAR_ENCRYPTION: UInt = 0x2u
+
+const val STREAM_SET_ENCRYPTION: UInt = 0x3u
+
+const val STREAM_CLEAR_ENCRYPTION: UInt = 0x4u
+
+const val MAXIMUM_ENCRYPTION_VALUE: UInt = 0x4u
+
+const val ENCRYPTION_FORMAT_DEFAULT: UInt = 0x1u
+
+const val ENCRYPTED_DATA_INFO_SPARSE_FILE: UInt = 0x1u
+
+const val ENCRYPTED_DATA_INFO_SPARSE_DATA: UInt = 0x2u
+
+const val ENCRYPTED_DATA_INFO_4K_SPARSE_UNIT: UInt = 0x4u
+
+const val COPYFILE_SIS_LINK: UInt = 0x1u
+
+const val COPYFILE_SIS_REPLACE: UInt = 0x2u
+
+const val COPYFILE_SIS_FLAGS: UInt = 0x3u
+
+const val SET_REPAIR_ENABLED: UInt = 0x1u
+
+const val SET_REPAIR_WARN_ABOUT_DATA_LOSS: UInt = 0x8u
+
+const val SET_REPAIR_DISABLED_AND_BUGCHECK_ON_CORRUPT: UInt = 0x10u
+
+const val SET_REPAIR_VALID_MASK: UInt = 0x19u
+
+const val FILE_INITIATE_REPAIR_HINT1_FILE_RECORD_NOT_IN_USE: ULong = 0x1uL
+
+const val FILE_INITIATE_REPAIR_HINT1_FILE_RECORD_REUSED: ULong = 0x2uL
+
+const val FILE_INITIATE_REPAIR_HINT1_FILE_RECORD_NOT_EXIST: ULong = 0x4uL
+
+const val FILE_INITIATE_REPAIR_HINT1_FILE_RECORD_NOT_BASE_RECORD: ULong = 0x8uL
+
+const val FILE_INITIATE_REPAIR_HINT1_SYSTEM_FILE: ULong = 0x10uL
+
+const val FILE_INITIATE_REPAIR_HINT1_NOT_IMPLEMENTED: ULong = 0x20uL
+
+const val FILE_INITIATE_REPAIR_HINT1_UNABLE_TO_REPAIR: ULong = 0x40uL
+
+const val FILE_INITIATE_REPAIR_HINT1_REPAIR_DISABLED: ULong = 0x80uL
+
+const val FILE_INITIATE_REPAIR_HINT1_RECURSIVELY_CORRUPTED: ULong = 0x100uL
+
+const val FILE_INITIATE_REPAIR_HINT1_ORPHAN_GENERATED: ULong = 0x200uL
+
+const val FILE_INITIATE_REPAIR_HINT1_REPAIRED: ULong = 0x400uL
+
+const val FILE_INITIATE_REPAIR_HINT1_NOTHING_WRONG: ULong = 0x800uL
+
+const val FILE_INITIATE_REPAIR_HINT1_ATTRIBUTE_NOT_FOUND: ULong = 0x1000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_POTENTIAL_CROSSLINK: ULong = 0x2000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_STALE_INFORMATION: ULong = 0x4000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_CLUSTERS_ALREADY_IN_USE: ULong = 0x8000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_LCN_NOT_EXIST: ULong = 0x10000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_INVALID_RUN_LENGTH: ULong = 0x20000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_FILE_RECORD_NOT_ORPHAN: ULong = 0x40000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_FILE_RECORD_IS_BASE_RECORD: ULong = 0x80000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_INVALID_ARRAY_LENGTH_COUNT: ULong = 0x100000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_SID_VALID: ULong = 0x200000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_SID_MISMATCH: ULong = 0x400000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_INVALID_PARENT: ULong = 0x800000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_PARENT_FILE_RECORD_NOT_IN_USE: ULong = 0x1000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_PARENT_FILE_RECORD_REUSED: ULong = 0x2000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_PARENT_FILE_RECORD_NOT_EXIST: ULong = 0x4000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_PARENT_FILE_RECORD_NOT_BASE_RECORD: ULong = 0x8000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_PARENT_FILE_RECORD_NOT_INDEX: ULong = 0x10000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_VALID_INDEX_ENTRY: ULong = 0x20000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_OUT_OF_GENERIC_NAMES: ULong = 0x40000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_OUT_OF_RESOURCE: ULong = 0x80000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_INVALID_LCN: ULong = 0x100000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_INVALID_VCN: ULong = 0x200000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_NAME_CONFLICT: ULong = 0x400000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_ORPHAN: ULong = 0x800000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_ATTRIBUTE_TOO_SMALL: ULong = 0x1000000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_ATTRIBUTE_NON_RESIDENT: ULong = 0x2000000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_DENY_DEFRAG: ULong = 0x4000000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_PREVIOUS_PARENT_STILL_VALID: ULong = 0x8000000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_INDEX_ENTRY_MISMATCH: ULong = 0x10000000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_INVALID_ORPHAN_RECOVERY_NAME: ULong = 0x20000000000uL
+
+const val FILE_INITIATE_REPAIR_HINT1_MULTIPLE_FILE_NAME_ATTRIBUTES: ULong = 0x40000000000uL
+
+const val TXFS_LOGGING_MODE_SIMPLE: UInt = 0x1u
+
+const val TXFS_LOGGING_MODE_FULL: UInt = 0x2u
+
+const val TXFS_TRANSACTION_STATE_NONE: UInt = 0x0u
+
+const val TXFS_TRANSACTION_STATE_ACTIVE: UInt = 0x1u
+
+const val TXFS_TRANSACTION_STATE_PREPARED: UInt = 0x2u
+
+const val TXFS_TRANSACTION_STATE_NOTACTIVE: UInt = 0x3u
+
+const val TXFS_RM_STATE_NOT_STARTED: UInt = 0x0u
+
+const val TXFS_RM_STATE_STARTING: UInt = 0x1u
+
+const val TXFS_RM_STATE_ACTIVE: UInt = 0x2u
+
+const val TXFS_RM_STATE_SHUTTING_DOWN: UInt = 0x3u
+
+const val TXFS_ROLLFORWARD_REDO_FLAG_USE_LAST_REDO_LSN: UInt = 0x1u
+
+const val TXFS_ROLLFORWARD_REDO_FLAG_USE_LAST_VIRTUAL_CLOCK: UInt = 0x2u
+
+const val TXFS_START_RM_FLAG_LOG_CONTAINER_COUNT_MAX: UInt = 0x1u
+
+const val TXFS_START_RM_FLAG_LOG_CONTAINER_COUNT_MIN: UInt = 0x2u
+
+const val TXFS_START_RM_FLAG_LOG_CONTAINER_SIZE: UInt = 0x4u
+
+const val TXFS_START_RM_FLAG_LOG_GROWTH_INCREMENT_NUM_CONTAINERS: UInt = 0x8u
+
+const val TXFS_START_RM_FLAG_LOG_GROWTH_INCREMENT_PERCENT: UInt = 0x10u
+
+const val TXFS_START_RM_FLAG_LOG_AUTO_SHRINK_PERCENTAGE: UInt = 0x20u
+
+const val TXFS_START_RM_FLAG_LOG_NO_CONTAINER_COUNT_MAX: UInt = 0x40u
+
+const val TXFS_START_RM_FLAG_LOG_NO_CONTAINER_COUNT_MIN: UInt = 0x80u
+
+const val TXFS_START_RM_FLAG_RECOVER_BEST_EFFORT: UInt = 0x200u
+
+const val TXFS_START_RM_FLAG_LOGGING_MODE: UInt = 0x400u
+
+const val TXFS_START_RM_FLAG_PRESERVE_CHANGES: UInt = 0x800u
+
+const val TXFS_START_RM_FLAG_PREFER_CONSISTENCY: UInt = 0x1000u
+
+const val TXFS_START_RM_FLAG_PREFER_AVAILABILITY: UInt = 0x2000u
+
+const val TXFS_LIST_TRANSACTION_LOCKED_FILES_ENTRY_FLAG_CREATED: UInt = 0x1u
+
+const val TXFS_LIST_TRANSACTION_LOCKED_FILES_ENTRY_FLAG_DELETED: UInt = 0x2u
+
+const val TXFS_TRANSACTED_VERSION_NONTRANSACTED: UInt = 0xfffffffeu
+
+const val TXFS_TRANSACTED_VERSION_UNCOMMITTED: UInt = 0xffffffffu
+
+const val TXFS_SAVEPOINT_SET: UInt = 0x1u
+
+const val TXFS_SAVEPOINT_ROLLBACK: UInt = 0x2u
+
+const val TXFS_SAVEPOINT_CLEAR: UInt = 0x4u
+
+const val TXFS_SAVEPOINT_CLEAR_ALL: UInt = 0x10u
+
+const val PERSISTENT_VOLUME_STATE_SHORT_NAME_CREATION_DISABLED: UInt = 0x1u
+
+const val PERSISTENT_VOLUME_STATE_VOLUME_SCRUB_DISABLED: UInt = 0x2u
+
+const val PERSISTENT_VOLUME_STATE_GLOBAL_METADATA_NO_SEEK_PENALTY: UInt = 0x4u
+
+const val PERSISTENT_VOLUME_STATE_LOCAL_METADATA_NO_SEEK_PENALTY: UInt = 0x8u
+
+const val PERSISTENT_VOLUME_STATE_NO_HEAT_GATHERING: UInt = 0x10u
+
+const val PERSISTENT_VOLUME_STATE_CONTAINS_BACKING_WIM: UInt = 0x20u
+
+const val PERSISTENT_VOLUME_STATE_BACKED_BY_WIM: UInt = 0x40u
+
+const val PERSISTENT_VOLUME_STATE_NO_WRITE_AUTO_TIERING: UInt = 0x80u
+
+const val PERSISTENT_VOLUME_STATE_TXF_DISABLED: UInt = 0x100u
+
+const val PERSISTENT_VOLUME_STATE_REALLOCATE_ALL_DATA_WRITES: UInt = 0x200u
+
+const val PERSISTENT_VOLUME_STATE_CHKDSK_RAN_ONCE: UInt = 0x400u
+
+const val PERSISTENT_VOLUME_STATE_MODIFIED_BY_CHKDSK: UInt = 0x800u
+
+const val PERSISTENT_VOLUME_STATE_DAX_FORMATTED: UInt = 0x1000u
+
+const val PERSISTENT_VOLUME_STATE_DEV_VOLUME: UInt = 0x2000u
+
+const val PERSISTENT_VOLUME_STATE_TRUSTED_VOLUME: UInt = 0x4000u
+
+const val OPLOCK_LEVEL_CACHE_READ: UInt = 0x1u
+
+const val OPLOCK_LEVEL_CACHE_HANDLE: UInt = 0x2u
+
+const val OPLOCK_LEVEL_CACHE_WRITE: UInt = 0x4u
+
+const val REQUEST_OPLOCK_INPUT_FLAG_REQUEST: UInt = 0x1u
+
+const val REQUEST_OPLOCK_INPUT_FLAG_ACK: UInt = 0x2u
+
+const val REQUEST_OPLOCK_INPUT_FLAG_COMPLETE_ACK_ON_CLOSE: UInt = 0x4u
+
+const val REQUEST_OPLOCK_INPUT_FLAG_RH_ALWAYS_BLOCK_UNTIL_ACK: UInt = 0x8u
+
+const val REQUEST_OPLOCK_INPUT_FLAG_RH_IGNORE_WRITES: UInt = 0x10u
+
+const val REQUEST_OPLOCK_INPUT_FLAG_RH_NO_NON_CACHED_IO: UInt = 0x20u
+
+const val REQUEST_OPLOCK_CURRENT_VERSION: UInt = 0x1u
+
+const val REQUEST_OPLOCK_OUTPUT_FLAG_ACK_REQUIRED: UInt = 0x1u
+
+const val REQUEST_OPLOCK_OUTPUT_FLAG_MODES_PROVIDED: UInt = 0x2u
+
+const val REQUEST_OPLOCK_OUTPUT_FLAG_WRITABLE_SECTION_PRESENT: UInt = 0x4u
+
+const val REQUEST_OPLOCK_OUTPUT_FLAG_NON_CACHED_IO_PRESENT: UInt = 0x8u
+
+const val QUERY_DEPENDENT_VOLUME_REQUEST_FLAG_HOST_VOLUMES: UInt = 0x1u
+
+const val QUERY_DEPENDENT_VOLUME_REQUEST_FLAG_GUEST_VOLUMES: UInt = 0x2u
+
+const val SD_GLOBAL_CHANGE_TYPE_MACHINE_SID: UInt = 0x1u
+
+const val SD_GLOBAL_CHANGE_TYPE_QUERY_STATS: UInt = 0x10000u
+
+const val SD_GLOBAL_CHANGE_TYPE_ENUM_SDS: UInt = 0x20000u
+
+const val LOOKUP_STREAM_FROM_CLUSTER_ENTRY_FLAG_PAGE_FILE: UInt = 0x1u
+
+const val LOOKUP_STREAM_FROM_CLUSTER_ENTRY_FLAG_DENY_DEFRAG_SET: UInt = 0x2u
+
+const val LOOKUP_STREAM_FROM_CLUSTER_ENTRY_FLAG_FS_SYSTEM_FILE: UInt = 0x4u
+
+const val LOOKUP_STREAM_FROM_CLUSTER_ENTRY_FLAG_TXF_SYSTEM_FILE: UInt = 0x8u
+
+const val LOOKUP_STREAM_FROM_CLUSTER_ENTRY_ATTRIBUTE_MASK: UInt = 0xff000000u
+
+const val LOOKUP_STREAM_FROM_CLUSTER_ENTRY_ATTRIBUTE_DATA: UInt = 0x1000000u
+
+const val LOOKUP_STREAM_FROM_CLUSTER_ENTRY_ATTRIBUTE_INDEX: UInt = 0x2000000u
+
+const val LOOKUP_STREAM_FROM_CLUSTER_ENTRY_ATTRIBUTE_SYSTEM: UInt = 0x3000000u
+
+const val FILE_TYPE_NOTIFICATION_FLAG_USAGE_BEGIN: UInt = 0x1u
+
+const val FILE_TYPE_NOTIFICATION_FLAG_USAGE_END: UInt = 0x2u
+
+val FILE_TYPE_NOTIFICATION_GUID_PAGE_FILE: CValue<GUID> get() = guidOf(0xd0a64a1u, 0x38fcu, 0x4db8u, 0x9fe73f4352cd7c5cuL)
+
+val FILE_TYPE_NOTIFICATION_GUID_HIBERNATION_FILE: CValue<GUID> get() = guidOf(0xb7624d64u, 0xb9a3u, 0x4cf8u, 0x80115b86c940e7b7uL)
+
+val FILE_TYPE_NOTIFICATION_GUID_CRASHDUMP_FILE: CValue<GUID> get() = guidOf(0x9d453eb7u, 0xd2a6u, 0x4dbdu, 0xa2e3fbd0ed9109a9uL)
+
+const val CSV_MGMTLOCK_CHECK_VOLUME_REDIRECTED: UInt = 0x1u
+
+const val CSV_INVALID_DEVICE_NUMBER: UInt = 0xffffffffu
+
+const val CSV_QUERY_MDS_PATH_V2_VERSION_1: UInt = 0x1u
+
+const val CSV_QUERY_MDS_PATH_FLAG_STORAGE_ON_THIS_NODE_IS_CONNECTED: UInt = 0x1u
+
+const val CSV_QUERY_MDS_PATH_FLAG_CSV_DIRECT_IO_ENABLED: UInt = 0x2u
+
+const val CSV_QUERY_MDS_PATH_FLAG_SMB_BYPASS_CSV_ENABLED: UInt = 0x4u
+
+const val QUERY_FILE_LAYOUT_RESTART: UInt = 0x1u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_NAMES: UInt = 0x2u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_STREAMS: UInt = 0x4u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_EXTENTS: UInt = 0x8u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_EXTRA_INFO: UInt = 0x10u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_STREAMS_WITH_NO_CLUSTERS_ALLOCATED: UInt = 0x20u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_FULL_PATH_IN_NAMES: UInt = 0x40u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_STREAM_INFORMATION: UInt = 0x80u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_STREAM_INFORMATION_FOR_DSC_ATTRIBUTE: UInt = 0x100u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_STREAM_INFORMATION_FOR_TXF_ATTRIBUTE: UInt = 0x200u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_STREAM_INFORMATION_FOR_EFS_ATTRIBUTE: UInt = 0x400u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_ONLY_FILES_WITH_SPECIFIC_ATTRIBUTES: UInt = 0x800u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_FILES_WITH_DSC_ATTRIBUTE: UInt = 0x1000u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_STREAM_INFORMATION_FOR_DATA_ATTRIBUTE: UInt = 0x2000u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_STREAM_INFORMATION_FOR_REPARSE_ATTRIBUTE: UInt = 0x4000u
+
+const val QUERY_FILE_LAYOUT_INCLUDE_STREAM_INFORMATION_FOR_EA_ATTRIBUTE: UInt = 0x8000u
+
+const val QUERY_FILE_LAYOUT_SINGLE_INSTANCED: UInt = 0x1u
+
+const val FILE_LAYOUT_NAME_ENTRY_PRIMARY: UInt = 0x1u
+
+const val FILE_LAYOUT_NAME_ENTRY_DOS: UInt = 0x2u
+
+const val STREAM_LAYOUT_ENTRY_IMMOVABLE: UInt = 0x1u
+
+const val STREAM_LAYOUT_ENTRY_PINNED: UInt = 0x2u
+
+const val STREAM_LAYOUT_ENTRY_RESIDENT: UInt = 0x4u
+
+const val STREAM_LAYOUT_ENTRY_NO_CLUSTERS_ALLOCATED: UInt = 0x8u
+
+const val STREAM_LAYOUT_ENTRY_HAS_INFORMATION: UInt = 0x10u
+
+const val STREAM_EXTENT_ENTRY_AS_RETRIEVAL_POINTERS: UInt = 0x1u
+
+const val STREAM_EXTENT_ENTRY_ALL_EXTENTS: UInt = 0x2u
+
+const val CHECKSUM_TYPE_NONE: UInt = 0x0u
+
+const val CHECKSUM_TYPE_CRC32: UInt = 0x1u
+
+const val CHECKSUM_TYPE_CRC64: UInt = 0x2u
+
+const val CHECKSUM_TYPE_ECC: UInt = 0x3u
+
+const val CHECKSUM_TYPE_SHA256: UInt = 0x4u
+
+const val CHECKSUM_TYPE_XXH64: UInt = 0x5u
+
+const val CHECKSUM_TYPE_FIRST_UNUSED_TYPE: UInt = 0x6u
+
+const val FSCTL_INTEGRITY_FLAG_CHECKSUM_ENFORCEMENT_OFF: UInt = 0x1u
+
+const val OFFLOAD_READ_FLAG_ALL_ZERO_BEYOND_CURRENT_RANGE: UInt = 0x1u
+
+const val SET_PURGE_FAILURE_MODE_ENABLED: UInt = 0x1u
+
+const val SET_PURGE_FAILURE_MODE_DISABLED: UInt = 0x2u
+
+const val FILE_REGION_USAGE_VALID_CACHED_DATA: UInt = 0x1u
+
+const val FILE_REGION_USAGE_VALID_NONCACHED_DATA: UInt = 0x2u
+
+const val FILE_REGION_USAGE_OTHER_PAGE_ALIGNMENT: UInt = 0x4u
+
+const val FILE_REGION_USAGE_LARGE_PAGE_ALIGNMENT: UInt = 0x8u
+
+const val FILE_REGION_USAGE_HUGE_PAGE_ALIGNMENT: UInt = 0x10u
+
+const val FILE_REGION_USAGE_QUERY_ALIGNMENT: UInt = 0x8u
+
+const val FILE_STORAGE_TIER_NAME_LENGTH: UInt = 0x100u
+
+const val FILE_STORAGE_TIER_DESCRIPTION_LENGTH: UInt = 0x200u
+
+const val FILE_STORAGE_TIER_FLAG_WRITE_BACK_CACHE: UInt = 0x200000u
+
+const val FILE_STORAGE_TIER_FLAG_READ_CACHE: UInt = 0x400000u
+
+const val FILE_STORAGE_TIER_FLAG_PARITY: UInt = 0x800000u
+
+const val FILE_STORAGE_TIER_FLAG_SMR: UInt = 0x1000000u
+
+const val QUERY_STORAGE_CLASSES_FLAGS_MEASURE_WRITE: UInt = 0x80000000u
+
+const val QUERY_STORAGE_CLASSES_FLAGS_MEASURE_READ: UInt = 0x40000000u
+
+const val QUERY_STORAGE_CLASSES_FLAGS_NO_DEFRAG_VOLUME: UInt = 0x20000000u
+
+const val QUERY_FILE_LAYOUT_REPARSE_DATA_INVALID: UInt = 0x1u
+
+const val QUERY_FILE_LAYOUT_REPARSE_TAG_INVALID: UInt = 0x2u
+
+const val DUPLICATE_EXTENTS_DATA_EX_SOURCE_ATOMIC: UInt = 0x1u
+
+const val DUPLICATE_EXTENTS_DATA_EX_ASYNC: UInt = 0x2u
+
+const val REFS_SMR_VOLUME_INFO_OUTPUT_VERSION_V0: UInt = 0x0u
+
+const val REFS_SMR_VOLUME_INFO_OUTPUT_VERSION_V1: UInt = 0x1u
+
+const val REFS_SMR_VOLUME_GC_PARAMETERS_VERSION_V1: UInt = 0x1u
+
+const val STREAMS_INVALID_ID: UInt = 0x0u
+
+const val STREAMS_MAX_ID: UInt = 0xffffu
+
+const val STREAMS_ASSOCIATE_ID_CLEAR: UInt = 0x1u
+
+const val STREAMS_ASSOCIATE_ID_SET: UInt = 0x2u
+
+const val DAX_ALLOC_ALIGNMENT_FLAG_MANDATORY: UInt = 0x1u
+
+const val DAX_ALLOC_ALIGNMENT_FLAG_FALLBACK_SPECIFIED: UInt = 0x2u
+
+const val WOF_CURRENT_VERSION: UInt = 0x1u
+
+const val WOF_PROVIDER_CLOUD: UInt = 0x3u
+
+const val WIM_PROVIDER_CURRENT_VERSION: UInt = 0x1u
+
+const val WIM_PROVIDER_EXTERNAL_FLAG_NOT_ACTIVE: UInt = 0x1u
+
+const val WIM_PROVIDER_EXTERNAL_FLAG_SUSPENDED: UInt = 0x2u
+
+const val FILE_PROVIDER_CURRENT_VERSION: UInt = 0x1u
+
+const val FILE_PROVIDER_SINGLE_FILE: UInt = 0x1u
+
+const val FILE_PROVIDER_COMPRESSION_MAXIMUM: UInt = 0x4u
+
+const val FILE_PROVIDER_FLAG_COMPRESS_ON_WRITE: UInt = 0x1u
+
+const val CONTAINER_VOLUME_STATE_HOSTING_CONTAINER: UInt = 0x1u
+
+const val CONTAINER_ROOT_INFO_FLAG_SCRATCH_ROOT: UInt = 0x1u
+
+const val CONTAINER_ROOT_INFO_FLAG_LAYER_ROOT: UInt = 0x2u
+
+const val CONTAINER_ROOT_INFO_FLAG_VIRTUALIZATION_ROOT: UInt = 0x4u
+
+const val CONTAINER_ROOT_INFO_FLAG_VIRTUALIZATION_TARGET_ROOT: UInt = 0x8u
+
+const val CONTAINER_ROOT_INFO_FLAG_VIRTUALIZATION_EXCEPTION_ROOT: UInt = 0x10u
+
+const val CONTAINER_ROOT_INFO_FLAG_BIND_ROOT: UInt = 0x20u
+
+const val CONTAINER_ROOT_INFO_FLAG_BIND_TARGET_ROOT: UInt = 0x40u
+
+const val CONTAINER_ROOT_INFO_FLAG_BIND_EXCEPTION_ROOT: UInt = 0x80u
+
+const val CONTAINER_ROOT_INFO_FLAG_BIND_DO_NOT_MAP_NAME: UInt = 0x100u
+
+const val CONTAINER_ROOT_INFO_FLAG_UNION_LAYER_ROOT: UInt = 0x200u
+
+const val CONTAINER_ROOT_INFO_VALID_FLAGS: UInt = 0x3ffu
+
+const val PROJFS_PROTOCOL_VERSION: UInt = 0x3u
+
+const val EFS_TRACKED_OFFSET_HEADER_FLAG: UInt = 0x1u
+
+const val SPACES_TRACKED_OFFSET_HEADER_FLAG: UInt = 0x2u
+
+val CxlType3CommandEffectsLog: CValue<GUID> get() = guidOf(0xb5c0a90du, 0x41bfu, 0x784bu, 0x8f7996b1623b3f17uL)
+
+val CxlType3VendorDebugLog: CValue<GUID> get() = guidOf(0xd919185eu, 0xa911u, 0xc40u, 0x811fd60719403d86uL)
+
+val CxlType3ComponentStateDumpLog: CValue<GUID> get() = guidOf(0xcfb4fab3u, 0xb601u, 0x3243u, 0x943e5e9962f23567uL)
+
+val CxlType3DDR5ErrorCheckScrubLog: CValue<GUID> get() = guidOf(0x600d72f1u, 0xa9a7u, 0x643u, 0xa00311948f9e077cuL)
+
+val CxlType3MediaTestCapabilityLog: CValue<GUID> get() = guidOf(0x2ca3dfe6u, 0x3ed1u, 0x5c4au, 0x8ca899bebbf731a4uL)
+
+val CxlType3MediaTestResultsShortLog: CValue<GUID> get() = guidOf(0x2255252cu, 0xe48cu, 0xec11u, 0xb9090242ac120002uL)
+
+val CxlType3MediaTestResultsLongLog: CValue<GUID> get() = guidOf(0x3e0bfec1u, 0x7au, 0x8e44u, 0xa24ea6aabbfe587auL)
+
+val CxlType3EventRecord_GeneralMedia: CValue<GUID> get() = guidOf(0x770acdfbu, 0x60c2u, 0x7f41u, 0x85a9088b1621eba6uL)
+
+val CxlType3EventRecord_DRAM: CValue<GUID> get() = guidOf(0xb3cb1d60u, 0x69cu, 0xab4eu, 0xb8af4e9bfb5c9624uL)
+
+val CxlType3EventRecord_MemoryModule: CValue<GUID> get() = guidOf(0x757492feu, 0x59ddu, 0x3943u, 0xa58679bab113b774uL)
+
+val CxlType3EventRecord_MemorySparing: CValue<GUID> get() = guidOf(0x403a1fe7u, 0x292du, 0x9240u, 0x8a394d1c966c7c65uL)
+
+val CxlType3EventRecord_DynamicCapacity: CValue<GUID> get() = guidOf(0xa7af95cau, 0x83f1u, 0x1840u, 0x8c2f95268e101a2auL)
+
+const val CXL_COMPONENT_REGISTER_BLOCK_ID: UInt = 0x1u
+
+const val CXL_DEVICE_REGISTER_BLOCK_ID: UInt = 0x3u
+
+const val CXL_MEMORY_LOW_PART_MASK: UInt = 0xf0000000u
+
+const val CXL_COMPONENT_REGISTER_SIZE: UInt = 0x10000u
+
+const val CXL_CACHEMEM_PRIMARY_RANGE_OFFSET: UInt = 0x1000u
+
+const val CXL_MAILBOX_COMMAND_TIMEOUT_IN_SEC: UInt = 0x2u
+
+const val CXL_FIRMWARE_REVISION_LENGTH: UInt = 0x10u
+
+const val CXL_MAXIMUM_FIRMWARE_SLOTS: UInt = 0x4u
+
+const val CXL_DPA_ADDRESS_MASK: ULong = 0xffffffffffffffc0uL
+
+const val CXL_CLEAR_POISON_WRITE_DATA_SIZE: UInt = 0x40u
+
+class BIN_COUNT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    val BinRange: BIN_RANGE get() = memberAt(0L)
+    var BinCount: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class BIN_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var StartValue: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var Length: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+}
+
+class BIN_RESULTS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var NumberOfBins: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val BinCounts: CPointer<BIN_COUNT> get() = arrayMemberAt(8L)
+}
+
+typealias BIN_TYPES = Int
+
+const val RequestSize: Int = 0
+
+const val RequestLocation: Int = 1
+
+class BOOT_AREA_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var Offset: Long
+            get() = memberAt<LongVar>(0L).value
+            set(value) {
+                memberAt<LongVar>(0L).value = value
+            }
+    }
+
+    var BootSectorCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val BootSectors: CPointer<_Anonymous_e__Struct> get() = arrayMemberAt(8L)
+}
+
+class BULK_SECURITY_TEST_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var DesiredAccess: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val SecurityIds: CPointer<UIntVar> get() = arrayMemberAt(4L)
+}
+
+typealias CHANGER_DEVICE_PROBLEM_TYPE = Int
+
+const val DeviceProblemNone: Int = 0
+
+const val DeviceProblemHardware: Int = 1
+
+const val DeviceProblemCHMError: Int = 2
+
+const val DeviceProblemDoorOpen: Int = 3
+
+const val DeviceProblemCalibrationError: Int = 4
+
+const val DeviceProblemTargetFailure: Int = 5
+
+const val DeviceProblemCHMMoveError: Int = 6
+
+const val DeviceProblemCHMZeroError: Int = 7
+
+const val DeviceProblemCartridgeInsertError: Int = 8
+
+const val DeviceProblemPositionError: Int = 9
+
+const val DeviceProblemSensorError: Int = 10
+
+const val DeviceProblemCartridgeEjectError: Int = 11
+
+const val DeviceProblemGripperError: Int = 12
+
+const val DeviceProblemDriveError: Int = 13
+
+class CHANGER_ELEMENT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var ElementType: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var ElementAddress: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class CHANGER_ELEMENT_LIST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    val Element: CHANGER_ELEMENT get() = memberAt(0L)
+    var NumberOfElements: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class CHANGER_ELEMENT_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(100, 4)
+
+    val Element: CHANGER_ELEMENT get() = memberAt(0L)
+    val SrcElementAddress: CHANGER_ELEMENT get() = memberAt(8L)
+    var Flags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ExceptionCode: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var TargetId: UByte
+        get() = memberAt<UByteVar>(24L).value
+        set(value) {
+            memberAt<UByteVar>(24L).value = value
+        }
+    var Lun: UByte
+        get() = memberAt<UByteVar>(25L).value
+        set(value) {
+            memberAt<UByteVar>(25L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(26L).value
+        set(value) {
+            memberAt<UShortVar>(26L).value = value
+        }
+    val PrimaryVolumeID: CPointer<UByteVar> get() = arrayMemberAt(28L)
+    val AlternateVolumeID: CPointer<UByteVar> get() = arrayMemberAt(64L)
+}
+
+class CHANGER_ELEMENT_STATUS_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(156, 4)
+
+    val Element: CHANGER_ELEMENT get() = memberAt(0L)
+    val SrcElementAddress: CHANGER_ELEMENT get() = memberAt(8L)
+    var Flags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ExceptionCode: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var TargetId: UByte
+        get() = memberAt<UByteVar>(24L).value
+        set(value) {
+            memberAt<UByteVar>(24L).value = value
+        }
+    var Lun: UByte
+        get() = memberAt<UByteVar>(25L).value
+        set(value) {
+            memberAt<UByteVar>(25L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(26L).value
+        set(value) {
+            memberAt<UShortVar>(26L).value = value
+        }
+    val PrimaryVolumeID: CPointer<UByteVar> get() = arrayMemberAt(28L)
+    val AlternateVolumeID: CPointer<UByteVar> get() = arrayMemberAt(64L)
+    val VendorIdentification: CPointer<UByteVar> get() = arrayMemberAt(100L)
+    val ProductIdentification: CPointer<UByteVar> get() = arrayMemberAt(108L)
+    val SerialNumber: CPointer<UByteVar> get() = arrayMemberAt(124L)
+}
+
+typealias CHANGER_ELEMENT_STATUS_FLAGS = UInt
+
+const val ELEMENT_STATUS_ACCESS: UInt = 0x8u
+
+const val ELEMENT_STATUS_AVOLTAG: UInt = 0x20000000u
+
+const val ELEMENT_STATUS_EXCEPT: UInt = 0x4u
+
+const val ELEMENT_STATUS_EXENAB: UInt = 0x10u
+
+const val ELEMENT_STATUS_FULL: UInt = 0x1u
+
+const val ELEMENT_STATUS_ID_VALID: UInt = 0x2000u
+
+const val ELEMENT_STATUS_IMPEXP: UInt = 0x2u
+
+const val ELEMENT_STATUS_INENAB: UInt = 0x20u
+
+const val ELEMENT_STATUS_INVERT: UInt = 0x400000u
+
+const val ELEMENT_STATUS_LUN_VALID: UInt = 0x1000u
+
+const val ELEMENT_STATUS_NOT_BUS: UInt = 0x8000u
+
+const val ELEMENT_STATUS_PVOLTAG: UInt = 0x10000000u
+
+const val ELEMENT_STATUS_SVALID: UInt = 0x800000u
+
+const val ELEMENT_STATUS_PRODUCT_DATA: UInt = 0x40u
+
+class CHANGER_EXCHANGE_MEDIUM(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(36, 4)
+
+    val Transport: CHANGER_ELEMENT get() = memberAt(0L)
+    val Source: CHANGER_ELEMENT get() = memberAt(8L)
+    val Destination1: CHANGER_ELEMENT get() = memberAt(16L)
+    val Destination2: CHANGER_ELEMENT get() = memberAt(24L)
+    var Flip1: UByte
+        get() = memberAt<UByteVar>(32L).value
+        set(value) {
+            memberAt<UByteVar>(32L).value = value
+        }
+    var Flip2: UByte
+        get() = memberAt<UByteVar>(33L).value
+        set(value) {
+            memberAt<UByteVar>(33L).value = value
+        }
+}
+
+typealias CHANGER_FEATURES = UInt
+
+const val CHANGER_BAR_CODE_SCANNER_INSTALLED: UInt = 0x1u
+
+const val CHANGER_CARTRIDGE_MAGAZINE: UInt = 0x100u
+
+const val CHANGER_CLEANER_ACCESS_NOT_VALID: UInt = 0x40000u
+
+const val CHANGER_CLEANER_SLOT: UInt = 0x40u
+
+const val CHANGER_CLOSE_IEPORT: UInt = 0x4u
+
+const val CHANGER_DEVICE_REINITIALIZE_CAPABLE: UInt = 0x8000000u
+
+const val CHANGER_DRIVE_CLEANING_REQUIRED: UInt = 0x10000u
+
+const val CHANGER_DRIVE_EMPTY_ON_DOOR_ACCESS: UInt = 0x20000000u
+
+const val CHANGER_EXCHANGE_MEDIA: UInt = 0x20u
+
+const val CHANGER_INIT_ELEM_STAT_WITH_RANGE: UInt = 0x2u
+
+const val CHANGER_KEYPAD_ENABLE_DISABLE: UInt = 0x10000000u
+
+const val CHANGER_LOCK_UNLOCK: UInt = 0x80u
+
+const val CHANGER_MEDIUM_FLIP: UInt = 0x200u
+
+const val CHANGER_OPEN_IEPORT: UInt = 0x8u
+
+const val CHANGER_POSITION_TO_ELEMENT: UInt = 0x400u
+
+const val CHANGER_PREDISMOUNT_EJECT_REQUIRED: UInt = 0x20000u
+
+const val CHANGER_PREMOUNT_EJECT_REQUIRED: UInt = 0x80000u
+
+const val CHANGER_REPORT_IEPORT_STATE: UInt = 0x800u
+
+const val CHANGER_SERIAL_NUMBER_VALID: UInt = 0x4000000u
+
+const val CHANGER_STATUS_NON_VOLATILE: UInt = 0x10u
+
+const val CHANGER_STORAGE_DRIVE: UInt = 0x1000u
+
+const val CHANGER_STORAGE_IEPORT: UInt = 0x2000u
+
+const val CHANGER_STORAGE_SLOT: UInt = 0x4000u
+
+const val CHANGER_STORAGE_TRANSPORT: UInt = 0x8000u
+
+const val CHANGER_VOLUME_ASSERT: UInt = 0x400000u
+
+const val CHANGER_VOLUME_IDENTIFICATION: UInt = 0x100000u
+
+const val CHANGER_VOLUME_REPLACE: UInt = 0x800000u
+
+const val CHANGER_VOLUME_SEARCH: UInt = 0x200000u
+
+const val CHANGER_VOLUME_UNDEFINE: UInt = 0x1000000u
+
+class CHANGER_INITIALIZE_ELEMENT_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    val ElementList: CHANGER_ELEMENT_LIST get() = memberAt(0L)
+    var BarCodeScan: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+}
+
+class CHANGER_MOVE_MEDIUM(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(28, 4)
+
+    val Transport: CHANGER_ELEMENT get() = memberAt(0L)
+    val Source: CHANGER_ELEMENT get() = memberAt(8L)
+    val Destination: CHANGER_ELEMENT get() = memberAt(16L)
+    var Flip: UByte
+        get() = memberAt<UByteVar>(24L).value
+        set(value) {
+            memberAt<UByteVar>(24L).value = value
+        }
+}
+
+class CHANGER_PRODUCT_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(61, 1)
+
+    val VendorId: CPointer<UByteVar> get() = arrayMemberAt(0L)
+    val ProductId: CPointer<UByteVar> get() = arrayMemberAt(8L)
+    val Revision: CPointer<UByteVar> get() = arrayMemberAt(24L)
+    val SerialNumber: CPointer<UByteVar> get() = arrayMemberAt(28L)
+    var DeviceType: UByte
+        get() = memberAt<UByteVar>(60L).value
+        set(value) {
+            memberAt<UByteVar>(60L).value = value
+        }
+}
+
+class CHANGER_READ_ELEMENT_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    val ElementList: CHANGER_ELEMENT_LIST get() = memberAt(0L)
+    var VolumeTagInfo: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+}
+
+class CHANGER_SEND_VOLUME_TAG_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(52, 4)
+
+    val StartingElement: CHANGER_ELEMENT get() = memberAt(0L)
+    var ActionCode: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val VolumeIDTemplate: CPointer<UByteVar> get() = arrayMemberAt(12L)
+}
+
+class CHANGER_SET_ACCESS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    val Element: CHANGER_ELEMENT get() = memberAt(0L)
+    var Control: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class CHANGER_SET_POSITION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    val Transport: CHANGER_ELEMENT get() = memberAt(0L)
+    val Destination: CHANGER_ELEMENT get() = memberAt(8L)
+    var Flip: UByte
+        get() = memberAt<UByteVar>(16L).value
+        set(value) {
+            memberAt<UByteVar>(16L).value = value
+        }
+}
+
+class CLASS_MEDIA_CHANGE_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var MediaChangeCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NewState: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class CLUSTER_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var StartingCluster: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var ClusterCount: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+}
+
+class CONTAINER_ROOT_INFO_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CONTAINER_ROOT_INFO_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 2)
+
+    var ContainerRootIdLength: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    val ContainerRootId: CPointer<UByteVar> get() = arrayMemberAt(2L)
+}
+
+class CONTAINER_VOLUME_STATE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CREATE_DISK(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(20, 4)
+
+        val Mbr: CREATE_DISK_MBR get() = memberAt(0L)
+        val Gpt: CREATE_DISK_GPT get() = memberAt(0L)
+    }
+
+    var PartitionStyle: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(4L)
+}
+
+class CREATE_DISK_GPT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    val DiskId: GUID get() = memberAt(0L)
+    var MaxPartitionCount: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class CREATE_DISK_MBR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Signature: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CREATE_USN_JOURNAL_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var MaximumSize: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var AllocationDelta: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+typealias CSVFS_DISK_CONNECTIVITY = Int
+
+const val CsvFsDiskConnectivityNone: Int = 0
+
+const val CsvFsDiskConnectivityMdsNodeOnly: Int = 1
+
+const val CsvFsDiskConnectivitySubsetOfNodes: Int = 2
+
+const val CsvFsDiskConnectivityAllNodes: Int = 3
+
+typealias CSV_CONTROL_OP = Int
+
+const val CsvControlStartRedirectFile: Int = 2
+
+const val CsvControlStopRedirectFile: Int = 3
+
+const val CsvControlQueryRedirectState: Int = 4
+
+const val CsvControlQueryFileRevision: Int = 6
+
+const val CsvControlQueryMdsPath: Int = 8
+
+const val CsvControlQueryFileRevisionFileId128: Int = 9
+
+const val CsvControlQueryVolumeRedirectState: Int = 10
+
+const val CsvControlEnableUSNRangeModificationTracking: Int = 13
+
+const val CsvControlMarkHandleLocalVolumeMount: Int = 14
+
+const val CsvControlUnmarkHandleLocalVolumeMount: Int = 15
+
+const val CsvControlGetCsvFsMdsPathV2: Int = 18
+
+const val CsvControlDisableCaching: Int = 19
+
+const val CsvControlEnableCaching: Int = 20
+
+const val CsvControlStartForceDFO: Int = 21
+
+const val CsvControlStopForceDFO: Int = 22
+
+const val CsvControlQueryMdsPathNoPause: Int = 23
+
+const val CsvControlSetVolumeId: Int = 24
+
+const val CsvControlQueryVolumeId: Int = 25
+
+class CSV_CONTROL_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Operation: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var Unused: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+}
+
+class CSV_IS_OWNED_BY_CSVFS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var OwnedByCSVFS: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class CSV_MGMT_LOCK(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CSV_NAMESPACE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DeviceNumber: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var StartingOffset: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var SectorSize: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class CSV_QUERY_FILE_REVISION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var FileId: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    val FileRevision: CPointer<LongVar> get() = arrayMemberAt(8L)
+}
+
+class CSV_QUERY_FILE_REVISION_FILE_ID_128(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    val FileId: windows.win32.storage.filesystem.FILE_ID_128 get() = memberAt(0L)
+    val FileRevision: CPointer<LongVar> get() = arrayMemberAt(16L)
+}
+
+class CSV_QUERY_MDS_PATH(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var MdsNodeId: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DsNodeId: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var PathLength: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Path: CPointer<UShortVar> get() = arrayMemberAt(12L)
+}
+
+class CSV_QUERY_MDS_PATH_V2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var Version: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var RequiredSize: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var MdsNodeId: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var DsNodeId: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var DiskConnectivity: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    val VolumeId: GUID get() = memberAt(28L)
+    var IpAddressOffset: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var IpAddressLength: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var PathOffset: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var PathLength: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+}
+
+class CSV_QUERY_REDIRECT_STATE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var MdsNodeId: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DsNodeId: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var FileRedirected: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+}
+
+class CSV_QUERY_VETO_FILE_DIRECT_IO_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(528, 8)
+
+    var VetoedFromAltitudeIntegral: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var VetoedFromAltitudeDecimal: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    val Reason: CPointer<UShortVar> get() = arrayMemberAt(16L)
+}
+
+class CSV_QUERY_VOLUME_ID(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    val VolumeId: GUID get() = memberAt(0L)
+}
+
+class CSV_QUERY_VOLUME_REDIRECT_STATE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var MdsNodeId: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DsNodeId: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var IsDiskConnected: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var ClusterEnableDirectIo: UByte
+        get() = memberAt<UByteVar>(9L).value
+        set(value) {
+            memberAt<UByteVar>(9L).value = value
+        }
+    var DiskConnectivity: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+}
+
+class CSV_SET_VOLUME_ID(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    val VolumeId: GUID get() = memberAt(0L)
+}
+
+typealias CXL_ADDITIONAL_HEALTH_STATUS = Int
+
+const val CxlAdditionalHealthStatus_Normal: Int = 0
+
+const val CxlAdditionalHealthStatus_Warning: Int = 1
+
+const val CxlAdditionalHealthStatus_Critical: Int = 2
+
+class CXL_BACKGROUND_COMMAND_STATUS_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var _bitfield: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlonglong: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class CXL_CACHEMEM_CAPABILITY_HEADER_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias CXL_CACHEMEM_CAPABILITY_ID = Int
+
+const val CxlCacheMemCapabilityID_NullCapability: Int = 0
+
+const val CxlCacheMemCapabilityID_Capability: Int = 1
+
+const val CxlCacheMemCapabilityID_RASCapability: Int = 2
+
+const val CxlCacheMemCapabilityID_SecurityCapability: Int = 3
+
+const val CxlCacheMemCapabilityID_LinkCapability: Int = 4
+
+const val CxlCacheMemCapabilityID_HDMDecoderCapability: Int = 5
+
+const val CxlCacheMemCapabilityID_ExtendedSecurityCapability: Int = 6
+
+const val CxlCacheMemCapabilityID_IDECapability: Int = 7
+
+const val CxlCacheMemCapabilityID_SnoopFilterCapability: Int = 8
+
+const val CxlCacheMemCapabilityID_TimeoutAndIsolationCapability: Int = 9
+
+const val CxlCacheMemCapabilityID_ExtendedRegisterCapability: Int = 10
+
+const val CxlCacheMemCapabilityID_BIRouteTableCapability: Int = 11
+
+const val CxlCacheMemCapabilityID_BIDecoderCapability: Int = 12
+
+const val CxlCacheMemCapabilityID_CacheIDRouteTableCapability: Int = 13
+
+const val CxlCacheMemCapabilityID_CacheIDDecoderCapability: Int = 14
+
+const val CxlCacheMemCapabilityID_ExtendedHDMDecoderCapability: Int = 15
+
+const val CxlCacheMemCapabilityID_ExtendedMetadataCapability: Int = 16
+
+class CXL_CACHEMEM_REGISTERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    val CapabilityHeaderRegister: CXL_CAPABILITY_HEADER_REGISTER get() = memberAt(0L)
+    val CacheMemCapabilityHeaderRegister: CPointer<CXL_CACHEMEM_CAPABILITY_HEADER_REGISTER> get() = arrayMemberAt(4L)
+}
+
+class CXL_CAPABILITY_HEADER_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_COMMAND_PAYLOAD_REGISTERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    val Payload: CPointer<UIntVar> get() = arrayMemberAt(0L)
+}
+
+class CXL_COMMAND_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var _bitfield: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlonglong: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+typealias CXL_COMMAND_RETURN_CODE = Int
+
+const val CxlCommandReturnCode_Success: Int = 0
+
+const val CxlCommandReturnCode_BackgroundCommandStarted: Int = 1
+
+const val CxlCommandReturnCode_InvalidInput: Int = 2
+
+const val CxlCommandReturnCode_Unsupported: Int = 3
+
+const val CxlCommandReturnCode_InternalError: Int = 4
+
+const val CxlCommandReturnCode_RetryRequired: Int = 5
+
+const val CxlCommandReturnCode_Busy: Int = 6
+
+const val CxlCommandReturnCode_MediaDisabled: Int = 7
+
+const val CxlCommandReturnCode_FWTransferInProgress: Int = 8
+
+const val CxlCommandReturnCode_FWTransferOutOfOrder: Int = 9
+
+const val CxlCommandReturnCode_FWVerificationFailed: Int = 10
+
+const val CxlCommandReturnCode_InvalidSlot: Int = 11
+
+const val CxlCommandReturnCode_ActivationFailed_FWRolledBack: Int = 12
+
+const val CxlCommandReturnCode_ActivationFailed_ColdResetRequired: Int = 13
+
+const val CxlCommandReturnCode_InvalidHandle: Int = 14
+
+const val CxlCommandReturnCode_InvalidPhysicalAddress: Int = 15
+
+const val CxlCommandReturnCode_InjectPoisonLimitReached: Int = 16
+
+const val CxlCommandReturnCode_PermanentMediaFailure: Int = 17
+
+const val CxlCommandReturnCode_Aborted: Int = 18
+
+const val CxlCommandReturnCode_InvalidSecurityState: Int = 19
+
+const val CxlCommandReturnCode_IncorrectPassphrase: Int = 20
+
+const val CxlCommandReturnCode_UnsupportedMailboxOrCCI: Int = 21
+
+const val CxlCommandReturnCode_InvalidPayloadLength: Int = 22
+
+const val CxlCommandReturnCode_InvalidLog: Int = 23
+
+const val CxlCommandReturnCode_Interrupted: Int = 24
+
+const val CxlCommandReturnCode_UnsupportedFeatureVersion: Int = 25
+
+const val CxlCommandReturnCode_UnsupportedFeatureSelectionValue: Int = 26
+
+const val CxlCommandReturnCode_FeatureTransferInProgress: Int = 27
+
+const val CxlCommandReturnCode_FeatureTransferOutOfOrder: Int = 28
+
+const val CxlCommandReturnCode_ResourcesExhausted: Int = 29
+
+const val CxlCommandReturnCode_InvalidExtentList: Int = 30
+
+const val CxlCommandReturnCode_TransferOutOfOrder: Int = 31
+
+const val CxlCommandReturnCode_RequestAbortNotSupportedByBackgroundOperation: Int = 32
+
+const val CxlCommandReturnCode_Max: Int = 33
+
+class CXL_COMMON_EVENT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(128, 1)
+
+    val Header: CXL_COMMON_EVENT_RECORD_HEADER get() = memberAt(0L)
+    val EventRecordData: CPointer<UByteVar> get() = arrayMemberAt(48L)
+}
+
+class CXL_COMMON_EVENT_RECORD_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 1)
+
+    class _EventRecordFlags_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(2, 1)
+
+        class _bits_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(2, 1)
+
+            var _bitfield: UShort
+                get() = memberAt<UShortVar>(0L).value
+                set(value) {
+                    memberAt<UShortVar>(0L).value = value
+                }
+        }
+
+        val bits: _bits_e__Struct get() = memberAt(0L)
+        var AsUshort: UShort
+            get() = memberAt<UShortVar>(0L).value
+            set(value) {
+                memberAt<UShortVar>(0L).value = value
+            }
+    }
+
+    val EventRecordIdentifier: GUID get() = memberAt(0L)
+    var EventRecordLength: UByte
+        get() = memberAt<UByteVar>(16L).value
+        set(value) {
+            memberAt<UByteVar>(16L).value = value
+        }
+    val EventRecordFlags: _EventRecordFlags_e__Union get() = memberAt(17L)
+    var Reserved: UByte
+        get() = memberAt<UByteVar>(19L).value
+        set(value) {
+            memberAt<UByteVar>(19L).value = value
+        }
+    var EventRecordHandle: UShort
+        get() = memberAt<UShortVar>(20L).value
+        set(value) {
+            memberAt<UShortVar>(20L).value = value
+        }
+    var RelatedEventRecordHandle: UShort
+        get() = memberAt<UShortVar>(22L).value
+        set(value) {
+            memberAt<UShortVar>(22L).value = value
+        }
+    var EventRecordTimestamp: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var MaintenanceOperationClass: UByte
+        get() = memberAt<UByteVar>(32L).value
+        set(value) {
+            memberAt<UByteVar>(32L).value = value
+        }
+    var MaintenanceOperationSubclass: UByte
+        get() = memberAt<UByteVar>(33L).value
+        set(value) {
+            memberAt<UByteVar>(33L).value = value
+        }
+    var LdId: UShort
+        get() = memberAt<UShortVar>(34L).value
+        set(value) {
+            memberAt<UShortVar>(34L).value = value
+        }
+    var HeadId: UByte
+        get() = memberAt<UByteVar>(36L).value
+        set(value) {
+            memberAt<UByteVar>(36L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(37L)
+}
+
+class CXL_DEVICE_CAPABILITIES_ARRAY_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    val Header: CXL_DEVICE_CAPABILITIES_ARRAY_REGISTER_HEADER get() = memberAt(0L)
+    var CapabilitiesCount: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(6L).value
+        set(value) {
+            memberAt<UShortVar>(6L).value = value
+        }
+    val Reserved1: CPointer<UIntVar> get() = arrayMemberAt(8L)
+}
+
+class CXL_DEVICE_CAPABILITIES_ARRAY_REGISTER_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias CXL_DEVICE_CAPABILITY_ARRAY_TYPE = Int
+
+const val CxlDeviceCapabilityArrayType_InferredFromPciClassCode: Int = 0
+
+const val CxlDeviceCapabilityArrayType_MemoryDeviceCapabilities: Int = 1
+
+const val CxlDeviceCapabilityArrayType_SwitchMailboxCCICapabilities: Int = 2
+
+const val CxlDeviceCapabilityArrayType_Max: Int = 3
+
+class CXL_DEVICE_CAPABILITY_HEADER_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    val Header: CXL_DEVICE_CAPABILITY_HEADER_REGISTER_HEADER get() = memberAt(0L)
+    var Offset: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Length: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class CXL_DEVICE_CAPABILITY_HEADER_REGISTER_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias CXL_DEVICE_CAPABILITY_ID = Int
+
+const val CxlDeviceCapabilityID_CapabilityArray: Int = 0
+
+const val CxlDeviceCapabilityID_DeviceStatusRegisters: Int = 1
+
+const val CxlDeviceCapabilityID_PrimaryMailboxRegisters: Int = 2
+
+const val CxlDeviceCapabilityID_SecondaryMailboxRegisters: Int = 3
+
+const val CxlDeviceCapabilityID_MemoryDeviceStatusRegisters: Int = 16384
+
+typealias CXL_DEVICE_EVENT_SUBTYPE = Int
+
+const val CxlDeviceEventSubtype_NotReported: Int = 0
+
+const val CxlDeviceEventSubtype_InvalidConfigurationData: Int = 1
+
+const val CxlDeviceEventSubtype_UnsupportedConfigurationData: Int = 2
+
+const val CxlDeviceEventSubtype_UnsuportedMemoryMediaFru: Int = 3
+
+typealias CXL_DEVICE_EVENT_TYPE = Int
+
+const val CxlDeviceEventType_HealthStatusChange: Int = 0
+
+const val CxlDeviceEventType_MediaStatusChange: Int = 1
+
+const val CxlDeviceEventType_LifeUsedChange: Int = 2
+
+const val CxlDeviceEventType_TemperatureChange: Int = 3
+
+const val CxlDeviceEventType_DataPathError: Int = 4
+
+const val CxlDeviceEventType_LsaError: Int = 5
+
+const val CxlDeviceEventType_UnrecorverableInternalSideBandBusError: Int = 6
+
+const val CxlDeviceEventType_MemoryMediaFruError: Int = 7
+
+const val CxlDeviceEventType_PowerManagementFault: Int = 8
+
+class CXL_DEVICE_HEALTH_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(18, 1)
+
+    class _HealthStatus_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        class _bits_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(1, 1)
+
+            var _bitfield: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+        }
+
+        val bits: _bits_e__Struct get() = memberAt(0L)
+        var AsUchar: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    class _AdditionalStatus_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        class _bits_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(1, 1)
+
+            var _bitfield: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+        }
+
+        val bits: _bits_e__Struct get() = memberAt(0L)
+        var AsUchar: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val HealthStatus: _HealthStatus_e__Union get() = memberAt(0L)
+    var MediaStatus: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    val AdditionalStatus: _AdditionalStatus_e__Union get() = memberAt(2L)
+    var LifeUsed: UByte
+        get() = memberAt<UByteVar>(3L).value
+        set(value) {
+            memberAt<UByteVar>(3L).value = value
+        }
+    var DeviceTemperature: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var DirtyShutdownCount: UInt
+        get() = memberAt<UIntVar>(6L).value
+        set(value) {
+            memberAt<UIntVar>(6L).value = value
+        }
+    var CorrectedVolatileErrorCount: UInt
+        get() = memberAt<UIntVar>(10L).value
+        set(value) {
+            memberAt<UIntVar>(10L).value = value
+        }
+    var CorrectedPersistentErrorCount: UInt
+        get() = memberAt<UIntVar>(14L).value
+        set(value) {
+            memberAt<UIntVar>(14L).value = value
+        }
+}
+
+class CXL_DEVICE_REGISTERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    val CapabilityArrayRegister: CXL_DEVICE_CAPABILITIES_ARRAY_REGISTER get() = memberAt(0L)
+    val CapabilityHeaderRegister: CPointer<CXL_DEVICE_CAPABILITY_HEADER_REGISTER> get() = arrayMemberAt(16L)
+}
+
+class CXL_DEVICE_STATUS_REGISTERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    val EventStatusRegister: CXL_EVENT_STATUS_REGISTER get() = memberAt(0L)
+}
+
+class CXL_DRAM_EVENT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(128, 1)
+
+    class _PhysicalAddress_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 1)
+
+        var _bitfield: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    class _MemoryEventDescriptor_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    class _ValidityFlags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(2, 1)
+
+        var _bitfield: UShort
+            get() = memberAt<UShortVar>(0L).value
+            set(value) {
+                memberAt<UShortVar>(0L).value = value
+            }
+    }
+
+    class _AdvProgCorrMemErrThresholdEventFlags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val Header: CXL_COMMON_EVENT_RECORD_HEADER get() = memberAt(0L)
+    val PhysicalAddress: _PhysicalAddress_e__Struct get() = memberAt(48L)
+    val MemoryEventDescriptor: _MemoryEventDescriptor_e__Struct get() = memberAt(56L)
+    var MemoryEventType: UByte
+        get() = memberAt<UByteVar>(57L).value
+        set(value) {
+            memberAt<UByteVar>(57L).value = value
+        }
+    var TransactionType: UByte
+        get() = memberAt<UByteVar>(58L).value
+        set(value) {
+            memberAt<UByteVar>(58L).value = value
+        }
+    val ValidityFlags: _ValidityFlags_e__Struct get() = memberAt(59L)
+    var Channel: UByte
+        get() = memberAt<UByteVar>(61L).value
+        set(value) {
+            memberAt<UByteVar>(61L).value = value
+        }
+    var Rank: UByte
+        get() = memberAt<UByteVar>(62L).value
+        set(value) {
+            memberAt<UByteVar>(62L).value = value
+        }
+    val NibbleMask: CPointer<UByteVar> get() = arrayMemberAt(63L)
+    var BankGroup: UByte
+        get() = memberAt<UByteVar>(66L).value
+        set(value) {
+            memberAt<UByteVar>(66L).value = value
+        }
+    var Bank: UByte
+        get() = memberAt<UByteVar>(67L).value
+        set(value) {
+            memberAt<UByteVar>(67L).value = value
+        }
+    val Row: CPointer<UByteVar> get() = arrayMemberAt(68L)
+    val Column: CPointer<UByteVar> get() = arrayMemberAt(71L)
+    val CorrectionMask: CPointer<UByteVar> get() = arrayMemberAt(73L)
+    val ComponentIdentifier: CPointer<UByteVar> get() = arrayMemberAt(105L)
+    var SubChannel: UByte
+        get() = memberAt<UByteVar>(121L).value
+        set(value) {
+            memberAt<UByteVar>(121L).value = value
+        }
+    val AdvProgCorrMemErrThresholdEventFlags: _AdvProgCorrMemErrThresholdEventFlags_e__Struct get() = memberAt(122L)
+    val CVMECountAtEvent: CPointer<UByteVar> get() = arrayMemberAt(123L)
+    var MemoryEventSubType: UByte
+        get() = memberAt<UByteVar>(126L).value
+        set(value) {
+            memberAt<UByteVar>(126L).value = value
+        }
+    var Reserved: UByte
+        get() = memberAt<UByteVar>(127L).value
+        set(value) {
+            memberAt<UByteVar>(127L).value = value
+        }
+}
+
+typealias CXL_DRAM_EVENT_TYPE = Int
+
+const val CxlDRAMEventType_MediaEccError: Int = 0
+
+const val CxlDRAMEventType_ScrubMediaEccError: Int = 1
+
+const val CxlDRAMEventType_InvAddress: Int = 2
+
+const val CxlDRAMEventType_DataPathError: Int = 3
+
+const val CxlDRAMEventType_TeStateViolation: Int = 4
+
+const val CxlDRAMEventType_AdvProgCorrMemErrCounterExp: Int = 5
+
+const val CxlDRAMEventType_CkidViolation: Int = 6
+
+typealias CXL_EVENT_RECORD_SEVERITY = Int
+
+const val CxlEventRecordSeverity_Informational: Int = 0
+
+const val CxlEventRecordSeverity_Warning: Int = 1
+
+const val CxlEventRecordSeverity_Failure: Int = 2
+
+const val CxlEventRecordSeverity_Fatal: Int = 3
+
+const val CxlEventRecordSeverity_Max: Int = 4
+
+class CXL_EVENT_STATUS_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var _bitfield: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_GENERAL_MEDIA_EVENT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(128, 1)
+
+    class _PhysicalAddress_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 1)
+
+        var _bitfield: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    class _MemoryEventDescriptor_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    class _ValidityFlags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(2, 1)
+
+        var _bitfield: UShort
+            get() = memberAt<UShortVar>(0L).value
+            set(value) {
+                memberAt<UShortVar>(0L).value = value
+            }
+    }
+
+    class _AdvProgCorrMemErrThresholdEventFlags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val Header: CXL_COMMON_EVENT_RECORD_HEADER get() = memberAt(0L)
+    val PhysicalAddress: _PhysicalAddress_e__Struct get() = memberAt(48L)
+    val MemoryEventDescriptor: _MemoryEventDescriptor_e__Struct get() = memberAt(56L)
+    var MemoryEventType: UByte
+        get() = memberAt<UByteVar>(57L).value
+        set(value) {
+            memberAt<UByteVar>(57L).value = value
+        }
+    var TransactionType: UByte
+        get() = memberAt<UByteVar>(58L).value
+        set(value) {
+            memberAt<UByteVar>(58L).value = value
+        }
+    val ValidityFlags: _ValidityFlags_e__Struct get() = memberAt(59L)
+    var Channel: UByte
+        get() = memberAt<UByteVar>(61L).value
+        set(value) {
+            memberAt<UByteVar>(61L).value = value
+        }
+    var Rank: UByte
+        get() = memberAt<UByteVar>(62L).value
+        set(value) {
+            memberAt<UByteVar>(62L).value = value
+        }
+    val Device: CPointer<UByteVar> get() = arrayMemberAt(63L)
+    val ComponentIdentifier: CPointer<UByteVar> get() = arrayMemberAt(66L)
+    val AdvProgCorrMemErrThresholdEventFlags: _AdvProgCorrMemErrThresholdEventFlags_e__Struct get() = memberAt(82L)
+    val CorrectedMemoryCountAtEvent: CPointer<UByteVar> get() = arrayMemberAt(83L)
+    var MemoryEventSubType: UByte
+        get() = memberAt<UByteVar>(86L).value
+        set(value) {
+            memberAt<UByteVar>(86L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(87L)
+}
+
+typealias CXL_GENERAL_MEDIA_EVENT_TYPE = Int
+
+const val CxlGeneralMediaEventType_MediaEccError: Int = 0
+
+const val CxlGeneralMediaEventType_InvAddress: Int = 1
+
+const val CxlGeneralMediaEventType_DataPathError: Int = 2
+
+const val CxlGeneralMediaEventType_TeStateViolation: Int = 3
+
+const val CxlGeneralMediaEventType_ScrubMediaEccError: Int = 4
+
+const val CxlGeneralMediaEventType_AdvProgCorrMemErrCounterExp: Int = 5
+
+const val CxlGeneralMediaEventType_CkidViolation: Int = 6
+
+class CXL_HDM_DECODER_CAPABILITY_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_HDM_DECODER_CAPABILITY_STRUCTURE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 4)
+
+    val CapabilityRegister: CXL_HDM_DECODER_CAPABILITY_REGISTER get() = memberAt(0L)
+    val GlobalControlRegister: CXL_HDM_DECODER_GLOBAL_CONTROL_REGISTER get() = memberAt(4L)
+    val Reserved: CPointer<UIntVar> get() = arrayMemberAt(8L)
+    val Decoders: CPointer<CXL_HDM_DECODER_REGISTERS> get() = arrayMemberAt(16L)
+}
+
+class CXL_HDM_DECODER_CONTROL_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias CXL_HDM_DECODER_COUNT = Int
+
+const val CxlHdmDecoderCount_1: Int = 0
+
+const val CxlHdmDecoderCount_2: Int = 1
+
+const val CxlHdmDecoderCount_4: Int = 2
+
+const val CxlHdmDecoderCount_6: Int = 3
+
+const val CxlHdmDecoderCount_8: Int = 4
+
+const val CxlHdmDecoderCount_10: Int = 5
+
+const val CxlHdmDecoderCount_12: Int = 6
+
+const val CxlHdmDecoderCount_14: Int = 7
+
+const val CxlHdmDecoderCount_16: Int = 8
+
+const val CxlHdmDecoderCount_20: Int = 9
+
+const val CxlHdmDecoderCount_24: Int = 10
+
+const val CxlHdmDecoderCount_28: Int = 11
+
+const val CxlHdmDecoderCount_32: Int = 12
+
+const val CxlHdmDecoderCount_Max: Int = 13
+
+class CXL_HDM_DECODER_DPA_SKIP_LOW_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_HDM_DECODER_GLOBAL_CONTROL_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_HDM_DECODER_REGISTERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    class _u1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        val TargetListLow: CXL_HDM_DECODER_TARGET_LIST_LOW_REGISTER get() = memberAt(0L)
+        val DpaSkipLow: CXL_HDM_DECODER_DPA_SKIP_LOW_REGISTER get() = memberAt(0L)
+    }
+
+    class _u2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        val TargetListHigh: CXL_HDM_DECODER_TARGET_LIST_HIGH_REGISTER get() = memberAt(0L)
+        var DpaSkipHigh: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val MemoryBaseLow: CXL_HDM_MEMORY_BASE_LOW get() = memberAt(0L)
+    var MemoryBaseHigh: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val MemorySizeLow: CXL_HDM_MEMORY_SIZE_LOW get() = memberAt(8L)
+    var MemorySizeHigh: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val Control: CXL_HDM_DECODER_CONTROL_REGISTER get() = memberAt(16L)
+    val u1: _u1_e__Union get() = memberAt(20L)
+    val u2: _u2_e__Union get() = memberAt(24L)
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+}
+
+class CXL_HDM_DECODER_TARGET_LIST_HIGH_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_HDM_DECODER_TARGET_LIST_LOW_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_HDM_MEMORY_BASE_LOW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_HDM_MEMORY_SIZE_LOW(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias CXL_INTERLEAVE_GRANULARITY = Int
+
+const val CxlInterleaveGranularity_256: Int = 0
+
+const val CxlInterleaveGranularity_512: Int = 1
+
+const val CxlInterleaveGranularity_1024: Int = 2
+
+const val CxlInterleaveGranularity_2048: Int = 3
+
+const val CxlInterleaveGranularity_4096: Int = 4
+
+const val CxlInterleaveGranularity_8192: Int = 5
+
+const val CxlInterleaveGranularity_16384: Int = 6
+
+const val CxlInterleaveGranularity_Max: Int = 7
+
+typealias CXL_INTERLEAVE_WAYS = Int
+
+const val CxlInterleaveWays_1Way: Int = 0
+
+const val CxlInterleaveWays_2Way: Int = 1
+
+const val CxlInterleaveWays_4Way: Int = 2
+
+const val CxlInterleaveWays_8Way: Int = 3
+
+const val CxlInterleaveWays_16Way: Int = 4
+
+const val CxlInterleaveWays_3Way: Int = 8
+
+const val CxlInterleaveWays_6Way: Int = 9
+
+const val CxlInterleaveWays_12Way: Int = 10
+
+const val CxlInterleaveWays_Max: Int = 11
+
+class CXL_INTERRUPT_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var _bitfield: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class CXL_MAILBOX_ACTIVATE_FIRMWARE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(2, 1)
+
+    var Action: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var Slot: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+}
+
+typealias CXL_MAILBOX_ACTIVATE_FIRMWARE_ACTION = Int
+
+const val CxlMailboxActivateFWAction_Online: Int = 0
+
+const val CxlMailboxActivateFWAction_OnNextReset: Int = 1
+
+const val CxlMailboxActivateFWAction_Max: Int = 2
+
+class CXL_MAILBOX_CAPABILITY_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias CXL_MAILBOX_CAPABILITY_TYPE = Int
+
+const val CxlMailboxCapabilityType_InferredFromPciClassCode: Int = 0
+
+const val CxlMailboxCapabilityType_MemoryDeviceCommands: Int = 1
+
+const val CxlMailboxCapabilityType_FMApiCommands: Int = 2
+
+const val CxlMailboxCapabilityType_Max: Int = 3
+
+class CXL_MAILBOX_CEL_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 2)
+
+    class _CommandEffect_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(2, 2)
+
+        var _bitfield: UShort
+            get() = memberAt<UShortVar>(0L).value
+            set(value) {
+                memberAt<UShortVar>(0L).value = value
+            }
+    }
+
+    var Opcode: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    val CommandEffect: _CommandEffect_e__Struct get() = memberAt(2L)
+}
+
+class CXL_MAILBOX_CEL_LOG(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 2)
+
+    val LogEntry: CPointer<CXL_MAILBOX_CEL_ENTRY> get() = arrayMemberAt(0L)
+}
+
+class CXL_MAILBOX_CLEAR_EVENT_RECORDS_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 1)
+
+    class _ClearEventFlags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    var EventLog: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    val ClearEventFlags: _ClearEventFlags_e__Struct get() = memberAt(1L)
+    var NumberOfEventRecordHandles: UByte
+        get() = memberAt<UByteVar>(2L).value
+        set(value) {
+            memberAt<UByteVar>(2L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(3L)
+    val EventRecordHandles: CPointer<UShortVar> get() = arrayMemberAt(6L)
+}
+
+class CXL_MAILBOX_CLEAR_POISON_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    var ClearPoisonPhysicalAddress: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    val ClearPoisonWriteData: CPointer<UByteVar> get() = arrayMemberAt(8L)
+}
+
+typealias CXL_MAILBOX_COMMAND = Int
+
+const val CxlMailboxCommand_Identify: Int = 1
+
+const val CxlMailboxCommand_BackgroundOperationStatus: Int = 2
+
+const val CxlMailboxCommand_GetResponseMessageLimit: Int = 3
+
+const val CxlMailboxCommand_SetResponseMessageLimit: Int = 4
+
+const val CxlMailboxCommand_RequestAbortBackgroundOperation: Int = 5
+
+const val CxlMailboxCommand_GetEventRecords: Int = 256
+
+const val CxlMailboxCommand_ClearEventRecords: Int = 257
+
+const val CxlMailboxCommand_GetEventInterruptPolicy: Int = 258
+
+const val CxlMailboxCommand_SetEventInterruptPolicy: Int = 259
+
+const val CxlMailboxCommand_GetMCTPEventInterruptPolicy: Int = 260
+
+const val CxlMailboxCommand_SetMCTPEventInterruptPolicy: Int = 261
+
+const val CxlMailboxCommand_EventNotification: Int = 262
+
+const val CxlMailboxCommand_GFDEnhancedEventNotification: Int = 263
+
+const val CxlMailboxCommand_GFDtoGAEEnhancedEventNotification: Int = 264
+
+const val CxlMailboxCommand_GetGAMBuffer: Int = 265
+
+const val CxlMailboxCommand_SetGAMBuffer: Int = 266
+
+const val CxlMailboxCommand_GetFWInfo: Int = 512
+
+const val CxlMailboxCommand_TransferFW: Int = 513
+
+const val CxlMailboxCommand_ActivateFW: Int = 514
+
+const val CxlMailboxCommand_GetTimestamp: Int = 768
+
+const val CxlMailboxCommand_SetTimestamp: Int = 769
+
+const val CxlMailboxCommand_GetSupportedLogs: Int = 1024
+
+const val CxlMailboxCommand_GetLog: Int = 1025
+
+const val CxlMailboxCommand_GetLogCapabilities: Int = 1026
+
+const val CxlMailboxCommand_ClearLog: Int = 1027
+
+const val CxlMailboxCommand_PopulateLog: Int = 1028
+
+const val CxlMailboxCommand_GetSupportedLogSubList: Int = 1029
+
+const val CxlMailboxCommand_GetSupportedFeatures: Int = 1280
+
+const val CxlMailboxCommand_GetFeature: Int = 1281
+
+const val CxlMailboxCommand_SetFeature: Int = 1282
+
+const val CxlMailboxCommand_PerformMaintenance: Int = 1536
+
+const val CxlMailboxCommand_IdentifyPBRComponent: Int = 1792
+
+const val CxlMailboxCommand_ClaimOwnership: Int = 1793
+
+const val CxlMailboxCommand_ReadCDAT: Int = 1794
+
+const val CxlMailboxCommand_IdentifyMemoryDevice: Int = 16384
+
+const val CxlMailboxCommand_GetPartitionInfo: Int = 16640
+
+const val CxlMailboxCommand_SetPartitionInfo: Int = 16641
+
+const val CxlMailboxCommand_GetLSA: Int = 16642
+
+const val CxlMailboxCommand_SetLSA: Int = 16643
+
+const val CxlMailboxCommand_GetHealthInfo: Int = 16896
+
+const val CxlMailboxCommand_GetAlertConfiguration: Int = 16897
+
+const val CxlMailboxCommand_SetAlertConfiguration: Int = 16898
+
+const val CxlMailboxCommand_GetShutdownState: Int = 16899
+
+const val CxlMailboxCommand_SetShutdownState: Int = 16900
+
+const val CxlMailboxCommand_GetPoisonList: Int = 17152
+
+const val CxlMailboxCommand_InjectPoison: Int = 17153
+
+const val CxlMailboxCommand_ClearPoison: Int = 17154
+
+const val CxlMailboxCommand_GetScanMediaCapabilities: Int = 17155
+
+const val CxlMailboxCommand_ScanMedia: Int = 17156
+
+const val CxlMailboxCommand_GetScanMediaResults: Int = 17157
+
+const val CxlMailboxCommand_Sanitize: Int = 17408
+
+const val CxlMailboxCommand_SecureErase: Int = 17409
+
+const val CxlMailboxCommand_MediaOperations: Int = 17410
+
+const val CxlMailboxCommand_GetSecurityState: Int = 17664
+
+const val CxlMailboxCommand_SetPassphrase: Int = 17665
+
+const val CxlMailboxCommand_DisablePassphrase: Int = 17666
+
+const val CxlMailboxCommand_Unlock: Int = 17667
+
+const val CxlMailboxCommand_FreezeSecurityState: Int = 17668
+
+const val CxlMailboxCommand_passphraseSecureErase: Int = 17669
+
+const val CxlMailboxCommand_SecuritySend: Int = 17920
+
+const val CxlMailboxCommand_SecurityReceive: Int = 17921
+
+const val CxlMailboxCommand_GetSLDQoSControl: Int = 18176
+
+const val CxlMailboxCommand_SetSLDQoSControl: Int = 18177
+
+const val CxlMailboxCommand_GetSLDQoSStatus: Int = 18178
+
+const val CxlMailboxCommand_GetDynamicCapacityConfiguration: Int = 18432
+
+const val CxlMailboxCommand_GetDynamicCapacityExtentList: Int = 18433
+
+const val CxlMailboxCommand_AddDynamicCapacityResponse: Int = 18434
+
+const val CxlMailboxCommand_ReleaseDynamicCapacity: Int = 18435
+
+const val CxlMailboxCommand_IdentifyGFD: Int = 18688
+
+const val CxlMailboxCommand_GetGFDStatus: Int = 18689
+
+const val CxlMailboxCommand_GetGFDDcRegionConfiguration: Int = 18690
+
+const val CxlMailboxCommand_SetGFDDcRegionConfiguration: Int = 18691
+
+const val CxlMailboxCommand_GetGFDDcRegionExtentLists: Int = 18692
+
+const val CxlMailboxCommand_GetGFDDmpConfiguration: Int = 18693
+
+const val CxlMailboxCommand_SetGFDDmpConfiguration: Int = 18694
+
+const val CxlMailboxCommand_GFDDynamicCapacityAdd: Int = 18695
+
+const val CxlMailboxCommand_GFDDynamicCapacityRelease: Int = 18696
+
+const val CxlMailboxCommand_GFDDynamicCapacityAddReference: Int = 18697
+
+const val CxlMailboxCommand_GFDDynamicCapacityRemoveReference: Int = 18698
+
+const val CxlMailboxCommand_GFDDynamicCapacityListTags: Int = 18699
+
+const val CxlMailboxCommand_GetGFDSatEntry: Int = 18700
+
+const val CxlMailboxCommand_SetGFDSatEntry: Int = 18701
+
+const val CxlMailboxCommand_GetGFDQoSControl: Int = 18702
+
+const val CxlMailboxCommand_SetGFDQoSControl: Int = 18703
+
+const val CxlMailboxCommand_GetGFDQoSStatus: Int = 18704
+
+const val CxlMailboxCommand_GetGFDQoSBWLimit: Int = 18705
+
+const val CxlMailboxCommand_SetGFDQoSBWLimit: Int = 18706
+
+const val CxlMailboxCommand_GetGDTConfiguration: Int = 18707
+
+const val CxlMailboxCommand_SetGDTConfiguration: Int = 18708
+
+class CXL_MAILBOX_CONTROL_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias CXL_MAILBOX_EVENT_LOG = Int
+
+const val CxlMailboxEventRecords_InformationalEventLog: Int = 0
+
+const val CxlMailboxEventRecords_WarningEventLog: Int = 1
+
+const val CxlMailboxEventRecords_FailureEventLog: Int = 2
+
+const val CxlMailboxEventRecords_FatalEventLog: Int = 3
+
+const val CxlMailboxEventRecords_DynamicCapacityEventLog: Int = 4
+
+class CXL_MAILBOX_FIRMWARE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 1)
+
+    class _FWSlotInfo_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    class _FWActivationCapabilities_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    var FWSlotsSupported: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    val FWSlotInfo: _FWSlotInfo_e__Struct get() = memberAt(1L)
+    val FWActivationCapabilities: _FWActivationCapabilities_e__Struct get() = memberAt(2L)
+    val Reserved3: CPointer<UByteVar> get() = arrayMemberAt(3L)
+    val SlotFWRevisions: CPointer<ByteVar> get() = arrayMemberAt(16L)
+}
+
+class CXL_MAILBOX_GET_ALERT_CONFIG_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 1)
+
+    class _ValidAlerts_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        class _bits_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(1, 1)
+
+            var _bitfield: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+        }
+
+        val bits: _bits_e__Struct get() = memberAt(0L)
+        var AsUchar: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    class _ProgrammableAlerts_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        class _bits_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(1, 1)
+
+            var _bitfield: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+        }
+
+        val bits: _bits_e__Struct get() = memberAt(0L)
+        var AsUchar: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val ValidAlerts: _ValidAlerts_e__Union get() = memberAt(0L)
+    val ProgrammableAlerts: _ProgrammableAlerts_e__Union get() = memberAt(1L)
+    var LifeUsedCriticalThreshold: UByte
+        get() = memberAt<UByteVar>(2L).value
+        set(value) {
+            memberAt<UByteVar>(2L).value = value
+        }
+    var LifeUsedProgrammableWarningThreshold: UByte
+        get() = memberAt<UByteVar>(3L).value
+        set(value) {
+            memberAt<UByteVar>(3L).value = value
+        }
+    var DeviceOverTemperatureCriticalThreshold: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var DeviceUnderTemperatureCriticalThreshold: UShort
+        get() = memberAt<UShortVar>(6L).value
+        set(value) {
+            memberAt<UShortVar>(6L).value = value
+        }
+    var DeviceOverTemperatureProgrammableWarningThreshold: UShort
+        get() = memberAt<UShortVar>(8L).value
+        set(value) {
+            memberAt<UShortVar>(8L).value = value
+        }
+    var DeviceUnderTemperatureProgrammableWarningThreshold: UShort
+        get() = memberAt<UShortVar>(10L).value
+        set(value) {
+            memberAt<UShortVar>(10L).value = value
+        }
+    var CorrectedVolatileMemoryProgrammableWarningThreshold: UShort
+        get() = memberAt<UShortVar>(12L).value
+        set(value) {
+            memberAt<UShortVar>(12L).value = value
+        }
+    var CorrectedPersistentMemoryProgrammableWarningThreshold: UShort
+        get() = memberAt<UShortVar>(14L).value
+        set(value) {
+            memberAt<UShortVar>(14L).value = value
+        }
+}
+
+class CXL_MAILBOX_GET_EVENT_RECORDS_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var EventLog: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class CXL_MAILBOX_GET_EVENT_RECORDS_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(160, 1)
+
+    class _Flags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val Flags: _Flags_e__Struct get() = memberAt(0L)
+    var Reserved: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    var OverflowErrorCount: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var FirstOverflowEventTimestamp: ULong
+        get() = memberAt<ULongVar>(4L).value
+        set(value) {
+            memberAt<ULongVar>(4L).value = value
+        }
+    var LastOverflowEventTimestamp: ULong
+        get() = memberAt<ULongVar>(12L).value
+        set(value) {
+            memberAt<ULongVar>(12L).value = value
+        }
+    var EventRecordCount: UShort
+        get() = memberAt<UShortVar>(20L).value
+        set(value) {
+            memberAt<UShortVar>(20L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(22L)
+    val EventRecords: CPointer<CXL_COMMON_EVENT_RECORD> get() = arrayMemberAt(32L)
+}
+
+class CXL_MAILBOX_GET_LOG_CAPABILITIES_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    val LogIdentifier: GUID get() = memberAt(0L)
+}
+
+class CXL_MAILBOX_GET_LOG_CAPABILITIES_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var _bitfield: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_MAILBOX_GET_LOG_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    val LogIdentifier: GUID get() = memberAt(0L)
+    var Offset: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var Length: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+}
+
+class CXL_MAILBOX_GET_POISON_LIST_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 1)
+
+    var _bitfield: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var PhysicalAddressLength: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class CXL_MAILBOX_GET_POISON_LIST_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 1)
+
+    class _PoisonListFlags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val PoisonListFlags: _PoisonListFlags_e__Struct get() = memberAt(0L)
+    var Reserved: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    var OverflowTimestamp: ULong
+        get() = memberAt<ULongVar>(2L).value
+        set(value) {
+            memberAt<ULongVar>(2L).value = value
+        }
+    var MediaErrorRecordCount: UShort
+        get() = memberAt<UShortVar>(10L).value
+        set(value) {
+            memberAt<UShortVar>(10L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(12L)
+    val MediaErrorRecords: CPointer<CXL_MAILBOX_MEDIA_ERROR_RECORD> get() = arrayMemberAt(32L)
+}
+
+class CXL_MAILBOX_GET_SUPPORTED_LOGS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(28, 4)
+
+    var NumberOfSupportedLogsEntries: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(2L)
+    val SupportedLogEntries: CPointer<CXL_MAILBOX_SUPPORTED_LOG_ENTRY> get() = arrayMemberAt(8L)
+}
+
+class CXL_MAILBOX_INJECT_POISON_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var InjectPoisonPhysicalAddress: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class CXL_MAILBOX_INTERRUPT_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(5, 1)
+
+    val InformationalEventLogInterruptSettings: CXL_INTERRUPT_POLICY get() = memberAt(0L)
+    val WarningEventLogInterruptSettings: CXL_INTERRUPT_POLICY get() = memberAt(1L)
+    val FailureEventLogInterruptSettings: CXL_INTERRUPT_POLICY get() = memberAt(2L)
+    val FatalEventLogInterruptSettings: CXL_INTERRUPT_POLICY get() = memberAt(3L)
+    val DynamicCapacityEventLogInterruptSettings: CXL_INTERRUPT_POLICY get() = memberAt(4L)
+}
+
+class CXL_MAILBOX_INTERRUPT_POLICY_2_0(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 1)
+
+    val InformationalEventLogInterruptSettings: CXL_INTERRUPT_POLICY get() = memberAt(0L)
+    val WarningEventLogInterruptSettings: CXL_INTERRUPT_POLICY get() = memberAt(1L)
+    val FailureEventLogInterruptSettings: CXL_INTERRUPT_POLICY get() = memberAt(2L)
+    val FatalEventLogInterruptSettings: CXL_INTERRUPT_POLICY get() = memberAt(3L)
+}
+
+typealias CXL_MAILBOX_INTERRUPT_POLICY_MODE = Int
+
+const val CxlMailboxInterruptPolicyMode_NoInterrupts: Int = 0
+
+const val CxlMailboxInterruptPolicyMode_MsiMsiX: Int = 1
+
+const val CxlMailboxInterruptPolicyMode_FwInterrupt: Int = 2
+
+const val CxlMailboxInterruptPolicyMode_Reserved: Int = 3
+
+class CXL_MAILBOX_MEDIA_ERROR_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 1)
+
+    var _bitfield: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var MediaErrorLength: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(12L)
+}
+
+typealias CXL_MAILBOX_MEDIA_ERROR_RECORD_SOURCE = Int
+
+const val CxlMailboxErrorRecordSource_Unknown: Int = 0
+
+const val CxlMailboxErrorRecordSource_External: Int = 1
+
+const val CxlMailboxErrorRecordSource_Internal: Int = 2
+
+const val CxlMailboxErrorRecordSource_Injected: Int = 3
+
+const val CxlMailboxErrorRecordSource_VendorSpecific: Int = 4
+
+const val CxlMailboxErrorRecordSource_Max: Int = 5
+
+class CXL_MAILBOX_MEMORY_DEVICE_IDENTIFY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 1)
+
+    class _PoisonHandlingCapabilities_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    class _QoSTelemetryCapabilities_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val FWRevision: CPointer<ByteVar> get() = arrayMemberAt(0L)
+    val TotalCapacity: CPointer<UByteVar> get() = arrayMemberAt(16L)
+    val VolatileOnlyCapacity: CPointer<UByteVar> get() = arrayMemberAt(24L)
+    val PersistentOnlyCapacity: CPointer<UByteVar> get() = arrayMemberAt(32L)
+    val PartitionAlignment: CPointer<UByteVar> get() = arrayMemberAt(40L)
+    val InformationEventLogSize: CPointer<UByteVar> get() = arrayMemberAt(48L)
+    val WarningEventLogSize: CPointer<UByteVar> get() = arrayMemberAt(50L)
+    val FailureEventLogSize: CPointer<UByteVar> get() = arrayMemberAt(52L)
+    val FatalEventLogSize: CPointer<UByteVar> get() = arrayMemberAt(54L)
+    val LSASize: CPointer<UByteVar> get() = arrayMemberAt(56L)
+    val PoisonListMaximumMediaErrorRecords: CPointer<UByteVar> get() = arrayMemberAt(60L)
+    val InjectPoisonLimit: CPointer<UByteVar> get() = arrayMemberAt(63L)
+    val PoisonHandlingCapabilities: _PoisonHandlingCapabilities_e__Struct get() = memberAt(65L)
+    val QoSTelemetryCapabilities: _QoSTelemetryCapabilities_e__Struct get() = memberAt(66L)
+    val DynamicCapacityEventLogSize: CPointer<UByteVar> get() = arrayMemberAt(67L)
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(69L)
+}
+
+class CXL_MAILBOX_REGISTERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    val CapabilityRegister: CXL_MAILBOX_CAPABILITY_REGISTER get() = memberAt(0L)
+    val ControlRegister: CXL_MAILBOX_CONTROL_REGISTER get() = memberAt(4L)
+    val CommandRegister: CXL_COMMAND_REGISTER get() = memberAt(8L)
+    val StatusRegister: CXL_MAILBOX_STATUS_REGISTER get() = memberAt(16L)
+    val BackgroundCommandStatusRegister: CXL_BACKGROUND_COMMAND_STATUS_REGISTER get() = memberAt(24L)
+    val PayloadRegisters: CXL_COMMAND_PAYLOAD_REGISTERS get() = memberAt(32L)
+}
+
+class CXL_MAILBOX_SET_ALERT_CONFIG_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 1)
+
+    class _ValidAlertActions_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        class _bits_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(1, 1)
+
+            var _bitfield: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+        }
+
+        val bits: _bits_e__Struct get() = memberAt(0L)
+        var AsUchar: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    class _EnableAlertActions_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        class _bits_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(1, 1)
+
+            var _bitfield: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+        }
+
+        val bits: _bits_e__Struct get() = memberAt(0L)
+        var AsUchar: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val ValidAlertActions: _ValidAlertActions_e__Union get() = memberAt(0L)
+    val EnableAlertActions: _EnableAlertActions_e__Union get() = memberAt(1L)
+    var LifeUsedProgrammableWarningThreshold: UByte
+        get() = memberAt<UByteVar>(2L).value
+        set(value) {
+            memberAt<UByteVar>(2L).value = value
+        }
+    var Reserved: UByte
+        get() = memberAt<UByteVar>(3L).value
+        set(value) {
+            memberAt<UByteVar>(3L).value = value
+        }
+    var DeviceOverTemperatureProgrammableWarningThreshold: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var DeviceUnderTemperatureProgrammableWarningThreshold: UShort
+        get() = memberAt<UShortVar>(6L).value
+        set(value) {
+            memberAt<UShortVar>(6L).value = value
+        }
+    var CorrectedVolatileMemoryProgrammableWarningThreshold: UShort
+        get() = memberAt<UShortVar>(8L).value
+        set(value) {
+            memberAt<UShortVar>(8L).value = value
+        }
+    var CorrectedPersistentMemoryProgrammableWarningThreshold: UShort
+        get() = memberAt<UShortVar>(10L).value
+        set(value) {
+            memberAt<UShortVar>(10L).value = value
+        }
+}
+
+class CXL_MAILBOX_STATUS_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var _bitfield: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlonglong: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class CXL_MAILBOX_SUPPORTED_LOG_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    val LogIdentifier: GUID get() = memberAt(0L)
+    var LogSize: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class CXL_MAILBOX_TRANSFER_FIRMWARE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(132, 4)
+
+    var Action: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var Slot: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var Offset: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Reserved2: CPointer<UByteVar> get() = arrayMemberAt(8L)
+    val Data: CPointer<UByteVar> get() = arrayMemberAt(128L)
+}
+
+typealias CXL_MAILBOX_TRANSFER_FIRMWARE_ACTION = Int
+
+const val CxlMailboxTransferFWAction_FullFWTransfer: Int = 0
+
+const val CxlMailboxTransferFWAction_InitiateFWTransfer: Int = 1
+
+const val CxlMailboxTransferFWAction_ContinueFWTransfer: Int = 2
+
+const val CxlMailboxTransferFWAction_EndTransfer: Int = 3
+
+const val CxlMailboxTransferFWAction_AbortTransfer: Int = 4
+
+const val CxlMailboxTransferFWAction_Max: Int = 5
+
+typealias CXL_MEDIA_STATUS = Int
+
+const val CxlMediaStatus_Normal: Int = 0
+
+const val CxlMediaStatus_NotReady: Int = 1
+
+const val CxlMediaStatus_WritePersistencyLost: Int = 2
+
+const val CxlMediaStatus_AllDataLost: Int = 3
+
+const val CxlMediaStatus_WritePersistencyLossPowerLoss: Int = 4
+
+const val CxlMediaStatus_WritePersistencyLossShutdown: Int = 5
+
+const val CxlMediaStatus_WritePersistencyLossImminent: Int = 6
+
+const val CxlMediaStatus_AllDataLossPowerLoss: Int = 7
+
+const val CxlMediaStatus_AllDataLossShutdown: Int = 8
+
+const val CxlMediaStatus_AllDataLossImminent: Int = 9
+
+typealias CXL_MEMORY_DEVICE_MEDIA_STATUS = Int
+
+const val CxlMemoryDeviceMediaStatus_NotReady: Int = 0
+
+const val CxlMemoryDeviceMediaStatus_Ready: Int = 1
+
+const val CxlMemoryDeviceMediaStatus_Error: Int = 2
+
+const val CxlMemoryDeviceMediaStatus_Disabled: Int = 3
+
+const val CxlMemoryDeviceMediaStatus_Max: Int = 4
+
+class CXL_MEMORY_DEVICE_STATUS_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var _bitfield: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlonglong: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class CXL_MEMORY_DEVICE_STATUS_REGISTERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    val MemoryDeviceStatusRegister: CXL_MEMORY_DEVICE_STATUS_REGISTER get() = memberAt(0L)
+}
+
+typealias CXL_MEMORY_EVENT_SUBTYPE = Int
+
+const val CxlMemoryEventSubtype_NotReported: Int = 0
+
+const val CxlMemoryEventSubtype_InternalDatapathError: Int = 1
+
+const val CxlMemoryEventSubtype_MediaLinkCommandTrainingError: Int = 2
+
+const val CxlMemoryEventSubtype_MediaLinkDataTrainingError: Int = 3
+
+const val CxlMemoryEventSubtype_MediaLinkCrcError: Int = 4
+
+class CXL_MEMORY_MODULE_EVENT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(128, 1)
+
+    class _ValidityFlags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(2, 1)
+
+        var _bitfield: UShort
+            get() = memberAt<UShortVar>(0L).value
+            set(value) {
+                memberAt<UShortVar>(0L).value = value
+            }
+    }
+
+    val Header: CXL_COMMON_EVENT_RECORD_HEADER get() = memberAt(0L)
+    var DeviceEventType: UByte
+        get() = memberAt<UByteVar>(48L).value
+        set(value) {
+            memberAt<UByteVar>(48L).value = value
+        }
+    val DeviceHealthInfo: CXL_DEVICE_HEALTH_INFO get() = memberAt(49L)
+    val ValidityFlags: _ValidityFlags_e__Struct get() = memberAt(67L)
+    val ComponentIdentifier: CPointer<UByteVar> get() = arrayMemberAt(69L)
+    var DeviceEventSubtype: UByte
+        get() = memberAt<UByteVar>(85L).value
+        set(value) {
+            memberAt<UByteVar>(85L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(86L)
+}
+
+class CXL_MEMORY_SPARING_EVENT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(128, 1)
+
+    class _Flags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    class _ValidityFlags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(2, 1)
+
+        var _bitfield: UShort
+            get() = memberAt<UShortVar>(0L).value
+            set(value) {
+                memberAt<UShortVar>(0L).value = value
+            }
+    }
+
+    val Header: CXL_COMMON_EVENT_RECORD_HEADER get() = memberAt(0L)
+    var MaintenanceOperationClass: UByte
+        get() = memberAt<UByteVar>(48L).value
+        set(value) {
+            memberAt<UByteVar>(48L).value = value
+        }
+    var MaintenanceOperationSubclass: UByte
+        get() = memberAt<UByteVar>(49L).value
+        set(value) {
+            memberAt<UByteVar>(49L).value = value
+        }
+    val Flags: _Flags_e__Struct get() = memberAt(50L)
+    var Result: UByte
+        get() = memberAt<UByteVar>(51L).value
+        set(value) {
+            memberAt<UByteVar>(51L).value = value
+        }
+    val ValidityFlags: _ValidityFlags_e__Struct get() = memberAt(52L)
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(54L)
+    var SpareResourceAvailable: UShort
+        get() = memberAt<UShortVar>(60L).value
+        set(value) {
+            memberAt<UShortVar>(60L).value = value
+        }
+    var Channel: UByte
+        get() = memberAt<UByteVar>(62L).value
+        set(value) {
+            memberAt<UByteVar>(62L).value = value
+        }
+    var Rank: UByte
+        get() = memberAt<UByteVar>(63L).value
+        set(value) {
+            memberAt<UByteVar>(63L).value = value
+        }
+    val NibbleMask: CPointer<UByteVar> get() = arrayMemberAt(64L)
+    var BankGroup: UByte
+        get() = memberAt<UByteVar>(67L).value
+        set(value) {
+            memberAt<UByteVar>(67L).value = value
+        }
+    var Bank: UByte
+        get() = memberAt<UByteVar>(68L).value
+        set(value) {
+            memberAt<UByteVar>(68L).value = value
+        }
+    val Row: CPointer<UByteVar> get() = arrayMemberAt(69L)
+    val Column: CPointer<UByteVar> get() = arrayMemberAt(72L)
+    val ComponentIdentifier: CPointer<UByteVar> get() = arrayMemberAt(74L)
+    var SubChannel: UByte
+        get() = memberAt<UByteVar>(90L).value
+        set(value) {
+            memberAt<UByteVar>(90L).value = value
+        }
+    val Reserved3: CPointer<UByteVar> get() = arrayMemberAt(91L)
+}
+
+class CXL_RAS_CAPABILITY_STRUCTURE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 4)
+
+    val UncorrectableErrorStatusRegister: CXL_RAS_UNCORRECTABLE_ERROR_STATUS_REGISTER get() = memberAt(0L)
+    val UncorrectableErrorMaskRegister: CXL_RAS_UNCORRECTABLE_ERROR_MASK_REGISTER get() = memberAt(4L)
+    val UncorrectableErrorSeverityRegister: CXL_RAS_UNCORRECTABLE_ERROR_SEVERITY_REGISTER get() = memberAt(8L)
+    val CorrectableErrorStatusRegister: CXL_RAS_CORRECTABLE_ERROR_STATUS_REGISTER get() = memberAt(12L)
+    val CorrectableErrorMaskRegister: CXL_RAS_CORRECTABLE_ERROR_MASK_REGISTER get() = memberAt(16L)
+    val ErrorCapabilityAndControlRegister: CXL_RAS_ERROR_CAPABILITY_AND_CONTROL_REGISTER get() = memberAt(20L)
+    val HeaderLogRegisters: CXL_RAS_HEADER_LOG_REGISTERS get() = memberAt(24L)
+}
+
+class CXL_RAS_CORRECTABLE_ERROR_MASK_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_RAS_CORRECTABLE_ERROR_STATUS_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_RAS_ERROR_CAPABILITY_AND_CONTROL_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_RAS_HEADER_LOG_REGISTERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 4)
+
+    val HeaderLogArray: CPointer<UIntVar> get() = arrayMemberAt(0L)
+}
+
+class CXL_RAS_UNCORRECTABLE_ERROR_MASK_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_RAS_UNCORRECTABLE_ERROR_SEVERITY_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class CXL_RAS_UNCORRECTABLE_ERROR_STATUS_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias CXL_SPARE_RESOURCES = Int
+
+const val CxlSpareResources_NoneAvailable: Int = 0
+
+const val CxlSpareResources_OneAvailable: Int = 1
+
+const val CxlSpareResources_TwoAvailable: Int = 2
+
+const val CxlSpareResources_ThreeOrMoreAvailable: Int = 3
+
+typealias CXL_SPARING_RESULT = Int
+
+const val CxlSparingResult_Success: Int = 0
+
+const val CxlSparingResult_ResourcesExhausted: Int = 1
+
+const val CxlSparingResult_GeneralFailure: Int = 255
+
+typealias CXL_TRANSACTION_TYPE = Int
+
+const val CxlTransactionType_Unknown: Int = 0
+
+const val CxlTransactionType_HostRead: Int = 1
+
+const val CxlTransactionType_HostWrite: Int = 2
+
+const val CxlTransactionType_HostScanMedia: Int = 3
+
+const val CxlTransactionType_HostInjectPoison: Int = 4
+
+const val CxlTransactionType_MediaPatrolScrub: Int = 5
+
+const val CxlTransactionType_MediaManagement: Int = 6
+
+const val CxlTransactionType_InternalMediaCheckScrub: Int = 7
+
+const val CxlTransactionType_MediaInitialization: Int = 8
+
+class DECRYPTION_STATUS_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var NoEncryptedStreams: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class DELETE_USN_JOURNAL_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var UsnJournalID: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var DeleteFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+typealias DETECTION_TYPE = Int
+
+const val DetectNone: Int = 0
+
+const val DetectInt13: Int = 1
+
+const val DetectExInt13: Int = 2
+
+typealias DEVICEDUMP_COLLECTION_TYPEIDE_NOTIFICATION_TYPE = Int
+
+const val TCCollectionBugCheck: Int = 1
+
+const val TCCollectionApplicationRequested: Int = 2
+
+const val TCCollectionDeviceRequested: Int = 3
+
+class DEVICEDUMP_PRIVATE_SUBSECTION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(9, 1)
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val GPLogId: GP_LOG_PAGE_DESCRIPTOR get() = memberAt(4L)
+    val bData: CPointer<UByteVar> get() = arrayMemberAt(8L)
+}
+
+class DEVICEDUMP_PUBLIC_SUBSECTION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(85, 1)
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val GPLogTable: CPointer<GP_LOG_PAGE_DESCRIPTOR> get() = arrayMemberAt(4L)
+    val szDescription: CPointer<ByteVar> get() = arrayMemberAt(68L)
+    val bData: CPointer<UByteVar> get() = arrayMemberAt(84L)
+}
+
+class DEVICEDUMP_RESTRICTED_SUBSECTION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    val bData: CPointer<UByteVar> get() = arrayMemberAt(0L)
+}
+
+class DEVICEDUMP_SECTION_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(244, 1)
+
+    val guidDeviceDataId: GUID get() = memberAt(0L)
+    val sOrganizationID: CPointer<UByteVar> get() = arrayMemberAt(16L)
+    var dwFirmwareRevision: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    val sModelNumber: CPointer<UByteVar> get() = arrayMemberAt(36L)
+    val szDeviceManufacturingID: CPointer<UByteVar> get() = arrayMemberAt(68L)
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(100L).value
+        set(value) {
+            memberAt<UIntVar>(100L).value = value
+        }
+    var bRestrictedPrivateDataVersion: UInt
+        get() = memberAt<UIntVar>(104L).value
+        set(value) {
+            memberAt<UIntVar>(104L).value = value
+        }
+    var dwFirmwareIssueId: UInt
+        get() = memberAt<UIntVar>(108L).value
+        set(value) {
+            memberAt<UIntVar>(108L).value = value
+        }
+    val szIssueDescriptionString: CPointer<UByteVar> get() = arrayMemberAt(112L)
+}
+
+class DEVICEDUMP_STORAGEDEVICE_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(300, 1)
+
+    val Descriptor: DEVICEDUMP_STRUCTURE_VERSION get() = memberAt(0L)
+    val SectionHeader: DEVICEDUMP_SECTION_HEADER get() = memberAt(12L)
+    var dwBufferSize: UInt
+        get() = memberAt<UIntVar>(256L).value
+        set(value) {
+            memberAt<UIntVar>(256L).value = value
+        }
+    var dwReasonForCollection: UInt
+        get() = memberAt<UIntVar>(260L).value
+        set(value) {
+            memberAt<UIntVar>(260L).value = value
+        }
+    val PublicData: DEVICEDUMP_SUBSECTION_POINTER get() = memberAt(264L)
+    val RestrictedData: DEVICEDUMP_SUBSECTION_POINTER get() = memberAt(276L)
+    val PrivateData: DEVICEDUMP_SUBSECTION_POINTER get() = memberAt(288L)
+}
+
+class DEVICEDUMP_STORAGESTACK_PUBLIC_DUMP(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(96, 1)
+
+    val Descriptor: DEVICEDUMP_STRUCTURE_VERSION get() = memberAt(0L)
+    var dwReasonForCollection: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val cDriverName: CPointer<UByteVar> get() = arrayMemberAt(16L)
+    var uiNumRecords: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    val RecordArray: CPointer<DEVICEDUMP_STORAGESTACK_PUBLIC_STATE_RECORD> get() = arrayMemberAt(36L)
+}
+
+class DEVICEDUMP_STORAGESTACK_PUBLIC_STATE_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(60, 1)
+
+    class _StackSpecific_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 1)
+
+        class _ExternalStack_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(4, 1)
+
+            var dwReserved: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+        }
+
+        class _AtaPort_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(4, 1)
+
+            var dwAtaPortSpecific: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+        }
+
+        class _StorPort_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(4, 1)
+
+            var SrbTag: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+        }
+
+        val ExternalStack: _ExternalStack_e__Struct get() = memberAt(0L)
+        val AtaPort: _AtaPort_e__Struct get() = memberAt(0L)
+        val StorPort: _StorPort_e__Struct get() = memberAt(0L)
+    }
+
+    val Cdb: CPointer<UByteVar> get() = arrayMemberAt(0L)
+    val Command: CPointer<UByteVar> get() = arrayMemberAt(16L)
+    var StartTime: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var EndTime: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var OperationStatus: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var OperationError: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    val StackSpecific: _StackSpecific_e__Union get() = memberAt(56L)
+}
+
+class DEVICEDUMP_STRUCTURE_VERSION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 1)
+
+    var dwSignature: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwVersion: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class DEVICEDUMP_SUBSECTION_POINTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 1)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwOffset: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class DEVICE_COPY_OFFLOAD_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var MaximumTokenLifetime: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var DefaultTokenLifetime: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var MaximumTransferSize: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var OptimalTransferCount: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var MaximumDataDescriptors: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var MaximumTransferLengthPerDescriptor: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var OptimalTransferLengthPerDescriptor: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var OptimalTransferLengthGranularity: UShort
+        get() = memberAt<UShortVar>(44L).value
+        set(value) {
+            memberAt<UShortVar>(44L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(46L)
+}
+
+class DEVICE_DATA_SET_LBP_STATE_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var OutputVersion: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class DEVICE_DATA_SET_LB_PROVISIONING_STATE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Version: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SlabSizeInBytes: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var SlabOffsetDeltaInBytes: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var SlabAllocationBitMapBitCount: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var SlabAllocationBitMapLength: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    val SlabAllocationBitMap: CPointer<UIntVar> get() = arrayMemberAt(28L)
+}
+
+class DEVICE_DATA_SET_LB_PROVISIONING_STATE_V2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Version: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SlabSizeInBytes: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var SlabOffsetDeltaInBytes: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var SlabAllocationBitMapBitCount: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var SlabAllocationBitMapLength: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    val SlabAllocationBitMap: CPointer<UIntVar> get() = arrayMemberAt(32L)
+}
+
+class DEVICE_DATA_SET_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var StartingOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var LengthInBytes: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class DEVICE_DATA_SET_REPAIR_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    val ParityExtent: DEVICE_DATA_SET_RANGE get() = memberAt(0L)
+}
+
+class DEVICE_DATA_SET_REPAIR_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var NumberOfRepairCopies: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var SourceCopy: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val RepairCopies: CPointer<UIntVar> get() = arrayMemberAt(8L)
+}
+
+class DEVICE_DATA_SET_SCRUB_EX_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var BytesProcessed: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var BytesRepaired: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var BytesFailed: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    val ParityExtent: DEVICE_DATA_SET_RANGE get() = memberAt(24L)
+    var BytesScrubbed: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+}
+
+class DEVICE_DATA_SET_SCRUB_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var BytesProcessed: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var BytesRepaired: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var BytesFailed: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+}
+
+class DEVICE_DATA_SET_TOPOLOGY_ID_QUERY_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var TopologyRangeBytes: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    val TopologyId: CPointer<UByteVar> get() = arrayMemberAt(8L)
+}
+
+class DEVICE_DSM_CONVERSION_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val Source: GUID get() = memberAt(4L)
+}
+
+class DEVICE_DSM_DEFINITION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(28, 4)
+
+    var Action: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var SingleRange: UByte
+        get() = memberAt<UByteVar>(4L).value
+        set(value) {
+            memberAt<UByteVar>(4L).value = value
+        }
+    var ParameterBlockAlignment: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ParameterBlockLength: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var HasOutput: UByte
+        get() = memberAt<UByteVar>(16L).value
+        set(value) {
+            memberAt<UByteVar>(16L).value = value
+        }
+    var OutputBlockAlignment: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var OutputBlockLength: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class DEVICE_DSM_FREE_SPACE_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var FreeSpace: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class DEVICE_DSM_LOST_QUERY_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Alignment: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var NumberOfBits: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val BitMap: CPointer<UIntVar> get() = arrayMemberAt(20L)
+}
+
+class DEVICE_DSM_LOST_QUERY_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Granularity: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class DEVICE_DSM_NOTIFICATION_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(28, 4)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NumFileTypeIDs: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val FileTypeID: CPointer<GUID> get() = arrayMemberAt(12L)
+}
+
+class DEVICE_DSM_NVCACHE_CHANGE_PRIORITY_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var TargetPriority: UByte
+        get() = memberAt<UByteVar>(4L).value
+        set(value) {
+            memberAt<UByteVar>(4L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(5L)
+}
+
+class DEVICE_DSM_OFFLOAD_READ_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var TimeToLive: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Reserved: CPointer<UIntVar> get() = arrayMemberAt(8L)
+}
+
+class DEVICE_DSM_OFFLOAD_WRITE_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(528, 8)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var TokenOffset: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    val Token: STORAGE_OFFLOAD_TOKEN get() = memberAt(16L)
+}
+
+class DEVICE_DSM_PHYSICAL_ADDRESSES_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var TotalNumberOfRanges: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NumberOfRangesReturned: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val Ranges: CPointer<DEVICE_STORAGE_ADDRESS_RANGE> get() = arrayMemberAt(16L)
+}
+
+class DEVICE_DSM_QUERY_PREFER_LOCAL_REPAIR_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var PreferLocalRepair: UByte
+        get() = memberAt<UByteVar>(4L).value
+        set(value) {
+            memberAt<UByteVar>(4L).value = value
+        }
+}
+
+class DEVICE_DSM_RANGE_ERROR_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var TotalNumberOfRanges: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NumberOfRangesReturned: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val Ranges: CPointer<DEVICE_STORAGE_RANGE_ATTRIBUTES> get() = arrayMemberAt(16L)
+}
+
+class DEVICE_DSM_REPORT_ZONES_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var ZoneCount: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Attributes: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var Reserved0: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val ZoneDescriptors: CPointer<STORAGE_ZONE_DESCRIPTOR> get() = arrayMemberAt(16L)
+}
+
+class DEVICE_DSM_REPORT_ZONES_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var ReportOption: UByte
+        get() = memberAt<UByteVar>(4L).value
+        set(value) {
+            memberAt<UByteVar>(4L).value = value
+        }
+    var Partial: UByte
+        get() = memberAt<UByteVar>(5L).value
+        set(value) {
+            memberAt<UByteVar>(5L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(6L)
+}
+
+class DEVICE_DSM_TIERING_QUERY_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NumberOfTierIds: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val TierIds: CPointer<GUID> get() = arrayMemberAt(16L)
+}
+
+class DEVICE_DSM_TIERING_QUERY_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var Alignment: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var TotalNumberOfRegions: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var NumberOfRegionsReturned: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    val Regions: CPointer<STORAGE_TIER_REGION> get() = arrayMemberAt(32L)
+}
+
+class DEVICE_INTERNAL_STATUS_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(176, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var T10VendorId: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var DataSet1Length: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var DataSet2Length: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var DataSet3Length: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var DataSet4Length: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var StatusDataVersion: UByte
+        get() = memberAt<UByteVar>(32L).value
+        set(value) {
+            memberAt<UByteVar>(32L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(33L)
+    val ReasonIdentifier: CPointer<UByteVar> get() = arrayMemberAt(36L)
+    var StatusDataLength: UInt
+        get() = memberAt<UIntVar>(164L).value
+        set(value) {
+            memberAt<UIntVar>(164L).value = value
+        }
+    val StatusData: CPointer<UByteVar> get() = arrayMemberAt(168L)
+}
+
+typealias DEVICE_INTERNAL_STATUS_DATA_REQUEST_TYPE = Int
+
+const val DeviceInternalStatusDataRequestTypeUndefined: Int = 0
+
+const val DeviceCurrentInternalStatusDataHeader: Int = 1
+
+const val DeviceCurrentInternalStatusData: Int = 2
+
+const val DeviceSavedInternalStatusDataHeader: Int = 3
+
+const val DeviceSavedInternalStatusData: Int = 4
+
+typealias DEVICE_INTERNAL_STATUS_DATA_SET = Int
+
+const val DeviceStatusDataSetUndefined: Int = 0
+
+const val DeviceStatusDataSet1: Int = 1
+
+const val DeviceStatusDataSet2: Int = 2
+
+const val DeviceStatusDataSet3: Int = 3
+
+const val DeviceStatusDataSet4: Int = 4
+
+const val DeviceStatusDataSetMax: Int = 5
+
+class DEVICE_LB_PROVISIONING_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var _bitfield: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(9L)
+    var OptimalUnmapGranularity: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var UnmapGranularityAlignment: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var MaxUnmapLbaCount: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var MaxUnmapBlockDescriptorCount: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+}
+
+class DEVICE_LOCATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 4)
+
+        class _Anonymous1_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(8, 4)
+
+            var Channel: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+            var Device: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+        }
+
+        class _Anonymous2_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(8, 4)
+
+            var Target: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+            var Lun: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+        }
+
+        val Anonymous1: _Anonymous1_e__Struct get() = memberAt(0L)
+        val Anonymous2: _Anonymous2_e__Struct get() = memberAt(0L)
+    }
+
+    var Socket: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Slot: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Adapter: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Port: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(16L)
+}
+
+class DEVICE_MANAGE_DATA_SET_ATTRIBUTES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(28, 4)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Action: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ParameterBlockOffset: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ParameterBlockLength: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var DataSetRangesOffset: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var DataSetRangesLength: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class DEVICE_MANAGE_DATA_SET_ATTRIBUTES_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(36, 4)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Action: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var OperationStatus: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ExtendedError: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var TargetDetailedError: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var ReservedStatus: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var OutputBlockOffset: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var OutputBlockLength: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+}
+
+class DEVICE_MEDIA_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    class _DeviceSpecific_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(32, 8)
+
+        class _DiskInfo_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(32, 8)
+
+            var Cylinders: Long
+                get() = memberAt<LongVar>(0L).value
+                set(value) {
+                    memberAt<LongVar>(0L).value = value
+                }
+            var MediaType: Int
+                get() = memberAt<IntVar>(8L).value
+                set(value) {
+                    memberAt<IntVar>(8L).value = value
+                }
+            var TracksPerCylinder: UInt
+                get() = memberAt<UIntVar>(12L).value
+                set(value) {
+                    memberAt<UIntVar>(12L).value = value
+                }
+            var SectorsPerTrack: UInt
+                get() = memberAt<UIntVar>(16L).value
+                set(value) {
+                    memberAt<UIntVar>(16L).value = value
+                }
+            var BytesPerSector: UInt
+                get() = memberAt<UIntVar>(20L).value
+                set(value) {
+                    memberAt<UIntVar>(20L).value = value
+                }
+            var NumberMediaSides: UInt
+                get() = memberAt<UIntVar>(24L).value
+                set(value) {
+                    memberAt<UIntVar>(24L).value = value
+                }
+            var MediaCharacteristics: UInt
+                get() = memberAt<UIntVar>(28L).value
+                set(value) {
+                    memberAt<UIntVar>(28L).value = value
+                }
+        }
+
+        class _RemovableDiskInfo_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(32, 8)
+
+            var Cylinders: Long
+                get() = memberAt<LongVar>(0L).value
+                set(value) {
+                    memberAt<LongVar>(0L).value = value
+                }
+            var MediaType: Int
+                get() = memberAt<IntVar>(8L).value
+                set(value) {
+                    memberAt<IntVar>(8L).value = value
+                }
+            var TracksPerCylinder: UInt
+                get() = memberAt<UIntVar>(12L).value
+                set(value) {
+                    memberAt<UIntVar>(12L).value = value
+                }
+            var SectorsPerTrack: UInt
+                get() = memberAt<UIntVar>(16L).value
+                set(value) {
+                    memberAt<UIntVar>(16L).value = value
+                }
+            var BytesPerSector: UInt
+                get() = memberAt<UIntVar>(20L).value
+                set(value) {
+                    memberAt<UIntVar>(20L).value = value
+                }
+            var NumberMediaSides: UInt
+                get() = memberAt<UIntVar>(24L).value
+                set(value) {
+                    memberAt<UIntVar>(24L).value = value
+                }
+            var MediaCharacteristics: UInt
+                get() = memberAt<UIntVar>(28L).value
+                set(value) {
+                    memberAt<UIntVar>(28L).value = value
+                }
+        }
+
+        class _TapeInfo_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(20, 4)
+
+            class _BusSpecificData_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+                companion object : CStructVar.Type(2, 1)
+
+                class _ScsiInformation_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+                    companion object : CStructVar.Type(2, 1)
+
+                    var MediumType: UByte
+                        get() = memberAt<UByteVar>(0L).value
+                        set(value) {
+                            memberAt<UByteVar>(0L).value = value
+                        }
+                    var DensityCode: UByte
+                        get() = memberAt<UByteVar>(1L).value
+                        set(value) {
+                            memberAt<UByteVar>(1L).value = value
+                        }
+                }
+
+                val ScsiInformation: _ScsiInformation_e__Struct get() = memberAt(0L)
+            }
+
+            var MediaType: Int
+                get() = memberAt<IntVar>(0L).value
+                set(value) {
+                    memberAt<IntVar>(0L).value = value
+                }
+            var MediaCharacteristics: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+            var CurrentBlockSize: UInt
+                get() = memberAt<UIntVar>(8L).value
+                set(value) {
+                    memberAt<UIntVar>(8L).value = value
+                }
+            var BusType: Int
+                get() = memberAt<IntVar>(12L).value
+                set(value) {
+                    memberAt<IntVar>(12L).value = value
+                }
+            val BusSpecificData: _BusSpecificData_e__Union get() = memberAt(16L)
+        }
+
+        val DiskInfo: _DiskInfo_e__Struct get() = memberAt(0L)
+        val RemovableDiskInfo: _RemovableDiskInfo_e__Struct get() = memberAt(0L)
+        val TapeInfo: _TapeInfo_e__Struct get() = memberAt(0L)
+    }
+
+    val DeviceSpecific: _DeviceSpecific_e__Union get() = memberAt(0L)
+}
+
+class DEVICE_POWER_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DeviceAttentionSupported: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var AsynchronousNotificationSupported: UByte
+        get() = memberAt<UByteVar>(9L).value
+        set(value) {
+            memberAt<UByteVar>(9L).value = value
+        }
+    var IdlePowerManagementEnabled: UByte
+        get() = memberAt<UByteVar>(10L).value
+        set(value) {
+            memberAt<UByteVar>(10L).value = value
+        }
+    var D3ColdEnabled: UByte
+        get() = memberAt<UByteVar>(11L).value
+        set(value) {
+            memberAt<UByteVar>(11L).value = value
+        }
+    var D3ColdSupported: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    var NoVerifyDuringIdlePower: UByte
+        get() = memberAt<UByteVar>(13L).value
+        set(value) {
+            memberAt<UByteVar>(13L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(14L)
+    var IdleTimeoutInMS: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class DEVICE_SEEK_PENALTY_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var IncursSeekPenalty: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+}
+
+class DEVICE_STORAGE_ADDRESS_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var StartAddress: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var LengthInBytes: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class DEVICE_STORAGE_RANGE_ATTRIBUTES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(4, 4)
+
+            var _bitfield: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+        }
+
+        var AllFlags: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    }
+
+    var LengthInBytes: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class DEVICE_TRIM_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var TrimEnabled: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+}
+
+class DEVICE_WRITE_AGGREGATION_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var BenefitsFromWriteAggregation: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+}
+
+class DISK_CACHE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(6, 2)
+
+        class _ScalarPrefetch_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(6, 2)
+
+            var Minimum: UShort
+                get() = memberAt<UShortVar>(0L).value
+                set(value) {
+                    memberAt<UShortVar>(0L).value = value
+                }
+            var Maximum: UShort
+                get() = memberAt<UShortVar>(2L).value
+                set(value) {
+                    memberAt<UShortVar>(2L).value = value
+                }
+            var MaximumBlocks: UShort
+                get() = memberAt<UShortVar>(4L).value
+                set(value) {
+                    memberAt<UShortVar>(4L).value = value
+                }
+        }
+
+        class _BlockPrefetch_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(4, 2)
+
+            var Minimum: UShort
+                get() = memberAt<UShortVar>(0L).value
+                set(value) {
+                    memberAt<UShortVar>(0L).value = value
+                }
+            var Maximum: UShort
+                get() = memberAt<UShortVar>(2L).value
+                set(value) {
+                    memberAt<UShortVar>(2L).value = value
+                }
+        }
+
+        val ScalarPrefetch: _ScalarPrefetch_e__Struct get() = memberAt(0L)
+        val BlockPrefetch: _BlockPrefetch_e__Struct get() = memberAt(0L)
+    }
+
+    var ParametersSavable: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var ReadCacheEnabled: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    var WriteCacheEnabled: UByte
+        get() = memberAt<UByteVar>(2L).value
+        set(value) {
+            memberAt<UByteVar>(2L).value = value
+        }
+    var ReadRetentionPriority: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var WriteRetentionPriority: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var DisablePrefetchTransferLength: UShort
+        get() = memberAt<UShortVar>(12L).value
+        set(value) {
+            memberAt<UShortVar>(12L).value = value
+        }
+    var PrefetchScalar: UByte
+        get() = memberAt<UByteVar>(14L).value
+        set(value) {
+            memberAt<UByteVar>(14L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(16L)
+}
+
+typealias DISK_CACHE_RETENTION_PRIORITY = Int
+
+const val EqualPriority: Int = 0
+
+const val KeepPrefetchedData: Int = 1
+
+const val KeepReadData: Int = 2
+
+class DISK_CONTROLLER_NUMBER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var ControllerNumber: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DiskNumber: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class DISK_DETECTION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(48, 8)
+
+        class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(48, 8)
+
+            val Int13: DISK_INT13_INFO get() = memberAt(0L)
+            val ExInt13: DISK_EX_INT13_INFO get() = memberAt(16L)
+        }
+
+        val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    }
+
+    var SizeOfDetectInfo: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DetectionType: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+}
+
+class DISK_EXTENT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var DiskNumber: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var StartingOffset: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var ExtentLength: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+}
+
+class DISK_EX_INT13_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var ExBufferSize: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var ExFlags: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var ExCylinders: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ExHeads: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ExSectorsPerTrack: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ExSectorsPerDrive: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var ExSectorSize: UShort
+        get() = memberAt<UShortVar>(24L).value
+        set(value) {
+            memberAt<UShortVar>(24L).value = value
+        }
+    var ExReserved: UShort
+        get() = memberAt<UShortVar>(26L).value
+        set(value) {
+            memberAt<UShortVar>(26L).value = value
+        }
+}
+
+class DISK_GEOMETRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Cylinders: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var MediaType: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var TracksPerCylinder: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var SectorsPerTrack: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var BytesPerSector: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+}
+
+class DISK_GEOMETRY_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    val Geometry: DISK_GEOMETRY get() = memberAt(0L)
+    var DiskSize: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    val Data: CPointer<UByteVar> get() = arrayMemberAt(32L)
+}
+
+class DISK_GROW_PARTITION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var PartitionNumber: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var BytesToGrow: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+}
+
+class DISK_HISTOGRAM(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    var DiskSize: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var Start: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var End: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var Average: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var AverageRead: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var AverageWrite: Long
+        get() = memberAt<LongVar>(40L).value
+        set(value) {
+            memberAt<LongVar>(40L).value = value
+        }
+    var Granularity: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var ReadCount: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var WriteCount: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var Histogram: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+}
+
+class DISK_INT13_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var DriveSelect: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var MaxCylinders: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SectorsPerTrack: UShort
+        get() = memberAt<UShortVar>(8L).value
+        set(value) {
+            memberAt<UShortVar>(8L).value = value
+        }
+    var MaxHeads: UShort
+        get() = memberAt<UShortVar>(10L).value
+        set(value) {
+            memberAt<UShortVar>(10L).value = value
+        }
+    var NumberDrives: UShort
+        get() = memberAt<UShortVar>(12L).value
+        set(value) {
+            memberAt<UShortVar>(12L).value = value
+        }
+}
+
+class DISK_LOGGING(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Function: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var BufferAddress: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var BufferSize: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class DISK_PARTITION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 4)
+
+        class _Mbr_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(8, 4)
+
+            var Signature: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+            var CheckSum: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+        }
+
+        class _Gpt_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(16, 4)
+
+            val DiskId: GUID get() = memberAt(0L)
+        }
+
+        val Mbr: _Mbr_e__Struct get() = memberAt(0L)
+        val Gpt: _Gpt_e__Struct get() = memberAt(0L)
+    }
+
+    var SizeOfPartitionInfo: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var PartitionStyle: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+}
+
+class DISK_PERFORMANCE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var BytesRead: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var BytesWritten: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var ReadTime: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var WriteTime: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var IdleTime: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var ReadCount: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var WriteCount: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var QueueDepth: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var SplitCount: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var QueryTime: Long
+        get() = memberAt<LongVar>(56L).value
+        set(value) {
+            memberAt<LongVar>(56L).value = value
+        }
+    var StorageDeviceNumber: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    val StorageManagerName: CPointer<UShortVar> get() = arrayMemberAt(68L)
+}
+
+class DISK_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var ByteOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var StartTime: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var EndTime: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var VirtualAddress: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var NumberOfBytes: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var DeviceNumber: UByte
+        get() = memberAt<UByteVar>(36L).value
+        set(value) {
+            memberAt<UByteVar>(36L).value = value
+        }
+    var ReadRequest: UByte
+        get() = memberAt<UByteVar>(37L).value
+        set(value) {
+            memberAt<UByteVar>(37L).value = value
+        }
+}
+
+class DRIVERSTATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 1)
+
+    var bDriverError: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var bIDEError: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    val bReserved: CPointer<UByteVar> get() = arrayMemberAt(2L)
+    val dwReserved: CPointer<UIntVar> get() = arrayMemberAt(4L)
+}
+
+class DRIVE_LAYOUT_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var PartitionCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Signature: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val PartitionEntry: CPointer<PARTITION_INFORMATION> get() = arrayMemberAt(8L)
+}
+
+class DRIVE_LAYOUT_INFORMATION_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(192, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(40, 8)
+
+        val Mbr: DRIVE_LAYOUT_INFORMATION_MBR get() = memberAt(0L)
+        val Gpt: DRIVE_LAYOUT_INFORMATION_GPT get() = memberAt(0L)
+    }
+
+    var PartitionStyle: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var PartitionCount: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+    val PartitionEntry: CPointer<PARTITION_INFORMATION_EX> get() = arrayMemberAt(48L)
+}
+
+class DRIVE_LAYOUT_INFORMATION_GPT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    val DiskId: GUID get() = memberAt(0L)
+    var StartingUsableOffset: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var UsableLength: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var MaxPartitionCount: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+}
+
+class DRIVE_LAYOUT_INFORMATION_MBR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Signature: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var CheckSum: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class DUPLICATE_EXTENTS_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var FileHandle: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var SourceFileOffset: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var TargetFileOffset: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var ByteCount: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+}
+
+class DUPLICATE_EXTENTS_DATA32(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var FileHandle: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var SourceFileOffset: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var TargetFileOffset: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var ByteCount: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+}
+
+class DUPLICATE_EXTENTS_DATA_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var Size: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var FileHandle: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var SourceFileOffset: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var TargetFileOffset: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var ByteCount: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+}
+
+class DUPLICATE_EXTENTS_DATA_EX32(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var FileHandle: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SourceFileOffset: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var TargetFileOffset: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var ByteCount: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+}
+
+typealias DUPLICATE_EXTENTS_STATE = Int
+
+const val FileSnapStateInactive: Int = 0
+
+const val FileSnapStateSource: Int = 1
+
+const val FileSnapStateTarget: Int = 2
+
+typealias ELEMENT_TYPE = Int
+
+const val AllElements: Int = 0
+
+const val ChangerTransport: Int = 1
+
+const val ChangerSlot: Int = 2
+
+const val ChangerIEPort: Int = 3
+
+const val ChangerDrive: Int = 4
+
+const val ChangerDoor: Int = 5
+
+const val ChangerKeypad: Int = 6
+
+const val ChangerMaxElement: Int = 7
+
+class ENCRYPTED_DATA_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var StartingFileOffset: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var OutputBufferOffset: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var BytesWithinFileSize: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var BytesWithinValidDataLength: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var CompressionFormat: UShort
+        get() = memberAt<UShortVar>(20L).value
+        set(value) {
+            memberAt<UShortVar>(20L).value = value
+        }
+    var DataUnitShift: UByte
+        get() = memberAt<UByteVar>(22L).value
+        set(value) {
+            memberAt<UByteVar>(22L).value = value
+        }
+    var ChunkShift: UByte
+        get() = memberAt<UByteVar>(23L).value
+        set(value) {
+            memberAt<UByteVar>(23L).value = value
+        }
+    var ClusterShift: UByte
+        get() = memberAt<UByteVar>(24L).value
+        set(value) {
+            memberAt<UByteVar>(24L).value = value
+        }
+    var EncryptionFormat: UByte
+        get() = memberAt<UByteVar>(25L).value
+        set(value) {
+            memberAt<UByteVar>(25L).value = value
+        }
+    var NumberOfDataBlocks: UShort
+        get() = memberAt<UShortVar>(26L).value
+        set(value) {
+            memberAt<UShortVar>(26L).value = value
+        }
+    val DataBlockSize: CPointer<UIntVar> get() = arrayMemberAt(28L)
+}
+
+class ENCRYPTION_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var EncryptionOperation: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val Private: CPointer<UByteVar> get() = arrayMemberAt(4L)
+}
+
+class ENCRYPTION_KEY_CTRL_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var HeaderSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var StructureSize: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var KeyOffset: UShort
+        get() = memberAt<UShortVar>(8L).value
+        set(value) {
+            memberAt<UShortVar>(8L).value = value
+        }
+    var KeySize: UShort
+        get() = memberAt<UShortVar>(10L).value
+        set(value) {
+            memberAt<UShortVar>(10L).value = value
+        }
+    var DplLock: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var DplUserId: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var DplCredentialId: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+}
+
+class EXFAT_STATISTICS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(36, 4)
+
+    var CreateHits: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var SuccessfulCreates: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var FailedCreates: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NonCachedReads: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var NonCachedReadBytes: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var NonCachedWrites: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var NonCachedWriteBytes: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var NonCachedDiskReads: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var NonCachedDiskWrites: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+}
+
+class EXTENDED_ENCRYPTED_DATA_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var ExtendedCode: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Length: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class FAT_STATISTICS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(36, 4)
+
+    var CreateHits: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var SuccessfulCreates: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var FailedCreates: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NonCachedReads: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var NonCachedReadBytes: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var NonCachedWrites: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var NonCachedWriteBytes: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var NonCachedDiskReads: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var NonCachedDiskWrites: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+}
+
+class FILESYSTEM_STATISTICS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 4)
+
+    var FileSystemType: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Version: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var SizeOfCompleteStructure: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var UserFileReads: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var UserFileReadBytes: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var UserDiskReads: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var UserFileWrites: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var UserFileWriteBytes: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var UserDiskWrites: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var MetaDataReads: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var MetaDataReadBytes: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var MetaDataDiskReads: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var MetaDataWrites: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var MetaDataWriteBytes: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var MetaDataDiskWrites: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+}
+
+class FILESYSTEM_STATISTICS_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(104, 8)
+
+    var FileSystemType: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Version: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var SizeOfCompleteStructure: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var UserFileReads: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var UserFileReadBytes: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var UserDiskReads: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var UserFileWrites: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var UserFileWriteBytes: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var UserDiskWrites: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var MetaDataReads: ULong
+        get() = memberAt<ULongVar>(56L).value
+        set(value) {
+            memberAt<ULongVar>(56L).value = value
+        }
+    var MetaDataReadBytes: ULong
+        get() = memberAt<ULongVar>(64L).value
+        set(value) {
+            memberAt<ULongVar>(64L).value = value
+        }
+    var MetaDataDiskReads: ULong
+        get() = memberAt<ULongVar>(72L).value
+        set(value) {
+            memberAt<ULongVar>(72L).value = value
+        }
+    var MetaDataWrites: ULong
+        get() = memberAt<ULongVar>(80L).value
+        set(value) {
+            memberAt<ULongVar>(80L).value = value
+        }
+    var MetaDataWriteBytes: ULong
+        get() = memberAt<ULongVar>(88L).value
+        set(value) {
+            memberAt<ULongVar>(88L).value = value
+        }
+    var MetaDataDiskWrites: ULong
+        get() = memberAt<ULongVar>(96L).value
+        set(value) {
+            memberAt<ULongVar>(96L).value = value
+        }
+}
+
+typealias FILESYSTEM_STATISTICS_TYPE = UShort
+
+const val FILESYSTEM_STATISTICS_TYPE_EXFAT: UShort = 3u
+
+const val FILESYSTEM_STATISTICS_TYPE_FAT: UShort = 2u
+
+const val FILESYSTEM_STATISTICS_TYPE_NTFS: UShort = 1u
+
+class FILE_ALLOCATED_RANGE_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var FileOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var Length: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+}
+
+class FILE_DESIRED_STORAGE_CLASS_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Class: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class FILE_FS_PERSISTENT_VOLUME_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var VolumeFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var FlagMask: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Version: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class FILE_INITIATE_REPAIR_OUTPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Hint1: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var Hint2: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var Clsn: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var Status: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class FILE_LAYOUT_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NextFileOffset: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var FileAttributes: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var FileReferenceNumber: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var FirstNameOffset: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var FirstStreamOffset: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var ExtraInfoOffset: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var ExtraInfoLength: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+}
+
+class FILE_LAYOUT_INFO_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    class _BasicInformation_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(40, 8)
+
+        var CreationTime: Long
+            get() = memberAt<LongVar>(0L).value
+            set(value) {
+                memberAt<LongVar>(0L).value = value
+            }
+        var LastAccessTime: Long
+            get() = memberAt<LongVar>(8L).value
+            set(value) {
+                memberAt<LongVar>(8L).value = value
+            }
+        var LastWriteTime: Long
+            get() = memberAt<LongVar>(16L).value
+            set(value) {
+                memberAt<LongVar>(16L).value = value
+            }
+        var ChangeTime: Long
+            get() = memberAt<LongVar>(24L).value
+            set(value) {
+                memberAt<LongVar>(24L).value = value
+            }
+        var FileAttributes: UInt
+            get() = memberAt<UIntVar>(32L).value
+            set(value) {
+                memberAt<UIntVar>(32L).value = value
+            }
+    }
+
+    val BasicInformation: _BasicInformation_e__Struct get() = memberAt(0L)
+    var OwnerId: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var SecurityId: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var Usn: Long
+        get() = memberAt<LongVar>(48L).value
+        set(value) {
+            memberAt<LongVar>(48L).value = value
+        }
+    var StorageReserveId: Int
+        get() = memberAt<IntVar>(56L).value
+        set(value) {
+            memberAt<IntVar>(56L).value = value
+        }
+}
+
+class FILE_LAYOUT_NAME_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var NextNameOffset: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ParentFileReferenceNumber: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var FileNameLength: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    val FileName: CPointer<UShortVar> get() = arrayMemberAt(24L)
+}
+
+class FILE_LEVEL_TRIM(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Key: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NumRanges: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Ranges: CPointer<FILE_LEVEL_TRIM_RANGE> get() = arrayMemberAt(8L)
+}
+
+class FILE_LEVEL_TRIM_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var NumRangesProcessed: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class FILE_LEVEL_TRIM_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Offset: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var Length: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class FILE_MAKE_COMPATIBLE_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var CloseDisc: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class FILE_OBJECTID_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 1)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(48, 1)
+
+        class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(48, 1)
+
+            val BirthVolumeId: CPointer<UByteVar> get() = arrayMemberAt(0L)
+            val BirthObjectId: CPointer<UByteVar> get() = arrayMemberAt(16L)
+            val DomainId: CPointer<UByteVar> get() = arrayMemberAt(32L)
+        }
+
+        val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+        val ExtendedInfo: CPointer<UByteVar> get() = arrayMemberAt(0L)
+    }
+
+    val ObjectId: CPointer<UByteVar> get() = arrayMemberAt(0L)
+    val Anonymous: _Anonymous_e__Union get() = memberAt(16L)
+}
+
+class FILE_PREFETCH(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Type: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Count: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Prefetch: CPointer<ULongVar> get() = arrayMemberAt(8L)
+}
+
+class FILE_PREFETCH_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Type: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Count: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Context: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    val Prefetch: CPointer<ULongVar> get() = arrayMemberAt(16L)
+}
+
+class FILE_PROVIDER_EXTERNAL_INFO_V0(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Algorithm: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class FILE_PROVIDER_EXTERNAL_INFO_V1(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Algorithm: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class FILE_QUERY_ON_DISK_VOL_INFO_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(336, 8)
+
+    var DirectoryCount: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var FileCount: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var FsFormatMajVersion: UShort
+        get() = memberAt<UShortVar>(16L).value
+        set(value) {
+            memberAt<UShortVar>(16L).value = value
+        }
+    var FsFormatMinVersion: UShort
+        get() = memberAt<UShortVar>(18L).value
+        set(value) {
+            memberAt<UShortVar>(18L).value = value
+        }
+    val FsFormatName: CPointer<UShortVar> get() = arrayMemberAt(20L)
+    var FormatTime: Long
+        get() = memberAt<LongVar>(48L).value
+        set(value) {
+            memberAt<LongVar>(48L).value = value
+        }
+    var LastUpdateTime: Long
+        get() = memberAt<LongVar>(56L).value
+        set(value) {
+            memberAt<LongVar>(56L).value = value
+        }
+    val CopyrightInfo: CPointer<UShortVar> get() = arrayMemberAt(64L)
+    val AbstractInfo: CPointer<UShortVar> get() = arrayMemberAt(132L)
+    val FormattingImplementationInfo: CPointer<UShortVar> get() = arrayMemberAt(200L)
+    val LastModifyingImplementationInfo: CPointer<UShortVar> get() = arrayMemberAt(268L)
+}
+
+class FILE_QUERY_SPARING_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var SparingUnitBytes: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var SoftwareSparing: UByte
+        get() = memberAt<UByteVar>(4L).value
+        set(value) {
+            memberAt<UByteVar>(4L).value = value
+        }
+    var TotalSpareBlocks: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var FreeSpareBlocks: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class FILE_REFERENCE_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var StartingFileReferenceNumber: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var EndingFileReferenceNumber: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class FILE_REGION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var FileOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var Length: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var Usage: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+}
+
+class FILE_REGION_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var FileOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var Length: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var DesiredUsage: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class FILE_REGION_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var TotalRegionEntryCount: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var RegionEntryCount: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val Region: CPointer<FILE_REGION_INFO> get() = arrayMemberAt(16L)
+}
+
+class FILE_SET_DEFECT_MGMT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var Disable: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class FILE_SET_SPARSE_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var SetSparse: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class FILE_STORAGE_TIER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1064, 8)
+
+    val Id: GUID get() = memberAt(0L)
+    val Name: CPointer<UShortVar> get() = arrayMemberAt(16L)
+    val Description: CPointer<UShortVar> get() = arrayMemberAt(528L)
+    var Flags: ULong
+        get() = memberAt<ULongVar>(1040L).value
+        set(value) {
+            memberAt<ULongVar>(1040L).value = value
+        }
+    var ProvisionedCapacity: ULong
+        get() = memberAt<ULongVar>(1048L).value
+        set(value) {
+            memberAt<ULongVar>(1048L).value = value
+        }
+    var MediaType: Int
+        get() = memberAt<IntVar>(1056L).value
+        set(value) {
+            memberAt<IntVar>(1056L).value = value
+        }
+    var Class: Int
+        get() = memberAt<IntVar>(1060L).value
+        set(value) {
+            memberAt<IntVar>(1060L).value = value
+        }
+}
+
+typealias FILE_STORAGE_TIER_CLASS = Int
+
+const val FileStorageTierClassUnspecified: Int = 0
+
+const val FileStorageTierClassCapacity: Int = 1
+
+const val FileStorageTierClassPerformance: Int = 2
+
+const val FileStorageTierClassMax: Int = 3
+
+typealias FILE_STORAGE_TIER_FLAGS = UInt
+
+const val FILE_STORAGE_TIER_FLAG_NO_SEEK_PENALTY: UInt = 0x20000u
+
+typealias FILE_STORAGE_TIER_MEDIA_TYPE = Int
+
+const val FileStorageTierMediaTypeUnspecified: Int = 0
+
+const val FileStorageTierMediaTypeDisk: Int = 1
+
+const val FileStorageTierMediaTypeSsd: Int = 2
+
+const val FileStorageTierMediaTypeScm: Int = 4
+
+const val FileStorageTierMediaTypeMax: Int = 5
+
+class FILE_STORAGE_TIER_REGION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    val TierId: GUID get() = memberAt(0L)
+    var Offset: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var Length: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+}
+
+class FILE_SYSTEM_RECOGNITION_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(9, 1)
+
+    val FileSystem: CPointer<ByteVar> get() = arrayMemberAt(0L)
+}
+
+class FILE_TYPE_NOTIFICATION_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NumFileTypeIDs: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val FileTypeID: CPointer<GUID> get() = arrayMemberAt(8L)
+}
+
+class FILE_ZERO_DATA_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var FileOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var BeyondFinalZero: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+}
+
+class FILE_ZERO_DATA_INFORMATION_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var FileOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var BeyondFinalZero: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class FIND_BY_SID_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Restart: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val Sid: windows.win32.security.SID get() = memberAt(4L)
+}
+
+class FIND_BY_SID_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var NextEntryOffset: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var FileIndex: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var FileNameLength: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val FileName: CPointer<UShortVar> get() = arrayMemberAt(12L)
+}
+
+class FORMAT_EX_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(28, 4)
+
+    var MediaType: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var StartCylinderNumber: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var EndCylinderNumber: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var StartHeadNumber: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var EndHeadNumber: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var FormatGapLength: UShort
+        get() = memberAt<UShortVar>(20L).value
+        set(value) {
+            memberAt<UShortVar>(20L).value = value
+        }
+    var SectorsPerTrack: UShort
+        get() = memberAt<UShortVar>(22L).value
+        set(value) {
+            memberAt<UShortVar>(22L).value = value
+        }
+    val SectorNumber: CPointer<UShortVar> get() = arrayMemberAt(24L)
+}
+
+class FORMAT_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var MediaType: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var StartCylinderNumber: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var EndCylinderNumber: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var StartHeadNumber: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var EndHeadNumber: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class FSCTL_GET_INTEGRITY_INFORMATION_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var ChecksumAlgorithm: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ChecksumChunkSizeInBytes: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ClusterSizeInBytes: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class FSCTL_OFFLOAD_READ_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var TokenTimeToLive: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var FileOffset: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var CopyLength: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+}
+
+class FSCTL_OFFLOAD_READ_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(528, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var TransferLength: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    val Token: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+class FSCTL_OFFLOAD_WRITE_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(544, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var FileOffset: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var CopyLength: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var TransferOffset: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    val Token: CPointer<UByteVar> get() = arrayMemberAt(32L)
+}
+
+class FSCTL_OFFLOAD_WRITE_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var LengthWritten: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class FSCTL_QUERY_FAT_BPB_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(36, 1)
+
+    val First0x24BytesOfBootSector: CPointer<UByteVar> get() = arrayMemberAt(0L)
+}
+
+class FSCTL_QUERY_REGION_INFO_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NumberOfTierIds: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val TierIds: CPointer<GUID> get() = arrayMemberAt(16L)
+}
+
+class FSCTL_QUERY_REGION_INFO_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var Alignment: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var TotalNumberOfRegions: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var NumberOfRegionsReturned: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    val Regions: CPointer<FILE_STORAGE_TIER_REGION> get() = arrayMemberAt(32L)
+}
+
+class FSCTL_QUERY_STORAGE_CLASSES_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1088, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var TotalNumberOfTiers: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var NumberOfTiersReturned: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val Tiers: CPointer<FILE_STORAGE_TIER> get() = arrayMemberAt(24L)
+}
+
+class FSCTL_SET_INTEGRITY_INFORMATION_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var ChecksumAlgorithm: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class FSCTL_SET_INTEGRITY_INFORMATION_BUFFER_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var EnableIntegrity: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var KeepIntegrityStateUnchanged: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Version: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    val Reserved2: CPointer<UByteVar> get() = arrayMemberAt(9L)
+}
+
+typealias FS_BPIO_INFLAGS = Int
+
+const val FSBPIO_INFL_None: Int = 0
+
+const val FSBPIO_INFL_SKIP_STORAGE_STACK_QUERY: Int = 1
+
+class FS_BPIO_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 4)
+
+    var ActiveBypassIoCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var StorageDriverNameLen: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    val StorageDriverName: CPointer<UShortVar> get() = arrayMemberAt(6L)
+}
+
+class FS_BPIO_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Operation: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var InFlags: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var Reserved1: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var Reserved2: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+}
+
+typealias FS_BPIO_OPERATIONS = Int
+
+const val FS_BPIO_OP_ENABLE: Int = 1
+
+const val FS_BPIO_OP_DISABLE: Int = 2
+
+const val FS_BPIO_OP_QUERY: Int = 3
+
+const val FS_BPIO_OP_VOLUME_STACK_PAUSE: Int = 4
+
+const val FS_BPIO_OP_VOLUME_STACK_RESUME: Int = 5
+
+const val FS_BPIO_OP_STREAM_PAUSE: Int = 6
+
+const val FS_BPIO_OP_STREAM_RESUME: Int = 7
+
+const val FS_BPIO_OP_GET_INFO: Int = 8
+
+const val FS_BPIO_OP_MAX_OPERATION: Int = 9
+
+typealias FS_BPIO_OUTFLAGS = Int
+
+const val FSBPIO_OUTFL_None: Int = 0
+
+const val FSBPIO_OUTFL_VOLUME_STACK_BYPASS_PAUSED: Int = 1
+
+const val FSBPIO_OUTFL_STREAM_BYPASS_PAUSED: Int = 2
+
+const val FSBPIO_OUTFL_FILTER_ATTACH_BLOCKED: Int = 4
+
+const val FSBPIO_OUTFL_COMPATIBLE_STORAGE_DRIVER: Int = 8
+
+class FS_BPIO_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(352, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(328, 4)
+
+        val Enable: FS_BPIO_RESULTS get() = memberAt(0L)
+        val Query: FS_BPIO_RESULTS get() = memberAt(0L)
+        val VolumeStackResume: FS_BPIO_RESULTS get() = memberAt(0L)
+        val StreamResume: FS_BPIO_RESULTS get() = memberAt(0L)
+        val GetInfo: FS_BPIO_INFO get() = memberAt(0L)
+    }
+
+    var Operation: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var OutFlags: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var Reserved1: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var Reserved2: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(24L)
+}
+
+class FS_BPIO_RESULTS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(328, 4)
+
+    var OpStatus: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var FailingDriverNameLen: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    val FailingDriverName: CPointer<UShortVar> get() = arrayMemberAt(6L)
+    var FailureReasonLen: UShort
+        get() = memberAt<UShortVar>(70L).value
+        set(value) {
+            memberAt<UShortVar>(70L).value = value
+        }
+    val FailureReason: CPointer<UShortVar> get() = arrayMemberAt(72L)
+}
+
+class GETVERSIONINPARAMS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 1)
+
+    var bVersion: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var bRevision: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    var bReserved: UByte
+        get() = memberAt<UByteVar>(2L).value
+        set(value) {
+            memberAt<UByteVar>(2L).value = value
+        }
+    var bIDEDeviceMap: UByte
+        get() = memberAt<UByteVar>(3L).value
+        set(value) {
+            memberAt<UByteVar>(3L).value = value
+        }
+    var fCapabilities: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val dwReserved: CPointer<UIntVar> get() = arrayMemberAt(8L)
+}
+
+class GET_CHANGER_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(60, 4)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NumberTransportElements: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var NumberStorageElements: UShort
+        get() = memberAt<UShortVar>(6L).value
+        set(value) {
+            memberAt<UShortVar>(6L).value = value
+        }
+    var NumberCleanerSlots: UShort
+        get() = memberAt<UShortVar>(8L).value
+        set(value) {
+            memberAt<UShortVar>(8L).value = value
+        }
+    var NumberIEElements: UShort
+        get() = memberAt<UShortVar>(10L).value
+        set(value) {
+            memberAt<UShortVar>(10L).value = value
+        }
+    var NumberDataTransferElements: UShort
+        get() = memberAt<UShortVar>(12L).value
+        set(value) {
+            memberAt<UShortVar>(12L).value = value
+        }
+    var NumberOfDoors: UShort
+        get() = memberAt<UShortVar>(14L).value
+        set(value) {
+            memberAt<UShortVar>(14L).value = value
+        }
+    var FirstSlotNumber: UShort
+        get() = memberAt<UShortVar>(16L).value
+        set(value) {
+            memberAt<UShortVar>(16L).value = value
+        }
+    var FirstDriveNumber: UShort
+        get() = memberAt<UShortVar>(18L).value
+        set(value) {
+            memberAt<UShortVar>(18L).value = value
+        }
+    var FirstTransportNumber: UShort
+        get() = memberAt<UShortVar>(20L).value
+        set(value) {
+            memberAt<UShortVar>(20L).value = value
+        }
+    var FirstIEPortNumber: UShort
+        get() = memberAt<UShortVar>(22L).value
+        set(value) {
+            memberAt<UShortVar>(22L).value = value
+        }
+    var FirstCleanerSlotAddress: UShort
+        get() = memberAt<UShortVar>(24L).value
+        set(value) {
+            memberAt<UShortVar>(24L).value = value
+        }
+    var MagazineSize: UShort
+        get() = memberAt<UShortVar>(26L).value
+        set(value) {
+            memberAt<UShortVar>(26L).value = value
+        }
+    var DriveCleanTimeout: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var Features0: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var Features1: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var MoveFromTransport: UByte
+        get() = memberAt<UByteVar>(40L).value
+        set(value) {
+            memberAt<UByteVar>(40L).value = value
+        }
+    var MoveFromSlot: UByte
+        get() = memberAt<UByteVar>(41L).value
+        set(value) {
+            memberAt<UByteVar>(41L).value = value
+        }
+    var MoveFromIePort: UByte
+        get() = memberAt<UByteVar>(42L).value
+        set(value) {
+            memberAt<UByteVar>(42L).value = value
+        }
+    var MoveFromDrive: UByte
+        get() = memberAt<UByteVar>(43L).value
+        set(value) {
+            memberAt<UByteVar>(43L).value = value
+        }
+    var ExchangeFromTransport: UByte
+        get() = memberAt<UByteVar>(44L).value
+        set(value) {
+            memberAt<UByteVar>(44L).value = value
+        }
+    var ExchangeFromSlot: UByte
+        get() = memberAt<UByteVar>(45L).value
+        set(value) {
+            memberAt<UByteVar>(45L).value = value
+        }
+    var ExchangeFromIePort: UByte
+        get() = memberAt<UByteVar>(46L).value
+        set(value) {
+            memberAt<UByteVar>(46L).value = value
+        }
+    var ExchangeFromDrive: UByte
+        get() = memberAt<UByteVar>(47L).value
+        set(value) {
+            memberAt<UByteVar>(47L).value = value
+        }
+    var LockUnlockCapabilities: UByte
+        get() = memberAt<UByteVar>(48L).value
+        set(value) {
+            memberAt<UByteVar>(48L).value = value
+        }
+    var PositionCapabilities: UByte
+        get() = memberAt<UByteVar>(49L).value
+        set(value) {
+            memberAt<UByteVar>(49L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(50L)
+    val Reserved2: CPointer<UIntVar> get() = arrayMemberAt(52L)
+}
+
+typealias GET_CHANGER_PARAMETERS_FEATURES1 = UInt
+
+const val CHANGER_CLEANER_AUTODISMOUNT: UInt = 0x80000004u
+
+const val CHANGER_CLEANER_OPS_NOT_SUPPORTED: UInt = 0x80000040u
+
+const val CHANGER_IEPORT_USER_CONTROL_CLOSE: UInt = 0x80000100u
+
+const val CHANGER_IEPORT_USER_CONTROL_OPEN: UInt = 0x80000080u
+
+const val CHANGER_MOVE_EXTENDS_IEPORT: UInt = 0x80000200u
+
+const val CHANGER_MOVE_RETRACTS_IEPORT: UInt = 0x80000400u
+
+const val CHANGER_PREDISMOUNT_ALIGN_TO_DRIVE: UInt = 0x80000002u
+
+const val CHANGER_PREDISMOUNT_ALIGN_TO_SLOT: UInt = 0x80000001u
+
+const val CHANGER_RTN_MEDIA_TO_ORIGINAL_ADDR: UInt = 0x80000020u
+
+const val CHANGER_SLOTS_USE_TRAYS: UInt = 0x80000010u
+
+const val CHANGER_TRUE_EXCHANGE_CAPABLE: UInt = 0x80000008u
+
+class GET_DEVICE_INTERNAL_STATUS_DATA_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var RequestDataType: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var RequestDataSet: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+}
+
+class GET_DISK_ATTRIBUTES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Reserved1: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Attributes: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class GET_FILTER_FILE_IDENTIFIER_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 2)
+
+    var AltitudeLength: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    val Altitude: CPointer<UShortVar> get() = arrayMemberAt(2L)
+}
+
+class GET_FILTER_FILE_IDENTIFIER_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 2)
+
+    var FilterFileIdentifierLength: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    val FilterFileIdentifier: CPointer<UByteVar> get() = arrayMemberAt(2L)
+}
+
+class GET_LENGTH_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var Length: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+}
+
+class GET_MEDIA_TYPES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var DeviceType: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var MediaInfoCount: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val MediaInfo: CPointer<DEVICE_MEDIA_INFO> get() = arrayMemberAt(8L)
+}
+
+typealias GPT_ATTRIBUTES = ULong
+
+const val GPT_ATTRIBUTE_PLATFORM_REQUIRED: ULong = 0x1uL
+
+const val GPT_BASIC_DATA_ATTRIBUTE_NO_DRIVE_LETTER: ULong = 0x8000000000000000uL
+
+const val GPT_BASIC_DATA_ATTRIBUTE_HIDDEN: ULong = 0x4000000000000000uL
+
+const val GPT_BASIC_DATA_ATTRIBUTE_SHADOW_COPY: ULong = 0x2000000000000000uL
+
+const val GPT_BASIC_DATA_ATTRIBUTE_READ_ONLY: ULong = 0x1000000000000000uL
+
+class GP_LOG_PAGE_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 1)
+
+    var LogAddress: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var LogSectors: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+}
+
+class HISTOGRAM_BUCKET(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Reads: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Writes: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class IDEREGS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 1)
+
+    var bFeaturesReg: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var bSectorCountReg: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    var bSectorNumberReg: UByte
+        get() = memberAt<UByteVar>(2L).value
+        set(value) {
+            memberAt<UByteVar>(2L).value = value
+        }
+    var bCylLowReg: UByte
+        get() = memberAt<UByteVar>(3L).value
+        set(value) {
+            memberAt<UByteVar>(3L).value = value
+        }
+    var bCylHighReg: UByte
+        get() = memberAt<UByteVar>(4L).value
+        set(value) {
+            memberAt<UByteVar>(4L).value = value
+        }
+    var bDriveHeadReg: UByte
+        get() = memberAt<UByteVar>(5L).value
+        set(value) {
+            memberAt<UByteVar>(5L).value = value
+        }
+    var bCommandReg: UByte
+        get() = memberAt<UByteVar>(6L).value
+        set(value) {
+            memberAt<UByteVar>(6L).value = value
+        }
+    var bReserved: UByte
+        get() = memberAt<UByteVar>(7L).value
+        set(value) {
+            memberAt<UByteVar>(7L).value = value
+        }
+}
+
+class IO_IRP_EXT_TRACK_OFFSET_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Validation: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Flags: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var TrackedOffsetCallback: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+typealias LMR_QUERY_INFO_CLASS = Int
+
+const val LMRQuerySessionInfo: Int = 1
+
+class LMR_QUERY_INFO_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Operation: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+}
+
+class LMR_QUERY_SESSION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var SessionId: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class LOOKUP_STREAM_FROM_CLUSTER_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var OffsetToNext: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Reserved: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var Cluster: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    val FileName: CPointer<UShortVar> get() = arrayMemberAt(24L)
+}
+
+class LOOKUP_STREAM_FROM_CLUSTER_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NumberOfClusters: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Cluster: CPointer<LongVar> get() = arrayMemberAt(8L)
+}
+
+class LOOKUP_STREAM_FROM_CLUSTER_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Offset: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NumberOfMatches: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var BufferSizeRequired: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class MARK_HANDLE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var UsnSourceInfo: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var CopyNumber: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Union get() = memberAt(0L)
+    var VolumeHandle: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var HandleInfo: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class MARK_HANDLE_INFO32(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var UsnSourceInfo: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var CopyNumber: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Union get() = memberAt(0L)
+    var VolumeHandle: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var HandleInfo: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+typealias MEDIA_TYPE = Int
+
+const val Unknown: Int = 0
+
+const val F5_1Pt2_512: Int = 1
+
+const val F3_1Pt44_512: Int = 2
+
+const val F3_2Pt88_512: Int = 3
+
+const val F3_20Pt8_512: Int = 4
+
+const val F3_720_512: Int = 5
+
+const val F5_360_512: Int = 6
+
+const val F5_320_512: Int = 7
+
+const val F5_320_1024: Int = 8
+
+const val F5_180_512: Int = 9
+
+const val F5_160_512: Int = 10
+
+const val RemovableMedia: Int = 11
+
+const val FixedMedia: Int = 12
+
+const val F3_120M_512: Int = 13
+
+const val F3_640_512: Int = 14
+
+const val F5_640_512: Int = 15
+
+const val F5_720_512: Int = 16
+
+const val F3_1Pt2_512: Int = 17
+
+const val F3_1Pt23_1024: Int = 18
+
+const val F5_1Pt23_1024: Int = 19
+
+const val F3_128Mb_512: Int = 20
+
+const val F3_230Mb_512: Int = 21
+
+const val F8_256_128: Int = 22
+
+const val F3_200Mb_512: Int = 23
+
+const val F3_240M_512: Int = 24
+
+const val F3_32M_512: Int = 25
+
+class MFT_ENUM_DATA_V0(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var StartFileReferenceNumber: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var LowUsn: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var HighUsn: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+}
+
+class MFT_ENUM_DATA_V1(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var StartFileReferenceNumber: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var LowUsn: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var HighUsn: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var MinMajorVersion: UShort
+        get() = memberAt<UShortVar>(24L).value
+        set(value) {
+            memberAt<UShortVar>(24L).value = value
+        }
+    var MaxMajorVersion: UShort
+        get() = memberAt<UShortVar>(26L).value
+        set(value) {
+            memberAt<UShortVar>(26L).value = value
+        }
+}
+
+class MOVE_FILE_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var FileHandle: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var StartingVcn: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var StartingLcn: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var ClusterCount: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class MOVE_FILE_DATA32(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var FileHandle: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var StartingVcn: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var StartingLcn: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var ClusterCount: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class MOVE_FILE_RECORD_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var FileHandle: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var SourceFileRecord: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var TargetFileRecord: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+}
+
+class NTFS_EXTENDED_VOLUME_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var ByteCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var MajorVersion: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var MinorVersion: UShort
+        get() = memberAt<UShortVar>(6L).value
+        set(value) {
+            memberAt<UShortVar>(6L).value = value
+        }
+    var BytesPerPhysicalSector: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var LfsMajorVersion: UShort
+        get() = memberAt<UShortVar>(12L).value
+        set(value) {
+            memberAt<UShortVar>(12L).value = value
+        }
+    var LfsMinorVersion: UShort
+        get() = memberAt<UShortVar>(14L).value
+        set(value) {
+            memberAt<UShortVar>(14L).value = value
+        }
+    var MaxDeviceTrimExtentCount: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var MaxDeviceTrimByteCount: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var MaxVolumeTrimExtentCount: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var MaxVolumeTrimByteCount: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+}
+
+class NTFS_FILE_RECORD_INPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var FileReferenceNumber: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+}
+
+class NTFS_FILE_RECORD_OUTPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var FileReferenceNumber: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var FileRecordLength: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val FileRecordBuffer: CPointer<UByteVar> get() = arrayMemberAt(12L)
+}
+
+class NTFS_STATISTICS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(216, 4)
+
+    class _MftWritesUserLevel_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 2)
+
+        var Write: UShort
+            get() = memberAt<UShortVar>(0L).value
+            set(value) {
+                memberAt<UShortVar>(0L).value = value
+            }
+        var Create: UShort
+            get() = memberAt<UShortVar>(2L).value
+            set(value) {
+                memberAt<UShortVar>(2L).value = value
+            }
+        var SetInfo: UShort
+            get() = memberAt<UShortVar>(4L).value
+            set(value) {
+                memberAt<UShortVar>(4L).value = value
+            }
+        var Flush: UShort
+            get() = memberAt<UShortVar>(6L).value
+            set(value) {
+                memberAt<UShortVar>(6L).value = value
+            }
+    }
+
+    class _Mft2WritesUserLevel_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 2)
+
+        var Write: UShort
+            get() = memberAt<UShortVar>(0L).value
+            set(value) {
+                memberAt<UShortVar>(0L).value = value
+            }
+        var Create: UShort
+            get() = memberAt<UShortVar>(2L).value
+            set(value) {
+                memberAt<UShortVar>(2L).value = value
+            }
+        var SetInfo: UShort
+            get() = memberAt<UShortVar>(4L).value
+            set(value) {
+                memberAt<UShortVar>(4L).value = value
+            }
+        var Flush: UShort
+            get() = memberAt<UShortVar>(6L).value
+            set(value) {
+                memberAt<UShortVar>(6L).value = value
+            }
+    }
+
+    class _BitmapWritesUserLevel_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(6, 2)
+
+        var Write: UShort
+            get() = memberAt<UShortVar>(0L).value
+            set(value) {
+                memberAt<UShortVar>(0L).value = value
+            }
+        var Create: UShort
+            get() = memberAt<UShortVar>(2L).value
+            set(value) {
+                memberAt<UShortVar>(2L).value = value
+            }
+        var SetInfo: UShort
+            get() = memberAt<UShortVar>(4L).value
+            set(value) {
+                memberAt<UShortVar>(4L).value = value
+            }
+    }
+
+    class _MftBitmapWritesUserLevel_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 2)
+
+        var Write: UShort
+            get() = memberAt<UShortVar>(0L).value
+            set(value) {
+                memberAt<UShortVar>(0L).value = value
+            }
+        var Create: UShort
+            get() = memberAt<UShortVar>(2L).value
+            set(value) {
+                memberAt<UShortVar>(2L).value = value
+            }
+        var SetInfo: UShort
+            get() = memberAt<UShortVar>(4L).value
+            set(value) {
+                memberAt<UShortVar>(4L).value = value
+            }
+        var Flush: UShort
+            get() = memberAt<UShortVar>(6L).value
+            set(value) {
+                memberAt<UShortVar>(6L).value = value
+            }
+    }
+
+    class _Allocate_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(40, 4)
+
+        var Calls: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var Clusters: UInt
+            get() = memberAt<UIntVar>(4L).value
+            set(value) {
+                memberAt<UIntVar>(4L).value = value
+            }
+        var Hints: UInt
+            get() = memberAt<UIntVar>(8L).value
+            set(value) {
+                memberAt<UIntVar>(8L).value = value
+            }
+        var RunsReturned: UInt
+            get() = memberAt<UIntVar>(12L).value
+            set(value) {
+                memberAt<UIntVar>(12L).value = value
+            }
+        var HintsHonored: UInt
+            get() = memberAt<UIntVar>(16L).value
+            set(value) {
+                memberAt<UIntVar>(16L).value = value
+            }
+        var HintsClusters: UInt
+            get() = memberAt<UIntVar>(20L).value
+            set(value) {
+                memberAt<UIntVar>(20L).value = value
+            }
+        var Cache: UInt
+            get() = memberAt<UIntVar>(24L).value
+            set(value) {
+                memberAt<UIntVar>(24L).value = value
+            }
+        var CacheClusters: UInt
+            get() = memberAt<UIntVar>(28L).value
+            set(value) {
+                memberAt<UIntVar>(28L).value = value
+            }
+        var CacheMiss: UInt
+            get() = memberAt<UIntVar>(32L).value
+            set(value) {
+                memberAt<UIntVar>(32L).value = value
+            }
+        var CacheMissClusters: UInt
+            get() = memberAt<UIntVar>(36L).value
+            set(value) {
+                memberAt<UIntVar>(36L).value = value
+            }
+    }
+
+    var LogFileFullExceptions: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var OtherExceptions: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var MftReads: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var MftReadBytes: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var MftWrites: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var MftWriteBytes: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    val MftWritesUserLevel: _MftWritesUserLevel_e__Struct get() = memberAt(24L)
+    var MftWritesFlushForLogFileFull: UShort
+        get() = memberAt<UShortVar>(32L).value
+        set(value) {
+            memberAt<UShortVar>(32L).value = value
+        }
+    var MftWritesLazyWriter: UShort
+        get() = memberAt<UShortVar>(34L).value
+        set(value) {
+            memberAt<UShortVar>(34L).value = value
+        }
+    var MftWritesUserRequest: UShort
+        get() = memberAt<UShortVar>(36L).value
+        set(value) {
+            memberAt<UShortVar>(36L).value = value
+        }
+    var Mft2Writes: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var Mft2WriteBytes: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    val Mft2WritesUserLevel: _Mft2WritesUserLevel_e__Struct get() = memberAt(48L)
+    var Mft2WritesFlushForLogFileFull: UShort
+        get() = memberAt<UShortVar>(56L).value
+        set(value) {
+            memberAt<UShortVar>(56L).value = value
+        }
+    var Mft2WritesLazyWriter: UShort
+        get() = memberAt<UShortVar>(58L).value
+        set(value) {
+            memberAt<UShortVar>(58L).value = value
+        }
+    var Mft2WritesUserRequest: UShort
+        get() = memberAt<UShortVar>(60L).value
+        set(value) {
+            memberAt<UShortVar>(60L).value = value
+        }
+    var RootIndexReads: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var RootIndexReadBytes: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var RootIndexWrites: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var RootIndexWriteBytes: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var BitmapReads: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var BitmapReadBytes: UInt
+        get() = memberAt<UIntVar>(84L).value
+        set(value) {
+            memberAt<UIntVar>(84L).value = value
+        }
+    var BitmapWrites: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var BitmapWriteBytes: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    var BitmapWritesFlushForLogFileFull: UShort
+        get() = memberAt<UShortVar>(96L).value
+        set(value) {
+            memberAt<UShortVar>(96L).value = value
+        }
+    var BitmapWritesLazyWriter: UShort
+        get() = memberAt<UShortVar>(98L).value
+        set(value) {
+            memberAt<UShortVar>(98L).value = value
+        }
+    var BitmapWritesUserRequest: UShort
+        get() = memberAt<UShortVar>(100L).value
+        set(value) {
+            memberAt<UShortVar>(100L).value = value
+        }
+    val BitmapWritesUserLevel: _BitmapWritesUserLevel_e__Struct get() = memberAt(102L)
+    var MftBitmapReads: UInt
+        get() = memberAt<UIntVar>(108L).value
+        set(value) {
+            memberAt<UIntVar>(108L).value = value
+        }
+    var MftBitmapReadBytes: UInt
+        get() = memberAt<UIntVar>(112L).value
+        set(value) {
+            memberAt<UIntVar>(112L).value = value
+        }
+    var MftBitmapWrites: UInt
+        get() = memberAt<UIntVar>(116L).value
+        set(value) {
+            memberAt<UIntVar>(116L).value = value
+        }
+    var MftBitmapWriteBytes: UInt
+        get() = memberAt<UIntVar>(120L).value
+        set(value) {
+            memberAt<UIntVar>(120L).value = value
+        }
+    var MftBitmapWritesFlushForLogFileFull: UShort
+        get() = memberAt<UShortVar>(124L).value
+        set(value) {
+            memberAt<UShortVar>(124L).value = value
+        }
+    var MftBitmapWritesLazyWriter: UShort
+        get() = memberAt<UShortVar>(126L).value
+        set(value) {
+            memberAt<UShortVar>(126L).value = value
+        }
+    var MftBitmapWritesUserRequest: UShort
+        get() = memberAt<UShortVar>(128L).value
+        set(value) {
+            memberAt<UShortVar>(128L).value = value
+        }
+    val MftBitmapWritesUserLevel: _MftBitmapWritesUserLevel_e__Struct get() = memberAt(130L)
+    var UserIndexReads: UInt
+        get() = memberAt<UIntVar>(140L).value
+        set(value) {
+            memberAt<UIntVar>(140L).value = value
+        }
+    var UserIndexReadBytes: UInt
+        get() = memberAt<UIntVar>(144L).value
+        set(value) {
+            memberAt<UIntVar>(144L).value = value
+        }
+    var UserIndexWrites: UInt
+        get() = memberAt<UIntVar>(148L).value
+        set(value) {
+            memberAt<UIntVar>(148L).value = value
+        }
+    var UserIndexWriteBytes: UInt
+        get() = memberAt<UIntVar>(152L).value
+        set(value) {
+            memberAt<UIntVar>(152L).value = value
+        }
+    var LogFileReads: UInt
+        get() = memberAt<UIntVar>(156L).value
+        set(value) {
+            memberAt<UIntVar>(156L).value = value
+        }
+    var LogFileReadBytes: UInt
+        get() = memberAt<UIntVar>(160L).value
+        set(value) {
+            memberAt<UIntVar>(160L).value = value
+        }
+    var LogFileWrites: UInt
+        get() = memberAt<UIntVar>(164L).value
+        set(value) {
+            memberAt<UIntVar>(164L).value = value
+        }
+    var LogFileWriteBytes: UInt
+        get() = memberAt<UIntVar>(168L).value
+        set(value) {
+            memberAt<UIntVar>(168L).value = value
+        }
+    val Allocate: _Allocate_e__Struct get() = memberAt(172L)
+    var DiskResourcesExhausted: UInt
+        get() = memberAt<UIntVar>(212L).value
+        set(value) {
+            memberAt<UIntVar>(212L).value = value
+        }
+}
+
+class NTFS_STATISTICS_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(496, 8)
+
+    class _MftWritesUserLevel_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 4)
+
+        var Write: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var Create: UInt
+            get() = memberAt<UIntVar>(4L).value
+            set(value) {
+                memberAt<UIntVar>(4L).value = value
+            }
+        var SetInfo: UInt
+            get() = memberAt<UIntVar>(8L).value
+            set(value) {
+                memberAt<UIntVar>(8L).value = value
+            }
+        var Flush: UInt
+            get() = memberAt<UIntVar>(12L).value
+            set(value) {
+                memberAt<UIntVar>(12L).value = value
+            }
+    }
+
+    class _Mft2WritesUserLevel_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 4)
+
+        var Write: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var Create: UInt
+            get() = memberAt<UIntVar>(4L).value
+            set(value) {
+                memberAt<UIntVar>(4L).value = value
+            }
+        var SetInfo: UInt
+            get() = memberAt<UIntVar>(8L).value
+            set(value) {
+                memberAt<UIntVar>(8L).value = value
+            }
+        var Flush: UInt
+            get() = memberAt<UIntVar>(12L).value
+            set(value) {
+                memberAt<UIntVar>(12L).value = value
+            }
+    }
+
+    class _BitmapWritesUserLevel_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 4)
+
+        var Write: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var Create: UInt
+            get() = memberAt<UIntVar>(4L).value
+            set(value) {
+                memberAt<UIntVar>(4L).value = value
+            }
+        var SetInfo: UInt
+            get() = memberAt<UIntVar>(8L).value
+            set(value) {
+                memberAt<UIntVar>(8L).value = value
+            }
+        var Flush: UInt
+            get() = memberAt<UIntVar>(12L).value
+            set(value) {
+                memberAt<UIntVar>(12L).value = value
+            }
+    }
+
+    class _MftBitmapWritesUserLevel_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 4)
+
+        var Write: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var Create: UInt
+            get() = memberAt<UIntVar>(4L).value
+            set(value) {
+                memberAt<UIntVar>(4L).value = value
+            }
+        var SetInfo: UInt
+            get() = memberAt<UIntVar>(8L).value
+            set(value) {
+                memberAt<UIntVar>(8L).value = value
+            }
+        var Flush: UInt
+            get() = memberAt<UIntVar>(12L).value
+            set(value) {
+                memberAt<UIntVar>(12L).value = value
+            }
+    }
+
+    class _Allocate_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(56, 8)
+
+        var Calls: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var RunsReturned: UInt
+            get() = memberAt<UIntVar>(4L).value
+            set(value) {
+                memberAt<UIntVar>(4L).value = value
+            }
+        var Hints: UInt
+            get() = memberAt<UIntVar>(8L).value
+            set(value) {
+                memberAt<UIntVar>(8L).value = value
+            }
+        var HintsHonored: UInt
+            get() = memberAt<UIntVar>(12L).value
+            set(value) {
+                memberAt<UIntVar>(12L).value = value
+            }
+        var Cache: UInt
+            get() = memberAt<UIntVar>(16L).value
+            set(value) {
+                memberAt<UIntVar>(16L).value = value
+            }
+        var CacheMiss: UInt
+            get() = memberAt<UIntVar>(20L).value
+            set(value) {
+                memberAt<UIntVar>(20L).value = value
+            }
+        var Clusters: ULong
+            get() = memberAt<ULongVar>(24L).value
+            set(value) {
+                memberAt<ULongVar>(24L).value = value
+            }
+        var HintsClusters: ULong
+            get() = memberAt<ULongVar>(32L).value
+            set(value) {
+                memberAt<ULongVar>(32L).value = value
+            }
+        var CacheClusters: ULong
+            get() = memberAt<ULongVar>(40L).value
+            set(value) {
+                memberAt<ULongVar>(40L).value = value
+            }
+        var CacheMissClusters: ULong
+            get() = memberAt<ULongVar>(48L).value
+            set(value) {
+                memberAt<ULongVar>(48L).value = value
+            }
+    }
+
+    var LogFileFullExceptions: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var OtherExceptions: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var MftReads: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var MftReadBytes: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var MftWrites: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var MftWriteBytes: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    val MftWritesUserLevel: _MftWritesUserLevel_e__Struct get() = memberAt(40L)
+    var MftWritesFlushForLogFileFull: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var MftWritesLazyWriter: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var MftWritesUserRequest: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var Mft2Writes: ULong
+        get() = memberAt<ULongVar>(72L).value
+        set(value) {
+            memberAt<ULongVar>(72L).value = value
+        }
+    var Mft2WriteBytes: ULong
+        get() = memberAt<ULongVar>(80L).value
+        set(value) {
+            memberAt<ULongVar>(80L).value = value
+        }
+    val Mft2WritesUserLevel: _Mft2WritesUserLevel_e__Struct get() = memberAt(88L)
+    var Mft2WritesFlushForLogFileFull: UInt
+        get() = memberAt<UIntVar>(104L).value
+        set(value) {
+            memberAt<UIntVar>(104L).value = value
+        }
+    var Mft2WritesLazyWriter: UInt
+        get() = memberAt<UIntVar>(108L).value
+        set(value) {
+            memberAt<UIntVar>(108L).value = value
+        }
+    var Mft2WritesUserRequest: UInt
+        get() = memberAt<UIntVar>(112L).value
+        set(value) {
+            memberAt<UIntVar>(112L).value = value
+        }
+    var RootIndexReads: ULong
+        get() = memberAt<ULongVar>(120L).value
+        set(value) {
+            memberAt<ULongVar>(120L).value = value
+        }
+    var RootIndexReadBytes: ULong
+        get() = memberAt<ULongVar>(128L).value
+        set(value) {
+            memberAt<ULongVar>(128L).value = value
+        }
+    var RootIndexWrites: ULong
+        get() = memberAt<ULongVar>(136L).value
+        set(value) {
+            memberAt<ULongVar>(136L).value = value
+        }
+    var RootIndexWriteBytes: ULong
+        get() = memberAt<ULongVar>(144L).value
+        set(value) {
+            memberAt<ULongVar>(144L).value = value
+        }
+    var BitmapReads: ULong
+        get() = memberAt<ULongVar>(152L).value
+        set(value) {
+            memberAt<ULongVar>(152L).value = value
+        }
+    var BitmapReadBytes: ULong
+        get() = memberAt<ULongVar>(160L).value
+        set(value) {
+            memberAt<ULongVar>(160L).value = value
+        }
+    var BitmapWrites: ULong
+        get() = memberAt<ULongVar>(168L).value
+        set(value) {
+            memberAt<ULongVar>(168L).value = value
+        }
+    var BitmapWriteBytes: ULong
+        get() = memberAt<ULongVar>(176L).value
+        set(value) {
+            memberAt<ULongVar>(176L).value = value
+        }
+    var BitmapWritesFlushForLogFileFull: UInt
+        get() = memberAt<UIntVar>(184L).value
+        set(value) {
+            memberAt<UIntVar>(184L).value = value
+        }
+    var BitmapWritesLazyWriter: UInt
+        get() = memberAt<UIntVar>(188L).value
+        set(value) {
+            memberAt<UIntVar>(188L).value = value
+        }
+    var BitmapWritesUserRequest: UInt
+        get() = memberAt<UIntVar>(192L).value
+        set(value) {
+            memberAt<UIntVar>(192L).value = value
+        }
+    val BitmapWritesUserLevel: _BitmapWritesUserLevel_e__Struct get() = memberAt(196L)
+    var MftBitmapReads: ULong
+        get() = memberAt<ULongVar>(216L).value
+        set(value) {
+            memberAt<ULongVar>(216L).value = value
+        }
+    var MftBitmapReadBytes: ULong
+        get() = memberAt<ULongVar>(224L).value
+        set(value) {
+            memberAt<ULongVar>(224L).value = value
+        }
+    var MftBitmapWrites: ULong
+        get() = memberAt<ULongVar>(232L).value
+        set(value) {
+            memberAt<ULongVar>(232L).value = value
+        }
+    var MftBitmapWriteBytes: ULong
+        get() = memberAt<ULongVar>(240L).value
+        set(value) {
+            memberAt<ULongVar>(240L).value = value
+        }
+    var MftBitmapWritesFlushForLogFileFull: UInt
+        get() = memberAt<UIntVar>(248L).value
+        set(value) {
+            memberAt<UIntVar>(248L).value = value
+        }
+    var MftBitmapWritesLazyWriter: UInt
+        get() = memberAt<UIntVar>(252L).value
+        set(value) {
+            memberAt<UIntVar>(252L).value = value
+        }
+    var MftBitmapWritesUserRequest: UInt
+        get() = memberAt<UIntVar>(256L).value
+        set(value) {
+            memberAt<UIntVar>(256L).value = value
+        }
+    val MftBitmapWritesUserLevel: _MftBitmapWritesUserLevel_e__Struct get() = memberAt(260L)
+    var UserIndexReads: ULong
+        get() = memberAt<ULongVar>(280L).value
+        set(value) {
+            memberAt<ULongVar>(280L).value = value
+        }
+    var UserIndexReadBytes: ULong
+        get() = memberAt<ULongVar>(288L).value
+        set(value) {
+            memberAt<ULongVar>(288L).value = value
+        }
+    var UserIndexWrites: ULong
+        get() = memberAt<ULongVar>(296L).value
+        set(value) {
+            memberAt<ULongVar>(296L).value = value
+        }
+    var UserIndexWriteBytes: ULong
+        get() = memberAt<ULongVar>(304L).value
+        set(value) {
+            memberAt<ULongVar>(304L).value = value
+        }
+    var LogFileReads: ULong
+        get() = memberAt<ULongVar>(312L).value
+        set(value) {
+            memberAt<ULongVar>(312L).value = value
+        }
+    var LogFileReadBytes: ULong
+        get() = memberAt<ULongVar>(320L).value
+        set(value) {
+            memberAt<ULongVar>(320L).value = value
+        }
+    var LogFileWrites: ULong
+        get() = memberAt<ULongVar>(328L).value
+        set(value) {
+            memberAt<ULongVar>(328L).value = value
+        }
+    var LogFileWriteBytes: ULong
+        get() = memberAt<ULongVar>(336L).value
+        set(value) {
+            memberAt<ULongVar>(336L).value = value
+        }
+    val Allocate: _Allocate_e__Struct get() = memberAt(344L)
+    var DiskResourcesExhausted: UInt
+        get() = memberAt<UIntVar>(400L).value
+        set(value) {
+            memberAt<UIntVar>(400L).value = value
+        }
+    var VolumeTrimCount: ULong
+        get() = memberAt<ULongVar>(408L).value
+        set(value) {
+            memberAt<ULongVar>(408L).value = value
+        }
+    var VolumeTrimTime: ULong
+        get() = memberAt<ULongVar>(416L).value
+        set(value) {
+            memberAt<ULongVar>(416L).value = value
+        }
+    var VolumeTrimByteCount: ULong
+        get() = memberAt<ULongVar>(424L).value
+        set(value) {
+            memberAt<ULongVar>(424L).value = value
+        }
+    var FileLevelTrimCount: ULong
+        get() = memberAt<ULongVar>(432L).value
+        set(value) {
+            memberAt<ULongVar>(432L).value = value
+        }
+    var FileLevelTrimTime: ULong
+        get() = memberAt<ULongVar>(440L).value
+        set(value) {
+            memberAt<ULongVar>(440L).value = value
+        }
+    var FileLevelTrimByteCount: ULong
+        get() = memberAt<ULongVar>(448L).value
+        set(value) {
+            memberAt<ULongVar>(448L).value = value
+        }
+    var VolumeTrimSkippedCount: ULong
+        get() = memberAt<ULongVar>(456L).value
+        set(value) {
+            memberAt<ULongVar>(456L).value = value
+        }
+    var VolumeTrimSkippedByteCount: ULong
+        get() = memberAt<ULongVar>(464L).value
+        set(value) {
+            memberAt<ULongVar>(464L).value = value
+        }
+    var NtfsFillStatInfoFromMftRecordCalledCount: ULong
+        get() = memberAt<ULongVar>(472L).value
+        set(value) {
+            memberAt<ULongVar>(472L).value = value
+        }
+    var NtfsFillStatInfoFromMftRecordBailedBecauseOfAttributeListCount: ULong
+        get() = memberAt<ULongVar>(480L).value
+        set(value) {
+            memberAt<ULongVar>(480L).value = value
+        }
+    var NtfsFillStatInfoFromMftRecordBailedBecauseOfNonResReparsePointCount: ULong
+        get() = memberAt<ULongVar>(488L).value
+        set(value) {
+            memberAt<ULongVar>(488L).value = value
+        }
+}
+
+class NTFS_VOLUME_DATA_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(96, 8)
+
+    var VolumeSerialNumber: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var NumberSectors: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var TotalClusters: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var FreeClusters: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var TotalReserved: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var BytesPerSector: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var BytesPerCluster: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var BytesPerFileRecordSegment: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var ClustersPerFileRecordSegment: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var MftValidDataLength: Long
+        get() = memberAt<LongVar>(56L).value
+        set(value) {
+            memberAt<LongVar>(56L).value = value
+        }
+    var MftStartLcn: Long
+        get() = memberAt<LongVar>(64L).value
+        set(value) {
+            memberAt<LongVar>(64L).value = value
+        }
+    var Mft2StartLcn: Long
+        get() = memberAt<LongVar>(72L).value
+        set(value) {
+            memberAt<LongVar>(72L).value = value
+        }
+    var MftZoneStart: Long
+        get() = memberAt<LongVar>(80L).value
+        set(value) {
+            memberAt<LongVar>(80L).value = value
+        }
+    var MftZoneEnd: Long
+        get() = memberAt<LongVar>(88L).value
+        set(value) {
+            memberAt<LongVar>(88L).value = value
+        }
+}
+
+class PARTITION_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var StartingOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var PartitionLength: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var HiddenSectors: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var PartitionNumber: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var PartitionType: UByte
+        get() = memberAt<UByteVar>(24L).value
+        set(value) {
+            memberAt<UByteVar>(24L).value = value
+        }
+    var BootIndicator: UByte
+        get() = memberAt<UByteVar>(25L).value
+        set(value) {
+            memberAt<UByteVar>(25L).value = value
+        }
+    var RecognizedPartition: UByte
+        get() = memberAt<UByteVar>(26L).value
+        set(value) {
+            memberAt<UByteVar>(26L).value = value
+        }
+    var RewritePartition: UByte
+        get() = memberAt<UByteVar>(27L).value
+        set(value) {
+            memberAt<UByteVar>(27L).value = value
+        }
+}
+
+class PARTITION_INFORMATION_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(144, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(112, 8)
+
+        val Mbr: PARTITION_INFORMATION_MBR get() = memberAt(0L)
+        val Gpt: PARTITION_INFORMATION_GPT get() = memberAt(0L)
+    }
+
+    var PartitionStyle: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var PartitionOrdinal: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var StartingOffset: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var PartitionLength: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var PartitionNumber: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var RewritePartition: UByte
+        get() = memberAt<UByteVar>(28L).value
+        set(value) {
+            memberAt<UByteVar>(28L).value = value
+        }
+    var IsServicePartition: UByte
+        get() = memberAt<UByteVar>(29L).value
+        set(value) {
+            memberAt<UByteVar>(29L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(32L)
+}
+
+class PARTITION_INFORMATION_GPT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(112, 8)
+
+    val PartitionType: GUID get() = memberAt(0L)
+    val PartitionId: GUID get() = memberAt(16L)
+    var Attributes: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    val Name: CPointer<UShortVar> get() = arrayMemberAt(40L)
+}
+
+class PARTITION_INFORMATION_MBR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    var PartitionType: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var BootIndicator: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    var RecognizedPartition: UByte
+        get() = memberAt<UByteVar>(2L).value
+        set(value) {
+            memberAt<UByteVar>(2L).value = value
+        }
+    var HiddenSectors: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val PartitionId: GUID get() = memberAt(8L)
+}
+
+typealias PARTITION_STYLE = Int
+
+const val PARTITION_STYLE_MBR: Int = 0
+
+const val PARTITION_STYLE_GPT: Int = 1
+
+const val PARTITION_STYLE_RAW: Int = 2
+
+class PATHNAME_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var PathNameLength: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val Name: CPointer<UShortVar> get() = arrayMemberAt(4L)
+}
+
+class PERF_BIN(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var NumberOfBins: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var TypeOfBin: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val BinsRanges: CPointer<BIN_RANGE> get() = arrayMemberAt(8L)
+}
+
+class PERSISTENT_RESERVE_COMMAND(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 2)
+
+        class _PR_IN_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(4, 2)
+
+            var _bitfield: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+            var AllocationLength: UShort
+                get() = memberAt<UShortVar>(2L).value
+                set(value) {
+                    memberAt<UShortVar>(2L).value = value
+                }
+        }
+
+        class _PR_OUT_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(3, 1)
+
+            var _bitfield1: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+            var _bitfield2: UByte
+                get() = memberAt<UByteVar>(1L).value
+                set(value) {
+                    memberAt<UByteVar>(1L).value = value
+                }
+            val ParameterList: CPointer<UByteVar> get() = arrayMemberAt(2L)
+        }
+
+        val PR_IN: _PR_IN_e__Struct get() = memberAt(0L)
+        val PR_OUT: _PR_OUT_e__Struct get() = memberAt(0L)
+    }
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+}
+
+class PHYSICAL_ELEMENT_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DescriptorCount: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ReturnedDescriptorCount: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ElementIdentifierBeingDepoped: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    val Descriptors: CPointer<PHYSICAL_ELEMENT_STATUS_DESCRIPTOR> get() = arrayMemberAt(24L)
+}
+
+class PHYSICAL_ELEMENT_STATUS_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ElementIdentifier: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var PhysicalElementType: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    var PhysicalElementHealth: UByte
+        get() = memberAt<UByteVar>(13L).value
+        set(value) {
+            memberAt<UByteVar>(13L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(14L)
+    var AssociatedCapacity: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    val Reserved2: CPointer<UIntVar> get() = arrayMemberAt(24L)
+}
+
+class PHYSICAL_ELEMENT_STATUS_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var StartingElement: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Filter: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    var ReportType: UByte
+        get() = memberAt<UByteVar>(13L).value
+        set(value) {
+            memberAt<UByteVar>(13L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(14L)
+}
+
+class PLEX_READ_DATA_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var ByteOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var ByteLength: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var PlexNumber: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class PREVENT_MEDIA_REMOVAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var PreventMediaRemoval: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class QUERY_BAD_RANGES_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NumRanges: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Ranges: CPointer<QUERY_BAD_RANGES_INPUT_RANGE> get() = arrayMemberAt(8L)
+}
+
+class QUERY_BAD_RANGES_INPUT_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var StartOffset: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var LengthInBytes: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class QUERY_BAD_RANGES_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NumBadRanges: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NextOffsetToLookUp: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    val BadRanges: CPointer<QUERY_BAD_RANGES_OUTPUT_RANGE> get() = arrayMemberAt(16L)
+}
+
+class QUERY_BAD_RANGES_OUTPUT_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var StartOffset: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var LengthInBytes: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+}
+
+typealias QUERY_FILE_LAYOUT_FILTER_TYPE = Int
+
+const val QUERY_FILE_LAYOUT_FILTER_TYPE_NONE: Int = 0
+
+const val QUERY_FILE_LAYOUT_FILTER_TYPE_CLUSTERS: Int = 1
+
+const val QUERY_FILE_LAYOUT_FILTER_TYPE_FILEID: Int = 2
+
+const val QUERY_FILE_LAYOUT_FILTER_TYPE_STORAGE_RESERVE_ID: Int = 3
+
+const val QUERY_FILE_LAYOUT_NUM_FILTER_TYPES: Int = 4
+
+class QUERY_FILE_LAYOUT_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var FilterEntryCount: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var NumberOfPairs: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Filter_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 8)
+
+        val ClusterRanges: CPointer<CLUSTER_RANGE> get() = arrayMemberAt(0L)
+        val FileReferenceRanges: CPointer<FILE_REFERENCE_RANGE> get() = arrayMemberAt(0L)
+        val StorageReserveIds: CPointer<IntVar> get() = arrayMemberAt(0L)
+    }
+
+    val Anonymous: _Anonymous_e__Union get() = memberAt(0L)
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var FilterType: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val Filter: _Filter_e__Union get() = memberAt(16L)
+}
+
+class QUERY_FILE_LAYOUT_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var FileEntryCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var FirstFileOffset: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class READ_ELEMENT_ADDRESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(104, 4)
+
+    var NumberOfElements: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val ElementStatus: CPointer<CHANGER_ELEMENT_STATUS> get() = arrayMemberAt(4L)
+}
+
+class READ_FILE_USN_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 2)
+
+    var MinMajorVersion: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var MaxMajorVersion: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+}
+
+class READ_USN_JOURNAL_DATA_V0(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var StartUsn: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var ReasonMask: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ReturnOnlyOnClose: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var Timeout: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var BytesToWaitFor: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var UsnJournalID: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+}
+
+class READ_USN_JOURNAL_DATA_V1(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var StartUsn: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var ReasonMask: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ReturnOnlyOnClose: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var Timeout: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var BytesToWaitFor: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var UsnJournalID: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var MinMajorVersion: UShort
+        get() = memberAt<UShortVar>(40L).value
+        set(value) {
+            memberAt<UShortVar>(40L).value = value
+        }
+    var MaxMajorVersion: UShort
+        get() = memberAt<UShortVar>(42L).value
+        set(value) {
+            memberAt<UShortVar>(42L).value = value
+        }
+}
+
+class REASSIGN_BLOCKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Count: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    val BlockNumber: CPointer<UIntVar> get() = arrayMemberAt(4L)
+}
+
+class REASSIGN_BLOCKS_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 1)
+
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Count: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    val BlockNumber: CPointer<LongVar> get() = arrayMemberAt(4L)
+}
+
+typealias REFS_SMR_VOLUME_GC_ACTION = Int
+
+const val SmrGcActionStart: Int = 1
+
+const val SmrGcActionStartFullSpeed: Int = 2
+
+const val SmrGcActionPause: Int = 3
+
+const val SmrGcActionStop: Int = 4
+
+typealias REFS_SMR_VOLUME_GC_METHOD = Int
+
+const val SmrGcMethodCompaction: Int = 1
+
+const val SmrGcMethodCompression: Int = 2
+
+const val SmrGcMethodRotation: Int = 3
+
+class REFS_SMR_VOLUME_GC_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Action: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var Method: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var IoGranularity: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var CompressionFormat: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    val Unused: CPointer<ULongVar> get() = arrayMemberAt(24L)
+}
+
+typealias REFS_SMR_VOLUME_GC_STATE = Int
+
+const val SmrGcStateInactive: Int = 0
+
+const val SmrGcStatePaused: Int = 1
+
+const val SmrGcStateActive: Int = 2
+
+const val SmrGcStateActiveFullSpeed: Int = 3
+
+class REFS_SMR_VOLUME_INFO_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(112, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SizeOfRandomlyWritableTier: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var FreeSpaceInRandomlyWritableTier: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var SizeofSMRTier: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var FreeSpaceInSMRTier: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var UsableFreeSpaceInSMRTier: Long
+        get() = memberAt<LongVar>(40L).value
+        set(value) {
+            memberAt<LongVar>(40L).value = value
+        }
+    var VolumeGcState: Int
+        get() = memberAt<IntVar>(48L).value
+        set(value) {
+            memberAt<IntVar>(48L).value = value
+        }
+    var VolumeGcLastStatus: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var CurrentGcBandFillPercentage: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    val Unused: CPointer<ULongVar> get() = arrayMemberAt(64L)
+}
+
+class REFS_VOLUME_DATA_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(152, 8)
+
+    var ByteCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var MajorVersion: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var MinorVersion: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var BytesPerPhysicalSector: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var VolumeSerialNumber: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var NumberSectors: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var TotalClusters: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var FreeClusters: Long
+        get() = memberAt<LongVar>(40L).value
+        set(value) {
+            memberAt<LongVar>(40L).value = value
+        }
+    var TotalReserved: Long
+        get() = memberAt<LongVar>(48L).value
+        set(value) {
+            memberAt<LongVar>(48L).value = value
+        }
+    var BytesPerSector: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var BytesPerCluster: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var MaximumSizeOfResidentFile: Long
+        get() = memberAt<LongVar>(64L).value
+        set(value) {
+            memberAt<LongVar>(64L).value = value
+        }
+    var FastTierDataFillRatio: UShort
+        get() = memberAt<UShortVar>(72L).value
+        set(value) {
+            memberAt<UShortVar>(72L).value = value
+        }
+    var SlowTierDataFillRatio: UShort
+        get() = memberAt<UShortVar>(74L).value
+        set(value) {
+            memberAt<UShortVar>(74L).value = value
+        }
+    var DestagesFastTierToSlowTierRate: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var MetadataChecksumType: UShort
+        get() = memberAt<UShortVar>(80L).value
+        set(value) {
+            memberAt<UShortVar>(80L).value = value
+        }
+    val Reserved0: CPointer<UByteVar> get() = arrayMemberAt(82L)
+    var DriverMajorVersion: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var DriverMinorVersion: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    val Reserved: CPointer<LongVar> get() = arrayMemberAt(96L)
+}
+
+class REMOVE_ELEMENT_AND_TRUNCATE_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var RequestCapacity: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var ElementIdentifier: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+}
+
+class REPAIR_COPIES_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var FileOffset: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var Length: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var SourceCopy: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var NumberOfRepairCopies: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    val RepairCopies: CPointer<UIntVar> get() = arrayMemberAt(28L)
+}
+
+class REPAIR_COPIES_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Status: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ResumeFileOffset: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+}
+
+class REQUEST_OPLOCK_INPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var StructureVersion: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var StructureLength: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var RequestedOplockLevel: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class REQUEST_OPLOCK_OUTPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    var StructureVersion: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var StructureLength: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var OriginalOplockLevel: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NewOplockLevel: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var AccessMode: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ShareMode: UShort
+        get() = memberAt<UShortVar>(20L).value
+        set(value) {
+            memberAt<UShortVar>(20L).value = value
+        }
+}
+
+class REQUEST_RAW_ENCRYPTED_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var FileOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var Length: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class RETRIEVAL_POINTERS_AND_REFCOUNT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(24, 8)
+
+        var NextVcn: Long
+            get() = memberAt<LongVar>(0L).value
+            set(value) {
+                memberAt<LongVar>(0L).value = value
+            }
+        var Lcn: Long
+            get() = memberAt<LongVar>(8L).value
+            set(value) {
+                memberAt<LongVar>(8L).value = value
+            }
+        var ReferenceCount: UInt
+            get() = memberAt<UIntVar>(16L).value
+            set(value) {
+                memberAt<UIntVar>(16L).value = value
+            }
+    }
+
+    var ExtentCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var StartingVcn: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    val Extents: CPointer<_Anonymous_e__Struct> get() = arrayMemberAt(16L)
+}
+
+class RETRIEVAL_POINTERS_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 8)
+
+        var NextVcn: Long
+            get() = memberAt<LongVar>(0L).value
+            set(value) {
+                memberAt<LongVar>(0L).value = value
+            }
+        var Lcn: Long
+            get() = memberAt<LongVar>(8L).value
+            set(value) {
+                memberAt<LongVar>(8L).value = value
+            }
+    }
+
+    var ExtentCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var StartingVcn: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    val Extents: CPointer<_Anonymous_e__Struct> get() = arrayMemberAt(16L)
+}
+
+class RETRIEVAL_POINTER_BASE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var FileAreaOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+}
+
+class RETRIEVAL_POINTER_COUNT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var ExtentCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class SCM_BUS_DEDICATED_MEMORY_DEVICES_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DeviceCount: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Devices: CPointer<SCM_BUS_DEDICATED_MEMORY_DEVICE_INFO> get() = arrayMemberAt(16L)
+}
+
+class SCM_BUS_DEDICATED_MEMORY_DEVICE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    class _Flags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val DeviceGuid: GUID get() = memberAt(0L)
+    var DeviceNumber: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val Flags: _Flags_e__Struct get() = memberAt(20L)
+    var DeviceSize: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+}
+
+class SCM_BUS_DEDICATED_MEMORY_STATE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var ActivateState: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+typealias SCM_BUS_FIRMWARE_ACTIVATION_STATE = Int
+
+const val ScmBusFirmwareActivationState_Idle: Int = 0
+
+const val ScmBusFirmwareActivationState_Armed: Int = 1
+
+const val ScmBusFirmwareActivationState_Busy: Int = 2
+
+typealias SCM_BUS_PROPERTY_ID = Int
+
+const val ScmBusProperty_RuntimeFwActivationInfo: Int = 0
+
+const val ScmBusProperty_DedicatedMemoryInfo: Int = 1
+
+const val ScmBusProperty_DedicatedMemoryState: Int = 2
+
+const val ScmBusProperty_Max: Int = 3
+
+class SCM_BUS_PROPERTY_QUERY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var PropertyId: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var QueryType: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    val AdditionalParameters: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+class SCM_BUS_PROPERTY_SET(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var PropertyId: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var SetType: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    val AdditionalParameters: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+typealias SCM_BUS_QUERY_TYPE = Int
+
+const val ScmBusQuery_Descriptor: Int = 0
+
+const val ScmBusQuery_IsSupported: Int = 1
+
+const val ScmBusQuery_Max: Int = 2
+
+class SCM_BUS_RUNTIME_FW_ACTIVATION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    class _FirmwareActivationCapability_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var RuntimeFwActivationSupported: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var FirmwareActivationState: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    val FirmwareActivationCapability: _FirmwareActivationCapability_e__Struct get() = memberAt(16L)
+    var EstimatedFirmwareActivationTimeInUSecs: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var EstimatedProcessorAccessQuiesceTimeInUSecs: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var EstimatedIOAccessQuiesceTimeInUSecs: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var PlatformSupportedMaxIOAccessQuiesceTimeInUSecs: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+}
+
+typealias SCM_BUS_SET_TYPE = Int
+
+const val ScmBusSet_Descriptor: Int = 0
+
+const val ScmBusSet_IsSupported: Int = 1
+
+const val ScmBusSet_Max: Int = 2
+
+class SCM_INTERLEAVED_PD_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var DeviceHandle: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val DeviceGuid: GUID get() = memberAt(4L)
+}
+
+class SCM_LD_INTERLEAVE_SET_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var InterleaveSetSize: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val InterleaveSet: CPointer<SCM_INTERLEAVED_PD_INFO> get() = arrayMemberAt(12L)
+}
+
+class SCM_LOGICAL_DEVICES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(548, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DeviceCount: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Devices: CPointer<SCM_LOGICAL_DEVICE_INSTANCE> get() = arrayMemberAt(12L)
+}
+
+class SCM_LOGICAL_DEVICE_INSTANCE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(536, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val DeviceGuid: GUID get() = memberAt(8L)
+    val SymbolicLink: CPointer<UShortVar> get() = arrayMemberAt(24L)
+}
+
+class SCM_PD_DESCRIPTOR_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class SCM_PD_DEVICE_HANDLE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(28, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val DeviceGuid: GUID get() = memberAt(8L)
+    var DeviceHandle: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class SCM_PD_DEVICE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(120, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val DeviceGuid: GUID get() = memberAt(8L)
+    var UnsafeShutdownCount: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var PersistentMemorySizeInBytes: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var VolatileMemorySizeInBytes: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var TotalMemorySizeInBytes: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var SlotNumber: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var DeviceHandle: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var PhysicalId: UShort
+        get() = memberAt<UShortVar>(64L).value
+        set(value) {
+            memberAt<UShortVar>(64L).value = value
+        }
+    var NumberOfFormatInterfaceCodes: UByte
+        get() = memberAt<UByteVar>(66L).value
+        set(value) {
+            memberAt<UByteVar>(66L).value = value
+        }
+    val FormatInterfaceCodes: CPointer<UShortVar> get() = arrayMemberAt(68L)
+    var VendorId: UInt
+        get() = memberAt<UIntVar>(84L).value
+        set(value) {
+            memberAt<UIntVar>(84L).value = value
+        }
+    var ProductId: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var SubsystemDeviceId: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    var SubsystemVendorId: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+    var ManufacturingLocation: UByte
+        get() = memberAt<UByteVar>(100L).value
+        set(value) {
+            memberAt<UByteVar>(100L).value = value
+        }
+    var ManufacturingWeek: UByte
+        get() = memberAt<UByteVar>(101L).value
+        set(value) {
+            memberAt<UByteVar>(101L).value = value
+        }
+    var ManufacturingYear: UByte
+        get() = memberAt<UByteVar>(102L).value
+        set(value) {
+            memberAt<UByteVar>(102L).value = value
+        }
+    var SerialNumber4Byte: UInt
+        get() = memberAt<UIntVar>(104L).value
+        set(value) {
+            memberAt<UIntVar>(104L).value = value
+        }
+    var SerialNumberLengthInChars: UInt
+        get() = memberAt<UIntVar>(108L).value
+        set(value) {
+            memberAt<UIntVar>(108L).value = value
+        }
+    val SerialNumber: CPointer<ByteVar> get() = arrayMemberAt(112L)
+}
+
+class SCM_PD_DEVICE_SPECIFIC_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(280, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NumberOfProperties: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val DeviceSpecificProperties: CPointer<SCM_PD_DEVICE_SPECIFIC_PROPERTY> get() = arrayMemberAt(16L)
+}
+
+class SCM_PD_DEVICE_SPECIFIC_PROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(264, 8)
+
+    val Name: CPointer<UShortVar> get() = arrayMemberAt(0L)
+    var Value: Long
+        get() = memberAt<LongVar>(256L).value
+        set(value) {
+            memberAt<LongVar>(256L).value = value
+        }
+}
+
+class SCM_PD_FIRMWARE_ACTIVATE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Slot: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+}
+
+typealias SCM_PD_FIRMWARE_ACTIVATION_STATE = Int
+
+const val ScmPdFirmwareActivationState_Idle: Int = 0
+
+const val ScmPdFirmwareActivationState_Armed: Int = 1
+
+const val ScmPdFirmwareActivationState_Busy: Int = 2
+
+class SCM_PD_FIRMWARE_DOWNLOAD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Slot: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(13L)
+    var Offset: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var FirmwareImageSizeInBytes: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    val FirmwareImage: CPointer<UByteVar> get() = arrayMemberAt(28L)
+}
+
+class SCM_PD_FIRMWARE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(60, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ActiveSlot: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var NextActiveSlot: UByte
+        get() = memberAt<UByteVar>(9L).value
+        set(value) {
+            memberAt<UByteVar>(9L).value = value
+        }
+    var SlotCount: UByte
+        get() = memberAt<UByteVar>(10L).value
+        set(value) {
+            memberAt<UByteVar>(10L).value = value
+        }
+    val Slots: CPointer<SCM_PD_FIRMWARE_SLOT_INFO> get() = arrayMemberAt(12L)
+}
+
+class SCM_PD_FIRMWARE_SLOT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SlotNumber: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var _bitfield: UByte
+        get() = memberAt<UByteVar>(9L).value
+        set(value) {
+            memberAt<UByteVar>(9L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(10L)
+    val Revision: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+class SCM_PD_FRU_ID_STRING(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var IdentifierSize: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Identifier: CPointer<UByteVar> get() = arrayMemberAt(12L)
+}
+
+class SCM_PD_HEALTH_NOTIFICATION_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    val DeviceGuid: GUID get() = memberAt(0L)
+}
+
+typealias SCM_PD_HEALTH_STATUS = Int
+
+const val ScmPhysicalDeviceHealth_Unknown: Int = 0
+
+const val ScmPhysicalDeviceHealth_Unhealthy: Int = 1
+
+const val ScmPhysicalDeviceHealth_Warning: Int = 2
+
+const val ScmPhysicalDeviceHealth_Healthy: Int = 3
+
+const val ScmPhysicalDeviceHealth_Max: Int = 4
+
+typealias SCM_PD_LAST_FW_ACTIVATION_STATUS = Int
+
+const val ScmPdLastFwActivationStatus_None: Int = 0
+
+const val ScmPdLastFwActivationStatus_Success: Int = 1
+
+const val ScmPdLastFwActivationStatus_FwNotFound: Int = 2
+
+const val ScmPdLastFwActivationStatus_ColdRebootRequired: Int = 3
+
+const val ScmPdLastFwActivaitonStatus_ActivationInProgress: Int = 4
+
+const val ScmPdLastFwActivaitonStatus_Retry: Int = 5
+
+const val ScmPdLastFwActivaitonStatus_FwUnsupported: Int = 6
+
+const val ScmPdLastFwActivaitonStatus_UnknownError: Int = 7
+
+class SCM_PD_LOCATION_STRING(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Location: CPointer<UShortVar> get() = arrayMemberAt(8L)
+}
+
+class SCM_PD_MANAGEMENT_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Health: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var NumberOfOperationalStatus: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var NumberOfAdditionalReasons: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val OperationalStatus: CPointer<IntVar> get() = arrayMemberAt(20L)
+    val AdditionalReasons: CPointer<IntVar> get() = arrayMemberAt(84L)
+}
+
+typealias SCM_PD_MEDIA_REINITIALIZATION_STATUS = Int
+
+const val ScmPhysicalDeviceReinit_Success: Int = 0
+
+const val ScmPhysicalDeviceReinit_RebootNeeded: Int = 1
+
+const val ScmPhysicalDeviceReinit_ColdBootNeeded: Int = 2
+
+const val ScmPhysicalDeviceReinit_Max: Int = 3
+
+typealias SCM_PD_OPERATIONAL_STATUS = Int
+
+const val ScmPhysicalDeviceOpStatus_Unknown: Int = 0
+
+const val ScmPhysicalDeviceOpStatus_Ok: Int = 1
+
+const val ScmPhysicalDeviceOpStatus_PredictingFailure: Int = 2
+
+const val ScmPhysicalDeviceOpStatus_InService: Int = 3
+
+const val ScmPhysicalDeviceOpStatus_HardwareError: Int = 4
+
+const val ScmPhysicalDeviceOpStatus_NotUsable: Int = 5
+
+const val ScmPhysicalDeviceOpStatus_TransientError: Int = 6
+
+const val ScmPhysicalDeviceOpStatus_Missing: Int = 7
+
+const val ScmPhysicalDeviceOpStatus_Max: Int = 8
+
+typealias SCM_PD_OPERATIONAL_STATUS_REASON = Int
+
+const val ScmPhysicalDeviceOpReason_Unknown: Int = 0
+
+const val ScmPhysicalDeviceOpReason_Media: Int = 1
+
+const val ScmPhysicalDeviceOpReason_ThresholdExceeded: Int = 2
+
+const val ScmPhysicalDeviceOpReason_LostData: Int = 3
+
+const val ScmPhysicalDeviceOpReason_EnergySource: Int = 4
+
+const val ScmPhysicalDeviceOpReason_Configuration: Int = 5
+
+const val ScmPhysicalDeviceOpReason_DeviceController: Int = 6
+
+const val ScmPhysicalDeviceOpReason_MediaController: Int = 7
+
+const val ScmPhysicalDeviceOpReason_Component: Int = 8
+
+const val ScmPhysicalDeviceOpReason_BackgroundOperation: Int = 9
+
+const val ScmPhysicalDeviceOpReason_InvalidFirmware: Int = 10
+
+const val ScmPhysicalDeviceOpReason_HealthCheck: Int = 11
+
+const val ScmPhysicalDeviceOpReason_LostDataPersistence: Int = 12
+
+const val ScmPhysicalDeviceOpReason_DisabledByPlatform: Int = 13
+
+const val ScmPhysicalDeviceOpReason_PermanentError: Int = 14
+
+const val ScmPhysicalDeviceOpReason_LostWritePersistence: Int = 15
+
+const val ScmPhysicalDeviceOpReason_FatalError: Int = 16
+
+const val ScmPhysicalDeviceOpReason_DataPersistenceLossImminent: Int = 17
+
+const val ScmPhysicalDeviceOpReason_WritePersistenceLossImminent: Int = 18
+
+const val ScmPhysicalDeviceOpReason_MediaRemainingSpareBlock: Int = 19
+
+const val ScmPhysicalDeviceOpReason_PerformanceDegradation: Int = 20
+
+const val ScmPhysicalDeviceOpReason_ExcessiveTemperature: Int = 21
+
+const val ScmPhysicalDeviceOpReason_InternalFailure: Int = 22
+
+const val ScmPhysicalDeviceOpReason_Max: Int = 23
+
+class SCM_PD_PASSTHROUGH_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val ProtocolGuid: GUID get() = memberAt(8L)
+    var DataSize: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    val Data: CPointer<UByteVar> get() = arrayMemberAt(28L)
+}
+
+class SCM_PD_PASSTHROUGH_INVDIMM_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Opcode: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var OpcodeParametersLength: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val OpcodeParameters: CPointer<UByteVar> get() = arrayMemberAt(8L)
+}
+
+class SCM_PD_PASSTHROUGH_INVDIMM_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var GeneralStatus: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var ExtendedStatus: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var OutputDataLength: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val OutputData: CPointer<UByteVar> get() = arrayMemberAt(8L)
+}
+
+class SCM_PD_PASSTHROUGH_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val ProtocolGuid: GUID get() = memberAt(8L)
+    var DataSize: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    val Data: CPointer<UByteVar> get() = arrayMemberAt(28L)
+}
+
+typealias SCM_PD_PROPERTY_ID = Int
+
+const val ScmPhysicalDeviceProperty_DeviceInfo: Int = 0
+
+const val ScmPhysicalDeviceProperty_ManagementStatus: Int = 1
+
+const val ScmPhysicalDeviceProperty_FirmwareInfo: Int = 2
+
+const val ScmPhysicalDeviceProperty_LocationString: Int = 3
+
+const val ScmPhysicalDeviceProperty_DeviceSpecificInfo: Int = 4
+
+const val ScmPhysicalDeviceProperty_DeviceHandle: Int = 5
+
+const val ScmPhysicalDeviceProperty_FruIdString: Int = 6
+
+const val ScmPhysicalDeviceProperty_RuntimeFwActivationInfo: Int = 7
+
+const val ScmPhysicalDeviceProperty_RuntimeFwActivationArmState: Int = 8
+
+const val ScmPhysicalDeviceProperty_Max: Int = 9
+
+class SCM_PD_PROPERTY_QUERY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var PropertyId: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var QueryType: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    val AdditionalParameters: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+class SCM_PD_PROPERTY_SET(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var PropertyId: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var SetType: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    val AdditionalParameters: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+typealias SCM_PD_QUERY_TYPE = Int
+
+const val ScmPhysicalDeviceQuery_Descriptor: Int = 0
+
+const val ScmPhysicalDeviceQuery_IsSupported: Int = 1
+
+const val ScmPhysicalDeviceQuery_Max: Int = 2
+
+class SCM_PD_REINITIALIZE_MEDIA_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    class _Options_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Options: _Options_e__Struct get() = memberAt(8L)
+}
+
+class SCM_PD_REINITIALIZE_MEDIA_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Status: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+}
+
+class SCM_PD_RUNTIME_FW_ACTIVATION_ARM_STATE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var ArmState: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class SCM_PD_RUNTIME_FW_ACTIVATION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var LastFirmwareActivationStatus: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var FirmwareActivationState: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+}
+
+typealias SCM_PD_SET_TYPE = Int
+
+const val ScmPhysicalDeviceSet_Descriptor: Int = 0
+
+const val ScmPhysicalDeviceSet_IsSupported: Int = 1
+
+const val ScmPhysicalDeviceSet_Max: Int = 2
+
+class SCM_PHYSICAL_DEVICES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(536, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DeviceCount: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Devices: CPointer<SCM_PHYSICAL_DEVICE_INSTANCE> get() = arrayMemberAt(12L)
+}
+
+class SCM_PHYSICAL_DEVICE_INSTANCE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(524, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NfitHandle: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val SymbolicLink: CPointer<UShortVar> get() = arrayMemberAt(12L)
+}
+
+class SCM_REGION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(96, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NfitHandle: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val LogicalDeviceGuid: GUID get() = memberAt(16L)
+    val AddressRangeType: GUID get() = memberAt(32L)
+    var AssociatedId: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var Length: ULong
+        get() = memberAt<ULongVar>(56L).value
+        set(value) {
+            memberAt<ULongVar>(56L).value = value
+        }
+    var StartingDPA: ULong
+        get() = memberAt<ULongVar>(64L).value
+        set(value) {
+            memberAt<ULongVar>(64L).value = value
+        }
+    var BaseSPA: ULong
+        get() = memberAt<ULongVar>(72L).value
+        set(value) {
+            memberAt<ULongVar>(72L).value = value
+        }
+    var SPAOffset: ULong
+        get() = memberAt<ULongVar>(80L).value
+        set(value) {
+            memberAt<ULongVar>(80L).value = value
+        }
+    var RegionOffset: ULong
+        get() = memberAt<ULongVar>(88L).value
+        set(value) {
+            memberAt<ULongVar>(88L).value = value
+        }
+}
+
+class SCM_REGIONS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(112, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var RegionCount: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Regions: CPointer<SCM_REGION> get() = arrayMemberAt(16L)
+}
+
+typealias SCM_REGION_FLAG = Int
+
+const val ScmRegionFlagNone: Int = 0
+
+const val ScmRegionFlagLabel: Int = 1
+
+class SD_CHANGE_MACHINE_SID_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 2)
+
+    var CurrentMachineSIDOffset: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var CurrentMachineSIDLength: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var NewMachineSIDOffset: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var NewMachineSIDLength: UShort
+        get() = memberAt<UShortVar>(6L).value
+        set(value) {
+            memberAt<UShortVar>(6L).value = value
+        }
+}
+
+class SD_CHANGE_MACHINE_SID_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var NumSDChangedSuccess: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var NumSDChangedFail: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var NumSDUnused: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var NumSDTotal: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var NumMftSDChangedSuccess: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var NumMftSDChangedFail: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var NumMftSDTotal: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+}
+
+class SD_ENUM_SDS_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Hash: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var SecurityId: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Offset: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var Length: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val Descriptor: CPointer<UByteVar> get() = arrayMemberAt(20L)
+}
+
+class SD_ENUM_SDS_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var StartingOffset: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var MaxSDEntriesToReturn: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class SD_ENUM_SDS_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var NextOffset: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var NumSDEntriesReturned: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var NumSDBytesReturned: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    val SDEntry: CPointer<SD_ENUM_SDS_ENTRY> get() = arrayMemberAt(24L)
+}
+
+class SD_GLOBAL_CHANGE_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 8)
+
+        val SdChange: SD_CHANGE_MACHINE_SID_INPUT get() = memberAt(0L)
+        val SdQueryStats: SD_QUERY_STATS_INPUT get() = memberAt(0L)
+        val SdEnumSds: SD_ENUM_SDS_INPUT get() = memberAt(0L)
+    }
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var ChangeType: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+}
+
+class SD_GLOBAL_CHANGE_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(64, 8)
+
+        val SdChange: SD_CHANGE_MACHINE_SID_OUTPUT get() = memberAt(0L)
+        val SdQueryStats: SD_QUERY_STATS_OUTPUT get() = memberAt(0L)
+        val SdEnumSds: SD_ENUM_SDS_OUTPUT get() = memberAt(0L)
+    }
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var ChangeType: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+}
+
+class SD_QUERY_STATS_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class SD_QUERY_STATS_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var SdsStreamSize: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var SdsAllocationSize: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var SiiStreamSize: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var SiiAllocationSize: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var SdhStreamSize: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var SdhAllocationSize: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var NumSDTotal: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var NumSDUnused: ULong
+        get() = memberAt<ULongVar>(56L).value
+        set(value) {
+            memberAt<ULongVar>(56L).value = value
+        }
+}
+
+class SENDCMDINPARAMS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(33, 1)
+
+    var cBufferSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val irDriveRegs: IDEREGS get() = memberAt(4L)
+    var bDriveNumber: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    val bReserved: CPointer<UByteVar> get() = arrayMemberAt(13L)
+    val dwReserved: CPointer<UIntVar> get() = arrayMemberAt(16L)
+    val bBuffer: CPointer<UByteVar> get() = arrayMemberAt(32L)
+}
+
+class SENDCMDOUTPARAMS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(17, 1)
+
+    var cBufferSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val DriverStatus: DRIVERSTATUS get() = memberAt(4L)
+    val bBuffer: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+class SET_DAX_ALLOC_ALIGNMENT_HINT_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var AlignmentShift: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var FileOffsetToAlign: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var FallbackAlignmentShift: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class SET_DISK_ATTRIBUTES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Persist: UByte
+        get() = memberAt<UByteVar>(4L).value
+        set(value) {
+            memberAt<UByteVar>(4L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(5L)
+    var Attributes: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var AttributesMask: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    val Reserved2: CPointer<UIntVar> get() = arrayMemberAt(24L)
+}
+
+class SET_PARTITION_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var PartitionType: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class SET_PARTITION_INFORMATION_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(120, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(112, 8)
+
+        val Mbr: SET_PARTITION_INFORMATION get() = memberAt(0L)
+        val Gpt: PARTITION_INFORMATION_GPT get() = memberAt(0L)
+    }
+
+    var PartitionStyle: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+}
+
+class SET_PURGE_FAILURE_MODE_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class SHRINK_VOLUME_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var ShrinkRequestType: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var Flags: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var NewNumberOfSectors: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+}
+
+typealias SHRINK_VOLUME_REQUEST_TYPES = Int
+
+const val ShrinkPrepare: Int = 1
+
+const val ShrinkCommit: Int = 2
+
+const val ShrinkAbort: Int = 3
+
+class SI_COPYFILE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var SourceFileNameLength: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DestinationFileNameLength: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val FileNameBuffer: CPointer<UShortVar> get() = arrayMemberAt(12L)
+}
+
+class SMB_SHARE_FLUSH_AND_PURGE_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(2, 2)
+
+    var Version: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+}
+
+class SMB_SHARE_FLUSH_AND_PURGE_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var cEntriesPurged: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class STARTING_LCN_INPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var StartingLcn: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+}
+
+class STARTING_LCN_INPUT_BUFFER_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var StartingLcn: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class STARTING_VCN_INPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var StartingVcn: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+}
+
+class STORAGE_ACCESS_ALIGNMENT_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(28, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var BytesPerCacheLine: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var BytesOffsetForCacheAlignment: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var BytesPerLogicalSector: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var BytesPerPhysicalSector: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var BytesOffsetForSectorAlignment: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class STORAGE_ADAPTER_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var MaximumTransferLength: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var MaximumPhysicalPages: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var AlignmentMask: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var AdapterUsesPio: UByte
+        get() = memberAt<UByteVar>(20L).value
+        set(value) {
+            memberAt<UByteVar>(20L).value = value
+        }
+    var AdapterScansDown: UByte
+        get() = memberAt<UByteVar>(21L).value
+        set(value) {
+            memberAt<UByteVar>(21L).value = value
+        }
+    var CommandQueueing: UByte
+        get() = memberAt<UByteVar>(22L).value
+        set(value) {
+            memberAt<UByteVar>(22L).value = value
+        }
+    var AcceleratedTransfer: UByte
+        get() = memberAt<UByteVar>(23L).value
+        set(value) {
+            memberAt<UByteVar>(23L).value = value
+        }
+    var BusType: UByte
+        get() = memberAt<UByteVar>(24L).value
+        set(value) {
+            memberAt<UByteVar>(24L).value = value
+        }
+    var BusMajorVersion: UShort
+        get() = memberAt<UShortVar>(26L).value
+        set(value) {
+            memberAt<UShortVar>(26L).value = value
+        }
+    var BusMinorVersion: UShort
+        get() = memberAt<UShortVar>(28L).value
+        set(value) {
+            memberAt<UShortVar>(28L).value = value
+        }
+    var SrbType: UByte
+        get() = memberAt<UByteVar>(30L).value
+        set(value) {
+            memberAt<UByteVar>(30L).value = value
+        }
+    var AddressType: UByte
+        get() = memberAt<UByteVar>(31L).value
+        set(value) {
+            memberAt<UByteVar>(31L).value = value
+        }
+}
+
+class STORAGE_ADAPTER_SERIAL_NUMBER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(264, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val SerialNumber: CPointer<UShortVar> get() = arrayMemberAt(8L)
+}
+
+class STORAGE_ALLOCATE_BC_STREAM_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var RequestsPerPeriod: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Period: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var RetryFailures: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    var Discardable: UByte
+        get() = memberAt<UByteVar>(13L).value
+        set(value) {
+            memberAt<UByteVar>(13L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(14L)
+    var AccessType: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var AccessMode: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+}
+
+class STORAGE_ALLOCATE_BC_STREAM_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var RequestSize: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var NumOutStandingRequests: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+typealias STORAGE_ASSOCIATION_TYPE = Int
+
+const val StorageIdAssocDevice: Int = 0
+
+const val StorageIdAssocPort: Int = 1
+
+const val StorageIdAssocTarget: Int = 2
+
+class STORAGE_ATTRIBUTE_MGMT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Action: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var Attribute: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+typealias STORAGE_ATTRIBUTE_MGMT_ACTION = Int
+
+const val StorAttributeMgmt_ClearAttribute: Int = 0
+
+const val StorAttributeMgmt_SetAttribute: Int = 1
+
+const val StorAttributeMgmt_ResetAttribute: Int = 2
+
+class STORAGE_BREAK_RESERVATION_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Length: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var _unused: UByte
+        get() = memberAt<UByteVar>(4L).value
+        set(value) {
+            memberAt<UByteVar>(4L).value = value
+        }
+    var PathId: UByte
+        get() = memberAt<UByteVar>(5L).value
+        set(value) {
+            memberAt<UByteVar>(5L).value = value
+        }
+    var TargetId: UByte
+        get() = memberAt<UByteVar>(6L).value
+        set(value) {
+            memberAt<UByteVar>(6L).value = value
+        }
+    var Lun: UByte
+        get() = memberAt<UByteVar>(7L).value
+        set(value) {
+            memberAt<UByteVar>(7L).value = value
+        }
+}
+
+class STORAGE_BUS_RESET_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var PathId: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+typealias STORAGE_COMPONENT_HEALTH_STATUS = Int
+
+const val HealthStatusUnknown: Int = 0
+
+const val HealthStatusNormal: Int = 1
+
+const val HealthStatusThrottled: Int = 2
+
+const val HealthStatusWarning: Int = 3
+
+const val HealthStatusDisabled: Int = 4
+
+const val HealthStatusFailed: Int = 5
+
+class STORAGE_COUNTER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    class _Value_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        class _ManufactureDate_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(8, 4)
+
+            var Week: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+            var Year: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+        }
+
+        val ManufactureDate: _ManufactureDate_e__Struct get() = memberAt(0L)
+        var AsUlonglong: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    var Type: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    val Value: _Value_e__Union get() = memberAt(8L)
+}
+
+class STORAGE_COUNTERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NumberOfCounters: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Counters: CPointer<STORAGE_COUNTER> get() = arrayMemberAt(16L)
+}
+
+typealias STORAGE_COUNTER_TYPE = Int
+
+const val StorageCounterTypeUnknown: Int = 0
+
+const val StorageCounterTypeTemperatureCelsius: Int = 1
+
+const val StorageCounterTypeTemperatureCelsiusMax: Int = 2
+
+const val StorageCounterTypeReadErrorsTotal: Int = 3
+
+const val StorageCounterTypeReadErrorsCorrected: Int = 4
+
+const val StorageCounterTypeReadErrorsUncorrected: Int = 5
+
+const val StorageCounterTypeWriteErrorsTotal: Int = 6
+
+const val StorageCounterTypeWriteErrorsCorrected: Int = 7
+
+const val StorageCounterTypeWriteErrorsUncorrected: Int = 8
+
+const val StorageCounterTypeManufactureDate: Int = 9
+
+const val StorageCounterTypeStartStopCycleCount: Int = 10
+
+const val StorageCounterTypeStartStopCycleCountMax: Int = 11
+
+const val StorageCounterTypeLoadUnloadCycleCount: Int = 12
+
+const val StorageCounterTypeLoadUnloadCycleCountMax: Int = 13
+
+const val StorageCounterTypeWearPercentage: Int = 14
+
+const val StorageCounterTypeWearPercentageWarning: Int = 15
+
+const val StorageCounterTypeWearPercentageMax: Int = 16
+
+const val StorageCounterTypePowerOnHours: Int = 17
+
+const val StorageCounterTypeReadLatency100NSMax: Int = 18
+
+const val StorageCounterTypeWriteLatency100NSMax: Int = 19
+
+const val StorageCounterTypeFlushLatency100NSMax: Int = 20
+
+const val StorageCounterTypeMax: Int = 21
+
+typealias STORAGE_CRYPTO_ALGORITHM_ID = Int
+
+const val StorageCryptoAlgorithmUnknown: Int = 0
+
+const val StorageCryptoAlgorithmXTSAES: Int = 1
+
+const val StorageCryptoAlgorithmBitlockerAESCBC: Int = 2
+
+const val StorageCryptoAlgorithmAESECB: Int = 3
+
+const val StorageCryptoAlgorithmESSIVAESCBC: Int = 4
+
+const val StorageCryptoAlgorithmMax: Int = 5
+
+const val StorCryptoAlgorithmUnknown: Int = 0
+
+const val StorCryptoAlgorithmXTSAES: Int = 1
+
+const val StorCryptoAlgorithmBitlockerAESCBC: Int = 2
+
+const val StorCryptoAlgorithmAESECB: Int = 3
+
+const val StorCryptoAlgorithmESSIVAESCBC: Int = 4
+
+class STORAGE_CRYPTO_CAPABILITY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var CryptoCapabilityIndex: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var AlgorithmId: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var KeySize: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var DataUnitSizeBitmask: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+}
+
+class STORAGE_CRYPTO_CAPABILITY_V2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var CryptoCapabilityIndex: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var AlgorithmId: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var KeySize: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var DataUnitSizeBitmask: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var MaxIVBitSize: UShort
+        get() = memberAt<UShortVar>(24L).value
+        set(value) {
+            memberAt<UShortVar>(24L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(26L).value
+        set(value) {
+            memberAt<UShortVar>(26L).value = value
+        }
+    val SecurityComplianceBitmask: STORAGE_SECURITY_COMPLIANCE_BITMASK get() = memberAt(28L)
+}
+
+class STORAGE_CRYPTO_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NumKeysSupported: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NumCryptoCapabilities: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val CryptoCapabilities: CPointer<STORAGE_CRYPTO_CAPABILITY> get() = arrayMemberAt(16L)
+}
+
+class STORAGE_CRYPTO_DESCRIPTOR_V2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NumKeysSupported: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NumCryptoCapabilities: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var IceType: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    val SecurityComplianceBitmask: STORAGE_SECURITY_COMPLIANCE_BITMASK get() = memberAt(20L)
+    val KeyTypeBitmask: STORAGE_CRYPTO_KEY_TYPE get() = memberAt(21L)
+    val CryptoCapabilities: CPointer<STORAGE_CRYPTO_CAPABILITY_V2> get() = arrayMemberAt(24L)
+}
+
+typealias STORAGE_CRYPTO_KEY_SIZE = Int
+
+const val StorageCryptoKeySizeUnknown: Int = 0
+
+const val StorageCryptoKeySize128Bits: Int = 1
+
+const val StorageCryptoKeySize192Bits: Int = 2
+
+const val StorageCryptoKeySize256Bits: Int = 3
+
+const val StorageCryptoKeySize512Bits: Int = 4
+
+const val StorageCryptoKeySizeMax: Int = 5
+
+const val StorCryptoKeySizeUnknown: Int = 0
+
+const val StorCryptoKeySize128Bits: Int = 1
+
+const val StorCryptoKeySize192Bits: Int = 2
+
+const val StorCryptoKeySize256Bits: Int = 3
+
+const val StorCryptoKeySize512Bits: Int = 4
+
+class STORAGE_CRYPTO_KEY_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUchar: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class STORAGE_DESCRIPTOR_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class STORAGE_DEVICE_ATTRIBUTES_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Attributes: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class STORAGE_DEVICE_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DeviceType: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var DeviceTypeModifier: UByte
+        get() = memberAt<UByteVar>(9L).value
+        set(value) {
+            memberAt<UByteVar>(9L).value = value
+        }
+    var RemovableMedia: UByte
+        get() = memberAt<UByteVar>(10L).value
+        set(value) {
+            memberAt<UByteVar>(10L).value = value
+        }
+    var CommandQueueing: UByte
+        get() = memberAt<UByteVar>(11L).value
+        set(value) {
+            memberAt<UByteVar>(11L).value = value
+        }
+    var VendorIdOffset: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ProductIdOffset: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ProductRevisionOffset: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var SerialNumberOffset: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var BusType: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var RawPropertiesLength: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    val RawDeviceProperties: CPointer<UByteVar> get() = arrayMemberAt(36L)
+}
+
+class STORAGE_DEVICE_FAULT_DOMAIN_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(28, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NumberOfFaultDomains: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val FaultDomainIds: CPointer<GUID> get() = arrayMemberAt(12L)
+}
+
+typealias STORAGE_DEVICE_FORM_FACTOR = Int
+
+const val FormFactorUnknown: Int = 0
+
+const val FormFactor3_5: Int = 1
+
+const val FormFactor2_5: Int = 2
+
+const val FormFactor1_8: Int = 3
+
+const val FormFactor1_8Less: Int = 4
+
+const val FormFactorEmbedded: Int = 5
+
+const val FormFactorMemoryCard: Int = 6
+
+const val FormFactormSata: Int = 7
+
+const val FormFactorM_2: Int = 8
+
+const val FormFactorPCIeBoard: Int = 9
+
+const val FormFactorDimm: Int = 10
+
+class STORAGE_DEVICE_ID_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NumberOfIdentifiers: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Identifiers: CPointer<UByteVar> get() = arrayMemberAt(12L)
+}
+
+class STORAGE_DEVICE_IO_CAPABILITY_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var LunMaxIoCount: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var AdapterMaxIoCount: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class STORAGE_DEVICE_LED_STATE_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var State: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class STORAGE_DEVICE_LOCATION_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(36, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Location: DEVICE_LOCATION get() = memberAt(8L)
+    var StringOffset: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+}
+
+class STORAGE_DEVICE_MANAGEMENT_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(100, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Health: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var NumberOfOperationalStatus: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var NumberOfAdditionalReasons: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val OperationalStatus: CPointer<IntVar> get() = arrayMemberAt(20L)
+    val AdditionalReasons: CPointer<STORAGE_OPERATIONAL_REASON> get() = arrayMemberAt(84L)
+}
+
+class STORAGE_DEVICE_NUMA_PROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NumaNode: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class STORAGE_DEVICE_NUMBER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var DeviceType: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DeviceNumber: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var PartitionNumber: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class STORAGE_DEVICE_NUMBERS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NumberOfDevices: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Devices: CPointer<STORAGE_DEVICE_NUMBER> get() = arrayMemberAt(12L)
+}
+
+class STORAGE_DEVICE_NUMBER_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var DeviceType: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var DeviceNumber: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val DeviceGuid: GUID get() = memberAt(20L)
+    var PartitionNumber: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+}
+
+class STORAGE_DEVICE_POWER_CAP(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Units: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var MaxPower: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+}
+
+typealias STORAGE_DEVICE_POWER_CAP_UNITS = Int
+
+const val StorageDevicePowerCapUnitsPercent: Int = 0
+
+const val StorageDevicePowerCapUnitsMilliwatts: Int = 1
+
+class STORAGE_DEVICE_RESILIENCY_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NameOffset: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NumberOfLogicalCopies: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var NumberOfPhysicalCopies: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var PhysicalDiskRedundancy: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var NumberOfColumns: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var Interleave: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+}
+
+class STORAGE_DEVICE_SELF_ENCRYPTION_PROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SupportsSelfEncryption: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+}
+
+class STORAGE_DEVICE_SELF_ENCRYPTION_PROPERTY_V2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SupportsSelfEncryption: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var EncryptionType: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+}
+
+class STORAGE_DEVICE_TIERING_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1088, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var TotalNumberOfTiers: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var NumberOfTiersReturned: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val Tiers: CPointer<STORAGE_TIER> get() = arrayMemberAt(24L)
+}
+
+class STORAGE_DEVICE_UNSAFE_SHUTDOWN_COUNT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var UnsafeShutdownCount: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class STORAGE_DIAGNOSTIC_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(36, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val ProviderId: GUID get() = memberAt(8L)
+    var BufferSize: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    val DiagnosticDataBuffer: CPointer<UByteVar> get() = arrayMemberAt(32L)
+}
+
+typealias STORAGE_DIAGNOSTIC_LEVEL = Int
+
+const val StorageDiagnosticLevelDefault: Int = 0
+
+const val StorageDiagnosticLevelMax: Int = 1
+
+class STORAGE_DIAGNOSTIC_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var TargetType: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var Level: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+}
+
+typealias STORAGE_DIAGNOSTIC_TARGET_TYPE = Int
+
+const val StorageDiagnosticTargetTypeUndefined: Int = 0
+
+const val StorageDiagnosticTargetTypePort: Int = 1
+
+const val StorageDiagnosticTargetTypeMiniport: Int = 2
+
+const val StorageDiagnosticTargetTypeHbaFirmware: Int = 3
+
+const val StorageDiagnosticTargetTypeMax: Int = 4
+
+typealias STORAGE_DISK_HEALTH_STATUS = Int
+
+const val DiskHealthUnknown: Int = 0
+
+const val DiskHealthUnhealthy: Int = 1
+
+const val DiskHealthWarning: Int = 2
+
+const val DiskHealthHealthy: Int = 3
+
+const val DiskHealthMax: Int = 4
+
+typealias STORAGE_DISK_OPERATIONAL_STATUS = Int
+
+const val DiskOpStatusNone: Int = 0
+
+const val DiskOpStatusUnknown: Int = 1
+
+const val DiskOpStatusOk: Int = 2
+
+const val DiskOpStatusPredictingFailure: Int = 3
+
+const val DiskOpStatusInService: Int = 4
+
+const val DiskOpStatusHardwareError: Int = 5
+
+const val DiskOpStatusNotUsable: Int = 6
+
+const val DiskOpStatusTransientError: Int = 7
+
+const val DiskOpStatusMissing: Int = 8
+
+typealias STORAGE_ENCRYPTION_TYPE = Int
+
+const val StorageEncryptionTypeUnknown: Int = 0
+
+const val StorageEncryptionTypeEDrive: Int = 1
+
+const val StorageEncryptionTypeTcgOpal: Int = 2
+
+class STORAGE_EVENT_NOTIFICATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Events: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class STORAGE_FAILURE_PREDICTION_CONFIG(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Set: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var Enabled: UByte
+        get() = memberAt<UByteVar>(9L).value
+        set(value) {
+            memberAt<UByteVar>(9L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(10L).value
+        set(value) {
+            memberAt<UShortVar>(10L).value = value
+        }
+}
+
+class STORAGE_FEATURE_SUPPORT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    class _Flags_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(8, 8)
+
+            var _bitfield: ULong
+                get() = memberAt<ULongVar>(0L).value
+                set(value) {
+                    memberAt<ULongVar>(0L).value = value
+                }
+        }
+
+        val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+        var AsUlonglong: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Version: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Flags: _Flags_e__Union get() = memberAt(8L)
+    val Reserved: CPointer<ULongVar> get() = arrayMemberAt(16L)
+}
+
+class STORAGE_FRU_ID_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var IdentifierSize: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Identifier: CPointer<UByteVar> get() = arrayMemberAt(12L)
+}
+
+class STORAGE_GET_BC_PROPERTIES_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var MaximumRequestsPerPeriod: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var MinimumPeriod: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var MaximumRequestSize: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var EstimatedTimePerRequest: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var NumOutStandingRequests: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var RequestSize: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+}
+
+class STORAGE_HOTPLUG_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var MediaRemovable: UByte
+        get() = memberAt<UByteVar>(4L).value
+        set(value) {
+            memberAt<UByteVar>(4L).value = value
+        }
+    var MediaHotplug: UByte
+        get() = memberAt<UByteVar>(5L).value
+        set(value) {
+            memberAt<UByteVar>(5L).value = value
+        }
+    var DeviceHotplug: UByte
+        get() = memberAt<UByteVar>(6L).value
+        set(value) {
+            memberAt<UByteVar>(6L).value = value
+        }
+    var WriteCacheEnableOverride: UByte
+        get() = memberAt<UByteVar>(7L).value
+        set(value) {
+            memberAt<UByteVar>(7L).value = value
+        }
+}
+
+class STORAGE_HW_BOOT_PARTITION_ACTIVATE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var BPID: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(13L)
+}
+
+class STORAGE_HW_BOOT_PARTITION_DOWNLOAD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var BPID: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(13L)
+    var Offset: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var BufferSize: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    val ImageBuffer: CPointer<UByteVar> get() = arrayMemberAt(32L)
+}
+
+class STORAGE_HW_BOOT_PARTITION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var BPSZ: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ImagePayloadAlignment: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var ImagePayloadMaxSize: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var SlotCount: UByte
+        get() = memberAt<UByteVar>(28L).value
+        set(value) {
+            memberAt<UByteVar>(28L).value = value
+        }
+    var ABPID: UByte
+        get() = memberAt<UByteVar>(29L).value
+        set(value) {
+            memberAt<UByteVar>(29L).value = value
+        }
+}
+
+class STORAGE_HW_CRYPTO_CAPABILITY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var CryptoCapabilityIndex: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var AlgorithmId: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var KeySize: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var DataUnitSizeBitmask: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var MaxIVBitSize: UShort
+        get() = memberAt<UShortVar>(24L).value
+        set(value) {
+            memberAt<UShortVar>(24L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(26L).value
+        set(value) {
+            memberAt<UShortVar>(26L).value = value
+        }
+    val SecurityComplianceBitmask: STORAGE_SECURITY_COMPLIANCE_BITMASK get() = memberAt(28L)
+}
+
+class STORAGE_HW_CRYPTO_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    val Header: STORAGE_DESCRIPTOR_HEADER get() = memberAt(0L)
+    var NumKeysSupported: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NumCryptoCapabilities: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var OffsetToCryptoCapabilities: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var SizeOfCryptoCapability: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var IceType: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    val SecurityComplianceBitmask: STORAGE_SECURITY_COMPLIANCE_BITMASK get() = memberAt(28L)
+    val KeyTypeBitmask: STORAGE_CRYPTO_KEY_TYPE get() = memberAt(29L)
+}
+
+class STORAGE_HW_ENDURANCE_DATA_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val EnduranceInfo: STORAGE_HW_ENDURANCE_INFO get() = memberAt(8L)
+}
+
+class STORAGE_HW_ENDURANCE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 4)
+
+    class _Flags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var ValidFields: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var GroupId: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Flags: _Flags_e__Struct get() = memberAt(8L)
+    var LifePercentage: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val BytesReadCount: CPointer<UByteVar> get() = arrayMemberAt(16L)
+    val ByteWriteCount: CPointer<UByteVar> get() = arrayMemberAt(32L)
+}
+
+class STORAGE_HW_FIRMWARE_ACTIVATE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Slot: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    val Reserved0: CPointer<UByteVar> get() = arrayMemberAt(13L)
+}
+
+class STORAGE_HW_FIRMWARE_DOWNLOAD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Slot: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(13L)
+    var Offset: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var BufferSize: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    val ImageBuffer: CPointer<UByteVar> get() = arrayMemberAt(32L)
+}
+
+class STORAGE_HW_FIRMWARE_DOWNLOAD_V2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Slot: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(13L)
+    var Offset: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var BufferSize: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var ImageSize: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var Reserved2: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    val ImageBuffer: CPointer<UByteVar> get() = arrayMemberAt(40L)
+}
+
+class STORAGE_HW_FIRMWARE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var _bitfield: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var SlotCount: UByte
+        get() = memberAt<UByteVar>(9L).value
+        set(value) {
+            memberAt<UByteVar>(9L).value = value
+        }
+    var ActiveSlot: UByte
+        get() = memberAt<UByteVar>(10L).value
+        set(value) {
+            memberAt<UByteVar>(10L).value = value
+        }
+    var PendingActivateSlot: UByte
+        get() = memberAt<UByteVar>(11L).value
+        set(value) {
+            memberAt<UByteVar>(11L).value = value
+        }
+    var FirmwareShared: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(13L)
+    var ImagePayloadAlignment: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ImagePayloadMaxSize: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    val Slot: CPointer<STORAGE_HW_FIRMWARE_SLOT_INFO> get() = arrayMemberAt(24L)
+}
+
+class STORAGE_HW_FIRMWARE_INFO_QUERY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class STORAGE_HW_FIRMWARE_SLOT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SlotNumber: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var _bitfield: UByte
+        get() = memberAt<UByteVar>(9L).value
+        set(value) {
+            memberAt<UByteVar>(9L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(10L)
+    val Revision: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+typealias STORAGE_ICE_TYPE = Int
+
+const val StorageIceTypeUnknown: Int = 0
+
+const val StorageIceTypeUfs: Int = 1
+
+const val StorageIceTypeNvme: Int = 2
+
+class STORAGE_IDENTIFIER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var CodeSet: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var Type: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var IdentifierSize: UShort
+        get() = memberAt<UShortVar>(8L).value
+        set(value) {
+            memberAt<UShortVar>(8L).value = value
+        }
+    var NextOffset: UShort
+        get() = memberAt<UShortVar>(10L).value
+        set(value) {
+            memberAt<UShortVar>(10L).value = value
+        }
+    var Association: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    val Identifier: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+typealias STORAGE_IDENTIFIER_CODE_SET = Int
+
+const val StorageIdCodeSetReserved: Int = 0
+
+const val StorageIdCodeSetBinary: Int = 1
+
+const val StorageIdCodeSetAscii: Int = 2
+
+const val StorageIdCodeSetUtf8: Int = 3
+
+typealias STORAGE_IDENTIFIER_TYPE = Int
+
+const val StorageIdTypeVendorSpecific: Int = 0
+
+const val StorageIdTypeVendorId: Int = 1
+
+const val StorageIdTypeEUI64: Int = 2
+
+const val StorageIdTypeFCPHName: Int = 3
+
+const val StorageIdTypePortRelative: Int = 4
+
+const val StorageIdTypeTargetPortGroup: Int = 5
+
+const val StorageIdTypeLogicalUnitGroup: Int = 6
+
+const val StorageIdTypeMD5LogicalUnitIdentifier: Int = 7
+
+const val StorageIdTypeScsiNameString: Int = 8
+
+class STORAGE_IDLE_POWER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var _bitfield: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var D3IdleTimeout: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class STORAGE_IDLE_POWERUP_REASON(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var PowerupReason: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+}
+
+typealias STORAGE_ID_NAA_FORMAT = Int
+
+const val StorageIdNAAFormatIEEEExtended: Int = 2
+
+const val StorageIdNAAFormatIEEERegistered: Int = 3
+
+const val StorageIdNAAFormatIEEEERegisteredExtended: Int = 5
+
+class STORAGE_LB_PROVISIONING_MAP_RESOURCES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Version: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var _bitfield1: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    val Reserved1: CPointer<UByteVar> get() = arrayMemberAt(9L)
+    var _bitfield2: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    val Reserved3: CPointer<UByteVar> get() = arrayMemberAt(13L)
+    var AvailableMappingResources: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var UsedMappingResources: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+}
+
+class STORAGE_MEDIA_SERIAL_NUMBER_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(6, 2)
+
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var SerialNumberLength: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    val SerialNumber: CPointer<UByteVar> get() = arrayMemberAt(4L)
+}
+
+typealias STORAGE_MEDIA_TYPE = Int
+
+const val DDS_4mm: Int = 32
+
+const val MiniQic: Int = 33
+
+const val Travan: Int = 34
+
+const val QIC: Int = 35
+
+const val MP_8mm: Int = 36
+
+const val AME_8mm: Int = 37
+
+const val AIT1_8mm: Int = 38
+
+const val DLT: Int = 39
+
+const val NCTP: Int = 40
+
+const val IBM_3480: Int = 41
+
+const val IBM_3490E: Int = 42
+
+const val IBM_Magstar_3590: Int = 43
+
+const val IBM_Magstar_MP: Int = 44
+
+const val STK_DATA_D3: Int = 45
+
+const val SONY_DTF: Int = 46
+
+const val DV_6mm: Int = 47
+
+const val DMI: Int = 48
+
+const val SONY_D2: Int = 49
+
+const val CLEANER_CARTRIDGE: Int = 50
+
+const val CD_ROM: Int = 51
+
+const val CD_R: Int = 52
+
+const val CD_RW: Int = 53
+
+const val DVD_ROM: Int = 54
+
+const val DVD_R: Int = 55
+
+const val DVD_RW: Int = 56
+
+const val MO_3_RW: Int = 57
+
+const val MO_5_WO: Int = 58
+
+const val MO_5_RW: Int = 59
+
+const val MO_5_LIMDOW: Int = 60
+
+const val PC_5_WO: Int = 61
+
+const val PC_5_RW: Int = 62
+
+const val PD_5_RW: Int = 63
+
+const val ABL_5_WO: Int = 64
+
+const val PINNACLE_APEX_5_RW: Int = 65
+
+const val SONY_12_WO: Int = 66
+
+const val PHILIPS_12_WO: Int = 67
+
+const val HITACHI_12_WO: Int = 68
+
+const val CYGNET_12_WO: Int = 69
+
+const val KODAK_14_WO: Int = 70
+
+const val MO_NFR_525: Int = 71
+
+const val NIKON_12_RW: Int = 72
+
+const val IOMEGA_ZIP: Int = 73
+
+const val IOMEGA_JAZ: Int = 74
+
+const val SYQUEST_EZ135: Int = 75
+
+const val SYQUEST_EZFLYER: Int = 76
+
+const val SYQUEST_SYJET: Int = 77
+
+const val AVATAR_F2: Int = 78
+
+const val MP2_8mm: Int = 79
+
+const val DST_S: Int = 80
+
+const val DST_M: Int = 81
+
+const val DST_L: Int = 82
+
+const val VXATape_1: Int = 83
+
+const val VXATape_2: Int = 84
+
+const val STK_9840: Int = 85
+
+const val LTO_Ultrium: Int = 86
+
+const val LTO_Accelis: Int = 87
+
+const val DVD_RAM: Int = 88
+
+const val AIT_8mm: Int = 89
+
+const val ADR_1: Int = 90
+
+const val ADR_2: Int = 91
+
+const val STK_9940: Int = 92
+
+const val SAIT: Int = 93
+
+const val VXATape: Int = 94
+
+class STORAGE_MEDIUM_PRODUCT_TYPE_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var MediumProductType: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class STORAGE_MINIPORT_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    class _Flags_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(1, 1)
+
+            var _bitfield: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+        }
+
+        val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+        var AsBYTE: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Portdriver: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var LUNResetSupported: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    var TargetResetSupported: UByte
+        get() = memberAt<UByteVar>(13L).value
+        set(value) {
+            memberAt<UByteVar>(13L).value = value
+        }
+    var IoTimeoutValue: UShort
+        get() = memberAt<UShortVar>(14L).value
+        set(value) {
+            memberAt<UShortVar>(14L).value = value
+        }
+    var ExtraIoInfoSupported: UByte
+        get() = memberAt<UByteVar>(16L).value
+        set(value) {
+            memberAt<UByteVar>(16L).value = value
+        }
+    val Flags: _Flags_e__Union get() = memberAt(17L)
+    val Reserved0: CPointer<UByteVar> get() = arrayMemberAt(18L)
+    var Reserved1: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+}
+
+class STORAGE_OFFLOAD_READ_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(536, 8)
+
+    var OffloadReadFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var LengthProtected: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var TokenLength: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val Token: STORAGE_OFFLOAD_TOKEN get() = memberAt(20L)
+}
+
+class STORAGE_OFFLOAD_TOKEN(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(512, 1)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(504, 1)
+
+        class _StorageOffloadZeroDataToken_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(504, 1)
+
+            val Reserved2: CPointer<UByteVar> get() = arrayMemberAt(0L)
+        }
+
+        val StorageOffloadZeroDataToken: _StorageOffloadZeroDataToken_e__Struct get() = memberAt(0L)
+        val Token: CPointer<UByteVar> get() = arrayMemberAt(0L)
+    }
+
+    val TokenType: CPointer<UByteVar> get() = arrayMemberAt(0L)
+    val Reserved: CPointer<UByteVar> get() = arrayMemberAt(4L)
+    val TokenIdLength: CPointer<UByteVar> get() = arrayMemberAt(6L)
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+}
+
+class STORAGE_OFFLOAD_WRITE_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var OffloadWriteFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var LengthCopied: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class STORAGE_OPERATIONAL_REASON(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    class _RawBytes_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        class _ScsiSenseKey_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(4, 1)
+
+            var SenseKey: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+            var ASC: UByte
+                get() = memberAt<UByteVar>(1L).value
+                set(value) {
+                    memberAt<UByteVar>(1L).value = value
+                }
+            var ASCQ: UByte
+                get() = memberAt<UByteVar>(2L).value
+                set(value) {
+                    memberAt<UByteVar>(2L).value = value
+                }
+            var Reserved: UByte
+                get() = memberAt<UByteVar>(3L).value
+                set(value) {
+                    memberAt<UByteVar>(3L).value = value
+                }
+        }
+
+        class _NVDIMM_N_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(4, 1)
+
+            var CriticalHealth: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+            val ModuleHealth: CPointer<UByteVar> get() = arrayMemberAt(1L)
+            var ErrorThresholdStatus: UByte
+                get() = memberAt<UByteVar>(3L).value
+                set(value) {
+                    memberAt<UByteVar>(3L).value = value
+                }
+        }
+
+        val ScsiSenseKey: _ScsiSenseKey_e__Struct get() = memberAt(0L)
+        val NVDIMM_N: _NVDIMM_N_e__Struct get() = memberAt(0L)
+        var AsUlong: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Reason: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    val RawBytes: _RawBytes_e__Union get() = memberAt(12L)
+}
+
+typealias STORAGE_OPERATIONAL_STATUS_REASON = Int
+
+const val DiskOpReasonUnknown: Int = 0
+
+const val DiskOpReasonScsiSenseCode: Int = 1
+
+const val DiskOpReasonMedia: Int = 2
+
+const val DiskOpReasonIo: Int = 3
+
+const val DiskOpReasonThresholdExceeded: Int = 4
+
+const val DiskOpReasonLostData: Int = 5
+
+const val DiskOpReasonEnergySource: Int = 6
+
+const val DiskOpReasonConfiguration: Int = 7
+
+const val DiskOpReasonDeviceController: Int = 8
+
+const val DiskOpReasonMediaController: Int = 9
+
+const val DiskOpReasonComponent: Int = 10
+
+const val DiskOpReasonNVDIMM_N: Int = 11
+
+const val DiskOpReasonBackgroundOperation: Int = 12
+
+const val DiskOpReasonInvalidFirmware: Int = 13
+
+const val DiskOpReasonHealthCheck: Int = 14
+
+const val DiskOpReasonLostDataPersistence: Int = 15
+
+const val DiskOpReasonDisabledByPlatform: Int = 16
+
+const val DiskOpReasonLostWritePersistence: Int = 17
+
+const val DiskOpReasonDataPersistenceLossImminent: Int = 18
+
+const val DiskOpReasonWritePersistenceLossImminent: Int = 19
+
+const val DiskOpReasonMax: Int = 20
+
+class STORAGE_PHYSICAL_ADAPTER_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(128, 4)
+
+    var AdapterId: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var HealthStatus: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var CommandProtocol: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    val SpecVersion: STORAGE_SPEC_VERSION get() = memberAt(12L)
+    val Vendor: CPointer<UByteVar> get() = arrayMemberAt(16L)
+    val Model: CPointer<UByteVar> get() = arrayMemberAt(24L)
+    val FirmwareRevision: CPointer<UByteVar> get() = arrayMemberAt(64L)
+    val PhysicalLocation: CPointer<UByteVar> get() = arrayMemberAt(80L)
+    var ExpanderConnected: UByte
+        get() = memberAt<UByteVar>(112L).value
+        set(value) {
+            memberAt<UByteVar>(112L).value = value
+        }
+    val Reserved0: CPointer<UByteVar> get() = arrayMemberAt(113L)
+    val Reserved1: CPointer<UIntVar> get() = arrayMemberAt(116L)
+}
+
+class STORAGE_PHYSICAL_DEVICE_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(136, 8)
+
+    var DeviceId: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Role: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var HealthStatus: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var CommandProtocol: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    val SpecVersion: STORAGE_SPEC_VERSION get() = memberAt(16L)
+    var FormFactor: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    val Vendor: CPointer<UByteVar> get() = arrayMemberAt(24L)
+    val Model: CPointer<UByteVar> get() = arrayMemberAt(32L)
+    val FirmwareRevision: CPointer<UByteVar> get() = arrayMemberAt(72L)
+    var Capacity: ULong
+        get() = memberAt<ULongVar>(88L).value
+        set(value) {
+            memberAt<ULongVar>(88L).value = value
+        }
+    val PhysicalLocation: CPointer<UByteVar> get() = arrayMemberAt(96L)
+    val Reserved: CPointer<UIntVar> get() = arrayMemberAt(128L)
+}
+
+class STORAGE_PHYSICAL_NODE_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 4)
+
+    var NodeId: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var AdapterCount: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var AdapterDataLength: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var AdapterDataOffset: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var DeviceCount: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var DeviceDataLength: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var DeviceDataOffset: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    val Reserved: CPointer<UIntVar> get() = arrayMemberAt(28L)
+}
+
+class STORAGE_PHYSICAL_TOPOLOGY_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NodeCount: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var Reserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val Node: CPointer<STORAGE_PHYSICAL_NODE_DATA> get() = arrayMemberAt(16L)
+}
+
+typealias STORAGE_PORT_CODE_SET = Int
+
+const val StoragePortCodeSetReserved: Int = 0
+
+const val StoragePortCodeSetStorport: Int = 1
+
+const val StoragePortCodeSetSCSIport: Int = 2
+
+const val StoragePortCodeSetSpaceport: Int = 3
+
+const val StoragePortCodeSetATAport: Int = 4
+
+const val StoragePortCodeSetUSBport: Int = 5
+
+const val StoragePortCodeSetSBP2port: Int = 6
+
+const val StoragePortCodeSetSDport: Int = 7
+
+typealias STORAGE_POWERUP_REASON_TYPE = Int
+
+const val StoragePowerupUnknown: Int = 0
+
+const val StoragePowerupIO: Int = 1
+
+const val StoragePowerupDeviceAttention: Int = 2
+
+class STORAGE_PREDICT_FAILURE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(516, 4)
+
+    var PredictFailure: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val VendorSpecific: CPointer<UByteVar> get() = arrayMemberAt(4L)
+}
+
+class STORAGE_PRIORITY_HINT_SUPPORT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var SupportFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias STORAGE_PROPERTY_ID = Int
+
+const val StorageDeviceProperty: Int = 0
+
+const val StorageAdapterProperty: Int = 1
+
+const val StorageDeviceIdProperty: Int = 2
+
+const val StorageDeviceUniqueIdProperty: Int = 3
+
+const val StorageDeviceWriteCacheProperty: Int = 4
+
+const val StorageMiniportProperty: Int = 5
+
+const val StorageAccessAlignmentProperty: Int = 6
+
+const val StorageDeviceSeekPenaltyProperty: Int = 7
+
+const val StorageDeviceTrimProperty: Int = 8
+
+const val StorageDeviceWriteAggregationProperty: Int = 9
+
+const val StorageDeviceDeviceTelemetryProperty: Int = 10
+
+const val StorageDeviceLBProvisioningProperty: Int = 11
+
+const val StorageDevicePowerProperty: Int = 12
+
+const val StorageDeviceCopyOffloadProperty: Int = 13
+
+const val StorageDeviceResiliencyProperty: Int = 14
+
+const val StorageDeviceMediumProductType: Int = 15
+
+const val StorageAdapterRpmbProperty: Int = 16
+
+const val StorageAdapterCryptoProperty: Int = 17
+
+const val StorageDeviceIoCapabilityProperty: Int = 48
+
+const val StorageAdapterProtocolSpecificProperty: Int = 49
+
+const val StorageDeviceProtocolSpecificProperty: Int = 50
+
+const val StorageAdapterTemperatureProperty: Int = 51
+
+const val StorageDeviceTemperatureProperty: Int = 52
+
+const val StorageAdapterPhysicalTopologyProperty: Int = 53
+
+const val StorageDevicePhysicalTopologyProperty: Int = 54
+
+const val StorageDeviceAttributesProperty: Int = 55
+
+const val StorageDeviceManagementStatus: Int = 56
+
+const val StorageAdapterSerialNumberProperty: Int = 57
+
+const val StorageDeviceLocationProperty: Int = 58
+
+const val StorageDeviceNumaProperty: Int = 59
+
+const val StorageDeviceZonedDeviceProperty: Int = 60
+
+const val StorageDeviceUnsafeShutdownCount: Int = 61
+
+const val StorageDeviceEnduranceProperty: Int = 62
+
+const val StorageDeviceLedStateProperty: Int = 63
+
+const val StorageDeviceSelfEncryptionProperty: Int = 64
+
+const val StorageFruIdProperty: Int = 65
+
+const val StorageStackProperty: Int = 66
+
+const val StorageAdapterProtocolSpecificPropertyEx: Int = 67
+
+const val StorageDeviceProtocolSpecificPropertyEx: Int = 68
+
+const val StorageHwCryptoProperty: Int = 69
+
+class STORAGE_PROPERTY_QUERY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var PropertyId: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var QueryType: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    val AdditionalParameters: CPointer<UByteVar> get() = arrayMemberAt(8L)
+}
+
+class STORAGE_PROPERTY_SET(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var PropertyId: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var SetType: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    val AdditionalParameters: CPointer<UByteVar> get() = arrayMemberAt(8L)
+}
+
+typealias STORAGE_PROTOCOL_ATA_DATA_TYPE = Int
+
+const val AtaDataTypeUnknown: Int = 0
+
+const val AtaDataTypeIdentify: Int = 1
+
+const val AtaDataTypeLogPage: Int = 2
+
+class STORAGE_PROTOCOL_COMMAND(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(84, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Length: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ProtocolType: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ReturnStatus: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ErrorCode: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var CommandLength: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ErrorInfoLength: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var DataToDeviceTransferLength: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var DataFromDeviceTransferLength: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var TimeOutValue: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var ErrorInfoOffset: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var DataToDeviceBufferOffset: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var DataFromDeviceBufferOffset: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var CommandSpecific: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var Reserved0: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var FixedProtocolReturnData: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var FixedProtocolReturnData2: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    val Reserved1: CPointer<UIntVar> get() = arrayMemberAt(72L)
+    val Command: CPointer<UByteVar> get() = arrayMemberAt(80L)
+}
+
+class STORAGE_PROTOCOL_DATA_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val ProtocolSpecificData: STORAGE_PROTOCOL_SPECIFIC_DATA get() = memberAt(8L)
+}
+
+class STORAGE_PROTOCOL_DATA_DESCRIPTOR_EXT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val ProtocolSpecificData: STORAGE_PROTOCOL_SPECIFIC_DATA_EXT get() = memberAt(8L)
+}
+
+class STORAGE_PROTOCOL_DATA_SUBVALUE_GET_LOG_PAGE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias STORAGE_PROTOCOL_NVME_DATA_TYPE = Int
+
+const val NVMeDataTypeUnknown: Int = 0
+
+const val NVMeDataTypeIdentify: Int = 1
+
+const val NVMeDataTypeLogPage: Int = 2
+
+const val NVMeDataTypeFeature: Int = 3
+
+const val NVMeDataTypeLogPageEx: Int = 4
+
+const val NVMeDataTypeFeatureEx: Int = 5
+
+class STORAGE_PROTOCOL_SPECIFIC_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 4)
+
+    var ProtocolType: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var DataType: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ProtocolDataRequestValue: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ProtocolDataRequestSubValue: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ProtocolDataOffset: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ProtocolDataLength: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var FixedProtocolReturnData: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ProtocolDataRequestSubValue2: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var ProtocolDataRequestSubValue3: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var ProtocolDataRequestSubValue4: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+}
+
+class STORAGE_PROTOCOL_SPECIFIC_DATA_EXT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 4)
+
+    var ProtocolType: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var DataType: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ProtocolDataValue: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ProtocolDataSubValue: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ProtocolDataOffset: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ProtocolDataLength: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var FixedProtocolReturnData: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ProtocolDataSubValue2: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var ProtocolDataSubValue3: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var ProtocolDataSubValue4: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var ProtocolDataSubValue5: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var ProtocolDataSubValue6: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    val Reserved: CPointer<UIntVar> get() = arrayMemberAt(48L)
+}
+
+typealias STORAGE_PROTOCOL_TYPE = Int
+
+const val ProtocolTypeUnknown: Int = 0
+
+const val ProtocolTypeScsi: Int = 1
+
+const val ProtocolTypeAta: Int = 2
+
+const val ProtocolTypeNvme: Int = 3
+
+const val ProtocolTypeSd: Int = 4
+
+const val ProtocolTypeUfs: Int = 5
+
+const val ProtocolTypeProprietary: Int = 126
+
+const val ProtocolTypeMaxReserved: Int = 127
+
+typealias STORAGE_PROTOCOL_UFS_DATA_TYPE = Int
+
+const val UfsDataTypeUnknown: Int = 0
+
+const val UfsDataTypeQueryDescriptor: Int = 1
+
+const val UfsDataTypeQueryAttribute: Int = 2
+
+const val UfsDataTypeQueryFlag: Int = 3
+
+const val UfsDataTypeQueryDmeAttribute: Int = 4
+
+const val UfsDataTypeQueryDmePeerAttribute: Int = 5
+
+const val UfsDataTypeMax: Int = 6
+
+class STORAGE_QUERY_DEPENDENT_VOLUME_LEV1_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var EntryLength: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DependencyTypeFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ProviderSpecificFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val VirtualStorageType: windows.win32.storage.vhd.VIRTUAL_STORAGE_TYPE get() = memberAt(12L)
+}
+
+class STORAGE_QUERY_DEPENDENT_VOLUME_LEV2_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(68, 4)
+
+    var EntryLength: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DependencyTypeFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ProviderSpecificFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val VirtualStorageType: windows.win32.storage.vhd.VIRTUAL_STORAGE_TYPE get() = memberAt(12L)
+    var AncestorLevel: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var HostVolumeNameOffset: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var HostVolumeNameSize: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var DependentVolumeNameOffset: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var DependentVolumeNameSize: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var RelativePathOffset: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var RelativePathSize: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var DependentDeviceNameOffset: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var DependentDeviceNameSize: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+}
+
+class STORAGE_QUERY_DEPENDENT_VOLUME_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var RequestLevel: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var RequestFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class STORAGE_QUERY_DEPENDENT_VOLUME_RESPONSE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(76, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(68, 4)
+
+        val Lev1Depends: CPointer<STORAGE_QUERY_DEPENDENT_VOLUME_LEV1_ENTRY> get() = arrayMemberAt(0L)
+        val Lev2Depends: CPointer<STORAGE_QUERY_DEPENDENT_VOLUME_LEV2_ENTRY> get() = arrayMemberAt(0L)
+    }
+
+    var ResponseLevel: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NumberEntries: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+}
+
+typealias STORAGE_QUERY_TYPE = Int
+
+const val PropertyStandardQuery: Int = 0
+
+const val PropertyExistsQuery: Int = 1
+
+const val PropertyMaskQuery: Int = 2
+
+const val PropertyQueryMaxDefined: Int = 3
+
+class STORAGE_READ_CAPACITY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var BlockLength: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NumberOfBlocks: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var DiskLength: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+}
+
+class STORAGE_REINITIALIZE_MEDIA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    class _SanitizeOption_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var _bitfield: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var TimeoutInSeconds: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val SanitizeOption: _SanitizeOption_e__Struct get() = memberAt(12L)
+}
+
+typealias STORAGE_RESERVE_ID = Int
+
+const val StorageReserveIdNone: Int = 0
+
+const val StorageReserveIdHard: Int = 1
+
+const val StorageReserveIdSoft: Int = 2
+
+const val StorageReserveIdUpdateScratch: Int = 3
+
+const val StorageReserveIdMax: Int = 4
+
+typealias STORAGE_RPMB_COMMAND_TYPE = Int
+
+const val StorRpmbProgramAuthKey: Int = 1
+
+const val StorRpmbQueryWriteCounter: Int = 2
+
+const val StorRpmbAuthenticatedWrite: Int = 3
+
+const val StorRpmbAuthenticatedRead: Int = 4
+
+const val StorRpmbReadResultRequest: Int = 5
+
+const val StorRpmbAuthenticatedDeviceConfigWrite: Int = 6
+
+const val StorRpmbAuthenticatedDeviceConfigRead: Int = 7
+
+class STORAGE_RPMB_DATA_FRAME(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(512, 1)
+
+    val Stuff: CPointer<UByteVar> get() = arrayMemberAt(0L)
+    val KeyOrMAC: CPointer<UByteVar> get() = arrayMemberAt(196L)
+    val Data: CPointer<UByteVar> get() = arrayMemberAt(228L)
+    val Nonce: CPointer<UByteVar> get() = arrayMemberAt(484L)
+    val WriteCounter: CPointer<UByteVar> get() = arrayMemberAt(500L)
+    val Address: CPointer<UByteVar> get() = arrayMemberAt(504L)
+    val BlockCount: CPointer<UByteVar> get() = arrayMemberAt(506L)
+    val OperationResult: CPointer<UByteVar> get() = arrayMemberAt(508L)
+    val RequestOrResponseType: CPointer<UByteVar> get() = arrayMemberAt(510L)
+}
+
+class STORAGE_RPMB_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(20, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SizeInBytes: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var MaxReliableWriteSizeInBytes: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var FrameFormat: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+}
+
+typealias STORAGE_RPMB_FRAME_TYPE = Int
+
+const val StorageRpmbFrameTypeUnknown: Int = 0
+
+const val StorageRpmbFrameTypeStandard: Int = 1
+
+const val StorageRpmbFrameTypeMax: Int = 2
+
+typealias STORAGE_SANITIZE_METHOD = Int
+
+const val StorageSanitizeMethodDefault: Int = 0
+
+const val StorageSanitizeMethodBlockErase: Int = 1
+
+const val StorageSanitizeMethodCryptoErase: Int = 2
+
+class STORAGE_SECURITY_COMPLIANCE_BITMASK(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        var _bitfield: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUchar: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+typealias STORAGE_SET_TYPE = Int
+
+const val PropertyStandardSet: Int = 0
+
+const val PropertyExistsSet: Int = 1
+
+const val PropertySetMaxDefined: Int = 2
+
+class STORAGE_SPEC_VERSION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 2)
+
+        class _MinorVersion_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(2, 2)
+
+            class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+                companion object : CStructVar.Type(2, 1)
+
+                var SubMinor: UByte
+                    get() = memberAt<UByteVar>(0L).value
+                    set(value) {
+                        memberAt<UByteVar>(0L).value = value
+                    }
+                var Minor: UByte
+                    get() = memberAt<UByteVar>(1L).value
+                    set(value) {
+                        memberAt<UByteVar>(1L).value = value
+                    }
+            }
+
+            val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+            var AsUshort: UShort
+                get() = memberAt<UShortVar>(0L).value
+                set(value) {
+                    memberAt<UShortVar>(0L).value = value
+                }
+        }
+
+        val MinorVersion: _MinorVersion_e__Union get() = memberAt(0L)
+        var MajorVersion: UShort
+            get() = memberAt<UShortVar>(2L).value
+            set(value) {
+                memberAt<UShortVar>(2L).value = value
+            }
+    }
+
+    val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+    var AsUlong: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class STORAGE_STACK_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var StorageStackType: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+}
+
+typealias STORAGE_STACK_TYPE = Int
+
+const val StorageStackTypeUnknown: Int = 0
+
+const val StorageStackTypeScsi: Int = 1
+
+const val StorageStackTypeNVMe: Int = 2
+
+class STORAGE_TEMPERATURE_DATA_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var CriticalTemperature: Short
+        get() = memberAt<ShortVar>(8L).value
+        set(value) {
+            memberAt<ShortVar>(8L).value = value
+        }
+    var WarningTemperature: Short
+        get() = memberAt<ShortVar>(10L).value
+        set(value) {
+            memberAt<ShortVar>(10L).value = value
+        }
+    var InfoCount: UShort
+        get() = memberAt<UShortVar>(12L).value
+        set(value) {
+            memberAt<UShortVar>(12L).value = value
+        }
+    val Reserved0: CPointer<UByteVar> get() = arrayMemberAt(14L)
+    val Reserved1: CPointer<UIntVar> get() = arrayMemberAt(16L)
+    val TemperatureInfo: CPointer<STORAGE_TEMPERATURE_INFO> get() = arrayMemberAt(24L)
+}
+
+class STORAGE_TEMPERATURE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Index: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Temperature: Short
+        get() = memberAt<ShortVar>(2L).value
+        set(value) {
+            memberAt<ShortVar>(2L).value = value
+        }
+    var OverThreshold: Short
+        get() = memberAt<ShortVar>(4L).value
+        set(value) {
+            memberAt<ShortVar>(4L).value = value
+        }
+    var UnderThreshold: Short
+        get() = memberAt<ShortVar>(6L).value
+        set(value) {
+            memberAt<ShortVar>(6L).value = value
+        }
+    var OverThresholdChangable: UByte
+        get() = memberAt<UByteVar>(8L).value
+        set(value) {
+            memberAt<UByteVar>(8L).value = value
+        }
+    var UnderThresholdChangable: UByte
+        get() = memberAt<UByteVar>(9L).value
+        set(value) {
+            memberAt<UByteVar>(9L).value = value
+        }
+    var EventGenerated: UByte
+        get() = memberAt<UByteVar>(10L).value
+        set(value) {
+            memberAt<UByteVar>(10L).value = value
+        }
+    var Reserved0: UByte
+        get() = memberAt<UByteVar>(11L).value
+        set(value) {
+            memberAt<UByteVar>(11L).value = value
+        }
+    var Reserved1: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class STORAGE_TEMPERATURE_THRESHOLD(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UShort
+        get() = memberAt<UShortVar>(8L).value
+        set(value) {
+            memberAt<UShortVar>(8L).value = value
+        }
+    var Index: UShort
+        get() = memberAt<UShortVar>(10L).value
+        set(value) {
+            memberAt<UShortVar>(10L).value = value
+        }
+    var Threshold: Short
+        get() = memberAt<ShortVar>(12L).value
+        set(value) {
+            memberAt<ShortVar>(12L).value = value
+        }
+    var OverThreshold: UByte
+        get() = memberAt<UByteVar>(14L).value
+        set(value) {
+            memberAt<UByteVar>(14L).value = value
+        }
+    var Reserved: UByte
+        get() = memberAt<UByteVar>(15L).value
+        set(value) {
+            memberAt<UByteVar>(15L).value = value
+        }
+}
+
+class STORAGE_TIER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1064, 8)
+
+    val Id: GUID get() = memberAt(0L)
+    val Name: CPointer<UShortVar> get() = arrayMemberAt(16L)
+    val Description: CPointer<UShortVar> get() = arrayMemberAt(528L)
+    var Flags: ULong
+        get() = memberAt<ULongVar>(1040L).value
+        set(value) {
+            memberAt<ULongVar>(1040L).value = value
+        }
+    var ProvisionedCapacity: ULong
+        get() = memberAt<ULongVar>(1048L).value
+        set(value) {
+            memberAt<ULongVar>(1048L).value = value
+        }
+    var MediaType: Int
+        get() = memberAt<IntVar>(1056L).value
+        set(value) {
+            memberAt<IntVar>(1056L).value = value
+        }
+    var Class: Int
+        get() = memberAt<IntVar>(1060L).value
+        set(value) {
+            memberAt<IntVar>(1060L).value = value
+        }
+}
+
+typealias STORAGE_TIER_CLASS = Int
+
+const val StorageTierClassUnspecified: Int = 0
+
+const val StorageTierClassCapacity: Int = 1
+
+const val StorageTierClassPerformance: Int = 2
+
+const val StorageTierClassMax: Int = 3
+
+typealias STORAGE_TIER_MEDIA_TYPE = Int
+
+const val StorageTierMediaTypeUnspecified: Int = 0
+
+const val StorageTierMediaTypeDisk: Int = 1
+
+const val StorageTierMediaTypeSsd: Int = 2
+
+const val StorageTierMediaTypeScm: Int = 4
+
+const val StorageTierMediaTypeMax: Int = 5
+
+class STORAGE_TIER_REGION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    val TierId: GUID get() = memberAt(0L)
+    var Offset: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var Length: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+}
+
+class STORAGE_WRITE_CACHE_PROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(28, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var WriteCacheType: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var WriteCacheEnabled: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var WriteCacheChangeable: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var WriteThroughSupported: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var FlushCacheSupported: UByte
+        get() = memberAt<UByteVar>(24L).value
+        set(value) {
+            memberAt<UByteVar>(24L).value = value
+        }
+    var UserDefinedPowerProtection: UByte
+        get() = memberAt<UByteVar>(25L).value
+        set(value) {
+            memberAt<UByteVar>(25L).value = value
+        }
+    var NVCacheEnabled: UByte
+        get() = memberAt<UByteVar>(26L).value
+        set(value) {
+            memberAt<UByteVar>(26L).value = value
+        }
+}
+
+class STORAGE_ZONED_DEVICE_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    class _ZoneAttributes_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 4)
+
+        class _SequentialRequiredZone_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(8, 4)
+
+            var MaxOpenZoneCount: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+            var UnrestrictedRead: UByte
+                get() = memberAt<UByteVar>(4L).value
+                set(value) {
+                    memberAt<UByteVar>(4L).value = value
+                }
+            val Reserved: CPointer<UByteVar> get() = arrayMemberAt(5L)
+        }
+
+        class _SequentialPreferredZone_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(8, 4)
+
+            var OptimalOpenZoneCount: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+            var Reserved: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+        }
+
+        val SequentialRequiredZone: _SequentialRequiredZone_e__Struct get() = memberAt(0L)
+        val SequentialPreferredZone: _SequentialPreferredZone_e__Struct get() = memberAt(0L)
+    }
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Size: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DeviceType: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var ZoneCount: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val ZoneAttributes: _ZoneAttributes_e__Union get() = memberAt(16L)
+    var ZoneGroupCount: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    val ZoneGroup: CPointer<STORAGE_ZONE_GROUP> get() = arrayMemberAt(32L)
+}
+
+typealias STORAGE_ZONED_DEVICE_TYPES = Int
+
+const val ZonedDeviceTypeUnknown: Int = 0
+
+const val ZonedDeviceTypeHostManaged: Int = 1
+
+const val ZonedDeviceTypeHostAware: Int = 2
+
+const val ZonedDeviceTypeDeviceManaged: Int = 3
+
+typealias STORAGE_ZONES_ATTRIBUTES = Int
+
+const val ZonesAttributeTypeAndLengthMayDifferent: Int = 0
+
+const val ZonesAttributeTypeSameLengthSame: Int = 1
+
+const val ZonesAttributeTypeSameLastZoneLengthDifferent: Int = 2
+
+const val ZonesAttributeTypeMayDifferentLengthSame: Int = 3
+
+typealias STORAGE_ZONE_CONDITION = Int
+
+const val ZoneConditionConventional: Int = 0
+
+const val ZoneConditionEmpty: Int = 1
+
+const val ZoneConditionImplicitlyOpened: Int = 2
+
+const val ZoneConditionExplicitlyOpened: Int = 3
+
+const val ZoneConditionClosed: Int = 4
+
+const val ZoneConditionReadOnly: Int = 13
+
+const val ZoneConditionFull: Int = 14
+
+const val ZoneConditionOffline: Int = 15
+
+class STORAGE_ZONE_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var ZoneType: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var ZoneCondition: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var ResetWritePointerRecommend: UByte
+        get() = memberAt<UByteVar>(12L).value
+        set(value) {
+            memberAt<UByteVar>(12L).value = value
+        }
+    val Reserved0: CPointer<UByteVar> get() = arrayMemberAt(13L)
+    var ZoneSize: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var WritePointerOffset: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+}
+
+class STORAGE_ZONE_GROUP(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var ZoneCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var ZoneType: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var ZoneSize: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+typealias STORAGE_ZONE_TYPES = Int
+
+const val ZoneTypeUnknown: Int = 0
+
+const val ZoneTypeConventional: Int = 1
+
+const val ZoneTypeSequentialWriteRequired: Int = 2
+
+const val ZoneTypeSequentialWritePreferred: Int = 3
+
+const val ZoneTypeMax: Int = 4
+
+class STOR_PAGING_DEVICE_DUMP_DATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(138, 1)
+
+    val Descriptor: DEVICEDUMP_STRUCTURE_VERSION get() = memberAt(0L)
+    var EntryCount: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var EntrySize: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val Entries: CPointer<STOR_PAGING_DEVICE_DUMP_ENTRY> get() = arrayMemberAt(20L)
+}
+
+class STOR_PAGING_DEVICE_DUMP_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(118, 1)
+
+    class _Flags_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(1, 1)
+
+        class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(1, 1)
+
+            var _bitfield: UByte
+                get() = memberAt<UByteVar>(0L).value
+                set(value) {
+                    memberAt<UByteVar>(0L).value = value
+                }
+        }
+
+        val Anonymous: _Anonymous_e__Struct get() = memberAt(0L)
+        var AsUchar: UByte
+            get() = memberAt<UByteVar>(0L).value
+            set(value) {
+                memberAt<UByteVar>(0L).value = value
+            }
+    }
+
+    val MiniportName: CPointer<ByteVar> get() = arrayMemberAt(0L)
+    val ModelName: CPointer<ByteVar> get() = arrayMemberAt(33L)
+    val FirmwareRevision: CPointer<ByteVar> get() = arrayMemberAt(98L)
+    var PagingPathCount: UShort
+        get() = memberAt<UShortVar>(115L).value
+        set(value) {
+            memberAt<UShortVar>(115L).value = value
+        }
+    val Flags: _Flags_e__Union get() = memberAt(117L)
+}
+
+class STREAMS_ASSOCIATE_ID_INPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var StreamId: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class STREAMS_QUERY_ID_OUTPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var StreamId: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class STREAMS_QUERY_PARAMETERS_OUTPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var OptimalWriteSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var StreamGranularitySize: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var StreamIdMin: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var StreamIdMax: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class STREAM_EXTENT_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    class _ExtentInformation_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(32, 8)
+
+        val RetrievalPointers: RETRIEVAL_POINTERS_BUFFER get() = memberAt(0L)
+    }
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val ExtentInformation: _ExtentInformation_e__Union get() = memberAt(8L)
+}
+
+class STREAM_INFORMATION_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    class _StreamInformation(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 8)
+
+        class _DesiredStorageClass(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(8, 4)
+
+            var Class: Int
+                get() = memberAt<IntVar>(0L).value
+                set(value) {
+                    memberAt<IntVar>(0L).value = value
+                }
+            var Flags: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+        }
+
+        class _DataStream(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(16, 8)
+
+            var Length: UShort
+                get() = memberAt<UShortVar>(0L).value
+                set(value) {
+                    memberAt<UShortVar>(0L).value = value
+                }
+            var Flags: UShort
+                get() = memberAt<UShortVar>(2L).value
+                set(value) {
+                    memberAt<UShortVar>(2L).value = value
+                }
+            var Reserved: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+            var Vdl: ULong
+                get() = memberAt<ULongVar>(8L).value
+                set(value) {
+                    memberAt<ULongVar>(8L).value = value
+                }
+        }
+
+        class _Reparse(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(12, 4)
+
+            var Length: UShort
+                get() = memberAt<UShortVar>(0L).value
+                set(value) {
+                    memberAt<UShortVar>(0L).value = value
+                }
+            var Flags: UShort
+                get() = memberAt<UShortVar>(2L).value
+                set(value) {
+                    memberAt<UShortVar>(2L).value = value
+                }
+            var ReparseDataSize: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+            var ReparseDataOffset: UInt
+                get() = memberAt<UIntVar>(8L).value
+                set(value) {
+                    memberAt<UIntVar>(8L).value = value
+                }
+        }
+
+        class _Ea(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(12, 4)
+
+            var Length: UShort
+                get() = memberAt<UShortVar>(0L).value
+                set(value) {
+                    memberAt<UShortVar>(0L).value = value
+                }
+            var Flags: UShort
+                get() = memberAt<UShortVar>(2L).value
+                set(value) {
+                    memberAt<UShortVar>(2L).value = value
+                }
+            var EaSize: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+            var EaInformationOffset: UInt
+                get() = memberAt<UIntVar>(8L).value
+                set(value) {
+                    memberAt<UIntVar>(8L).value = value
+                }
+        }
+
+        val DesiredStorageClass: _DesiredStorageClass get() = memberAt(0L)
+        val DataStream: _DataStream get() = memberAt(0L)
+        val Reparse: _Reparse get() = memberAt(0L)
+        val Ea: _Ea get() = memberAt(0L)
+    }
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val StreamInformation: _StreamInformation get() = memberAt(8L)
+}
+
+class STREAM_LAYOUT_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var NextStreamOffset: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ExtentInformationOffset: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var AllocationSize: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var EndOfFile: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var StreamInformationOffset: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var AttributeTypeCode: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var AttributeFlags: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var StreamIdentifierLength: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    val StreamIdentifier: CPointer<UShortVar> get() = arrayMemberAt(48L)
+}
+
+class TAPE_GET_STATISTICS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var Operation: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class TAPE_STATISTICS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var RecoveredWrites: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var UnrecoveredWrites: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var RecoveredReads: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var UnrecoveredReads: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var CompressionRatioReads: UByte
+        get() = memberAt<UByteVar>(40L).value
+        set(value) {
+            memberAt<UByteVar>(40L).value = value
+        }
+    var CompressionRatioWrites: UByte
+        get() = memberAt<UByteVar>(41L).value
+        set(value) {
+            memberAt<UByteVar>(41L).value = value
+        }
+}
+
+class TXFS_CREATE_MINIVERSION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var StructureVersion: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var StructureLength: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var BaseVersion: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var MiniVersion: UShort
+        get() = memberAt<UShortVar>(8L).value
+        set(value) {
+            memberAt<UShortVar>(8L).value = value
+        }
+}
+
+class TXFS_GET_METADATA_INFO_OUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    class _TxfFileId_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 8)
+
+        var LowPart: Long
+            get() = memberAt<LongVar>(0L).value
+            set(value) {
+                memberAt<LongVar>(0L).value = value
+            }
+        var HighPart: Long
+            get() = memberAt<LongVar>(8L).value
+            set(value) {
+                memberAt<LongVar>(8L).value = value
+            }
+    }
+
+    val TxfFileId: _TxfFileId_e__Struct get() = memberAt(0L)
+    val LockingTransaction: GUID get() = memberAt(16L)
+    var LastLsn: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var TransactionState: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+}
+
+class TXFS_GET_TRANSACTED_VERSION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var ThisBaseVersion: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var LatestVersion: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ThisMiniVersion: UShort
+        get() = memberAt<UShortVar>(8L).value
+        set(value) {
+            memberAt<UShortVar>(8L).value = value
+        }
+    var FirstMiniVersion: UShort
+        get() = memberAt<UShortVar>(10L).value
+        set(value) {
+            memberAt<UShortVar>(10L).value = value
+        }
+    var LatestMiniVersion: UShort
+        get() = memberAt<UShortVar>(12L).value
+        set(value) {
+            memberAt<UShortVar>(12L).value = value
+        }
+}
+
+class TXFS_LIST_TRANSACTIONS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var NumberOfTransactions: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var BufferSizeRequired: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class TXFS_LIST_TRANSACTIONS_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    val TransactionId: GUID get() = memberAt(0L)
+    var TransactionState: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var Reserved1: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var Reserved2: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var Reserved3: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+}
+
+class TXFS_LIST_TRANSACTION_LOCKED_FILES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    val KtmTransaction: GUID get() = memberAt(0L)
+    var NumberOfFiles: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var BufferSizeRequired: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var Offset: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+}
+
+class TXFS_LIST_TRANSACTION_LOCKED_FILES_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var Offset: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var NameFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var FileId: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var Reserved1: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var Reserved2: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var Reserved3: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    val FileName: CPointer<UShortVar> get() = arrayMemberAt(40L)
+}
+
+class TXFS_MODIFY_RM(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var LogContainerCountMax: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var LogContainerCountMin: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var LogContainerCount: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var LogGrowthIncrement: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var LogAutoShrinkPercentage: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var Reserved: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var LoggingMode: UShort
+        get() = memberAt<UShortVar>(32L).value
+        set(value) {
+            memberAt<UShortVar>(32L).value = value
+        }
+}
+
+class TXFS_QUERY_RM_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(176, 8)
+
+    var BytesRequired: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var TailLsn: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var CurrentLsn: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var ArchiveTailLsn: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var LogContainerSize: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var HighestVirtualClock: Long
+        get() = memberAt<LongVar>(40L).value
+        set(value) {
+            memberAt<LongVar>(40L).value = value
+        }
+    var LogContainerCount: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var LogContainerCountMax: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var LogContainerCountMin: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var LogGrowthIncrement: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var LogAutoShrinkPercentage: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var LoggingMode: UShort
+        get() = memberAt<UShortVar>(72L).value
+        set(value) {
+            memberAt<UShortVar>(72L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(74L).value
+        set(value) {
+            memberAt<UShortVar>(74L).value = value
+        }
+    var RmState: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var LogCapacity: ULong
+        get() = memberAt<ULongVar>(80L).value
+        set(value) {
+            memberAt<ULongVar>(80L).value = value
+        }
+    var LogFree: ULong
+        get() = memberAt<ULongVar>(88L).value
+        set(value) {
+            memberAt<ULongVar>(88L).value = value
+        }
+    var TopsSize: ULong
+        get() = memberAt<ULongVar>(96L).value
+        set(value) {
+            memberAt<ULongVar>(96L).value = value
+        }
+    var TopsUsed: ULong
+        get() = memberAt<ULongVar>(104L).value
+        set(value) {
+            memberAt<ULongVar>(104L).value = value
+        }
+    var TransactionCount: ULong
+        get() = memberAt<ULongVar>(112L).value
+        set(value) {
+            memberAt<ULongVar>(112L).value = value
+        }
+    var OnePCCount: ULong
+        get() = memberAt<ULongVar>(120L).value
+        set(value) {
+            memberAt<ULongVar>(120L).value = value
+        }
+    var TwoPCCount: ULong
+        get() = memberAt<ULongVar>(128L).value
+        set(value) {
+            memberAt<ULongVar>(128L).value = value
+        }
+    var NumberLogFileFull: ULong
+        get() = memberAt<ULongVar>(136L).value
+        set(value) {
+            memberAt<ULongVar>(136L).value = value
+        }
+    var OldestTransactionAge: ULong
+        get() = memberAt<ULongVar>(144L).value
+        set(value) {
+            memberAt<ULongVar>(144L).value = value
+        }
+    val RMName: GUID get() = memberAt(152L)
+    var TmLogPathOffset: UInt
+        get() = memberAt<UIntVar>(168L).value
+        set(value) {
+            memberAt<UIntVar>(168L).value = value
+        }
+}
+
+class TXFS_READ_BACKUP_INFORMATION_OUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var BufferLength: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        val Buffer: CPointer<UByteVar> get() = arrayMemberAt(0L)
+    }
+
+    val Anonymous: _Anonymous_e__Union get() = memberAt(0L)
+}
+
+typealias TXFS_RMF_LAGS = UInt
+
+const val TXFS_RM_FLAG_LOGGING_MODE: UInt = 0x1u
+
+const val TXFS_RM_FLAG_RENAME_RM: UInt = 0x2u
+
+const val TXFS_RM_FLAG_LOG_CONTAINER_COUNT_MAX: UInt = 0x4u
+
+const val TXFS_RM_FLAG_LOG_CONTAINER_COUNT_MIN: UInt = 0x8u
+
+const val TXFS_RM_FLAG_LOG_GROWTH_INCREMENT_NUM_CONTAINERS: UInt = 0x10u
+
+const val TXFS_RM_FLAG_LOG_GROWTH_INCREMENT_PERCENT: UInt = 0x20u
+
+const val TXFS_RM_FLAG_LOG_AUTO_SHRINK_PERCENTAGE: UInt = 0x40u
+
+const val TXFS_RM_FLAG_LOG_NO_CONTAINER_COUNT_MAX: UInt = 0x80u
+
+const val TXFS_RM_FLAG_LOG_NO_CONTAINER_COUNT_MIN: UInt = 0x100u
+
+const val TXFS_RM_FLAG_GROW_LOG: UInt = 0x400u
+
+const val TXFS_RM_FLAG_SHRINK_LOG: UInt = 0x800u
+
+const val TXFS_RM_FLAG_ENFORCE_MINIMUM_SIZE: UInt = 0x1000u
+
+const val TXFS_RM_FLAG_PRESERVE_CHANGES: UInt = 0x2000u
+
+const val TXFS_RM_FLAG_RESET_RM_AT_NEXT_START: UInt = 0x4000u
+
+const val TXFS_RM_FLAG_DO_NOT_RESET_RM_AT_NEXT_START: UInt = 0x8000u
+
+const val TXFS_RM_FLAG_PREFER_CONSISTENCY: UInt = 0x10000u
+
+const val TXFS_RM_FLAG_PREFER_AVAILABILITY: UInt = 0x20000u
+
+class TXFS_ROLLFORWARD_REDO_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var LastVirtualClock: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var LastRedoLsn: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var HighestRecoveryLsn: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class TXFS_SAVEPOINT_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var KtmTransaction: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var ActionCode: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var SavepointId: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class TXFS_START_RM_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var LogContainerSize: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var LogContainerCountMin: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var LogContainerCountMax: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var LogGrowthIncrement: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var LogAutoShrinkPercentage: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var TmLogPathOffset: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var TmLogPathLength: UShort
+        get() = memberAt<UShortVar>(36L).value
+        set(value) {
+            memberAt<UShortVar>(36L).value = value
+        }
+    var LoggingMode: UShort
+        get() = memberAt<UShortVar>(38L).value
+        set(value) {
+            memberAt<UShortVar>(38L).value = value
+        }
+    var LogPathLength: UShort
+        get() = memberAt<UShortVar>(40L).value
+        set(value) {
+            memberAt<UShortVar>(40L).value = value
+        }
+    var Reserved: UShort
+        get() = memberAt<UShortVar>(42L).value
+        set(value) {
+            memberAt<UShortVar>(42L).value = value
+        }
+    val LogPath: CPointer<UShortVar> get() = arrayMemberAt(44L)
+}
+
+class TXFS_TRANSACTION_ACTIVE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    var TransactionsActiveAtSnapshot: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+}
+
+class TXFS_WRITE_BACKUP_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1, 1)
+
+    val Buffer: CPointer<UByteVar> get() = arrayMemberAt(0L)
+}
+
+typealias USN_DELETE_FLAGS = UInt
+
+const val USN_DELETE_FLAG_DELETE: UInt = 0x1u
+
+const val USN_DELETE_FLAG_NOTIFY: UInt = 0x2u
+
+class USN_JOURNAL_DATA_V0(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var UsnJournalID: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var FirstUsn: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var NextUsn: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var LowestValidUsn: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var MaxUsn: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var MaximumSize: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var AllocationDelta: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+}
+
+class USN_JOURNAL_DATA_V1(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var UsnJournalID: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var FirstUsn: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var NextUsn: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var LowestValidUsn: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var MaxUsn: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var MaximumSize: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var AllocationDelta: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var MinSupportedMajorVersion: UShort
+        get() = memberAt<UShortVar>(56L).value
+        set(value) {
+            memberAt<UShortVar>(56L).value = value
+        }
+    var MaxSupportedMajorVersion: UShort
+        get() = memberAt<UShortVar>(58L).value
+        set(value) {
+            memberAt<UShortVar>(58L).value = value
+        }
+}
+
+class USN_JOURNAL_DATA_V2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    var UsnJournalID: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var FirstUsn: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    var NextUsn: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var LowestValidUsn: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var MaxUsn: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var MaximumSize: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var AllocationDelta: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var MinSupportedMajorVersion: UShort
+        get() = memberAt<UShortVar>(56L).value
+        set(value) {
+            memberAt<UShortVar>(56L).value = value
+        }
+    var MaxSupportedMajorVersion: UShort
+        get() = memberAt<UShortVar>(58L).value
+        set(value) {
+            memberAt<UShortVar>(58L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var RangeTrackChunkSize: ULong
+        get() = memberAt<ULongVar>(64L).value
+        set(value) {
+            memberAt<ULongVar>(64L).value = value
+        }
+    var RangeTrackFileSizeThreshold: Long
+        get() = memberAt<LongVar>(72L).value
+        set(value) {
+            memberAt<LongVar>(72L).value = value
+        }
+}
+
+class USN_RANGE_TRACK_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var Usn: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+}
+
+class USN_RECORD_COMMON_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var RecordLength: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var MajorVersion: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var MinorVersion: UShort
+        get() = memberAt<UShortVar>(6L).value
+        set(value) {
+            memberAt<UShortVar>(6L).value = value
+        }
+}
+
+class USN_RECORD_EXTENT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var Offset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var Length: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+}
+
+class USN_RECORD_UNION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    val Header: USN_RECORD_COMMON_HEADER get() = memberAt(0L)
+    val V2: USN_RECORD_V2 get() = memberAt(0L)
+    val V3: USN_RECORD_V3 get() = memberAt(0L)
+    val V4: USN_RECORD_V4 get() = memberAt(0L)
+}
+
+class USN_RECORD_V2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var RecordLength: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var MajorVersion: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var MinorVersion: UShort
+        get() = memberAt<UShortVar>(6L).value
+        set(value) {
+            memberAt<UShortVar>(6L).value = value
+        }
+    var FileReferenceNumber: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var ParentFileReferenceNumber: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var Usn: Long
+        get() = memberAt<LongVar>(24L).value
+        set(value) {
+            memberAt<LongVar>(24L).value = value
+        }
+    var TimeStamp: Long
+        get() = memberAt<LongVar>(32L).value
+        set(value) {
+            memberAt<LongVar>(32L).value = value
+        }
+    var Reason: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var SourceInfo: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var SecurityId: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var FileAttributes: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var FileNameLength: UShort
+        get() = memberAt<UShortVar>(56L).value
+        set(value) {
+            memberAt<UShortVar>(56L).value = value
+        }
+    var FileNameOffset: UShort
+        get() = memberAt<UShortVar>(58L).value
+        set(value) {
+            memberAt<UShortVar>(58L).value = value
+        }
+    val FileName: CPointer<UShortVar> get() = arrayMemberAt(60L)
+}
+
+class USN_RECORD_V3(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    var RecordLength: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var MajorVersion: UShort
+        get() = memberAt<UShortVar>(4L).value
+        set(value) {
+            memberAt<UShortVar>(4L).value = value
+        }
+    var MinorVersion: UShort
+        get() = memberAt<UShortVar>(6L).value
+        set(value) {
+            memberAt<UShortVar>(6L).value = value
+        }
+    val FileReferenceNumber: windows.win32.storage.filesystem.FILE_ID_128 get() = memberAt(8L)
+    val ParentFileReferenceNumber: windows.win32.storage.filesystem.FILE_ID_128 get() = memberAt(24L)
+    var Usn: Long
+        get() = memberAt<LongVar>(40L).value
+        set(value) {
+            memberAt<LongVar>(40L).value = value
+        }
+    var TimeStamp: Long
+        get() = memberAt<LongVar>(48L).value
+        set(value) {
+            memberAt<LongVar>(48L).value = value
+        }
+    var Reason: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var SourceInfo: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var SecurityId: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var FileAttributes: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var FileNameLength: UShort
+        get() = memberAt<UShortVar>(72L).value
+        set(value) {
+            memberAt<UShortVar>(72L).value = value
+        }
+    var FileNameOffset: UShort
+        get() = memberAt<UShortVar>(74L).value
+        set(value) {
+            memberAt<UShortVar>(74L).value = value
+        }
+    val FileName: CPointer<UShortVar> get() = arrayMemberAt(76L)
+}
+
+class USN_RECORD_V4(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    val Header: USN_RECORD_COMMON_HEADER get() = memberAt(0L)
+    val FileReferenceNumber: windows.win32.storage.filesystem.FILE_ID_128 get() = memberAt(8L)
+    val ParentFileReferenceNumber: windows.win32.storage.filesystem.FILE_ID_128 get() = memberAt(24L)
+    var Usn: Long
+        get() = memberAt<LongVar>(40L).value
+        set(value) {
+            memberAt<LongVar>(40L).value = value
+        }
+    var Reason: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var SourceInfo: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var RemainingExtents: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var NumberOfExtents: UShort
+        get() = memberAt<UShortVar>(60L).value
+        set(value) {
+            memberAt<UShortVar>(60L).value = value
+        }
+    var ExtentSize: UShort
+        get() = memberAt<UShortVar>(62L).value
+        set(value) {
+            memberAt<UShortVar>(62L).value = value
+        }
+    val Extents: CPointer<USN_RECORD_EXTENT> get() = arrayMemberAt(64L)
+}
+
+typealias USN_SOURCE_INFO_ID = UInt
+
+const val USN_SOURCE_AUXILIARY_DATA: UInt = 0x2u
+
+const val USN_SOURCE_DATA_MANAGEMENT: UInt = 0x1u
+
+const val USN_SOURCE_REPLICATION_MANAGEMENT: UInt = 0x4u
+
+const val USN_SOURCE_CLIENT_REPLICATION_MANAGEMENT: UInt = 0x8u
+
+class USN_TRACK_MODIFIED_RANGES(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Unused: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ChunkSize: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var FileSizeThreshold: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+}
+
+class VERIFY_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var StartingOffset: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var Length: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class VIRTUALIZATION_INSTANCE_INFO_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var NumberOfWorkerThreads: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class VIRTUALIZATION_INSTANCE_INFO_INPUT_EX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var HeaderSize: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var NotificationInfoSize: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var NotificationInfoOffset: UShort
+        get() = memberAt<UShortVar>(12L).value
+        set(value) {
+            memberAt<UShortVar>(12L).value = value
+        }
+    var ProviderMajorVersion: UShort
+        get() = memberAt<UShortVar>(14L).value
+        set(value) {
+            memberAt<UShortVar>(14L).value = value
+        }
+}
+
+class VIRTUALIZATION_INSTANCE_INFO_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    val VirtualizationInstanceID: GUID get() = memberAt(0L)
+}
+
+typealias VIRTUAL_STORAGE_BEHAVIOR_CODE = Int
+
+const val VirtualStorageBehaviorUndefined: Int = 0
+
+const val VirtualStorageBehaviorCacheWriteThrough: Int = 1
+
+const val VirtualStorageBehaviorCacheWriteBack: Int = 2
+
+const val VirtualStorageBehaviorStopIoProcessing: Int = 3
+
+const val VirtualStorageBehaviorRestartIoProcessing: Int = 4
+
+class VIRTUAL_STORAGE_SET_BEHAVIOR_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Size: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var BehaviorCode: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+}
+
+class VOLUME_BITMAP_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var StartingLcn: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var BitmapSize: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    val Buffer: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+class VOLUME_DISK_EXTENTS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var NumberOfDiskExtents: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val Extents: CPointer<DISK_EXTENT> get() = arrayMemberAt(8L)
+}
+
+class VOLUME_GET_GPT_ATTRIBUTES_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var GptAttributes: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class WIM_PROVIDER_ADD_OVERLAY_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    var WimType: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var WimIndex: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var WimFileNameOffset: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var WimFileNameLength: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class WIM_PROVIDER_EXTERNAL_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DataSourceId: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    val ResourceHash: CPointer<UByteVar> get() = arrayMemberAt(16L)
+}
+
+class WIM_PROVIDER_OVERLAY_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var NextEntryOffset: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var DataSourceId: Long
+        get() = memberAt<LongVar>(8L).value
+        set(value) {
+            memberAt<LongVar>(8L).value = value
+        }
+    val WimGuid: GUID get() = memberAt(16L)
+    var WimFileNameOffset: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var WimType: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var WimIndex: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var Flags: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+}
+
+class WIM_PROVIDER_REMOVE_OVERLAY_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var DataSourceId: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+}
+
+class WIM_PROVIDER_SUSPEND_OVERLAY_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var DataSourceId: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+}
+
+class WIM_PROVIDER_UPDATE_OVERLAY_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var DataSourceId: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var WimFileNameOffset: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var WimFileNameLength: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+}
+
+class WOF_EXTERNAL_FILE_ID(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 1)
+
+    val FileId: windows.win32.storage.filesystem.FILE_ID_128 get() = memberAt(0L)
+}
+
+class WOF_EXTERNAL_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Version: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var Provider: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class WOF_VERSION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var WofVersion: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+typealias WRITE_CACHE_CHANGE = Int
+
+const val WriteCacheChangeUnknown: Int = 0
+
+const val WriteCacheNotChangeable: Int = 1
+
+const val WriteCacheChangeable: Int = 2
+
+typealias WRITE_CACHE_ENABLE = Int
+
+const val WriteCacheEnableUnknown: Int = 0
+
+const val WriteCacheDisabled: Int = 1
+
+const val WriteCacheEnabled: Int = 2
+
+typealias WRITE_CACHE_TYPE = Int
+
+const val WriteCacheTypeUnknown: Int = 0
+
+const val WriteCacheTypeNone: Int = 1
+
+const val WriteCacheTypeWriteBack: Int = 2
+
+const val WriteCacheTypeWriteThrough: Int = 3
+
+typealias WRITE_THROUGH = Int
+
+const val WriteThroughUnknown: Int = 0
+
+const val WriteThroughNotSupported: Int = 1
+
+const val WriteThroughSupported: Int = 2
+
+class WRITE_USN_REASON_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var Flags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var UsnReasonToWrite: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+

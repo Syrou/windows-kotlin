@@ -1,0 +1,14 @@
+[module]
+name = "windows-devices"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-devices-adc-provider = { path = "../windows-devices-adc-provider" }
+windows-devices-gpio-provider = { path = "../windows-devices-gpio-provider" }
+windows-devices-i2c-provider = { path = "../windows-devices-i2c-provider" }
+windows-devices-pwm-provider = { path = "../windows-devices-pwm-provider" }
+windows-devices-spi-provider = { path = "../windows-devices-spi-provider" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Devices"

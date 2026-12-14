@@ -1,0 +1,10 @@
+[module]
+name = "windows-win32-system-jobobjects"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-system-threading = { path = "../windows-win32-system-threading" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.System.JobObjects"

@@ -1,0 +1,12 @@
+[workspace]
+name = "windows-kotlin"
+members = ["metadata", "bindgen", "runtime", "windows"]
+
+[publish]
+group = "io.github.syrou"
+url = "https://github.com/Syrou/windows-kotlin"
+licence = ["MIT", "Apache-2.0"]
+scm = "https://github.com/Syrou/windows-kotlin"
+developer = "syrou"
+developer-name = "Syrou"
+developer-url = "https://github.com/Syrou"

@@ -1,0 +1,10 @@
+[module]
+name = "windows-win32-media-streaming"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-foundation = { path = "../windows-win32-foundation" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.Media.Streaming"

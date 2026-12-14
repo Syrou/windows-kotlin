@@ -1,0 +1,13 @@
+[module]
+name = "windows-devices-pointofservice-provider"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-devices-pointofservice = { path = "../windows-devices-pointofservice" }
+windows-foundation = { path = "../windows-foundation" }
+windows-graphics-imaging = { path = "../windows-graphics-imaging" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Devices.PointOfService.Provider"

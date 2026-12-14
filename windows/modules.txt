@@ -1,0 +1,590 @@
+windows-ai-actions	Windows.AI.Actions,Windows.AI.Actions.Hosting	windows-applicationmodel,windows-foundation,windows-foundation-collections,windows-ui
+windows-ai-actions-provider	Windows.AI.Actions.Provider	windows-ai-actions
+windows-ai-agents-mcp	Windows.AI.Agents.Mcp	
+windows-ai-machinelearning	Windows.AI.MachineLearning	windows-foundation,windows-foundation-collections,windows-graphics,windows-graphics-directx-direct3d11,windows-media
+windows-ai-machinelearning-preview	Windows.AI.MachineLearning.Preview	
+windows-applicationmodel	Windows.ApplicationModel,Windows.ApplicationModel.Activation,Windows.ApplicationModel.AppService,Windows.ApplicationModel.Appointments,Windows.ApplicationModel.Appointments.AppointmentsProvider,Windows.ApplicationModel.Background,Windows.ApplicationModel.Calls,Windows.ApplicationModel.Contacts,Windows.ApplicationModel.Contacts.Provider,Windows.ApplicationModel.Core,Windows.ApplicationModel.DataTransfer,Windows.ApplicationModel.DataTransfer.ShareTarget,Windows.ApplicationModel.Search,Windows.Devices.Bluetooth,Windows.Devices.Bluetooth.Advertisement,Windows.Devices.Bluetooth.Background,Windows.Devices.Bluetooth.GenericAttributeProfile,Windows.Devices.Bluetooth.Rfcomm,Windows.Devices.Enumeration,Windows.Devices.Sms,Windows.Globalization,Windows.Media.SpeechRecognition,Windows.Networking,Windows.Networking.Connectivity,Windows.Networking.Sockets,Windows.Security.Authentication.Web.Core,Windows.Security.Authentication.Web.Provider,Windows.Security.Credentials,Windows.Security.Cryptography.Certificates,Windows.Security.Cryptography.Core,Windows.Storage,Windows.Storage.FileProperties,Windows.Storage.Pickers.Provider,Windows.Storage.Provider,Windows.Storage.Search,Windows.Storage.Streams,Windows.System,Windows.System.Diagnostics,Windows.System.RemoteSystems,Windows.UI.Composition,Windows.UI.Core,Windows.UI.Input,Windows.UI.Notifications,Windows.UI.ViewManagement,Windows.UI.WindowManagement,Windows.Web.Http,Windows.Web.Http.Headers	windows-applicationmodel-userdataaccounts-provider,windows-data-json,windows-data-text,windows-data-xml-dom,windows-devices-geolocation,windows-devices-haptics,windows-devices-input,windows-devices-printers-extensions,windows-devices-radios,windows-foundation,windows-foundation-collections,windows-foundation-numerics,windows-graphics,windows-security-authentication-web,windows-ui,windows-ui-popups
+windows-applicationmodel-appextensions	Windows.ApplicationModel.AppExtensions	windows-applicationmodel,windows-foundation-collections
+windows-applicationmodel-appointments-dataprovider	Windows.ApplicationModel.Appointments.DataProvider	windows-applicationmodel,windows-foundation
+windows-applicationmodel-calls-background	Windows.ApplicationModel.Calls.Background	windows-foundation
+windows-applicationmodel-calls-provider	Windows.ApplicationModel.Calls.Provider	windows-applicationmodel
+windows-applicationmodel-chat	Windows.ApplicationModel.Chat	windows-applicationmodel,windows-foundation,windows-media-audio
+windows-applicationmodel-communicationblocking	Windows.ApplicationModel.CommunicationBlocking	
+windows-applicationmodel-contacts-dataprovider	Windows.ApplicationModel.Contacts.DataProvider	windows-applicationmodel,windows-foundation
+windows-applicationmodel-conversationalagent	Windows.ApplicationModel.ConversationalAgent	windows-applicationmodel,windows-foundation,windows-media-audio
+windows-applicationmodel-datatransfer-dragdrop	Windows.ApplicationModel.DataTransfer.DragDrop	
+windows-applicationmodel-datatransfer-dragdrop-core	Windows.ApplicationModel.DataTransfer.DragDrop.Core	windows-applicationmodel,windows-foundation,windows-graphics-imaging
+windows-applicationmodel-email	Windows.ApplicationModel.Email	windows-applicationmodel,windows-foundation
+windows-applicationmodel-email-dataprovider	Windows.ApplicationModel.Email.DataProvider	windows-applicationmodel,windows-applicationmodel-email,windows-foundation
+windows-applicationmodel-extendedexecution	Windows.ApplicationModel.ExtendedExecution	
+windows-applicationmodel-extendedexecution-foreground	Windows.ApplicationModel.ExtendedExecution.Foreground	
+windows-applicationmodel-holographic	Windows.ApplicationModel.Holographic	windows-foundation-numerics,windows-perception-spatial
+windows-applicationmodel-lockscreen	Windows.ApplicationModel.LockScreen	windows-applicationmodel,windows-foundation
+windows-applicationmodel-packageextensions	Windows.ApplicationModel.PackageExtensions	windows-applicationmodel,windows-foundation-collections
+windows-applicationmodel-payments	Windows.ApplicationModel.Payments	windows-foundation,windows-foundation-collections
+windows-applicationmodel-payments-provider	Windows.ApplicationModel.Payments.Provider	windows-applicationmodel-payments
+windows-applicationmodel-preview	Windows.ApplicationModel.Preview	
+windows-applicationmodel-preview-holographic	Windows.ApplicationModel.Preview.Holographic	windows-foundation-numerics,windows-perception-spatial
+windows-applicationmodel-preview-inkworkspace	Windows.ApplicationModel.Preview.InkWorkspace	windows-graphics-imaging
+windows-applicationmodel-preview-notes	Windows.ApplicationModel.Preview.Notes	windows-applicationmodel,windows-foundation,windows-graphics-imaging
+windows-applicationmodel-resources	Windows.ApplicationModel.Resources	windows-foundation,windows-ui
+windows-applicationmodel-resources-core	Windows.ApplicationModel.Resources.Core	windows-applicationmodel,windows-foundation,windows-ui
+windows-applicationmodel-resources-management	Windows.ApplicationModel.Resources.Management	windows-foundation
+windows-applicationmodel-search-core	Windows.ApplicationModel.Search.Core	windows-applicationmodel,windows-foundation-collections
+windows-applicationmodel-socialinfo	Windows.ApplicationModel.SocialInfo	windows-foundation,windows-graphics-imaging
+windows-applicationmodel-socialinfo-provider	Windows.ApplicationModel.SocialInfo.Provider	windows-applicationmodel-socialinfo,windows-foundation
+windows-applicationmodel-store	Windows.ApplicationModel.Store	windows-applicationmodel,windows-foundation
+windows-applicationmodel-store-licensemanagement	Windows.ApplicationModel.Store.LicenseManagement	windows-foundation
+windows-applicationmodel-store-preview	Windows.ApplicationModel.Store.Preview	windows-applicationmodel,windows-foundation,windows-ui-xaml
+windows-applicationmodel-store-preview-installcontrol	Windows.ApplicationModel.Store.Preview.InstallControl	windows-applicationmodel,windows-foundation,windows-management-deployment
+windows-applicationmodel-useractivities	Windows.ApplicationModel.UserActivities	windows-applicationmodel,windows-foundation,windows-ui,windows-ui-shell
+windows-applicationmodel-useractivities-core	Windows.ApplicationModel.UserActivities.Core	windows-applicationmodel-useractivities,windows-foundation
+windows-applicationmodel-userdataaccounts	Windows.ApplicationModel.UserDataAccounts	windows-applicationmodel,windows-applicationmodel-email,windows-applicationmodel-userdatatasks,windows-foundation,windows-foundation-collections
+windows-applicationmodel-userdataaccounts-provider	Windows.ApplicationModel.UserDataAccounts.Provider	
+windows-applicationmodel-userdataaccounts-systemaccess	Windows.ApplicationModel.UserDataAccounts.SystemAccess	windows-applicationmodel,windows-foundation
+windows-applicationmodel-userdatatasks	Windows.ApplicationModel.UserDataTasks	windows-applicationmodel,windows-foundation
+windows-applicationmodel-userdatatasks-dataprovider	Windows.ApplicationModel.UserDataTasks.DataProvider	windows-applicationmodel-userdatatasks,windows-foundation
+windows-applicationmodel-voicecommands	Windows.ApplicationModel.VoiceCommands	windows-applicationmodel
+windows-applicationmodel-wallet	Windows.ApplicationModel.Wallet	windows-applicationmodel,windows-devices-geolocation,windows-foundation,windows-ui
+windows-applicationmodel-wallet-system	Windows.ApplicationModel.Wallet.System	windows-applicationmodel-wallet
+windows-data-html	Windows.Data.Html	
+windows-data-json	Windows.Data.Json	
+windows-data-pdf	Windows.Data.Pdf	windows-foundation,windows-ui
+windows-data-text	Windows.Data.Text	
+windows-data-xml-dom	Windows.Data.Xml.Dom	windows-foundation
+windows-data-xml-xsl	Windows.Data.Xml.Xsl	windows-data-xml-dom
+windows-devices	Windows.Devices	windows-devices-adc-provider,windows-devices-gpio-provider,windows-devices-i2c-provider,windows-devices-pwm-provider,windows-devices-spi-provider
+windows-devices-adc	Windows.Devices.Adc	
+windows-devices-adc-provider	Windows.Devices.Adc.Provider	
+windows-devices-background	Windows.Devices.Background	windows-foundation
+windows-devices-custom	Windows.Devices.Custom	windows-applicationmodel
+windows-devices-display	Windows.Devices.Display	windows-foundation,windows-graphics
+windows-devices-display-core	Windows.Devices.Display.Core	windows-devices-display,windows-foundation,windows-foundation-numerics,windows-graphics,windows-graphics-directx-direct3d11
+windows-devices-enumeration-pnp	Windows.Devices.Enumeration.Pnp	
+windows-devices-geolocation	Windows.Devices.Geolocation	windows-foundation
+windows-devices-geolocation-geofencing	Windows.Devices.Geolocation.Geofencing	windows-devices-geolocation,windows-foundation
+windows-devices-geolocation-provider	Windows.Devices.Geolocation.Provider	windows-devices-geolocation
+windows-devices-gpio	Windows.Devices.Gpio	windows-foundation
+windows-devices-gpio-provider	Windows.Devices.Gpio.Provider	windows-foundation
+windows-devices-haptics	Windows.Devices.Haptics	windows-foundation
+windows-devices-humaninterfacedevice	Windows.Devices.HumanInterfaceDevice	windows-applicationmodel
+windows-devices-i2c	Windows.Devices.I2c	
+windows-devices-i2c-provider	Windows.Devices.I2c.Provider	
+windows-devices-input	Windows.Devices.Input	windows-devices-haptics,windows-foundation
+windows-devices-input-preview	Windows.Devices.Input.Preview	windows-devices-humaninterfacedevice,windows-foundation
+windows-devices-lights	Windows.Devices.Lights	windows-applicationmodel,windows-foundation,windows-foundation-numerics,windows-ui
+windows-devices-lights-effects	Windows.Devices.Lights.Effects	windows-foundation,windows-graphics-imaging,windows-ui
+windows-devices-midi	Windows.Devices.Midi	windows-applicationmodel,windows-foundation
+windows-devices-perception	Windows.Devices.Perception	windows-foundation,windows-foundation-numerics,windows-media,windows-media-audio
+windows-devices-perception-provider	Windows.Devices.Perception.Provider	windows-foundation,windows-foundation-collections,windows-foundation-numerics,windows-media
+windows-devices-pointofservice	Windows.Devices.PointOfService	windows-applicationmodel,windows-foundation,windows-graphics-imaging
+windows-devices-pointofservice-provider	Windows.Devices.PointOfService.Provider	windows-applicationmodel,windows-devices-pointofservice,windows-foundation,windows-graphics-imaging
+windows-devices-portable	Windows.Devices.Portable	windows-applicationmodel
+windows-devices-power	Windows.Devices.Power	windows-foundation
+windows-devices-printers	Windows.Devices.Printers	windows-applicationmodel,windows-foundation,windows-foundation-collections,windows-graphics-printing,windows-graphics-printing-printticket
+windows-devices-printers-extensions	Windows.Devices.Printers.Extensions	windows-foundation
+windows-devices-pwm	Windows.Devices.Pwm	
+windows-devices-pwm-provider	Windows.Devices.Pwm.Provider	
+windows-devices-radios	Windows.Devices.Radios	
+windows-devices-scanners	Windows.Devices.Scanners	windows-applicationmodel,windows-foundation
+windows-devices-sensors	Windows.Devices.Sensors	windows-foundation
+windows-devices-sensors-custom	Windows.Devices.Sensors.Custom	windows-foundation
+windows-devices-serialcommunication	Windows.Devices.SerialCommunication	windows-applicationmodel,windows-foundation
+windows-devices-smartcards	Windows.Devices.SmartCards	windows-applicationmodel,windows-foundation,windows-foundation-collections
+windows-devices-spi	Windows.Devices.Spi	
+windows-devices-spi-provider	Windows.Devices.Spi.Provider	
+windows-devices-usb	Windows.Devices.Usb	windows-applicationmodel,windows-foundation
+windows-devices-wifi	Windows.Devices.WiFi	windows-applicationmodel,windows-foundation
+windows-devices-wifidirect	Windows.Devices.WiFiDirect	windows-applicationmodel
+windows-devices-wifidirect-services	Windows.Devices.WiFiDirect.Services	windows-applicationmodel
+windows-foundation	Windows.Foundation	
+windows-foundation-collections	Windows.Foundation.Collections	
+windows-foundation-diagnostics	Windows.Foundation.Diagnostics	windows-applicationmodel,windows-foundation
+windows-foundation-metadata	Windows.Foundation.Metadata	
+windows-foundation-numerics	Windows.Foundation.Numerics	
+windows-gaming-input	Windows.Gaming.Input	windows-applicationmodel,windows-devices-haptics,windows-devices-power,windows-gaming-input-forcefeedback
+windows-gaming-input-custom	Windows.Gaming.Input.Custom	windows-gaming-input
+windows-gaming-input-forcefeedback	Windows.Gaming.Input.ForceFeedback	windows-foundation,windows-foundation-numerics
+windows-gaming-input-preview	Windows.Gaming.Input.Preview	windows-applicationmodel
+windows-gaming-preview-gamesenumeration	Windows.Gaming.Preview.GamesEnumeration	windows-applicationmodel
+windows-gaming-ui	Windows.Gaming.UI	windows-applicationmodel,windows-foundation,windows-foundation-collections
+windows-gaming-xboxlive-storage	Windows.Gaming.XboxLive.Storage	windows-applicationmodel,windows-foundation
+windows-globalization-collation	Windows.Globalization.Collation	
+windows-globalization-datetimeformatting	Windows.Globalization.DateTimeFormatting	windows-foundation
+windows-globalization-fonts	Windows.Globalization.Fonts	windows-ui-text
+windows-globalization-numberformatting	Windows.Globalization.NumberFormatting	
+windows-globalization-phonenumberformatting	Windows.Globalization.PhoneNumberFormatting	
+windows-graphics	Windows.Graphics	
+windows-graphics-capture	Windows.Graphics.Capture	windows-applicationmodel,windows-foundation,windows-graphics,windows-graphics-directx-direct3d11,windows-ui
+windows-graphics-directx	Windows.Graphics.DirectX	
+windows-graphics-directx-direct3d11	Windows.Graphics.DirectX.Direct3D11	
+windows-graphics-display	Windows.Graphics.Display	windows-applicationmodel,windows-foundation
+windows-graphics-display-core	Windows.Graphics.Display.Core	
+windows-graphics-effects	Windows.Graphics.Effects	
+windows-graphics-holographic	Windows.Graphics.Holographic	windows-applicationmodel,windows-foundation,windows-foundation-numerics,windows-graphics-directx-direct3d11,windows-perception,windows-perception-spatial
+windows-graphics-imaging	Windows.Graphics.Imaging	windows-applicationmodel,windows-foundation
+windows-graphics-printing	Windows.Graphics.Printing	windows-applicationmodel,windows-foundation
+windows-graphics-printing-optiondetails	Windows.Graphics.Printing.OptionDetails	windows-graphics-printing
+windows-graphics-printing-printsupport	Windows.Graphics.Printing.PrintSupport	windows-applicationmodel,windows-data-xml-dom,windows-devices-printers,windows-foundation,windows-graphics-printing-printticket,windows-ui
+windows-graphics-printing-printticket	Windows.Graphics.Printing.PrintTicket	windows-data-xml-dom,windows-foundation
+windows-graphics-printing-protectedprint	Windows.Graphics.Printing.ProtectedPrint	
+windows-graphics-printing-workflow	Windows.Graphics.Printing.Workflow	windows-applicationmodel,windows-devices-printers,windows-foundation,windows-graphics-printing-printticket
+windows-graphics-printing3d	Windows.Graphics.Printing3D	windows-applicationmodel,windows-foundation,windows-foundation-collections,windows-foundation-numerics,windows-ui
+windows-management	Windows.Management	windows-foundation
+windows-management-core	Windows.Management.Core	windows-applicationmodel
+windows-management-deployment	Windows.Management.Deployment	windows-applicationmodel,windows-foundation
+windows-management-deployment-preview	Windows.Management.Deployment.Preview	
+windows-management-policies	Windows.Management.Policies	windows-applicationmodel
+windows-management-setup	Windows.Management.Setup	windows-foundation
+windows-management-update	Windows.Management.Update	windows-foundation,windows-foundation-collections
+windows-management-update-cluster	Windows.Management.Update.Cluster	windows-foundation
+windows-management-workplace	Windows.Management.Workplace	
+windows-media	Windows.Media	windows-applicationmodel,windows-foundation,windows-foundation-collections,windows-graphics-directx-direct3d11,windows-graphics-imaging
+windows-media-appbroadcasting	Windows.Media.AppBroadcasting	windows-applicationmodel
+windows-media-apprecording	Windows.Media.AppRecording	windows-applicationmodel,windows-foundation
+windows-media-audio	Windows.Media.Audio,Windows.Media.Capture,Windows.Media.Capture.Core,Windows.Media.Capture.Frames,Windows.Media.Core,Windows.Media.Devices,Windows.Media.Devices.Core,Windows.Media.Editing,Windows.Media.Effects,Windows.Media.MediaProperties,Windows.Media.Playback,Windows.Media.Protection	windows-applicationmodel,windows-foundation,windows-foundation-collections,windows-foundation-numerics,windows-graphics-directx-direct3d11,windows-graphics-imaging,windows-media,windows-media-casting,windows-media-faceanalysis,windows-media-streaming-adaptive,windows-networking-backgroundtransfer,windows-perception-spatial,windows-security-authentication-web,windows-ui
+windows-media-casting	Windows.Media.Casting	windows-applicationmodel,windows-foundation
+windows-media-closedcaptioning	Windows.Media.ClosedCaptioning	windows-ui
+windows-media-contentrestrictions	Windows.Media.ContentRestrictions	windows-applicationmodel
+windows-media-control	Windows.Media.Control	windows-applicationmodel,windows-foundation
+windows-media-core-preview	Windows.Media.Core.Preview	
+windows-media-dialprotocol	Windows.Media.DialProtocol	windows-applicationmodel,windows-foundation
+windows-media-faceanalysis	Windows.Media.FaceAnalysis	windows-graphics-imaging,windows-media
+windows-media-import	Windows.Media.Import	windows-applicationmodel,windows-foundation
+windows-media-miracast	Windows.Media.Miracast	windows-applicationmodel,windows-foundation,windows-graphics,windows-media-audio
+windows-media-ocr	Windows.Media.Ocr	windows-applicationmodel,windows-foundation,windows-graphics-imaging
+windows-media-playto	Windows.Media.PlayTo	windows-applicationmodel,windows-foundation,windows-foundation-collections
+windows-media-playlists	Windows.Media.Playlists	windows-applicationmodel
+windows-media-protection-playready	Windows.Media.Protection.PlayReady	windows-foundation,windows-foundation-collections,windows-media-audio
+windows-media-render	Windows.Media.Render	
+windows-media-speechsynthesis	Windows.Media.SpeechSynthesis	windows-applicationmodel,windows-media,windows-media-audio
+windows-media-streaming-adaptive	Windows.Media.Streaming.Adaptive	windows-applicationmodel,windows-foundation
+windows-media-transcoding	Windows.Media.Transcoding	windows-foundation,windows-media-audio
+windows-networking-backgroundtransfer	Windows.Networking.BackgroundTransfer	windows-applicationmodel,windows-foundation
+windows-networking-networkoperators	Windows.Networking.NetworkOperators	windows-applicationmodel,windows-data-xml-dom,windows-foundation
+windows-networking-proximity	Windows.Networking.Proximity	windows-applicationmodel,windows-foundation
+windows-networking-pushnotifications	Windows.Networking.PushNotifications	windows-applicationmodel,windows-foundation
+windows-networking-servicediscovery-dnssd	Windows.Networking.ServiceDiscovery.Dnssd	windows-applicationmodel
+windows-networking-vpn	Windows.Networking.Vpn	windows-applicationmodel,windows-foundation,windows-foundation-collections
+windows-networking-xboxlive	Windows.Networking.XboxLive	windows-applicationmodel
+windows-perception	Windows.Perception	windows-foundation
+windows-perception-automation-core	Windows.Perception.Automation.Core	
+windows-perception-people	Windows.Perception.People,Windows.UI.Input.Spatial	windows-applicationmodel,windows-devices-haptics,windows-devices-power,windows-foundation-numerics,windows-perception,windows-perception-spatial
+windows-perception-spatial	Windows.Perception.Spatial	windows-applicationmodel,windows-foundation-collections,windows-foundation-numerics,windows-perception
+windows-perception-spatial-preview	Windows.Perception.Spatial.Preview	windows-foundation-numerics,windows-perception-spatial
+windows-perception-spatial-surfaces	Windows.Perception.Spatial.Surfaces	windows-applicationmodel,windows-foundation,windows-foundation-numerics,windows-perception-spatial
+windows-security-authentication-identity	Windows.Security.Authentication.Identity	
+windows-security-authentication-identity-core	Windows.Security.Authentication.Identity.Core	windows-foundation
+windows-security-authentication-identity-provider	Windows.Security.Authentication.Identity.Provider	windows-applicationmodel
+windows-security-authentication-onlineid	Windows.Security.Authentication.OnlineId	windows-applicationmodel,windows-foundation
+windows-security-authentication-web	Windows.Security.Authentication.Web	windows-foundation,windows-foundation-collections
+windows-security-authorization-appcapabilityaccess	Windows.Security.Authorization.AppCapabilityAccess	windows-applicationmodel
+windows-security-credentials-ui	Windows.Security.Credentials.UI	windows-applicationmodel
+windows-security-cryptography	Windows.Security.Cryptography	windows-applicationmodel
+windows-security-cryptography-dataprotection	Windows.Security.Cryptography.DataProtection	windows-applicationmodel
+windows-security-dataprotection	Windows.Security.DataProtection	windows-applicationmodel,windows-foundation
+windows-security-enterprisedata	Windows.Security.EnterpriseData	windows-applicationmodel,windows-foundation
+windows-security-exchangeactivesyncprovisioning	Windows.Security.ExchangeActiveSyncProvisioning	windows-foundation
+windows-security-isolation	Windows.Security.Isolation	windows-foundation
+windows-services-cortana	Windows.Services.Cortana	windows-applicationmodel,windows-foundation
+windows-services-maps	Windows.Services.Maps	windows-devices-geolocation,windows-foundation
+windows-services-maps-guidance	Windows.Services.Maps.Guidance	windows-devices-geolocation,windows-foundation,windows-services-maps,windows-ui
+windows-services-maps-localsearch	Windows.Services.Maps.LocalSearch	windows-devices-geolocation,windows-foundation,windows-services-maps
+windows-services-maps-offlinemaps	Windows.Services.Maps.OfflineMaps	windows-devices-geolocation
+windows-services-store	Windows.Services.Store	windows-applicationmodel,windows-foundation
+windows-services-targetedcontent	Windows.Services.TargetedContent	windows-applicationmodel,windows-foundation
+windows-storage-accesscache	Windows.Storage.AccessCache	windows-applicationmodel
+windows-storage-bulkaccess	Windows.Storage.BulkAccess	windows-applicationmodel,windows-foundation
+windows-storage-compression	Windows.Storage.Compression	windows-applicationmodel
+windows-storage-pickers	Windows.Storage.Pickers	windows-applicationmodel,windows-foundation-collections
+windows-system-diagnostics-deviceportal	Windows.System.Diagnostics.DevicePortal	windows-applicationmodel,windows-foundation
+windows-system-diagnostics-telemetry	Windows.System.Diagnostics.Telemetry	
+windows-system-diagnostics-tracereporting	Windows.System.Diagnostics.TraceReporting	
+windows-system-display	Windows.System.Display	
+windows-system-implementation-fileexplorer	Windows.System.Implementation.FileExplorer	windows-applicationmodel
+windows-system-inventory	Windows.System.Inventory	
+windows-system-power	Windows.System.Power	windows-foundation
+windows-system-power-diagnostics	Windows.System.Power.Diagnostics	
+windows-system-power-thermal	Windows.System.Power.Thermal	
+windows-system-preview	Windows.System.Preview	windows-foundation
+windows-system-profile	Windows.System.Profile	windows-applicationmodel
+windows-system-profile-systemmanufacturers	Windows.System.Profile.SystemManufacturers	windows-foundation
+windows-system-remotedesktop	Windows.System.RemoteDesktop	
+windows-system-remotedesktop-input	Windows.System.RemoteDesktop.Input	
+windows-system-remotedesktop-provider	Windows.System.RemoteDesktop.Provider	windows-foundation,windows-ui
+windows-system-threading	Windows.System.Threading	windows-foundation
+windows-system-threading-core	Windows.System.Threading.Core	windows-foundation
+windows-system-update	Windows.System.Update	windows-foundation
+windows-system-userprofile	Windows.System.UserProfile	windows-applicationmodel,windows-foundation
+windows-ui	Windows.UI	
+windows-ui-accessibility	Windows.UI.Accessibility	windows-foundation
+windows-ui-applicationsettings	Windows.UI.ApplicationSettings	windows-applicationmodel,windows-ui-popups
+windows-ui-composition-core	Windows.UI.Composition.Core	windows-applicationmodel
+windows-ui-composition-desktop	Windows.UI.Composition.Desktop	
+windows-ui-composition-diagnostics	Windows.UI.Composition.Diagnostics	windows-applicationmodel
+windows-ui-composition-effects	Windows.UI.Composition.Effects	windows-graphics-effects
+windows-ui-composition-interactions	Windows.UI.Composition.Interactions	windows-applicationmodel,windows-foundation-numerics
+windows-ui-composition-scenes	Windows.UI.Composition.Scenes	windows-applicationmodel,windows-foundation,windows-foundation-numerics
+windows-ui-core-animationmetrics	Windows.UI.Core.AnimationMetrics	windows-foundation
+windows-ui-core-preview	Windows.UI.Core.Preview	windows-applicationmodel,windows-foundation
+windows-ui-input-core	Windows.UI.Input.Core	windows-applicationmodel
+windows-ui-input-inking	Windows.UI.Input.Inking	windows-applicationmodel,windows-foundation,windows-foundation-numerics,windows-ui
+windows-ui-input-inking-analysis	Windows.UI.Input.Inking.Analysis	windows-foundation,windows-ui-input-inking
+windows-ui-input-inking-core	Windows.UI.Input.Inking.Core	windows-applicationmodel,windows-foundation,windows-foundation-numerics,windows-ui-input-inking
+windows-ui-input-inking-preview	Windows.UI.Input.Inking.Preview	windows-applicationmodel,windows-foundation
+windows-ui-input-preview	Windows.UI.Input.Preview	windows-applicationmodel
+windows-ui-input-preview-injection	Windows.UI.Input.Preview.Injection	windows-gaming-input
+windows-ui-input-preview-text	Windows.UI.Input.Preview.Text	windows-applicationmodel,windows-foundation,windows-ui,windows-ui-text-core
+windows-ui-notifications-management	Windows.UI.Notifications.Management	windows-applicationmodel
+windows-ui-notifications-preview	Windows.UI.Notifications.Preview	windows-ui
+windows-ui-popups	Windows.UI.Popups	windows-foundation
+windows-ui-shell	Windows.UI.Shell	windows-applicationmodel,windows-foundation,windows-graphics-imaging,windows-ui,windows-ui-startscreen
+windows-ui-shell-companionwindows	Windows.UI.Shell.CompanionWindows	windows-foundation,windows-ui
+windows-ui-shell-tasks	Windows.UI.Shell.Tasks	windows-foundation
+windows-ui-startscreen	Windows.UI.StartScreen	windows-applicationmodel,windows-foundation,windows-perception-spatial,windows-ui
+windows-ui-text	Windows.UI.Text	windows-foundation,windows-ui
+windows-ui-text-core	Windows.UI.Text.Core	windows-applicationmodel,windows-foundation
+windows-ui-uiautomation	Windows.UI.UIAutomation	
+windows-ui-uiautomation-core	Windows.UI.UIAutomation.Core	windows-foundation,windows-ui-uiautomation
+windows-ui-viewmanagement-core	Windows.UI.ViewManagement.Core	windows-foundation,windows-ui
+windows-ui-webui	Windows.UI.WebUI	windows-applicationmodel,windows-applicationmodel-userdataaccounts-provider,windows-devices-printers-extensions,windows-foundation,windows-foundation-collections,windows-security-authentication-web,windows-ui,windows-web-ui
+windows-ui-windowmanagement-preview	Windows.UI.WindowManagement.Preview	windows-applicationmodel,windows-foundation
+windows-ui-xaml	Windows.UI.Xaml,Windows.UI.Xaml.Automation,Windows.UI.Xaml.Automation.Peers,Windows.UI.Xaml.Automation.Provider,Windows.UI.Xaml.Controls,Windows.UI.Xaml.Controls.Primitives,Windows.UI.Xaml.Data,Windows.UI.Xaml.Documents,Windows.UI.Xaml.Input,Windows.UI.Xaml.Media,Windows.UI.Xaml.Media.Animation,Windows.UI.Xaml.Media.Imaging,Windows.UI.Xaml.Media.Media3D,Windows.UI.Xaml.Navigation	windows-applicationmodel,windows-foundation,windows-foundation-collections,windows-foundation-numerics,windows-graphics-imaging,windows-media-audio,windows-media-casting,windows-media-playto,windows-ui,windows-ui-input-inking,windows-ui-text
+windows-ui-xaml-automation-text	Windows.UI.Xaml.Automation.Text	
+windows-ui-xaml-controls-maps	Windows.UI.Xaml.Controls.Maps	windows-applicationmodel,windows-devices-geolocation,windows-foundation,windows-foundation-numerics,windows-services-maps,windows-services-maps-localsearch,windows-ui,windows-ui-xaml
+windows-ui-xaml-core-direct	Windows.UI.Xaml.Core.Direct	windows-foundation,windows-ui,windows-ui-xaml
+windows-ui-xaml-hosting	Windows.UI.Xaml.Hosting	windows-applicationmodel,windows-foundation,windows-ui-xaml
+windows-ui-xaml-interop	Windows.UI.Xaml.Interop	
+windows-ui-xaml-markup	Windows.UI.Xaml.Markup	windows-applicationmodel,windows-foundation,windows-ui-xaml
+windows-ui-xaml-printing	Windows.UI.Xaml.Printing	windows-graphics-printing,windows-ui-xaml
+windows-ui-xaml-resources	Windows.UI.Xaml.Resources	
+windows-ui-xaml-shapes	Windows.UI.Xaml.Shapes	windows-applicationmodel,windows-ui-xaml
+windows-web	Windows.Web	windows-applicationmodel,windows-foundation
+windows-web-atompub	Windows.Web.AtomPub	windows-applicationmodel,windows-data-xml-dom,windows-foundation,windows-web-syndication
+windows-web-http-diagnostics	Windows.Web.Http.Diagnostics	windows-applicationmodel,windows-foundation
+windows-web-http-filters	Windows.Web.Http.Filters	windows-applicationmodel,windows-foundation
+windows-web-syndication	Windows.Web.Syndication	windows-applicationmodel,windows-data-xml-dom,windows-foundation
+windows-web-ui	Windows.Web.UI	windows-applicationmodel,windows-foundation,windows-ui
+windows-web-ui-interop	Windows.Web.UI.Interop	windows-applicationmodel,windows-foundation,windows-ui,windows-web-ui
+windows-win32-ai-machinelearning-directml	Windows.Win32.AI.MachineLearning.DirectML	windows-win32-graphics-direct3d12,windows-win32-system-com
+windows-win32-ai-machinelearning-winml	Windows.Win32.AI.MachineLearning.WinML	windows-win32-system-com
+windows-win32-data-htmlhelp	Windows.Win32.Data.HtmlHelp	windows-win32-system-com,windows-win32-ui-controls
+windows-win32-data-rightsmanagement	Windows.Win32.Data.RightsManagement	
+windows-win32-data-xml-msxml	Windows.Win32.Data.Xml.MsXml	windows-win32-system-com
+windows-win32-data-xml-xmllite	Windows.Win32.Data.Xml.XmlLite	windows-win32-system-com
+windows-win32-devices	Windows.Win32.Devices	
+windows-win32-devices-alljoyn	Windows.Win32.Devices.AllJoyn	
+windows-win32-devices-beep	Windows.Win32.Devices.Beep	
+windows-win32-devices-biometricframework	Windows.Win32.Devices.BiometricFramework	
+windows-win32-devices-bluetooth	Windows.Win32.Devices.Bluetooth	
+windows-win32-devices-cdrom	Windows.Win32.Devices.Cdrom	
+windows-win32-devices-communication	Windows.Win32.Devices.Communication	
+windows-win32-devices-deviceaccess	Windows.Win32.Devices.DeviceAccess	windows-win32-system-com
+windows-win32-devices-deviceanddriverinstallation	Windows.Win32.Devices.DeviceAndDriverInstallation	
+windows-win32-devices-devicequery	Windows.Win32.Devices.DeviceQuery	windows-win32-devices-properties,windows-win32-foundation
+windows-win32-devices-display	Windows.Win32.Devices.Display	windows-win32-foundation,windows-win32-graphics-gdi,windows-win32-system-com,windows-win32-system-console
+windows-win32-devices-dvd	Windows.Win32.Devices.Dvd	
+windows-win32-devices-enumeration-pnp	Windows.Win32.Devices.Enumeration.Pnp	windows-win32-system-com
+windows-win32-devices-fax	Windows.Win32.Devices.Fax	windows-win32-foundation,windows-win32-system-com
+windows-win32-devices-functiondiscovery	Windows.Win32.Devices.FunctionDiscovery	windows-win32-system-com
+windows-win32-devices-geolocation	Windows.Win32.Devices.Geolocation	windows-win32-system-com
+windows-win32-devices-humaninterfacedevice	Windows.Win32.Devices.HumanInterfaceDevice	windows-win32-foundation,windows-win32-system-com
+windows-win32-devices-imageacquisition	Windows.Win32.Devices.ImageAcquisition	windows-win32-system-com
+windows-win32-devices-nfc	Windows.Win32.Devices.Nfc	
+windows-win32-devices-nfp	Windows.Win32.Devices.Nfp	windows-win32-foundation
+windows-win32-devices-portabledevices	Windows.Win32.Devices.PortableDevices	windows-win32-foundation,windows-win32-system-com
+windows-win32-devices-properties	Windows.Win32.Devices.Properties	windows-win32-foundation
+windows-win32-devices-pwm	Windows.Win32.Devices.Pwm	
+windows-win32-devices-sensors	Windows.Win32.Devices.Sensors	windows-win32-system-com,windows-win32-system-com-structuredstorage
+windows-win32-devices-serialcommunication	Windows.Win32.Devices.SerialCommunication	windows-win32-foundation
+windows-win32-devices-tapi	Windows.Win32.Devices.Tapi	windows-win32-system-com
+windows-win32-devices-usb	Windows.Win32.Devices.Usb	
+windows-win32-devices-webservicesondevices	Windows.Win32.Devices.WebServicesOnDevices	windows-win32-system-com
+windows-win32-foundation	Windows.Win32.Foundation	
+windows-win32-foundation-metadata	Windows.Win32.Foundation.Metadata	
+windows-win32-gaming	Windows.Win32.Gaming	windows-win32-system-com
+windows-win32-globalization	Windows.Win32.Globalization	windows-win32-graphics-gdi,windows-win32-system-com
+windows-win32-graphics-compositionswapchain	Windows.Win32.Graphics.CompositionSwapchain	windows-win32-system-com
+windows-win32-graphics-dxcore	Windows.Win32.Graphics.DXCore	windows-win32-system-com
+windows-win32-graphics-direct2d	Windows.Win32.Graphics.Direct2D	windows-win32-graphics-direct2d-common,windows-win32-system-com
+windows-win32-graphics-direct2d-common	Windows.Win32.Graphics.Direct2D.Common	windows-win32-system-com
+windows-win32-graphics-direct3d	Windows.Win32.Graphics.Direct3D	windows-win32-system-com
+windows-win32-graphics-direct3d-dxc	Windows.Win32.Graphics.Direct3D.Dxc	windows-win32-system-com
+windows-win32-graphics-direct3d-fxc	Windows.Win32.Graphics.Direct3D.Fxc	
+windows-win32-graphics-direct3d10	Windows.Win32.Graphics.Direct3D10	windows-win32-graphics-dxgi-common,windows-win32-system-com
+windows-win32-graphics-direct3d11	Windows.Win32.Graphics.Direct3D11	windows-win32-graphics-dxgi-common,windows-win32-system-com
+windows-win32-graphics-direct3d11on12	Windows.Win32.Graphics.Direct3D11on12	windows-win32-system-com
+windows-win32-graphics-direct3d12	Windows.Win32.Graphics.Direct3D12	windows-win32-graphics-dxgi-common,windows-win32-system-com
+windows-win32-graphics-direct3d9	Windows.Win32.Graphics.Direct3D9	windows-win32-graphics-direct3d,windows-win32-system-com
+windows-win32-graphics-direct3d9on12	Windows.Win32.Graphics.Direct3D9on12	windows-win32-system-com
+windows-win32-graphics-directcomposition	Windows.Win32.Graphics.DirectComposition	windows-win32-graphics-dxgi-common,windows-win32-system-com
+windows-win32-graphics-directdraw	Windows.Win32.Graphics.DirectDraw	windows-win32-system-com
+windows-win32-graphics-directmanipulation	Windows.Win32.Graphics.DirectManipulation	windows-win32-system-com
+windows-win32-graphics-directwrite	Windows.Win32.Graphics.DirectWrite	windows-win32-graphics-direct2d-common,windows-win32-system-com
+windows-win32-graphics-dwm	Windows.Win32.Graphics.Dwm	
+windows-win32-graphics-dxgi	Windows.Win32.Graphics.Dxgi	windows-win32-graphics-dxgi-common,windows-win32-system-com
+windows-win32-graphics-dxgi-common	Windows.Win32.Graphics.Dxgi.Common	
+windows-win32-graphics-gdi	Windows.Win32.Graphics.Gdi	
+windows-win32-graphics-gdiplus	Windows.Win32.Graphics.GdiPlus	windows-win32-graphics-gdi,windows-win32-system-com
+windows-win32-graphics-hlsl	Windows.Win32.Graphics.Hlsl	
+windows-win32-graphics-imaging	Windows.Win32.Graphics.Imaging	windows-win32-graphics-direct2d-common,windows-win32-system-com
+windows-win32-graphics-imaging-d2d	Windows.Win32.Graphics.Imaging.D2D	windows-win32-graphics-imaging,windows-win32-system-com
+windows-win32-graphics-opengl	Windows.Win32.Graphics.OpenGL	windows-win32-graphics-gdi
+windows-win32-graphics-printing	Windows.Win32.Graphics.Printing	windows-win32-devices-display,windows-win32-graphics-gdi,windows-win32-system-com
+windows-win32-graphics-printing-printticket	Windows.Win32.Graphics.Printing.PrintTicket	
+windows-win32-management-mobiledevicemanagementregistration	Windows.Win32.Management.MobileDeviceManagementRegistration	
+windows-win32-media	Windows.Win32.Media	windows-win32-system-com
+windows-win32-media-audio	Windows.Win32.Media.Audio	windows-win32-system-com
+windows-win32-media-audio-apo	Windows.Win32.Media.Audio.Apo	windows-win32-system-com
+windows-win32-media-audio-directmusic	Windows.Win32.Media.Audio.DirectMusic	windows-win32-media-audio,windows-win32-media-multimedia,windows-win32-system-com
+windows-win32-media-audio-directsound	Windows.Win32.Media.Audio.DirectSound	windows-win32-graphics-direct3d,windows-win32-system-com
+windows-win32-media-audio-endpoints	Windows.Win32.Media.Audio.Endpoints	windows-win32-media-audio,windows-win32-system-com
+windows-win32-media-audio-xaudio2	Windows.Win32.Media.Audio.XAudio2	windows-win32-system-com
+windows-win32-media-devicemanager	Windows.Win32.Media.DeviceManager	windows-win32-system-com,windows-win32-system-com-structuredstorage
+windows-win32-media-directshow	Windows.Win32.Media.DirectShow	windows-win32-graphics-directdraw,windows-win32-graphics-gdi,windows-win32-media,windows-win32-media-audio,windows-win32-media-mediafoundation,windows-win32-system-com,windows-win32-system-com-structuredstorage,windows-win32-system-diagnostics-etw
+windows-win32-media-directshow-tv	Windows.Win32.Media.DirectShow.Tv	windows-win32-media-directshow,windows-win32-media-kernelstreaming,windows-win32-media-mediafoundation,windows-win32-system-com
+windows-win32-media-directshow-xml	Windows.Win32.Media.DirectShow.Xml	windows-win32-system-com
+windows-win32-media-dxmediaobjects	Windows.Win32.Media.DxMediaObjects	windows-win32-system-com
+windows-win32-media-kernelstreaming	Windows.Win32.Media.KernelStreaming	windows-win32-foundation,windows-win32-media,windows-win32-system-com
+windows-win32-media-librarysharingservices	Windows.Win32.Media.LibrarySharingServices	windows-win32-system-com
+windows-win32-media-mediafoundation	Windows.Win32.Media.MediaFoundation	windows-win32-foundation,windows-win32-graphics-direct3d12,windows-win32-graphics-dxgi-common,windows-win32-graphics-gdi,windows-win32-system-com
+windows-win32-media-mediaplayer	Windows.Win32.Media.MediaPlayer	windows-win32-system-com
+windows-win32-media-multimedia	Windows.Win32.Media.Multimedia	windows-win32-graphics-gdi,windows-win32-media-audio,windows-win32-system-com
+windows-win32-media-pictureacquisition	Windows.Win32.Media.PictureAcquisition	windows-win32-system-com
+windows-win32-media-speech	Windows.Win32.Media.Speech	windows-win32-system-com
+windows-win32-media-streaming	Windows.Win32.Media.Streaming	windows-win32-foundation
+windows-win32-media-windowsmediaformat	Windows.Win32.Media.WindowsMediaFormat	windows-win32-graphics-gdi,windows-win32-system-com
+windows-win32-networkmanagement-dhcp	Windows.Win32.NetworkManagement.Dhcp	
+windows-win32-networkmanagement-dns	Windows.Win32.NetworkManagement.Dns	
+windows-win32-networkmanagement-internetconnectionwizard	Windows.Win32.NetworkManagement.InternetConnectionWizard	
+windows-win32-networkmanagement-iphelper	Windows.Win32.NetworkManagement.IpHelper	windows-win32-networking-winsock,windows-win32-networkmanagement-ndis
+windows-win32-networkmanagement-mobilebroadband	Windows.Win32.NetworkManagement.MobileBroadband	windows-win32-system-com
+windows-win32-networkmanagement-multicast	Windows.Win32.NetworkManagement.Multicast	windows-win32-foundation
+windows-win32-networkmanagement-ndis	Windows.Win32.NetworkManagement.Ndis	
+windows-win32-networkmanagement-netbios	Windows.Win32.NetworkManagement.NetBios	
+windows-win32-networkmanagement-netmanagement	Windows.Win32.NetworkManagement.NetManagement	windows-win32-system-com
+windows-win32-networkmanagement-netshell	Windows.Win32.NetworkManagement.NetShell	
+windows-win32-networkmanagement-networkdiagnosticsframework	Windows.Win32.NetworkManagement.NetworkDiagnosticsFramework	windows-win32-system-com
+windows-win32-networkmanagement-networkpolicyserver	Windows.Win32.NetworkManagement.NetworkPolicyServer	windows-win32-system-com
+windows-win32-networkmanagement-p2p	Windows.Win32.NetworkManagement.P2P	windows-win32-networking-winsock,windows-win32-system-com
+windows-win32-networkmanagement-qos	Windows.Win32.NetworkManagement.QoS	windows-win32-networking-winsock,windows-win32-networkmanagement-ndis
+windows-win32-networkmanagement-rras	Windows.Win32.NetworkManagement.Rras	windows-win32-networking-winsock,windows-win32-security-cryptography
+windows-win32-networkmanagement-snmp	Windows.Win32.NetworkManagement.Snmp	
+windows-win32-networkmanagement-wnet	Windows.Win32.NetworkManagement.WNet	
+windows-win32-networkmanagement-webdav	Windows.Win32.NetworkManagement.WebDav	
+windows-win32-networkmanagement-wifi	Windows.Win32.NetworkManagement.WiFi	windows-win32-foundation,windows-win32-networkmanagement-ndis,windows-win32-security-extensibleauthenticationprotocol,windows-win32-system-com
+windows-win32-networkmanagement-windowsconnectnow	Windows.Win32.NetworkManagement.WindowsConnectNow	windows-win32-system-com
+windows-win32-networkmanagement-windowsconnectionmanager	Windows.Win32.NetworkManagement.WindowsConnectionManager	
+windows-win32-networkmanagement-windowsfilteringplatform	Windows.Win32.NetworkManagement.WindowsFilteringPlatform	
+windows-win32-networkmanagement-windowsfirewall	Windows.Win32.NetworkManagement.WindowsFirewall	windows-win32-system-com
+windows-win32-networkmanagement-windowsnetworkvirtualization	Windows.Win32.NetworkManagement.WindowsNetworkVirtualization	windows-win32-networking-winsock
+windows-win32-networking-activedirectory	Windows.Win32.Networking.ActiveDirectory	windows-win32-system-com
+windows-win32-networking-backgroundintelligenttransferservice	Windows.Win32.Networking.BackgroundIntelligentTransferService	windows-win32-system-com
+windows-win32-networking-clustering	Windows.Win32.Networking.Clustering	windows-win32-security,windows-win32-system-com
+windows-win32-networking-deliveryoptimization	Windows.Win32.Networking.DeliveryOptimization	windows-win32-system-com
+windows-win32-networking-httpserver	Windows.Win32.Networking.HttpServer	windows-win32-networking-winsock
+windows-win32-networking-ldap	Windows.Win32.Networking.Ldap	
+windows-win32-networking-networklistmanager	Windows.Win32.Networking.NetworkListManager	windows-win32-system-com
+windows-win32-networking-remotedifferentialcompression	Windows.Win32.Networking.RemoteDifferentialCompression	windows-win32-system-com
+windows-win32-networking-websocket	Windows.Win32.Networking.WebSocket	
+windows-win32-networking-winhttp	Windows.Win32.Networking.WinHttp	windows-win32-networking-winsock,windows-win32-system-com
+windows-win32-networking-wininet	Windows.Win32.Networking.WinInet	windows-win32-security-authentication-identity,windows-win32-system-com
+windows-win32-networking-winsock	Windows.Win32.Networking.WinSock	windows-win32-system-com,windows-win32-system-kernel
+windows-win32-networking-windowswebservices	Windows.Win32.Networking.WindowsWebServices	windows-win32-system-winrt
+windows-win32-security	Windows.Win32.Security	
+windows-win32-security-applocker	Windows.Win32.Security.AppLocker	
+windows-win32-security-authentication-identity	Windows.Win32.Security.Authentication.Identity	windows-win32-security,windows-win32-security-credentials,windows-win32-security-cryptography,windows-win32-system-com,windows-win32-system-kernel,windows-win32-system-passwordmanagement,windows-win32-system-rpc
+windows-win32-security-authentication-identity-provider	Windows.Win32.Security.Authentication.Identity.Provider	windows-win32-system-com
+windows-win32-security-authentication-webauthn	Windows.Win32.Security.Authentication.WebAuthn	windows-win32-system-com
+windows-win32-security-authorization	Windows.Win32.Security.Authorization	windows-win32-system-com
+windows-win32-security-authorization-ui	Windows.Win32.Security.Authorization.UI	windows-win32-system-com
+windows-win32-security-configurationsnapin	Windows.Win32.Security.ConfigurationSnapin	windows-win32-system-com
+windows-win32-security-credentials	Windows.Win32.Security.Credentials	
+windows-win32-security-cryptography	Windows.Win32.Security.Cryptography	windows-win32-system-com
+windows-win32-security-cryptography-catalog	Windows.Win32.Security.Cryptography.Catalog	windows-win32-security-cryptography
+windows-win32-security-cryptography-certificates	Windows.Win32.Security.Cryptography.Certificates	windows-win32-security-cryptography,windows-win32-system-com
+windows-win32-security-cryptography-sip	Windows.Win32.Security.Cryptography.Sip	windows-win32-security-cryptography
+windows-win32-security-cryptography-ui	Windows.Win32.Security.Cryptography.UI	
+windows-win32-security-diagnosticdataquery	Windows.Win32.Security.DiagnosticDataQuery	
+windows-win32-security-directoryservices	Windows.Win32.Security.DirectoryServices	
+windows-win32-security-enterprisedata	Windows.Win32.Security.EnterpriseData	windows-win32-system-winrt
+windows-win32-security-extensibleauthenticationprotocol	Windows.Win32.Security.ExtensibleAuthenticationProtocol	windows-win32-system-com
+windows-win32-security-isolation	Windows.Win32.Security.Isolation	windows-win32-system-com
+windows-win32-security-licenseprotection	Windows.Win32.Security.LicenseProtection	
+windows-win32-security-networkaccessprotection	Windows.Win32.Security.NetworkAccessProtection	
+windows-win32-security-tpm	Windows.Win32.Security.Tpm	windows-win32-system-com
+windows-win32-security-wintrust	Windows.Win32.Security.WinTrust	windows-win32-security-cryptography
+windows-win32-security-winwlx	Windows.Win32.Security.WinWlx	windows-win32-security
+windows-win32-storage-cabinets	Windows.Win32.Storage.Cabinets	
+windows-win32-storage-cloudfilters	Windows.Win32.Storage.CloudFilters	windows-win32-storage-filesystem
+windows-win32-storage-compression	Windows.Win32.Storage.Compression	
+windows-win32-storage-datadeduplication	Windows.Win32.Storage.DataDeduplication	windows-win32-system-com
+windows-win32-storage-distributedfilesystem	Windows.Win32.Storage.DistributedFileSystem	
+windows-win32-storage-enhancedstorage	Windows.Win32.Storage.EnhancedStorage	windows-win32-system-com
+windows-win32-storage-filehistory	Windows.Win32.Storage.FileHistory	windows-win32-system-com
+windows-win32-storage-fileserverresourcemanager	Windows.Win32.Storage.FileServerResourceManager	windows-win32-system-com
+windows-win32-storage-filesystem	Windows.Win32.Storage.FileSystem	windows-win32-system-com
+windows-win32-storage-imapi	Windows.Win32.Storage.Imapi	windows-win32-system-com
+windows-win32-storage-indexserver	Windows.Win32.Storage.IndexServer	windows-win32-system-com,windows-win32-system-com-structuredstorage
+windows-win32-storage-installablefilesystems	Windows.Win32.Storage.InstallableFileSystems	
+windows-win32-storage-iscsidisc	Windows.Win32.Storage.IscsiDisc	windows-win32-system-ioctl
+windows-win32-storage-jet	Windows.Win32.Storage.Jet	
+windows-win32-storage-nvme	Windows.Win32.Storage.Nvme	
+windows-win32-storage-offlinefiles	Windows.Win32.Storage.OfflineFiles	windows-win32-system-com
+windows-win32-storage-operationrecorder	Windows.Win32.Storage.OperationRecorder	
+windows-win32-storage-packaging-appx	Windows.Win32.Storage.Packaging.Appx	windows-win32-system-com
+windows-win32-storage-packaging-opc	Windows.Win32.Storage.Packaging.Opc	windows-win32-system-com
+windows-win32-storage-projectedfilesystem	Windows.Win32.Storage.ProjectedFileSystem	
+windows-win32-storage-structuredstorage	Windows.Win32.Storage.StructuredStorage	
+windows-win32-storage-vhd	Windows.Win32.Storage.Vhd	
+windows-win32-storage-virtualdiskservice	Windows.Win32.Storage.VirtualDiskService	windows-win32-storage-vhd,windows-win32-system-com
+windows-win32-storage-vss	Windows.Win32.Storage.Vss	windows-win32-system-com
+windows-win32-storage-xps	Windows.Win32.Storage.Xps	windows-win32-system-com
+windows-win32-storage-xps-printing	Windows.Win32.Storage.Xps.Printing	windows-win32-system-com
+windows-win32-system-addressbook	Windows.Win32.System.AddressBook	windows-win32-system-com
+windows-win32-system-antimalware	Windows.Win32.System.Antimalware	windows-win32-system-com
+windows-win32-system-applicationinstallationandservicing	Windows.Win32.System.ApplicationInstallationAndServicing	windows-win32-system-com,windows-win32-system-windowsprogramming
+windows-win32-system-applicationverifier	Windows.Win32.System.ApplicationVerifier	
+windows-win32-system-assessmenttool	Windows.Win32.System.AssessmentTool	windows-win32-system-com,windows-win32-ui-accessibility
+windows-win32-system-clrhosting	Windows.Win32.System.ClrHosting	windows-win32-system-com
+windows-win32-system-com	Windows.Win32.System.Com,Windows.Win32.System.Ole,Windows.Win32.System.Variant	windows-win32-security
+windows-win32-system-com-callobj	Windows.Win32.System.Com.CallObj	windows-win32-system-com
+windows-win32-system-com-channelcredentials	Windows.Win32.System.Com.ChannelCredentials	windows-win32-system-com
+windows-win32-system-com-events	Windows.Win32.System.Com.Events	windows-win32-system-com
+windows-win32-system-com-marshal	Windows.Win32.System.Com.Marshal	windows-win32-system-com
+windows-win32-system-com-structuredstorage	Windows.Win32.System.Com.StructuredStorage	windows-win32-system-com
+windows-win32-system-com-ui	Windows.Win32.System.Com.UI	windows-win32-system-com
+windows-win32-system-com-urlmon	Windows.Win32.System.Com.Urlmon	windows-win32-system-com
+windows-win32-system-componentservices	Windows.Win32.System.ComponentServices	windows-win32-system-com
+windows-win32-system-console	Windows.Win32.System.Console	
+windows-win32-system-contacts	Windows.Win32.System.Contacts	windows-win32-system-com
+windows-win32-system-correlationvector	Windows.Win32.System.CorrelationVector	
+windows-win32-system-dataexchange	Windows.Win32.System.DataExchange	windows-win32-security
+windows-win32-system-deploymentservices	Windows.Win32.System.DeploymentServices	windows-win32-system-com
+windows-win32-system-desktopsharing	Windows.Win32.System.DesktopSharing	windows-win32-system-com
+windows-win32-system-developerlicensing	Windows.Win32.System.DeveloperLicensing	
+windows-win32-system-diagnostics-ceip	Windows.Win32.System.Diagnostics.Ceip	
+windows-win32-system-diagnostics-clrprofiling	Windows.Win32.System.Diagnostics.ClrProfiling	windows-win32-system-com
+windows-win32-system-diagnostics-debug	Windows.Win32.System.Diagnostics.Debug	windows-win32-storage-filesystem,windows-win32-system-com,windows-win32-system-kernel,windows-win32-system-time
+windows-win32-system-diagnostics-debug-activescript	Windows.Win32.System.Diagnostics.Debug.ActiveScript	windows-win32-system-com
+windows-win32-system-diagnostics-debug-extensions	Windows.Win32.System.Diagnostics.Debug.Extensions	windows-win32-system-com,windows-win32-system-diagnostics-debug,windows-win32-system-kernel
+windows-win32-system-diagnostics-debug-webapp	Windows.Win32.System.Diagnostics.Debug.WebApp	windows-win32-system-com
+windows-win32-system-diagnostics-etw	Windows.Win32.System.Diagnostics.Etw	windows-win32-system-com,windows-win32-system-time
+windows-win32-system-diagnostics-processsnapshotting	Windows.Win32.System.Diagnostics.ProcessSnapshotting	windows-win32-system-memory
+windows-win32-system-diagnostics-toolhelp	Windows.Win32.System.Diagnostics.ToolHelp	
+windows-win32-system-diagnostics-tracelogging	Windows.Win32.System.Diagnostics.TraceLogging	
+windows-win32-system-distributedtransactioncoordinator	Windows.Win32.System.DistributedTransactionCoordinator	windows-win32-system-com
+windows-win32-system-environment	Windows.Win32.System.Environment	
+windows-win32-system-errorreporting	Windows.Win32.System.ErrorReporting	windows-win32-system-diagnostics-debug
+windows-win32-system-eventcollector	Windows.Win32.System.EventCollector	
+windows-win32-system-eventlog	Windows.Win32.System.EventLog	
+windows-win32-system-eventnotificationservice	Windows.Win32.System.EventNotificationService	windows-win32-system-com
+windows-win32-system-grouppolicy	Windows.Win32.System.GroupPolicy	windows-win32-system-com
+windows-win32-system-hostcompute	Windows.Win32.System.HostCompute	
+windows-win32-system-hostcomputenetwork	Windows.Win32.System.HostComputeNetwork	
+windows-win32-system-hostcomputesystem	Windows.Win32.System.HostComputeSystem	
+windows-win32-system-hypervisor	Windows.Win32.System.Hypervisor	
+windows-win32-system-io	Windows.Win32.System.IO	
+windows-win32-system-iis	Windows.Win32.System.Iis	windows-win32-security-cryptography,windows-win32-system-com
+windows-win32-system-ioctl	Windows.Win32.System.Ioctl	windows-win32-foundation,windows-win32-security,windows-win32-storage-filesystem,windows-win32-storage-vhd
+windows-win32-system-jobobjects	Windows.Win32.System.JobObjects	windows-win32-system-threading
+windows-win32-system-js	Windows.Win32.System.Js	
+windows-win32-system-kernel	Windows.Win32.System.Kernel	
+windows-win32-system-libraryloader	Windows.Win32.System.LibraryLoader	
+windows-win32-system-mailslots	Windows.Win32.System.Mailslots	
+windows-win32-system-mapi	Windows.Win32.System.Mapi	
+windows-win32-system-memory	Windows.Win32.System.Memory	
+windows-win32-system-memory-nonvolatile	Windows.Win32.System.Memory.NonVolatile	
+windows-win32-system-messagequeuing	Windows.Win32.System.MessageQueuing	windows-win32-system-com,windows-win32-system-com-structuredstorage
+windows-win32-system-mixedreality	Windows.Win32.System.MixedReality	
+windows-win32-system-mmc	Windows.Win32.System.Mmc	windows-win32-system-com
+windows-win32-system-parentalcontrols	Windows.Win32.System.ParentalControls	windows-win32-system-com
+windows-win32-system-passwordmanagement	Windows.Win32.System.PasswordManagement	
+windows-win32-system-performance	Windows.Win32.System.Performance	windows-win32-system-com
+windows-win32-system-performance-hardwarecounterprofiling	Windows.Win32.System.Performance.HardwareCounterProfiling	
+windows-win32-system-pipes	Windows.Win32.System.Pipes	
+windows-win32-system-power	Windows.Win32.System.Power	windows-win32-foundation
+windows-win32-system-processstatus	Windows.Win32.System.ProcessStatus	
+windows-win32-system-realtimecommunications	Windows.Win32.System.RealTimeCommunications	windows-win32-networking-winsock,windows-win32-system-com
+windows-win32-system-recovery	Windows.Win32.System.Recovery	
+windows-win32-system-registry	Windows.Win32.System.Registry	
+windows-win32-system-remoteassistance	Windows.Win32.System.RemoteAssistance	windows-win32-system-com
+windows-win32-system-remotedesktop	Windows.Win32.System.RemoteDesktop	windows-win32-system-com,windows-win32-system-com-structuredstorage
+windows-win32-system-remotemanagement	Windows.Win32.System.RemoteManagement	windows-win32-system-com
+windows-win32-system-restartmanager	Windows.Win32.System.RestartManager	
+windows-win32-system-restore	Windows.Win32.System.Restore	
+windows-win32-system-rpc	Windows.Win32.System.Rpc	
+windows-win32-system-search	Windows.Win32.System.Search	windows-win32-storage-indexserver,windows-win32-system-com,windows-win32-system-com-structuredstorage,windows-win32-system-distributedtransactioncoordinator
+windows-win32-system-search-common	Windows.Win32.System.Search.Common	
+windows-win32-system-securitycenter	Windows.Win32.System.SecurityCenter	windows-win32-system-com
+windows-win32-system-serverbackup	Windows.Win32.System.ServerBackup	windows-win32-system-com
+windows-win32-system-services	Windows.Win32.System.Services	
+windows-win32-system-settingsmanagementinfrastructure	Windows.Win32.System.SettingsManagementInfrastructure	windows-win32-system-com
+windows-win32-system-setupandmigration	Windows.Win32.System.SetupAndMigration	
+windows-win32-system-shutdown	Windows.Win32.System.Shutdown	
+windows-win32-system-sideshow	Windows.Win32.System.SideShow	windows-win32-system-com
+windows-win32-system-stationsanddesktops	Windows.Win32.System.StationsAndDesktops	
+windows-win32-system-subsystemforlinux	Windows.Win32.System.SubsystemForLinux	
+windows-win32-system-systeminformation	Windows.Win32.System.SystemInformation,Windows.Win32.System.SystemServices	windows-win32-security,windows-win32-system-power
+windows-win32-system-taskscheduler	Windows.Win32.System.TaskScheduler	windows-win32-system-com
+windows-win32-system-threading	Windows.Win32.System.Threading	windows-win32-foundation,windows-win32-system-com,windows-win32-system-kernel
+windows-win32-system-time	Windows.Win32.System.Time	
+windows-win32-system-tpmbaseservices	Windows.Win32.System.TpmBaseServices	
+windows-win32-system-transactionserver	Windows.Win32.System.TransactionServer	windows-win32-system-com
+windows-win32-system-updateagent	Windows.Win32.System.UpdateAgent	windows-win32-system-com
+windows-win32-system-updateassessment	Windows.Win32.System.UpdateAssessment	windows-win32-system-com
+windows-win32-system-useraccesslogging	Windows.Win32.System.UserAccessLogging	windows-win32-networking-winsock
+windows-win32-system-virtualdosmachines	Windows.Win32.System.VirtualDosMachines	windows-win32-system-kernel
+windows-win32-system-winrt	Windows.Win32.System.WinRT	windows-win32-system-com
+windows-win32-system-winrt-alljoyn	Windows.Win32.System.WinRT.AllJoyn	windows-win32-system-winrt
+windows-win32-system-winrt-composition	Windows.Win32.System.WinRT.Composition	windows-win32-system-com,windows-win32-system-winrt
+windows-win32-system-winrt-coreinputview	Windows.Win32.System.WinRT.CoreInputView	windows-win32-system-winrt
+windows-win32-system-winrt-direct3d11	Windows.Win32.System.WinRT.Direct3D11	windows-win32-system-com
+windows-win32-system-winrt-display	Windows.Win32.System.WinRT.Display	windows-win32-system-com
+windows-win32-system-winrt-graphics-capture	Windows.Win32.System.WinRT.Graphics.Capture	windows-win32-system-com
+windows-win32-system-winrt-graphics-direct2d	Windows.Win32.System.WinRT.Graphics.Direct2D	windows-win32-system-com
+windows-win32-system-winrt-graphics-imaging	Windows.Win32.System.WinRT.Graphics.Imaging	windows-win32-system-winrt
+windows-win32-system-winrt-holographic	Windows.Win32.System.WinRT.Holographic	windows-win32-system-winrt
+windows-win32-system-winrt-isolation	Windows.Win32.System.WinRT.Isolation	windows-win32-system-com
+windows-win32-system-winrt-ml	Windows.Win32.System.WinRT.ML	windows-win32-system-com
+windows-win32-system-winrt-media	Windows.Win32.System.WinRT.Media	windows-win32-system-winrt
+windows-win32-system-winrt-metadata	Windows.Win32.System.WinRT.Metadata	windows-win32-system-com
+windows-win32-system-winrt-pdf	Windows.Win32.System.WinRT.Pdf	windows-win32-graphics-direct2d-common,windows-win32-system-com
+windows-win32-system-winrt-printing	Windows.Win32.System.WinRT.Printing	windows-win32-system-com,windows-win32-system-winrt
+windows-win32-system-winrt-shell	Windows.Win32.System.WinRT.Shell	windows-win32-system-com
+windows-win32-system-winrt-storage	Windows.Win32.System.WinRT.Storage	windows-win32-system-com
+windows-win32-system-winrt-xaml	Windows.Win32.System.WinRT.Xaml	windows-win32-system-com
+windows-win32-system-windowsprogramming	Windows.Win32.System.WindowsProgramming	windows-win32-foundation,windows-win32-system-com,windows-win32-system-kernel
+windows-win32-system-windowssync	Windows.Win32.System.WindowsSync	windows-win32-system-com,windows-win32-ui-shell-propertiessystem
+windows-win32-system-wmi	Windows.Win32.System.Wmi	windows-win32-system-com
+windows-win32-ui-accessibility	Windows.Win32.UI.Accessibility	windows-win32-system-com
+windows-win32-ui-animation	Windows.Win32.UI.Animation	windows-win32-system-com
+windows-win32-ui-colorsystem	Windows.Win32.UI.ColorSystem	windows-win32-graphics-gdi,windows-win32-system-com
+windows-win32-ui-controls	Windows.Win32.UI.Controls	windows-win32-system-com
+windows-win32-ui-controls-dialogs	Windows.Win32.UI.Controls.Dialogs	windows-win32-system-com,windows-win32-ui-controls
+windows-win32-ui-controls-richedit	Windows.Win32.UI.Controls.RichEdit	windows-win32-system-com,windows-win32-ui-controls
+windows-win32-ui-hidpi	Windows.Win32.UI.HiDpi	
+windows-win32-ui-input	Windows.Win32.UI.Input	
+windows-win32-ui-input-gameinput	Windows.Win32.UI.Input.GameInput	windows-win32-foundation,windows-win32-system-com
+windows-win32-ui-input-ime	Windows.Win32.UI.Input.Ime	windows-win32-graphics-gdi,windows-win32-system-com
+windows-win32-ui-input-ink	Windows.Win32.UI.Input.Ink	windows-win32-system-com
+windows-win32-ui-input-keyboardandmouse	Windows.Win32.UI.Input.KeyboardAndMouse	
+windows-win32-ui-input-pointer	Windows.Win32.UI.Input.Pointer	
+windows-win32-ui-input-radial	Windows.Win32.UI.Input.Radial	windows-win32-system-winrt
+windows-win32-ui-input-touch	Windows.Win32.UI.Input.Touch	windows-win32-system-com
+windows-win32-ui-input-xboxcontroller	Windows.Win32.UI.Input.XboxController	
+windows-win32-ui-interactioncontext	Windows.Win32.UI.InteractionContext	
+windows-win32-ui-legacywindowsenvironmentfeatures	Windows.Win32.UI.LegacyWindowsEnvironmentFeatures	windows-win32-system-com
+windows-win32-ui-magnification	Windows.Win32.UI.Magnification	
+windows-win32-ui-notifications	Windows.Win32.UI.Notifications	windows-win32-system-com
+windows-win32-ui-ribbon	Windows.Win32.UI.Ribbon	windows-win32-system-com
+windows-win32-ui-shell	Windows.Win32.UI.Shell	windows-win32-networkmanagement-wnet,windows-win32-system-com,windows-win32-system-console,windows-win32-ui-shell-common
+windows-win32-ui-shell-common	Windows.Win32.UI.Shell.Common	windows-win32-system-com
+windows-win32-ui-shell-propertiessystem	Windows.Win32.UI.Shell.PropertiesSystem	windows-win32-system-com
+windows-win32-ui-tabletpc	Windows.Win32.UI.TabletPC	windows-win32-graphics-gdi,windows-win32-system-com,windows-win32-ui-controls
+windows-win32-ui-textservices	Windows.Win32.UI.TextServices	windows-win32-system-com
+windows-win32-ui-windowsandmessaging	Windows.Win32.UI.WindowsAndMessaging	windows-win32-graphics-gdi
+windows-win32-ui-wpf	Windows.Win32.UI.Wpf	windows-win32-system-com
+windows-win32-ui-xaml-diagnostics	Windows.Win32.UI.Xaml.Diagnostics	windows-win32-system-com
+windows-win32-web-internetexplorer	Windows.Win32.Web.InternetExplorer	windows-win32-system-com
+windows-win32-web-mshtml	Windows.Win32.Web.MsHtml	windows-win32-system-com

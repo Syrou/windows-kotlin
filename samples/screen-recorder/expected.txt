@@ -1,0 +1,2 @@
+capture: the window's frames arrived
+file: H.264, 90 frames, 3000 ms

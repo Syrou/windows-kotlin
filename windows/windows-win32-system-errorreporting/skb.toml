@@ -1,0 +1,10 @@
+[module]
+name = "windows-win32-system-errorreporting"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-system-diagnostics-debug = { path = "../windows-win32-system-diagnostics-debug" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.System.ErrorReporting"

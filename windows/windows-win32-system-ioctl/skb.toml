@@ -1,0 +1,13 @@
+[module]
+name = "windows-win32-system-ioctl"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-foundation = { path = "../windows-win32-foundation" }
+windows-win32-security = { path = "../windows-win32-security" }
+windows-win32-storage-filesystem = { path = "../windows-win32-storage-filesystem" }
+windows-win32-storage-vhd = { path = "../windows-win32-storage-vhd" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.System.Ioctl"

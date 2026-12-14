@@ -1,0 +1,11 @@
+[module]
+name = "windows-ui-input-inking-analysis"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-foundation = { path = "../windows-foundation" }
+windows-ui-input-inking = { path = "../windows-ui-input-inking" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.UI.Input.Inking.Analysis"

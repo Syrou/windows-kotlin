@@ -1,0 +1,11 @@
+[module]
+name = "windows-applicationmodel-store"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-foundation = { path = "../windows-foundation" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.ApplicationModel.Store"

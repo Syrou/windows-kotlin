@@ -1,0 +1,13 @@
+[module]
+name = "windows-win32-system-diagnostics-debug"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-storage-filesystem = { path = "../windows-win32-storage-filesystem" }
+windows-win32-system-com = { path = "../windows-win32-system-com" }
+windows-win32-system-kernel = { path = "../windows-win32-system-kernel" }
+windows-win32-system-time = { path = "../windows-win32-system-time" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.System.Diagnostics.Debug"

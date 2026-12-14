@@ -1,0 +1,10 @@
+[module]
+name = "windows-win32-system-settingsmanagementinfrastructure"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-system-com = { path = "../windows-win32-system-com" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.System.SettingsManagementInfrastructure"

@@ -1,0 +1,13 @@
+[module]
+name = "windows-gaming-input"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-devices-haptics = { path = "../windows-devices-haptics" }
+windows-devices-power = { path = "../windows-devices-power" }
+windows-gaming-input-forcefeedback = { path = "../windows-gaming-input-forcefeedback" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Gaming.Input"

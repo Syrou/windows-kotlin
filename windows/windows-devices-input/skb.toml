@@ -1,0 +1,11 @@
+[module]
+name = "windows-devices-input"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-devices-haptics = { path = "../windows-devices-haptics" }
+windows-foundation = { path = "../windows-foundation" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Devices.Input"

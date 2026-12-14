@@ -1,0 +1,9 @@
+[module]
+name = "windows-devices-enumeration-pnp"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Devices.Enumeration.Pnp"

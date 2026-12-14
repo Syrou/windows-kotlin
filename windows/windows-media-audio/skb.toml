@@ -1,0 +1,23 @@
+[module]
+name = "windows-media-audio"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-foundation = { path = "../windows-foundation" }
+windows-foundation-collections = { path = "../windows-foundation-collections" }
+windows-foundation-numerics = { path = "../windows-foundation-numerics" }
+windows-graphics-directx-direct3d11 = { path = "../windows-graphics-directx-direct3d11" }
+windows-graphics-imaging = { path = "../windows-graphics-imaging" }
+windows-media = { path = "../windows-media" }
+windows-media-casting = { path = "../windows-media-casting" }
+windows-media-faceanalysis = { path = "../windows-media-faceanalysis" }
+windows-media-streaming-adaptive = { path = "../windows-media-streaming-adaptive" }
+windows-networking-backgroundtransfer = { path = "../windows-networking-backgroundtransfer" }
+windows-perception-spatial = { path = "../windows-perception-spatial" }
+windows-security-authentication-web = { path = "../windows-security-authentication-web" }
+windows-ui = { path = "../windows-ui" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Media.Audio, Windows.Media.Capture, Windows.Media.Capture.Core, Windows.Media.Capture.Frames, Windows.Media.Core, Windows.Media.Devices, Windows.Media.Devices.Core, Windows.Media.Editing, Windows.Media.Effects, Windows.Media.MediaProperties, Windows.Media.Playback, Windows.Media.Protection"

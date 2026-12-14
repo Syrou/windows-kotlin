@@ -1,0 +1,196 @@
+name: publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to publish, four numbers YYYY.M.D.N
+        required: true
+  push:
+    tags:
+      - '[0-9][0-9][0-9][0-9].[0-9]+.[0-9]+.[0-9]+'
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    environment: SONATYPE
+    timeout-minutes: 90
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The version
+        id: version
+        env:
+          ASKED: ${{ inputs.version }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then version="$ASKED"; else version="$TAG"; fi
+          if ! printf '%s' "$version" | grep -Eqx '[0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}\.[0-9]+'; then
+            echo "::error::the version must be four numbers YYYY.M.D.N"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: The latest toolchain release, unpacked whole and checked against its manifest
+        id: toolchain
+        env:
+          GH_TOKEN: ${{ secrets.TOOLCHAIN_TOKEN }}
+          TOOLCHAIN_REPOSITORY: ${{ vars.TOOLCHAIN_REPOSITORY }}
+          TOOLCHAIN_DRIVER: ${{ vars.TOOLCHAIN_DRIVER }}
+        run: |
+          temp="$(cygpath -m "$RUNNER_TEMP")"
+          version="$(gh release view -R "$TOOLCHAIN_REPOSITORY" --json tagName -q .tagName)"
+          printf '%s' "$version" | grep -Eqx '[0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}\.[0-9]+'
+          gh release download "$version" -R "$TOOLCHAIN_REPOSITORY" -p "*-$version.zip" -O "$temp/toolchain.zip"
+          mkdir -p "$temp/toolchain"
+          "$SYSTEMROOT/System32/tar.exe" -xf "$temp/toolchain.zip" -C "$temp/toolchain"
+          python -I - "$temp/toolchain" <<'PY'
+          import hashlib, json, os, sys
+          root = sys.argv[1]
+          files = json.load(open(os.path.join(root, "manifest.json")))["files"]
+          for path, sha in files.items():
+              with open(os.path.join(root, path), "rb") as f:
+                  if hashlib.sha256(f.read()).hexdigest() != sha:
+                      sys.exit(f"{path} does not match the toolchain's manifest")
+          print(f"{len(files)} files match the toolchain's manifest")
+          PY
+          echo "TOOL=$temp/toolchain/$TOOLCHAIN_DRIVER" >> "$GITHUB_ENV"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Toolchain $version, zip sha256 $(sha256sum "$temp/toolchain.zip" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Restore the store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ vars.TOOLCHAIN_STORE }}
+          key: store-${{ steps.toolchain.outputs.version }}-${{ hashFiles('**/skb.toml') }}
+          restore-keys: store-
+
+      - name: Build
+        run: '"$TOOL" build'
+
+      - name: Every example on the site compiles against the modules its page lists
+        run: |
+          examples="$(cygpath -m "$GITHUB_WORKSPACE")/docs/examples"
+          "$TOOL" run -- --example-modules "$examples" "{win32metadata}" "{contracts}/ref/netstandard2.0" > "$RUNNER_TEMP/example-modules.txt"
+          python -I - "$RUNNER_TEMP/example-modules.txt" <<'PY'
+          import os, shutil, sys
+          needs = dict(line.rstrip("\n").split("\t") for line in open(sys.argv[1]) if "\t" in line)
+          members = []
+          for name in sorted(os.listdir("docs/examples")):
+              ns = name.removesuffix(".kt")
+              if ns not in needs:
+                  raise SystemExit(f"bindgen listed no modules for docs/examples/{name}")
+              member = "example-" + ns.lower().replace(".", "-")
+              os.makedirs(f"build/examples/{member}/src/mingwMain/kotlin")
+              shutil.copy(f"docs/examples/{name}", f"build/examples/{member}/src/mingwMain/kotlin/{name}")
+              with open(f"build/examples/{member}/skb.toml", "w") as f:
+                  f.write(f'[module]\nname = "{member}"\n\n[dependencies]\n')
+                  for module in needs[ns].split(","):
+                      folder = "runtime" if module == "windows-runtime" else f"windows/{module}"
+                      f.write(f'{module} = {{ path = "../../../{folder}" }}\n')
+              members.append(member)
+          with open("build/examples/skb.toml", "w") as f:
+              f.write('[workspace]\nname = "examples"\nmembers = [' + ", ".join(f'"{m}"' for m in members) + "]\n")
+          print(f"{len(members)} examples, each against the modules its page lists")
+          PY
+          cd build/examples
+          "$TOOL" build
+
+      - name: Publish to the Central Portal
+        env:
+          SKB_CENTRAL_USERNAME: ${{ secrets.CENTRAL_TOKEN }}
+          SKB_CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
+          SKB_SIGNING_KEY: ${{ secrets.SIGNING_SECRET_KEY }}
+          SKB_SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          "$TOOL" publish --central --version "$VERSION" | tee "$RUNNER_TEMP/publish.log"
+
+      - name: The documentation site
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          site="$(cygpath -m "$RUNNER_TEMP")/site"
+          examples="$(cygpath -m "$GITHUB_WORKSPACE")/docs/examples"
+          "$TOOL" run -- --site "$site" --group io.github.syrou --version "$VERSION" --examples "$examples" "{win32metadata}" "{contracts}/ref/netstandard2.0"
+
+      - name: Keep the site for the pages job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: The deployment
+        if: always()
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          log="$RUNNER_TEMP/publish.log"
+          [ -f "$log" ] || log=/dev/null
+          id="$(sed -n 's/^.*publish: uploaded as deployment \([A-Za-z0-9-]*\),.*/\1/p' "$log" | tail -1)"
+          state="$(sed -n 's/^.*publish: deployment [A-Za-z0-9-]* is \([A-Z_]*\).*/\1/p' "$log" | tail -1)"
+          {
+            echo "## windows-kotlin $VERSION"
+            if [ -n "$id" ]; then
+              echo "Deployment \`$id\` is ${state:-unknown}."
+              echo "Check it and press Publish at https://central.sonatype.com/publishing/deployments; nothing published there can be removed."
+            else
+              echo "Nothing was uploaded to the Central Portal."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the logs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs
+          path: build/*/logs
+          retention-days: 7
+          if-no-files-found: ignore
+
+  pages:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: site
+
+      - name: The site to the gh-pages branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.publish.outputs.version }}
+        working-directory: site
+        run: |
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Documentation of $VERSION"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" git push -q -f "https://github.com/$GITHUB_REPOSITORY.git" gh-pages
+          echo "The documentation of $VERSION is on the gh-pages branch." >> "$GITHUB_STEP_SUMMARY"

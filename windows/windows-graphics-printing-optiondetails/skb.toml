@@ -1,0 +1,10 @@
+[module]
+name = "windows-graphics-printing-optiondetails"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-graphics-printing = { path = "../windows-graphics-printing" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Graphics.Printing.OptionDetails"

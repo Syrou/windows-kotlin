@@ -1,0 +1,13 @@
+[module]
+name = "windows-win32-media-directshow-tv"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-media-directshow = { path = "../windows-win32-media-directshow" }
+windows-win32-media-kernelstreaming = { path = "../windows-win32-media-kernelstreaming" }
+windows-win32-media-mediafoundation = { path = "../windows-win32-media-mediafoundation" }
+windows-win32-system-com = { path = "../windows-win32-system-com" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.Media.DirectShow.Tv"

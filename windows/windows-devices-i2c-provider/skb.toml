@@ -1,0 +1,9 @@
+[module]
+name = "windows-devices-i2c-provider"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Devices.I2c.Provider"

@@ -1,0 +1,10 @@
+[module]
+name = "windows-applicationmodel-preview-inkworkspace"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-graphics-imaging = { path = "../windows-graphics-imaging" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.ApplicationModel.Preview.InkWorkspace"

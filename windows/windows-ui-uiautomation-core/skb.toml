@@ -1,0 +1,11 @@
+[module]
+name = "windows-ui-uiautomation-core"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-foundation = { path = "../windows-foundation" }
+windows-ui-uiautomation = { path = "../windows-ui-uiautomation" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.UI.UIAutomation.Core"

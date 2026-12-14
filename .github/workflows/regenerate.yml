@@ -1,0 +1,86 @@
+name: regenerate
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 0'
+
+concurrency:
+  group: regenerate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  changed:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh run list -R "$GITHUB_REPOSITORY" --workflow regenerate.yml --branch main --status success --limit 1 --json headSha -q '.[0].headSha')
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$last" = "$GITHUB_SHA" ]; then echo run=no >> "$GITHUB_OUTPUT"; else echo run=yes >> "$GITHUB_OUTPUT"; fi
+
+  regenerate:
+    needs: changed
+    if: needs.changed.outputs.run == 'yes'
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The latest toolchain release, unpacked whole and checked against its manifest
+        id: toolchain
+        env:
+          GH_TOKEN: ${{ secrets.TOOLCHAIN_TOKEN }}
+          TOOLCHAIN_REPOSITORY: ${{ vars.TOOLCHAIN_REPOSITORY }}
+          TOOLCHAIN_DRIVER: ${{ vars.TOOLCHAIN_DRIVER }}
+        run: |
+          temp="$(cygpath -m "$RUNNER_TEMP")"
+          version="$(gh release view -R "$TOOLCHAIN_REPOSITORY" --json tagName -q .tagName)"
+          printf '%s' "$version" | grep -Eqx '[0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}\.[0-9]+'
+          gh release download "$version" -R "$TOOLCHAIN_REPOSITORY" -p "*-$version.zip" -O "$temp/toolchain.zip"
+          mkdir -p "$temp/toolchain"
+          "$SYSTEMROOT/System32/tar.exe" -xf "$temp/toolchain.zip" -C "$temp/toolchain"
+          python -I - "$temp/toolchain" <<'PY'
+          import hashlib, json, os, sys
+          root = sys.argv[1]
+          files = json.load(open(os.path.join(root, "manifest.json")))["files"]
+          for path, sha in files.items():
+              with open(os.path.join(root, path), "rb") as f:
+                  if hashlib.sha256(f.read()).hexdigest() != sha:
+                      sys.exit(f"{path} does not match the toolchain's manifest")
+          print(f"{len(files)} files match the toolchain's manifest")
+          PY
+          echo "TOOL=$temp/toolchain/$TOOLCHAIN_DRIVER" >> "$GITHUB_ENV"
+          echo "Toolchain $version, zip sha256 $(sha256sum "$temp/toolchain.zip" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: bindgen writes windows/ again, and nothing changes
+        run: |
+          out="$(cygpath -m "$RUNNER_TEMP")/windows"
+          "$TOOL" run -- --out "$out" "{win32metadata}" "{contracts}/ref/netstandard2.0"
+          rm -rf windows
+          mv "$out" windows
+          git add -A windows
+          git diff --cached --stat --exit-code
+
+      - name: The Gradle build's generate task writes the same windows/
+        run: |
+          export JAVA_HOME="${JAVA_HOME_21_X64:-$JAVA_HOME}"
+          gradle --version
+          gradle --no-daemon --console=plain generate
+          git add -A windows
+          git diff --cached --stat --exit-code

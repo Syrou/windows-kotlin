@@ -1,0 +1,12 @@
+[module]
+name = "windows-applicationmodel-email-dataprovider"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel = { path = "../windows-applicationmodel" }
+windows-applicationmodel-email = { path = "../windows-applicationmodel-email" }
+windows-foundation = { path = "../windows-foundation" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.ApplicationModel.Email.DataProvider"

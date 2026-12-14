@@ -1,0 +1,16273 @@
+@file:OptIn(ExperimentalForeignApi::class)
+@file:Suppress("DEPRECATION")
+
+package windows.win32.graphics.directdraw
+
+import kotlinx.cinterop.*
+import windows.runtime.*
+
+private val procs = LongArray(7)
+
+class ACCESSRECTLIST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    val rDest: platform.windows.RECT get() = memberAt(8L)
+    var lpOwner: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var lpSurfaceData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var lpHeapAliasInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+}
+
+class ATTACHLIST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpAttached: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lpIAttached: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+const val DIRECTDRAW_VERSION: UInt = 0x700u
+
+const val _FACDD: UInt = 0x876u
+
+val CLSID_DirectDraw: CValue<GUID> get() = guidOf(0xd7b70ee0u, 0x4340u, 0x11cfu, 0xb0630020afc2cd35uL)
+
+val CLSID_DirectDraw7: CValue<GUID> get() = guidOf(0x3c305196u, 0x50dbu, 0x11d3u, 0x9cfe00c04fd930c5uL)
+
+val CLSID_DirectDrawClipper: CValue<GUID> get() = guidOf(0x593817a0u, 0x7db3u, 0x11cfu, 0xa2de00aa00b93356uL)
+
+const val DDENUM_ATTACHEDSECONDARYDEVICES: Int = 1
+
+const val DDENUM_DETACHEDSECONDARYDEVICES: Int = 2
+
+const val DDENUM_NONDISPLAYDEVICES: Int = 4
+
+const val REGSTR_KEY_DDHW_DESCRIPTION: String = "Description"
+
+const val REGSTR_KEY_DDHW_DRIVERNAME: String = "DriverName"
+
+const val REGSTR_PATH_DDHW: String = "Hardware\\DirectDrawDrivers"
+
+const val DDCREATE_HARDWAREONLY: Int = 1
+
+const val DDCREATE_EMULATIONONLY: Int = 2
+
+const val MAX_DDDEVICEID_STRING: UInt = 0x200u
+
+const val DDGDI_GETHOSTIDENTIFIER: Int = 1
+
+const val DDSD_CAPS: Int = 1
+
+const val DDSD_HEIGHT: Int = 2
+
+const val DDSD_WIDTH: Int = 4
+
+const val DDSD_PITCH: Int = 8
+
+const val DDSD_BACKBUFFERCOUNT: Int = 32
+
+const val DDSD_ZBUFFERBITDEPTH: Int = 64
+
+const val DDSD_ALPHABITDEPTH: Int = 128
+
+const val DDSD_LPSURFACE: Int = 2048
+
+const val DDSD_PIXELFORMAT: Int = 4096
+
+const val DDSD_CKDESTOVERLAY: Int = 8192
+
+const val DDSD_CKDESTBLT: Int = 16384
+
+const val DDSD_CKSRCOVERLAY: Int = 32768
+
+const val DDSD_CKSRCBLT: Int = 65536
+
+const val DDSD_MIPMAPCOUNT: Int = 131072
+
+const val DDSD_REFRESHRATE: Int = 262144
+
+const val DDSD_LINEARSIZE: Int = 524288
+
+const val DDSD_TEXTURESTAGE: Int = 1048576
+
+const val DDSD_FVF: Int = 2097152
+
+const val DDSD_SRCVBHANDLE: Int = 4194304
+
+const val DDSD_DEPTH: Int = 8388608
+
+const val DDSD_ALL: Int = 16775662
+
+const val DDOSD_GUID: Int = 1
+
+const val DDOSD_COMPRESSION_RATIO: Int = 2
+
+const val DDOSD_SCAPS: Int = 4
+
+const val DDOSD_OSCAPS: Int = 8
+
+const val DDOSD_ALL: Int = 15
+
+const val DDOSDCAPS_OPTCOMPRESSED: Int = 1
+
+const val DDOSDCAPS_OPTREORDERED: Int = 2
+
+const val DDOSDCAPS_MONOLITHICMIPMAP: Int = 4
+
+const val DDOSDCAPS_VALIDSCAPS: Int = 805324800
+
+const val DDOSDCAPS_VALIDOSCAPS: Int = 7
+
+const val DDCOLOR_BRIGHTNESS: Int = 1
+
+const val DDCOLOR_CONTRAST: Int = 2
+
+const val DDCOLOR_HUE: Int = 4
+
+const val DDCOLOR_SATURATION: Int = 8
+
+const val DDCOLOR_SHARPNESS: Int = 16
+
+const val DDCOLOR_GAMMA: Int = 32
+
+const val DDCOLOR_COLORENABLE: Int = 64
+
+const val DDSCAPS_RESERVED1: Int = 1
+
+const val DDSCAPS_ALPHA: Int = 2
+
+const val DDSCAPS_BACKBUFFER: Int = 4
+
+const val DDSCAPS_COMPLEX: Int = 8
+
+const val DDSCAPS_FLIP: Int = 16
+
+const val DDSCAPS_FRONTBUFFER: Int = 32
+
+const val DDSCAPS_OFFSCREENPLAIN: Int = 64
+
+const val DDSCAPS_OVERLAY: Int = 128
+
+const val DDSCAPS_PALETTE: Int = 256
+
+const val DDSCAPS_PRIMARYSURFACE: Int = 512
+
+const val DDSCAPS_RESERVED3: Int = 1024
+
+const val DDSCAPS_PRIMARYSURFACELEFT: Int = 0
+
+const val DDSCAPS_SYSTEMMEMORY: Int = 2048
+
+const val DDSCAPS_TEXTURE: Int = 4096
+
+const val DDSCAPS_3DDEVICE: Int = 8192
+
+const val DDSCAPS_VIDEOMEMORY: Int = 16384
+
+const val DDSCAPS_VISIBLE: Int = 32768
+
+const val DDSCAPS_WRITEONLY: Int = 65536
+
+const val DDSCAPS_ZBUFFER: Int = 131072
+
+const val DDSCAPS_OWNDC: Int = 262144
+
+const val DDSCAPS_LIVEVIDEO: Int = 524288
+
+const val DDSCAPS_HWCODEC: Int = 1048576
+
+const val DDSCAPS_MODEX: Int = 2097152
+
+const val DDSCAPS_MIPMAP: Int = 4194304
+
+const val DDSCAPS_RESERVED2: Int = 8388608
+
+const val DDSCAPS_ALLOCONLOAD: Int = 67108864
+
+const val DDSCAPS_VIDEOPORT: Int = 134217728
+
+const val DDSCAPS_LOCALVIDMEM: Int = 268435456
+
+const val DDSCAPS_NONLOCALVIDMEM: Int = 536870912
+
+const val DDSCAPS_STANDARDVGAMODE: Int = 1073741824
+
+const val DDSCAPS_OPTIMIZED: Int = -2147483648
+
+const val DDSCAPS2_RESERVED4: Int = 2
+
+const val DDSCAPS2_HARDWAREDEINTERLACE: Int = 0
+
+const val DDSCAPS2_HINTDYNAMIC: Int = 4
+
+const val DDSCAPS2_HINTSTATIC: Int = 8
+
+const val DDSCAPS2_TEXTUREMANAGE: Int = 16
+
+const val DDSCAPS2_RESERVED1: Int = 32
+
+const val DDSCAPS2_RESERVED2: Int = 64
+
+const val DDSCAPS2_OPAQUE: Int = 128
+
+const val DDSCAPS2_HINTANTIALIASING: Int = 256
+
+const val DDSCAPS2_CUBEMAP: Int = 512
+
+const val DDSCAPS2_CUBEMAP_POSITIVEX: Int = 1024
+
+const val DDSCAPS2_CUBEMAP_NEGATIVEX: Int = 2048
+
+const val DDSCAPS2_CUBEMAP_POSITIVEY: Int = 4096
+
+const val DDSCAPS2_CUBEMAP_NEGATIVEY: Int = 8192
+
+const val DDSCAPS2_CUBEMAP_POSITIVEZ: Int = 16384
+
+const val DDSCAPS2_CUBEMAP_NEGATIVEZ: Int = 32768
+
+const val DDSCAPS2_MIPMAPSUBLEVEL: Int = 65536
+
+const val DDSCAPS2_D3DTEXTUREMANAGE: Int = 131072
+
+const val DDSCAPS2_DONOTPERSIST: Int = 262144
+
+const val DDSCAPS2_STEREOSURFACELEFT: Int = 524288
+
+const val DDSCAPS2_VOLUME: Int = 2097152
+
+const val DDSCAPS2_NOTUSERLOCKABLE: Int = 4194304
+
+const val DDSCAPS2_POINTS: Int = 8388608
+
+const val DDSCAPS2_RTPATCHES: Int = 16777216
+
+const val DDSCAPS2_NPATCHES: Int = 33554432
+
+const val DDSCAPS2_RESERVED3: Int = 67108864
+
+const val DDSCAPS2_DISCARDBACKBUFFER: Int = 268435456
+
+const val DDSCAPS2_ENABLEALPHACHANNEL: Int = 536870912
+
+const val DDSCAPS2_EXTENDEDFORMATPRIMARY: Int = 1073741824
+
+const val DDSCAPS2_ADDITIONALPRIMARY: Int = -2147483648
+
+const val DDSCAPS3_MULTISAMPLE_MASK: Int = 31
+
+const val DDSCAPS3_MULTISAMPLE_QUALITY_MASK: Int = 224
+
+const val DDSCAPS3_MULTISAMPLE_QUALITY_SHIFT: UInt = 0x5u
+
+const val DDSCAPS3_RESERVED1: Int = 256
+
+const val DDSCAPS3_RESERVED2: Int = 512
+
+const val DDSCAPS3_LIGHTWEIGHTMIPMAP: Int = 1024
+
+const val DDSCAPS3_AUTOGENMIPMAP: Int = 2048
+
+const val DDSCAPS3_DMAP: Int = 4096
+
+const val DDSCAPS3_CREATESHAREDRESOURCE: Int = 8192
+
+const val DDSCAPS3_READONLYRESOURCE: Int = 16384
+
+const val DDSCAPS3_OPENSHAREDRESOURCE: Int = 32768
+
+const val DDCAPS_3D: Int = 1
+
+const val DDCAPS_ALIGNBOUNDARYDEST: Int = 2
+
+const val DDCAPS_ALIGNSIZEDEST: Int = 4
+
+const val DDCAPS_ALIGNBOUNDARYSRC: Int = 8
+
+const val DDCAPS_ALIGNSIZESRC: Int = 16
+
+const val DDCAPS_ALIGNSTRIDE: Int = 32
+
+const val DDCAPS_BLT: Int = 64
+
+const val DDCAPS_BLTQUEUE: Int = 128
+
+const val DDCAPS_BLTFOURCC: Int = 256
+
+const val DDCAPS_BLTSTRETCH: Int = 512
+
+const val DDCAPS_GDI: Int = 1024
+
+const val DDCAPS_OVERLAY: Int = 2048
+
+const val DDCAPS_OVERLAYCANTCLIP: Int = 4096
+
+const val DDCAPS_OVERLAYFOURCC: Int = 8192
+
+const val DDCAPS_OVERLAYSTRETCH: Int = 16384
+
+const val DDCAPS_PALETTE: Int = 32768
+
+const val DDCAPS_PALETTEVSYNC: Int = 65536
+
+const val DDCAPS_READSCANLINE: Int = 131072
+
+const val DDCAPS_RESERVED1: Int = 262144
+
+const val DDCAPS_VBI: Int = 524288
+
+const val DDCAPS_ZBLTS: Int = 1048576
+
+const val DDCAPS_ZOVERLAYS: Int = 2097152
+
+const val DDCAPS_COLORKEY: Int = 4194304
+
+const val DDCAPS_ALPHA: Int = 8388608
+
+const val DDCAPS_COLORKEYHWASSIST: Int = 16777216
+
+const val DDCAPS_NOHARDWARE: Int = 33554432
+
+const val DDCAPS_BLTCOLORFILL: Int = 67108864
+
+const val DDCAPS_BANKSWITCHED: Int = 134217728
+
+const val DDCAPS_BLTDEPTHFILL: Int = 268435456
+
+const val DDCAPS_CANCLIP: Int = 536870912
+
+const val DDCAPS_CANCLIPSTRETCHED: Int = 1073741824
+
+const val DDCAPS_CANBLTSYSMEM: Int = -2147483648
+
+const val DDCAPS2_CERTIFIED: Int = 1
+
+const val DDCAPS2_NO2DDURING3DSCENE: Int = 2
+
+const val DDCAPS2_VIDEOPORT: Int = 4
+
+const val DDCAPS2_AUTOFLIPOVERLAY: Int = 8
+
+const val DDCAPS2_CANBOBINTERLEAVED: Int = 16
+
+const val DDCAPS2_CANBOBNONINTERLEAVED: Int = 32
+
+const val DDCAPS2_COLORCONTROLOVERLAY: Int = 64
+
+const val DDCAPS2_COLORCONTROLPRIMARY: Int = 128
+
+const val DDCAPS2_CANDROPZ16BIT: Int = 256
+
+const val DDCAPS2_NONLOCALVIDMEM: Int = 512
+
+const val DDCAPS2_NONLOCALVIDMEMCAPS: Int = 1024
+
+const val DDCAPS2_NOPAGELOCKREQUIRED: Int = 2048
+
+const val DDCAPS2_WIDESURFACES: Int = 4096
+
+const val DDCAPS2_CANFLIPODDEVEN: Int = 8192
+
+const val DDCAPS2_CANBOBHARDWARE: Int = 16384
+
+const val DDCAPS2_COPYFOURCC: Int = 32768
+
+const val DDCAPS2_PRIMARYGAMMA: Int = 131072
+
+const val DDCAPS2_CANRENDERWINDOWED: Int = 524288
+
+const val DDCAPS2_CANCALIBRATEGAMMA: Int = 1048576
+
+const val DDCAPS2_FLIPINTERVAL: Int = 2097152
+
+const val DDCAPS2_FLIPNOVSYNC: Int = 4194304
+
+const val DDCAPS2_CANMANAGETEXTURE: Int = 8388608
+
+const val DDCAPS2_TEXMANINNONLOCALVIDMEM: Int = 16777216
+
+const val DDCAPS2_STEREO: Int = 33554432
+
+const val DDCAPS2_SYSTONONLOCAL_AS_SYSTOLOCAL: Int = 67108864
+
+const val DDCAPS2_RESERVED1: Int = 134217728
+
+const val DDCAPS2_CANMANAGERESOURCE: Int = 268435456
+
+const val DDCAPS2_DYNAMICTEXTURES: Int = 536870912
+
+const val DDCAPS2_CANAUTOGENMIPMAP: Int = 1073741824
+
+const val DDCAPS2_CANSHARERESOURCE: Int = -2147483648
+
+const val DDFXALPHACAPS_BLTALPHAEDGEBLEND: Int = 1
+
+const val DDFXALPHACAPS_BLTALPHAPIXELS: Int = 2
+
+const val DDFXALPHACAPS_BLTALPHAPIXELSNEG: Int = 4
+
+const val DDFXALPHACAPS_BLTALPHASURFACES: Int = 8
+
+const val DDFXALPHACAPS_BLTALPHASURFACESNEG: Int = 16
+
+const val DDFXALPHACAPS_OVERLAYALPHAEDGEBLEND: Int = 32
+
+const val DDFXALPHACAPS_OVERLAYALPHAPIXELS: Int = 64
+
+const val DDFXALPHACAPS_OVERLAYALPHAPIXELSNEG: Int = 128
+
+const val DDFXALPHACAPS_OVERLAYALPHASURFACES: Int = 256
+
+const val DDFXALPHACAPS_OVERLAYALPHASURFACESNEG: Int = 512
+
+const val DDFXCAPS_BLTARITHSTRETCHY: Int = 32
+
+const val DDFXCAPS_BLTARITHSTRETCHYN: Int = 16
+
+const val DDFXCAPS_BLTMIRRORLEFTRIGHT: Int = 64
+
+const val DDFXCAPS_BLTMIRRORUPDOWN: Int = 128
+
+const val DDFXCAPS_BLTROTATION: Int = 256
+
+const val DDFXCAPS_BLTROTATION90: Int = 512
+
+const val DDFXCAPS_BLTSHRINKX: Int = 1024
+
+const val DDFXCAPS_BLTSHRINKXN: Int = 2048
+
+const val DDFXCAPS_BLTSHRINKY: Int = 4096
+
+const val DDFXCAPS_BLTSHRINKYN: Int = 8192
+
+const val DDFXCAPS_BLTSTRETCHX: Int = 16384
+
+const val DDFXCAPS_BLTSTRETCHXN: Int = 32768
+
+const val DDFXCAPS_BLTSTRETCHY: Int = 65536
+
+const val DDFXCAPS_BLTSTRETCHYN: Int = 131072
+
+const val DDFXCAPS_OVERLAYARITHSTRETCHY: Int = 262144
+
+const val DDFXCAPS_OVERLAYARITHSTRETCHYN: Int = 8
+
+const val DDFXCAPS_OVERLAYSHRINKX: Int = 524288
+
+const val DDFXCAPS_OVERLAYSHRINKXN: Int = 1048576
+
+const val DDFXCAPS_OVERLAYSHRINKY: Int = 2097152
+
+const val DDFXCAPS_OVERLAYSHRINKYN: Int = 4194304
+
+const val DDFXCAPS_OVERLAYSTRETCHX: Int = 8388608
+
+const val DDFXCAPS_OVERLAYSTRETCHXN: Int = 16777216
+
+const val DDFXCAPS_OVERLAYSTRETCHY: Int = 33554432
+
+const val DDFXCAPS_OVERLAYSTRETCHYN: Int = 67108864
+
+const val DDFXCAPS_OVERLAYMIRRORLEFTRIGHT: Int = 134217728
+
+const val DDFXCAPS_OVERLAYMIRRORUPDOWN: Int = 268435456
+
+const val DDFXCAPS_OVERLAYDEINTERLACE: Int = 536870912
+
+const val DDFXCAPS_BLTALPHA: Int = 1
+
+const val DDFXCAPS_BLTFILTER: Int = 32
+
+const val DDFXCAPS_OVERLAYALPHA: Int = 4
+
+const val DDFXCAPS_OVERLAYFILTER: Int = 262144
+
+const val DDSVCAPS_RESERVED1: Int = 1
+
+const val DDSVCAPS_RESERVED2: Int = 2
+
+const val DDSVCAPS_RESERVED3: Int = 4
+
+const val DDSVCAPS_RESERVED4: Int = 8
+
+const val DDSVCAPS_STEREOSEQUENTIAL: Int = 16
+
+const val DDPCAPS_4BIT: Int = 1
+
+const val DDPCAPS_8BITENTRIES: Int = 2
+
+const val DDPCAPS_8BIT: Int = 4
+
+const val DDPCAPS_INITIALIZE: Int = 0
+
+const val DDPCAPS_PRIMARYSURFACE: Int = 16
+
+const val DDPCAPS_PRIMARYSURFACELEFT: Int = 32
+
+const val DDPCAPS_ALLOW256: Int = 64
+
+const val DDPCAPS_VSYNC: Int = 128
+
+const val DDPCAPS_1BIT: Int = 256
+
+const val DDPCAPS_2BIT: Int = 512
+
+const val DDPCAPS_ALPHA: Int = 1024
+
+const val DDSPD_IUNKNOWNPOINTER: Int = 1
+
+const val DDSPD_VOLATILE: Int = 2
+
+const val DDBD_1: Int = 16384
+
+const val DDBD_2: Int = 8192
+
+const val DDBD_4: Int = 4096
+
+const val DDBD_8: Int = 2048
+
+const val DDBD_16: Int = 1024
+
+const val DDBD_24: Int = 512
+
+const val DDBD_32: Int = 256
+
+const val DDCKEY_COLORSPACE: Int = 1
+
+const val DDCKEY_DESTBLT: Int = 2
+
+const val DDCKEY_DESTOVERLAY: Int = 4
+
+const val DDCKEY_SRCBLT: Int = 8
+
+const val DDCKEY_SRCOVERLAY: Int = 16
+
+const val DDCKEYCAPS_DESTBLT: Int = 1
+
+const val DDCKEYCAPS_DESTBLTCLRSPACE: Int = 2
+
+const val DDCKEYCAPS_DESTBLTCLRSPACEYUV: Int = 4
+
+const val DDCKEYCAPS_DESTBLTYUV: Int = 8
+
+const val DDCKEYCAPS_DESTOVERLAY: Int = 16
+
+const val DDCKEYCAPS_DESTOVERLAYCLRSPACE: Int = 32
+
+const val DDCKEYCAPS_DESTOVERLAYCLRSPACEYUV: Int = 64
+
+const val DDCKEYCAPS_DESTOVERLAYONEACTIVE: Int = 128
+
+const val DDCKEYCAPS_DESTOVERLAYYUV: Int = 256
+
+const val DDCKEYCAPS_SRCBLT: Int = 512
+
+const val DDCKEYCAPS_SRCBLTCLRSPACE: Int = 1024
+
+const val DDCKEYCAPS_SRCBLTCLRSPACEYUV: Int = 2048
+
+const val DDCKEYCAPS_SRCBLTYUV: Int = 4096
+
+const val DDCKEYCAPS_SRCOVERLAY: Int = 8192
+
+const val DDCKEYCAPS_SRCOVERLAYCLRSPACE: Int = 16384
+
+const val DDCKEYCAPS_SRCOVERLAYCLRSPACEYUV: Int = 32768
+
+const val DDCKEYCAPS_SRCOVERLAYONEACTIVE: Int = 65536
+
+const val DDCKEYCAPS_SRCOVERLAYYUV: Int = 131072
+
+const val DDCKEYCAPS_NOCOSTOVERLAY: Int = 262144
+
+const val DDPF_ALPHAPIXELS: Int = 1
+
+const val DDPF_ALPHA: Int = 2
+
+const val DDPF_FOURCC: Int = 4
+
+const val DDPF_PALETTEINDEXED4: Int = 8
+
+const val DDPF_PALETTEINDEXEDTO8: Int = 16
+
+const val DDPF_PALETTEINDEXED8: Int = 32
+
+const val DDPF_RGB: Int = 64
+
+const val DDPF_COMPRESSED: Int = 128
+
+const val DDPF_RGBTOYUV: Int = 256
+
+const val DDPF_YUV: Int = 512
+
+const val DDPF_ZBUFFER: Int = 1024
+
+const val DDPF_PALETTEINDEXED1: Int = 2048
+
+const val DDPF_PALETTEINDEXED2: Int = 4096
+
+const val DDPF_ZPIXELS: Int = 8192
+
+const val DDPF_STENCILBUFFER: Int = 16384
+
+const val DDPF_ALPHAPREMULT: Int = 32768
+
+const val DDPF_LUMINANCE: Int = 131072
+
+const val DDPF_BUMPLUMINANCE: Int = 262144
+
+const val DDPF_BUMPDUDV: Int = 524288
+
+const val DDENUMSURFACES_ALL: Int = 1
+
+const val DDENUMSURFACES_MATCH: Int = 2
+
+const val DDENUMSURFACES_NOMATCH: Int = 4
+
+const val DDENUMSURFACES_CANBECREATED: Int = 8
+
+const val DDENUMSURFACES_DOESEXIST: Int = 16
+
+const val DDSDM_STANDARDVGAMODE: Int = 1
+
+const val DDEDM_REFRESHRATES: Int = 1
+
+const val DDEDM_STANDARDVGAMODES: Int = 2
+
+const val DDSCL_FULLSCREEN: Int = 1
+
+const val DDSCL_ALLOWREBOOT: Int = 2
+
+const val DDSCL_NOWINDOWCHANGES: Int = 4
+
+const val DDSCL_NORMAL: Int = 8
+
+const val DDSCL_EXCLUSIVE: Int = 16
+
+const val DDSCL_ALLOWMODEX: Int = 64
+
+const val DDSCL_SETFOCUSWINDOW: Int = 128
+
+const val DDSCL_SETDEVICEWINDOW: Int = 256
+
+const val DDSCL_CREATEDEVICEWINDOW: Int = 512
+
+const val DDSCL_MULTITHREADED: Int = 1024
+
+const val DDSCL_FPUSETUP: Int = 2048
+
+const val DDSCL_FPUPRESERVE: Int = 4096
+
+const val DDBLT_ALPHADEST: Int = 1
+
+const val DDBLT_ALPHADESTCONSTOVERRIDE: Int = 2
+
+const val DDBLT_ALPHADESTNEG: Int = 4
+
+const val DDBLT_ALPHADESTSURFACEOVERRIDE: Int = 8
+
+const val DDBLT_ALPHAEDGEBLEND: Int = 16
+
+const val DDBLT_ALPHASRC: Int = 32
+
+const val DDBLT_ALPHASRCCONSTOVERRIDE: Int = 64
+
+const val DDBLT_ALPHASRCNEG: Int = 128
+
+const val DDBLT_ALPHASRCSURFACEOVERRIDE: Int = 256
+
+const val DDBLT_ASYNC: Int = 512
+
+const val DDBLT_COLORFILL: Int = 1024
+
+const val DDBLT_DDFX: Int = 2048
+
+const val DDBLT_DDROPS: Int = 4096
+
+const val DDBLT_KEYDEST: Int = 8192
+
+const val DDBLT_KEYDESTOVERRIDE: Int = 16384
+
+const val DDBLT_KEYSRC: Int = 32768
+
+const val DDBLT_KEYSRCOVERRIDE: Int = 65536
+
+const val DDBLT_ROP: Int = 131072
+
+const val DDBLT_ROTATIONANGLE: Int = 262144
+
+const val DDBLT_ZBUFFER: Int = 524288
+
+const val DDBLT_ZBUFFERDESTCONSTOVERRIDE: Int = 1048576
+
+const val DDBLT_ZBUFFERDESTOVERRIDE: Int = 2097152
+
+const val DDBLT_ZBUFFERSRCCONSTOVERRIDE: Int = 4194304
+
+const val DDBLT_ZBUFFERSRCOVERRIDE: Int = 8388608
+
+const val DDBLT_WAIT: Int = 16777216
+
+const val DDBLT_DEPTHFILL: Int = 33554432
+
+const val DDBLT_DONOTWAIT: Int = 134217728
+
+const val DDBLT_PRESENTATION: Int = 268435456
+
+const val DDBLT_LAST_PRESENTATION: Int = 536870912
+
+const val DDBLT_EXTENDED_FLAGS: Int = 1073741824
+
+const val DDBLT_EXTENDED_LINEAR_CONTENT: Int = 4
+
+const val DDBLTFAST_NOCOLORKEY: UInt = 0x0u
+
+const val DDBLTFAST_SRCCOLORKEY: UInt = 0x1u
+
+const val DDBLTFAST_DESTCOLORKEY: UInt = 0x2u
+
+const val DDBLTFAST_WAIT: UInt = 0x10u
+
+const val DDBLTFAST_DONOTWAIT: UInt = 0x20u
+
+const val DDFLIP_WAIT: Int = 1
+
+const val DDFLIP_EVEN: Int = 2
+
+const val DDFLIP_ODD: Int = 4
+
+const val DDFLIP_NOVSYNC: Int = 8
+
+const val DDFLIP_INTERVAL2: Int = 33554432
+
+const val DDFLIP_INTERVAL3: Int = 50331648
+
+const val DDFLIP_INTERVAL4: Int = 67108864
+
+const val DDFLIP_STEREO: Int = 16
+
+const val DDFLIP_DONOTWAIT: Int = 32
+
+const val DDOVER_ALPHADEST: Int = 1
+
+const val DDOVER_ALPHADESTCONSTOVERRIDE: Int = 2
+
+const val DDOVER_ALPHADESTNEG: Int = 4
+
+const val DDOVER_ALPHADESTSURFACEOVERRIDE: Int = 8
+
+const val DDOVER_ALPHAEDGEBLEND: Int = 16
+
+const val DDOVER_ALPHASRC: Int = 32
+
+const val DDOVER_ALPHASRCCONSTOVERRIDE: Int = 64
+
+const val DDOVER_ALPHASRCNEG: Int = 128
+
+const val DDOVER_ALPHASRCSURFACEOVERRIDE: Int = 256
+
+const val DDOVER_HIDE: Int = 512
+
+const val DDOVER_KEYDEST: Int = 1024
+
+const val DDOVER_KEYDESTOVERRIDE: Int = 2048
+
+const val DDOVER_KEYSRC: Int = 4096
+
+const val DDOVER_KEYSRCOVERRIDE: Int = 8192
+
+const val DDOVER_SHOW: Int = 16384
+
+const val DDOVER_ADDDIRTYRECT: Int = 32768
+
+const val DDOVER_REFRESHDIRTYRECTS: Int = 65536
+
+const val DDOVER_REFRESHALL: Int = 131072
+
+const val DDOVER_DDFX: Int = 524288
+
+const val DDOVER_AUTOFLIP: Int = 1048576
+
+const val DDOVER_BOB: Int = 2097152
+
+const val DDOVER_OVERRIDEBOBWEAVE: Int = 4194304
+
+const val DDOVER_INTERLEAVED: Int = 8388608
+
+const val DDOVER_BOBHARDWARE: Int = 16777216
+
+const val DDOVER_ARGBSCALEFACTORS: Int = 33554432
+
+const val DDOVER_DEGRADEARGBSCALING: Int = 67108864
+
+const val DDSETSURFACEDESC_RECREATEDC: Int = 0
+
+const val DDSETSURFACEDESC_PRESERVEDC: Int = 1
+
+const val DDLOCK_SURFACEMEMORYPTR: Int = 0
+
+const val DDLOCK_WAIT: Int = 1
+
+const val DDLOCK_EVENT: Int = 2
+
+const val DDLOCK_READONLY: Int = 16
+
+const val DDLOCK_WRITEONLY: Int = 32
+
+const val DDLOCK_NOSYSLOCK: Int = 2048
+
+const val DDLOCK_NOOVERWRITE: Int = 4096
+
+const val DDLOCK_DISCARDCONTENTS: Int = 8192
+
+const val DDLOCK_OKTOSWAP: Int = 8192
+
+const val DDLOCK_DONOTWAIT: Int = 16384
+
+const val DDLOCK_HASVOLUMETEXTUREBOXRECT: Int = 32768
+
+const val DDLOCK_NODIRTYUPDATE: Int = 65536
+
+const val DDBLTFX_ARITHSTRETCHY: Int = 1
+
+const val DDBLTFX_MIRRORLEFTRIGHT: Int = 2
+
+const val DDBLTFX_MIRRORUPDOWN: Int = 4
+
+const val DDBLTFX_NOTEARING: Int = 8
+
+const val DDBLTFX_ROTATE180: Int = 16
+
+const val DDBLTFX_ROTATE270: Int = 32
+
+const val DDBLTFX_ROTATE90: Int = 64
+
+const val DDBLTFX_ZBUFFERRANGE: Int = 128
+
+const val DDBLTFX_ZBUFFERBASEDEST: Int = 256
+
+const val DDOVERFX_ARITHSTRETCHY: Int = 1
+
+const val DDOVERFX_MIRRORLEFTRIGHT: Int = 2
+
+const val DDOVERFX_MIRRORUPDOWN: Int = 4
+
+const val DDOVERFX_DEINTERLACE: Int = 8
+
+const val DDWAITVB_BLOCKBEGIN: Int = 1
+
+const val DDWAITVB_BLOCKBEGINEVENT: Int = 2
+
+const val DDWAITVB_BLOCKEND: Int = 4
+
+const val DDGFS_CANFLIP: Int = 1
+
+const val DDGFS_ISFLIPDONE: Int = 2
+
+const val DDGBS_CANBLT: Int = 1
+
+const val DDGBS_ISBLTDONE: Int = 2
+
+const val DDENUMOVERLAYZ_BACKTOFRONT: Int = 0
+
+const val DDENUMOVERLAYZ_FRONTTOBACK: Int = 1
+
+const val DDOVERZ_SENDTOFRONT: Int = 0
+
+const val DDOVERZ_SENDTOBACK: Int = 1
+
+const val DDOVERZ_MOVEFORWARD: Int = 2
+
+const val DDOVERZ_MOVEBACKWARD: Int = 3
+
+const val DDOVERZ_INSERTINFRONTOF: Int = 4
+
+const val DDOVERZ_INSERTINBACKOF: Int = 5
+
+const val DDSGR_CALIBRATE: Int = 1
+
+const val DDSMT_ISTESTREQUIRED: Int = 1
+
+const val DDEM_MODEPASSED: Int = 1
+
+const val DDEM_MODEFAILED: Int = 2
+
+const val DDENUMRET_CANCEL: UInt = 0x0u
+
+const val DDENUMRET_OK: UInt = 0x1u
+
+const val DDERR_NOTINITIALIZED: Int = -2147221008
+
+const val OBJECT_ISROOT: Int = -2147483648
+
+const val DDUNSUPPORTEDMODE: UInt = 0xffffffffu
+
+val GUID_MiscellaneousCallbacks: CValue<GUID> get() = guidOf(0xefd60cc0u, 0x49e7u, 0x11d0u, 0x889d00aa00bbb76auL)
+
+val GUID_VideoPortCallbacks: CValue<GUID> get() = guidOf(0xefd60cc1u, 0x49e7u, 0x11d0u, 0x889d00aa00bbb76auL)
+
+val GUID_ColorControlCallbacks: CValue<GUID> get() = guidOf(0xefd60cc2u, 0x49e7u, 0x11d0u, 0x889d00aa00bbb76auL)
+
+val GUID_VideoPortCaps: CValue<GUID> get() = guidOf(0xefd60cc3u, 0x49e7u, 0x11d0u, 0x889d00aa00bbb76auL)
+
+val GUID_D3DCallbacks2: CValue<GUID> get() = guidOf(0xba584e1u, 0x70b6u, 0x11d0u, 0x889d00aa00bbb76auL)
+
+val GUID_D3DCallbacks3: CValue<GUID> get() = guidOf(0xddf41230u, 0xec0au, 0x11d0u, 0xa9b600aa00c0993euL)
+
+val GUID_NonLocalVidMemCaps: CValue<GUID> get() = guidOf(0x86c4fa80u, 0x8d84u, 0x11d0u, 0x94e800c04fc34137uL)
+
+val GUID_KernelCallbacks: CValue<GUID> get() = guidOf(0x80863800u, 0x6b06u, 0x11d0u, 0x9b0600a0c903a3b8uL)
+
+val GUID_KernelCaps: CValue<GUID> get() = guidOf(0xffaa7540u, 0x7aa8u, 0x11d0u, 0x9b0600a0c903a3b8uL)
+
+val GUID_D3DExtendedCaps: CValue<GUID> get() = guidOf(0x7de41f80u, 0x9d93u, 0x11d0u, 0x89ab00a0c9054129uL)
+
+val GUID_ZPixelFormats: CValue<GUID> get() = guidOf(0x93869880u, 0x36cfu, 0x11d1u, 0x9b1b00aa00bbb8aeuL)
+
+val GUID_DDMoreSurfaceCaps: CValue<GUID> get() = guidOf(0x3b8a0466u, 0xf269u, 0x11d1u, 0x880b00c04fd930c5uL)
+
+val GUID_DDStereoMode: CValue<GUID> get() = guidOf(0xf828169cu, 0xa8e8u, 0x11d2u, 0xa1f200a0c983eaf6uL)
+
+val GUID_OptSurfaceKmodeInfo: CValue<GUID> get() = guidOf(0xe05c8472u, 0x51d4u, 0x11d1u, 0x8cce00a0c90629a8uL)
+
+val GUID_OptSurfaceUmodeInfo: CValue<GUID> get() = guidOf(0x9d792804u, 0x5fa8u, 0x11d1u, 0x8cd000a0c90629a8uL)
+
+val GUID_UserModeDriverInfo: CValue<GUID> get() = guidOf(0xf0b0e8e2u, 0x5f97u, 0x11d1u, 0x8cd000a0c90629a8uL)
+
+val GUID_UserModeDriverPassword: CValue<GUID> get() = guidOf(0x97f861b6u, 0x60a1u, 0x11d1u, 0x8cd000a0c90629a8uL)
+
+val GUID_D3DParseUnknownCommandCallback: CValue<GUID> get() = guidOf(0x2e04ffa0u, 0x98e4u, 0x11d1u, 0x8ce100a0c90629a8uL)
+
+val GUID_MotionCompCallbacks: CValue<GUID> get() = guidOf(0xb1122b40u, 0x5da5u, 0x11d1u, 0x8fcf00c04fc29b4euL)
+
+val GUID_Miscellaneous2Callbacks: CValue<GUID> get() = guidOf(0x406b2f00u, 0x3e5au, 0x11d1u, 0xb64000aa00a1f96auL)
+
+const val DDPF_NOVEL_TEXTURE_FORMAT: Int = 1048576
+
+const val DDPF_D3DFORMAT: Int = 2097152
+
+const val D3DFORMAT_OP_TEXTURE: Int = 1
+
+const val D3DFORMAT_OP_VOLUMETEXTURE: Int = 2
+
+const val D3DFORMAT_OP_CUBETEXTURE: Int = 4
+
+const val D3DFORMAT_OP_OFFSCREEN_RENDERTARGET: Int = 8
+
+const val D3DFORMAT_OP_SAME_FORMAT_RENDERTARGET: Int = 16
+
+const val D3DFORMAT_OP_ZSTENCIL: Int = 64
+
+const val D3DFORMAT_OP_ZSTENCIL_WITH_ARBITRARY_COLOR_DEPTH: Int = 128
+
+const val D3DFORMAT_OP_SAME_FORMAT_UP_TO_ALPHA_RENDERTARGET: Int = 256
+
+const val D3DFORMAT_OP_DISPLAYMODE: Int = 1024
+
+const val D3DFORMAT_OP_3DACCELERATION: Int = 2048
+
+const val D3DFORMAT_OP_PIXELSIZE: Int = 4096
+
+const val D3DFORMAT_OP_CONVERT_TO_ARGB: Int = 8192
+
+const val D3DFORMAT_OP_OFFSCREENPLAIN: Int = 16384
+
+const val D3DFORMAT_OP_SRGBREAD: Int = 32768
+
+const val D3DFORMAT_OP_BUMPMAP: Int = 65536
+
+const val D3DFORMAT_OP_DMAP: Int = 131072
+
+const val D3DFORMAT_OP_NOFILTER: Int = 262144
+
+const val D3DFORMAT_MEMBEROFGROUP_ARGB: Int = 524288
+
+const val D3DFORMAT_OP_SRGBWRITE: Int = 1048576
+
+const val D3DFORMAT_OP_NOALPHABLEND: Int = 2097152
+
+const val D3DFORMAT_OP_AUTOGENMIPMAP: Int = 4194304
+
+const val D3DFORMAT_OP_VERTEXTEXTURE: Int = 8388608
+
+const val D3DFORMAT_OP_NOTEXCOORDWRAPNORMIP: Int = 16777216
+
+const val DELETED_OK: UInt = 0x0u
+
+const val DELETED_LASTONE: UInt = 0x1u
+
+const val DELETED_NOTFOUND: UInt = 0x2u
+
+const val DCICOMMAND: UInt = 0xc03u
+
+const val DD_VERSION: Int = 512
+
+const val DD_RUNTIME_VERSION: Int = 2306
+
+const val DD_HAL_VERSION: UInt = 0x100u
+
+const val DDCREATEDRIVEROBJECT: UInt = 0xau
+
+const val DDGET32BITDRIVERNAME: UInt = 0xbu
+
+const val DDNEWCALLBACKFNS: UInt = 0xcu
+
+const val DDVERSIONINFO: UInt = 0xdu
+
+const val DDHAL_DRIVER_DLLNAME: String = "DDRAW16.DLL"
+
+const val DDHAL_APP_DLLNAME: String = "DDRAW.DLL"
+
+const val CCHDEVICENAME: UInt = 0x20u
+
+const val MAX_DRIVER_NAME: UInt = 0x20u
+
+const val MAX_PALETTE_SIZE: UInt = 0x100u
+
+const val MAX_AUTOFLIP_BUFFERS: UInt = 0xau
+
+const val DDSCAPS_EXECUTEBUFFER: Int = 8388608
+
+const val DDSCAPS2_VERTEXBUFFER: Int = 32
+
+const val DDSCAPS2_COMMANDBUFFER: Int = 64
+
+const val DDSCAPS2_INDEXBUFFER: Int = 67108864
+
+const val DDSCAPS3_VIDEO: Int = 512
+
+const val D3DFMT_INTERNAL_D32: UInt = 0x47u
+
+const val D3DFMT_INTERNAL_S1D15: UInt = 0x48u
+
+const val D3DFMT_INTERNAL_D15S1: UInt = 0x49u
+
+const val D3DFMT_INTERNAL_S8D24: UInt = 0x4au
+
+const val D3DFMT_INTERNAL_D24S8: UInt = 0x4bu
+
+const val D3DFMT_INTERNAL_X8D24: UInt = 0x4cu
+
+const val D3DFMT_INTERNAL_D24X8: UInt = 0x4du
+
+const val DDHAL_PLEASEALLOC_BLOCKSIZE: Int = 2
+
+const val DDHAL_PLEASEALLOC_LINEARSIZE: Int = 3
+
+const val VIDMEM_ISLINEAR: Int = 1
+
+const val VIDMEM_ISRECTANGULAR: Int = 2
+
+const val VIDMEM_ISHEAP: Int = 4
+
+const val VIDMEM_ISNONLOCAL: Int = 8
+
+const val VIDMEM_ISWC: Int = 16
+
+const val VIDMEM_HEAPDISABLED: Int = 32
+
+const val HEAPALIASINFO_MAPPEDREAL: Int = 1
+
+const val HEAPALIASINFO_MAPPEDDUMMY: Int = 2
+
+const val DDHAL_CB32_DESTROYDRIVER: Int = 1
+
+const val DDHAL_CB32_CREATESURFACE: Int = 2
+
+const val DDHAL_CB32_SETCOLORKEY: Int = 4
+
+const val DDHAL_CB32_SETMODE: Int = 8
+
+const val DDHAL_CB32_WAITFORVERTICALBLANK: Int = 16
+
+const val DDHAL_CB32_CANCREATESURFACE: Int = 32
+
+const val DDHAL_CB32_CREATEPALETTE: Int = 64
+
+const val DDHAL_CB32_GETSCANLINE: Int = 128
+
+const val DDHAL_CB32_SETEXCLUSIVEMODE: Int = 256
+
+const val DDHAL_CB32_FLIPTOGDISURFACE: Int = 512
+
+const val DDHAL_PALCB32_DESTROYPALETTE: Int = 1
+
+const val DDHAL_PALCB32_SETENTRIES: Int = 2
+
+const val DDHAL_SURFCB32_DESTROYSURFACE: Int = 1
+
+const val DDHAL_SURFCB32_FLIP: Int = 2
+
+const val DDHAL_SURFCB32_SETCLIPLIST: Int = 4
+
+const val DDHAL_SURFCB32_LOCK: Int = 8
+
+const val DDHAL_SURFCB32_UNLOCK: Int = 16
+
+const val DDHAL_SURFCB32_BLT: Int = 32
+
+const val DDHAL_SURFCB32_SETCOLORKEY: Int = 64
+
+const val DDHAL_SURFCB32_ADDATTACHEDSURFACE: Int = 128
+
+const val DDHAL_SURFCB32_GETBLTSTATUS: Int = 256
+
+const val DDHAL_SURFCB32_GETFLIPSTATUS: Int = 512
+
+const val DDHAL_SURFCB32_UPDATEOVERLAY: Int = 1024
+
+const val DDHAL_SURFCB32_SETOVERLAYPOSITION: Int = 2048
+
+const val DDHAL_SURFCB32_RESERVED4: Int = 4096
+
+const val DDHAL_SURFCB32_SETPALETTE: Int = 8192
+
+const val DDHAL_MISCCB32_GETAVAILDRIVERMEMORY: Int = 1
+
+const val DDHAL_MISCCB32_UPDATENONLOCALHEAP: Int = 2
+
+const val DDHAL_MISCCB32_GETHEAPALIGNMENT: Int = 4
+
+const val DDHAL_MISCCB32_GETSYSMEMBLTSTATUS: Int = 8
+
+const val DDHAL_MISC2CB32_CREATESURFACEEX: Int = 2
+
+const val DDHAL_MISC2CB32_GETDRIVERSTATE: Int = 4
+
+const val DDHAL_MISC2CB32_DESTROYDDLOCAL: Int = 8
+
+const val DDHAL_EXEBUFCB32_CANCREATEEXEBUF: Int = 1
+
+const val DDHAL_EXEBUFCB32_CREATEEXEBUF: Int = 2
+
+const val DDHAL_EXEBUFCB32_DESTROYEXEBUF: Int = 4
+
+const val DDHAL_EXEBUFCB32_LOCKEXEBUF: Int = 8
+
+const val DDHAL_EXEBUFCB32_UNLOCKEXEBUF: Int = 16
+
+const val DDHAL_VPORT32_CANCREATEVIDEOPORT: Int = 1
+
+const val DDHAL_VPORT32_CREATEVIDEOPORT: Int = 2
+
+const val DDHAL_VPORT32_FLIP: Int = 4
+
+const val DDHAL_VPORT32_GETBANDWIDTH: Int = 8
+
+const val DDHAL_VPORT32_GETINPUTFORMATS: Int = 16
+
+const val DDHAL_VPORT32_GETOUTPUTFORMATS: Int = 32
+
+const val DDHAL_VPORT32_GETFIELD: Int = 128
+
+const val DDHAL_VPORT32_GETLINE: Int = 256
+
+const val DDHAL_VPORT32_GETCONNECT: Int = 512
+
+const val DDHAL_VPORT32_DESTROY: Int = 1024
+
+const val DDHAL_VPORT32_GETFLIPSTATUS: Int = 2048
+
+const val DDHAL_VPORT32_UPDATE: Int = 4096
+
+const val DDHAL_VPORT32_WAITFORSYNC: Int = 8192
+
+const val DDHAL_VPORT32_GETSIGNALSTATUS: Int = 16384
+
+const val DDHAL_VPORT32_COLORCONTROL: Int = 32768
+
+const val DDHAL_COLOR_COLORCONTROL: Int = 1
+
+const val DDHAL_KERNEL_SYNCSURFACEDATA: Int = 1
+
+const val DDHAL_KERNEL_SYNCVIDEOPORTDATA: Int = 2
+
+const val DDHAL_MOCOMP32_GETGUIDS: UInt = 0x1u
+
+const val DDHAL_MOCOMP32_GETFORMATS: UInt = 0x2u
+
+const val DDHAL_MOCOMP32_CREATE: UInt = 0x4u
+
+const val DDHAL_MOCOMP32_GETCOMPBUFFINFO: UInt = 0x8u
+
+const val DDHAL_MOCOMP32_GETINTERNALINFO: UInt = 0x10u
+
+const val DDHAL_MOCOMP32_BEGINFRAME: UInt = 0x20u
+
+const val DDHAL_MOCOMP32_ENDFRAME: UInt = 0x40u
+
+const val DDHAL_MOCOMP32_RENDER: UInt = 0x80u
+
+const val DDHAL_MOCOMP32_QUERYSTATUS: UInt = 0x100u
+
+const val DDHAL_MOCOMP32_DESTROY: UInt = 0x200u
+
+const val DDHAL_DRIVER_NOTHANDLED: Int = 0
+
+const val DDHAL_DRIVER_HANDLED: Int = 1
+
+const val DDHAL_DRIVER_NOCKEYHW: Int = 2
+
+const val DDRAWIPAL_256: Int = 1
+
+const val DDRAWIPAL_16: Int = 2
+
+const val DDRAWIPAL_GDI: Int = 4
+
+const val DDRAWIPAL_STORED_8: Int = 8
+
+const val DDRAWIPAL_STORED_16: Int = 16
+
+const val DDRAWIPAL_STORED_24: Int = 32
+
+const val DDRAWIPAL_EXCLUSIVE: Int = 64
+
+const val DDRAWIPAL_INHEL: Int = 128
+
+const val DDRAWIPAL_DIRTY: Int = 256
+
+const val DDRAWIPAL_ALLOW256: Int = 512
+
+const val DDRAWIPAL_4: Int = 1024
+
+const val DDRAWIPAL_2: Int = 2048
+
+const val DDRAWIPAL_STORED_8INDEX: Int = 4096
+
+const val DDRAWIPAL_ALPHA: Int = 8192
+
+const val DDRAWICLIP_WATCHWINDOW: Int = 1
+
+const val DDRAWICLIP_ISINITIALIZED: Int = 2
+
+const val DDRAWICLIP_INMASTERSPRITELIST: Int = 4
+
+const val DDAL_IMPLICIT: Int = 1
+
+const val ACCESSRECT_VRAMSTYLE: Int = 1
+
+const val ACCESSRECT_NOTHOLDINGWIN16LOCK: Int = 2
+
+const val ACCESSRECT_BROKEN: Int = 4
+
+const val PFINDEX_UNINITIALIZED: UInt = 0x0u
+
+const val DDRAWISURFGBL_MEMFREE: Int = 1
+
+const val DDRAWISURFGBL_SYSMEMREQUESTED: Int = 2
+
+const val DDRAWISURFGBL_ISGDISURFACE: Int = 4
+
+const val DDRAWISURFGBL_SOFTWAREAUTOFLIP: Int = 8
+
+const val DDRAWISURFGBL_LOCKNOTHOLDINGWIN16LOCK: Int = 16
+
+const val DDRAWISURFGBL_LOCKVRAMSTYLE: Int = 32
+
+const val DDRAWISURFGBL_LOCKBROKEN: Int = 64
+
+const val DDRAWISURFGBL_IMPLICITHANDLE: Int = 128
+
+const val DDRAWISURFGBL_ISCLIENTMEM: Int = 256
+
+const val DDRAWISURFGBL_HARDWAREOPSOURCE: Int = 512
+
+const val DDRAWISURFGBL_HARDWAREOPDEST: Int = 1024
+
+const val DDRAWISURFGBL_VPORTINTERLEAVED: Int = 2048
+
+const val DDRAWISURFGBL_VPORTDATA: Int = 4096
+
+const val DDRAWISURFGBL_LATEALLOCATELINEAR: Int = 8192
+
+const val DDRAWISURFGBL_SYSMEMEXECUTEBUFFER: Int = 16384
+
+const val DDRAWISURFGBL_FASTLOCKHELD: Int = 32768
+
+const val DDRAWISURFGBL_READONLYLOCKHELD: Int = 65536
+
+const val DDRAWISURFGBL_DX8SURFACE: Int = 524288
+
+const val DDRAWISURFGBL_DDHELDONTFREE: Int = 1048576
+
+const val DDRAWISURFGBL_NOTIFYWHENUNLOCKED: Int = 2097152
+
+const val DDRAWISURFGBL_RESERVED0: Int = -2147483648
+
+const val DDRAWISURF_ATTACHED: Int = 1
+
+const val DDRAWISURF_IMPLICITCREATE: Int = 2
+
+const val DDRAWISURF_ISFREE: Int = 4
+
+const val DDRAWISURF_ATTACHED_FROM: Int = 8
+
+const val DDRAWISURF_IMPLICITROOT: Int = 16
+
+const val DDRAWISURF_PARTOFPRIMARYCHAIN: Int = 32
+
+const val DDRAWISURF_DATAISALIASED: Int = 64
+
+const val DDRAWISURF_HASDC: Int = 128
+
+const val DDRAWISURF_HASCKEYDESTOVERLAY: Int = 256
+
+const val DDRAWISURF_HASCKEYDESTBLT: Int = 512
+
+const val DDRAWISURF_HASCKEYSRCOVERLAY: Int = 1024
+
+const val DDRAWISURF_HASCKEYSRCBLT: Int = 2048
+
+const val DDRAWISURF_LOCKEXCLUDEDCURSOR: Int = 4096
+
+const val DDRAWISURF_HASPIXELFORMAT: Int = 8192
+
+const val DDRAWISURF_HASOVERLAYDATA: Int = 16384
+
+const val DDRAWISURF_SETGAMMA: Int = 32768
+
+const val DDRAWISURF_SW_CKEYDESTOVERLAY: Int = 65536
+
+const val DDRAWISURF_SW_CKEYDESTBLT: Int = 131072
+
+const val DDRAWISURF_SW_CKEYSRCOVERLAY: Int = 262144
+
+const val DDRAWISURF_SW_CKEYSRCBLT: Int = 524288
+
+const val DDRAWISURF_HW_CKEYDESTOVERLAY: Int = 1048576
+
+const val DDRAWISURF_HW_CKEYDESTBLT: Int = 2097152
+
+const val DDRAWISURF_HW_CKEYSRCOVERLAY: Int = 4194304
+
+const val DDRAWISURF_HW_CKEYSRCBLT: Int = 8388608
+
+const val DDRAWISURF_INMASTERSPRITELIST: Int = 16777216
+
+const val DDRAWISURF_HELCB: Int = 33554432
+
+const val DDRAWISURF_FRONTBUFFER: Int = 67108864
+
+const val DDRAWISURF_BACKBUFFER: Int = 134217728
+
+const val DDRAWISURF_INVALID: Int = 268435456
+
+const val DDRAWISURF_DCIBUSY: Int = 536870912
+
+const val DDRAWISURF_GETDCNULL: Int = 1073741824
+
+const val DDRAWISURF_STEREOSURFACELEFT: Int = 536870912
+
+const val DDRAWISURF_DRIVERMANAGED: Int = 1073741824
+
+const val DDRAWISURF_DCILOCK: Int = -2147483648
+
+const val ROP_HAS_SOURCE: Int = 1
+
+const val ROP_HAS_PATTERN: Int = 2
+
+const val DDMODEINFO_PALETTIZED: UInt = 0x1u
+
+const val DDMODEINFO_MODEX: UInt = 0x2u
+
+const val DDMODEINFO_UNSUPPORTED: UInt = 0x4u
+
+const val DDMODEINFO_STANDARDVGA: UInt = 0x8u
+
+const val DDMODEINFO_MAXREFRESH: UInt = 0x10u
+
+const val DDMODEINFO_STEREO: UInt = 0x20u
+
+const val DDRAWILCL_HASEXCLUSIVEMODE: Int = 1
+
+const val DDRAWILCL_ISFULLSCREEN: Int = 2
+
+const val DDRAWILCL_SETCOOPCALLED: Int = 4
+
+const val DDRAWILCL_ACTIVEYES: Int = 8
+
+const val DDRAWILCL_ACTIVENO: Int = 16
+
+const val DDRAWILCL_HOOKEDHWND: Int = 32
+
+const val DDRAWILCL_ALLOWMODEX: Int = 64
+
+const val DDRAWILCL_V1SCLBEHAVIOUR: Int = 128
+
+const val DDRAWILCL_MODEHASBEENCHANGED: Int = 256
+
+const val DDRAWILCL_CREATEDWINDOW: Int = 512
+
+const val DDRAWILCL_DIRTYDC: Int = 1024
+
+const val DDRAWILCL_DISABLEINACTIVATE: Int = 2048
+
+const val DDRAWILCL_CURSORCLIPPED: Int = 4096
+
+const val DDRAWILCL_EXPLICITMONITOR: Int = 8192
+
+const val DDRAWILCL_MULTITHREADED: Int = 16384
+
+const val DDRAWILCL_FPUSETUP: Int = 32768
+
+const val DDRAWILCL_POWEREDDOWN: Int = 65536
+
+const val DDRAWILCL_DIRECTDRAW7: Int = 131072
+
+const val DDRAWILCL_ATTEMPTEDD3DCONTEXT: Int = 262144
+
+const val DDRAWILCL_FPUPRESERVE: Int = 524288
+
+const val DDRAWILCL_DX8DRIVER: Int = 1048576
+
+const val DDRAWILCL_DIRECTDRAW8: Int = 2097152
+
+const val DDRAWI_xxxxxxxxx1: Int = 1
+
+const val DDRAWI_xxxxxxxxx2: Int = 2
+
+const val DDRAWI_VIRTUALDESKTOP: Int = 8
+
+const val DDRAWI_MODEX: Int = 16
+
+const val DDRAWI_DISPLAYDRV: Int = 32
+
+const val DDRAWI_FULLSCREEN: Int = 64
+
+const val DDRAWI_MODECHANGED: Int = 128
+
+const val DDRAWI_NOHARDWARE: Int = 256
+
+const val DDRAWI_PALETTEINIT: Int = 512
+
+const val DDRAWI_NOEMULATION: Int = 1024
+
+const val DDRAWI_HASCKEYDESTOVERLAY: Int = 2048
+
+const val DDRAWI_HASCKEYSRCOVERLAY: Int = 4096
+
+const val DDRAWI_HASGDIPALETTE: Int = 8192
+
+const val DDRAWI_EMULATIONINITIALIZED: Int = 16384
+
+const val DDRAWI_HASGDIPALETTE_EXCLUSIVE: Int = 32768
+
+const val DDRAWI_MODEXILLEGAL: Int = 65536
+
+const val DDRAWI_FLIPPEDTOGDI: Int = 131072
+
+const val DDRAWI_NEEDSWIN16FORVRAMLOCK: Int = 262144
+
+const val DDRAWI_PDEVICEVRAMBITCLEARED: Int = 524288
+
+const val DDRAWI_STANDARDVGA: Int = 1048576
+
+const val DDRAWI_EXTENDEDALIGNMENT: Int = 2097152
+
+const val DDRAWI_CHANGINGMODE: Int = 4194304
+
+const val DDRAWI_GDIDRV: Int = 8388608
+
+const val DDRAWI_ATTACHEDTODESKTOP: Int = 16777216
+
+const val DDRAWI_UMODELOADED: Int = 33554432
+
+const val DDRAWI_DDRAWDATANOTFETCHED: Int = 67108864
+
+const val DDRAWI_SECONDARYDRIVERLOADED: Int = 134217728
+
+const val DDRAWI_TESTINGMODES: Int = 268435456
+
+const val DDRAWI_DRIVERINFO2: Int = 536870912
+
+const val DDRAWI_BADPDEV: Int = 1073741824
+
+const val DDRAWIVPORT_ON: UInt = 0x1u
+
+const val DDRAWIVPORT_SOFTWARE_AUTOFLIP: UInt = 0x2u
+
+const val DDRAWIVPORT_COLORKEYANDINTERP: UInt = 0x4u
+
+const val DDRAWIVPORT_NOKERNELHANDLES: UInt = 0x8u
+
+const val DDRAWIVPORT_SOFTWARE_BOB: UInt = 0x10u
+
+const val DDRAWIVPORT_VBION: UInt = 0x20u
+
+const val DDRAWIVPORT_VIDEOON: UInt = 0x40u
+
+const val DDHALINFO_ISPRIMARYDISPLAY: Int = 1
+
+const val DDHALINFO_MODEXILLEGAL: Int = 2
+
+const val DDHALINFO_GETDRIVERINFOSET: Int = 4
+
+const val DDHALINFO_GETDRIVERINFO2: Int = 8
+
+const val DDWAITVB_I_TESTVB: Int = -2147483642
+
+const val DDRAWI_VPORTSTART: UInt = 0x1u
+
+const val DDRAWI_VPORTSTOP: UInt = 0x2u
+
+const val DDRAWI_VPORTUPDATE: UInt = 0x3u
+
+const val DDRAWI_VPORTGETCOLOR: UInt = 0x1u
+
+const val DDRAWI_VPORTSETCOLOR: UInt = 0x2u
+
+const val DDRAWI_GETCOLOR: UInt = 0x1u
+
+const val DDRAWI_SETCOLOR: UInt = 0x2u
+
+const val DDMCQUERY_READ: UInt = 0x1u
+
+val GUID_D3DCaps: CValue<GUID> get() = guidOf(0x7bf06991u, 0x8794u, 0x11d0u, 0x9139080036d2ef02uL)
+
+val GUID_D3DCallbacks: CValue<GUID> get() = guidOf(0x7bf06990u, 0x8794u, 0x11d0u, 0x9139080036d2ef02uL)
+
+val GUID_DDMoreCaps: CValue<GUID> get() = guidOf(0x880baf30u, 0xb030u, 0x11d0u, 0x8ea700609797ea5buL)
+
+val GUID_NTCallbacks: CValue<GUID> get() = guidOf(0x6fe9ecdeu, 0xdf89u, 0x11d1u, 0x9db00060082771bauL)
+
+val GUID_GetHeapAlignment: CValue<GUID> get() = guidOf(0x42e02f16u, 0x7b41u, 0x11d2u, 0x8bff00a0c983eaf6uL)
+
+val GUID_UpdateNonLocalHeap: CValue<GUID> get() = guidOf(0x42e02f17u, 0x7b41u, 0x11d2u, 0x8bff00a0c983eaf6uL)
+
+val GUID_NTPrivateDriverCaps: CValue<GUID> get() = guidOf(0xfad16a23u, 0x7b66u, 0x11d2u, 0x83d700c04f7ce58cuL)
+
+val GUID_VPE2Callbacks: CValue<GUID> get() = guidOf(0x52882147u, 0x2d47u, 0x469au, 0xa0d103455890f6c8uL)
+
+const val DDSCAPS_COMMANDBUFFER: Int = 1024
+
+const val DDHAL_PLEASEALLOC_USERMEM: Int = 4
+
+const val DDHAL_CB32_MAPMEMORY: Int = -2147483648
+
+const val DDHAL_MISC2CB32_ALPHABLT: Int = 1
+
+const val DDHAL_CREATESURFACEEX_SWAPHANDLES: Int = 1
+
+const val DDHAL_NTCB32_FREEDRIVERMEMORY: Int = 1
+
+const val DDHAL_NTCB32_SETEXCLUSIVEMODE: Int = 2
+
+const val DDHAL_NTCB32_FLIPTOGDISURFACE: Int = 4
+
+const val DDHAL_VPORT32_GETAUTOFLIPSURF: Int = 64
+
+const val DDHAL_D3DBUFCB32_CANCREATED3DBUF: Int = 1
+
+const val DDHAL_D3DBUFCB32_CREATED3DBUF: Int = 2
+
+const val DDHAL_D3DBUFCB32_DESTROYD3DBUF: Int = 4
+
+const val DDHAL_D3DBUFCB32_LOCKD3DBUF: Int = 8
+
+const val DDHAL_D3DBUFCB32_UNLOCKD3DBUF: Int = 16
+
+const val DDHAL_PRIVATECAP_ATOMICSURFACECREATION: Int = 1
+
+const val DDHAL_PRIVATECAP_NOTIFYPRIMARYCREATION: Int = 2
+
+const val DDHAL_PRIVATECAP_RESERVED1: Int = 4
+
+const val DDBLT_AFLAGS: Int = -2147483648
+
+const val DDABLT_SRCOVERDEST: Int = 1
+
+const val DDKERNELCAPS_SKIPFIELDS: Int = 1
+
+const val DDKERNELCAPS_AUTOFLIP: Int = 2
+
+const val DDKERNELCAPS_SETSTATE: Int = 4
+
+const val DDKERNELCAPS_LOCK: Int = 8
+
+const val DDKERNELCAPS_FLIPVIDEOPORT: Int = 16
+
+const val DDKERNELCAPS_FLIPOVERLAY: Int = 32
+
+const val DDKERNELCAPS_CAPTURE_SYSMEM: Int = 64
+
+const val DDKERNELCAPS_CAPTURE_NONLOCALVIDMEM: Int = 128
+
+const val DDKERNELCAPS_FIELDPOLARITY: Int = 256
+
+const val DDKERNELCAPS_CAPTURE_INVERTED: Int = 512
+
+const val DDIRQ_DISPLAY_VSYNC: Int = 1
+
+const val DDIRQ_RESERVED1: Int = 2
+
+const val DDIRQ_VPORT0_VSYNC: Int = 4
+
+const val DDIRQ_VPORT0_LINE: Int = 8
+
+const val DDIRQ_VPORT1_VSYNC: Int = 16
+
+const val DDIRQ_VPORT1_LINE: Int = 32
+
+const val DDIRQ_VPORT2_VSYNC: Int = 64
+
+const val DDIRQ_VPORT2_LINE: Int = 128
+
+const val DDIRQ_VPORT3_VSYNC: Int = 256
+
+const val DDIRQ_VPORT3_LINE: Int = 512
+
+const val DDIRQ_VPORT4_VSYNC: Int = 1024
+
+const val DDIRQ_VPORT4_LINE: Int = 2048
+
+const val DDIRQ_VPORT5_VSYNC: Int = 4096
+
+const val DDIRQ_VPORT5_LINE: Int = 8192
+
+const val DDIRQ_VPORT6_VSYNC: Int = 16384
+
+const val DDIRQ_VPORT6_LINE: Int = 32768
+
+const val DDIRQ_VPORT7_VSYNC: Int = 65536
+
+const val DDIRQ_VPORT7_LINE: Int = 131072
+
+const val DDIRQ_VPORT8_VSYNC: Int = 262144
+
+const val DDIRQ_VPORT8_LINE: Int = 524288
+
+const val DDIRQ_VPORT9_VSYNC: Int = 65536
+
+const val DDIRQ_VPORT9_LINE: Int = 131072
+
+const val SURFACEALIGN_DISCARDABLE: Int = 1
+
+const val VMEMHEAP_LINEAR: Int = 1
+
+const val VMEMHEAP_RECTANGULAR: Int = 2
+
+const val VMEMHEAP_ALIGNMENT: Int = 4
+
+val DDVPTYPE_E_HREFH_VREFH: CValue<GUID> get() = guidOf(0x54f39980u, 0xda60u, 0x11cfu, 0x9b0600a0c903a3b8uL)
+
+val DDVPTYPE_E_HREFH_VREFL: CValue<GUID> get() = guidOf(0x92783220u, 0xda60u, 0x11cfu, 0x9b0600a0c903a3b8uL)
+
+val DDVPTYPE_E_HREFL_VREFH: CValue<GUID> get() = guidOf(0xa07a02e0u, 0xda60u, 0x11cfu, 0x9b0600a0c903a3b8uL)
+
+val DDVPTYPE_E_HREFL_VREFL: CValue<GUID> get() = guidOf(0xe09c77e0u, 0xda60u, 0x11cfu, 0x9b0600a0c903a3b8uL)
+
+val DDVPTYPE_CCIR656: CValue<GUID> get() = guidOf(0xfca326a0u, 0xda60u, 0x11cfu, 0x9b0600a0c903a3b8uL)
+
+val DDVPTYPE_BROOKTREE: CValue<GUID> get() = guidOf(0x1352a560u, 0xda61u, 0x11cfu, 0x9b0600a0c903a3b8uL)
+
+val DDVPTYPE_PHILIPS: CValue<GUID> get() = guidOf(0x332cf160u, 0xda61u, 0x11cfu, 0x9b0600a0c903a3b8uL)
+
+const val DDVPD_WIDTH: Int = 1
+
+const val DDVPD_HEIGHT: Int = 2
+
+const val DDVPD_ID: Int = 4
+
+const val DDVPD_CAPS: Int = 8
+
+const val DDVPD_FX: Int = 16
+
+const val DDVPD_AUTOFLIP: Int = 32
+
+const val DDVPD_ALIGN: Int = 64
+
+const val DDVPD_PREFERREDAUTOFLIP: Int = 128
+
+const val DDVPD_FILTERQUALITY: Int = 256
+
+const val DDVPCONNECT_DOUBLECLOCK: Int = 1
+
+const val DDVPCONNECT_VACT: Int = 2
+
+const val DDVPCONNECT_INVERTPOLARITY: Int = 4
+
+const val DDVPCONNECT_DISCARDSVREFDATA: Int = 8
+
+const val DDVPCONNECT_HALFLINE: Int = 16
+
+const val DDVPCONNECT_INTERLACED: Int = 32
+
+const val DDVPCONNECT_SHAREEVEN: Int = 64
+
+const val DDVPCONNECT_SHAREODD: Int = 128
+
+const val DDVPCAPS_AUTOFLIP: Int = 1
+
+const val DDVPCAPS_INTERLACED: Int = 2
+
+const val DDVPCAPS_NONINTERLACED: Int = 4
+
+const val DDVPCAPS_READBACKFIELD: Int = 8
+
+const val DDVPCAPS_READBACKLINE: Int = 16
+
+const val DDVPCAPS_SHAREABLE: Int = 32
+
+const val DDVPCAPS_SKIPEVENFIELDS: Int = 64
+
+const val DDVPCAPS_SKIPODDFIELDS: Int = 128
+
+const val DDVPCAPS_SYNCMASTER: Int = 256
+
+const val DDVPCAPS_VBISURFACE: Int = 512
+
+const val DDVPCAPS_COLORCONTROL: Int = 1024
+
+const val DDVPCAPS_OVERSAMPLEDVBI: Int = 2048
+
+const val DDVPCAPS_SYSTEMMEMORY: Int = 4096
+
+const val DDVPCAPS_VBIANDVIDEOINDEPENDENT: Int = 8192
+
+const val DDVPCAPS_HARDWAREDEINTERLACE: Int = 16384
+
+const val DDVPFX_CROPTOPDATA: Int = 1
+
+const val DDVPFX_CROPX: Int = 2
+
+const val DDVPFX_CROPY: Int = 4
+
+const val DDVPFX_INTERLEAVE: Int = 8
+
+const val DDVPFX_MIRRORLEFTRIGHT: Int = 16
+
+const val DDVPFX_MIRRORUPDOWN: Int = 32
+
+const val DDVPFX_PRESHRINKX: Int = 64
+
+const val DDVPFX_PRESHRINKY: Int = 128
+
+const val DDVPFX_PRESHRINKXB: Int = 256
+
+const val DDVPFX_PRESHRINKYB: Int = 512
+
+const val DDVPFX_PRESHRINKXS: Int = 1024
+
+const val DDVPFX_PRESHRINKYS: Int = 2048
+
+const val DDVPFX_PRESTRETCHX: Int = 4096
+
+const val DDVPFX_PRESTRETCHY: Int = 8192
+
+const val DDVPFX_PRESTRETCHXN: Int = 16384
+
+const val DDVPFX_PRESTRETCHYN: Int = 32768
+
+const val DDVPFX_VBICONVERT: Int = 65536
+
+const val DDVPFX_VBINOSCALE: Int = 131072
+
+const val DDVPFX_IGNOREVBIXCROP: Int = 262144
+
+const val DDVPFX_VBINOINTERLEAVE: Int = 524288
+
+const val DDVP_AUTOFLIP: Int = 1
+
+const val DDVP_CONVERT: Int = 2
+
+const val DDVP_CROP: Int = 4
+
+const val DDVP_INTERLEAVE: Int = 8
+
+const val DDVP_MIRRORLEFTRIGHT: Int = 16
+
+const val DDVP_MIRRORUPDOWN: Int = 32
+
+const val DDVP_PRESCALE: Int = 64
+
+const val DDVP_SKIPEVENFIELDS: Int = 128
+
+const val DDVP_SKIPODDFIELDS: Int = 256
+
+const val DDVP_SYNCMASTER: Int = 512
+
+const val DDVP_VBICONVERT: Int = 1024
+
+const val DDVP_VBINOSCALE: Int = 2048
+
+const val DDVP_OVERRIDEBOBWEAVE: Int = 4096
+
+const val DDVP_IGNOREVBIXCROP: Int = 8192
+
+const val DDVP_VBINOINTERLEAVE: Int = 16384
+
+const val DDVP_HARDWAREDEINTERLACE: Int = 32768
+
+const val DDVPFORMAT_VIDEO: Int = 1
+
+const val DDVPFORMAT_VBI: Int = 2
+
+const val DDVPTARGET_VIDEO: Int = 1
+
+const val DDVPTARGET_VBI: Int = 2
+
+const val DDVPWAIT_BEGIN: Int = 1
+
+const val DDVPWAIT_END: Int = 2
+
+const val DDVPWAIT_LINE: Int = 3
+
+const val DDVPFLIP_VIDEO: Int = 1
+
+const val DDVPFLIP_VBI: Int = 2
+
+const val DDVPSQ_NOSIGNAL: Int = 1
+
+const val DDVPSQ_SIGNALOK: Int = 2
+
+const val DDVPB_VIDEOPORT: Int = 1
+
+const val DDVPB_OVERLAY: Int = 2
+
+const val DDVPB_TYPE: Int = 4
+
+const val DDVPBCAPS_SOURCE: Int = 1
+
+const val DDVPBCAPS_DESTINATION: Int = 2
+
+const val DDVPCREATE_VBIONLY: Int = 1
+
+const val DDVPCREATE_VIDEOONLY: Int = 2
+
+const val DDVPSTATUS_VBIONLY: Int = 1
+
+const val DDVPSTATUS_VIDEOONLY: Int = 2
+
+val GUID_DxApi: CValue<GUID> get() = guidOf(0x8a79bef0u, 0xb915u, 0x11d0u, 0x9144080036d2ef02uL)
+
+const val MDL_MAPPED_TO_SYSTEM_VA: UInt = 0x1u
+
+const val MDL_PAGES_LOCKED: UInt = 0x2u
+
+const val MDL_SOURCE_IS_NONPAGED_POOL: UInt = 0x4u
+
+const val MDL_ALLOCATED_FIXED_SIZE: UInt = 0x8u
+
+const val MDL_PARTIAL: UInt = 0x10u
+
+const val MDL_PARTIAL_HAS_BEEN_MAPPED: UInt = 0x20u
+
+const val MDL_IO_PAGE_READ: UInt = 0x40u
+
+const val MDL_WRITE_OPERATION: UInt = 0x80u
+
+const val MDL_PARENT_MAPPED_SYSTEM_VA: UInt = 0x100u
+
+const val MDL_LOCK_HELD: UInt = 0x200u
+
+const val MDL_SCATTER_GATHER_VA: UInt = 0x400u
+
+const val MDL_IO_SPACE: UInt = 0x800u
+
+const val MDL_NETWORK_HEADER: UInt = 0x1000u
+
+const val MDL_MAPPING_CAN_FAIL: UInt = 0x2000u
+
+const val MDL_ALLOCATED_MUST_SUCCEED: UInt = 0x4000u
+
+const val MDL_64_BIT_VA: UInt = 0x8000u
+
+const val DX_OK: UInt = 0x0u
+
+const val DXERR_UNSUPPORTED: UInt = 0x80004001u
+
+const val DXERR_GENERIC: UInt = 0x80004005u
+
+const val DXERR_OUTOFCAPS: UInt = 0x88760168u
+
+const val DDIRQ_BUSMASTER: Int = 2
+
+const val IRQINFO_HANDLED: UInt = 0x1u
+
+const val IRQINFO_NOTHANDLED: UInt = 0x2u
+
+const val DDSKIP_SKIPNEXT: UInt = 0x1u
+
+const val DDSKIP_ENABLENEXT: UInt = 0x2u
+
+const val DDTRANSFER_SYSTEMMEMORY: UInt = 0x1u
+
+const val DDTRANSFER_NONLOCALVIDMEM: UInt = 0x2u
+
+const val DDTRANSFER_INVERT: UInt = 0x4u
+
+const val DDTRANSFER_CANCEL: UInt = 0x80u
+
+const val DDTRANSFER_HALFLINES: UInt = 0x100u
+
+const val DXAPI_HALVERSION: UInt = 0x1u
+
+fun DirectDrawEnumerateW(lpCallback: CPointer<*>?, lpContext: CPointer<*>?): Int = proc(procs, 0, "DDRAW.dll", "DirectDrawEnumerateW").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(lpCallback), address(lpContext))
+
+fun DirectDrawEnumerateW(lpCallback: CValuesRef<*>?, lpContext: CValuesRef<*>?): Int = memScoped { DirectDrawEnumerateW(lpCallback?.getPointer(this), lpContext?.getPointer(this)) }
+
+fun DirectDrawEnumerateA(lpCallback: CPointer<*>?, lpContext: CPointer<*>?): Int = proc(procs, 1, "DDRAW.dll", "DirectDrawEnumerateA").toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(lpCallback), address(lpContext))
+
+fun DirectDrawEnumerateA(lpCallback: CValuesRef<*>?, lpContext: CValuesRef<*>?): Int = memScoped { DirectDrawEnumerateA(lpCallback?.getPointer(this), lpContext?.getPointer(this)) }
+
+fun DirectDrawEnumerateExW(lpCallback: CPointer<*>?, lpContext: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 2, "DDRAW.dll", "DirectDrawEnumerateExW").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpCallback), address(lpContext), dwFlags.toInt())
+
+fun DirectDrawEnumerateExW(lpCallback: CValuesRef<*>?, lpContext: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { DirectDrawEnumerateExW(lpCallback?.getPointer(this), lpContext?.getPointer(this), dwFlags) }
+
+fun DirectDrawEnumerateExA(lpCallback: CPointer<*>?, lpContext: CPointer<*>?, dwFlags: UInt): Int = proc(procs, 3, "DDRAW.dll", "DirectDrawEnumerateExA").toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(lpCallback), address(lpContext), dwFlags.toInt())
+
+fun DirectDrawEnumerateExA(lpCallback: CValuesRef<*>?, lpContext: CValuesRef<*>?, dwFlags: UInt): Int = memScoped { DirectDrawEnumerateExA(lpCallback?.getPointer(this), lpContext?.getPointer(this), dwFlags) }
+
+fun DirectDrawCreate(lpGUID: CPointer<*>?, lplpDD: CPointer<*>?, pUnkOuter: CPointer<*>?): Int = proc(procs, 4, "DDRAW.dll", "DirectDrawCreate").toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(lpGUID), address(lplpDD), address(pUnkOuter))
+
+fun DirectDrawCreate(lpGUID: CValuesRef<*>?, lplpDD: CValuesRef<*>?, pUnkOuter: CValuesRef<*>?): Int = memScoped { DirectDrawCreate(lpGUID?.getPointer(this), lplpDD?.getPointer(this), pUnkOuter?.getPointer(this)) }
+
+fun DirectDrawCreateEx(lpGuid: CPointer<*>?, lplpDD: CPointer<*>?, iid: CPointer<*>?, pUnkOuter: CPointer<*>?): Int = proc(procs, 5, "DDRAW.dll", "DirectDrawCreateEx").toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(lpGuid), address(lplpDD), address(iid), address(pUnkOuter))
+
+fun DirectDrawCreateEx(lpGuid: CValuesRef<*>?, lplpDD: CValuesRef<*>?, iid: CValuesRef<*>?, pUnkOuter: CValuesRef<*>?): Int = memScoped { DirectDrawCreateEx(lpGuid?.getPointer(this), lplpDD?.getPointer(this), iid?.getPointer(this), pUnkOuter?.getPointer(this)) }
+
+fun DirectDrawCreateClipper(dwFlags: UInt, lplpDDClipper: CPointer<*>?, pUnkOuter: CPointer<*>?): Int = proc(procs, 6, "DDRAW.dll", "DirectDrawCreateClipper").toCPointer<CFunction<(Int, Long, Long) -> Int>>()!!(dwFlags.toInt(), address(lplpDDClipper), address(pUnkOuter))
+
+fun DirectDrawCreateClipper(dwFlags: UInt, lplpDDClipper: CValuesRef<*>?, pUnkOuter: CValuesRef<*>?): Int = memScoped { DirectDrawCreateClipper(dwFlags, lplpDDClipper?.getPointer(this), pUnkOuter?.getPointer(this)) }
+
+class DBLNODE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var next: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var prev: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var `object`: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var object_int: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD32BITDRIVERDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(328, 4)
+
+    val szName: CPointer<ByteVar> get() = arrayMemberAt(0L)
+    val szEntryPoint: CPointer<ByteVar> get() = arrayMemberAt(260L)
+    var dwContext: UInt
+        get() = memberAt<UIntVar>(324L).value
+        set(value) {
+            memberAt<UIntVar>(324L).value = value
+        }
+}
+
+class DDARGB(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 1)
+
+    var blue: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var green: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    var red: UByte
+        get() = memberAt<UByteVar>(2L).value
+        set(value) {
+            memberAt<UByteVar>(2L).value = value
+        }
+    var alpha: UByte
+        get() = memberAt<UByteVar>(3L).value
+        set(value) {
+            memberAt<UByteVar>(3L).value = value
+        }
+}
+
+class DDBLTBATCH(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lprDest: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSSrc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lprSrc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var lpDDBltFx: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDBLTFX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(128, 8)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwZDestConst: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var lpDDSZBufferDest: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwZSrcConst: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var lpDDSZBufferSrc: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwAlphaDestConst: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var lpDDSAlphaDest: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous4_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwAlphaSrcConst: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var lpDDSAlphaSrc: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous5_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwFillColor: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwFillDepth: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwFillPixel: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var lpDDSPattern: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwDDFX: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwROP: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwDDROP: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwRotationAngle: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwZBufferOpCode: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwZBufferLow: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwZBufferHigh: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwZBufferBaseDest: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwZDestConstBitDepth: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(40L)
+    var dwZSrcConstBitDepth: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(56L)
+    var dwAlphaEdgeBlendBitDepth: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwAlphaEdgeBlend: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwReserved: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwAlphaDestConstBitDepth: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    val Anonymous3: _Anonymous3_e__Union get() = memberAt(80L)
+    var dwAlphaSrcConstBitDepth: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    val Anonymous4: _Anonymous4_e__Union get() = memberAt(96L)
+    val Anonymous5: _Anonymous5_e__Union get() = memberAt(104L)
+    val ddckDestColorkey: DDCOLORKEY get() = memberAt(112L)
+    val ddckSrcColorkey: DDCOLORKEY get() = memberAt(120L)
+}
+
+class DDBOBNEXTFIELDINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var lpSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class DDCAPS_DX1(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(172, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwCaps2: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwCKeyCaps: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwFXCaps: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwFXAlphaCaps: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwPalCaps: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwSVCaps: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwAlphaBltConstBitDepths: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwAlphaBltPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwAlphaBltSurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwAlphaOverlayConstBitDepths: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwAlphaOverlayPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwAlphaOverlaySurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var dwZBufferBitDepths: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwVidMemTotal: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwVidMemFree: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwMaxVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwCurrVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwNumFourCCCodes: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var dwAlignBoundarySrc: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var dwAlignSizeSrc: UInt
+        get() = memberAt<UIntVar>(84L).value
+        set(value) {
+            memberAt<UIntVar>(84L).value = value
+        }
+    var dwAlignBoundaryDest: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var dwAlignSizeDest: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    var dwAlignStrideAlign: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+    val dwRops: CPointer<UIntVar> get() = arrayMemberAt(100L)
+    val ddsCaps: DDSCAPS get() = memberAt(132L)
+    var dwMinOverlayStretch: UInt
+        get() = memberAt<UIntVar>(136L).value
+        set(value) {
+            memberAt<UIntVar>(136L).value = value
+        }
+    var dwMaxOverlayStretch: UInt
+        get() = memberAt<UIntVar>(140L).value
+        set(value) {
+            memberAt<UIntVar>(140L).value = value
+        }
+    var dwMinLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(144L).value
+        set(value) {
+            memberAt<UIntVar>(144L).value = value
+        }
+    var dwMaxLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(148L).value
+        set(value) {
+            memberAt<UIntVar>(148L).value = value
+        }
+    var dwMinHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(152L).value
+        set(value) {
+            memberAt<UIntVar>(152L).value = value
+        }
+    var dwMaxHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(156L).value
+        set(value) {
+            memberAt<UIntVar>(156L).value = value
+        }
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(160L).value
+        set(value) {
+            memberAt<UIntVar>(160L).value = value
+        }
+    var dwReserved2: UInt
+        get() = memberAt<UIntVar>(164L).value
+        set(value) {
+            memberAt<UIntVar>(164L).value = value
+        }
+    var dwReserved3: UInt
+        get() = memberAt<UIntVar>(168L).value
+        set(value) {
+            memberAt<UIntVar>(168L).value = value
+        }
+}
+
+class DDCAPS_DX3(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(316, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwCaps2: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwCKeyCaps: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwFXCaps: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwFXAlphaCaps: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwPalCaps: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwSVCaps: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwAlphaBltConstBitDepths: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwAlphaBltPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwAlphaBltSurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwAlphaOverlayConstBitDepths: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwAlphaOverlayPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwAlphaOverlaySurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var dwZBufferBitDepths: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwVidMemTotal: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwVidMemFree: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwMaxVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwCurrVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwNumFourCCCodes: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var dwAlignBoundarySrc: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var dwAlignSizeSrc: UInt
+        get() = memberAt<UIntVar>(84L).value
+        set(value) {
+            memberAt<UIntVar>(84L).value = value
+        }
+    var dwAlignBoundaryDest: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var dwAlignSizeDest: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    var dwAlignStrideAlign: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+    val dwRops: CPointer<UIntVar> get() = arrayMemberAt(100L)
+    val ddsCaps: DDSCAPS get() = memberAt(132L)
+    var dwMinOverlayStretch: UInt
+        get() = memberAt<UIntVar>(136L).value
+        set(value) {
+            memberAt<UIntVar>(136L).value = value
+        }
+    var dwMaxOverlayStretch: UInt
+        get() = memberAt<UIntVar>(140L).value
+        set(value) {
+            memberAt<UIntVar>(140L).value = value
+        }
+    var dwMinLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(144L).value
+        set(value) {
+            memberAt<UIntVar>(144L).value = value
+        }
+    var dwMaxLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(148L).value
+        set(value) {
+            memberAt<UIntVar>(148L).value = value
+        }
+    var dwMinHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(152L).value
+        set(value) {
+            memberAt<UIntVar>(152L).value = value
+        }
+    var dwMaxHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(156L).value
+        set(value) {
+            memberAt<UIntVar>(156L).value = value
+        }
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(160L).value
+        set(value) {
+            memberAt<UIntVar>(160L).value = value
+        }
+    var dwReserved2: UInt
+        get() = memberAt<UIntVar>(164L).value
+        set(value) {
+            memberAt<UIntVar>(164L).value = value
+        }
+    var dwReserved3: UInt
+        get() = memberAt<UIntVar>(168L).value
+        set(value) {
+            memberAt<UIntVar>(168L).value = value
+        }
+    var dwSVBCaps: UInt
+        get() = memberAt<UIntVar>(172L).value
+        set(value) {
+            memberAt<UIntVar>(172L).value = value
+        }
+    var dwSVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(176L).value
+        set(value) {
+            memberAt<UIntVar>(176L).value = value
+        }
+    var dwSVBFXCaps: UInt
+        get() = memberAt<UIntVar>(180L).value
+        set(value) {
+            memberAt<UIntVar>(180L).value = value
+        }
+    val dwSVBRops: CPointer<UIntVar> get() = arrayMemberAt(184L)
+    var dwVSBCaps: UInt
+        get() = memberAt<UIntVar>(216L).value
+        set(value) {
+            memberAt<UIntVar>(216L).value = value
+        }
+    var dwVSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(220L).value
+        set(value) {
+            memberAt<UIntVar>(220L).value = value
+        }
+    var dwVSBFXCaps: UInt
+        get() = memberAt<UIntVar>(224L).value
+        set(value) {
+            memberAt<UIntVar>(224L).value = value
+        }
+    val dwVSBRops: CPointer<UIntVar> get() = arrayMemberAt(228L)
+    var dwSSBCaps: UInt
+        get() = memberAt<UIntVar>(260L).value
+        set(value) {
+            memberAt<UIntVar>(260L).value = value
+        }
+    var dwSSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(264L).value
+        set(value) {
+            memberAt<UIntVar>(264L).value = value
+        }
+    var dwSSBFXCaps: UInt
+        get() = memberAt<UIntVar>(268L).value
+        set(value) {
+            memberAt<UIntVar>(268L).value = value
+        }
+    val dwSSBRops: CPointer<UIntVar> get() = arrayMemberAt(272L)
+    var dwReserved4: UInt
+        get() = memberAt<UIntVar>(304L).value
+        set(value) {
+            memberAt<UIntVar>(304L).value = value
+        }
+    var dwReserved5: UInt
+        get() = memberAt<UIntVar>(308L).value
+        set(value) {
+            memberAt<UIntVar>(308L).value = value
+        }
+    var dwReserved6: UInt
+        get() = memberAt<UIntVar>(312L).value
+        set(value) {
+            memberAt<UIntVar>(312L).value = value
+        }
+}
+
+class DDCAPS_DX5(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(364, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwCaps2: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwCKeyCaps: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwFXCaps: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwFXAlphaCaps: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwPalCaps: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwSVCaps: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwAlphaBltConstBitDepths: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwAlphaBltPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwAlphaBltSurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwAlphaOverlayConstBitDepths: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwAlphaOverlayPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwAlphaOverlaySurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var dwZBufferBitDepths: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwVidMemTotal: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwVidMemFree: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwMaxVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwCurrVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwNumFourCCCodes: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var dwAlignBoundarySrc: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var dwAlignSizeSrc: UInt
+        get() = memberAt<UIntVar>(84L).value
+        set(value) {
+            memberAt<UIntVar>(84L).value = value
+        }
+    var dwAlignBoundaryDest: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var dwAlignSizeDest: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    var dwAlignStrideAlign: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+    val dwRops: CPointer<UIntVar> get() = arrayMemberAt(100L)
+    val ddsCaps: DDSCAPS get() = memberAt(132L)
+    var dwMinOverlayStretch: UInt
+        get() = memberAt<UIntVar>(136L).value
+        set(value) {
+            memberAt<UIntVar>(136L).value = value
+        }
+    var dwMaxOverlayStretch: UInt
+        get() = memberAt<UIntVar>(140L).value
+        set(value) {
+            memberAt<UIntVar>(140L).value = value
+        }
+    var dwMinLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(144L).value
+        set(value) {
+            memberAt<UIntVar>(144L).value = value
+        }
+    var dwMaxLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(148L).value
+        set(value) {
+            memberAt<UIntVar>(148L).value = value
+        }
+    var dwMinHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(152L).value
+        set(value) {
+            memberAt<UIntVar>(152L).value = value
+        }
+    var dwMaxHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(156L).value
+        set(value) {
+            memberAt<UIntVar>(156L).value = value
+        }
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(160L).value
+        set(value) {
+            memberAt<UIntVar>(160L).value = value
+        }
+    var dwReserved2: UInt
+        get() = memberAt<UIntVar>(164L).value
+        set(value) {
+            memberAt<UIntVar>(164L).value = value
+        }
+    var dwReserved3: UInt
+        get() = memberAt<UIntVar>(168L).value
+        set(value) {
+            memberAt<UIntVar>(168L).value = value
+        }
+    var dwSVBCaps: UInt
+        get() = memberAt<UIntVar>(172L).value
+        set(value) {
+            memberAt<UIntVar>(172L).value = value
+        }
+    var dwSVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(176L).value
+        set(value) {
+            memberAt<UIntVar>(176L).value = value
+        }
+    var dwSVBFXCaps: UInt
+        get() = memberAt<UIntVar>(180L).value
+        set(value) {
+            memberAt<UIntVar>(180L).value = value
+        }
+    val dwSVBRops: CPointer<UIntVar> get() = arrayMemberAt(184L)
+    var dwVSBCaps: UInt
+        get() = memberAt<UIntVar>(216L).value
+        set(value) {
+            memberAt<UIntVar>(216L).value = value
+        }
+    var dwVSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(220L).value
+        set(value) {
+            memberAt<UIntVar>(220L).value = value
+        }
+    var dwVSBFXCaps: UInt
+        get() = memberAt<UIntVar>(224L).value
+        set(value) {
+            memberAt<UIntVar>(224L).value = value
+        }
+    val dwVSBRops: CPointer<UIntVar> get() = arrayMemberAt(228L)
+    var dwSSBCaps: UInt
+        get() = memberAt<UIntVar>(260L).value
+        set(value) {
+            memberAt<UIntVar>(260L).value = value
+        }
+    var dwSSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(264L).value
+        set(value) {
+            memberAt<UIntVar>(264L).value = value
+        }
+    var dwSSBFXCaps: UInt
+        get() = memberAt<UIntVar>(268L).value
+        set(value) {
+            memberAt<UIntVar>(268L).value = value
+        }
+    val dwSSBRops: CPointer<UIntVar> get() = arrayMemberAt(272L)
+    var dwMaxVideoPorts: UInt
+        get() = memberAt<UIntVar>(304L).value
+        set(value) {
+            memberAt<UIntVar>(304L).value = value
+        }
+    var dwCurrVideoPorts: UInt
+        get() = memberAt<UIntVar>(308L).value
+        set(value) {
+            memberAt<UIntVar>(308L).value = value
+        }
+    var dwSVBCaps2: UInt
+        get() = memberAt<UIntVar>(312L).value
+        set(value) {
+            memberAt<UIntVar>(312L).value = value
+        }
+    var dwNLVBCaps: UInt
+        get() = memberAt<UIntVar>(316L).value
+        set(value) {
+            memberAt<UIntVar>(316L).value = value
+        }
+    var dwNLVBCaps2: UInt
+        get() = memberAt<UIntVar>(320L).value
+        set(value) {
+            memberAt<UIntVar>(320L).value = value
+        }
+    var dwNLVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(324L).value
+        set(value) {
+            memberAt<UIntVar>(324L).value = value
+        }
+    var dwNLVBFXCaps: UInt
+        get() = memberAt<UIntVar>(328L).value
+        set(value) {
+            memberAt<UIntVar>(328L).value = value
+        }
+    val dwNLVBRops: CPointer<UIntVar> get() = arrayMemberAt(332L)
+}
+
+class DDCAPS_DX6(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(380, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwCaps2: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwCKeyCaps: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwFXCaps: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwFXAlphaCaps: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwPalCaps: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwSVCaps: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwAlphaBltConstBitDepths: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwAlphaBltPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwAlphaBltSurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwAlphaOverlayConstBitDepths: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwAlphaOverlayPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwAlphaOverlaySurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var dwZBufferBitDepths: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwVidMemTotal: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwVidMemFree: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwMaxVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwCurrVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwNumFourCCCodes: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var dwAlignBoundarySrc: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var dwAlignSizeSrc: UInt
+        get() = memberAt<UIntVar>(84L).value
+        set(value) {
+            memberAt<UIntVar>(84L).value = value
+        }
+    var dwAlignBoundaryDest: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var dwAlignSizeDest: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    var dwAlignStrideAlign: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+    val dwRops: CPointer<UIntVar> get() = arrayMemberAt(100L)
+    val ddsOldCaps: DDSCAPS get() = memberAt(132L)
+    var dwMinOverlayStretch: UInt
+        get() = memberAt<UIntVar>(136L).value
+        set(value) {
+            memberAt<UIntVar>(136L).value = value
+        }
+    var dwMaxOverlayStretch: UInt
+        get() = memberAt<UIntVar>(140L).value
+        set(value) {
+            memberAt<UIntVar>(140L).value = value
+        }
+    var dwMinLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(144L).value
+        set(value) {
+            memberAt<UIntVar>(144L).value = value
+        }
+    var dwMaxLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(148L).value
+        set(value) {
+            memberAt<UIntVar>(148L).value = value
+        }
+    var dwMinHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(152L).value
+        set(value) {
+            memberAt<UIntVar>(152L).value = value
+        }
+    var dwMaxHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(156L).value
+        set(value) {
+            memberAt<UIntVar>(156L).value = value
+        }
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(160L).value
+        set(value) {
+            memberAt<UIntVar>(160L).value = value
+        }
+    var dwReserved2: UInt
+        get() = memberAt<UIntVar>(164L).value
+        set(value) {
+            memberAt<UIntVar>(164L).value = value
+        }
+    var dwReserved3: UInt
+        get() = memberAt<UIntVar>(168L).value
+        set(value) {
+            memberAt<UIntVar>(168L).value = value
+        }
+    var dwSVBCaps: UInt
+        get() = memberAt<UIntVar>(172L).value
+        set(value) {
+            memberAt<UIntVar>(172L).value = value
+        }
+    var dwSVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(176L).value
+        set(value) {
+            memberAt<UIntVar>(176L).value = value
+        }
+    var dwSVBFXCaps: UInt
+        get() = memberAt<UIntVar>(180L).value
+        set(value) {
+            memberAt<UIntVar>(180L).value = value
+        }
+    val dwSVBRops: CPointer<UIntVar> get() = arrayMemberAt(184L)
+    var dwVSBCaps: UInt
+        get() = memberAt<UIntVar>(216L).value
+        set(value) {
+            memberAt<UIntVar>(216L).value = value
+        }
+    var dwVSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(220L).value
+        set(value) {
+            memberAt<UIntVar>(220L).value = value
+        }
+    var dwVSBFXCaps: UInt
+        get() = memberAt<UIntVar>(224L).value
+        set(value) {
+            memberAt<UIntVar>(224L).value = value
+        }
+    val dwVSBRops: CPointer<UIntVar> get() = arrayMemberAt(228L)
+    var dwSSBCaps: UInt
+        get() = memberAt<UIntVar>(260L).value
+        set(value) {
+            memberAt<UIntVar>(260L).value = value
+        }
+    var dwSSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(264L).value
+        set(value) {
+            memberAt<UIntVar>(264L).value = value
+        }
+    var dwSSBFXCaps: UInt
+        get() = memberAt<UIntVar>(268L).value
+        set(value) {
+            memberAt<UIntVar>(268L).value = value
+        }
+    val dwSSBRops: CPointer<UIntVar> get() = arrayMemberAt(272L)
+    var dwMaxVideoPorts: UInt
+        get() = memberAt<UIntVar>(304L).value
+        set(value) {
+            memberAt<UIntVar>(304L).value = value
+        }
+    var dwCurrVideoPorts: UInt
+        get() = memberAt<UIntVar>(308L).value
+        set(value) {
+            memberAt<UIntVar>(308L).value = value
+        }
+    var dwSVBCaps2: UInt
+        get() = memberAt<UIntVar>(312L).value
+        set(value) {
+            memberAt<UIntVar>(312L).value = value
+        }
+    var dwNLVBCaps: UInt
+        get() = memberAt<UIntVar>(316L).value
+        set(value) {
+            memberAt<UIntVar>(316L).value = value
+        }
+    var dwNLVBCaps2: UInt
+        get() = memberAt<UIntVar>(320L).value
+        set(value) {
+            memberAt<UIntVar>(320L).value = value
+        }
+    var dwNLVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(324L).value
+        set(value) {
+            memberAt<UIntVar>(324L).value = value
+        }
+    var dwNLVBFXCaps: UInt
+        get() = memberAt<UIntVar>(328L).value
+        set(value) {
+            memberAt<UIntVar>(328L).value = value
+        }
+    val dwNLVBRops: CPointer<UIntVar> get() = arrayMemberAt(332L)
+    val ddsCaps: DDSCAPS2 get() = memberAt(364L)
+}
+
+class DDCAPS_DX7(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(380, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwCaps2: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwCKeyCaps: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwFXCaps: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwFXAlphaCaps: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwPalCaps: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwSVCaps: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwAlphaBltConstBitDepths: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwAlphaBltPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwAlphaBltSurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwAlphaOverlayConstBitDepths: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwAlphaOverlayPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwAlphaOverlaySurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var dwZBufferBitDepths: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwVidMemTotal: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwVidMemFree: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwMaxVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwCurrVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwNumFourCCCodes: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var dwAlignBoundarySrc: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var dwAlignSizeSrc: UInt
+        get() = memberAt<UIntVar>(84L).value
+        set(value) {
+            memberAt<UIntVar>(84L).value = value
+        }
+    var dwAlignBoundaryDest: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var dwAlignSizeDest: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    var dwAlignStrideAlign: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+    val dwRops: CPointer<UIntVar> get() = arrayMemberAt(100L)
+    val ddsOldCaps: DDSCAPS get() = memberAt(132L)
+    var dwMinOverlayStretch: UInt
+        get() = memberAt<UIntVar>(136L).value
+        set(value) {
+            memberAt<UIntVar>(136L).value = value
+        }
+    var dwMaxOverlayStretch: UInt
+        get() = memberAt<UIntVar>(140L).value
+        set(value) {
+            memberAt<UIntVar>(140L).value = value
+        }
+    var dwMinLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(144L).value
+        set(value) {
+            memberAt<UIntVar>(144L).value = value
+        }
+    var dwMaxLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(148L).value
+        set(value) {
+            memberAt<UIntVar>(148L).value = value
+        }
+    var dwMinHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(152L).value
+        set(value) {
+            memberAt<UIntVar>(152L).value = value
+        }
+    var dwMaxHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(156L).value
+        set(value) {
+            memberAt<UIntVar>(156L).value = value
+        }
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(160L).value
+        set(value) {
+            memberAt<UIntVar>(160L).value = value
+        }
+    var dwReserved2: UInt
+        get() = memberAt<UIntVar>(164L).value
+        set(value) {
+            memberAt<UIntVar>(164L).value = value
+        }
+    var dwReserved3: UInt
+        get() = memberAt<UIntVar>(168L).value
+        set(value) {
+            memberAt<UIntVar>(168L).value = value
+        }
+    var dwSVBCaps: UInt
+        get() = memberAt<UIntVar>(172L).value
+        set(value) {
+            memberAt<UIntVar>(172L).value = value
+        }
+    var dwSVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(176L).value
+        set(value) {
+            memberAt<UIntVar>(176L).value = value
+        }
+    var dwSVBFXCaps: UInt
+        get() = memberAt<UIntVar>(180L).value
+        set(value) {
+            memberAt<UIntVar>(180L).value = value
+        }
+    val dwSVBRops: CPointer<UIntVar> get() = arrayMemberAt(184L)
+    var dwVSBCaps: UInt
+        get() = memberAt<UIntVar>(216L).value
+        set(value) {
+            memberAt<UIntVar>(216L).value = value
+        }
+    var dwVSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(220L).value
+        set(value) {
+            memberAt<UIntVar>(220L).value = value
+        }
+    var dwVSBFXCaps: UInt
+        get() = memberAt<UIntVar>(224L).value
+        set(value) {
+            memberAt<UIntVar>(224L).value = value
+        }
+    val dwVSBRops: CPointer<UIntVar> get() = arrayMemberAt(228L)
+    var dwSSBCaps: UInt
+        get() = memberAt<UIntVar>(260L).value
+        set(value) {
+            memberAt<UIntVar>(260L).value = value
+        }
+    var dwSSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(264L).value
+        set(value) {
+            memberAt<UIntVar>(264L).value = value
+        }
+    var dwSSBFXCaps: UInt
+        get() = memberAt<UIntVar>(268L).value
+        set(value) {
+            memberAt<UIntVar>(268L).value = value
+        }
+    val dwSSBRops: CPointer<UIntVar> get() = arrayMemberAt(272L)
+    var dwMaxVideoPorts: UInt
+        get() = memberAt<UIntVar>(304L).value
+        set(value) {
+            memberAt<UIntVar>(304L).value = value
+        }
+    var dwCurrVideoPorts: UInt
+        get() = memberAt<UIntVar>(308L).value
+        set(value) {
+            memberAt<UIntVar>(308L).value = value
+        }
+    var dwSVBCaps2: UInt
+        get() = memberAt<UIntVar>(312L).value
+        set(value) {
+            memberAt<UIntVar>(312L).value = value
+        }
+    var dwNLVBCaps: UInt
+        get() = memberAt<UIntVar>(316L).value
+        set(value) {
+            memberAt<UIntVar>(316L).value = value
+        }
+    var dwNLVBCaps2: UInt
+        get() = memberAt<UIntVar>(320L).value
+        set(value) {
+            memberAt<UIntVar>(320L).value = value
+        }
+    var dwNLVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(324L).value
+        set(value) {
+            memberAt<UIntVar>(324L).value = value
+        }
+    var dwNLVBFXCaps: UInt
+        get() = memberAt<UIntVar>(328L).value
+        set(value) {
+            memberAt<UIntVar>(328L).value = value
+        }
+    val dwNLVBRops: CPointer<UIntVar> get() = arrayMemberAt(332L)
+    val ddsCaps: DDSCAPS2 get() = memberAt(364L)
+}
+
+class DDCOLORCONTROL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var lBrightness: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var lContrast: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var lHue: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var lSaturation: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var lSharpness: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var lGamma: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var lColorEnable: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+}
+
+class DDCOLORKEY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var dwColorSpaceLowValue: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwColorSpaceHighValue: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class DDCOMPBUFFERINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(68, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwNumCompBuffers: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwWidthToCreate: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwHeightToCreate: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwBytesToAllocate: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val ddCompCaps: DDSCAPS2 get() = memberAt(20L)
+    val ddPixelFormat: DDPIXELFORMAT get() = memberAt(36L)
+}
+
+class DDCORECAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(316, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwCaps2: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwCKeyCaps: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwFXCaps: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwFXAlphaCaps: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwPalCaps: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwSVCaps: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwAlphaBltConstBitDepths: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwAlphaBltPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwAlphaBltSurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwAlphaOverlayConstBitDepths: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwAlphaOverlayPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwAlphaOverlaySurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var dwZBufferBitDepths: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwVidMemTotal: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwVidMemFree: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwMaxVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwCurrVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwNumFourCCCodes: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var dwAlignBoundarySrc: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var dwAlignSizeSrc: UInt
+        get() = memberAt<UIntVar>(84L).value
+        set(value) {
+            memberAt<UIntVar>(84L).value = value
+        }
+    var dwAlignBoundaryDest: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var dwAlignSizeDest: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    var dwAlignStrideAlign: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+    val dwRops: CPointer<UIntVar> get() = arrayMemberAt(100L)
+    val ddsCaps: DDSCAPS get() = memberAt(132L)
+    var dwMinOverlayStretch: UInt
+        get() = memberAt<UIntVar>(136L).value
+        set(value) {
+            memberAt<UIntVar>(136L).value = value
+        }
+    var dwMaxOverlayStretch: UInt
+        get() = memberAt<UIntVar>(140L).value
+        set(value) {
+            memberAt<UIntVar>(140L).value = value
+        }
+    var dwMinLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(144L).value
+        set(value) {
+            memberAt<UIntVar>(144L).value = value
+        }
+    var dwMaxLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(148L).value
+        set(value) {
+            memberAt<UIntVar>(148L).value = value
+        }
+    var dwMinHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(152L).value
+        set(value) {
+            memberAt<UIntVar>(152L).value = value
+        }
+    var dwMaxHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(156L).value
+        set(value) {
+            memberAt<UIntVar>(156L).value = value
+        }
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(160L).value
+        set(value) {
+            memberAt<UIntVar>(160L).value = value
+        }
+    var dwReserved2: UInt
+        get() = memberAt<UIntVar>(164L).value
+        set(value) {
+            memberAt<UIntVar>(164L).value = value
+        }
+    var dwReserved3: UInt
+        get() = memberAt<UIntVar>(168L).value
+        set(value) {
+            memberAt<UIntVar>(168L).value = value
+        }
+    var dwSVBCaps: UInt
+        get() = memberAt<UIntVar>(172L).value
+        set(value) {
+            memberAt<UIntVar>(172L).value = value
+        }
+    var dwSVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(176L).value
+        set(value) {
+            memberAt<UIntVar>(176L).value = value
+        }
+    var dwSVBFXCaps: UInt
+        get() = memberAt<UIntVar>(180L).value
+        set(value) {
+            memberAt<UIntVar>(180L).value = value
+        }
+    val dwSVBRops: CPointer<UIntVar> get() = arrayMemberAt(184L)
+    var dwVSBCaps: UInt
+        get() = memberAt<UIntVar>(216L).value
+        set(value) {
+            memberAt<UIntVar>(216L).value = value
+        }
+    var dwVSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(220L).value
+        set(value) {
+            memberAt<UIntVar>(220L).value = value
+        }
+    var dwVSBFXCaps: UInt
+        get() = memberAt<UIntVar>(224L).value
+        set(value) {
+            memberAt<UIntVar>(224L).value = value
+        }
+    val dwVSBRops: CPointer<UIntVar> get() = arrayMemberAt(228L)
+    var dwSSBCaps: UInt
+        get() = memberAt<UIntVar>(260L).value
+        set(value) {
+            memberAt<UIntVar>(260L).value = value
+        }
+    var dwSSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(264L).value
+        set(value) {
+            memberAt<UIntVar>(264L).value = value
+        }
+    var dwSSBFXCaps: UInt
+        get() = memberAt<UIntVar>(268L).value
+        set(value) {
+            memberAt<UIntVar>(268L).value = value
+        }
+    val dwSSBRops: CPointer<UIntVar> get() = arrayMemberAt(272L)
+    var dwMaxVideoPorts: UInt
+        get() = memberAt<UIntVar>(304L).value
+        set(value) {
+            memberAt<UIntVar>(304L).value = value
+        }
+    var dwCurrVideoPorts: UInt
+        get() = memberAt<UIntVar>(308L).value
+        set(value) {
+            memberAt<UIntVar>(308L).value = value
+        }
+    var dwSVBCaps2: UInt
+        get() = memberAt<UIntVar>(312L).value
+        set(value) {
+            memberAt<UIntVar>(312L).value = value
+        }
+}
+
+class DDDEVICEIDENTIFIER(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1064, 8)
+
+    val szDriver: CPointer<ByteVar> get() = arrayMemberAt(0L)
+    val szDescription: CPointer<ByteVar> get() = arrayMemberAt(512L)
+    var liDriverVersion: Long
+        get() = memberAt<LongVar>(1024L).value
+        set(value) {
+            memberAt<LongVar>(1024L).value = value
+        }
+    var dwVendorId: UInt
+        get() = memberAt<UIntVar>(1032L).value
+        set(value) {
+            memberAt<UIntVar>(1032L).value = value
+        }
+    var dwDeviceId: UInt
+        get() = memberAt<UIntVar>(1036L).value
+        set(value) {
+            memberAt<UIntVar>(1036L).value = value
+        }
+    var dwSubSysId: UInt
+        get() = memberAt<UIntVar>(1040L).value
+        set(value) {
+            memberAt<UIntVar>(1040L).value = value
+        }
+    var dwRevision: UInt
+        get() = memberAt<UIntVar>(1044L).value
+        set(value) {
+            memberAt<UIntVar>(1044L).value = value
+        }
+    val guidDeviceIdentifier: GUID get() = memberAt(1048L)
+}
+
+class DDDEVICEIDENTIFIER2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1072, 8)
+
+    val szDriver: CPointer<ByteVar> get() = arrayMemberAt(0L)
+    val szDescription: CPointer<ByteVar> get() = arrayMemberAt(512L)
+    var liDriverVersion: Long
+        get() = memberAt<LongVar>(1024L).value
+        set(value) {
+            memberAt<LongVar>(1024L).value = value
+        }
+    var dwVendorId: UInt
+        get() = memberAt<UIntVar>(1032L).value
+        set(value) {
+            memberAt<UIntVar>(1032L).value = value
+        }
+    var dwDeviceId: UInt
+        get() = memberAt<UIntVar>(1036L).value
+        set(value) {
+            memberAt<UIntVar>(1036L).value = value
+        }
+    var dwSubSysId: UInt
+        get() = memberAt<UIntVar>(1040L).value
+        set(value) {
+            memberAt<UIntVar>(1040L).value = value
+        }
+    var dwRevision: UInt
+        get() = memberAt<UIntVar>(1044L).value
+        set(value) {
+            memberAt<UIntVar>(1044L).value = value
+        }
+    val guidDeviceIdentifier: GUID get() = memberAt(1048L)
+    var dwWHQLLevel: UInt
+        get() = memberAt<UIntVar>(1064L).value
+        set(value) {
+            memberAt<UIntVar>(1064L).value = value
+        }
+}
+
+class DDENABLEIRQINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwIRQSources: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwLine: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var IRQCallback: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpIRQData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+class DDFLIPOVERLAYINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var lpCurrentSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpTargetSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class DDFLIPVIDEOPORTINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpVideoPortData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpCurrentSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpTargetSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwFlipVPFlags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class DDGAMMARAMP(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1536, 2)
+
+    val red: CPointer<UShortVar> get() = arrayMemberAt(0L)
+    val green: CPointer<UShortVar> get() = arrayMemberAt(512L)
+    val blue: CPointer<UShortVar> get() = arrayMemberAt(1024L)
+}
+
+class DDGETCURRENTAUTOFLIPININFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var lpVideoPortData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class DDGETCURRENTAUTOFLIPOUTINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var dwSurfaceIndex: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwVBISurfaceIndex: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class DDGETIRQINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class DDGETPOLARITYININFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var lpVideoPortData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class DDGETPOLARITYOUTINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var bPolarity: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class DDGETPREVIOUSAUTOFLIPININFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var lpVideoPortData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class DDGETPREVIOUSAUTOFLIPOUTINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var dwSurfaceIndex: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwVBISurfaceIndex: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class DDGETTRANSFERSTATUSOUTINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var dwTransferID: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class DDHALDDRAWFNS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpSetInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpVidMemAlloc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lpVidMemFree: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHALINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(528, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpDDCallbacks: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDDSurfaceCallbacks: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lpDDPaletteCallbacks: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    val vmiData: VIDMEMINFO get() = memberAt(32L)
+    val ddCaps: DDCORECAPS get() = memberAt(120L)
+    var dwMonitorFrequency: UInt
+        get() = memberAt<UIntVar>(436L).value
+        set(value) {
+            memberAt<UIntVar>(436L).value = value
+        }
+    var GetDriverInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(440L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(440L).value = value
+        }
+    var dwModeIndex: UInt
+        get() = memberAt<UIntVar>(448L).value
+        set(value) {
+            memberAt<UIntVar>(448L).value = value
+        }
+    var lpdwFourCC: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(456L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(456L).value = value
+        }
+    var dwNumModes: UInt
+        get() = memberAt<UIntVar>(464L).value
+        set(value) {
+            memberAt<UIntVar>(464L).value = value
+        }
+    var lpModeInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(472L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(472L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(480L).value
+        set(value) {
+            memberAt<UIntVar>(480L).value = value
+        }
+    var lpPDevice: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(488L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(488L).value = value
+        }
+    var hInstance: UInt
+        get() = memberAt<UIntVar>(496L).value
+        set(value) {
+            memberAt<UIntVar>(496L).value = value
+        }
+    var lpD3DGlobalDriverData: ULong
+        get() = memberAt<ULongVar>(504L).value
+        set(value) {
+            memberAt<ULongVar>(504L).value = value
+        }
+    var lpD3DHALCallbacks: ULong
+        get() = memberAt<ULongVar>(512L).value
+        set(value) {
+            memberAt<ULongVar>(512L).value = value
+        }
+    var lpDDExeBufCallbacks: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(520L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(520L).value = value
+        }
+}
+
+class DDHALMODEINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(36, 4)
+
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var lPitch: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var dwBPP: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var wFlags: UShort
+        get() = memberAt<UShortVar>(16L).value
+        set(value) {
+            memberAt<UShortVar>(16L).value = value
+        }
+    var wRefreshRate: UShort
+        get() = memberAt<UShortVar>(18L).value
+        set(value) {
+            memberAt<UShortVar>(18L).value = value
+        }
+    var dwRBitMask: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwGBitMask: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwBBitMask: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwAlphaBitMask: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+}
+
+class DDHAL_ADDATTACHEDSURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpSurfAttached: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var AddAttachedSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_BEGINMOCOMPFRAMEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDestSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwInputDataSize: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var lpInputData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwOutputDataSize: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var lpOutputData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(56L).value
+        set(value) {
+            memberAt<IntVar>(56L).value = value
+        }
+    var BeginMoCompFrame: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+}
+
+class DDHAL_BLTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(256, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDDestSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    val rDest: platform.windows.RECTL get() = memberAt(16L)
+    var lpDDSrcSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    val rSrc: platform.windows.RECTL get() = memberAt(40L)
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwROPFlags: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    val bltFX: DDBLTFX get() = memberAt(64L)
+    var ddRVal: Int
+        get() = memberAt<IntVar>(192L).value
+        set(value) {
+            memberAt<IntVar>(192L).value = value
+        }
+    var Blt: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(200L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(200L).value = value
+        }
+    var IsClipped: Int
+        get() = memberAt<IntVar>(208L).value
+        set(value) {
+            memberAt<IntVar>(208L).value = value
+        }
+    val rOrigDest: platform.windows.RECTL get() = memberAt(212L)
+    val rOrigSrc: platform.windows.RECTL get() = memberAt(228L)
+    var dwRectCnt: UInt
+        get() = memberAt<UIntVar>(244L).value
+        set(value) {
+            memberAt<UIntVar>(244L).value = value
+        }
+    var prDestRects: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(248L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(248L).value = value
+        }
+}
+
+class DDHAL_CALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1448, 8)
+
+    val cbDDCallbacks: DDHAL_DDCALLBACKS get() = memberAt(0L)
+    val cbDDSurfaceCallbacks: DDHAL_DDSURFACECALLBACKS get() = memberAt(88L)
+    val cbDDPaletteCallbacks: DDHAL_DDPALETTECALLBACKS get() = memberAt(208L)
+    val HALDD: DDHAL_DDCALLBACKS get() = memberAt(232L)
+    val HALDDSurface: DDHAL_DDSURFACECALLBACKS get() = memberAt(320L)
+    val HALDDPalette: DDHAL_DDPALETTECALLBACKS get() = memberAt(440L)
+    val HELDD: DDHAL_DDCALLBACKS get() = memberAt(464L)
+    val HELDDSurface: DDHAL_DDSURFACECALLBACKS get() = memberAt(552L)
+    val HELDDPalette: DDHAL_DDPALETTECALLBACKS get() = memberAt(672L)
+    val cbDDExeBufCallbacks: DDHAL_DDEXEBUFCALLBACKS get() = memberAt(696L)
+    val HALDDExeBuf: DDHAL_DDEXEBUFCALLBACKS get() = memberAt(744L)
+    val HELDDExeBuf: DDHAL_DDEXEBUFCALLBACKS get() = memberAt(792L)
+    val cbDDVideoPortCallbacks: DDHAL_DDVIDEOPORTCALLBACKS get() = memberAt(840L)
+    val HALDDVideoPort: DDHAL_DDVIDEOPORTCALLBACKS get() = memberAt(976L)
+    val cbDDColorControlCallbacks: DDHAL_DDCOLORCONTROLCALLBACKS get() = memberAt(1112L)
+    val HALDDColorControl: DDHAL_DDCOLORCONTROLCALLBACKS get() = memberAt(1128L)
+    val cbDDMiscellaneousCallbacks: DDHAL_DDMISCELLANEOUSCALLBACKS get() = memberAt(1144L)
+    val HALDDMiscellaneous: DDHAL_DDMISCELLANEOUSCALLBACKS get() = memberAt(1184L)
+    val cbDDKernelCallbacks: DDHAL_DDKERNELCALLBACKS get() = memberAt(1224L)
+    val HALDDKernel: DDHAL_DDKERNELCALLBACKS get() = memberAt(1248L)
+    val cbDDMotionCompCallbacks: DDHAL_DDMOTIONCOMPCALLBACKS get() = memberAt(1272L)
+    val HALDDMotionComp: DDHAL_DDMOTIONCOMPCALLBACKS get() = memberAt(1360L)
+}
+
+class DDHAL_CANCREATESURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurfaceDesc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var bIsDifferentPixelFormat: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var CanCreateSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_CANCREATEVPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDVideoPortDesc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var CanCreateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_COLORCONTROLDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpColorData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var ColorControl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_CREATEMOCOMPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpGuid: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwUncompWidth: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwUncompHeight: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    val ddUncompPixelFormat: DDPIXELFORMAT get() = memberAt(32L)
+    var lpData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var dwDataSize: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(76L).value
+        set(value) {
+            memberAt<IntVar>(76L).value = value
+        }
+    var CreateMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+}
+
+class DDHAL_CREATEPALETTEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpColorTable: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var CreatePalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var is_excl: Int
+        get() = memberAt<IntVar>(40L).value
+        set(value) {
+            memberAt<IntVar>(40L).value = value
+        }
+}
+
+class DDHAL_CREATESURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurfaceDesc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lplpSList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwSCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var CreateSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_CREATESURFACEEXDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpDDLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDDSLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+}
+
+class DDHAL_CREATEVPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDVideoPortDesc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var CreateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_DDCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DestroyDriver: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var CreateSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var SetColorKey: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var SetMode: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var WaitForVerticalBlank: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var CanCreateSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var CreatePalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var GetScanLine: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var SetExclusiveMode: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var FlipToGDISurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+}
+
+class DDHAL_DDCOLORCONTROLCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ColorControl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+class DDHAL_DDEXEBUFCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var CanCreateExecuteBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var CreateExecuteBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var DestroyExecuteBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var LockExecuteBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var UnlockExecuteBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DDHAL_DDKERNELCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SyncSurfaceData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var SyncVideoPortData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+class DDHAL_DDMISCELLANEOUS2CALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var Reserved: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var CreateSurfaceEx: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var GetDriverState: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var DestroyDDLocal: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_DDMISCELLANEOUSCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var GetAvailDriverMemory: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var UpdateNonLocalHeap: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var GetHeapAlignment: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var GetSysmemBltStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_DDMOTIONCOMPCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var GetMoCompGuids: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var GetMoCompFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var CreateMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var GetMoCompBuffInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var GetInternalMoCompInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var BeginMoCompFrame: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var EndMoCompFrame: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var RenderMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var QueryMoCompStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var DestroyMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+}
+
+class DDHAL_DDPALETTECALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DestroyPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var SetEntries: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+class DDHAL_DDSURFACECALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(120, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DestroySurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var Flip: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var SetClipList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var Lock: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var Unlock: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var Blt: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var SetColorKey: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var AddAttachedSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var GetBltStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var GetFlipStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var UpdateOverlay: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    var SetOverlayPosition: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(96L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(96L).value = value
+        }
+    var reserved4: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(104L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(104L).value = value
+        }
+    var SetPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(112L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(112L).value = value
+        }
+}
+
+class DDHAL_DDVIDEOPORTCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(136, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var CanCreateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var CreateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var FlipVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var GetVideoPortBandwidth: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var GetVideoPortInputFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var GetVideoPortOutputFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var lpReserved1: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var GetVideoPortField: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var GetVideoPortLine: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var GetVideoPortConnectInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var DestroyVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    var GetVideoPortFlipStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(96L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(96L).value = value
+        }
+    var UpdateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(104L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(104L).value = value
+        }
+    var WaitForVideoPortSync: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(112L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(112L).value = value
+        }
+    var GetVideoSignalStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(120L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(120L).value = value
+        }
+    var ColorControl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(128L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(128L).value = value
+        }
+}
+
+class DDHAL_DESTROYDDLOCALDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var pDDLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+}
+
+class DDHAL_DESTROYDRIVERDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var DestroyDriver: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+class DDHAL_DESTROYMOCOMPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var DestroyMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_DESTROYPALETTEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var DestroyPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_DESTROYSURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var DestroySurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_DESTROYVPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var DestroyVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_DRVSETCOLORKEYDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val ckNew: DDCOLORKEY get() = memberAt(12L)
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var SetColorKey: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_ENDMOCOMPFRAMEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpInputData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwInputDataSize: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var EndMoCompFrame: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_FLIPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpSurfCurr: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpSurfTarg: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var Flip: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var lpSurfCurrLeft: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var lpSurfTargLeft: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+}
+
+class DDHAL_FLIPTOGDISURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwToGDI: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwReserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var FlipToGDISurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_FLIPVPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpSurfCurr: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lpSurfTarg: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var FlipVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DDHAL_GETAVAILDRIVERMEMORYDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    val DDSCaps: DDSCAPS get() = memberAt(8L)
+    var dwTotal: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwFree: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetAvailDriverMemory: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    val ddsCapsEx: DDSCAPSEX get() = memberAt(32L)
+}
+
+class DDHAL_GETBLTSTATUSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetBltStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_GETDRIVERINFODATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val guidInfo: GUID get() = memberAt(8L)
+    var dwExpectedSize: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var lpvData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwActualSize: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(44L).value
+        set(value) {
+            memberAt<IntVar>(44L).value = value
+        }
+    var dwContext: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+}
+
+class DDHAL_GETDRIVERSTATEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwhContext: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+    var lpdwStates: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwLength: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+}
+
+class DDHAL_GETFLIPSTATUSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetFlipStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_GETHEAPALIGNMENTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(152, 8)
+
+    var dwInstance: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var dwHeap: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var GetHeapAlignment: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    val Alignment: HEAPALIGNMENT get() = memberAt(24L)
+}
+
+class DDHAL_GETINTERNALMOCOMPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpGuid: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    val ddPixelFormat: DDPIXELFORMAT get() = memberAt(24L)
+    var dwScratchMemAlloc: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(60L).value
+        set(value) {
+            memberAt<IntVar>(60L).value = value
+        }
+    var GetInternalMoCompInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+}
+
+class DDHAL_GETMOCOMPCOMPBUFFDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpGuid: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    val ddPixelFormat: DDPIXELFORMAT get() = memberAt(24L)
+    var dwNumTypesCompBuffs: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var lpCompBuffInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(72L).value
+        set(value) {
+            memberAt<IntVar>(72L).value = value
+        }
+    var GetMoCompBuffInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+}
+
+class DDHAL_GETMOCOMPFORMATSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpGuid: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwNumFormats: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var GetMoCompFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DDHAL_GETMOCOMPGUIDSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwNumGuids: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var lpGuids: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var GetMoCompGuids: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_GETSCANLINEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwScanLine: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var GetScanLine: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+class DDHAL_GETVPORTBANDWIDTHDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpddpfFormat: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var lpBandwidth: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(48L).value
+        set(value) {
+            memberAt<IntVar>(48L).value = value
+        }
+    var GetVideoPortBandwidth: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+}
+
+class DDHAL_GETVPORTCONNECTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwPortId: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var lpConnect: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwNumEntries: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var GetVideoPortConnectInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_GETVPORTFIELDDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var bField: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetVideoPortField: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_GETVPORTFLIPSTATUSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var fpSurface: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var GetVideoPortFlipStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_GETVPORTINPUTFORMATDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpddpfFormat: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var dwNumFormats: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(36L).value
+        set(value) {
+            memberAt<IntVar>(36L).value = value
+        }
+    var GetVideoPortInputFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DDHAL_GETVPORTLINEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwLine: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetVideoPortLine: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_GETVPORTOUTPUTFORMATDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpddpfInputFormat: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var lpddpfOutputFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwNumFormats: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(44L).value
+        set(value) {
+            memberAt<IntVar>(44L).value = value
+        }
+    var GetVideoPortOutputFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+}
+
+class DDHAL_GETVPORTSIGNALDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwStatus: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetVideoSignalStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_LOCKDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var bHasRect: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val rArea: platform.windows.RECTL get() = memberAt(20L)
+    var lpSurfData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(48L).value
+        set(value) {
+            memberAt<IntVar>(48L).value = value
+        }
+    var Lock: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+}
+
+class DDHAL_QUERYMOCOMPSTATUSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var QueryMoCompStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_RENDERMOCOMPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwNumBuffers: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpBufferInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var dwFunction: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var lpInputData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var dwInputDataSize: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var lpOutputData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var dwOutputDataSize: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(68L).value
+        set(value) {
+            memberAt<IntVar>(68L).value = value
+        }
+    var RenderMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+}
+
+class DDHAL_SETCLIPLISTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var SetClipList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_SETCOLORKEYDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val ckNew: DDCOLORKEY get() = memberAt(20L)
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var SetColorKey: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_SETENTRIESDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwBase: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwNumEntries: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var lpEntries: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var SetEntries: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DDHAL_SETEXCLUSIVEMODEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwEnterExcl: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwReserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var SetExclusiveMode: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_SETMODEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwModeIndex: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var SetMode: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var inexcl: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var useRefreshRate: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+}
+
+class DDHAL_SETOVERLAYPOSITIONDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSrcSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDDDestSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lXPos: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var lYPos: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var SetOverlayPosition: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DDHAL_SETPALETTEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDDPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var SetPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var Attach: Int
+        get() = memberAt<IntVar>(40L).value
+        set(value) {
+            memberAt<IntVar>(40L).value = value
+        }
+}
+
+class DDHAL_SYNCSURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(96, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwSurfaceOffset: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var fpLockPtr: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var lPitch: Int
+        get() = memberAt<IntVar>(40L).value
+        set(value) {
+            memberAt<IntVar>(40L).value = value
+        }
+    var dwOverlayOffset: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwOverlaySrcWidth: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwOverlaySrcHeight: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var dwOverlayDestWidth: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwOverlayDestHeight: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwDriverReserved1: ULong
+        get() = memberAt<ULongVar>(64L).value
+        set(value) {
+            memberAt<ULongVar>(64L).value = value
+        }
+    var dwDriverReserved2: ULong
+        get() = memberAt<ULongVar>(72L).value
+        set(value) {
+            memberAt<ULongVar>(72L).value = value
+        }
+    var dwDriverReserved3: ULong
+        get() = memberAt<ULongVar>(80L).value
+        set(value) {
+            memberAt<ULongVar>(80L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(88L).value
+        set(value) {
+            memberAt<IntVar>(88L).value = value
+        }
+}
+
+class DDHAL_SYNCVIDEOPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwOriginOffset: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwVBIHeight: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwDriverReserved1: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var dwDriverReserved2: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var dwDriverReserved3: ULong
+        get() = memberAt<ULongVar>(56L).value
+        set(value) {
+            memberAt<ULongVar>(56L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(64L).value
+        set(value) {
+            memberAt<IntVar>(64L).value = value
+        }
+}
+
+class DDHAL_UNLOCKDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var Unlock: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDHAL_UPDATENONLOCALHEAPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwHeap: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var fpGARTLin: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var fpGARTDev: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var ulPolicyMaxBytes: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(40L).value
+        set(value) {
+            memberAt<IntVar>(40L).value = value
+        }
+    var UpdateNonLocalHeap: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+}
+
+class DDHAL_UPDATEOVERLAYDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(152, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDDestSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    val rDest: platform.windows.RECTL get() = memberAt(16L)
+    var lpDDSrcSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    val rSrc: platform.windows.RECTL get() = memberAt(40L)
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    val overlayFX: DDOVERLAYFX get() = memberAt(64L)
+    var ddRVal: Int
+        get() = memberAt<IntVar>(136L).value
+        set(value) {
+            memberAt<IntVar>(136L).value = value
+        }
+    var UpdateOverlay: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(144L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(144L).value = value
+        }
+}
+
+class DDHAL_UPDATEVPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lplpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lplpDDVBISurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var lpVideoInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwNumAutoflip: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwNumVBIAutoflip: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(52L).value
+        set(value) {
+            memberAt<IntVar>(52L).value = value
+        }
+    var UpdateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+}
+
+class DDHAL_VPORTCOLORDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpColorData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var ColorControl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DDHAL_WAITFORVERTICALBLANKDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var bIsInVB: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var hEvent: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var WaitForVerticalBlank: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDHAL_WAITFORVPORTSYNCDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwLine: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwTimeOut: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var WaitForVideoPortSync: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDKERNELCAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwIRQCaps: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class DDLOCKININFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var lpSurfaceData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class DDLOCKOUTINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var dwSurfacePtr: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class DDMCBUFFERINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpCompSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwDataOffset: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwDataSize: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var lpPrivate: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDMCCOMPBUFFERINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(68, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwNumCompBuffers: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwWidthToCreate: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwHeightToCreate: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwBytesToAllocate: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val ddCompCaps: DDSCAPS2 get() = memberAt(20L)
+    val ddPixelFormat: DDPIXELFORMAT get() = memberAt(36L)
+}
+
+class DDMDL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var MdlNext: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var MdlSize: Short
+        get() = memberAt<ShortVar>(8L).value
+        set(value) {
+            memberAt<ShortVar>(8L).value = value
+        }
+    var MdlFlags: Short
+        get() = memberAt<ShortVar>(10L).value
+        set(value) {
+            memberAt<ShortVar>(10L).value = value
+        }
+    var Process: Long
+        get() = memberAt<LongVar>(16L).value
+        set(value) {
+            memberAt<LongVar>(16L).value = value
+        }
+    var lpMappedSystemVa: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var lpStartVa: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var ByteCount: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var ByteOffset: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+}
+
+class DDMOCOMPBUFFERINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpCompSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwDataOffset: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwDataSize: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var lpPrivate: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DDMONITORINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 4)
+
+    var Manufacturer: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Product: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var SerialNumber: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val DeviceIdentifier: GUID get() = memberAt(8L)
+    var Mode640x480: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var Mode800x600: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var Mode1024x768: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var Mode1280x1024: Int
+        get() = memberAt<IntVar>(36L).value
+        set(value) {
+            memberAt<IntVar>(36L).value = value
+        }
+    var Mode1600x1200: Int
+        get() = memberAt<IntVar>(40L).value
+        set(value) {
+            memberAt<IntVar>(40L).value = value
+        }
+    var ModeReserved1: Int
+        get() = memberAt<IntVar>(44L).value
+        set(value) {
+            memberAt<IntVar>(44L).value = value
+        }
+    var ModeReserved2: Int
+        get() = memberAt<IntVar>(48L).value
+        set(value) {
+            memberAt<IntVar>(48L).value = value
+        }
+    var ModeReserved3: Int
+        get() = memberAt<IntVar>(52L).value
+        set(value) {
+            memberAt<IntVar>(52L).value = value
+        }
+}
+
+class DDMORESURFACECAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 4)
+
+    class ExtendedHeapRestrictions(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(24, 4)
+
+        val ddsCapsEx: DDSCAPSEX get() = memberAt(0L)
+        val ddsCapsExAlt: DDSCAPSEX get() = memberAt(12L)
+    }
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val ddsCapsMore: DDSCAPSEX get() = memberAt(4L)
+    val ddsExtendedHeapRestrictions: CPointer<ExtendedHeapRestrictions> get() = arrayMemberAt(16L)
+}
+
+class DDNONLOCALVIDMEMCAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(52, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwNLVBCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwNLVBCaps2: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwNLVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwNLVBFXCaps: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val dwNLVBRops: CPointer<UIntVar> get() = arrayMemberAt(20L)
+}
+
+class DDNTCORECAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(316, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwCaps2: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwCKeyCaps: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwFXCaps: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwFXAlphaCaps: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwPalCaps: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwSVCaps: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwAlphaBltConstBitDepths: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwAlphaBltPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwAlphaBltSurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwAlphaOverlayConstBitDepths: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwAlphaOverlayPixelBitDepths: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwAlphaOverlaySurfaceBitDepths: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var dwZBufferBitDepths: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwVidMemTotal: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwVidMemFree: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwMaxVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwCurrVisibleOverlays: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwNumFourCCCodes: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var dwAlignBoundarySrc: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var dwAlignSizeSrc: UInt
+        get() = memberAt<UIntVar>(84L).value
+        set(value) {
+            memberAt<UIntVar>(84L).value = value
+        }
+    var dwAlignBoundaryDest: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var dwAlignSizeDest: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    var dwAlignStrideAlign: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+    val dwRops: CPointer<UIntVar> get() = arrayMemberAt(100L)
+    val ddsCaps: DDSCAPS get() = memberAt(132L)
+    var dwMinOverlayStretch: UInt
+        get() = memberAt<UIntVar>(136L).value
+        set(value) {
+            memberAt<UIntVar>(136L).value = value
+        }
+    var dwMaxOverlayStretch: UInt
+        get() = memberAt<UIntVar>(140L).value
+        set(value) {
+            memberAt<UIntVar>(140L).value = value
+        }
+    var dwMinLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(144L).value
+        set(value) {
+            memberAt<UIntVar>(144L).value = value
+        }
+    var dwMaxLiveVideoStretch: UInt
+        get() = memberAt<UIntVar>(148L).value
+        set(value) {
+            memberAt<UIntVar>(148L).value = value
+        }
+    var dwMinHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(152L).value
+        set(value) {
+            memberAt<UIntVar>(152L).value = value
+        }
+    var dwMaxHwCodecStretch: UInt
+        get() = memberAt<UIntVar>(156L).value
+        set(value) {
+            memberAt<UIntVar>(156L).value = value
+        }
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(160L).value
+        set(value) {
+            memberAt<UIntVar>(160L).value = value
+        }
+    var dwReserved2: UInt
+        get() = memberAt<UIntVar>(164L).value
+        set(value) {
+            memberAt<UIntVar>(164L).value = value
+        }
+    var dwReserved3: UInt
+        get() = memberAt<UIntVar>(168L).value
+        set(value) {
+            memberAt<UIntVar>(168L).value = value
+        }
+    var dwSVBCaps: UInt
+        get() = memberAt<UIntVar>(172L).value
+        set(value) {
+            memberAt<UIntVar>(172L).value = value
+        }
+    var dwSVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(176L).value
+        set(value) {
+            memberAt<UIntVar>(176L).value = value
+        }
+    var dwSVBFXCaps: UInt
+        get() = memberAt<UIntVar>(180L).value
+        set(value) {
+            memberAt<UIntVar>(180L).value = value
+        }
+    val dwSVBRops: CPointer<UIntVar> get() = arrayMemberAt(184L)
+    var dwVSBCaps: UInt
+        get() = memberAt<UIntVar>(216L).value
+        set(value) {
+            memberAt<UIntVar>(216L).value = value
+        }
+    var dwVSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(220L).value
+        set(value) {
+            memberAt<UIntVar>(220L).value = value
+        }
+    var dwVSBFXCaps: UInt
+        get() = memberAt<UIntVar>(224L).value
+        set(value) {
+            memberAt<UIntVar>(224L).value = value
+        }
+    val dwVSBRops: CPointer<UIntVar> get() = arrayMemberAt(228L)
+    var dwSSBCaps: UInt
+        get() = memberAt<UIntVar>(260L).value
+        set(value) {
+            memberAt<UIntVar>(260L).value = value
+        }
+    var dwSSBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(264L).value
+        set(value) {
+            memberAt<UIntVar>(264L).value = value
+        }
+    var dwSSBFXCaps: UInt
+        get() = memberAt<UIntVar>(268L).value
+        set(value) {
+            memberAt<UIntVar>(268L).value = value
+        }
+    val dwSSBRops: CPointer<UIntVar> get() = arrayMemberAt(272L)
+    var dwMaxVideoPorts: UInt
+        get() = memberAt<UIntVar>(304L).value
+        set(value) {
+            memberAt<UIntVar>(304L).value = value
+        }
+    var dwCurrVideoPorts: UInt
+        get() = memberAt<UIntVar>(308L).value
+        set(value) {
+            memberAt<UIntVar>(308L).value = value
+        }
+    var dwSVBCaps2: UInt
+        get() = memberAt<UIntVar>(312L).value
+        set(value) {
+            memberAt<UIntVar>(312L).value = value
+        }
+}
+
+class DDOPTSURFACEDESC(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val ddSCaps: DDSCAPS2 get() = memberAt(8L)
+    val ddOSCaps: DDOSCAPS get() = memberAt(24L)
+    val guid: GUID get() = memberAt(28L)
+    var dwCompressionRatio: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+}
+
+class DDOSCAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class DDOVERLAYFX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwAlphaDestConst: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var lpDDSAlphaDest: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwAlphaSrcConst: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var lpDDSAlphaSrc: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwAlphaEdgeBlendBitDepth: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwAlphaEdgeBlend: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwReserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwAlphaDestConstBitDepth: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(24L)
+    var dwAlphaSrcConstBitDepth: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(40L)
+    val dckDestColorkey: DDCOLORKEY get() = memberAt(48L)
+    val dckSrcColorkey: DDCOLORKEY get() = memberAt(56L)
+    var dwDDFX: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+}
+
+class DDPIXELFORMAT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwRGBBitCount: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwYUVBitCount: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwZBufferBitDepth: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwAlphaBitDepth: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwLuminanceBitCount: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwBumpBitCount: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwPrivateFormatBitCount: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwRBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwYBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwStencilBitDepth: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwLuminanceBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwBumpDuBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwOperations: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        class _MultiSampleCaps_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(4, 2)
+
+            var wFlipMSTypes: UShort
+                get() = memberAt<UShortVar>(0L).value
+                set(value) {
+                    memberAt<UShortVar>(0L).value = value
+                }
+            var wBltMSTypes: UShort
+                get() = memberAt<UShortVar>(2L).value
+                set(value) {
+                    memberAt<UShortVar>(2L).value = value
+                }
+        }
+
+        var dwGBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwUBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwZBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwBumpDvBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        val MultiSampleCaps: _MultiSampleCaps_e__Struct get() = memberAt(0L)
+    }
+
+    class _Anonymous4_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwBBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwVBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwStencilBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwBumpLuminanceBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous5_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwRGBAlphaBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwYUVAlphaBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwLuminanceAlphaBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwRGBZBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwYUVZBitMask: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwFourCC: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(12L)
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(16L)
+    val Anonymous3: _Anonymous3_e__Union get() = memberAt(20L)
+    val Anonymous4: _Anonymous4_e__Union get() = memberAt(24L)
+    val Anonymous5: _Anonymous5_e__Union get() = memberAt(28L)
+}
+
+class DDRAWI_DDMOTIONCOMP_INT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpVtbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwIntRefCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class DDRAWI_DDMOTIONCOMP_LCL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(128, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    val guid: GUID get() = memberAt(8L)
+    var dwUncompWidth: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwUncompHeight: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    val ddUncompPixelFormat: DDPIXELFORMAT get() = memberAt(32L)
+    var dwInternalFlags: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwRefCnt: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwProcessId: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var hMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var dwDriverReserved1: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var dwDriverReserved2: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+    var dwDriverReserved3: UInt
+        get() = memberAt<UIntVar>(96L).value
+        set(value) {
+            memberAt<UIntVar>(96L).value = value
+        }
+    var lpDriverReserved1: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(104L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(104L).value = value
+        }
+    var lpDriverReserved2: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(112L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(112L).value = value
+        }
+    var lpDriverReserved3: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(120L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(120L).value = value
+        }
+}
+
+class DDRAWI_DDRAWCLIPPER_GBL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var dwRefCnt: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwProcessId: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var hWnd: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var lpStaticClipList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DDRAWI_DDRAWCLIPPER_INT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpVtbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwIntRefCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class DDRAWI_DDRAWCLIPPER_LCL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var lpClipMore: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpGbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDD_lcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwLocalRefCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var pUnkOuter: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var lpDD_int: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var pAddrefedThisOwner: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+}
+
+class DDRAWI_DDRAWPALETTE_GBL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwReserved1: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+        var hHELGDIPalette: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    var dwRefCnt: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var lpDD_lcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwProcessId: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpColorTable: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(32L)
+    var dwDriverReserved: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwContentsStamp: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwSaveStamp: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwHandle: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+}
+
+class DDRAWI_DDRAWPALETTE_INT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpVtbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwIntRefCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class DDRAWI_DDRAWPALETTE_LCL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    var lpPalMore: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpGbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwUnused0: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var dwLocalRefCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var pUnkOuter: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var lpDD_lcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var dwDDRAWReserved1: ULong
+        get() = memberAt<ULongVar>(56L).value
+        set(value) {
+            memberAt<ULongVar>(56L).value = value
+        }
+    var dwDDRAWReserved2: ULong
+        get() = memberAt<ULongVar>(64L).value
+        set(value) {
+            memberAt<ULongVar>(64L).value = value
+        }
+    var dwDDRAWReserved3: ULong
+        get() = memberAt<ULongVar>(72L).value
+        set(value) {
+            memberAt<ULongVar>(72L).value = value
+        }
+}
+
+class DDRAWI_DDRAWSURFACE_GBL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(96, 8)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var lpRectList: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        var dwBlockSizeY: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var lSlicePitch: Int
+            get() = memberAt<IntVar>(0L).value
+            set(value) {
+                memberAt<IntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var lpVidMemHeap: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        var dwBlockSizeX: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var lpDD: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        var lpDDHandle: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous4_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var lPitch: Int
+            get() = memberAt<IntVar>(0L).value
+            set(value) {
+                memberAt<IntVar>(0L).value = value
+            }
+        var dwLinearSize: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var dwRefCnt: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwGlobalFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(8L)
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(16L)
+    val Anonymous3: _Anonymous3_e__Union get() = memberAt(24L)
+    var fpVidMem: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    val Anonymous4: _Anonymous4_e__Union get() = memberAt(40L)
+    var wHeight: UShort
+        get() = memberAt<UShortVar>(44L).value
+        set(value) {
+            memberAt<UShortVar>(44L).value = value
+        }
+    var wWidth: UShort
+        get() = memberAt<UShortVar>(46L).value
+        set(value) {
+            memberAt<UShortVar>(46L).value = value
+        }
+    var dwUsageCount: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(56L).value
+        set(value) {
+            memberAt<ULongVar>(56L).value = value
+        }
+    val ddpfSurface: DDPIXELFORMAT get() = memberAt(64L)
+}
+
+class DDRAWI_DDRAWSURFACE_GBL_MORE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(144, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var dwPhysicalPageTable: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var fpPhysicalVidMem: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+    var pPageTable: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var cPages: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwSavedDCContext: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var fpAliasedVidMem: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var dwDriverReserved: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var dwHELReserved: ULong
+        get() = memberAt<ULongVar>(56L).value
+        set(value) {
+            memberAt<ULongVar>(56L).value = value
+        }
+    var cPageUnlocks: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var hKernelSurface: ULong
+        get() = memberAt<ULongVar>(72L).value
+        set(value) {
+            memberAt<ULongVar>(72L).value = value
+        }
+    var dwKernelRefCnt: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var lpColorInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    var fpNTAlias: ULong
+        get() = memberAt<ULongVar>(96L).value
+        set(value) {
+            memberAt<ULongVar>(96L).value = value
+        }
+    var dwContentsStamp: UInt
+        get() = memberAt<UIntVar>(104L).value
+        set(value) {
+            memberAt<UIntVar>(104L).value = value
+        }
+    var lpvUnswappedDriverReserved: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(112L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(112L).value = value
+        }
+    var lpDDRAWReserved2: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(120L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(120L).value = value
+        }
+    var dwDDRAWReserved1: UInt
+        get() = memberAt<UIntVar>(128L).value
+        set(value) {
+            memberAt<UIntVar>(128L).value = value
+        }
+    var dwDDRAWReserved2: UInt
+        get() = memberAt<UIntVar>(132L).value
+        set(value) {
+            memberAt<UIntVar>(132L).value = value
+        }
+    var fpAliasOfVidMem: ULong
+        get() = memberAt<ULongVar>(136L).value
+        set(value) {
+            memberAt<ULongVar>(136L).value = value
+        }
+}
+
+class DDRAWI_DDRAWSURFACE_INT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpVtbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwIntRefCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class DDRAWI_DDRAWSURFACE_LCL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(216, 8)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var lpDDPalette: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        var lp16DDPalette: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var lpDDClipper: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        var lp16DDClipper: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+    }
+
+    var lpSurfMore: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpGbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var hDDSurface: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var lpAttachList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var lpAttachListFrom: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwLocalRefCnt: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwProcessId: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    val ddsCaps: DDSCAPS get() = memberAt(52L)
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(56L)
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(64L)
+    var dwModeCreatedIn: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwBackBufferCount: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    val ddckCKDestBlt: DDCOLORKEY get() = memberAt(80L)
+    val ddckCKSrcBlt: DDCOLORKEY get() = memberAt(88L)
+    var hDC: ULong
+        get() = memberAt<ULongVar>(96L).value
+        set(value) {
+            memberAt<ULongVar>(96L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(104L).value
+        set(value) {
+            memberAt<ULongVar>(104L).value = value
+        }
+    val ddckCKSrcOverlay: DDCOLORKEY get() = memberAt(112L)
+    val ddckCKDestOverlay: DDCOLORKEY get() = memberAt(120L)
+    var lpSurfaceOverlaying: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(128L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(128L).value = value
+        }
+    val dbnOverlayNode: DBLNODE get() = memberAt(136L)
+    val rcOverlaySrc: platform.windows.RECT get() = memberAt(168L)
+    val rcOverlayDest: platform.windows.RECT get() = memberAt(184L)
+    var dwClrXparent: UInt
+        get() = memberAt<UIntVar>(200L).value
+        set(value) {
+            memberAt<UIntVar>(200L).value = value
+        }
+    var dwAlpha: UInt
+        get() = memberAt<UIntVar>(204L).value
+        set(value) {
+            memberAt<UIntVar>(204L).value = value
+        }
+    var lOverlayX: Int
+        get() = memberAt<IntVar>(208L).value
+        set(value) {
+            memberAt<IntVar>(208L).value = value
+        }
+    var lOverlayY: Int
+        get() = memberAt<IntVar>(212L).value
+        set(value) {
+            memberAt<IntVar>(212L).value = value
+        }
+}
+
+class DDRAWI_DDRAWSURFACE_MORE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(240, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpIUnknowns: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDD_lcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwPageLockCount: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwBytesAllocated: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var lpDD_int: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwMipMapCount: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var lpDDIClipper: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var lpHeapAliasInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var dwOverlayFlags: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var rgjunc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var lpddOverlayFX: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    val ddsCapsEx: DDSCAPSEX get() = memberAt(96L)
+    var dwTextureStage: UInt
+        get() = memberAt<UIntVar>(108L).value
+        set(value) {
+            memberAt<UIntVar>(108L).value = value
+        }
+    var lpDDRAWReserved: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(112L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(112L).value = value
+        }
+    var lpDDRAWReserved2: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(120L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(120L).value = value
+        }
+    var lpDDrawReserved3: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(128L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(128L).value = value
+        }
+    var dwDDrawReserved4: UInt
+        get() = memberAt<UIntVar>(136L).value
+        set(value) {
+            memberAt<UIntVar>(136L).value = value
+        }
+    var lpDDrawReserved5: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(144L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(144L).value = value
+        }
+    var lpGammaRamp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(152L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(152L).value = value
+        }
+    var lpOriginalGammaRamp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(160L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(160L).value = value
+        }
+    var lpDDrawReserved6: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(168L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(168L).value = value
+        }
+    var dwSurfaceHandle: UInt
+        get() = memberAt<UIntVar>(176L).value
+        set(value) {
+            memberAt<UIntVar>(176L).value = value
+        }
+    val qwDDrawReserved8: CPointer<UIntVar> get() = arrayMemberAt(180L)
+    var lpDDrawReserved9: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(192L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(192L).value = value
+        }
+    var cSurfaces: UInt
+        get() = memberAt<UIntVar>(200L).value
+        set(value) {
+            memberAt<UIntVar>(200L).value = value
+        }
+    var pCreatedDDSurfaceDesc2: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(208L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(208L).value = value
+        }
+    var slist: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(216L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(216L).value = value
+        }
+    var dwFVF: UInt
+        get() = memberAt<UIntVar>(224L).value
+        set(value) {
+            memberAt<UIntVar>(224L).value = value
+        }
+    var lpVB: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(232L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(232L).value = value
+        }
+}
+
+class DDRAWI_DDVIDEOPORT_INT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpVtbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwIntRefCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+}
+
+class DDRAWI_DDVIDEOPORT_LCL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(320, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    val ddvpDesc: DDVIDEOPORTDESC get() = memberAt(8L)
+    val ddvpInfo: DDVIDEOPORTINFO get() = memberAt(96L)
+    var lpSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(184L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(184L).value = value
+        }
+    var lpVBISurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(192L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(192L).value = value
+        }
+    var lpFlipInts: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(200L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(200L).value = value
+        }
+    var dwNumAutoflip: UInt
+        get() = memberAt<UIntVar>(208L).value
+        set(value) {
+            memberAt<UIntVar>(208L).value = value
+        }
+    var dwProcessID: UInt
+        get() = memberAt<UIntVar>(212L).value
+        set(value) {
+            memberAt<UIntVar>(212L).value = value
+        }
+    var dwStateFlags: UInt
+        get() = memberAt<UIntVar>(216L).value
+        set(value) {
+            memberAt<UIntVar>(216L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(220L).value
+        set(value) {
+            memberAt<UIntVar>(220L).value = value
+        }
+    var dwRefCnt: UInt
+        get() = memberAt<UIntVar>(224L).value
+        set(value) {
+            memberAt<UIntVar>(224L).value = value
+        }
+    var fpLastFlip: ULong
+        get() = memberAt<ULongVar>(232L).value
+        set(value) {
+            memberAt<ULongVar>(232L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(240L).value
+        set(value) {
+            memberAt<ULongVar>(240L).value = value
+        }
+    var dwReserved2: ULong
+        get() = memberAt<ULongVar>(248L).value
+        set(value) {
+            memberAt<ULongVar>(248L).value = value
+        }
+    var hDDVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(256L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(256L).value = value
+        }
+    var dwNumVBIAutoflip: UInt
+        get() = memberAt<UIntVar>(264L).value
+        set(value) {
+            memberAt<UIntVar>(264L).value = value
+        }
+    var lpVBIDesc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(272L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(272L).value = value
+        }
+    var lpVideoDesc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(280L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(280L).value = value
+        }
+    var lpVBIInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(288L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(288L).value = value
+        }
+    var lpVideoInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(296L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(296L).value = value
+        }
+    var dwVBIProcessID: UInt
+        get() = memberAt<UIntVar>(304L).value
+        set(value) {
+            memberAt<UIntVar>(304L).value = value
+        }
+    var lpVPNotify: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(312L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(312L).value = value
+        }
+}
+
+class DDRAWI_DIRECTDRAW_GBL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(1808, 8)
+
+    var dwRefCnt: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var fpPrimaryOrig: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    val ddCaps: DDCORECAPS get() = memberAt(16L)
+    var dwInternal1: UInt
+        get() = memberAt<UIntVar>(332L).value
+        set(value) {
+            memberAt<UIntVar>(332L).value = value
+        }
+    val dwUnused1: CPointer<UIntVar> get() = arrayMemberAt(336L)
+    var lpDDCBtmp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(376L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(376L).value = value
+        }
+    var dsList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(384L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(384L).value = value
+        }
+    var palList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(392L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(392L).value = value
+        }
+    var clipperList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(400L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(400L).value = value
+        }
+    var lp16DD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(408L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(408L).value = value
+        }
+    var dwMaxOverlays: UInt
+        get() = memberAt<UIntVar>(416L).value
+        set(value) {
+            memberAt<UIntVar>(416L).value = value
+        }
+    var dwCurrOverlays: UInt
+        get() = memberAt<UIntVar>(420L).value
+        set(value) {
+            memberAt<UIntVar>(420L).value = value
+        }
+    var dwMonitorFrequency: UInt
+        get() = memberAt<UIntVar>(424L).value
+        set(value) {
+            memberAt<UIntVar>(424L).value = value
+        }
+    val ddHELCaps: DDCORECAPS get() = memberAt(428L)
+    val dwUnused2: CPointer<UIntVar> get() = arrayMemberAt(744L)
+    val ddckCKDestOverlay: DDCOLORKEY get() = memberAt(944L)
+    val ddckCKSrcOverlay: DDCOLORKEY get() = memberAt(952L)
+    val vmiData: VIDMEMINFO get() = memberAt(960L)
+    var lpDriverHandle: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1048L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1048L).value = value
+        }
+    var lpExclusiveOwner: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1056L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1056L).value = value
+        }
+    var dwModeIndex: UInt
+        get() = memberAt<UIntVar>(1064L).value
+        set(value) {
+            memberAt<UIntVar>(1064L).value = value
+        }
+    var dwModeIndexOrig: UInt
+        get() = memberAt<UIntVar>(1068L).value
+        set(value) {
+            memberAt<UIntVar>(1068L).value = value
+        }
+    var dwNumFourCC: UInt
+        get() = memberAt<UIntVar>(1072L).value
+        set(value) {
+            memberAt<UIntVar>(1072L).value = value
+        }
+    var lpdwFourCC: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1080L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1080L).value = value
+        }
+    var dwNumModes: UInt
+        get() = memberAt<UIntVar>(1088L).value
+        set(value) {
+            memberAt<UIntVar>(1088L).value = value
+        }
+    var lpModeInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1096L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1096L).value = value
+        }
+    val plProcessList: PROCESS_LIST get() = memberAt(1104L)
+    var dwSurfaceLockCount: UInt
+        get() = memberAt<UIntVar>(1128L).value
+        set(value) {
+            memberAt<UIntVar>(1128L).value = value
+        }
+    var dwAliasedLockCnt: UInt
+        get() = memberAt<UIntVar>(1132L).value
+        set(value) {
+            memberAt<UIntVar>(1132L).value = value
+        }
+    var dwReserved3: ULong
+        get() = memberAt<ULongVar>(1136L).value
+        set(value) {
+            memberAt<ULongVar>(1136L).value = value
+        }
+    var hDD: ULong
+        get() = memberAt<ULongVar>(1144L).value
+        set(value) {
+            memberAt<ULongVar>(1144L).value = value
+        }
+    val cObsolete: CPointer<ByteVar> get() = arrayMemberAt(1152L)
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(1164L).value
+        set(value) {
+            memberAt<UIntVar>(1164L).value = value
+        }
+    var dwReserved2: UInt
+        get() = memberAt<UIntVar>(1168L).value
+        set(value) {
+            memberAt<UIntVar>(1168L).value = value
+        }
+    val dbnOverlayRoot: DBLNODE get() = memberAt(1176L)
+    var lpwPDeviceFlags: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1208L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1208L).value = value
+        }
+    var dwPDevice: UInt
+        get() = memberAt<UIntVar>(1216L).value
+        set(value) {
+            memberAt<UIntVar>(1216L).value = value
+        }
+    var dwWin16LockCnt: UInt
+        get() = memberAt<UIntVar>(1220L).value
+        set(value) {
+            memberAt<UIntVar>(1220L).value = value
+        }
+    var dwUnused3: UInt
+        get() = memberAt<UIntVar>(1224L).value
+        set(value) {
+            memberAt<UIntVar>(1224L).value = value
+        }
+    var hInstance: UInt
+        get() = memberAt<UIntVar>(1228L).value
+        set(value) {
+            memberAt<UIntVar>(1228L).value = value
+        }
+    var dwEvent16: UInt
+        get() = memberAt<UIntVar>(1232L).value
+        set(value) {
+            memberAt<UIntVar>(1232L).value = value
+        }
+    var dwSaveNumModes: UInt
+        get() = memberAt<UIntVar>(1236L).value
+        set(value) {
+            memberAt<UIntVar>(1236L).value = value
+        }
+    var lpD3DGlobalDriverData: ULong
+        get() = memberAt<ULongVar>(1240L).value
+        set(value) {
+            memberAt<ULongVar>(1240L).value = value
+        }
+    var lpD3DHALCallbacks: ULong
+        get() = memberAt<ULongVar>(1248L).value
+        set(value) {
+            memberAt<ULongVar>(1248L).value = value
+        }
+    val ddBothCaps: DDCORECAPS get() = memberAt(1256L)
+    var lpDDVideoPortCaps: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1576L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1576L).value = value
+        }
+    var dvpList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1584L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1584L).value = value
+        }
+    var lpD3DHALCallbacks2: ULong
+        get() = memberAt<ULongVar>(1592L).value
+        set(value) {
+            memberAt<ULongVar>(1592L).value = value
+        }
+    val rectDevice: platform.windows.RECT get() = memberAt(1600L)
+    var cMonitors: UInt
+        get() = memberAt<UIntVar>(1616L).value
+        set(value) {
+            memberAt<UIntVar>(1616L).value = value
+        }
+    var gpbmiSrc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1624L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1624L).value = value
+        }
+    var gpbmiDest: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1632L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1632L).value = value
+        }
+    var phaiHeapAliases: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1640L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1640L).value = value
+        }
+    var hKernelHandle: ULong
+        get() = memberAt<ULongVar>(1648L).value
+        set(value) {
+            memberAt<ULongVar>(1648L).value = value
+        }
+    var pfnNotifyProc: ULong
+        get() = memberAt<ULongVar>(1656L).value
+        set(value) {
+            memberAt<ULongVar>(1656L).value = value
+        }
+    var lpDDKernelCaps: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1664L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1664L).value = value
+        }
+    var lpddNLVCaps: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1672L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1672L).value = value
+        }
+    var lpddNLVHELCaps: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1680L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1680L).value = value
+        }
+    var lpddNLVBothCaps: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1688L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1688L).value = value
+        }
+    var lpD3DExtendedCaps: ULong
+        get() = memberAt<ULongVar>(1696L).value
+        set(value) {
+            memberAt<ULongVar>(1696L).value = value
+        }
+    var dwDOSBoxEvent: UInt
+        get() = memberAt<UIntVar>(1704L).value
+        set(value) {
+            memberAt<UIntVar>(1704L).value = value
+        }
+    val rectDesktop: platform.windows.RECT get() = memberAt(1708L)
+    val cDriverName: CPointer<ByteVar> get() = arrayMemberAt(1724L)
+    var lpD3DHALCallbacks3: ULong
+        get() = memberAt<ULongVar>(1760L).value
+        set(value) {
+            memberAt<ULongVar>(1760L).value = value
+        }
+    var dwNumZPixelFormats: UInt
+        get() = memberAt<UIntVar>(1768L).value
+        set(value) {
+            memberAt<UIntVar>(1768L).value = value
+        }
+    var lpZPixelFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1776L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1776L).value = value
+        }
+    var mcList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(1784L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(1784L).value = value
+        }
+    var hDDVxd: UInt
+        get() = memberAt<UIntVar>(1792L).value
+        set(value) {
+            memberAt<UIntVar>(1792L).value = value
+        }
+    val ddsCapsMore: DDSCAPSEX get() = memberAt(1796L)
+}
+
+class DDRAWI_DIRECTDRAW_INT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpVtbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwIntRefCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+}
+
+class DDRAWI_DIRECTDRAW_LCL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(184, 8)
+
+    var lpDDMore: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpGbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwUnused0: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwLocalFlags: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwLocalRefCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwProcessId: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var pUnkOuter: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwObsolete1: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var hWnd: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var hDC: ULong
+        get() = memberAt<ULongVar>(56L).value
+        set(value) {
+            memberAt<ULongVar>(56L).value = value
+        }
+    var dwErrorMode: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var lpPrimary: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var lpCB: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var dwPreferredMode: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var hD3DInstance: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(96L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(96L).value = value
+        }
+    var pD3DIUnknown: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(104L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(104L).value = value
+        }
+    var lpDDCB: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(112L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(112L).value = value
+        }
+    var hDDVxd: ULong
+        get() = memberAt<ULongVar>(120L).value
+        set(value) {
+            memberAt<ULongVar>(120L).value = value
+        }
+    var dwAppHackFlags: UInt
+        get() = memberAt<UIntVar>(128L).value
+        set(value) {
+            memberAt<UIntVar>(128L).value = value
+        }
+    var hFocusWnd: ULong
+        get() = memberAt<ULongVar>(136L).value
+        set(value) {
+            memberAt<ULongVar>(136L).value = value
+        }
+    var dwHotTracking: UInt
+        get() = memberAt<UIntVar>(144L).value
+        set(value) {
+            memberAt<UIntVar>(144L).value = value
+        }
+    var dwIMEState: UInt
+        get() = memberAt<UIntVar>(148L).value
+        set(value) {
+            memberAt<UIntVar>(148L).value = value
+        }
+    var hWndPopup: ULong
+        get() = memberAt<ULongVar>(152L).value
+        set(value) {
+            memberAt<ULongVar>(152L).value = value
+        }
+    var hDD: ULong
+        get() = memberAt<ULongVar>(160L).value
+        set(value) {
+            memberAt<ULongVar>(160L).value = value
+        }
+    var hGammaCalibrator: ULong
+        get() = memberAt<ULongVar>(168L).value
+        set(value) {
+            memberAt<ULongVar>(168L).value = value
+        }
+    var lpGammaCalibrator: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(176L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(176L).value = value
+        }
+}
+
+class DDRGBA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 1)
+
+    var red: UByte
+        get() = memberAt<UByteVar>(0L).value
+        set(value) {
+            memberAt<UByteVar>(0L).value = value
+        }
+    var green: UByte
+        get() = memberAt<UByteVar>(1L).value
+        set(value) {
+            memberAt<UByteVar>(1L).value = value
+        }
+    var blue: UByte
+        get() = memberAt<UByteVar>(2L).value
+        set(value) {
+            memberAt<UByteVar>(2L).value = value
+        }
+    var alpha: UByte
+        get() = memberAt<UByteVar>(3L).value
+        set(value) {
+            memberAt<UByteVar>(3L).value = value
+        }
+}
+
+class DDSCAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class DDSCAPS2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwCaps4: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwVolumeDepth: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps2: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwCaps3: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(12L)
+}
+
+class DDSCAPSEX(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwCaps4: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwVolumeDepth: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var dwCaps2: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps3: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+}
+
+class DDSETSTATEININFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var lpSurfaceData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPortData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+class DDSETSTATEOUTINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(12, 4)
+
+    var bSoftwareAutoflip: Int
+        get() = memberAt<IntVar>(0L).value
+        set(value) {
+            memberAt<IntVar>(0L).value = value
+        }
+    var dwSurfaceIndex: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwVBISurfaceIndex: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class DDSKIPNEXTFIELDINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var lpVideoPortData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwSkipFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+}
+
+class DDSTEREOMODE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwBpp: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwRefreshRate: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var bSupported: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+}
+
+class DDSURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(96, 8)
+
+    var ddsCaps: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwSurfaceOffset: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var fpLockPtr: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var lPitch: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var dwOverlayFlags: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwOverlayOffset: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwOverlaySrcWidth: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwOverlaySrcHeight: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwOverlayDestWidth: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwOverlayDestHeight: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwVideoPortId: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var dwFormatFlags: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwFormatFourCC: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwFormatBitCount: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwRBitMask: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwGBitMask: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwBBitMask: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var dwDriverReserved1: UInt
+        get() = memberAt<UIntVar>(80L).value
+        set(value) {
+            memberAt<UIntVar>(80L).value = value
+        }
+    var dwDriverReserved2: UInt
+        get() = memberAt<UIntVar>(84L).value
+        set(value) {
+            memberAt<UIntVar>(84L).value = value
+        }
+    var dwDriverReserved3: UInt
+        get() = memberAt<UIntVar>(88L).value
+        set(value) {
+            memberAt<UIntVar>(88L).value = value
+        }
+    var dwDriverReserved4: UInt
+        get() = memberAt<UIntVar>(92L).value
+        set(value) {
+            memberAt<UIntVar>(92L).value = value
+        }
+}
+
+class DDSURFACEDESC(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(120, 8)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var lPitch: Int
+            get() = memberAt<IntVar>(0L).value
+            set(value) {
+                memberAt<IntVar>(0L).value = value
+            }
+        var dwLinearSize: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwMipMapCount: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwZBufferBitDepth: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwRefreshRate: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(16L)
+    var dwBackBufferCount: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(24L)
+    var dwAlphaBitDepth: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwReserved: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var lpSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    val ddckCKDestOverlay: DDCOLORKEY get() = memberAt(48L)
+    val ddckCKDestBlt: DDCOLORKEY get() = memberAt(56L)
+    val ddckCKSrcOverlay: DDCOLORKEY get() = memberAt(64L)
+    val ddckCKSrcBlt: DDCOLORKEY get() = memberAt(72L)
+    val ddpfPixelFormat: DDPIXELFORMAT get() = memberAt(80L)
+    val ddsCaps: DDSCAPS get() = memberAt(112L)
+}
+
+class DDSURFACEDESC2(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(136, 8)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var lPitch: Int
+            get() = memberAt<IntVar>(0L).value
+            set(value) {
+                memberAt<IntVar>(0L).value = value
+            }
+        var dwLinearSize: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwBackBufferCount: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwDepth: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwMipMapCount: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwRefreshRate: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwSrcVBHandle: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous4_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 4)
+
+        val ddckCKDestOverlay: DDCOLORKEY get() = memberAt(0L)
+        var dwEmptyFaceColor: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous5_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(32, 4)
+
+        val ddpfPixelFormat: DDPIXELFORMAT get() = memberAt(0L)
+        var dwFVF: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(16L)
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(20L)
+    val Anonymous3: _Anonymous3_e__Union get() = memberAt(24L)
+    var dwAlphaBitDepth: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwReserved: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var lpSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    val Anonymous4: _Anonymous4_e__Union get() = memberAt(48L)
+    val ddckCKDestBlt: DDCOLORKEY get() = memberAt(56L)
+    val ddckCKSrcOverlay: DDCOLORKEY get() = memberAt(64L)
+    val ddckCKSrcBlt: DDCOLORKEY get() = memberAt(72L)
+    val Anonymous5: _Anonymous5_e__Union get() = memberAt(80L)
+    val ddsCaps: DDSCAPS2 get() = memberAt(112L)
+    var dwTextureStage: UInt
+        get() = memberAt<UIntVar>(128L).value
+        set(value) {
+            memberAt<UIntVar>(128L).value = value
+        }
+}
+
+class DDTRANSFERININFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpSurfaceData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwStartLine: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwEndLine: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwTransferID: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var dwTransferFlags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var lpDestMDL: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DDTRANSFEROUTINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var dwBufferPolarity: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class DDVERSIONDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwHALVersion: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var dwReserved2: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+}
+
+class DDVIDEOPORTBANDWIDTH(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwOverlay: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwColorkey: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwYInterpolate: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwYInterpAndColorkey: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var dwReserved2: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+}
+
+class DDVIDEOPORTCAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwMaxWidth: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwMaxVBIWidth: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwMaxHeight: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwVideoPortID: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwCaps: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwFX: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwNumAutoFlipSurfaces: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwAlignVideoPortBoundary: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwAlignVideoPortPrescaleWidth: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwAlignVideoPortCropBoundary: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwAlignVideoPortCropWidth: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwPreshrinkXStep: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var dwPreshrinkYStep: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwNumVBIAutoFlipSurfaces: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwNumPreferredAutoflip: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var wNumFilterTapsX: UShort
+        get() = memberAt<UShortVar>(68L).value
+        set(value) {
+            memberAt<UShortVar>(68L).value = value
+        }
+    var wNumFilterTapsY: UShort
+        get() = memberAt<UShortVar>(70L).value
+        set(value) {
+            memberAt<UShortVar>(70L).value = value
+        }
+}
+
+class DDVIDEOPORTCONNECT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwPortWidth: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    val guidTypeID: GUID get() = memberAt(8L)
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+}
+
+class DDVIDEOPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 4)
+
+    var dwVideoPortId: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwVPFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwOriginOffset: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwVBIHeight: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwDriverReserved1: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwDriverReserved2: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwDriverReserved3: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+}
+
+class DDVIDEOPORTDESC(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFieldWidth: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwVBIWidth: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwFieldHeight: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwMicrosecondsPerField: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwMaxPixelsPerSecond: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwVideoPortID: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    val VideoPortType: DDVIDEOPORTCONNECT get() = memberAt(32L)
+    var dwReserved2: ULong
+        get() = memberAt<ULongVar>(72L).value
+        set(value) {
+            memberAt<ULongVar>(72L).value = value
+        }
+    var dwReserved3: ULong
+        get() = memberAt<ULongVar>(80L).value
+        set(value) {
+            memberAt<ULongVar>(80L).value = value
+        }
+}
+
+class DDVIDEOPORTINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwOriginX: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwOriginY: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwVPFlags: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val rCrop: platform.windows.RECT get() = memberAt(16L)
+    var dwPrescaleWidth: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwPrescaleHeight: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var lpddpfInputFormat: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var lpddpfVBIInputFormat: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var lpddpfVBIOutputFormat: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var dwVBIHeight: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(72L).value
+        set(value) {
+            memberAt<ULongVar>(72L).value = value
+        }
+    var dwReserved2: ULong
+        get() = memberAt<ULongVar>(80L).value
+        set(value) {
+            memberAt<ULongVar>(80L).value = value
+        }
+}
+
+class DDVIDEOPORTNOTIFY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var ApproximateTimeStamp: Long
+        get() = memberAt<LongVar>(0L).value
+        set(value) {
+            memberAt<LongVar>(0L).value = value
+        }
+    var lField: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var dwSurfaceIndex: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var lDone: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+}
+
+class DDVIDEOPORTSTATUS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var bInUse: Int
+        get() = memberAt<IntVar>(4L).value
+        set(value) {
+            memberAt<IntVar>(4L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwReserved1: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val VideoPortType: DDVIDEOPORTCONNECT get() = memberAt(16L)
+    var dwReserved2: ULong
+        get() = memberAt<ULongVar>(56L).value
+        set(value) {
+            memberAt<ULongVar>(56L).value = value
+        }
+    var dwReserved3: ULong
+        get() = memberAt<ULongVar>(64L).value
+        set(value) {
+            memberAt<ULongVar>(64L).value = value
+        }
+}
+
+class DD_ADDATTACHEDSURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpSurfAttached: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var AddAttachedSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DD_ATTACHLIST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpAttached: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+class DD_BEGINMOCOMPFRAMEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDestSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwInputDataSize: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var lpInputData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwOutputDataSize: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var lpOutputData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(56L).value
+        set(value) {
+            memberAt<IntVar>(56L).value = value
+        }
+}
+
+class DD_BLTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(264, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDDestSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    val rDest: platform.windows.RECTL get() = memberAt(16L)
+    var lpDDSrcSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    val rSrc: platform.windows.RECTL get() = memberAt(40L)
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwROPFlags: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    val bltFX: DDBLTFX get() = memberAt(64L)
+    var ddRVal: Int
+        get() = memberAt<IntVar>(192L).value
+        set(value) {
+            memberAt<IntVar>(192L).value = value
+        }
+    var Blt: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(200L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(200L).value = value
+        }
+    var IsClipped: Int
+        get() = memberAt<IntVar>(208L).value
+        set(value) {
+            memberAt<IntVar>(208L).value = value
+        }
+    val rOrigDest: platform.windows.RECTL get() = memberAt(212L)
+    val rOrigSrc: platform.windows.RECTL get() = memberAt(228L)
+    var dwRectCnt: UInt
+        get() = memberAt<UIntVar>(244L).value
+        set(value) {
+            memberAt<UIntVar>(244L).value = value
+        }
+    var prDestRects: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(248L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(248L).value = value
+        }
+    var dwAFlags: UInt
+        get() = memberAt<UIntVar>(256L).value
+        set(value) {
+            memberAt<UIntVar>(256L).value = value
+        }
+    val ddargbScaleFactors: DDARGB get() = memberAt(260L)
+}
+
+class DD_CALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DestroyDriver: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var CreateSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var SetColorKey: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var SetMode: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var WaitForVerticalBlank: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var CanCreateSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var CreatePalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var GetScanLine: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var MapMemory: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+}
+
+class DD_CANCREATESURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurfaceDesc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var bIsDifferentPixelFormat: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var CanCreateSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_CANCREATEVPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDVideoPortDesc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var CanCreateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_CLIPPER_GLOBAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class DD_CLIPPER_LOCAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class DD_COLORCONTROLCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var ColorControl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+class DD_COLORCONTROLDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpColorData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var ColorControl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DD_CREATEMOCOMPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpGuid: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwUncompWidth: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwUncompHeight: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    val ddUncompPixelFormat: DDPIXELFORMAT get() = memberAt(32L)
+    var lpData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var dwDataSize: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(76L).value
+        set(value) {
+            memberAt<IntVar>(76L).value = value
+        }
+}
+
+class DD_CREATEPALETTEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpColorTable: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var CreatePalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var is_excl: Int
+        get() = memberAt<IntVar>(40L).value
+        set(value) {
+            memberAt<IntVar>(40L).value = value
+        }
+}
+
+class DD_CREATESURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurfaceDesc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lplpSList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwSCnt: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var CreateSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DD_CREATESURFACEEXDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpDDLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDDSLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+}
+
+class DD_CREATEVPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDVideoPortDesc: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var CreateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DD_D3DBUFCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var CanCreateD3DBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var CreateD3DBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var DestroyD3DBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var LockD3DBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var UnlockD3DBuffer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DD_DESTROYDDLOCALDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var pDDLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+}
+
+class DD_DESTROYMOCOMPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+}
+
+class DD_DESTROYPALETTEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var DestroyPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_DESTROYSURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var DestroySurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_DESTROYVPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var DestroyVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_DIRECTDRAW_GLOBAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var dhpdev: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var dwReserved2: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var lpDDVideoPortCaps: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_DIRECTDRAW_LOCAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var lpGbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class DD_DRVSETCOLORKEYDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val ckNew: DDCOLORKEY get() = memberAt(12L)
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var SetColorKey: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_ENDMOCOMPFRAMEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpInputData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwInputDataSize: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+}
+
+class DD_FLIPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpSurfCurr: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpSurfTarg: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var Flip: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var lpSurfCurrLeft: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var lpSurfTargLeft: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+}
+
+class DD_FLIPTOGDISURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwToGDI: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwReserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var FlipToGDISurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_FLIPVPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpSurfCurr: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lpSurfTarg: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var FlipVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DD_FREEDRIVERMEMORYDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var FreeDriverMemory: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_GETAVAILDRIVERMEMORYDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    val DDSCaps: DDSCAPS get() = memberAt(8L)
+    var dwTotal: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwFree: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetAvailDriverMemory: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_GETBLTSTATUSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetBltStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_GETDRIVERINFODATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var dhpdev: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    val guidInfo: GUID get() = memberAt(16L)
+    var dwExpectedSize: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var lpvData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var dwActualSize: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(52L).value
+        set(value) {
+            memberAt<IntVar>(52L).value = value
+        }
+}
+
+class DD_GETDRIVERSTATEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var lpDD: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        var dwhContext: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+    }
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val Anonymous: _Anonymous_e__Union get() = memberAt(8L)
+    var lpdwStates: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwLength: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+}
+
+class DD_GETFLIPSTATUSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetFlipStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_GETHEAPALIGNMENTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(152, 8)
+
+    var dwInstance: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var dwHeap: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var GetHeapAlignment: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    val Alignment: HEAPALIGNMENT get() = memberAt(24L)
+}
+
+class DD_GETINTERNALMOCOMPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpGuid: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    val ddPixelFormat: DDPIXELFORMAT get() = memberAt(24L)
+    var dwScratchMemAlloc: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(60L).value
+        set(value) {
+            memberAt<IntVar>(60L).value = value
+        }
+}
+
+class DD_GETMOCOMPCOMPBUFFDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpGuid: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    val ddPixelFormat: DDPIXELFORMAT get() = memberAt(24L)
+    var dwNumTypesCompBuffs: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var lpCompBuffInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(72L).value
+        set(value) {
+            memberAt<IntVar>(72L).value = value
+        }
+}
+
+class DD_GETMOCOMPFORMATSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpGuid: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwNumFormats: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+}
+
+class DD_GETMOCOMPGUIDSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwNumGuids: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var lpGuids: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+}
+
+class DD_GETSCANLINEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwScanLine: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(12L).value
+        set(value) {
+            memberAt<IntVar>(12L).value = value
+        }
+    var GetScanLine: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+class DD_GETVPORTBANDWIDTHDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpddpfFormat: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var lpBandwidth: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(48L).value
+        set(value) {
+            memberAt<IntVar>(48L).value = value
+        }
+    var GetVideoPortBandwidth: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+}
+
+class DD_GETVPORTCONNECTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwPortId: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var lpConnect: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwNumEntries: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var GetVideoPortConnectInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DD_GETVPORTFIELDDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var bField: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetVideoPortField: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_GETVPORTFLIPSTATUSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var fpSurface: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var GetVideoPortFlipStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_GETVPORTINPUTFORMATDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpddpfFormat: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var dwNumFormats: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(36L).value
+        set(value) {
+            memberAt<IntVar>(36L).value = value
+        }
+    var GetVideoPortInputFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DD_GETVPORTLINEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwLine: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetVideoPortLine: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_GETVPORTOUTPUTFORMATDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpddpfInputFormat: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var lpddpfOutputFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwNumFormats: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(44L).value
+        set(value) {
+            memberAt<IntVar>(44L).value = value
+        }
+    var GetVideoPortInputFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+}
+
+class DD_GETVPORTSIGNALDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwStatus: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    var GetVideoSignalStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_HALINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(456, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val vmiData: VIDEOMEMORYINFO get() = memberAt(8L)
+    val ddCaps: DDNTCORECAPS get() = memberAt(96L)
+    var GetDriverInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(416L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(416L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(424L).value
+        set(value) {
+            memberAt<UIntVar>(424L).value = value
+        }
+    var lpD3DGlobalDriverData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(432L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(432L).value = value
+        }
+    var lpD3DHALCallbacks: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(440L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(440L).value = value
+        }
+    var lpD3DBufCallbacks: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(448L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(448L).value = value
+        }
+}
+
+class DD_HALINFO_V4(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(432, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val vmiData: VIDEOMEMORYINFO get() = memberAt(8L)
+    val ddCaps: DDNTCORECAPS get() = memberAt(96L)
+    var GetDriverInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(416L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(416L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(424L).value
+        set(value) {
+            memberAt<UIntVar>(424L).value = value
+        }
+}
+
+class DD_KERNELCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var SyncSurfaceData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var SyncVideoPortData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+class DD_LOCKDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var bHasRect: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val rArea: platform.windows.RECTL get() = memberAt(20L)
+    var lpSurfData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(48L).value
+        set(value) {
+            memberAt<IntVar>(48L).value = value
+        }
+    var Lock: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var fpProcess: ULong
+        get() = memberAt<ULongVar>(72L).value
+        set(value) {
+            memberAt<ULongVar>(72L).value = value
+        }
+}
+
+class DD_MAPMEMORYDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var bMap: Int
+        get() = memberAt<IntVar>(8L).value
+        set(value) {
+            memberAt<IntVar>(8L).value = value
+        }
+    var hProcess: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var fpProcess: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+}
+
+class DD_MISCELLANEOUS2CALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var AlphaBlt: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var CreateSurfaceEx: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var GetDriverState: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var DestroyDDLocal: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DD_MISCELLANEOUSCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var GetAvailDriverMemory: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+}
+
+class DD_MORECAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(36, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwAlphaCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwSVBAlphaCaps: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwVSBAlphaCaps: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwSSBAlphaCaps: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwFilterCaps: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwSVBFilterCaps: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwVSBFilterCaps: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwSSBFilterCaps: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+}
+
+class DD_MORESURFACECAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 4)
+
+    class NTExtendedHeapRestrictions(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(24, 4)
+
+        val ddsCapsEx: DDSCAPSEX get() = memberAt(0L)
+        val ddsCapsExAlt: DDSCAPSEX get() = memberAt(12L)
+    }
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val ddsCapsMore: DDSCAPSEX get() = memberAt(4L)
+    val ddsExtendedHeapRestrictions: CPointer<NTExtendedHeapRestrictions> get() = arrayMemberAt(16L)
+}
+
+class DD_MOTIONCOMPCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var GetMoCompGuids: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var GetMoCompFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var CreateMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var GetMoCompBuffInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var GetInternalMoCompInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var BeginMoCompFrame: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var EndMoCompFrame: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var RenderMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var QueryMoCompStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var DestroyMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+}
+
+class DD_MOTIONCOMP_LOCAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(104, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    val guid: GUID get() = memberAt(8L)
+    var dwUncompWidth: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwUncompHeight: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    val ddUncompPixelFormat: DDPIXELFORMAT get() = memberAt(32L)
+    var dwDriverReserved1: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwDriverReserved2: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwDriverReserved3: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var lpDriverReserved1: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var lpDriverReserved2: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    var lpDriverReserved3: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(96L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(96L).value = value
+        }
+}
+
+class DD_NONLOCALVIDMEMCAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(52, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwNLVBCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwNLVBCaps2: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwNLVBCKeyCaps: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwNLVBFXCaps: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val dwNLVBRops: CPointer<UIntVar> get() = arrayMemberAt(20L)
+}
+
+class DD_NTCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var FreeDriverMemory: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var SetExclusiveMode: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var FlipToGDISurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_NTPRIVATEDRIVERCAPS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwPrivateCaps: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+}
+
+class DD_PALETTECALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DestroyPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var SetEntries: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+class DD_PALETTE_GLOBAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+}
+
+class DD_PALETTE_LOCAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 8)
+
+    var dwReserved0: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+}
+
+class DD_QUERYMOCOMPSTATUSDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+}
+
+class DD_RENDERMOCOMPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(72, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpMoComp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwNumBuffers: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpBufferInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var dwFunction: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var lpInputData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var dwInputDataSize: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var lpOutputData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var dwOutputDataSize: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(68L).value
+        set(value) {
+            memberAt<IntVar>(68L).value = value
+        }
+}
+
+class DD_SETCLIPLISTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var SetClipList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_SETCOLORKEYDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val ckNew: DDCOLORKEY get() = memberAt(20L)
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var SetColorKey: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DD_SETENTRIESDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwBase: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwNumEntries: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var lpEntries: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var SetEntries: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DD_SETEXCLUSIVEMODEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwEnterExcl: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwReserved: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var SetExclusiveMode: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_SETOVERLAYPOSITIONDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSrcSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDDDestSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lXPos: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var lYPos: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var SetOverlayPosition: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DD_SETPALETTEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpDDPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var SetPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var Attach: Int
+        get() = memberAt<IntVar>(40L).value
+        set(value) {
+            memberAt<IntVar>(40L).value = value
+        }
+}
+
+class DD_STEREOMODE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwWidth: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwBpp: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwRefreshRate: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var bSupported: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+}
+
+class DD_SURFACECALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(120, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var DestroySurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var Flip: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var SetClipList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var Lock: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var Unlock: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var Blt: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var SetColorKey: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var AddAttachedSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var GetBltStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var GetFlipStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var UpdateOverlay: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    var SetOverlayPosition: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(96L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(96L).value = value
+        }
+    var reserved4: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(104L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(104L).value = value
+        }
+    var SetPalette: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(112L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(112L).value = value
+        }
+}
+
+class DD_SURFACE_GLOBAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(104, 8)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var dwBlockSizeY: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var lSlicePitch: Int
+            get() = memberAt<IntVar>(0L).value
+            set(value) {
+                memberAt<IntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var lpVidMemHeap: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        var dwBlockSizeX: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+        var dwUserMemSize: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(4, 4)
+
+        var lPitch: Int
+            get() = memberAt<IntVar>(0L).value
+            set(value) {
+                memberAt<IntVar>(0L).value = value
+            }
+        var dwLinearSize: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(0L)
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(8L)
+    var fpVidMem: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    val Anonymous3: _Anonymous3_e__Union get() = memberAt(24L)
+    var yHint: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var xHint: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var wHeight: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var wWidth: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    val ddpfSurface: DDPIXELFORMAT get() = memberAt(56L)
+    var fpHeapOffset: ULong
+        get() = memberAt<ULongVar>(88L).value
+        set(value) {
+            memberAt<ULongVar>(88L).value = value
+        }
+    var hCreatorProcess: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(96L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(96L).value = value
+        }
+}
+
+class DD_SURFACE_INT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(8, 8)
+
+    var lpLcl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+}
+
+class DD_SURFACE_LOCAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(80, 8)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 4)
+
+        val ddckCKSrcOverlay: DDCOLORKEY get() = memberAt(0L)
+        val ddckCKSrcBlt: DDCOLORKEY get() = memberAt(0L)
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 4)
+
+        val ddckCKDestOverlay: DDCOLORKEY get() = memberAt(0L)
+        val ddckCKDestBlt: DDCOLORKEY get() = memberAt(0L)
+    }
+
+    var lpGbl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val ddsCaps: DDSCAPS get() = memberAt(12L)
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(24L)
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(32L)
+    var lpSurfMore: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var lpAttachList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var lpAttachListFrom: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    val rcOverlaySrc: platform.windows.RECT get() = memberAt(64L)
+}
+
+class DD_SURFACE_MORE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var dwMipMapCount: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwOverlayFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    val ddsCapsEx: DDSCAPSEX get() = memberAt(20L)
+    var dwSurfaceHandle: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+}
+
+class DD_SYNCSURFACEDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwSurfaceOffset: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var fpLockPtr: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var lPitch: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var dwOverlayOffset: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var dwDriverReserved1: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwDriverReserved2: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwDriverReserved3: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwDriverReserved4: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(56L).value
+        set(value) {
+            memberAt<IntVar>(56L).value = value
+        }
+}
+
+class DD_SYNCVIDEOPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwOriginOffset: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwHeight: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwVBIHeight: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var dwDriverReserved1: UInt
+        get() = memberAt<UIntVar>(28L).value
+        set(value) {
+            memberAt<UIntVar>(28L).value = value
+        }
+    var dwDriverReserved2: UInt
+        get() = memberAt<UIntVar>(32L).value
+        set(value) {
+            memberAt<UIntVar>(32L).value = value
+        }
+    var dwDriverReserved3: UInt
+        get() = memberAt<UIntVar>(36L).value
+        set(value) {
+            memberAt<UIntVar>(36L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(40L).value
+        set(value) {
+            memberAt<IntVar>(40L).value = value
+        }
+}
+
+class DD_UNLOCKDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(32, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(16L).value
+        set(value) {
+            memberAt<IntVar>(16L).value = value
+        }
+    var Unlock: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+}
+
+class DD_UPDATENONLOCALHEAPDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(56, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwHeap: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var fpGARTLin: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var fpGARTDev: ULong
+        get() = memberAt<ULongVar>(24L).value
+        set(value) {
+            memberAt<ULongVar>(24L).value = value
+        }
+    var ulPolicyMaxBytes: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(40L).value
+        set(value) {
+            memberAt<IntVar>(40L).value = value
+        }
+    var UpdateNonLocalHeap: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+}
+
+class DD_UPDATEOVERLAYDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(152, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpDDDestSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    val rDest: platform.windows.RECTL get() = memberAt(16L)
+    var lpDDSrcSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    val rSrc: platform.windows.RECTL get() = memberAt(40L)
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    val overlayFX: DDOVERLAYFX get() = memberAt(64L)
+    var ddRVal: Int
+        get() = memberAt<IntVar>(136L).value
+        set(value) {
+            memberAt<IntVar>(136L).value = value
+        }
+    var UpdateOverlay: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(144L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(144L).value = value
+        }
+}
+
+class DD_UPDATEVPORTDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(64, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lplpDDSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var lplpDDVBISurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var lpVideoInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(40L).value
+        set(value) {
+            memberAt<UIntVar>(40L).value = value
+        }
+    var dwNumAutoflip: UInt
+        get() = memberAt<UIntVar>(44L).value
+        set(value) {
+            memberAt<UIntVar>(44L).value = value
+        }
+    var dwNumVBIAutoflip: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(52L).value
+        set(value) {
+            memberAt<IntVar>(52L).value = value
+        }
+    var UpdateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+}
+
+class DD_VIDEOPORTCALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(136, 8)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var CanCreateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var CreateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var FlipVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var GetVideoPortBandwidth: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var GetVideoPortInputFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var GetVideoPortOutputFormats: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var lpReserved1: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var GetVideoPortField: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var GetVideoPortLine: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var GetVideoPortConnectInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var DestroyVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    var GetVideoPortFlipStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(96L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(96L).value = value
+        }
+    var UpdateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(104L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(104L).value = value
+        }
+    var WaitForVideoPortSync: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(112L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(112L).value = value
+        }
+    var GetVideoSignalStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(120L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(120L).value = value
+        }
+    var ColorControl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(128L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(128L).value = value
+        }
+}
+
+class DD_VIDEOPORT_LOCAL(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(232, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    val ddvpDesc: DDVIDEOPORTDESC get() = memberAt(8L)
+    val ddvpInfo: DDVIDEOPORTINFO get() = memberAt(96L)
+    var lpSurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(184L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(184L).value = value
+        }
+    var lpVBISurface: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(192L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(192L).value = value
+        }
+    var dwNumAutoflip: UInt
+        get() = memberAt<UIntVar>(200L).value
+        set(value) {
+            memberAt<UIntVar>(200L).value = value
+        }
+    var dwNumVBIAutoflip: UInt
+        get() = memberAt<UIntVar>(204L).value
+        set(value) {
+            memberAt<UIntVar>(204L).value = value
+        }
+    var dwReserved1: ULong
+        get() = memberAt<ULongVar>(208L).value
+        set(value) {
+            memberAt<ULongVar>(208L).value = value
+        }
+    var dwReserved2: ULong
+        get() = memberAt<ULongVar>(216L).value
+        set(value) {
+            memberAt<ULongVar>(216L).value = value
+        }
+    var dwReserved3: ULong
+        get() = memberAt<ULongVar>(224L).value
+        set(value) {
+            memberAt<ULongVar>(224L).value = value
+        }
+}
+
+class DD_VPORTCOLORDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(48, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lpColorData: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(32L).value
+        set(value) {
+            memberAt<IntVar>(32L).value = value
+        }
+    var ColorControl: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+}
+
+class DD_WAITFORVERTICALBLANKDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var bIsInVB: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var hEvent: ULong
+        get() = memberAt<ULongVar>(16L).value
+        set(value) {
+            memberAt<ULongVar>(16L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(24L).value
+        set(value) {
+            memberAt<IntVar>(24L).value = value
+        }
+    var WaitForVerticalBlank: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DD_WAITFORVPORTSYNCDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    var lpDD: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwLine: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+    var dwTimeOut: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var ddRVal: Int
+        get() = memberAt<IntVar>(28L).value
+        set(value) {
+            memberAt<IntVar>(28L).value = value
+        }
+    var UpdateVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+}
+
+class DXAPI_INTERFACE(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(136, 8)
+
+    var Size: UShort
+        get() = memberAt<UShortVar>(0L).value
+        set(value) {
+            memberAt<UShortVar>(0L).value = value
+        }
+    var Version: UShort
+        get() = memberAt<UShortVar>(2L).value
+        set(value) {
+            memberAt<UShortVar>(2L).value = value
+        }
+    var Context: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var InterfaceReference: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var InterfaceDereference: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var DxGetIrqInfo: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var DxEnableIrq: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var DxSkipNextField: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(48L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(48L).value = value
+        }
+    var DxBobNextField: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(56L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(56L).value = value
+        }
+    var DxSetState: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(64L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(64L).value = value
+        }
+    var DxLock: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(72L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(72L).value = value
+        }
+    var DxFlipOverlay: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+    var DxFlipVideoPort: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(88L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(88L).value = value
+        }
+    var DxGetPolarity: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(96L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(96L).value = value
+        }
+    var DxGetCurrentAutoflip: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(104L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(104L).value = value
+        }
+    var DxGetPreviousAutoflip: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(112L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(112L).value = value
+        }
+    var DxTransfer: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(120L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(120L).value = value
+        }
+    var DxGetTransferStatus: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(128L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(128L).value = value
+        }
+}
+
+class DX_IRQDATA(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(4, 4)
+
+    var dwIrqFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+}
+
+class HEAPALIAS(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var fpVidMem: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var lpAlias: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var dwAliasSize: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+}
+
+class HEAPALIASINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var dwRefCnt: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var dwNumHeaps: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var lpAliases: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+class HEAPALIGNMENT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(124, 4)
+
+    var dwSize: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    val ddsCaps: DDSCAPS get() = memberAt(4L)
+    var dwReserved: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    val ExecuteBuffer: SURFACEALIGNMENT get() = memberAt(12L)
+    val Overlay: SURFACEALIGNMENT get() = memberAt(28L)
+    val Texture: SURFACEALIGNMENT get() = memberAt(44L)
+    val ZBuffer: SURFACEALIGNMENT get() = memberAt(60L)
+    val AlphaBuffer: SURFACEALIGNMENT get() = memberAt(76L)
+    val Offscreen: SURFACEALIGNMENT get() = memberAt(92L)
+    val FlipTarget: SURFACEALIGNMENT get() = memberAt(108L)
+}
+
+private fun abiIDDVideoPortContainer_3(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDDVideoPortContainer_4(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDDVideoPortContainer_5(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2))
+
+private fun abiIDDVideoPortContainer_6(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 6).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+open class IDDVideoPortContainer(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun CreateVideoPort(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDDVideoPortContainer_3(ptr, param0, param1, param2, param3))
+    fun CreateVideoPort(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { CreateVideoPort(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun EnumVideoPorts(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDDVideoPortContainer_4(ptr, param0, param1, param2, param3))
+    fun EnumVideoPorts(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { EnumVideoPorts(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun GetVideoPortConnectInfo(param0: UInt, pcInfo: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDDVideoPortContainer_5(ptr, param0, pcInfo, param2))
+    fun GetVideoPortConnectInfo(param0: UInt, pcInfo: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { GetVideoPortConnectInfo(param0, pcInfo?.getPointer(this), param2?.getPointer(this)) }
+    fun QueryVideoPortStatus(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDDVideoPortContainer_6(ptr, param0, param1))
+    fun QueryVideoPortStatus(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { QueryVideoPortStatus(param0, param1?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6c142760u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)
+    }
+}
+
+interface IDDVideoPortContainerImpl {
+    fun CreateVideoPort(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun EnumVideoPorts(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun GetVideoPortConnectInfo(param0: UInt, pcInfo: COpaquePointer?, param2: COpaquePointer?): Int
+    fun QueryVideoPortStatus(param0: UInt, param1: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6c142760u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x6c142760u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDDVideoPortContainerImpl).CreateVideoPort(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDDVideoPortContainerImpl).EnumVideoPorts(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDDVideoPortContainerImpl).GetVideoPortConnectInfo(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDDVideoPortContainerImpl).QueryVideoPortStatus(a0, a1) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDraw_3(self: COpaquePointer?): Int = method(self, 3).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw_4(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2))
+
+private fun abiIDirectDraw_5(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw_6(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 6).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+private fun abiIDirectDraw_7(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 7).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw_8(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw_9(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw_10(self: COpaquePointer?): Int = method(self, 10).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw_11(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 11).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw_12(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 12).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw_13(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 13).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw_14(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 14).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw_15(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 15).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw_16(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 16).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw_17(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 17).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw_18(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 18).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw_19(self: COpaquePointer?): Int = method(self, 19).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw_20(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 20).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDraw_21(self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt): Int = method(self, 21).toCPointer<CFunction<(Long, Int, Int, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), a2.toInt())
+
+private fun abiIDirectDraw_22(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 22).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+open class IDirectDraw(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun Compact(): Int = checkHresult(abiIDirectDraw_3(ptr))
+    fun CreateClipper(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw_4(ptr, param0, param1, param2))
+    fun CreateClipper(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { CreateClipper(param0, param1?.getPointer(this), param2?.getPointer(this)) }
+    fun CreatePalette(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw_5(ptr, param0, param1, param2, param3))
+    fun CreatePalette(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { CreatePalette(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun CreateSurface(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw_6(ptr, param0, param1, param2))
+    fun CreateSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { CreateSurface(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this)) }
+    fun DuplicateSurface(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw_7(ptr, param0, param1))
+    fun DuplicateSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { DuplicateSurface(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun EnumDisplayModes(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw_8(ptr, param0, param1, param2, param3))
+    fun EnumDisplayModes(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { EnumDisplayModes(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun EnumSurfaces(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw_9(ptr, param0, param1, param2, param3))
+    fun EnumSurfaces(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { EnumSurfaces(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun FlipToGDISurface(): Int = checkHresult(abiIDirectDraw_10(ptr))
+    fun GetCaps(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw_11(ptr, param0, param1))
+    fun GetCaps(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetDisplayMode(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw_12(ptr, param0))
+    fun GetDisplayMode(param0: CValuesRef<*>?): Int = memScoped { GetDisplayMode(param0?.getPointer(this)) }
+    fun GetFourCCCodes(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw_13(ptr, param0, param1))
+    fun GetFourCCCodes(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetFourCCCodes(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetGDISurface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw_14(ptr, param0))
+    fun GetGDISurface(param0: CValuesRef<*>?): Int = memScoped { GetGDISurface(param0?.getPointer(this)) }
+    fun GetMonitorFrequency(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw_15(ptr, param0))
+    fun GetMonitorFrequency(param0: CValuesRef<*>?): Int = memScoped { GetMonitorFrequency(param0?.getPointer(this)) }
+    fun GetScanLine(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw_16(ptr, param0))
+    fun GetScanLine(param0: CValuesRef<*>?): Int = memScoped { GetScanLine(param0?.getPointer(this)) }
+    fun GetVerticalBlankStatus(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw_17(ptr, param0))
+    fun GetVerticalBlankStatus(param0: CValuesRef<*>?): Int = memScoped { GetVerticalBlankStatus(param0?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw_18(ptr, param0))
+    fun Initialize(param0: CValuesRef<*>?): Int = memScoped { Initialize(param0?.getPointer(this)) }
+    fun RestoreDisplayMode(): Int = checkHresult(abiIDirectDraw_19(ptr))
+    fun SetCooperativeLevel(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDraw_20(ptr, param0, param1))
+    fun SetCooperativeLevel(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { SetCooperativeLevel(param0?.getPointer(this), param1) }
+    fun SetDisplayMode(param0: UInt, param1: UInt, param2: UInt): Int = checkHresult(abiIDirectDraw_21(ptr, param0, param1, param2))
+    fun WaitForVerticalBlank(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw_22(ptr, param0, param1))
+    fun WaitForVerticalBlank(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { WaitForVerticalBlank(param0, param1?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6c14db80u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)
+    }
+}
+
+interface IDirectDrawImpl {
+    fun Compact(): Int
+    fun CreateClipper(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun CreatePalette(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun CreateSurface(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun DuplicateSurface(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun EnumDisplayModes(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun EnumSurfaces(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun FlipToGDISurface(): Int
+    fun GetCaps(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetDisplayMode(param0: COpaquePointer?): Int
+    fun GetFourCCCodes(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetGDISurface(param0: COpaquePointer?): Int
+    fun GetMonitorFrequency(param0: COpaquePointer?): Int
+    fun GetScanLine(param0: COpaquePointer?): Int
+    fun GetVerticalBlankStatus(param0: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?): Int
+    fun RestoreDisplayMode(): Int
+    fun SetCooperativeLevel(param0: COpaquePointer?, param1: UInt): Int
+    fun SetDisplayMode(param0: UInt, param1: UInt, param2: UInt): Int
+    fun WaitForVerticalBlank(param0: UInt, param1: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6c14db80u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x6c14db80u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)), listOf(
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).Compact() } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).CreateClipper(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).CreatePalette(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).CreateSurface(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).DuplicateSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).EnumDisplayModes(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).EnumSurfaces(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).FlipToGDISurface() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).GetCaps(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).GetDisplayMode(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).GetFourCCCodes(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).GetGDISurface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).GetMonitorFrequency(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).GetScanLine(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).GetVerticalBlankStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).Initialize(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).RestoreDisplayMode() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawImpl).SetCooperativeLevel(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt -> implemented(self) { (it as IDirectDrawImpl).SetDisplayMode(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawImpl).WaitForVerticalBlank(a0, a1) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDraw2_3(self: COpaquePointer?): Int = method(self, 3).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw2_4(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2))
+
+private fun abiIDirectDraw2_5(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw2_6(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 6).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+private fun abiIDirectDraw2_7(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 7).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw2_8(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw2_9(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw2_10(self: COpaquePointer?): Int = method(self, 10).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw2_11(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 11).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw2_12(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 12).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw2_13(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 13).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw2_14(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 14).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw2_15(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 15).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw2_16(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 16).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw2_17(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 17).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw2_18(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 18).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw2_19(self: COpaquePointer?): Int = method(self, 19).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw2_20(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 20).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDraw2_21(self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt, a3: UInt, a4: UInt): Int = method(self, 21).toCPointer<CFunction<(Long, Int, Int, Int, Int, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), a2.toInt(), a3.toInt(), a4.toInt())
+
+private fun abiIDirectDraw2_22(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 22).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDraw2_23(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 23).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+open class IDirectDraw2(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun Compact(): Int = checkHresult(abiIDirectDraw2_3(ptr))
+    fun CreateClipper(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_4(ptr, param0, param1, param2))
+    fun CreateClipper(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { CreateClipper(param0, param1?.getPointer(this), param2?.getPointer(this)) }
+    fun CreatePalette(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_5(ptr, param0, param1, param2, param3))
+    fun CreatePalette(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { CreatePalette(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun CreateSurface(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_6(ptr, param0, param1, param2))
+    fun CreateSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { CreateSurface(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this)) }
+    fun DuplicateSurface(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_7(ptr, param0, param1))
+    fun DuplicateSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { DuplicateSurface(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun EnumDisplayModes(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_8(ptr, param0, param1, param2, param3))
+    fun EnumDisplayModes(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { EnumDisplayModes(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun EnumSurfaces(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_9(ptr, param0, param1, param2, param3))
+    fun EnumSurfaces(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { EnumSurfaces(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun FlipToGDISurface(): Int = checkHresult(abiIDirectDraw2_10(ptr))
+    fun GetCaps(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_11(ptr, param0, param1))
+    fun GetCaps(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetDisplayMode(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_12(ptr, param0))
+    fun GetDisplayMode(param0: CValuesRef<*>?): Int = memScoped { GetDisplayMode(param0?.getPointer(this)) }
+    fun GetFourCCCodes(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_13(ptr, param0, param1))
+    fun GetFourCCCodes(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetFourCCCodes(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetGDISurface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_14(ptr, param0))
+    fun GetGDISurface(param0: CValuesRef<*>?): Int = memScoped { GetGDISurface(param0?.getPointer(this)) }
+    fun GetMonitorFrequency(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_15(ptr, param0))
+    fun GetMonitorFrequency(param0: CValuesRef<*>?): Int = memScoped { GetMonitorFrequency(param0?.getPointer(this)) }
+    fun GetScanLine(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_16(ptr, param0))
+    fun GetScanLine(param0: CValuesRef<*>?): Int = memScoped { GetScanLine(param0?.getPointer(this)) }
+    fun GetVerticalBlankStatus(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_17(ptr, param0))
+    fun GetVerticalBlankStatus(param0: CValuesRef<*>?): Int = memScoped { GetVerticalBlankStatus(param0?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_18(ptr, param0))
+    fun Initialize(param0: CValuesRef<*>?): Int = memScoped { Initialize(param0?.getPointer(this)) }
+    fun RestoreDisplayMode(): Int = checkHresult(abiIDirectDraw2_19(ptr))
+    fun SetCooperativeLevel(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDraw2_20(ptr, param0, param1))
+    fun SetCooperativeLevel(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { SetCooperativeLevel(param0?.getPointer(this), param1) }
+    fun SetDisplayMode(param0: UInt, param1: UInt, param2: UInt, param3: UInt, param4: UInt): Int = checkHresult(abiIDirectDraw2_21(ptr, param0, param1, param2, param3, param4))
+    fun WaitForVerticalBlank(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_22(ptr, param0, param1))
+    fun WaitForVerticalBlank(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { WaitForVerticalBlank(param0, param1?.getPointer(this)) }
+    fun GetAvailableVidMem(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw2_23(ptr, param0, param1, param2))
+    fun GetAvailableVidMem(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { GetAvailableVidMem(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xb3a6f3e0u, 0x2b43u, 0x11cfu, 0xa2de00aa00b93356uL)
+    }
+}
+
+interface IDirectDraw2Impl {
+    fun Compact(): Int
+    fun CreateClipper(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun CreatePalette(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun CreateSurface(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun DuplicateSurface(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun EnumDisplayModes(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun EnumSurfaces(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun FlipToGDISurface(): Int
+    fun GetCaps(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetDisplayMode(param0: COpaquePointer?): Int
+    fun GetFourCCCodes(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetGDISurface(param0: COpaquePointer?): Int
+    fun GetMonitorFrequency(param0: COpaquePointer?): Int
+    fun GetScanLine(param0: COpaquePointer?): Int
+    fun GetVerticalBlankStatus(param0: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?): Int
+    fun RestoreDisplayMode(): Int
+    fun SetCooperativeLevel(param0: COpaquePointer?, param1: UInt): Int
+    fun SetDisplayMode(param0: UInt, param1: UInt, param2: UInt, param3: UInt, param4: UInt): Int
+    fun WaitForVerticalBlank(param0: UInt, param1: COpaquePointer?): Int
+    fun GetAvailableVidMem(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xb3a6f3e0u, 0x2b43u, 0x11cfu, 0xa2de00aa00b93356uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0xb3a6f3e0u, 0x2b43u, 0x11cfu, 0xa2de00aa00b93356uL)), listOf(
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).Compact() } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).CreateClipper(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).CreatePalette(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).CreateSurface(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).DuplicateSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).EnumDisplayModes(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).EnumSurfaces(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).FlipToGDISurface() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).GetCaps(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).GetDisplayMode(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).GetFourCCCodes(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).GetGDISurface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).GetMonitorFrequency(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).GetScanLine(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).GetVerticalBlankStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).Initialize(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).RestoreDisplayMode() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDraw2Impl).SetCooperativeLevel(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt, a3: UInt, a4: UInt -> implemented(self) { (it as IDirectDraw2Impl).SetDisplayMode(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).WaitForVerticalBlank(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDraw2Impl).GetAvailableVidMem(a0, a1, a2) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDraw4_3(self: COpaquePointer?): Int = method(self, 3).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw4_4(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2))
+
+private fun abiIDirectDraw4_5(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw4_6(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 6).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+private fun abiIDirectDraw4_7(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 7).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw4_8(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw4_9(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw4_10(self: COpaquePointer?): Int = method(self, 10).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw4_11(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 11).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw4_12(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 12).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw4_13(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 13).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw4_14(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 14).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw4_15(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 15).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw4_16(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 16).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw4_17(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 17).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw4_18(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 18).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw4_19(self: COpaquePointer?): Int = method(self, 19).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw4_20(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 20).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDraw4_21(self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt, a3: UInt, a4: UInt): Int = method(self, 21).toCPointer<CFunction<(Long, Int, Int, Int, Int, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), a2.toInt(), a3.toInt(), a4.toInt())
+
+private fun abiIDirectDraw4_22(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 22).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDraw4_23(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 23).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+private fun abiIDirectDraw4_24(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 24).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw4_25(self: COpaquePointer?): Int = method(self, 25).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw4_26(self: COpaquePointer?): Int = method(self, 26).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw4_27(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 27).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+open class IDirectDraw4(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun Compact(): Int = checkHresult(abiIDirectDraw4_3(ptr))
+    fun CreateClipper(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_4(ptr, param0, param1, param2))
+    fun CreateClipper(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { CreateClipper(param0, param1?.getPointer(this), param2?.getPointer(this)) }
+    fun CreatePalette(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_5(ptr, param0, param1, param2, param3))
+    fun CreatePalette(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { CreatePalette(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun CreateSurface(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_6(ptr, param0, param1, param2))
+    fun CreateSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { CreateSurface(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this)) }
+    fun DuplicateSurface(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_7(ptr, param0, param1))
+    fun DuplicateSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { DuplicateSurface(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun EnumDisplayModes(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_8(ptr, param0, param1, param2, param3))
+    fun EnumDisplayModes(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { EnumDisplayModes(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun EnumSurfaces(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_9(ptr, param0, param1, param2, param3))
+    fun EnumSurfaces(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { EnumSurfaces(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun FlipToGDISurface(): Int = checkHresult(abiIDirectDraw4_10(ptr))
+    fun GetCaps(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_11(ptr, param0, param1))
+    fun GetCaps(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetDisplayMode(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_12(ptr, param0))
+    fun GetDisplayMode(param0: CValuesRef<*>?): Int = memScoped { GetDisplayMode(param0?.getPointer(this)) }
+    fun GetFourCCCodes(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_13(ptr, param0, param1))
+    fun GetFourCCCodes(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetFourCCCodes(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetGDISurface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_14(ptr, param0))
+    fun GetGDISurface(param0: CValuesRef<*>?): Int = memScoped { GetGDISurface(param0?.getPointer(this)) }
+    fun GetMonitorFrequency(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_15(ptr, param0))
+    fun GetMonitorFrequency(param0: CValuesRef<*>?): Int = memScoped { GetMonitorFrequency(param0?.getPointer(this)) }
+    fun GetScanLine(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_16(ptr, param0))
+    fun GetScanLine(param0: CValuesRef<*>?): Int = memScoped { GetScanLine(param0?.getPointer(this)) }
+    fun GetVerticalBlankStatus(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_17(ptr, param0))
+    fun GetVerticalBlankStatus(param0: CValuesRef<*>?): Int = memScoped { GetVerticalBlankStatus(param0?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_18(ptr, param0))
+    fun Initialize(param0: CValuesRef<*>?): Int = memScoped { Initialize(param0?.getPointer(this)) }
+    fun RestoreDisplayMode(): Int = checkHresult(abiIDirectDraw4_19(ptr))
+    fun SetCooperativeLevel(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDraw4_20(ptr, param0, param1))
+    fun SetCooperativeLevel(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { SetCooperativeLevel(param0?.getPointer(this), param1) }
+    fun SetDisplayMode(param0: UInt, param1: UInt, param2: UInt, param3: UInt, param4: UInt): Int = checkHresult(abiIDirectDraw4_21(ptr, param0, param1, param2, param3, param4))
+    fun WaitForVerticalBlank(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_22(ptr, param0, param1))
+    fun WaitForVerticalBlank(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { WaitForVerticalBlank(param0, param1?.getPointer(this)) }
+    fun GetAvailableVidMem(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_23(ptr, param0, param1, param2))
+    fun GetAvailableVidMem(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { GetAvailableVidMem(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this)) }
+    fun GetSurfaceFromDC(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw4_24(ptr, param0, param1))
+    fun GetSurfaceFromDC(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetSurfaceFromDC(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun RestoreAllSurfaces(): Int = checkHresult(abiIDirectDraw4_25(ptr))
+    fun TestCooperativeLevel(): Int = checkHresult(abiIDirectDraw4_26(ptr))
+    fun GetDeviceIdentifier(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDraw4_27(ptr, param0, param1))
+    fun GetDeviceIdentifier(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { GetDeviceIdentifier(param0?.getPointer(this), param1) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x9c59509au, 0x39bdu, 0x11d1u, 0x8c4a00c04fd930c5uL)
+    }
+}
+
+interface IDirectDraw4Impl {
+    fun Compact(): Int
+    fun CreateClipper(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun CreatePalette(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun CreateSurface(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun DuplicateSurface(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun EnumDisplayModes(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun EnumSurfaces(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun FlipToGDISurface(): Int
+    fun GetCaps(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetDisplayMode(param0: COpaquePointer?): Int
+    fun GetFourCCCodes(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetGDISurface(param0: COpaquePointer?): Int
+    fun GetMonitorFrequency(param0: COpaquePointer?): Int
+    fun GetScanLine(param0: COpaquePointer?): Int
+    fun GetVerticalBlankStatus(param0: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?): Int
+    fun RestoreDisplayMode(): Int
+    fun SetCooperativeLevel(param0: COpaquePointer?, param1: UInt): Int
+    fun SetDisplayMode(param0: UInt, param1: UInt, param2: UInt, param3: UInt, param4: UInt): Int
+    fun WaitForVerticalBlank(param0: UInt, param1: COpaquePointer?): Int
+    fun GetAvailableVidMem(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun GetSurfaceFromDC(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun RestoreAllSurfaces(): Int
+    fun TestCooperativeLevel(): Int
+    fun GetDeviceIdentifier(param0: COpaquePointer?, param1: UInt): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x9c59509au, 0x39bdu, 0x11d1u, 0x8c4a00c04fd930c5uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x9c59509au, 0x39bdu, 0x11d1u, 0x8c4a00c04fd930c5uL)), listOf(
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).Compact() } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).CreateClipper(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).CreatePalette(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).CreateSurface(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).DuplicateSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).EnumDisplayModes(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).EnumSurfaces(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).FlipToGDISurface() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).GetCaps(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).GetDisplayMode(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).GetFourCCCodes(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).GetGDISurface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).GetMonitorFrequency(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).GetScanLine(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).GetVerticalBlankStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).Initialize(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).RestoreDisplayMode() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDraw4Impl).SetCooperativeLevel(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt, a3: UInt, a4: UInt -> implemented(self) { (it as IDirectDraw4Impl).SetDisplayMode(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).WaitForVerticalBlank(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).GetAvailableVidMem(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).GetSurfaceFromDC(a0, a1) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).RestoreAllSurfaces() } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw4Impl).TestCooperativeLevel() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDraw4Impl).GetDeviceIdentifier(a0, a1) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDraw7_3(self: COpaquePointer?): Int = method(self, 3).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw7_4(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2))
+
+private fun abiIDirectDraw7_5(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw7_6(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 6).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+private fun abiIDirectDraw7_7(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 7).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw7_8(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw7_9(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?, a3: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Int, Long, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2), address(a3))
+
+private fun abiIDirectDraw7_10(self: COpaquePointer?): Int = method(self, 10).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw7_11(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 11).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw7_12(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 12).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw7_13(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 13).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw7_14(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 14).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw7_15(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 15).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw7_16(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 16).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw7_17(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 17).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw7_18(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 18).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDraw7_19(self: COpaquePointer?): Int = method(self, 19).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw7_20(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 20).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDraw7_21(self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt, a3: UInt, a4: UInt): Int = method(self, 21).toCPointer<CFunction<(Long, Int, Int, Int, Int, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), a2.toInt(), a3.toInt(), a4.toInt())
+
+private fun abiIDirectDraw7_22(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 22).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDraw7_23(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 23).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+private fun abiIDirectDraw7_24(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 24).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDraw7_25(self: COpaquePointer?): Int = method(self, 25).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw7_26(self: COpaquePointer?): Int = method(self, 26).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDraw7_27(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 27).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDraw7_28(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt, a2: UInt): Int = method(self, 28).toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(self), address(a0), a1.toInt(), a2.toInt())
+
+private fun abiIDirectDraw7_29(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 29).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+open class IDirectDraw7(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun Compact(): Int = checkHresult(abiIDirectDraw7_3(ptr))
+    fun CreateClipper(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_4(ptr, param0, param1, param2))
+    fun CreateClipper(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { CreateClipper(param0, param1?.getPointer(this), param2?.getPointer(this)) }
+    fun CreatePalette(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_5(ptr, param0, param1, param2, param3))
+    fun CreatePalette(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { CreatePalette(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun CreateSurface(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_6(ptr, param0, param1, param2))
+    fun CreateSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { CreateSurface(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this)) }
+    fun DuplicateSurface(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_7(ptr, param0, param1))
+    fun DuplicateSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { DuplicateSurface(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun EnumDisplayModes(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_8(ptr, param0, param1, param2, param3))
+    fun EnumDisplayModes(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { EnumDisplayModes(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun EnumSurfaces(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?, param3: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_9(ptr, param0, param1, param2, param3))
+    fun EnumSurfaces(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: CValuesRef<*>?): Int = memScoped { EnumSurfaces(param0, param1?.getPointer(this), param2?.getPointer(this), param3?.getPointer(this)) }
+    fun FlipToGDISurface(): Int = checkHresult(abiIDirectDraw7_10(ptr))
+    fun GetCaps(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_11(ptr, param0, param1))
+    fun GetCaps(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetDisplayMode(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_12(ptr, param0))
+    fun GetDisplayMode(param0: CValuesRef<*>?): Int = memScoped { GetDisplayMode(param0?.getPointer(this)) }
+    fun GetFourCCCodes(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_13(ptr, param0, param1))
+    fun GetFourCCCodes(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetFourCCCodes(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetGDISurface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_14(ptr, param0))
+    fun GetGDISurface(param0: CValuesRef<*>?): Int = memScoped { GetGDISurface(param0?.getPointer(this)) }
+    fun GetMonitorFrequency(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_15(ptr, param0))
+    fun GetMonitorFrequency(param0: CValuesRef<*>?): Int = memScoped { GetMonitorFrequency(param0?.getPointer(this)) }
+    fun GetScanLine(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_16(ptr, param0))
+    fun GetScanLine(param0: CValuesRef<*>?): Int = memScoped { GetScanLine(param0?.getPointer(this)) }
+    fun GetVerticalBlankStatus(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_17(ptr, param0))
+    fun GetVerticalBlankStatus(param0: CValuesRef<*>?): Int = memScoped { GetVerticalBlankStatus(param0?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_18(ptr, param0))
+    fun Initialize(param0: CValuesRef<*>?): Int = memScoped { Initialize(param0?.getPointer(this)) }
+    fun RestoreDisplayMode(): Int = checkHresult(abiIDirectDraw7_19(ptr))
+    fun SetCooperativeLevel(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDraw7_20(ptr, param0, param1))
+    fun SetCooperativeLevel(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { SetCooperativeLevel(param0?.getPointer(this), param1) }
+    fun SetDisplayMode(param0: UInt, param1: UInt, param2: UInt, param3: UInt, param4: UInt): Int = checkHresult(abiIDirectDraw7_21(ptr, param0, param1, param2, param3, param4))
+    fun WaitForVerticalBlank(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_22(ptr, param0, param1))
+    fun WaitForVerticalBlank(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { WaitForVerticalBlank(param0, param1?.getPointer(this)) }
+    fun GetAvailableVidMem(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_23(ptr, param0, param1, param2))
+    fun GetAvailableVidMem(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { GetAvailableVidMem(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this)) }
+    fun GetSurfaceFromDC(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_24(ptr, param0, param1))
+    fun GetSurfaceFromDC(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetSurfaceFromDC(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun RestoreAllSurfaces(): Int = checkHresult(abiIDirectDraw7_25(ptr))
+    fun TestCooperativeLevel(): Int = checkHresult(abiIDirectDraw7_26(ptr))
+    fun GetDeviceIdentifier(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDraw7_27(ptr, param0, param1))
+    fun GetDeviceIdentifier(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { GetDeviceIdentifier(param0?.getPointer(this), param1) }
+    fun StartModeTest(param0: CPointer<*>?, param1: UInt, param2: UInt): Int = checkHresult(abiIDirectDraw7_28(ptr, param0, param1, param2))
+    fun StartModeTest(param0: CValuesRef<*>?, param1: UInt, param2: UInt): Int = memScoped { StartModeTest(param0?.getPointer(this), param1, param2) }
+    fun EvaluateMode(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDraw7_29(ptr, param0, param1))
+    fun EvaluateMode(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { EvaluateMode(param0, param1?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x15e65ec0u, 0x3b9cu, 0x11d2u, 0xb92f00609797ea5buL)
+    }
+}
+
+interface IDirectDraw7Impl {
+    fun Compact(): Int
+    fun CreateClipper(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun CreatePalette(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun CreateSurface(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun DuplicateSurface(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun EnumDisplayModes(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun EnumSurfaces(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?, param3: COpaquePointer?): Int
+    fun FlipToGDISurface(): Int
+    fun GetCaps(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetDisplayMode(param0: COpaquePointer?): Int
+    fun GetFourCCCodes(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetGDISurface(param0: COpaquePointer?): Int
+    fun GetMonitorFrequency(param0: COpaquePointer?): Int
+    fun GetScanLine(param0: COpaquePointer?): Int
+    fun GetVerticalBlankStatus(param0: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?): Int
+    fun RestoreDisplayMode(): Int
+    fun SetCooperativeLevel(param0: COpaquePointer?, param1: UInt): Int
+    fun SetDisplayMode(param0: UInt, param1: UInt, param2: UInt, param3: UInt, param4: UInt): Int
+    fun WaitForVerticalBlank(param0: UInt, param1: COpaquePointer?): Int
+    fun GetAvailableVidMem(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun GetSurfaceFromDC(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun RestoreAllSurfaces(): Int
+    fun TestCooperativeLevel(): Int
+    fun GetDeviceIdentifier(param0: COpaquePointer?, param1: UInt): Int
+    fun StartModeTest(param0: COpaquePointer?, param1: UInt, param2: UInt): Int
+    fun EvaluateMode(param0: UInt, param1: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x15e65ec0u, 0x3b9cu, 0x11d2u, 0xb92f00609797ea5buL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x15e65ec0u, 0x3b9cu, 0x11d2u, 0xb92f00609797ea5buL)), listOf(
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).Compact() } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).CreateClipper(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).CreatePalette(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).CreateSurface(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).DuplicateSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).EnumDisplayModes(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer?, a3: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).EnumSurfaces(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).FlipToGDISurface() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).GetCaps(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).GetDisplayMode(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).GetFourCCCodes(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).GetGDISurface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).GetMonitorFrequency(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).GetScanLine(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).GetVerticalBlankStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).Initialize(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).RestoreDisplayMode() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDraw7Impl).SetCooperativeLevel(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt, a3: UInt, a4: UInt -> implemented(self) { (it as IDirectDraw7Impl).SetDisplayMode(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).WaitForVerticalBlank(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).GetAvailableVidMem(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).GetSurfaceFromDC(a0, a1) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).RestoreAllSurfaces() } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).TestCooperativeLevel() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDraw7Impl).GetDeviceIdentifier(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt, a2: UInt -> implemented(self) { (it as IDirectDraw7Impl).StartModeTest(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDraw7Impl).EvaluateMode(a0, a1) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawClipper_3(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+private fun abiIDirectDrawClipper_4(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawClipper_5(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 5).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawClipper_6(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 6).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawClipper_7(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 7).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawClipper_8(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+open class IDirectDrawClipper(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun GetClipList(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDrawClipper_3(ptr, param0, param1, param2))
+    fun GetClipList(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { GetClipList(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this)) }
+    fun GetHWnd(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawClipper_4(ptr, param0))
+    fun GetHWnd(param0: CValuesRef<*>?): Int = memScoped { GetHWnd(param0?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawClipper_5(ptr, param0, param1))
+    fun Initialize(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { Initialize(param0?.getPointer(this), param1) }
+    fun IsClipListChanged(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawClipper_6(ptr, param0))
+    fun IsClipListChanged(param0: CValuesRef<*>?): Int = memScoped { IsClipListChanged(param0?.getPointer(this)) }
+    fun SetClipList(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawClipper_7(ptr, param0, param1))
+    fun SetClipList(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { SetClipList(param0?.getPointer(this), param1) }
+    fun SetHWnd(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawClipper_8(ptr, param0, param1))
+    fun SetHWnd(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { SetHWnd(param0, param1?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6c14db85u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)
+    }
+}
+
+interface IDirectDrawClipperImpl {
+    fun GetClipList(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun GetHWnd(param0: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?, param1: UInt): Int
+    fun IsClipListChanged(param0: COpaquePointer?): Int
+    fun SetClipList(param0: COpaquePointer?, param1: UInt): Int
+    fun SetHWnd(param0: UInt, param1: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6c14db85u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x6c14db85u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawClipperImpl).GetClipList(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawClipperImpl).GetHWnd(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawClipperImpl).Initialize(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawClipperImpl).IsClipListChanged(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawClipperImpl).SetClipList(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawClipperImpl).SetHWnd(a0, a1) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawColorControl_3(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawColorControl_4(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+open class IDirectDrawColorControl(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun GetColorControls(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawColorControl_3(ptr, param0))
+    fun GetColorControls(param0: CValuesRef<*>?): Int = memScoped { GetColorControls(param0?.getPointer(this)) }
+    fun SetColorControls(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawColorControl_4(ptr, param0))
+    fun SetColorControls(param0: CValuesRef<*>?): Int = memScoped { SetColorControls(param0?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x4b9f0ee0u, 0xd7eu, 0x11d0u, 0x9b0600a0c903a3b8uL)
+    }
+}
+
+interface IDirectDrawColorControlImpl {
+    fun GetColorControls(param0: COpaquePointer?): Int
+    fun SetColorControls(param0: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x4b9f0ee0u, 0xd7eu, 0x11d0u, 0x9b0600a0c903a3b8uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x4b9f0ee0u, 0xd7eu, 0x11d0u, 0x9b0600a0c903a3b8uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawColorControlImpl).GetColorControls(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawColorControlImpl).SetColorControls(a0) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawGammaControl_3(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawGammaControl_4(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+open class IDirectDrawGammaControl(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun GetGammaRamp(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawGammaControl_3(ptr, param0, param1))
+    fun GetGammaRamp(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { GetGammaRamp(param0, param1?.getPointer(this)) }
+    fun SetGammaRamp(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawGammaControl_4(ptr, param0, param1))
+    fun SetGammaRamp(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { SetGammaRamp(param0, param1?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x69c11c3eu, 0xb46bu, 0x11d1u, 0xad7a00c04fc29b4euL)
+    }
+}
+
+interface IDirectDrawGammaControlImpl {
+    fun GetGammaRamp(param0: UInt, param1: COpaquePointer?): Int
+    fun SetGammaRamp(param0: UInt, param1: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x69c11c3eu, 0xb46bu, 0x11d1u, 0xad7a00c04fc29b4euL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x69c11c3eu, 0xb46bu, 0x11d1u, 0xad7a00c04fc29b4euL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawGammaControlImpl).GetGammaRamp(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawGammaControlImpl).SetGammaRamp(a0, a1) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawKernel_3(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawKernel_4(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawKernel_5(self: COpaquePointer?): Int = method(self, 5).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+open class IDirectDrawKernel(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun GetCaps(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawKernel_3(ptr, param0))
+    fun GetCaps(param0: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this)) }
+    fun GetKernelHandle(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawKernel_4(ptr, param0))
+    fun GetKernelHandle(param0: CValuesRef<*>?): Int = memScoped { GetKernelHandle(param0?.getPointer(this)) }
+    fun ReleaseKernelHandle(): Int = checkHresult(abiIDirectDrawKernel_5(ptr))
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x8d56c120u, 0x6a08u, 0x11d0u, 0x9b0600a0c903a3b8uL)
+    }
+}
+
+interface IDirectDrawKernelImpl {
+    fun GetCaps(param0: COpaquePointer?): Int
+    fun GetKernelHandle(param0: COpaquePointer?): Int
+    fun ReleaseKernelHandle(): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x8d56c120u, 0x6a08u, 0x11d0u, 0x9b0600a0c903a3b8uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x8d56c120u, 0x6a08u, 0x11d0u, 0x9b0600a0c903a3b8uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawKernelImpl).GetCaps(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawKernelImpl).GetKernelHandle(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawKernelImpl).ReleaseKernelHandle() } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawPalette_3(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawPalette_4(self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt, a3: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Int, Int, Int, Long) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), a2.toInt(), address(a3))
+
+private fun abiIDirectDrawPalette_5(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt, a2: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), a1.toInt(), address(a2))
+
+private fun abiIDirectDrawPalette_6(self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt, a3: CPointer<*>?): Int = method(self, 6).toCPointer<CFunction<(Long, Int, Int, Int, Long) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), a2.toInt(), address(a3))
+
+open class IDirectDrawPalette(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun GetCaps(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawPalette_3(ptr, param0))
+    fun GetCaps(param0: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this)) }
+    fun GetEntries(param0: UInt, param1: UInt, param2: UInt, param3: CPointer<*>?): Int = checkHresult(abiIDirectDrawPalette_4(ptr, param0, param1, param2, param3))
+    fun GetEntries(param0: UInt, param1: UInt, param2: UInt, param3: CValuesRef<*>?): Int = memScoped { GetEntries(param0, param1, param2, param3?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?, param1: UInt, param2: CPointer<*>?): Int = checkHresult(abiIDirectDrawPalette_5(ptr, param0, param1, param2))
+    fun Initialize(param0: CValuesRef<*>?, param1: UInt, param2: CValuesRef<*>?): Int = memScoped { Initialize(param0?.getPointer(this), param1, param2?.getPointer(this)) }
+    fun SetEntries(param0: UInt, param1: UInt, param2: UInt, param3: CPointer<*>?): Int = checkHresult(abiIDirectDrawPalette_6(ptr, param0, param1, param2, param3))
+    fun SetEntries(param0: UInt, param1: UInt, param2: UInt, param3: CValuesRef<*>?): Int = memScoped { SetEntries(param0, param1, param2, param3?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6c14db84u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)
+    }
+}
+
+interface IDirectDrawPaletteImpl {
+    fun GetCaps(param0: COpaquePointer?): Int
+    fun GetEntries(param0: UInt, param1: UInt, param2: UInt, param3: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?, param1: UInt, param2: COpaquePointer?): Int
+    fun SetEntries(param0: UInt, param1: UInt, param2: UInt, param3: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6c14db84u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x6c14db84u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawPaletteImpl).GetCaps(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt, a3: COpaquePointer? -> implemented(self) { (it as IDirectDrawPaletteImpl).GetEntries(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawPaletteImpl).Initialize(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt, a3: COpaquePointer? -> implemented(self) { (it as IDirectDrawPaletteImpl).SetEntries(a0, a1, a2, a3) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawSurface_3(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_4(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_5(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt, a4: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawSurface_6(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt, a2: UInt): Int = method(self, 6).toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(self), address(a0), a1.toInt(), a2.toInt())
+
+private fun abiIDirectDrawSurface_7(self: COpaquePointer?, a0: UInt, a1: UInt, a2: CPointer<*>?, a3: CPointer<*>?, a4: UInt): Int = method(self, 7).toCPointer<CFunction<(Long, Int, Int, Long, Long, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), address(a2), address(a3), a4.toInt())
+
+private fun abiIDirectDrawSurface_8(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface_9(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface_10(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 10).toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2))
+
+private fun abiIDirectDrawSurface_11(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 11).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawSurface_12(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 12).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface_13(self: COpaquePointer?, a0: UInt): Int = method(self, 13).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface_14(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 14).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_15(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 15).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_16(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 16).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface_17(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 17).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_18(self: COpaquePointer?, a0: UInt): Int = method(self, 18).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface_19(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 19).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface_20(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 20).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_21(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 21).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_22(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 22).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_23(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 23).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface_24(self: COpaquePointer?): Int = method(self, 24).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface_25(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: UInt, a3: CPointer<*>?): Int = method(self, 25).toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), a2.toInt(), address(a3))
+
+private fun abiIDirectDrawSurface_26(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 26).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_27(self: COpaquePointer?): Int = method(self, 27).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface_28(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 28).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_29(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 29).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface_30(self: COpaquePointer?, a0: Int, a1: Int): Int = method(self, 30).toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(self), a0, a1)
+
+private fun abiIDirectDrawSurface_31(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 31).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_32(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 32).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface_33(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt, a4: CPointer<*>?): Int = method(self, 33).toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawSurface_34(self: COpaquePointer?, a0: UInt): Int = method(self, 34).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface_35(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 35).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+open class IDirectDrawSurface(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun AddAttachedSurface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_3(ptr, param0))
+    fun AddAttachedSurface(param0: CValuesRef<*>?): Int = memScoped { AddAttachedSurface(param0?.getPointer(this)) }
+    fun AddOverlayDirtyRect(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_4(ptr, param0))
+    fun AddOverlayDirtyRect(param0: CValuesRef<*>?): Int = memScoped { AddOverlayDirtyRect(param0?.getPointer(this)) }
+    fun Blt(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_5(ptr, param0, param1, param2, param3, param4))
+    fun Blt(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { Blt(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this), param3, param4?.getPointer(this)) }
+    fun BltBatch(param0: CPointer<*>?, param1: UInt, param2: UInt): Int = checkHresult(abiIDirectDrawSurface_6(ptr, param0, param1, param2))
+    fun BltBatch(param0: CValuesRef<*>?, param1: UInt, param2: UInt): Int = memScoped { BltBatch(param0?.getPointer(this), param1, param2) }
+    fun BltFast(param0: UInt, param1: UInt, param2: CPointer<*>?, param3: CPointer<*>?, param4: UInt): Int = checkHresult(abiIDirectDrawSurface_7(ptr, param0, param1, param2, param3, param4))
+    fun BltFast(param0: UInt, param1: UInt, param2: CValuesRef<*>?, param3: CValuesRef<*>?, param4: UInt): Int = memScoped { BltFast(param0, param1, param2?.getPointer(this), param3?.getPointer(this), param4) }
+    fun DeleteAttachedSurface(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_8(ptr, param0, param1))
+    fun DeleteAttachedSurface(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { DeleteAttachedSurface(param0, param1?.getPointer(this)) }
+    fun EnumAttachedSurfaces(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_9(ptr, param0, param1))
+    fun EnumAttachedSurfaces(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { EnumAttachedSurfaces(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun EnumOverlayZOrders(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_10(ptr, param0, param1, param2))
+    fun EnumOverlayZOrders(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { EnumOverlayZOrders(param0, param1?.getPointer(this), param2?.getPointer(this)) }
+    fun Flip(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawSurface_11(ptr, param0, param1))
+    fun Flip(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { Flip(param0?.getPointer(this), param1) }
+    fun GetAttachedSurface(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_12(ptr, param0, param1))
+    fun GetAttachedSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetAttachedSurface(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetBltStatus(param0: UInt): Int = checkHresult(abiIDirectDrawSurface_13(ptr, param0))
+    fun GetCaps(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_14(ptr, param0))
+    fun GetCaps(param0: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this)) }
+    fun GetClipper(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_15(ptr, param0))
+    fun GetClipper(param0: CValuesRef<*>?): Int = memScoped { GetClipper(param0?.getPointer(this)) }
+    fun GetColorKey(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_16(ptr, param0, param1))
+    fun GetColorKey(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { GetColorKey(param0, param1?.getPointer(this)) }
+    fun GetDC(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_17(ptr, param0))
+    fun GetDC(param0: CValuesRef<*>?): Int = memScoped { GetDC(param0?.getPointer(this)) }
+    fun GetFlipStatus(param0: UInt): Int = checkHresult(abiIDirectDrawSurface_18(ptr, param0))
+    fun GetOverlayPosition(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_19(ptr, param0, param1))
+    fun GetOverlayPosition(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetOverlayPosition(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetPalette(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_20(ptr, param0))
+    fun GetPalette(param0: CValuesRef<*>?): Int = memScoped { GetPalette(param0?.getPointer(this)) }
+    fun GetPixelFormat(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_21(ptr, param0))
+    fun GetPixelFormat(param0: CValuesRef<*>?): Int = memScoped { GetPixelFormat(param0?.getPointer(this)) }
+    fun GetSurfaceDesc(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_22(ptr, param0))
+    fun GetSurfaceDesc(param0: CValuesRef<*>?): Int = memScoped { GetSurfaceDesc(param0?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_23(ptr, param0, param1))
+    fun Initialize(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { Initialize(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun IsLost(): Int = checkHresult(abiIDirectDrawSurface_24(ptr))
+    fun Lock(param0: CPointer<*>?, param1: CPointer<*>?, param2: UInt, param3: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_25(ptr, param0, param1, param2, param3))
+    fun Lock(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: UInt, param3: CValuesRef<*>?): Int = memScoped { Lock(param0?.getPointer(this), param1?.getPointer(this), param2, param3?.getPointer(this)) }
+    fun ReleaseDC(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_26(ptr, param0))
+    fun ReleaseDC(param0: CValuesRef<*>?): Int = memScoped { ReleaseDC(param0?.getPointer(this)) }
+    fun Restore(): Int = checkHresult(abiIDirectDrawSurface_27(ptr))
+    fun SetClipper(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_28(ptr, param0))
+    fun SetClipper(param0: CValuesRef<*>?): Int = memScoped { SetClipper(param0?.getPointer(this)) }
+    fun SetColorKey(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_29(ptr, param0, param1))
+    fun SetColorKey(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { SetColorKey(param0, param1?.getPointer(this)) }
+    fun SetOverlayPosition(param0: Int, param1: Int): Int = checkHresult(abiIDirectDrawSurface_30(ptr, param0, param1))
+    fun SetPalette(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_31(ptr, param0))
+    fun SetPalette(param0: CValuesRef<*>?): Int = memScoped { SetPalette(param0?.getPointer(this)) }
+    fun Unlock(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_32(ptr, param0))
+    fun Unlock(param0: CValuesRef<*>?): Int = memScoped { Unlock(param0?.getPointer(this)) }
+    fun UpdateOverlay(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_33(ptr, param0, param1, param2, param3, param4))
+    fun UpdateOverlay(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { UpdateOverlay(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this), param3, param4?.getPointer(this)) }
+    fun UpdateOverlayDisplay(param0: UInt): Int = checkHresult(abiIDirectDrawSurface_34(ptr, param0))
+    fun UpdateOverlayZOrder(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface_35(ptr, param0, param1))
+    fun UpdateOverlayZOrder(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { UpdateOverlayZOrder(param0, param1?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6c14db81u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)
+    }
+}
+
+interface IDirectDrawSurfaceImpl {
+    fun AddAttachedSurface(param0: COpaquePointer?): Int
+    fun AddOverlayDirtyRect(param0: COpaquePointer?): Int
+    fun Blt(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?, param3: UInt, param4: COpaquePointer?): Int
+    fun BltBatch(param0: COpaquePointer?, param1: UInt, param2: UInt): Int
+    fun BltFast(param0: UInt, param1: UInt, param2: COpaquePointer?, param3: COpaquePointer?, param4: UInt): Int
+    fun DeleteAttachedSurface(param0: UInt, param1: COpaquePointer?): Int
+    fun EnumAttachedSurfaces(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun EnumOverlayZOrders(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun Flip(param0: COpaquePointer?, param1: UInt): Int
+    fun GetAttachedSurface(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetBltStatus(param0: UInt): Int
+    fun GetCaps(param0: COpaquePointer?): Int
+    fun GetClipper(param0: COpaquePointer?): Int
+    fun GetColorKey(param0: UInt, param1: COpaquePointer?): Int
+    fun GetDC(param0: COpaquePointer?): Int
+    fun GetFlipStatus(param0: UInt): Int
+    fun GetOverlayPosition(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetPalette(param0: COpaquePointer?): Int
+    fun GetPixelFormat(param0: COpaquePointer?): Int
+    fun GetSurfaceDesc(param0: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun IsLost(): Int
+    fun Lock(param0: COpaquePointer?, param1: COpaquePointer?, param2: UInt, param3: COpaquePointer?): Int
+    fun ReleaseDC(param0: COpaquePointer?): Int
+    fun Restore(): Int
+    fun SetClipper(param0: COpaquePointer?): Int
+    fun SetColorKey(param0: UInt, param1: COpaquePointer?): Int
+    fun SetOverlayPosition(param0: Int, param1: Int): Int
+    fun SetPalette(param0: COpaquePointer?): Int
+    fun Unlock(param0: COpaquePointer?): Int
+    fun UpdateOverlay(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?, param3: UInt, param4: COpaquePointer?): Int
+    fun UpdateOverlayDisplay(param0: UInt): Int
+    fun UpdateOverlayZOrder(param0: UInt, param1: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6c14db81u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x6c14db81u, 0xa733u, 0x11ceu, 0xa5210020af0be560uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).AddAttachedSurface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).AddOverlayDirtyRect(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).Blt(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt, a2: UInt -> implemented(self) { (it as IDirectDrawSurfaceImpl).BltBatch(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: COpaquePointer?, a3: COpaquePointer?, a4: UInt -> implemented(self) { (it as IDirectDrawSurfaceImpl).BltFast(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).DeleteAttachedSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).EnumAttachedSurfaces(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).EnumOverlayZOrders(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawSurfaceImpl).Flip(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetAttachedSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetBltStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetCaps(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetClipper(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetColorKey(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetDC(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetFlipStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetOverlayPosition(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetPalette(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetPixelFormat(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).GetSurfaceDesc(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).Initialize(a0, a1) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).IsLost() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: UInt, a3: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).Lock(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).ReleaseDC(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).Restore() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).SetClipper(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).SetColorKey(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: Int, a1: Int -> implemented(self) { (it as IDirectDrawSurfaceImpl).SetOverlayPosition(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).SetPalette(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).Unlock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).UpdateOverlay(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurfaceImpl).UpdateOverlayDisplay(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceImpl).UpdateOverlayZOrder(a0, a1) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawSurface2_3(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_4(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_5(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt, a4: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawSurface2_6(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt, a2: UInt): Int = method(self, 6).toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(self), address(a0), a1.toInt(), a2.toInt())
+
+private fun abiIDirectDrawSurface2_7(self: COpaquePointer?, a0: UInt, a1: UInt, a2: CPointer<*>?, a3: CPointer<*>?, a4: UInt): Int = method(self, 7).toCPointer<CFunction<(Long, Int, Int, Long, Long, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), address(a2), address(a3), a4.toInt())
+
+private fun abiIDirectDrawSurface2_8(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface2_9(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface2_10(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 10).toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2))
+
+private fun abiIDirectDrawSurface2_11(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 11).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawSurface2_12(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 12).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface2_13(self: COpaquePointer?, a0: UInt): Int = method(self, 13).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface2_14(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 14).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_15(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 15).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_16(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 16).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface2_17(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 17).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_18(self: COpaquePointer?, a0: UInt): Int = method(self, 18).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface2_19(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 19).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface2_20(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 20).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_21(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 21).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_22(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 22).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_23(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 23).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface2_24(self: COpaquePointer?): Int = method(self, 24).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface2_25(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: UInt, a3: CPointer<*>?): Int = method(self, 25).toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), a2.toInt(), address(a3))
+
+private fun abiIDirectDrawSurface2_26(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 26).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_27(self: COpaquePointer?): Int = method(self, 27).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface2_28(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 28).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_29(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 29).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface2_30(self: COpaquePointer?, a0: Int, a1: Int): Int = method(self, 30).toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(self), a0, a1)
+
+private fun abiIDirectDrawSurface2_31(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 31).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_32(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 32).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_33(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt, a4: CPointer<*>?): Int = method(self, 33).toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawSurface2_34(self: COpaquePointer?, a0: UInt): Int = method(self, 34).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface2_35(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 35).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface2_36(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 36).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface2_37(self: COpaquePointer?, a0: UInt): Int = method(self, 37).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface2_38(self: COpaquePointer?, a0: UInt): Int = method(self, 38).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+open class IDirectDrawSurface2(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun AddAttachedSurface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_3(ptr, param0))
+    fun AddAttachedSurface(param0: CValuesRef<*>?): Int = memScoped { AddAttachedSurface(param0?.getPointer(this)) }
+    fun AddOverlayDirtyRect(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_4(ptr, param0))
+    fun AddOverlayDirtyRect(param0: CValuesRef<*>?): Int = memScoped { AddOverlayDirtyRect(param0?.getPointer(this)) }
+    fun Blt(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_5(ptr, param0, param1, param2, param3, param4))
+    fun Blt(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { Blt(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this), param3, param4?.getPointer(this)) }
+    fun BltBatch(param0: CPointer<*>?, param1: UInt, param2: UInt): Int = checkHresult(abiIDirectDrawSurface2_6(ptr, param0, param1, param2))
+    fun BltBatch(param0: CValuesRef<*>?, param1: UInt, param2: UInt): Int = memScoped { BltBatch(param0?.getPointer(this), param1, param2) }
+    fun BltFast(param0: UInt, param1: UInt, param2: CPointer<*>?, param3: CPointer<*>?, param4: UInt): Int = checkHresult(abiIDirectDrawSurface2_7(ptr, param0, param1, param2, param3, param4))
+    fun BltFast(param0: UInt, param1: UInt, param2: CValuesRef<*>?, param3: CValuesRef<*>?, param4: UInt): Int = memScoped { BltFast(param0, param1, param2?.getPointer(this), param3?.getPointer(this), param4) }
+    fun DeleteAttachedSurface(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_8(ptr, param0, param1))
+    fun DeleteAttachedSurface(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { DeleteAttachedSurface(param0, param1?.getPointer(this)) }
+    fun EnumAttachedSurfaces(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_9(ptr, param0, param1))
+    fun EnumAttachedSurfaces(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { EnumAttachedSurfaces(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun EnumOverlayZOrders(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_10(ptr, param0, param1, param2))
+    fun EnumOverlayZOrders(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { EnumOverlayZOrders(param0, param1?.getPointer(this), param2?.getPointer(this)) }
+    fun Flip(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawSurface2_11(ptr, param0, param1))
+    fun Flip(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { Flip(param0?.getPointer(this), param1) }
+    fun GetAttachedSurface(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_12(ptr, param0, param1))
+    fun GetAttachedSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetAttachedSurface(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetBltStatus(param0: UInt): Int = checkHresult(abiIDirectDrawSurface2_13(ptr, param0))
+    fun GetCaps(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_14(ptr, param0))
+    fun GetCaps(param0: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this)) }
+    fun GetClipper(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_15(ptr, param0))
+    fun GetClipper(param0: CValuesRef<*>?): Int = memScoped { GetClipper(param0?.getPointer(this)) }
+    fun GetColorKey(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_16(ptr, param0, param1))
+    fun GetColorKey(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { GetColorKey(param0, param1?.getPointer(this)) }
+    fun GetDC(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_17(ptr, param0))
+    fun GetDC(param0: CValuesRef<*>?): Int = memScoped { GetDC(param0?.getPointer(this)) }
+    fun GetFlipStatus(param0: UInt): Int = checkHresult(abiIDirectDrawSurface2_18(ptr, param0))
+    fun GetOverlayPosition(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_19(ptr, param0, param1))
+    fun GetOverlayPosition(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetOverlayPosition(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetPalette(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_20(ptr, param0))
+    fun GetPalette(param0: CValuesRef<*>?): Int = memScoped { GetPalette(param0?.getPointer(this)) }
+    fun GetPixelFormat(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_21(ptr, param0))
+    fun GetPixelFormat(param0: CValuesRef<*>?): Int = memScoped { GetPixelFormat(param0?.getPointer(this)) }
+    fun GetSurfaceDesc(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_22(ptr, param0))
+    fun GetSurfaceDesc(param0: CValuesRef<*>?): Int = memScoped { GetSurfaceDesc(param0?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_23(ptr, param0, param1))
+    fun Initialize(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { Initialize(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun IsLost(): Int = checkHresult(abiIDirectDrawSurface2_24(ptr))
+    fun Lock(param0: CPointer<*>?, param1: CPointer<*>?, param2: UInt, param3: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_25(ptr, param0, param1, param2, param3))
+    fun Lock(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: UInt, param3: CValuesRef<*>?): Int = memScoped { Lock(param0?.getPointer(this), param1?.getPointer(this), param2, param3?.getPointer(this)) }
+    fun ReleaseDC(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_26(ptr, param0))
+    fun ReleaseDC(param0: CValuesRef<*>?): Int = memScoped { ReleaseDC(param0?.getPointer(this)) }
+    fun Restore(): Int = checkHresult(abiIDirectDrawSurface2_27(ptr))
+    fun SetClipper(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_28(ptr, param0))
+    fun SetClipper(param0: CValuesRef<*>?): Int = memScoped { SetClipper(param0?.getPointer(this)) }
+    fun SetColorKey(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_29(ptr, param0, param1))
+    fun SetColorKey(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { SetColorKey(param0, param1?.getPointer(this)) }
+    fun SetOverlayPosition(param0: Int, param1: Int): Int = checkHresult(abiIDirectDrawSurface2_30(ptr, param0, param1))
+    fun SetPalette(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_31(ptr, param0))
+    fun SetPalette(param0: CValuesRef<*>?): Int = memScoped { SetPalette(param0?.getPointer(this)) }
+    fun Unlock(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_32(ptr, param0))
+    fun Unlock(param0: CValuesRef<*>?): Int = memScoped { Unlock(param0?.getPointer(this)) }
+    fun UpdateOverlay(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_33(ptr, param0, param1, param2, param3, param4))
+    fun UpdateOverlay(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { UpdateOverlay(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this), param3, param4?.getPointer(this)) }
+    fun UpdateOverlayDisplay(param0: UInt): Int = checkHresult(abiIDirectDrawSurface2_34(ptr, param0))
+    fun UpdateOverlayZOrder(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_35(ptr, param0, param1))
+    fun UpdateOverlayZOrder(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { UpdateOverlayZOrder(param0, param1?.getPointer(this)) }
+    fun GetDDInterface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface2_36(ptr, param0))
+    fun GetDDInterface(param0: CValuesRef<*>?): Int = memScoped { GetDDInterface(param0?.getPointer(this)) }
+    fun PageLock(param0: UInt): Int = checkHresult(abiIDirectDrawSurface2_37(ptr, param0))
+    fun PageUnlock(param0: UInt): Int = checkHresult(abiIDirectDrawSurface2_38(ptr, param0))
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x57805885u, 0x6eecu, 0x11cfu, 0x9441a82303c10e27uL)
+    }
+}
+
+interface IDirectDrawSurface2Impl {
+    fun AddAttachedSurface(param0: COpaquePointer?): Int
+    fun AddOverlayDirtyRect(param0: COpaquePointer?): Int
+    fun Blt(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?, param3: UInt, param4: COpaquePointer?): Int
+    fun BltBatch(param0: COpaquePointer?, param1: UInt, param2: UInt): Int
+    fun BltFast(param0: UInt, param1: UInt, param2: COpaquePointer?, param3: COpaquePointer?, param4: UInt): Int
+    fun DeleteAttachedSurface(param0: UInt, param1: COpaquePointer?): Int
+    fun EnumAttachedSurfaces(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun EnumOverlayZOrders(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun Flip(param0: COpaquePointer?, param1: UInt): Int
+    fun GetAttachedSurface(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetBltStatus(param0: UInt): Int
+    fun GetCaps(param0: COpaquePointer?): Int
+    fun GetClipper(param0: COpaquePointer?): Int
+    fun GetColorKey(param0: UInt, param1: COpaquePointer?): Int
+    fun GetDC(param0: COpaquePointer?): Int
+    fun GetFlipStatus(param0: UInt): Int
+    fun GetOverlayPosition(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetPalette(param0: COpaquePointer?): Int
+    fun GetPixelFormat(param0: COpaquePointer?): Int
+    fun GetSurfaceDesc(param0: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun IsLost(): Int
+    fun Lock(param0: COpaquePointer?, param1: COpaquePointer?, param2: UInt, param3: COpaquePointer?): Int
+    fun ReleaseDC(param0: COpaquePointer?): Int
+    fun Restore(): Int
+    fun SetClipper(param0: COpaquePointer?): Int
+    fun SetColorKey(param0: UInt, param1: COpaquePointer?): Int
+    fun SetOverlayPosition(param0: Int, param1: Int): Int
+    fun SetPalette(param0: COpaquePointer?): Int
+    fun Unlock(param0: COpaquePointer?): Int
+    fun UpdateOverlay(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?, param3: UInt, param4: COpaquePointer?): Int
+    fun UpdateOverlayDisplay(param0: UInt): Int
+    fun UpdateOverlayZOrder(param0: UInt, param1: COpaquePointer?): Int
+    fun GetDDInterface(param0: COpaquePointer?): Int
+    fun PageLock(param0: UInt): Int
+    fun PageUnlock(param0: UInt): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x57805885u, 0x6eecu, 0x11cfu, 0x9441a82303c10e27uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x57805885u, 0x6eecu, 0x11cfu, 0x9441a82303c10e27uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).AddAttachedSurface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).AddOverlayDirtyRect(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).Blt(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt, a2: UInt -> implemented(self) { (it as IDirectDrawSurface2Impl).BltBatch(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: COpaquePointer?, a3: COpaquePointer?, a4: UInt -> implemented(self) { (it as IDirectDrawSurface2Impl).BltFast(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).DeleteAttachedSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).EnumAttachedSurfaces(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).EnumOverlayZOrders(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawSurface2Impl).Flip(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).GetAttachedSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface2Impl).GetBltStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).GetCaps(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).GetClipper(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).GetColorKey(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).GetDC(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface2Impl).GetFlipStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).GetOverlayPosition(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).GetPalette(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).GetPixelFormat(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).GetSurfaceDesc(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).Initialize(a0, a1) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).IsLost() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: UInt, a3: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).Lock(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).ReleaseDC(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).Restore() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).SetClipper(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).SetColorKey(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: Int, a1: Int -> implemented(self) { (it as IDirectDrawSurface2Impl).SetOverlayPosition(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).SetPalette(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).Unlock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).UpdateOverlay(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface2Impl).UpdateOverlayDisplay(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).UpdateOverlayZOrder(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface2Impl).GetDDInterface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface2Impl).PageLock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface2Impl).PageUnlock(a0) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawSurface3_3(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_4(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_5(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt, a4: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawSurface3_6(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt, a2: UInt): Int = method(self, 6).toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(self), address(a0), a1.toInt(), a2.toInt())
+
+private fun abiIDirectDrawSurface3_7(self: COpaquePointer?, a0: UInt, a1: UInt, a2: CPointer<*>?, a3: CPointer<*>?, a4: UInt): Int = method(self, 7).toCPointer<CFunction<(Long, Int, Int, Long, Long, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), address(a2), address(a3), a4.toInt())
+
+private fun abiIDirectDrawSurface3_8(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface3_9(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface3_10(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 10).toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2))
+
+private fun abiIDirectDrawSurface3_11(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 11).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawSurface3_12(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 12).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface3_13(self: COpaquePointer?, a0: UInt): Int = method(self, 13).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface3_14(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 14).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_15(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 15).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_16(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 16).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface3_17(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 17).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_18(self: COpaquePointer?, a0: UInt): Int = method(self, 18).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface3_19(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 19).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface3_20(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 20).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_21(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 21).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_22(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 22).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_23(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 23).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface3_24(self: COpaquePointer?): Int = method(self, 24).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface3_25(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: UInt, a3: CPointer<*>?): Int = method(self, 25).toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), a2.toInt(), address(a3))
+
+private fun abiIDirectDrawSurface3_26(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 26).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_27(self: COpaquePointer?): Int = method(self, 27).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface3_28(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 28).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_29(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 29).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface3_30(self: COpaquePointer?, a0: Int, a1: Int): Int = method(self, 30).toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(self), a0, a1)
+
+private fun abiIDirectDrawSurface3_31(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 31).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_32(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 32).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_33(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt, a4: CPointer<*>?): Int = method(self, 33).toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawSurface3_34(self: COpaquePointer?, a0: UInt): Int = method(self, 34).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface3_35(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 35).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface3_36(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 36).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface3_37(self: COpaquePointer?, a0: UInt): Int = method(self, 37).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface3_38(self: COpaquePointer?, a0: UInt): Int = method(self, 38).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface3_39(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 39).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+open class IDirectDrawSurface3(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun AddAttachedSurface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_3(ptr, param0))
+    fun AddAttachedSurface(param0: CValuesRef<*>?): Int = memScoped { AddAttachedSurface(param0?.getPointer(this)) }
+    fun AddOverlayDirtyRect(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_4(ptr, param0))
+    fun AddOverlayDirtyRect(param0: CValuesRef<*>?): Int = memScoped { AddOverlayDirtyRect(param0?.getPointer(this)) }
+    fun Blt(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_5(ptr, param0, param1, param2, param3, param4))
+    fun Blt(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { Blt(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this), param3, param4?.getPointer(this)) }
+    fun BltBatch(param0: CPointer<*>?, param1: UInt, param2: UInt): Int = checkHresult(abiIDirectDrawSurface3_6(ptr, param0, param1, param2))
+    fun BltBatch(param0: CValuesRef<*>?, param1: UInt, param2: UInt): Int = memScoped { BltBatch(param0?.getPointer(this), param1, param2) }
+    fun BltFast(param0: UInt, param1: UInt, param2: CPointer<*>?, param3: CPointer<*>?, param4: UInt): Int = checkHresult(abiIDirectDrawSurface3_7(ptr, param0, param1, param2, param3, param4))
+    fun BltFast(param0: UInt, param1: UInt, param2: CValuesRef<*>?, param3: CValuesRef<*>?, param4: UInt): Int = memScoped { BltFast(param0, param1, param2?.getPointer(this), param3?.getPointer(this), param4) }
+    fun DeleteAttachedSurface(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_8(ptr, param0, param1))
+    fun DeleteAttachedSurface(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { DeleteAttachedSurface(param0, param1?.getPointer(this)) }
+    fun EnumAttachedSurfaces(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_9(ptr, param0, param1))
+    fun EnumAttachedSurfaces(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { EnumAttachedSurfaces(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun EnumOverlayZOrders(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_10(ptr, param0, param1, param2))
+    fun EnumOverlayZOrders(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { EnumOverlayZOrders(param0, param1?.getPointer(this), param2?.getPointer(this)) }
+    fun Flip(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawSurface3_11(ptr, param0, param1))
+    fun Flip(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { Flip(param0?.getPointer(this), param1) }
+    fun GetAttachedSurface(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_12(ptr, param0, param1))
+    fun GetAttachedSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetAttachedSurface(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetBltStatus(param0: UInt): Int = checkHresult(abiIDirectDrawSurface3_13(ptr, param0))
+    fun GetCaps(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_14(ptr, param0))
+    fun GetCaps(param0: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this)) }
+    fun GetClipper(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_15(ptr, param0))
+    fun GetClipper(param0: CValuesRef<*>?): Int = memScoped { GetClipper(param0?.getPointer(this)) }
+    fun GetColorKey(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_16(ptr, param0, param1))
+    fun GetColorKey(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { GetColorKey(param0, param1?.getPointer(this)) }
+    fun GetDC(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_17(ptr, param0))
+    fun GetDC(param0: CValuesRef<*>?): Int = memScoped { GetDC(param0?.getPointer(this)) }
+    fun GetFlipStatus(param0: UInt): Int = checkHresult(abiIDirectDrawSurface3_18(ptr, param0))
+    fun GetOverlayPosition(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_19(ptr, param0, param1))
+    fun GetOverlayPosition(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetOverlayPosition(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetPalette(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_20(ptr, param0))
+    fun GetPalette(param0: CValuesRef<*>?): Int = memScoped { GetPalette(param0?.getPointer(this)) }
+    fun GetPixelFormat(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_21(ptr, param0))
+    fun GetPixelFormat(param0: CValuesRef<*>?): Int = memScoped { GetPixelFormat(param0?.getPointer(this)) }
+    fun GetSurfaceDesc(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_22(ptr, param0))
+    fun GetSurfaceDesc(param0: CValuesRef<*>?): Int = memScoped { GetSurfaceDesc(param0?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_23(ptr, param0, param1))
+    fun Initialize(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { Initialize(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun IsLost(): Int = checkHresult(abiIDirectDrawSurface3_24(ptr))
+    fun Lock(param0: CPointer<*>?, param1: CPointer<*>?, param2: UInt, param3: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_25(ptr, param0, param1, param2, param3))
+    fun Lock(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: UInt, param3: CValuesRef<*>?): Int = memScoped { Lock(param0?.getPointer(this), param1?.getPointer(this), param2, param3?.getPointer(this)) }
+    fun ReleaseDC(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_26(ptr, param0))
+    fun ReleaseDC(param0: CValuesRef<*>?): Int = memScoped { ReleaseDC(param0?.getPointer(this)) }
+    fun Restore(): Int = checkHresult(abiIDirectDrawSurface3_27(ptr))
+    fun SetClipper(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_28(ptr, param0))
+    fun SetClipper(param0: CValuesRef<*>?): Int = memScoped { SetClipper(param0?.getPointer(this)) }
+    fun SetColorKey(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_29(ptr, param0, param1))
+    fun SetColorKey(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { SetColorKey(param0, param1?.getPointer(this)) }
+    fun SetOverlayPosition(param0: Int, param1: Int): Int = checkHresult(abiIDirectDrawSurface3_30(ptr, param0, param1))
+    fun SetPalette(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_31(ptr, param0))
+    fun SetPalette(param0: CValuesRef<*>?): Int = memScoped { SetPalette(param0?.getPointer(this)) }
+    fun Unlock(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_32(ptr, param0))
+    fun Unlock(param0: CValuesRef<*>?): Int = memScoped { Unlock(param0?.getPointer(this)) }
+    fun UpdateOverlay(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_33(ptr, param0, param1, param2, param3, param4))
+    fun UpdateOverlay(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { UpdateOverlay(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this), param3, param4?.getPointer(this)) }
+    fun UpdateOverlayDisplay(param0: UInt): Int = checkHresult(abiIDirectDrawSurface3_34(ptr, param0))
+    fun UpdateOverlayZOrder(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_35(ptr, param0, param1))
+    fun UpdateOverlayZOrder(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { UpdateOverlayZOrder(param0, param1?.getPointer(this)) }
+    fun GetDDInterface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface3_36(ptr, param0))
+    fun GetDDInterface(param0: CValuesRef<*>?): Int = memScoped { GetDDInterface(param0?.getPointer(this)) }
+    fun PageLock(param0: UInt): Int = checkHresult(abiIDirectDrawSurface3_37(ptr, param0))
+    fun PageUnlock(param0: UInt): Int = checkHresult(abiIDirectDrawSurface3_38(ptr, param0))
+    fun SetSurfaceDesc(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawSurface3_39(ptr, param0, param1))
+    fun SetSurfaceDesc(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { SetSurfaceDesc(param0?.getPointer(this), param1) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xda044e00u, 0x69b2u, 0x11d0u, 0xa1d500aa00b8dfbbuL)
+    }
+}
+
+interface IDirectDrawSurface3Impl {
+    fun AddAttachedSurface(param0: COpaquePointer?): Int
+    fun AddOverlayDirtyRect(param0: COpaquePointer?): Int
+    fun Blt(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?, param3: UInt, param4: COpaquePointer?): Int
+    fun BltBatch(param0: COpaquePointer?, param1: UInt, param2: UInt): Int
+    fun BltFast(param0: UInt, param1: UInt, param2: COpaquePointer?, param3: COpaquePointer?, param4: UInt): Int
+    fun DeleteAttachedSurface(param0: UInt, param1: COpaquePointer?): Int
+    fun EnumAttachedSurfaces(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun EnumOverlayZOrders(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun Flip(param0: COpaquePointer?, param1: UInt): Int
+    fun GetAttachedSurface(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetBltStatus(param0: UInt): Int
+    fun GetCaps(param0: COpaquePointer?): Int
+    fun GetClipper(param0: COpaquePointer?): Int
+    fun GetColorKey(param0: UInt, param1: COpaquePointer?): Int
+    fun GetDC(param0: COpaquePointer?): Int
+    fun GetFlipStatus(param0: UInt): Int
+    fun GetOverlayPosition(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetPalette(param0: COpaquePointer?): Int
+    fun GetPixelFormat(param0: COpaquePointer?): Int
+    fun GetSurfaceDesc(param0: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun IsLost(): Int
+    fun Lock(param0: COpaquePointer?, param1: COpaquePointer?, param2: UInt, param3: COpaquePointer?): Int
+    fun ReleaseDC(param0: COpaquePointer?): Int
+    fun Restore(): Int
+    fun SetClipper(param0: COpaquePointer?): Int
+    fun SetColorKey(param0: UInt, param1: COpaquePointer?): Int
+    fun SetOverlayPosition(param0: Int, param1: Int): Int
+    fun SetPalette(param0: COpaquePointer?): Int
+    fun Unlock(param0: COpaquePointer?): Int
+    fun UpdateOverlay(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?, param3: UInt, param4: COpaquePointer?): Int
+    fun UpdateOverlayDisplay(param0: UInt): Int
+    fun UpdateOverlayZOrder(param0: UInt, param1: COpaquePointer?): Int
+    fun GetDDInterface(param0: COpaquePointer?): Int
+    fun PageLock(param0: UInt): Int
+    fun PageUnlock(param0: UInt): Int
+    fun SetSurfaceDesc(param0: COpaquePointer?, param1: UInt): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xda044e00u, 0x69b2u, 0x11d0u, 0xa1d500aa00b8dfbbuL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0xda044e00u, 0x69b2u, 0x11d0u, 0xa1d500aa00b8dfbbuL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).AddAttachedSurface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).AddOverlayDirtyRect(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).Blt(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt, a2: UInt -> implemented(self) { (it as IDirectDrawSurface3Impl).BltBatch(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: COpaquePointer?, a3: COpaquePointer?, a4: UInt -> implemented(self) { (it as IDirectDrawSurface3Impl).BltFast(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).DeleteAttachedSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).EnumAttachedSurfaces(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).EnumOverlayZOrders(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawSurface3Impl).Flip(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).GetAttachedSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface3Impl).GetBltStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).GetCaps(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).GetClipper(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).GetColorKey(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).GetDC(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface3Impl).GetFlipStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).GetOverlayPosition(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).GetPalette(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).GetPixelFormat(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).GetSurfaceDesc(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).Initialize(a0, a1) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).IsLost() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: UInt, a3: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).Lock(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).ReleaseDC(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).Restore() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).SetClipper(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).SetColorKey(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: Int, a1: Int -> implemented(self) { (it as IDirectDrawSurface3Impl).SetOverlayPosition(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).SetPalette(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).Unlock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).UpdateOverlay(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface3Impl).UpdateOverlayDisplay(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).UpdateOverlayZOrder(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface3Impl).GetDDInterface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface3Impl).PageLock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface3Impl).PageUnlock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawSurface3Impl).SetSurfaceDesc(a0, a1) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawSurface4_3(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_4(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_5(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt, a4: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawSurface4_6(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt, a2: UInt): Int = method(self, 6).toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(self), address(a0), a1.toInt(), a2.toInt())
+
+private fun abiIDirectDrawSurface4_7(self: COpaquePointer?, a0: UInt, a1: UInt, a2: CPointer<*>?, a3: CPointer<*>?, a4: UInt): Int = method(self, 7).toCPointer<CFunction<(Long, Int, Int, Long, Long, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), address(a2), address(a3), a4.toInt())
+
+private fun abiIDirectDrawSurface4_8(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface4_9(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface4_10(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 10).toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2))
+
+private fun abiIDirectDrawSurface4_11(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 11).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawSurface4_12(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 12).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface4_13(self: COpaquePointer?, a0: UInt): Int = method(self, 13).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface4_14(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 14).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_15(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 15).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_16(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 16).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface4_17(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 17).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_18(self: COpaquePointer?, a0: UInt): Int = method(self, 18).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface4_19(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 19).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface4_20(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 20).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_21(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 21).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_22(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 22).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_23(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 23).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface4_24(self: COpaquePointer?): Int = method(self, 24).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface4_25(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: UInt, a3: CPointer<*>?): Int = method(self, 25).toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), a2.toInt(), address(a3))
+
+private fun abiIDirectDrawSurface4_26(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 26).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_27(self: COpaquePointer?): Int = method(self, 27).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface4_28(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 28).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_29(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 29).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface4_30(self: COpaquePointer?, a0: Int, a1: Int): Int = method(self, 30).toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(self), a0, a1)
+
+private fun abiIDirectDrawSurface4_31(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 31).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_32(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 32).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_33(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt, a4: CPointer<*>?): Int = method(self, 33).toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawSurface4_34(self: COpaquePointer?, a0: UInt): Int = method(self, 34).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface4_35(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 35).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface4_36(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 36).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_37(self: COpaquePointer?, a0: UInt): Int = method(self, 37).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface4_38(self: COpaquePointer?, a0: UInt): Int = method(self, 38).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface4_39(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 39).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawSurface4_40(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: UInt, a3: UInt): Int = method(self, 40).toCPointer<CFunction<(Long, Long, Long, Int, Int) -> Int>>()!!(address(self), address(a0), address(a1), a2.toInt(), a3.toInt())
+
+private fun abiIDirectDrawSurface4_41(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 41).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+private fun abiIDirectDrawSurface4_42(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 42).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_43(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 43).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface4_44(self: COpaquePointer?): Int = method(self, 44).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+open class IDirectDrawSurface4(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun AddAttachedSurface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_3(ptr, param0))
+    fun AddAttachedSurface(param0: CValuesRef<*>?): Int = memScoped { AddAttachedSurface(param0?.getPointer(this)) }
+    fun AddOverlayDirtyRect(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_4(ptr, param0))
+    fun AddOverlayDirtyRect(param0: CValuesRef<*>?): Int = memScoped { AddOverlayDirtyRect(param0?.getPointer(this)) }
+    fun Blt(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_5(ptr, param0, param1, param2, param3, param4))
+    fun Blt(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { Blt(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this), param3, param4?.getPointer(this)) }
+    fun BltBatch(param0: CPointer<*>?, param1: UInt, param2: UInt): Int = checkHresult(abiIDirectDrawSurface4_6(ptr, param0, param1, param2))
+    fun BltBatch(param0: CValuesRef<*>?, param1: UInt, param2: UInt): Int = memScoped { BltBatch(param0?.getPointer(this), param1, param2) }
+    fun BltFast(param0: UInt, param1: UInt, param2: CPointer<*>?, param3: CPointer<*>?, param4: UInt): Int = checkHresult(abiIDirectDrawSurface4_7(ptr, param0, param1, param2, param3, param4))
+    fun BltFast(param0: UInt, param1: UInt, param2: CValuesRef<*>?, param3: CValuesRef<*>?, param4: UInt): Int = memScoped { BltFast(param0, param1, param2?.getPointer(this), param3?.getPointer(this), param4) }
+    fun DeleteAttachedSurface(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_8(ptr, param0, param1))
+    fun DeleteAttachedSurface(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { DeleteAttachedSurface(param0, param1?.getPointer(this)) }
+    fun EnumAttachedSurfaces(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_9(ptr, param0, param1))
+    fun EnumAttachedSurfaces(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { EnumAttachedSurfaces(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun EnumOverlayZOrders(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_10(ptr, param0, param1, param2))
+    fun EnumOverlayZOrders(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { EnumOverlayZOrders(param0, param1?.getPointer(this), param2?.getPointer(this)) }
+    fun Flip(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawSurface4_11(ptr, param0, param1))
+    fun Flip(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { Flip(param0?.getPointer(this), param1) }
+    fun GetAttachedSurface(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_12(ptr, param0, param1))
+    fun GetAttachedSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetAttachedSurface(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetBltStatus(param0: UInt): Int = checkHresult(abiIDirectDrawSurface4_13(ptr, param0))
+    fun GetCaps(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_14(ptr, param0))
+    fun GetCaps(param0: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this)) }
+    fun GetClipper(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_15(ptr, param0))
+    fun GetClipper(param0: CValuesRef<*>?): Int = memScoped { GetClipper(param0?.getPointer(this)) }
+    fun GetColorKey(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_16(ptr, param0, param1))
+    fun GetColorKey(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { GetColorKey(param0, param1?.getPointer(this)) }
+    fun GetDC(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_17(ptr, param0))
+    fun GetDC(param0: CValuesRef<*>?): Int = memScoped { GetDC(param0?.getPointer(this)) }
+    fun GetFlipStatus(param0: UInt): Int = checkHresult(abiIDirectDrawSurface4_18(ptr, param0))
+    fun GetOverlayPosition(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_19(ptr, param0, param1))
+    fun GetOverlayPosition(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetOverlayPosition(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetPalette(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_20(ptr, param0))
+    fun GetPalette(param0: CValuesRef<*>?): Int = memScoped { GetPalette(param0?.getPointer(this)) }
+    fun GetPixelFormat(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_21(ptr, param0))
+    fun GetPixelFormat(param0: CValuesRef<*>?): Int = memScoped { GetPixelFormat(param0?.getPointer(this)) }
+    fun GetSurfaceDesc(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_22(ptr, param0))
+    fun GetSurfaceDesc(param0: CValuesRef<*>?): Int = memScoped { GetSurfaceDesc(param0?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_23(ptr, param0, param1))
+    fun Initialize(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { Initialize(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun IsLost(): Int = checkHresult(abiIDirectDrawSurface4_24(ptr))
+    fun Lock(param0: CPointer<*>?, param1: CPointer<*>?, param2: UInt, param3: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_25(ptr, param0, param1, param2, param3))
+    fun Lock(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: UInt, param3: CValuesRef<*>?): Int = memScoped { Lock(param0?.getPointer(this), param1?.getPointer(this), param2, param3?.getPointer(this)) }
+    fun ReleaseDC(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_26(ptr, param0))
+    fun ReleaseDC(param0: CValuesRef<*>?): Int = memScoped { ReleaseDC(param0?.getPointer(this)) }
+    fun Restore(): Int = checkHresult(abiIDirectDrawSurface4_27(ptr))
+    fun SetClipper(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_28(ptr, param0))
+    fun SetClipper(param0: CValuesRef<*>?): Int = memScoped { SetClipper(param0?.getPointer(this)) }
+    fun SetColorKey(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_29(ptr, param0, param1))
+    fun SetColorKey(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { SetColorKey(param0, param1?.getPointer(this)) }
+    fun SetOverlayPosition(param0: Int, param1: Int): Int = checkHresult(abiIDirectDrawSurface4_30(ptr, param0, param1))
+    fun SetPalette(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_31(ptr, param0))
+    fun SetPalette(param0: CValuesRef<*>?): Int = memScoped { SetPalette(param0?.getPointer(this)) }
+    fun Unlock(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_32(ptr, param0))
+    fun Unlock(param0: CValuesRef<*>?): Int = memScoped { Unlock(param0?.getPointer(this)) }
+    fun UpdateOverlay(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_33(ptr, param0, param1, param2, param3, param4))
+    fun UpdateOverlay(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { UpdateOverlay(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this), param3, param4?.getPointer(this)) }
+    fun UpdateOverlayDisplay(param0: UInt): Int = checkHresult(abiIDirectDrawSurface4_34(ptr, param0))
+    fun UpdateOverlayZOrder(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_35(ptr, param0, param1))
+    fun UpdateOverlayZOrder(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { UpdateOverlayZOrder(param0, param1?.getPointer(this)) }
+    fun GetDDInterface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_36(ptr, param0))
+    fun GetDDInterface(param0: CValuesRef<*>?): Int = memScoped { GetDDInterface(param0?.getPointer(this)) }
+    fun PageLock(param0: UInt): Int = checkHresult(abiIDirectDrawSurface4_37(ptr, param0))
+    fun PageUnlock(param0: UInt): Int = checkHresult(abiIDirectDrawSurface4_38(ptr, param0))
+    fun SetSurfaceDesc(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawSurface4_39(ptr, param0, param1))
+    fun SetSurfaceDesc(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { SetSurfaceDesc(param0?.getPointer(this), param1) }
+    fun SetPrivateData(param0: CPointer<*>?, param1: CPointer<*>?, param2: UInt, param3: UInt): Int = checkHresult(abiIDirectDrawSurface4_40(ptr, param0, param1, param2, param3))
+    fun SetPrivateData(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: UInt, param3: UInt): Int = memScoped { SetPrivateData(param0?.getPointer(this), param1?.getPointer(this), param2, param3) }
+    fun GetPrivateData(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_41(ptr, param0, param1, param2))
+    fun GetPrivateData(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { GetPrivateData(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this)) }
+    fun FreePrivateData(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_42(ptr, param0))
+    fun FreePrivateData(param0: CValuesRef<*>?): Int = memScoped { FreePrivateData(param0?.getPointer(this)) }
+    fun GetUniquenessValue(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface4_43(ptr, param0))
+    fun GetUniquenessValue(param0: CValuesRef<*>?): Int = memScoped { GetUniquenessValue(param0?.getPointer(this)) }
+    fun ChangeUniquenessValue(): Int = checkHresult(abiIDirectDrawSurface4_44(ptr))
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xb2b8630u, 0xad35u, 0x11d0u, 0x8ea600609797ea5buL)
+    }
+}
+
+interface IDirectDrawSurface4Impl {
+    fun AddAttachedSurface(param0: COpaquePointer?): Int
+    fun AddOverlayDirtyRect(param0: COpaquePointer?): Int
+    fun Blt(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?, param3: UInt, param4: COpaquePointer?): Int
+    fun BltBatch(param0: COpaquePointer?, param1: UInt, param2: UInt): Int
+    fun BltFast(param0: UInt, param1: UInt, param2: COpaquePointer?, param3: COpaquePointer?, param4: UInt): Int
+    fun DeleteAttachedSurface(param0: UInt, param1: COpaquePointer?): Int
+    fun EnumAttachedSurfaces(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun EnumOverlayZOrders(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun Flip(param0: COpaquePointer?, param1: UInt): Int
+    fun GetAttachedSurface(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetBltStatus(param0: UInt): Int
+    fun GetCaps(param0: COpaquePointer?): Int
+    fun GetClipper(param0: COpaquePointer?): Int
+    fun GetColorKey(param0: UInt, param1: COpaquePointer?): Int
+    fun GetDC(param0: COpaquePointer?): Int
+    fun GetFlipStatus(param0: UInt): Int
+    fun GetOverlayPosition(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetPalette(param0: COpaquePointer?): Int
+    fun GetPixelFormat(param0: COpaquePointer?): Int
+    fun GetSurfaceDesc(param0: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun IsLost(): Int
+    fun Lock(param0: COpaquePointer?, param1: COpaquePointer?, param2: UInt, param3: COpaquePointer?): Int
+    fun ReleaseDC(param0: COpaquePointer?): Int
+    fun Restore(): Int
+    fun SetClipper(param0: COpaquePointer?): Int
+    fun SetColorKey(param0: UInt, param1: COpaquePointer?): Int
+    fun SetOverlayPosition(param0: Int, param1: Int): Int
+    fun SetPalette(param0: COpaquePointer?): Int
+    fun Unlock(param0: COpaquePointer?): Int
+    fun UpdateOverlay(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?, param3: UInt, param4: COpaquePointer?): Int
+    fun UpdateOverlayDisplay(param0: UInt): Int
+    fun UpdateOverlayZOrder(param0: UInt, param1: COpaquePointer?): Int
+    fun GetDDInterface(param0: COpaquePointer?): Int
+    fun PageLock(param0: UInt): Int
+    fun PageUnlock(param0: UInt): Int
+    fun SetSurfaceDesc(param0: COpaquePointer?, param1: UInt): Int
+    fun SetPrivateData(param0: COpaquePointer?, param1: COpaquePointer?, param2: UInt, param3: UInt): Int
+    fun GetPrivateData(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun FreePrivateData(param0: COpaquePointer?): Int
+    fun GetUniquenessValue(param0: COpaquePointer?): Int
+    fun ChangeUniquenessValue(): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xb2b8630u, 0xad35u, 0x11d0u, 0x8ea600609797ea5buL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0xb2b8630u, 0xad35u, 0x11d0u, 0x8ea600609797ea5buL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).AddAttachedSurface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).AddOverlayDirtyRect(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).Blt(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt, a2: UInt -> implemented(self) { (it as IDirectDrawSurface4Impl).BltBatch(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: COpaquePointer?, a3: COpaquePointer?, a4: UInt -> implemented(self) { (it as IDirectDrawSurface4Impl).BltFast(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).DeleteAttachedSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).EnumAttachedSurfaces(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).EnumOverlayZOrders(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawSurface4Impl).Flip(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetAttachedSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface4Impl).GetBltStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetCaps(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetClipper(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetColorKey(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetDC(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface4Impl).GetFlipStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetOverlayPosition(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetPalette(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetPixelFormat(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetSurfaceDesc(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).Initialize(a0, a1) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).IsLost() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: UInt, a3: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).Lock(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).ReleaseDC(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).Restore() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).SetClipper(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).SetColorKey(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: Int, a1: Int -> implemented(self) { (it as IDirectDrawSurface4Impl).SetOverlayPosition(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).SetPalette(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).Unlock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).UpdateOverlay(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface4Impl).UpdateOverlayDisplay(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).UpdateOverlayZOrder(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetDDInterface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface4Impl).PageLock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface4Impl).PageUnlock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawSurface4Impl).SetSurfaceDesc(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: UInt, a3: UInt -> implemented(self) { (it as IDirectDrawSurface4Impl).SetPrivateData(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetPrivateData(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).FreePrivateData(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).GetUniquenessValue(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface4Impl).ChangeUniquenessValue() } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawSurface7_3(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_4(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_5(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt, a4: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawSurface7_6(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt, a2: UInt): Int = method(self, 6).toCPointer<CFunction<(Long, Long, Int, Int) -> Int>>()!!(address(self), address(a0), a1.toInt(), a2.toInt())
+
+private fun abiIDirectDrawSurface7_7(self: COpaquePointer?, a0: UInt, a1: UInt, a2: CPointer<*>?, a3: CPointer<*>?, a4: UInt): Int = method(self, 7).toCPointer<CFunction<(Long, Int, Int, Long, Long, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), address(a2), address(a3), a4.toInt())
+
+private fun abiIDirectDrawSurface7_8(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface7_9(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface7_10(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 10).toCPointer<CFunction<(Long, Int, Long, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1), address(a2))
+
+private fun abiIDirectDrawSurface7_11(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 11).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawSurface7_12(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 12).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface7_13(self: COpaquePointer?, a0: UInt): Int = method(self, 13).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface7_14(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 14).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_15(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 15).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_16(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 16).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface7_17(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 17).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_18(self: COpaquePointer?, a0: UInt): Int = method(self, 18).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface7_19(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 19).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface7_20(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 20).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_21(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 21).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_22(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 22).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_23(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 23).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawSurface7_24(self: COpaquePointer?): Int = method(self, 24).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface7_25(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: UInt, a3: CPointer<*>?): Int = method(self, 25).toCPointer<CFunction<(Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), a2.toInt(), address(a3))
+
+private fun abiIDirectDrawSurface7_26(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 26).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_27(self: COpaquePointer?): Int = method(self, 27).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface7_28(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 28).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_29(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 29).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface7_30(self: COpaquePointer?, a0: Int, a1: Int): Int = method(self, 30).toCPointer<CFunction<(Long, Int, Int) -> Int>>()!!(address(self), a0, a1)
+
+private fun abiIDirectDrawSurface7_31(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 31).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_32(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 32).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_33(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt, a4: CPointer<*>?): Int = method(self, 33).toCPointer<CFunction<(Long, Long, Long, Long, Int, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawSurface7_34(self: COpaquePointer?, a0: UInt): Int = method(self, 34).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface7_35(self: COpaquePointer?, a0: UInt, a1: CPointer<*>?): Int = method(self, 35).toCPointer<CFunction<(Long, Int, Long) -> Int>>()!!(address(self), a0.toInt(), address(a1))
+
+private fun abiIDirectDrawSurface7_36(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 36).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_37(self: COpaquePointer?, a0: UInt): Int = method(self, 37).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface7_38(self: COpaquePointer?, a0: UInt): Int = method(self, 38).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface7_39(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 39).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawSurface7_40(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: UInt, a3: UInt): Int = method(self, 40).toCPointer<CFunction<(Long, Long, Long, Int, Int) -> Int>>()!!(address(self), address(a0), address(a1), a2.toInt(), a3.toInt())
+
+private fun abiIDirectDrawSurface7_41(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?): Int = method(self, 41).toCPointer<CFunction<(Long, Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1), address(a2))
+
+private fun abiIDirectDrawSurface7_42(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 42).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_43(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 43).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_44(self: COpaquePointer?): Int = method(self, 44).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawSurface7_45(self: COpaquePointer?, a0: UInt): Int = method(self, 45).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface7_46(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 46).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurface7_47(self: COpaquePointer?, a0: UInt): Int = method(self, 47).toCPointer<CFunction<(Long, Int) -> Int>>()!!(address(self), a0.toInt())
+
+private fun abiIDirectDrawSurface7_48(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 48).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+open class IDirectDrawSurface7(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun AddAttachedSurface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_3(ptr, param0))
+    fun AddAttachedSurface(param0: CValuesRef<*>?): Int = memScoped { AddAttachedSurface(param0?.getPointer(this)) }
+    fun AddOverlayDirtyRect(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_4(ptr, param0))
+    fun AddOverlayDirtyRect(param0: CValuesRef<*>?): Int = memScoped { AddOverlayDirtyRect(param0?.getPointer(this)) }
+    fun Blt(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_5(ptr, param0, param1, param2, param3, param4))
+    fun Blt(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { Blt(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this), param3, param4?.getPointer(this)) }
+    fun BltBatch(param0: CPointer<*>?, param1: UInt, param2: UInt): Int = checkHresult(abiIDirectDrawSurface7_6(ptr, param0, param1, param2))
+    fun BltBatch(param0: CValuesRef<*>?, param1: UInt, param2: UInt): Int = memScoped { BltBatch(param0?.getPointer(this), param1, param2) }
+    fun BltFast(param0: UInt, param1: UInt, param2: CPointer<*>?, param3: CPointer<*>?, param4: UInt): Int = checkHresult(abiIDirectDrawSurface7_7(ptr, param0, param1, param2, param3, param4))
+    fun BltFast(param0: UInt, param1: UInt, param2: CValuesRef<*>?, param3: CValuesRef<*>?, param4: UInt): Int = memScoped { BltFast(param0, param1, param2?.getPointer(this), param3?.getPointer(this), param4) }
+    fun DeleteAttachedSurface(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_8(ptr, param0, param1))
+    fun DeleteAttachedSurface(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { DeleteAttachedSurface(param0, param1?.getPointer(this)) }
+    fun EnumAttachedSurfaces(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_9(ptr, param0, param1))
+    fun EnumAttachedSurfaces(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { EnumAttachedSurfaces(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun EnumOverlayZOrders(param0: UInt, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_10(ptr, param0, param1, param2))
+    fun EnumOverlayZOrders(param0: UInt, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { EnumOverlayZOrders(param0, param1?.getPointer(this), param2?.getPointer(this)) }
+    fun Flip(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawSurface7_11(ptr, param0, param1))
+    fun Flip(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { Flip(param0?.getPointer(this), param1) }
+    fun GetAttachedSurface(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_12(ptr, param0, param1))
+    fun GetAttachedSurface(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetAttachedSurface(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetBltStatus(param0: UInt): Int = checkHresult(abiIDirectDrawSurface7_13(ptr, param0))
+    fun GetCaps(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_14(ptr, param0))
+    fun GetCaps(param0: CValuesRef<*>?): Int = memScoped { GetCaps(param0?.getPointer(this)) }
+    fun GetClipper(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_15(ptr, param0))
+    fun GetClipper(param0: CValuesRef<*>?): Int = memScoped { GetClipper(param0?.getPointer(this)) }
+    fun GetColorKey(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_16(ptr, param0, param1))
+    fun GetColorKey(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { GetColorKey(param0, param1?.getPointer(this)) }
+    fun GetDC(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_17(ptr, param0))
+    fun GetDC(param0: CValuesRef<*>?): Int = memScoped { GetDC(param0?.getPointer(this)) }
+    fun GetFlipStatus(param0: UInt): Int = checkHresult(abiIDirectDrawSurface7_18(ptr, param0))
+    fun GetOverlayPosition(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_19(ptr, param0, param1))
+    fun GetOverlayPosition(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { GetOverlayPosition(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun GetPalette(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_20(ptr, param0))
+    fun GetPalette(param0: CValuesRef<*>?): Int = memScoped { GetPalette(param0?.getPointer(this)) }
+    fun GetPixelFormat(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_21(ptr, param0))
+    fun GetPixelFormat(param0: CValuesRef<*>?): Int = memScoped { GetPixelFormat(param0?.getPointer(this)) }
+    fun GetSurfaceDesc(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_22(ptr, param0))
+    fun GetSurfaceDesc(param0: CValuesRef<*>?): Int = memScoped { GetSurfaceDesc(param0?.getPointer(this)) }
+    fun Initialize(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_23(ptr, param0, param1))
+    fun Initialize(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { Initialize(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun IsLost(): Int = checkHresult(abiIDirectDrawSurface7_24(ptr))
+    fun Lock(param0: CPointer<*>?, param1: CPointer<*>?, param2: UInt, param3: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_25(ptr, param0, param1, param2, param3))
+    fun Lock(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: UInt, param3: CValuesRef<*>?): Int = memScoped { Lock(param0?.getPointer(this), param1?.getPointer(this), param2, param3?.getPointer(this)) }
+    fun ReleaseDC(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_26(ptr, param0))
+    fun ReleaseDC(param0: CValuesRef<*>?): Int = memScoped { ReleaseDC(param0?.getPointer(this)) }
+    fun Restore(): Int = checkHresult(abiIDirectDrawSurface7_27(ptr))
+    fun SetClipper(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_28(ptr, param0))
+    fun SetClipper(param0: CValuesRef<*>?): Int = memScoped { SetClipper(param0?.getPointer(this)) }
+    fun SetColorKey(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_29(ptr, param0, param1))
+    fun SetColorKey(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { SetColorKey(param0, param1?.getPointer(this)) }
+    fun SetOverlayPosition(param0: Int, param1: Int): Int = checkHresult(abiIDirectDrawSurface7_30(ptr, param0, param1))
+    fun SetPalette(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_31(ptr, param0))
+    fun SetPalette(param0: CValuesRef<*>?): Int = memScoped { SetPalette(param0?.getPointer(this)) }
+    fun Unlock(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_32(ptr, param0))
+    fun Unlock(param0: CValuesRef<*>?): Int = memScoped { Unlock(param0?.getPointer(this)) }
+    fun UpdateOverlay(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_33(ptr, param0, param1, param2, param3, param4))
+    fun UpdateOverlay(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { UpdateOverlay(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this), param3, param4?.getPointer(this)) }
+    fun UpdateOverlayDisplay(param0: UInt): Int = checkHresult(abiIDirectDrawSurface7_34(ptr, param0))
+    fun UpdateOverlayZOrder(param0: UInt, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_35(ptr, param0, param1))
+    fun UpdateOverlayZOrder(param0: UInt, param1: CValuesRef<*>?): Int = memScoped { UpdateOverlayZOrder(param0, param1?.getPointer(this)) }
+    fun GetDDInterface(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_36(ptr, param0))
+    fun GetDDInterface(param0: CValuesRef<*>?): Int = memScoped { GetDDInterface(param0?.getPointer(this)) }
+    fun PageLock(param0: UInt): Int = checkHresult(abiIDirectDrawSurface7_37(ptr, param0))
+    fun PageUnlock(param0: UInt): Int = checkHresult(abiIDirectDrawSurface7_38(ptr, param0))
+    fun SetSurfaceDesc(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawSurface7_39(ptr, param0, param1))
+    fun SetSurfaceDesc(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { SetSurfaceDesc(param0?.getPointer(this), param1) }
+    fun SetPrivateData(param0: CPointer<*>?, param1: CPointer<*>?, param2: UInt, param3: UInt): Int = checkHresult(abiIDirectDrawSurface7_40(ptr, param0, param1, param2, param3))
+    fun SetPrivateData(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: UInt, param3: UInt): Int = memScoped { SetPrivateData(param0?.getPointer(this), param1?.getPointer(this), param2, param3) }
+    fun GetPrivateData(param0: CPointer<*>?, param1: CPointer<*>?, param2: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_41(ptr, param0, param1, param2))
+    fun GetPrivateData(param0: CValuesRef<*>?, param1: CValuesRef<*>?, param2: CValuesRef<*>?): Int = memScoped { GetPrivateData(param0?.getPointer(this), param1?.getPointer(this), param2?.getPointer(this)) }
+    fun FreePrivateData(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_42(ptr, param0))
+    fun FreePrivateData(param0: CValuesRef<*>?): Int = memScoped { FreePrivateData(param0?.getPointer(this)) }
+    fun GetUniquenessValue(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_43(ptr, param0))
+    fun GetUniquenessValue(param0: CValuesRef<*>?): Int = memScoped { GetUniquenessValue(param0?.getPointer(this)) }
+    fun ChangeUniquenessValue(): Int = checkHresult(abiIDirectDrawSurface7_44(ptr))
+    fun SetPriority(param0: UInt): Int = checkHresult(abiIDirectDrawSurface7_45(ptr, param0))
+    fun GetPriority(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_46(ptr, param0))
+    fun GetPriority(param0: CValuesRef<*>?): Int = memScoped { GetPriority(param0?.getPointer(this)) }
+    fun SetLOD(param0: UInt): Int = checkHresult(abiIDirectDrawSurface7_47(ptr, param0))
+    fun GetLOD(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurface7_48(ptr, param0))
+    fun GetLOD(param0: CValuesRef<*>?): Int = memScoped { GetLOD(param0?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6675a80u, 0x3b9bu, 0x11d2u, 0xb92f00609797ea5buL)
+    }
+}
+
+interface IDirectDrawSurface7Impl {
+    fun AddAttachedSurface(param0: COpaquePointer?): Int
+    fun AddOverlayDirtyRect(param0: COpaquePointer?): Int
+    fun Blt(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?, param3: UInt, param4: COpaquePointer?): Int
+    fun BltBatch(param0: COpaquePointer?, param1: UInt, param2: UInt): Int
+    fun BltFast(param0: UInt, param1: UInt, param2: COpaquePointer?, param3: COpaquePointer?, param4: UInt): Int
+    fun DeleteAttachedSurface(param0: UInt, param1: COpaquePointer?): Int
+    fun EnumAttachedSurfaces(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun EnumOverlayZOrders(param0: UInt, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun Flip(param0: COpaquePointer?, param1: UInt): Int
+    fun GetAttachedSurface(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetBltStatus(param0: UInt): Int
+    fun GetCaps(param0: COpaquePointer?): Int
+    fun GetClipper(param0: COpaquePointer?): Int
+    fun GetColorKey(param0: UInt, param1: COpaquePointer?): Int
+    fun GetDC(param0: COpaquePointer?): Int
+    fun GetFlipStatus(param0: UInt): Int
+    fun GetOverlayPosition(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun GetPalette(param0: COpaquePointer?): Int
+    fun GetPixelFormat(param0: COpaquePointer?): Int
+    fun GetSurfaceDesc(param0: COpaquePointer?): Int
+    fun Initialize(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun IsLost(): Int
+    fun Lock(param0: COpaquePointer?, param1: COpaquePointer?, param2: UInt, param3: COpaquePointer?): Int
+    fun ReleaseDC(param0: COpaquePointer?): Int
+    fun Restore(): Int
+    fun SetClipper(param0: COpaquePointer?): Int
+    fun SetColorKey(param0: UInt, param1: COpaquePointer?): Int
+    fun SetOverlayPosition(param0: Int, param1: Int): Int
+    fun SetPalette(param0: COpaquePointer?): Int
+    fun Unlock(param0: COpaquePointer?): Int
+    fun UpdateOverlay(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?, param3: UInt, param4: COpaquePointer?): Int
+    fun UpdateOverlayDisplay(param0: UInt): Int
+    fun UpdateOverlayZOrder(param0: UInt, param1: COpaquePointer?): Int
+    fun GetDDInterface(param0: COpaquePointer?): Int
+    fun PageLock(param0: UInt): Int
+    fun PageUnlock(param0: UInt): Int
+    fun SetSurfaceDesc(param0: COpaquePointer?, param1: UInt): Int
+    fun SetPrivateData(param0: COpaquePointer?, param1: COpaquePointer?, param2: UInt, param3: UInt): Int
+    fun GetPrivateData(param0: COpaquePointer?, param1: COpaquePointer?, param2: COpaquePointer?): Int
+    fun FreePrivateData(param0: COpaquePointer?): Int
+    fun GetUniquenessValue(param0: COpaquePointer?): Int
+    fun ChangeUniquenessValue(): Int
+    fun SetPriority(param0: UInt): Int
+    fun GetPriority(param0: COpaquePointer?): Int
+    fun SetLOD(param0: UInt): Int
+    fun GetLOD(param0: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x6675a80u, 0x3b9bu, 0x11d2u, 0xb92f00609797ea5buL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x6675a80u, 0x3b9bu, 0x11d2u, 0xb92f00609797ea5buL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).AddAttachedSurface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).AddOverlayDirtyRect(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).Blt(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt, a2: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).BltBatch(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: COpaquePointer?, a3: COpaquePointer?, a4: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).BltFast(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).DeleteAttachedSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).EnumAttachedSurfaces(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).EnumOverlayZOrders(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).Flip(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetAttachedSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).GetBltStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetCaps(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetClipper(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetColorKey(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetDC(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).GetFlipStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetOverlayPosition(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetPalette(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetPixelFormat(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetSurfaceDesc(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).Initialize(a0, a1) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).IsLost() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: UInt, a3: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).Lock(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).ReleaseDC(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).Restore() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).SetClipper(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).SetColorKey(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: Int, a1: Int -> implemented(self) { (it as IDirectDrawSurface7Impl).SetOverlayPosition(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).SetPalette(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).Unlock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).UpdateOverlay(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).UpdateOverlayDisplay(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).UpdateOverlayZOrder(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetDDInterface(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).PageLock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).PageUnlock(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).SetSurfaceDesc(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: UInt, a3: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).SetPrivateData(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetPrivateData(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).FreePrivateData(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetUniquenessValue(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).ChangeUniquenessValue() } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).SetPriority(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetPriority(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt -> implemented(self) { (it as IDirectDrawSurface7Impl).SetLOD(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurface7Impl).GetLOD(a0) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawSurfaceKernel_3(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawSurfaceKernel_4(self: COpaquePointer?): Int = method(self, 4).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+open class IDirectDrawSurfaceKernel(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun GetKernelHandle(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawSurfaceKernel_3(ptr, param0))
+    fun GetKernelHandle(param0: CValuesRef<*>?): Int = memScoped { GetKernelHandle(param0?.getPointer(this)) }
+    fun ReleaseKernelHandle(): Int = checkHresult(abiIDirectDrawSurfaceKernel_4(ptr))
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x60755da0u, 0x6a40u, 0x11d0u, 0x9b0600a0c903a3b8uL)
+    }
+}
+
+interface IDirectDrawSurfaceKernelImpl {
+    fun GetKernelHandle(param0: COpaquePointer?): Int
+    fun ReleaseKernelHandle(): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0x60755da0u, 0x6a40u, 0x11d0u, 0x9b0600a0c903a3b8uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0x60755da0u, 0x6a40u, 0x11d0u, 0x9b0600a0c903a3b8uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceKernelImpl).GetKernelHandle(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawSurfaceKernelImpl).ReleaseKernelHandle() } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawVideoPort_3(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 3).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawVideoPort_4(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt, a2: UInt, a3: UInt, a4: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long, Int, Int, Int, Long) -> Int>>()!!(address(self), address(a0), a1.toInt(), a2.toInt(), a3.toInt(), address(a4))
+
+private fun abiIDirectDrawVideoPort_5(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 5).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawVideoPort_6(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: UInt): Int = method(self, 6).toCPointer<CFunction<(Long, Long, Long, Int) -> Int>>()!!(address(self), address(a0), address(a1), a2.toInt())
+
+private fun abiIDirectDrawVideoPort_7(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?, a2: CPointer<*>?, a3: UInt): Int = method(self, 7).toCPointer<CFunction<(Long, Long, Long, Long, Int) -> Int>>()!!(address(self), address(a0), address(a1), address(a2), a3.toInt())
+
+private fun abiIDirectDrawVideoPort_8(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 8).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawVideoPort_9(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 9).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawVideoPort_10(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 10).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawVideoPort_11(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 11).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawVideoPort_12(self: COpaquePointer?, a0: CPointer<*>?, a1: UInt): Int = method(self, 12).toCPointer<CFunction<(Long, Long, Int) -> Int>>()!!(address(self), address(a0), a1.toInt())
+
+private fun abiIDirectDrawVideoPort_13(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 13).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawVideoPort_14(self: COpaquePointer?): Int = method(self, 14).toCPointer<CFunction<(Long) -> Int>>()!!(address(self))
+
+private fun abiIDirectDrawVideoPort_15(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 15).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+private fun abiIDirectDrawVideoPort_16(self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt): Int = method(self, 16).toCPointer<CFunction<(Long, Int, Int, Int) -> Int>>()!!(address(self), a0.toInt(), a1.toInt(), a2.toInt())
+
+open class IDirectDrawVideoPort(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun Flip(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawVideoPort_3(ptr, param0, param1))
+    fun Flip(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { Flip(param0?.getPointer(this), param1) }
+    fun GetBandwidthInfo(param0: CPointer<*>?, param1: UInt, param2: UInt, param3: UInt, param4: CPointer<*>?): Int = checkHresult(abiIDirectDrawVideoPort_4(ptr, param0, param1, param2, param3, param4))
+    fun GetBandwidthInfo(param0: CValuesRef<*>?, param1: UInt, param2: UInt, param3: UInt, param4: CValuesRef<*>?): Int = memScoped { GetBandwidthInfo(param0?.getPointer(this), param1, param2, param3, param4?.getPointer(this)) }
+    fun GetColorControls(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawVideoPort_5(ptr, param0))
+    fun GetColorControls(param0: CValuesRef<*>?): Int = memScoped { GetColorControls(param0?.getPointer(this)) }
+    fun GetInputFormats(lpNumFormats: CPointer<*>?, param1: CPointer<*>?, param2: UInt): Int = checkHresult(abiIDirectDrawVideoPort_6(ptr, lpNumFormats, param1, param2))
+    fun GetInputFormats(lpNumFormats: CValuesRef<*>?, param1: CValuesRef<*>?, param2: UInt): Int = memScoped { GetInputFormats(lpNumFormats?.getPointer(this), param1?.getPointer(this), param2) }
+    fun GetOutputFormats(param0: CPointer<*>?, lpNumFormats: CPointer<*>?, param2: CPointer<*>?, param3: UInt): Int = checkHresult(abiIDirectDrawVideoPort_7(ptr, param0, lpNumFormats, param2, param3))
+    fun GetOutputFormats(param0: CValuesRef<*>?, lpNumFormats: CValuesRef<*>?, param2: CValuesRef<*>?, param3: UInt): Int = memScoped { GetOutputFormats(param0?.getPointer(this), lpNumFormats?.getPointer(this), param2?.getPointer(this), param3) }
+    fun GetFieldPolarity(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawVideoPort_8(ptr, param0))
+    fun GetFieldPolarity(param0: CValuesRef<*>?): Int = memScoped { GetFieldPolarity(param0?.getPointer(this)) }
+    fun GetVideoLine(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawVideoPort_9(ptr, param0))
+    fun GetVideoLine(param0: CValuesRef<*>?): Int = memScoped { GetVideoLine(param0?.getPointer(this)) }
+    fun GetVideoSignalStatus(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawVideoPort_10(ptr, param0))
+    fun GetVideoSignalStatus(param0: CValuesRef<*>?): Int = memScoped { GetVideoSignalStatus(param0?.getPointer(this)) }
+    fun SetColorControls(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawVideoPort_11(ptr, param0))
+    fun SetColorControls(param0: CValuesRef<*>?): Int = memScoped { SetColorControls(param0?.getPointer(this)) }
+    fun SetTargetSurface(param0: CPointer<*>?, param1: UInt): Int = checkHresult(abiIDirectDrawVideoPort_12(ptr, param0, param1))
+    fun SetTargetSurface(param0: CValuesRef<*>?, param1: UInt): Int = memScoped { SetTargetSurface(param0?.getPointer(this), param1) }
+    fun StartVideo(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawVideoPort_13(ptr, param0))
+    fun StartVideo(param0: CValuesRef<*>?): Int = memScoped { StartVideo(param0?.getPointer(this)) }
+    fun StopVideo(): Int = checkHresult(abiIDirectDrawVideoPort_14(ptr))
+    fun UpdateVideo(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawVideoPort_15(ptr, param0))
+    fun UpdateVideo(param0: CValuesRef<*>?): Int = memScoped { UpdateVideo(param0?.getPointer(this)) }
+    fun WaitForSync(param0: UInt, param1: UInt, param2: UInt): Int = checkHresult(abiIDirectDrawVideoPort_16(ptr, param0, param1, param2))
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xb36d93e0u, 0x2b43u, 0x11cfu, 0xa2de00aa00b93356uL)
+    }
+}
+
+interface IDirectDrawVideoPortImpl {
+    fun Flip(param0: COpaquePointer?, param1: UInt): Int
+    fun GetBandwidthInfo(param0: COpaquePointer?, param1: UInt, param2: UInt, param3: UInt, param4: COpaquePointer?): Int
+    fun GetColorControls(param0: COpaquePointer?): Int
+    fun GetInputFormats(lpNumFormats: COpaquePointer?, param1: COpaquePointer?, param2: UInt): Int
+    fun GetOutputFormats(param0: COpaquePointer?, lpNumFormats: COpaquePointer?, param2: COpaquePointer?, param3: UInt): Int
+    fun GetFieldPolarity(param0: COpaquePointer?): Int
+    fun GetVideoLine(param0: COpaquePointer?): Int
+    fun GetVideoSignalStatus(param0: COpaquePointer?): Int
+    fun SetColorControls(param0: COpaquePointer?): Int
+    fun SetTargetSurface(param0: COpaquePointer?, param1: UInt): Int
+    fun StartVideo(param0: COpaquePointer?): Int
+    fun StopVideo(): Int
+    fun UpdateVideo(param0: COpaquePointer?): Int
+    fun WaitForSync(param0: UInt, param1: UInt, param2: UInt): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xb36d93e0u, 0x2b43u, 0x11cfu, 0xa2de00aa00b93356uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0xb36d93e0u, 0x2b43u, 0x11cfu, 0xa2de00aa00b93356uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawVideoPortImpl).Flip(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt, a2: UInt, a3: UInt, a4: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortImpl).GetBandwidthInfo(a0, a1, a2, a3, a4) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortImpl).GetColorControls(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: UInt -> implemented(self) { (it as IDirectDrawVideoPortImpl).GetInputFormats(a0, a1, a2) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer?, a2: COpaquePointer?, a3: UInt -> implemented(self) { (it as IDirectDrawVideoPortImpl).GetOutputFormats(a0, a1, a2, a3) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortImpl).GetFieldPolarity(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortImpl).GetVideoLine(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortImpl).GetVideoSignalStatus(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortImpl).SetColorControls(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: UInt -> implemented(self) { (it as IDirectDrawVideoPortImpl).SetTargetSurface(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortImpl).StartVideo(a0) } },
+                staticCFunction { self: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortImpl).StopVideo() } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortImpl).UpdateVideo(a0) } },
+                staticCFunction { self: COpaquePointer?, a0: UInt, a1: UInt, a2: UInt -> implemented(self) { (it as IDirectDrawVideoPortImpl).WaitForSync(a0, a1, a2) } },
+            ))
+        }
+    }
+}
+
+private fun abiIDirectDrawVideoPortNotify_3(self: COpaquePointer?, a0: CPointer<*>?, a1: CPointer<*>?): Int = method(self, 3).toCPointer<CFunction<(Long, Long, Long) -> Int>>()!!(address(self), address(a0), address(a1))
+
+private fun abiIDirectDrawVideoPortNotify_4(self: COpaquePointer?, a0: CPointer<*>?): Int = method(self, 4).toCPointer<CFunction<(Long, Long) -> Int>>()!!(address(self), address(a0))
+
+open class IDirectDrawVideoPortNotify(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr) {
+    fun AcquireNotification(param0: CPointer<*>?, param1: CPointer<*>?): Int = checkHresult(abiIDirectDrawVideoPortNotify_3(ptr, param0, param1))
+    fun AcquireNotification(param0: CValuesRef<*>?, param1: CValuesRef<*>?): Int = memScoped { AcquireNotification(param0?.getPointer(this), param1?.getPointer(this)) }
+    fun ReleaseNotification(param0: CPointer<*>?): Int = checkHresult(abiIDirectDrawVideoPortNotify_4(ptr, param0))
+    fun ReleaseNotification(param0: CValuesRef<*>?): Int = memScoped { ReleaseNotification(param0?.getPointer(this)) }
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xa655fb94u, 0x589u, 0x4e57u, 0xb333567a89468c88uL)
+    }
+}
+
+interface IDirectDrawVideoPortNotifyImpl {
+    fun AcquireNotification(param0: COpaquePointer?, param1: COpaquePointer?): Int
+    fun ReleaseNotification(param0: COpaquePointer?): Int
+
+    companion object {
+        val IID: CValue<GUID> get() = guidOf(0xa655fb94u, 0x589u, 0x4e57u, 0xb333567a89468c88uL)
+
+        val face: ComFace by lazy {
+            comFace(listOf(guidOf(0xa655fb94u, 0x589u, 0x4e57u, 0xb333567a89468c88uL)), listOf(
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer?, a1: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortNotifyImpl).AcquireNotification(a0, a1) } },
+                staticCFunction { self: COpaquePointer?, a0: COpaquePointer? -> implemented(self) { (it as IDirectDrawVideoPortNotifyImpl).ReleaseNotification(a0) } },
+            ))
+        }
+    }
+}
+
+class IUNKNOWN_LIST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var lpGuid: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var lpIUnknown: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+}
+
+typealias LPDDFXROP = Long
+
+typealias PDD_DESTROYDRIVERDATA = Long
+
+typealias PDD_GETVPORTAUTOFLIPSURFACEDATA = Long
+
+typealias PDD_SETMODEDATA = Long
+
+class PROCESS_LIST(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var lpLink: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var dwProcessId: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwRefCnt: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwAlphaDepth: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var dwZDepth: UInt
+        get() = memberAt<UIntVar>(20L).value
+        set(value) {
+            memberAt<UIntVar>(20L).value = value
+        }
+}
+
+class SURFACEALIGNMENT(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(16, 4)
+
+    class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(16, 4)
+
+        class _Linear_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(16, 4)
+
+            var dwStartAlignment: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+            var dwPitchAlignment: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+            var dwFlags: UInt
+                get() = memberAt<UIntVar>(8L).value
+                set(value) {
+                    memberAt<UIntVar>(8L).value = value
+                }
+            var dwReserved2: UInt
+                get() = memberAt<UIntVar>(12L).value
+                set(value) {
+                    memberAt<UIntVar>(12L).value = value
+                }
+        }
+
+        class _Rectangular_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr) {
+            companion object : CStructVar.Type(16, 4)
+
+            var dwXAlignment: UInt
+                get() = memberAt<UIntVar>(0L).value
+                set(value) {
+                    memberAt<UIntVar>(0L).value = value
+                }
+            var dwYAlignment: UInt
+                get() = memberAt<UIntVar>(4L).value
+                set(value) {
+                    memberAt<UIntVar>(4L).value = value
+                }
+            var dwFlags: UInt
+                get() = memberAt<UIntVar>(8L).value
+                set(value) {
+                    memberAt<UIntVar>(8L).value = value
+                }
+            var dwReserved2: UInt
+                get() = memberAt<UIntVar>(12L).value
+                set(value) {
+                    memberAt<UIntVar>(12L).value = value
+                }
+        }
+
+        val Linear: _Linear_e__Struct get() = memberAt(0L)
+        val Rectangular: _Rectangular_e__Struct get() = memberAt(0L)
+    }
+
+    val Anonymous: _Anonymous_e__Union get() = memberAt(0L)
+}
+
+class VIDEOMEMORY(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var fpEnd: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+        var dwWidth: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var lpHeap: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        var dwHeight: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var fpStart: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(16L)
+    val ddsCaps: DDSCAPS get() = memberAt(24L)
+    val ddsCapsAlt: DDSCAPS get() = memberAt(28L)
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(32L)
+}
+
+class VIDEOMEMORYINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var fpPrimary: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwDisplayWidth: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwDisplayHeight: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lDisplayPitch: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    val ddpfDisplay: DDPIXELFORMAT get() = memberAt(24L)
+    var dwOffscreenAlign: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwOverlayAlign: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwTextureAlign: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwZBufferAlign: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwAlphaAlign: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var pvPrimary: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+}
+
+class VIDMEM(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(40, 8)
+
+    class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var fpEnd: ULong
+            get() = memberAt<ULongVar>(0L).value
+            set(value) {
+                memberAt<ULongVar>(0L).value = value
+            }
+        var dwWidth: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr) {
+        companion object : CStructVar.Type(8, 8)
+
+        var lpHeap: COpaquePointer?
+            get() = memberAt<COpaquePointerVar>(0L).value
+            set(value) {
+                memberAt<COpaquePointerVar>(0L).value = value
+            }
+        var dwHeight: UInt
+            get() = memberAt<UIntVar>(0L).value
+            set(value) {
+                memberAt<UIntVar>(0L).value = value
+            }
+    }
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var fpStart: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    val Anonymous1: _Anonymous1_e__Union get() = memberAt(16L)
+    val ddsCaps: DDSCAPS get() = memberAt(24L)
+    val ddsCapsAlt: DDSCAPS get() = memberAt(28L)
+    val Anonymous2: _Anonymous2_e__Union get() = memberAt(32L)
+}
+
+class VIDMEMINFO(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(88, 8)
+
+    var fpPrimary: ULong
+        get() = memberAt<ULongVar>(0L).value
+        set(value) {
+            memberAt<ULongVar>(0L).value = value
+        }
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(8L).value
+        set(value) {
+            memberAt<UIntVar>(8L).value = value
+        }
+    var dwDisplayWidth: UInt
+        get() = memberAt<UIntVar>(12L).value
+        set(value) {
+            memberAt<UIntVar>(12L).value = value
+        }
+    var dwDisplayHeight: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var lDisplayPitch: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+    val ddpfDisplay: DDPIXELFORMAT get() = memberAt(24L)
+    var dwOffscreenAlign: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var dwOverlayAlign: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var dwTextureAlign: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var dwZBufferAlign: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var dwAlphaAlign: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var dwNumHeaps: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var pvmList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(80L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(80L).value = value
+        }
+}
+
+class VMEMHEAP(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(248, 8)
+
+    var dwFlags: UInt
+        get() = memberAt<UIntVar>(0L).value
+        set(value) {
+            memberAt<UIntVar>(0L).value = value
+        }
+    var stride: UInt
+        get() = memberAt<UIntVar>(4L).value
+        set(value) {
+            memberAt<UIntVar>(4L).value = value
+        }
+    var freeList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var allocList: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var dwTotalSize: UInt
+        get() = memberAt<UIntVar>(24L).value
+        set(value) {
+            memberAt<UIntVar>(24L).value = value
+        }
+    var fpGARTLin: ULong
+        get() = memberAt<ULongVar>(32L).value
+        set(value) {
+            memberAt<ULongVar>(32L).value = value
+        }
+    var fpGARTDev: ULong
+        get() = memberAt<ULongVar>(40L).value
+        set(value) {
+            memberAt<ULongVar>(40L).value = value
+        }
+    var dwCommitedSize: UInt
+        get() = memberAt<UIntVar>(48L).value
+        set(value) {
+            memberAt<UIntVar>(48L).value = value
+        }
+    var dwCoalesceCount: UInt
+        get() = memberAt<UIntVar>(52L).value
+        set(value) {
+            memberAt<UIntVar>(52L).value = value
+        }
+    val Alignment: HEAPALIGNMENT get() = memberAt(56L)
+    val ddsCapsEx: DDSCAPSEX get() = memberAt(180L)
+    val ddsCapsExAlt: DDSCAPSEX get() = memberAt(192L)
+    var liPhysAGPBase: Long
+        get() = memberAt<LongVar>(208L).value
+        set(value) {
+            memberAt<LongVar>(208L).value = value
+        }
+    var hdevAGP: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(216L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(216L).value = value
+        }
+    var pvPhysRsrv: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(224L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(224L).value = value
+        }
+    var pAgpCommitMask: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(232L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(232L).value = value
+        }
+    var dwAgpCommitMaskSize: UInt
+        get() = memberAt<UIntVar>(240L).value
+        set(value) {
+            memberAt<UIntVar>(240L).value = value
+        }
+}
+
+class VMEML(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(24, 8)
+
+    var next: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var ptr: ULong
+        get() = memberAt<ULongVar>(8L).value
+        set(value) {
+            memberAt<ULongVar>(8L).value = value
+        }
+    var size: UInt
+        get() = memberAt<UIntVar>(16L).value
+        set(value) {
+            memberAt<UIntVar>(16L).value = value
+        }
+    var bDiscardable: Int
+        get() = memberAt<IntVar>(20L).value
+        set(value) {
+            memberAt<IntVar>(20L).value = value
+        }
+}
+
+class VMEMR(rawPtr: NativePtr) : CStructVar(rawPtr) {
+    companion object : CStructVar.Type(96, 8)
+
+    var next: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(0L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(0L).value = value
+        }
+    var prev: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(8L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(8L).value = value
+        }
+    var pUp: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(16L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(16L).value = value
+        }
+    var pDown: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(24L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(24L).value = value
+        }
+    var pLeft: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(32L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(32L).value = value
+        }
+    var pRight: COpaquePointer?
+        get() = memberAt<COpaquePointerVar>(40L).value
+        set(value) {
+            memberAt<COpaquePointerVar>(40L).value = value
+        }
+    var ptr: ULong
+        get() = memberAt<ULongVar>(48L).value
+        set(value) {
+            memberAt<ULongVar>(48L).value = value
+        }
+    var size: UInt
+        get() = memberAt<UIntVar>(56L).value
+        set(value) {
+            memberAt<UIntVar>(56L).value = value
+        }
+    var x: UInt
+        get() = memberAt<UIntVar>(60L).value
+        set(value) {
+            memberAt<UIntVar>(60L).value = value
+        }
+    var y: UInt
+        get() = memberAt<UIntVar>(64L).value
+        set(value) {
+            memberAt<UIntVar>(64L).value = value
+        }
+    var cx: UInt
+        get() = memberAt<UIntVar>(68L).value
+        set(value) {
+            memberAt<UIntVar>(68L).value = value
+        }
+    var cy: UInt
+        get() = memberAt<UIntVar>(72L).value
+        set(value) {
+            memberAt<UIntVar>(72L).value = value
+        }
+    var flags: UInt
+        get() = memberAt<UIntVar>(76L).value
+        set(value) {
+            memberAt<UIntVar>(76L).value = value
+        }
+    var pBits: ULong
+        get() = memberAt<ULongVar>(80L).value
+        set(value) {
+            memberAt<ULongVar>(80L).value = value
+        }
+    var bDiscardable: Int
+        get() = memberAt<IntVar>(88L).value
+        set(value) {
+            memberAt<IntVar>(88L).value = value
+        }
+}
+

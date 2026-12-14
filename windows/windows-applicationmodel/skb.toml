@@ -1,0 +1,25 @@
+[module]
+name = "windows-applicationmodel"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel-userdataaccounts-provider = { path = "../windows-applicationmodel-userdataaccounts-provider" }
+windows-data-json = { path = "../windows-data-json" }
+windows-data-text = { path = "../windows-data-text" }
+windows-data-xml-dom = { path = "../windows-data-xml-dom" }
+windows-devices-geolocation = { path = "../windows-devices-geolocation" }
+windows-devices-haptics = { path = "../windows-devices-haptics" }
+windows-devices-input = { path = "../windows-devices-input" }
+windows-devices-printers-extensions = { path = "../windows-devices-printers-extensions" }
+windows-devices-radios = { path = "../windows-devices-radios" }
+windows-foundation = { path = "../windows-foundation" }
+windows-foundation-collections = { path = "../windows-foundation-collections" }
+windows-foundation-numerics = { path = "../windows-foundation-numerics" }
+windows-graphics = { path = "../windows-graphics" }
+windows-security-authentication-web = { path = "../windows-security-authentication-web" }
+windows-ui = { path = "../windows-ui" }
+windows-ui-popups = { path = "../windows-ui-popups" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.ApplicationModel, Windows.ApplicationModel.Activation, Windows.ApplicationModel.AppService, Windows.ApplicationModel.Appointments, Windows.ApplicationModel.Appointments.AppointmentsProvider, Windows.ApplicationModel.Background, Windows.ApplicationModel.Calls, Windows.ApplicationModel.Contacts, Windows.ApplicationModel.Contacts.Provider, Windows.ApplicationModel.Core, Windows.ApplicationModel.DataTransfer, Windows.ApplicationModel.DataTransfer.ShareTarget, Windows.ApplicationModel.Search, Windows.Devices.Bluetooth, Windows.Devices.Bluetooth.Advertisement, Windows.Devices.Bluetooth.Background, Windows.Devices.Bluetooth.GenericAttributeProfile, Windows.Devices.Bluetooth.Rfcomm, Windows.Devices.Enumeration, Windows.Devices.Sms, Windows.Globalization, Windows.Media.SpeechRecognition, Windows.Networking, Windows.Networking.Connectivity, Windows.Networking.Sockets, Windows.Security.Authentication.Web.Core, Windows.Security.Authentication.Web.Provider, Windows.Security.Credentials, Windows.Security.Cryptography.Certificates, Windows.Security.Cryptography.Core, Windows.Storage, Windows.Storage.FileProperties, Windows.Storage.Pickers.Provider, Windows.Storage.Provider, Windows.Storage.Search, Windows.Storage.Streams, Windows.System, Windows.System.Diagnostics, Windows.System.RemoteSystems, Windows.UI.Composition, Windows.UI.Core, Windows.UI.Input, Windows.UI.Notifications, Windows.UI.ViewManagement, Windows.UI.WindowManagement, Windows.Web.Http, Windows.Web.Http.Headers"

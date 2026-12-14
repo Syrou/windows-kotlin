@@ -1,0 +1,10 @@
+[module]
+name = "windows-applicationmodel-payments-provider"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-applicationmodel-payments = { path = "../windows-applicationmodel-payments" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.ApplicationModel.Payments.Provider"

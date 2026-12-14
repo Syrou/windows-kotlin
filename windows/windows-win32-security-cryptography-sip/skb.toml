@@ -1,0 +1,10 @@
+[module]
+name = "windows-win32-security-cryptography-sip"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+windows-win32-security-cryptography = { path = "../windows-win32-security-cryptography" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.Security.Cryptography.Sip"

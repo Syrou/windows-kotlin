@@ -1,0 +1,9 @@
+[module]
+name = "windows-win32-system-environment"
+kind = "lib"
+
+[dependencies]
+windows-runtime = { path = "../../runtime" }
+
+[publish]
+description = "Windows' Win32 and WinRT API for Kotlin/Native, generated from Windows' metadata: Windows.Win32.System.Environment"
