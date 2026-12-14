@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.UserDataAccounts.Provider</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.UserDataAccounts.Provider</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-userdataaccounts-provider:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.userdataaccounts.provider.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.userdataaccounts.provider">Microsoft's documentation of Windows.ApplicationModel.UserDataAccounts.Provider</a></p>
+<h2>Types</h2>
+<div class="d" id="IUserDataAccountProviderOperation"><code>class IUserDataAccountProviderOperation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.UserDataAccounts.Provider.IUserDataAccountProviderOperation">Microsoft</a><ul><li><code>val kind: Int</code></li><li><code>IUserDataAccountProviderOperation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="UserDataAccountPartnerAccountInfo"><code>class UserDataAccountPartnerAccountInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.UserDataAccounts.Provider.UserDataAccountPartnerAccountInfo">Microsoft</a><ul><li><code>val displayName: String</code></li><li><code>val priority: UInt</code></li><li><code>val accountKind: Int</code></li><li><code>UserDataAccountPartnerAccountInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_UserDataAccountPartnerAccountInfo"><code>class IVectorView_UserDataAccountPartnerAccountInfo(ptr: COpaquePointer) : ComVector&lt;windows.applicationmodel.userdataaccounts.provider.UserDataAccountPartnerAccountInfo?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.applicationmodel.userdataaccounts.provider.UserDataAccountPartnerAccountInfo?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_UserDataAccountPartnerAccountInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="UserDataAccountProviderAddAccountOperation"><code>class UserDataAccountProviderAddAccountOperation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.UserDataAccounts.Provider.UserDataAccountProviderAddAccountOperation">Microsoft</a><ul><li><code>val contentKinds: UInt</code></li><li><code>val partnerAccountInfos: windows.applicationmodel.userdataaccounts.provider.IVectorView_UserDataAccountPartnerAccountInfo?</code></li><li><code>fun reportCompleted(userDataAccountId: String): Unit</code></li><li><code>val kind: Int</code></li><li><code>UserDataAccountProviderAddAccountOperation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="UserDataAccountProviderOperationKind"><code>object UserDataAccountProviderOperationKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.UserDataAccounts.Provider.UserDataAccountProviderOperationKind">Microsoft</a><ul><li><code>const val AddAccount: Int = 0</code></li><li><code>const val Settings: Int = 1</code></li><li><code>const val ResolveErrors: Int = 2</code></li></ul></div>
+<div class="d" id="UserDataAccountProviderPartnerAccountKind"><code>object UserDataAccountProviderPartnerAccountKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.UserDataAccounts.Provider.UserDataAccountProviderPartnerAccountKind">Microsoft</a><ul><li><code>const val Exchange: Int = 0</code></li><li><code>const val PopOrImap: Int = 1</code></li></ul></div>
+<div class="d" id="UserDataAccountProviderResolveErrorsOperation"><code>class UserDataAccountProviderResolveErrorsOperation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.UserDataAccounts.Provider.UserDataAccountProviderResolveErrorsOperation">Microsoft</a><ul><li><code>val userDataAccountId: String</code></li><li><code>fun reportCompleted(): Unit</code></li><li><code>val kind: Int</code></li><li><code>UserDataAccountProviderResolveErrorsOperation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="UserDataAccountProviderSettingsOperation"><code>class UserDataAccountProviderSettingsOperation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.UserDataAccounts.Provider.UserDataAccountProviderSettingsOperation">Microsoft</a><ul><li><code>val userDataAccountId: String</code></li><li><code>fun reportCompleted(): Unit</code></li><li><code>val kind: Int</code></li><li><code>UserDataAccountProviderSettingsOperation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_UserDataAccountPartnerAccountInfo"><code>val IID_IVectorView_UserDataAccountPartnerAccountInfo: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

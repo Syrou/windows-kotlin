@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Media.Streaming</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Media.Streaming</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-media-streaming:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.media.streaming.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CapturedMetadataExposureCompensation"><code>class CapturedMetadataExposureCompensation(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-capturedmetadataexposurecompensation">Microsoft</a><ul><li><code>var Flags: ULong</code></li><li><code>var Value: Int</code></li></ul></div>
+<div class="d" id="CapturedMetadataISOGains"><code>class CapturedMetadataISOGains(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-capturedmetadataisogains">Microsoft</a><ul><li><code>var AnalogGain: Float</code></li><li><code>var DigitalGain: Float</code></li></ul></div>
+<div class="d" id="CapturedMetadataWhiteBalanceGains"><code>class CapturedMetadataWhiteBalanceGains(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-capturedmetadatawhitebalancegains">Microsoft</a><ul><li><code>var R: Float</code></li><li><code>var G: Float</code></li><li><code>var B: Float</code></li></ul></div>
+<div class="d" id="FaceCharacterization"><code>class FaceCharacterization(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-facecharacterization">Microsoft</a><ul><li><code>var BlinkScoreLeft: UInt</code></li><li><code>var BlinkScoreRight: UInt</code></li><li><code>var FacialExpression: UInt</code></li><li><code>var FacialExpressionScore: UInt</code></li></ul></div>
+<div class="d" id="FaceCharacterizationBlobHeader"><code>class FaceCharacterizationBlobHeader(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-facecharacterizationblobheader">Microsoft</a><ul><li><code>var Size: UInt</code></li><li><code>var Count: UInt</code></li></ul></div>
+<div class="d" id="FaceRectInfo"><code>class FaceRectInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-facerectinfo">Microsoft</a><ul><li><code>val Region: platform.windows.RECT</code></li><li><code>var confidenceLevel: Int</code></li></ul></div>
+<div class="d" id="FaceRectInfoBlobHeader"><code>class FaceRectInfoBlobHeader(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-facerectinfoblobheader">Microsoft</a><ul><li><code>var Size: UInt</code></li><li><code>var Count: UInt</code></li></ul></div>
+<div class="d" id="HistogramBlobHeader"><code>class HistogramBlobHeader(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-histogramblobheader">Microsoft</a><ul><li><code>var Size: UInt</code></li><li><code>var Histograms: UInt</code></li></ul></div>
+<div class="d" id="HistogramDataHeader"><code>class HistogramDataHeader(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-histogramdataheader">Microsoft</a><ul><li><code>var Size: UInt</code></li><li><code>var ChannelMask: UInt</code></li><li><code>var Linear: UInt</code></li></ul></div>
+<div class="d" id="HistogramGrid"><code>class HistogramGrid(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-histogramgrid">Microsoft</a><ul><li><code>var Width: UInt</code></li><li><code>var Height: UInt</code></li><li><code>val Region: platform.windows.RECT</code></li></ul></div>
+<div class="d" id="HistogramHeader"><code>class HistogramHeader(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-histogramheader">Microsoft</a><ul><li><code>var Size: UInt</code></li><li><code>var Bins: UInt</code></li><li><code>var FourCC: UInt</code></li><li><code>var ChannelMasks: UInt</code></li><li><code>val Grid: HistogramGrid</code></li></ul></div>
+<div class="d" id="MF_MEDIASOURCE_STATUS_INFO"><code>typealias MF_MEDIASOURCE_STATUS_INFO = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mfidl/ne-mfidl-mf_mediasource_status_info">Microsoft</a></div>
+<div class="d" id="MF_TRANSFER_VIDEO_FRAME_FLAGS"><code>typealias MF_TRANSFER_VIDEO_FRAME_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mfidl/ne-mfidl-mf_transfer_video_frame_flags">Microsoft</a></div>
+<div class="d" id="MetadataTimeStamps"><code>class MetadataTimeStamps(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mfapi/ns-mfapi-metadatatimestamps">Microsoft</a><ul><li><code>var Flags: UInt</code></li><li><code>var Device: Long</code></li><li><code>var Presentation: Long</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="DEVPKEY_Device_PacketWakeSupported"><code>val DEVPKEY_Device_PacketWakeSupported: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SendPacketWakeSupported"><code>val DEVPKEY_Device_SendPacketWakeSupported: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_UDN"><code>val DEVPKEY_Device_UDN: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SupportsAudio"><code>val DEVPKEY_Device_SupportsAudio: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SupportsVideo"><code>val DEVPKEY_Device_SupportsVideo: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SupportsImages"><code>val DEVPKEY_Device_SupportsImages: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SinkProtocolInfo"><code>val DEVPKEY_Device_SinkProtocolInfo: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DLNADOC"><code>val DEVPKEY_Device_DLNADOC: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DLNACAP"><code>val DEVPKEY_Device_DLNACAP: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SupportsSearch"><code>val DEVPKEY_Device_SupportsSearch: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SupportsMute"><code>val DEVPKEY_Device_SupportsMute: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_MaxVolume"><code>val DEVPKEY_Device_MaxVolume: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SupportsSetNextAVT"><code>val DEVPKEY_Device_SupportsSetNextAVT: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="GUID_DEVINTERFACE_DMR"><code>val GUID_DEVINTERFACE_DMR: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVINTERFACE_DMP"><code>val GUID_DEVINTERFACE_DMP: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVINTERFACE_DMS"><code>val GUID_DEVINTERFACE_DMS: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="MF_MEDIASOURCE_STATUS_INFO_FULLYSUPPORTED"><code>const val MF_MEDIASOURCE_STATUS_INFO_FULLYSUPPORTED: Int = 0</code></div>
+<div class="d" id="MF_MEDIASOURCE_STATUS_INFO_UNKNOWN"><code>const val MF_MEDIASOURCE_STATUS_INFO_UNKNOWN: Int = 1</code></div>
+<div class="d" id="MF_TRANSFER_VIDEO_FRAME_DEFAULT"><code>const val MF_TRANSFER_VIDEO_FRAME_DEFAULT: Int = 0</code></div>
+<div class="d" id="MF_TRANSFER_VIDEO_FRAME_STRETCH"><code>const val MF_TRANSFER_VIDEO_FRAME_STRETCH: Int = 1</code></div>
+<div class="d" id="MF_TRANSFER_VIDEO_FRAME_IGNORE_PAR"><code>const val MF_TRANSFER_VIDEO_FRAME_IGNORE_PAR: Int = 2</code></div>
+</main>
+</body>
+</html>

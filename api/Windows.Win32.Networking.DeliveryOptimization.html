@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Networking.DeliveryOptimization</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Networking.DeliveryOptimization</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networking-deliveryoptimization:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networking.deliveryoptimization.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="DODownloadCostPolicy"><code>typealias DODownloadCostPolicy = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/deliveryoptimization/ne-deliveryoptimization-dodownloadcostpolicy">Microsoft</a></div>
+<div class="d" id="DODownloadProperty"><code>typealias DODownloadProperty = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/deliveryoptimization/ne-deliveryoptimization-dodownloadproperty">Microsoft</a></div>
+<div class="d" id="DODownloadState"><code>typealias DODownloadState = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/deliveryoptimization/ne-deliveryoptimization-dodownloadstate">Microsoft</a></div>
+<div class="d" id="DO_DOWNLOAD_ENUM_CATEGORY"><code>class DO_DOWNLOAD_ENUM_CATEGORY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/deliveryoptimization/ns-deliveryoptimization-do_download_enum_category">Microsoft</a><ul><li><code>var Property: Int</code></li><li><code>var Value: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DO_DOWNLOAD_RANGE"><code>class DO_DOWNLOAD_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/deliveryoptimization/ns-deliveryoptimization-do_download_range">Microsoft</a><ul><li><code>var Offset: ULong</code></li><li><code>var Length: ULong</code></li></ul></div>
+<div class="d" id="DO_DOWNLOAD_RANGES_INFO"><code>class DO_DOWNLOAD_RANGES_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/deliveryoptimization/ns-deliveryoptimization-do_download_ranges_info">Microsoft</a><ul><li><code>var RangeCount: UInt</code></li><li><code>val Ranges: CPointer&lt;DO_DOWNLOAD_RANGE&gt;</code></li></ul></div>
+<div class="d" id="DO_DOWNLOAD_STATUS"><code>class DO_DOWNLOAD_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/deliveryoptimization/ns-deliveryoptimization-do_download_status">Microsoft</a><ul><li><code>var BytesTotal: ULong</code></li><li><code>var BytesTransferred: ULong</code></li><li><code>var State: Int</code></li><li><code>var Error: Int</code></li><li><code>var ExtendedError: Int</code></li></ul></div>
+<div class="d" id="IDODownload"><code>open class IDODownload(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/deliveryoptimization/nn-deliveryoptimization-idodownload">Microsoft</a><ul><li><code>fun Start(ranges: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Start(ranges: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Pause(): Int</code></li><li><code>fun Abort(): Int</code></li><li><code>fun Finalize(): Int</code></li><li><code>fun GetStatus(status: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetStatus(status: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetProperty(propId: Int, propVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetProperty(propId: Int, propVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetProperty(propId: Int, propVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetProperty(propId: Int, propVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDODownload.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDODownloadImpl"><code>interface IDODownloadImpl</code><ul><li><code>fun Start(ranges: COpaquePointer?): Int</code></li><li><code>fun Pause(): Int</code></li><li><code>fun Abort(): Int</code></li><li><code>fun Finalize(): Int</code></li><li><code>fun GetStatus(status: COpaquePointer?): Int</code></li><li><code>fun GetProperty(propId: Int, propVal: COpaquePointer?): Int</code></li><li><code>fun SetProperty(propId: Int, propVal: COpaquePointer?): Int</code></li><li><code>IDODownloadImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDODownloadImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDODownloadStatusCallback"><code>open class IDODownloadStatusCallback(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/deliveryoptimization/nn-deliveryoptimization-idodownloadstatuscallback">Microsoft</a><ul><li><code>fun OnStatusChange(download: CPointer&lt;*&gt;?, status: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OnStatusChange(download: CValuesRef&lt;*&gt;?, status: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDODownloadStatusCallback.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDODownloadStatusCallbackImpl"><code>interface IDODownloadStatusCallbackImpl</code><ul><li><code>fun OnStatusChange(download: COpaquePointer?, status: COpaquePointer?): Int</code></li><li><code>IDODownloadStatusCallbackImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDODownloadStatusCallbackImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDOManager"><code>open class IDOManager(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/deliveryoptimization/nn-deliveryoptimization-idomanager">Microsoft</a><ul><li><code>fun CreateDownload(download: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateDownload(download: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumDownloads(category: CPointer&lt;*&gt;?, ppEnum: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumDownloads(category: CValuesRef&lt;*&gt;?, ppEnum: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDOManager.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDOManagerImpl"><code>interface IDOManagerImpl</code><ul><li><code>fun CreateDownload(download: COpaquePointer?): Int</code></li><li><code>fun EnumDownloads(category: COpaquePointer?, ppEnum: COpaquePointer?): Int</code></li><li><code>IDOManagerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDOManagerImpl.face: ComFace</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="DecryptionInfo_KeyData"><code>const val DecryptionInfo_KeyData: String = &quot;KeyData&quot;</code></div>
+<div class="d" id="DecryptionInfo_EncryptionBufferSize"><code>const val DecryptionInfo_EncryptionBufferSize: String = &quot;EncryptionBufferSize&quot;</code></div>
+<div class="d" id="DecryptionInfo_AlgorithmName"><code>const val DecryptionInfo_AlgorithmName: String = &quot;AlgorithmName&quot;</code></div>
+<div class="d" id="DecryptionInfo_ChainingMode"><code>const val DecryptionInfo_ChainingMode: String = &quot;ChainingMode&quot;</code></div>
+<div class="d" id="IntegrityCheckInfo_PiecesHashFileUrl"><code>const val IntegrityCheckInfo_PiecesHashFileUrl: String = &quot;PiecesHashFileUrl&quot;</code></div>
+<div class="d" id="IntegrityCheckInfo_PiecesHashFileDigest"><code>const val IntegrityCheckInfo_PiecesHashFileDigest: String = &quot;PiecesHashFileDigest&quot;</code></div>
+<div class="d" id="IntegrityCheckInfo_PiecesHashFileDigestAlgorithm"><code>const val IntegrityCheckInfo_PiecesHashFileDigestAlgorithm: String = &quot;PiecesHashFileDigestAlgorithm&quot;</code></div>
+<div class="d" id="IntegrityCheckInfo_HashOfHashes"><code>const val IntegrityCheckInfo_HashOfHashes: String = &quot;HashOfHashes&quot;</code></div>
+<div class="d" id="LIBID_DeliveryOptimization"><code>val LIBID_DeliveryOptimization: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DODownloadCostPolicy_Always"><code>const val DODownloadCostPolicy_Always: Int = 0</code></div>
+<div class="d" id="DODownloadCostPolicy_Unrestricted"><code>const val DODownloadCostPolicy_Unrestricted: Int = 1</code></div>
+<div class="d" id="DODownloadCostPolicy_Standard"><code>const val DODownloadCostPolicy_Standard: Int = 2</code></div>
+<div class="d" id="DODownloadCostPolicy_NoRoaming"><code>const val DODownloadCostPolicy_NoRoaming: Int = 3</code></div>
+<div class="d" id="DODownloadCostPolicy_NoSurcharge"><code>const val DODownloadCostPolicy_NoSurcharge: Int = 4</code></div>
+<div class="d" id="DODownloadCostPolicy_NoCellular"><code>const val DODownloadCostPolicy_NoCellular: Int = 5</code></div>
+<div class="d" id="DODownloadProperty_Id"><code>const val DODownloadProperty_Id: Int = 0</code></div>
+<div class="d" id="DODownloadProperty_Uri"><code>const val DODownloadProperty_Uri: Int = 1</code></div>
+<div class="d" id="DODownloadProperty_ContentId"><code>const val DODownloadProperty_ContentId: Int = 2</code></div>
+<div class="d" id="DODownloadProperty_DisplayName"><code>const val DODownloadProperty_DisplayName: Int = 3</code></div>
+<div class="d" id="DODownloadProperty_LocalPath"><code>const val DODownloadProperty_LocalPath: Int = 4</code></div>
+<div class="d" id="DODownloadProperty_HttpCustomHeaders"><code>const val DODownloadProperty_HttpCustomHeaders: Int = 5</code></div>
+<div class="d" id="DODownloadProperty_CostPolicy"><code>const val DODownloadProperty_CostPolicy: Int = 6</code></div>
+<div class="d" id="DODownloadProperty_SecurityFlags"><code>const val DODownloadProperty_SecurityFlags: Int = 7</code></div>
+<div class="d" id="DODownloadProperty_CallbackFreqPercent"><code>const val DODownloadProperty_CallbackFreqPercent: Int = 8</code></div>
+<div class="d" id="DODownloadProperty_CallbackFreqSeconds"><code>const val DODownloadProperty_CallbackFreqSeconds: Int = 9</code></div>
+<div class="d" id="DODownloadProperty_NoProgressTimeoutSeconds"><code>const val DODownloadProperty_NoProgressTimeoutSeconds: Int = 10</code></div>
+<div class="d" id="DODownloadProperty_ForegroundPriority"><code>const val DODownloadProperty_ForegroundPriority: Int = 11</code></div>
+<div class="d" id="DODownloadProperty_BlockingMode"><code>const val DODownloadProperty_BlockingMode: Int = 12</code></div>
+<div class="d" id="DODownloadProperty_CallbackInterface"><code>const val DODownloadProperty_CallbackInterface: Int = 13</code></div>
+<div class="d" id="DODownloadProperty_StreamInterface"><code>const val DODownloadProperty_StreamInterface: Int = 14</code></div>
+<div class="d" id="DODownloadProperty_SecurityContext"><code>const val DODownloadProperty_SecurityContext: Int = 15</code></div>
+<div class="d" id="DODownloadProperty_NetworkToken"><code>const val DODownloadProperty_NetworkToken: Int = 16</code></div>
+<div class="d" id="DODownloadProperty_CorrelationVector"><code>const val DODownloadProperty_CorrelationVector: Int = 17</code></div>
+<div class="d" id="DODownloadProperty_DecryptionInfo"><code>const val DODownloadProperty_DecryptionInfo: Int = 18</code></div>
+<div class="d" id="DODownloadProperty_IntegrityCheckInfo"><code>const val DODownloadProperty_IntegrityCheckInfo: Int = 19</code></div>
+<div class="d" id="DODownloadProperty_IntegrityCheckMandatory"><code>const val DODownloadProperty_IntegrityCheckMandatory: Int = 20</code></div>
+<div class="d" id="DODownloadProperty_TotalSizeBytes"><code>const val DODownloadProperty_TotalSizeBytes: Int = 21</code></div>
+<div class="d" id="DODownloadProperty_DisallowOnCellular"><code>const val DODownloadProperty_DisallowOnCellular: Int = 22</code></div>
+<div class="d" id="DODownloadProperty_HttpCustomAuthHeaders"><code>const val DODownloadProperty_HttpCustomAuthHeaders: Int = 23</code></div>
+<div class="d" id="DODownloadProperty_HttpAllowSecureToNonSecureRedirect"><code>const val DODownloadProperty_HttpAllowSecureToNonSecureRedirect: Int = 24</code></div>
+<div class="d" id="DODownloadProperty_NonVolatile"><code>const val DODownloadProperty_NonVolatile: Int = 25</code></div>
+<div class="d" id="DODownloadProperty_HttpRedirectionTarget"><code>const val DODownloadProperty_HttpRedirectionTarget: Int = 26</code></div>
+<div class="d" id="DODownloadProperty_HttpResponseHeaders"><code>const val DODownloadProperty_HttpResponseHeaders: Int = 27</code></div>
+<div class="d" id="DODownloadProperty_HttpServerIPAddress"><code>const val DODownloadProperty_HttpServerIPAddress: Int = 28</code></div>
+<div class="d" id="DODownloadProperty_HttpStatusCode"><code>const val DODownloadProperty_HttpStatusCode: Int = 29</code></div>
+<div class="d" id="DODownloadState_Created"><code>const val DODownloadState_Created: Int = 0</code></div>
+<div class="d" id="DODownloadState_Transferring"><code>const val DODownloadState_Transferring: Int = 1</code></div>
+<div class="d" id="DODownloadState_Transferred"><code>const val DODownloadState_Transferred: Int = 2</code></div>
+<div class="d" id="DODownloadState_Finalized"><code>const val DODownloadState_Finalized: Int = 3</code></div>
+<div class="d" id="DODownloadState_Aborted"><code>const val DODownloadState_Aborted: Int = 4</code></div>
+<div class="d" id="DODownloadState_Paused"><code>const val DODownloadState_Paused: Int = 5</code></div>
+<div class="d" id="DeliveryOptimization"><code>val DeliveryOptimization: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

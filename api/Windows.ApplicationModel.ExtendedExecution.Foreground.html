@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.ExtendedExecution.Foreground</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.ExtendedExecution.Foreground</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-extendedexecution-foreground:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.extendedexecution.foreground.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.extendedexecution.foreground">Microsoft's documentation of Windows.ApplicationModel.ExtendedExecution.Foreground</a></p>
+<h2>Types</h2>
+<div class="d" id="ExtendedExecutionForegroundReason"><code>object ExtendedExecutionForegroundReason</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.ExtendedExecution.Foreground.ExtendedExecutionForegroundReason">Microsoft</a><ul><li><code>const val Unspecified: Int = 0</code></li><li><code>const val SavingData: Int = 1</code></li><li><code>const val BackgroundAudio: Int = 2</code></li><li><code>const val Unconstrained: Int = 3</code></li></ul></div>
+<div class="d" id="ExtendedExecutionForegroundResult"><code>object ExtendedExecutionForegroundResult</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.ExtendedExecution.Foreground.ExtendedExecutionForegroundResult">Microsoft</a><ul><li><code>const val Allowed: Int = 0</code></li><li><code>const val Denied: Int = 1</code></li></ul></div>
+<div class="d" id="ExtendedExecutionForegroundRevokedEventArgs"><code>class ExtendedExecutionForegroundRevokedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.ExtendedExecution.Foreground.ExtendedExecutionForegroundRevokedEventArgs">Microsoft</a><ul><li><code>val reason: Int</code></li><li><code>ExtendedExecutionForegroundRevokedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ExtendedExecutionForegroundRevokedReason"><code>object ExtendedExecutionForegroundRevokedReason</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.ExtendedExecution.Foreground.ExtendedExecutionForegroundRevokedReason">Microsoft</a><ul><li><code>const val Resumed: Int = 0</code></li><li><code>const val SystemPolicy: Int = 1</code></li></ul></div>
+<div class="d" id="ExtendedExecutionForegroundSession"><code>class ExtendedExecutionForegroundSession(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.ExtendedExecution.Foreground.ExtendedExecutionForegroundSession">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var description: String</code></li><li><code>fun onRevoked(handler: (Inspectable?, windows.applicationmodel.extendedexecution.foreground.ExtendedExecutionForegroundRevokedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>var reason: Int</code></li><li><code>fun close(): Unit</code></li><li><code>ExtendedExecutionForegroundSession.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_ExtendedExecutionForegroundResult"><code>val IID_IAsyncOperation_ExtendedExecutionForegroundResult: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

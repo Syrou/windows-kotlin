@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.Nfc</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.Nfc</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-nfc:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.nfc.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="NFCRM_RADIO_STATE"><code>class NFCRM_RADIO_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var MediaRadioOn: UByte</code></li></ul></div>
+<div class="d" id="NFCRM_SET_RADIO_STATE"><code>class NFCRM_SET_RADIO_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var SystemStateUpdate: UByte</code></li><li><code>var MediaRadioOn: UByte</code></li></ul></div>
+<div class="d" id="NFC_DATA_BUFFER"><code>class NFC_DATA_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbBuffer: UShort</code></li><li><code>val pbBuffer: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="NFC_DEVICE_TYPE"><code>typealias NFC_DEVICE_TYPE = Int</code></div>
+<div class="d" id="NFC_LLCP_CONFIG"><code>class NFC_LLCP_CONFIG(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var uMIU: UShort</code></li><li><code>var uWKS: UShort</code></li><li><code>var bLTO: UByte</code></li><li><code>var bOptions: UByte</code></li><li><code>var fAutoActivate: UByte</code></li></ul></div>
+<div class="d" id="NFC_LLCP_LINK_STATUS"><code>typealias NFC_LLCP_LINK_STATUS = Int</code></div>
+<div class="d" id="NFC_LLCP_SERVICE_DISCOVER_REQUEST"><code>class NFC_LLCP_SERVICE_DISCOVER_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hRemoteDev: Long</code></li><li><code>var NumberOfEntries: UInt</code></li><li><code>val ServiceNameEntries: CPointer&lt;NFC_LLCP_SERVICE_NAME_ENTRY&gt;</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SERVICE_DISCOVER_SAP"><code>class NFC_LLCP_SERVICE_DISCOVER_SAP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NumberOfEntries: UInt</code></li><li><code>val SAPEntries: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SERVICE_NAME_ENTRY"><code>class NFC_LLCP_SERVICE_NAME_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbServiceName: UInt</code></li><li><code>val pbServiceName: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SOCKET_ACCEPT_INFO"><code>class NFC_LLCP_SOCKET_ACCEPT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSocket: Long</code></li><li><code>val sSocketOption: NFC_LLCP_SOCKET_OPTION</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SOCKET_CL_PAYLOAD"><code>class NFC_LLCP_SOCKET_CL_PAYLOAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSocket: Long</code></li><li><code>var bSAP: UByte</code></li><li><code>val sPayload: NFC_DATA_BUFFER</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SOCKET_CONNECT_INFO"><code>class NFC_LLCP_SOCKET_CONNECT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var hRemoteDev: Long</code></li><li><code>var hSocket: Long</code></li><li><code>var eConnectType: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SOCKET_CONNECT_TYPE"><code>typealias NFC_LLCP_SOCKET_CONNECT_TYPE = Int</code></div>
+<div class="d" id="NFC_LLCP_SOCKET_ERROR"><code>typealias NFC_LLCP_SOCKET_ERROR = Int</code></div>
+<div class="d" id="NFC_LLCP_SOCKET_ERROR_INFO"><code>class NFC_LLCP_SOCKET_ERROR_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSocket: Long</code></li><li><code>var eSocketError: Int</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SOCKET_INFO"><code>class NFC_LLCP_SOCKET_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var eSocketType: Int</code></li><li><code>val sSocketOption: NFC_LLCP_SOCKET_OPTION</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SOCKET_OPTION"><code>class NFC_LLCP_SOCKET_OPTION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var uMIUX: UShort</code></li><li><code>var bRW: UByte</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SOCKET_PAYLOAD"><code>class NFC_LLCP_SOCKET_PAYLOAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSocket: Long</code></li><li><code>var bSAP: UByte</code></li><li><code>val sPayload: NFC_DATA_BUFFER</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SOCKET_SERVICE_INFO"><code>class NFC_LLCP_SOCKET_SERVICE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSocket: Long</code></li><li><code>var bSAP: UByte</code></li><li><code>val sServiceName: NFC_LLCP_SERVICE_NAME_ENTRY</code></li></ul></div>
+<div class="d" id="NFC_LLCP_SOCKET_TYPE"><code>typealias NFC_LLCP_SOCKET_TYPE = Int</code></div>
+<div class="d" id="NFC_NDEF_INFO"><code>class NFC_NDEF_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var fIsNdefFormatted: UByte</code></li><li><code>var fIsReadOnly: UByte</code></li><li><code>var dwActualMessageLength: UInt</code></li><li><code>var dwMaxMessageLength: UInt</code></li></ul></div>
+<div class="d" id="NFC_P2P_MODE"><code>typealias NFC_P2P_MODE = Int</code></div>
+<div class="d" id="NFC_P2P_PARAM_CONFIG"><code>class NFC_P2P_PARAM_CONFIG(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var eP2pMode: Int</code></li><li><code>var cbGeneralBytes: UByte</code></li><li><code>val pbGeneralBytes: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="NFC_RELEASE_TYPE"><code>typealias NFC_RELEASE_TYPE = Int</code></div>
+<div class="d" id="NFC_REMOTE_DEVICE_DISCONNET"><code>class NFC_REMOTE_DEVICE_DISCONNET(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hRemoteDev: Long</code></li><li><code>var eReleaseType: Int</code></li></ul></div>
+<div class="d" id="NFC_REMOTE_DEV_INFO"><code>class NFC_REMOTE_DEV_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hRemoteDev: Long</code></li><li><code>var eType: Int</code></li><li><code>var eRFTech: UByte</code></li><li><code>var eProtocol: UByte</code></li><li><code>var cbUid: UByte</code></li><li><code>val pbUid: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="NFC_REMOTE_DEV_RECV_INFO"><code>class NFC_REMOTE_DEV_RECV_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hRemoteDev: Long</code></li><li><code>val sRecvBuffer: NFC_DATA_BUFFER</code></li></ul></div>
+<div class="d" id="NFC_REMOTE_DEV_SEND_INFO"><code>class NFC_REMOTE_DEV_SEND_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hRemoteDev: Long</code></li><li><code>var usTimeOut: UShort</code></li><li><code>val sSendBuffer: NFC_DATA_BUFFER</code></li></ul></div>
+<div class="d" id="NFC_RF_DISCOVERY_CONFIG"><code>class NFC_RF_DISCOVERY_CONFIG(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var usTotalDuration: UShort</code></li><li><code>var ulPollConfig: UInt</code></li><li><code>var fDisableCardEmulation: UByte</code></li><li><code>var ucNfcIPMode: UByte</code></li><li><code>var fNfcIPTgtModeDisable: UByte</code></li><li><code>var ucNfcIPTgtMode: UByte</code></li><li><code>var ucNfcCEMode: UByte</code></li><li><code>var ucBailoutConfig: UByte</code></li><li><code>val ucSystemCode: CPointer&lt;UByteVar&gt;</code></li><li><code>var ucRequestCode: UByte</code></li><li><code>var ucTimeSlotNumber: UByte</code></li><li><code>var eRfDiscoveryMode: Int</code></li></ul></div>
+<div class="d" id="NFC_RF_DISCOVERY_MODE"><code>typealias NFC_RF_DISCOVERY_MODE = Int</code></div>
+<div class="d" id="NFC_SE_AID_ROUTING_INFO"><code>class NFC_SE_AID_ROUTING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSecureElement: Long</code></li><li><code>var bPowerState: UByte</code></li><li><code>var cbAid: UInt</code></li><li><code>val pbAid: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="NFC_SE_EMULATION_MODE"><code>typealias NFC_SE_EMULATION_MODE = Int</code></div>
+<div class="d" id="NFC_SE_EMULATION_MODE_INFO"><code>class NFC_SE_EMULATION_MODE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSecureElement: Long</code></li><li><code>var eMode: Int</code></li></ul></div>
+<div class="d" id="NFC_SE_EVENT_INFO"><code>class NFC_SE_EVENT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSecureElement: Long</code></li><li><code>var eEventType: Int</code></li><li><code>var cbEventData: UInt</code></li><li><code>val pbEventData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="NFC_SE_INFO"><code>class NFC_SE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSecureElement: Long</code></li><li><code>var eSecureElementType: Int</code></li></ul></div>
+<div class="d" id="NFC_SE_LIST"><code>class NFC_SE_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NumberOfEndpoints: UInt</code></li><li><code>val EndpointList: CPointer&lt;NFC_SE_INFO&gt;</code></li></ul></div>
+<div class="d" id="NFC_SE_PROTO_ROUTING_INFO"><code>class NFC_SE_PROTO_ROUTING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSecureElement: Long</code></li><li><code>var bPowerState: UByte</code></li><li><code>var eRfProtocolType: UByte</code></li></ul></div>
+<div class="d" id="NFC_SE_ROUTING_TABLE"><code>class NFC_SE_ROUTING_TABLE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NumberOfEntries: UInt</code></li><li><code>val TableEntries: CPointer&lt;NFC_SE_ROUTING_TABLE_ENTRY&gt;</code></li></ul></div>
+<div class="d" id="NFC_SE_ROUTING_TABLE_ENTRY"><code>class NFC_SE_ROUTING_TABLE_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var eRoutingType: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="NFC_SE_TECH_ROUTING_INFO"><code>class NFC_SE_TECH_ROUTING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSecureElement: Long</code></li><li><code>var bPowerState: UByte</code></li><li><code>var eRfTechType: UByte</code></li></ul></div>
+<div class="d" id="NFC_SNEP_CLIENT_GET_INFO"><code>class NFC_SNEP_CLIENT_GET_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSnepClient: Long</code></li><li><code>val sGetPayload: NFC_DATA_BUFFER</code></li></ul></div>
+<div class="d" id="NFC_SNEP_CLIENT_INFO"><code>class NFC_SNEP_CLIENT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hRemoteDev: Long</code></li><li><code>var eServerType: Int</code></li><li><code>val sSocketOption: NFC_LLCP_SOCKET_OPTION</code></li><li><code>val sService: NFC_LLCP_SERVICE_NAME_ENTRY</code></li></ul></div>
+<div class="d" id="NFC_SNEP_CLIENT_PUT_INFO"><code>class NFC_SNEP_CLIENT_PUT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSnepClient: Long</code></li><li><code>val sPutPayload: NFC_DATA_BUFFER</code></li></ul></div>
+<div class="d" id="NFC_SNEP_REQUEST_TYPE"><code>typealias NFC_SNEP_REQUEST_TYPE = Int</code></div>
+<div class="d" id="NFC_SNEP_SERVER_ACCEPT_INFO"><code>class NFC_SNEP_SERVER_ACCEPT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSnepServer: Long</code></li><li><code>var hConnection: Long</code></li><li><code>val sSocketOption: NFC_LLCP_SOCKET_OPTION</code></li></ul></div>
+<div class="d" id="NFC_SNEP_SERVER_INFO"><code>class NFC_SNEP_SERVER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var eServerType: Int</code></li><li><code>val sSocketOption: NFC_LLCP_SOCKET_OPTION</code></li><li><code>var usInboxSize: UShort</code></li><li><code>var bSAP: UByte</code></li><li><code>val sService: NFC_LLCP_SERVICE_NAME_ENTRY</code></li></ul></div>
+<div class="d" id="NFC_SNEP_SERVER_REQUEST"><code>class NFC_SNEP_SERVER_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSnepServer: Long</code></li><li><code>var hConnection: Long</code></li><li><code>var eRequestType: Int</code></li><li><code>val sRequestPayload: NFC_DATA_BUFFER</code></li></ul></div>
+<div class="d" id="NFC_SNEP_SERVER_RESPONSE_INFO"><code>class NFC_SNEP_SERVER_RESPONSE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hSnepServer: Long</code></li><li><code>var hConnection: Long</code></li><li><code>var dwResponseStatus: UInt</code></li><li><code>val sResponsePayload: NFC_DATA_BUFFER</code></li></ul></div>
+<div class="d" id="NFC_SNEP_SERVER_TYPE"><code>typealias NFC_SNEP_SERVER_TYPE = Int</code></div>
+<div class="d" id="SECURE_ELEMENT_AID_ROUTING_INFO"><code>class SECURE_ELEMENT_AID_ROUTING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val guidSecureElementId: GUID</code></li><li><code>var cbAid: UInt</code></li><li><code>val pbAid: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_CARD_EMULATION_MODE"><code>typealias SECURE_ELEMENT_CARD_EMULATION_MODE = Int</code></div>
+<div class="d" id="SECURE_ELEMENT_ENDPOINT_INFO"><code>class SECURE_ELEMENT_ENDPOINT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val guidSecureElementId: GUID</code></li><li><code>var eSecureElementType: Int</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_ENDPOINT_LIST"><code>class SECURE_ELEMENT_ENDPOINT_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NumberOfEndpoints: UInt</code></li><li><code>val EndpointList: CPointer&lt;SECURE_ELEMENT_ENDPOINT_INFO&gt;</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_EVENT_INFO"><code>class SECURE_ELEMENT_EVENT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val guidSecureElementId: GUID</code></li><li><code>var eEventType: Int</code></li><li><code>var cbEventData: UInt</code></li><li><code>val pbEventData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_EVENT_SUBSCRIPTION_INFO"><code>class SECURE_ELEMENT_EVENT_SUBSCRIPTION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val guidSecureElementId: GUID</code></li><li><code>var eEventType: Int</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_EVENT_TYPE"><code>typealias SECURE_ELEMENT_EVENT_TYPE = Int</code></div>
+<div class="d" id="SECURE_ELEMENT_HCE_ACTIVATION_PAYLOAD"><code>class SECURE_ELEMENT_HCE_ACTIVATION_PAYLOAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var bConnectionId: UShort</code></li><li><code>var eRfTechType: UByte</code></li><li><code>var eRfProtocolType: UByte</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_HCE_DATA_PACKET"><code>class SECURE_ELEMENT_HCE_DATA_PACKET(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var bConnectionId: UShort</code></li><li><code>var cbPayload: UShort</code></li><li><code>val pbPayload: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_NFCC_CAPABILITIES"><code>class SECURE_ELEMENT_NFCC_CAPABILITIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbMaxRoutingTableSize: UShort</code></li><li><code>var IsAidRoutingSupported: UByte</code></li><li><code>var IsProtocolRoutingSupported: UByte</code></li><li><code>var IsTechRoutingSupported: UByte</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_POWER_MODE"><code>typealias SECURE_ELEMENT_POWER_MODE = Int</code></div>
+<div class="d" id="SECURE_ELEMENT_PROTO_ROUTING_INFO"><code>class SECURE_ELEMENT_PROTO_ROUTING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val guidSecureElementId: GUID</code></li><li><code>var eRfProtocolType: UByte</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_ROUTING_TABLE"><code>class SECURE_ELEMENT_ROUTING_TABLE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NumberOfEntries: UInt</code></li><li><code>val TableEntries: CPointer&lt;SECURE_ELEMENT_ROUTING_TABLE_ENTRY&gt;</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_ROUTING_TABLE_ENTRY"><code>class SECURE_ELEMENT_ROUTING_TABLE_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var eRoutingType: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_ROUTING_TYPE"><code>typealias SECURE_ELEMENT_ROUTING_TYPE = Int</code></div>
+<div class="d" id="SECURE_ELEMENT_SET_CARD_EMULATION_MODE_INFO"><code>class SECURE_ELEMENT_SET_CARD_EMULATION_MODE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val guidSecureElementId: GUID</code></li><li><code>var eMode: Int</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_SET_POWER_MODE_INFO"><code>class SECURE_ELEMENT_SET_POWER_MODE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val guidSecureElementId: GUID</code></li><li><code>var powerMode: Int</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_TECH_ROUTING_INFO"><code>class SECURE_ELEMENT_TECH_ROUTING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val guidSecureElementId: GUID</code></li><li><code>var eRfTechType: UByte</code></li></ul></div>
+<div class="d" id="SECURE_ELEMENT_TYPE"><code>typealias SECURE_ELEMENT_TYPE = Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="GUID_DEVINTERFACE_NFCDTA"><code>val GUID_DEVINTERFACE_NFCDTA: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IOCTL_NFCDTA_CONFIG_RF_DISCOVERY"><code>const val IOCTL_NFCDTA_CONFIG_RF_DISCOVERY: UInt = 0x221400u</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_GET_NEXT"><code>const val IOCTL_NFCDTA_REMOTE_DEV_GET_NEXT: UInt = 0x221404u</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_CONNECT"><code>const val IOCTL_NFCDTA_REMOTE_DEV_CONNECT: UInt = 0x221408u</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_DISCONNECT"><code>const val IOCTL_NFCDTA_REMOTE_DEV_DISCONNECT: UInt = 0x22140cu</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_TRANSCEIVE"><code>const val IOCTL_NFCDTA_REMOTE_DEV_TRANSCEIVE: UInt = 0x221410u</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_RECV"><code>const val IOCTL_NFCDTA_REMOTE_DEV_RECV: UInt = 0x221414u</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_SEND"><code>const val IOCTL_NFCDTA_REMOTE_DEV_SEND: UInt = 0x221418u</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_CHECK_PRESENCE"><code>const val IOCTL_NFCDTA_REMOTE_DEV_CHECK_PRESENCE: UInt = 0x22141cu</code></div>
+<div class="d" id="IOCTL_NFCDTA_CONFIG_P2P_PARAM"><code>const val IOCTL_NFCDTA_CONFIG_P2P_PARAM: UInt = 0x221420u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SET_RF_CONFIG"><code>const val IOCTL_NFCDTA_SET_RF_CONFIG: UInt = 0x221424u</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_NDEF_WRITE"><code>const val IOCTL_NFCDTA_REMOTE_DEV_NDEF_WRITE: UInt = 0x221440u</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_NDEF_READ"><code>const val IOCTL_NFCDTA_REMOTE_DEV_NDEF_READ: UInt = 0x221444u</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_NDEF_CONVERT_READ_ONLY"><code>const val IOCTL_NFCDTA_REMOTE_DEV_NDEF_CONVERT_READ_ONLY: UInt = 0x221448u</code></div>
+<div class="d" id="IOCTL_NFCDTA_REMOTE_DEV_NDEF_CHECK"><code>const val IOCTL_NFCDTA_REMOTE_DEV_NDEF_CHECK: UInt = 0x22144cu</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_CONFIG"><code>const val IOCTL_NFCDTA_LLCP_CONFIG: UInt = 0x221480u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_ACTIVATE"><code>const val IOCTL_NFCDTA_LLCP_ACTIVATE: UInt = 0x221484u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_DEACTIVATE"><code>const val IOCTL_NFCDTA_LLCP_DEACTIVATE: UInt = 0x221488u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_DISCOVER_SERVICES"><code>const val IOCTL_NFCDTA_LLCP_DISCOVER_SERVICES: UInt = 0x22148cu</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_LINK_STATUS_CHECK"><code>const val IOCTL_NFCDTA_LLCP_LINK_STATUS_CHECK: UInt = 0x221490u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_GET_NEXT_LINK_STATUS"><code>const val IOCTL_NFCDTA_LLCP_GET_NEXT_LINK_STATUS: UInt = 0x221494u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_CREATE"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_CREATE: UInt = 0x221498u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_CLOSE"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_CLOSE: UInt = 0x22149cu</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_BIND"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_BIND: UInt = 0x2214a0u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_LISTEN"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_LISTEN: UInt = 0x2214a4u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_ACCEPT"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_ACCEPT: UInt = 0x2214a8u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_CONNECT"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_CONNECT: UInt = 0x2214acu</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_DISCONNECT"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_DISCONNECT: UInt = 0x2214b0u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_RECV"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_RECV: UInt = 0x2214b4u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_RECV_FROM"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_RECV_FROM: UInt = 0x2214b8u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_SEND"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_SEND: UInt = 0x2214bcu</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_SNED_TO"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_SNED_TO: UInt = 0x2214c0u</code></div>
+<div class="d" id="IOCTL_NFCDTA_LLCP_SOCKET_GET_NEXT_ERROR"><code>const val IOCTL_NFCDTA_LLCP_SOCKET_GET_NEXT_ERROR: UInt = 0x2214c4u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SNEP_INIT_SERVER"><code>const val IOCTL_NFCDTA_SNEP_INIT_SERVER: UInt = 0x221500u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SNEP_DEINIT_SERVER"><code>const val IOCTL_NFCDTA_SNEP_DEINIT_SERVER: UInt = 0x221504u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SNEP_SERVER_GET_NEXT_CONNECTION"><code>const val IOCTL_NFCDTA_SNEP_SERVER_GET_NEXT_CONNECTION: UInt = 0x221508u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SNEP_SERVER_ACCEPT"><code>const val IOCTL_NFCDTA_SNEP_SERVER_ACCEPT: UInt = 0x22150cu</code></div>
+<div class="d" id="IOCTL_NFCDTA_SNEP_SERVER_GET_NEXT_REQUEST"><code>const val IOCTL_NFCDTA_SNEP_SERVER_GET_NEXT_REQUEST: UInt = 0x221510u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SNEP_SERVER_SEND_RESPONSE"><code>const val IOCTL_NFCDTA_SNEP_SERVER_SEND_RESPONSE: UInt = 0x221514u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SNEP_INIT_CLIENT"><code>const val IOCTL_NFCDTA_SNEP_INIT_CLIENT: UInt = 0x221540u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SNEP_DEINIT_CLIENT"><code>const val IOCTL_NFCDTA_SNEP_DEINIT_CLIENT: UInt = 0x221544u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SNEP_CLIENT_PUT"><code>const val IOCTL_NFCDTA_SNEP_CLIENT_PUT: UInt = 0x221548u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SNEP_CLIENT_GET"><code>const val IOCTL_NFCDTA_SNEP_CLIENT_GET: UInt = 0x22154cu</code></div>
+<div class="d" id="IOCTL_NFCDTA_SE_ENUMERATE"><code>const val IOCTL_NFCDTA_SE_ENUMERATE: UInt = 0x221580u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SE_SET_EMULATION_MODE"><code>const val IOCTL_NFCDTA_SE_SET_EMULATION_MODE: UInt = 0x221584u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SE_SET_ROUTING_TABLE"><code>const val IOCTL_NFCDTA_SE_SET_ROUTING_TABLE: UInt = 0x221588u</code></div>
+<div class="d" id="IOCTL_NFCDTA_SE_GET_NEXT_EVENT"><code>const val IOCTL_NFCDTA_SE_GET_NEXT_EVENT: UInt = 0x22158cu</code></div>
+<div class="d" id="MAX_ATR_LENGTH"><code>const val MAX_ATR_LENGTH: UInt = 0x30u</code></div>
+<div class="d" id="MAX_UID_SIZE"><code>const val MAX_UID_SIZE: UInt = 0x10u</code></div>
+<div class="d" id="MAX_LLCP_SERVICE_NAME_SIZE"><code>const val MAX_LLCP_SERVICE_NAME_SIZE: UInt = 0x100u</code></div>
+<div class="d" id="MAX_SNEP_SERVER_NAME_SIZE"><code>const val MAX_SNEP_SERVER_NAME_SIZE: UInt = 0x100u</code></div>
+<div class="d" id="GUID_NFC_RADIO_MEDIA_DEVICE_INTERFACE"><code>val GUID_NFC_RADIO_MEDIA_DEVICE_INTERFACE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_NFCSE_RADIO_MEDIA_DEVICE_INTERFACE"><code>val GUID_NFCSE_RADIO_MEDIA_DEVICE_INTERFACE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="NFCRMDDI_IOCTL_BASE"><code>const val NFCRMDDI_IOCTL_BASE: UInt = 0x50u</code></div>
+<div class="d" id="IOCTL_NFCRM_SET_RADIO_STATE"><code>const val IOCTL_NFCRM_SET_RADIO_STATE: UInt = 0x510184u</code></div>
+<div class="d" id="IOCTL_NFCRM_QUERY_RADIO_STATE"><code>const val IOCTL_NFCRM_QUERY_RADIO_STATE: UInt = 0x510188u</code></div>
+<div class="d" id="IOCTL_NFCSERM_SET_RADIO_STATE"><code>const val IOCTL_NFCSERM_SET_RADIO_STATE: UInt = 0x51018cu</code></div>
+<div class="d" id="IOCTL_NFCSERM_QUERY_RADIO_STATE"><code>const val IOCTL_NFCSERM_QUERY_RADIO_STATE: UInt = 0x510190u</code></div>
+<div class="d" id="GUID_DEVINTERFACE_NFCSE"><code>val GUID_DEVINTERFACE_NFCSE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IOCTL_NFCSE_ENUM_ENDPOINTS"><code>const val IOCTL_NFCSE_ENUM_ENDPOINTS: UInt = 0x220800u</code></div>
+<div class="d" id="IOCTL_NFCSE_SUBSCRIBE_FOR_EVENT"><code>const val IOCTL_NFCSE_SUBSCRIBE_FOR_EVENT: UInt = 0x220804u</code></div>
+<div class="d" id="IOCTL_NFCSE_GET_NEXT_EVENT"><code>const val IOCTL_NFCSE_GET_NEXT_EVENT: UInt = 0x220808u</code></div>
+<div class="d" id="IOCTL_NFCSE_SET_CARD_EMULATION_MODE"><code>const val IOCTL_NFCSE_SET_CARD_EMULATION_MODE: UInt = 0x22080cu</code></div>
+<div class="d" id="IOCTL_NFCSE_GET_NFCC_CAPABILITIES"><code>const val IOCTL_NFCSE_GET_NFCC_CAPABILITIES: UInt = 0x220810u</code></div>
+<div class="d" id="IOCTL_NFCSE_GET_ROUTING_TABLE"><code>const val IOCTL_NFCSE_GET_ROUTING_TABLE: UInt = 0x220814u</code></div>
+<div class="d" id="IOCTL_NFCSE_SET_ROUTING_TABLE"><code>const val IOCTL_NFCSE_SET_ROUTING_TABLE: UInt = 0x220818u</code></div>
+<div class="d" id="IOCTL_NFCSE_HCE_REMOTE_RECV"><code>const val IOCTL_NFCSE_HCE_REMOTE_RECV: UInt = 0x220940u</code></div>
+<div class="d" id="IOCTL_NFCSE_HCE_REMOTE_SEND"><code>const val IOCTL_NFCSE_HCE_REMOTE_SEND: UInt = 0x220944u</code></div>
+<div class="d" id="IOCTL_NFCSE_SET_POWER_MODE"><code>const val IOCTL_NFCSE_SET_POWER_MODE: UInt = 0x220948u</code></div>
+<div class="d" id="EVT_TRANSACTION_TAG_AID"><code>const val EVT_TRANSACTION_TAG_AID: UInt = 0x81u</code></div>
+<div class="d" id="EVT_TRANSACTION_TAG_PARAMETERS"><code>const val EVT_TRANSACTION_TAG_PARAMETERS: UInt = 0x82u</code></div>
+<div class="d" id="EVT_TRANSACTION_PARAMETER_MAX_LEN"><code>const val EVT_TRANSACTION_PARAMETER_MAX_LEN: UInt = 0xffu</code></div>
+<div class="d" id="ISO_7816_MINIMUM_AID_LENGTH"><code>const val ISO_7816_MINIMUM_AID_LENGTH: UInt = 0x5u</code></div>
+<div class="d" id="ISO_7816_MAXIMUM_AID_LENGTH"><code>const val ISO_7816_MAXIMUM_AID_LENGTH: UInt = 0x10u</code></div>
+<div class="d" id="NfcType1Tag"><code>const val NfcType1Tag: Int = 0</code></div>
+<div class="d" id="NfcType2Tag"><code>const val NfcType2Tag: Int = 1</code></div>
+<div class="d" id="NfcType3Tag"><code>const val NfcType3Tag: Int = 2</code></div>
+<div class="d" id="NfcType4Tag"><code>const val NfcType4Tag: Int = 3</code></div>
+<div class="d" id="NfcIP1Target"><code>const val NfcIP1Target: Int = 4</code></div>
+<div class="d" id="NfcIP1Initiator"><code>const val NfcIP1Initiator: Int = 5</code></div>
+<div class="d" id="NfcReader"><code>const val NfcReader: Int = 6</code></div>
+<div class="d" id="LinkActivated"><code>const val LinkActivated: Int = 0</code></div>
+<div class="d" id="LinkDeactivated"><code>const val LinkDeactivated: Int = 1</code></div>
+<div class="d" id="NfcConnectBySap"><code>const val NfcConnectBySap: Int = 0</code></div>
+<div class="d" id="NfcConnectByUri"><code>const val NfcConnectByUri: Int = 1</code></div>
+<div class="d" id="NfcLlcpErrorDisconnected"><code>const val NfcLlcpErrorDisconnected: Int = 0</code></div>
+<div class="d" id="NfcLlcpErrorFrameRejected"><code>const val NfcLlcpErrorFrameRejected: Int = 1</code></div>
+<div class="d" id="NfcLlcpErrorBusyCondition"><code>const val NfcLlcpErrorBusyCondition: Int = 2</code></div>
+<div class="d" id="NfcLlcpErrorNotBusyCondition"><code>const val NfcLlcpErrorNotBusyCondition: Int = 3</code></div>
+<div class="d" id="ConnectionOriented"><code>const val ConnectionOriented: Int = 0</code></div>
+<div class="d" id="Connectionless"><code>const val Connectionless: Int = 1</code></div>
+<div class="d" id="NfcDepDefault"><code>const val NfcDepDefault: Int = 0</code></div>
+<div class="d" id="NfcDepPoll"><code>const val NfcDepPoll: Int = 1</code></div>
+<div class="d" id="NfcDepListen"><code>const val NfcDepListen: Int = 2</code></div>
+<div class="d" id="IdleMode"><code>const val IdleMode: Int = 0</code></div>
+<div class="d" id="SleepMode"><code>const val SleepMode: Int = 1</code></div>
+<div class="d" id="Discovery"><code>const val Discovery: Int = 2</code></div>
+<div class="d" id="RfDiscoveryConfig"><code>const val RfDiscoveryConfig: Int = 0</code></div>
+<div class="d" id="RfDiscoveryStart"><code>const val RfDiscoveryStart: Int = 1</code></div>
+<div class="d" id="RFDiscoveryResume"><code>const val RFDiscoveryResume: Int = 2</code></div>
+<div class="d" id="EmulationDisabled"><code>const val EmulationDisabled: Int = 0</code></div>
+<div class="d" id="EmulationEnabled"><code>const val EmulationEnabled: Int = 1</code></div>
+<div class="d" id="SnepRequestGet"><code>const val SnepRequestGet: Int = 0</code></div>
+<div class="d" id="SnepRequestPut"><code>const val SnepRequestPut: Int = 1</code></div>
+<div class="d" id="DefaultSnepServer"><code>const val DefaultSnepServer: Int = 0</code></div>
+<div class="d" id="ExtendedSnepServer"><code>const val ExtendedSnepServer: Int = 1</code></div>
+<div class="d" id="EmulationOff"><code>const val EmulationOff: Int = 0</code></div>
+<div class="d" id="EmulationOnPowerIndependent"><code>const val EmulationOnPowerIndependent: Int = 1</code></div>
+<div class="d" id="EmulationOnPowerDependent"><code>const val EmulationOnPowerDependent: Int = 2</code></div>
+<div class="d" id="EmulationStealthListen"><code>const val EmulationStealthListen: Int = 3</code></div>
+<div class="d" id="ExternalReaderArrival"><code>const val ExternalReaderArrival: Int = 0</code></div>
+<div class="d" id="ExternalReaderDeparture"><code>const val ExternalReaderDeparture: Int = 1</code></div>
+<div class="d" id="ApplicationSelected"><code>const val ApplicationSelected: Int = 2</code></div>
+<div class="d" id="Transaction"><code>const val Transaction: Int = 3</code></div>
+<div class="d" id="HceActivated"><code>const val HceActivated: Int = 4</code></div>
+<div class="d" id="HceDeactivated"><code>const val HceDeactivated: Int = 5</code></div>
+<div class="d" id="ExternalFieldEnter"><code>const val ExternalFieldEnter: Int = 6</code></div>
+<div class="d" id="ExternalFieldExit"><code>const val ExternalFieldExit: Int = 7</code></div>
+<div class="d" id="SEPowerMode_ForceOn"><code>const val SEPowerMode_ForceOn: Int = 0</code></div>
+<div class="d" id="SEPowerMode_AllowOff"><code>const val SEPowerMode_AllowOff: Int = 1</code></div>
+<div class="d" id="RoutingTypeTech"><code>const val RoutingTypeTech: Int = 0</code></div>
+<div class="d" id="RoutingTypeProtocol"><code>const val RoutingTypeProtocol: Int = 1</code></div>
+<div class="d" id="RoutingTypeAid"><code>const val RoutingTypeAid: Int = 2</code></div>
+<div class="d" id="Integrated"><code>const val Integrated: Int = 0</code></div>
+<div class="d" id="External"><code>const val External: Int = 1</code></div>
+<div class="d" id="DeviceHost"><code>const val DeviceHost: Int = 2</code></div>
+</main>
+</body>
+</html>

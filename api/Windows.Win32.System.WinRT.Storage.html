@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.Storage</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.Storage</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-storage:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.storage.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="HANDLE_ACCESS_OPTIONS"><code>typealias HANDLE_ACCESS_OPTIONS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windowsstoragecom/ne-windowsstoragecom-handle_access_options">Microsoft</a></div>
+<div class="d" id="HANDLE_CREATION_OPTIONS"><code>typealias HANDLE_CREATION_OPTIONS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windowsstoragecom/ne-windowsstoragecom-handle_creation_options">Microsoft</a></div>
+<div class="d" id="HANDLE_OPTIONS"><code>typealias HANDLE_OPTIONS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/windowsstoragecom/ne-windowsstoragecom-handle_options">Microsoft</a></div>
+<div class="d" id="HANDLE_SHARING_OPTIONS"><code>typealias HANDLE_SHARING_OPTIONS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windowsstoragecom/ne-windowsstoragecom-handle_sharing_options">Microsoft</a></div>
+<div class="d" id="IOplockBreakingHandler"><code>open class IOplockBreakingHandler(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windowsstoragecom/nn-windowsstoragecom-ioplockbreakinghandler">Microsoft</a><ul><li><code>fun OplockBreaking(): Int</code></li><li><code>IOplockBreakingHandler.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IOplockBreakingHandlerImpl"><code>interface IOplockBreakingHandlerImpl</code><ul><li><code>fun OplockBreaking(): Int</code></li><li><code>IOplockBreakingHandlerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IOplockBreakingHandlerImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IRandomAccessStreamFileAccessMode"><code>open class IRandomAccessStreamFileAccessMode(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windowsstoragecom/nn-windowsstoragecom-irandomaccessstreamfileaccessmode">Microsoft</a><ul><li><code>fun GetMode(fileAccessMode: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetMode(fileAccessMode: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IRandomAccessStreamFileAccessMode.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IRandomAccessStreamFileAccessModeImpl"><code>interface IRandomAccessStreamFileAccessModeImpl</code><ul><li><code>fun GetMode(fileAccessMode: COpaquePointer?): Int</code></li><li><code>IRandomAccessStreamFileAccessModeImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IRandomAccessStreamFileAccessModeImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IStorageFolderHandleAccess"><code>open class IStorageFolderHandleAccess(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windowsstoragecom/nn-windowsstoragecom-istoragefolderhandleaccess">Microsoft</a><ul><li><code>fun Create(fileName: CPointer&lt;*&gt;?, creationOptions: Int, accessOptions: Int, sharingOptions: Int, options: UInt, oplockBreakingHandler: CPointer&lt;*&gt;?, interopHandle: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Create(fileName: CValuesRef&lt;*&gt;?, creationOptions: Int, accessOptions: Int, sharingOptions: Int, options: UInt, oplockBreakingHandler: CValuesRef&lt;*&gt;?, interopHandle: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IStorageFolderHandleAccess.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IStorageFolderHandleAccessImpl"><code>interface IStorageFolderHandleAccessImpl</code><ul><li><code>fun Create(fileName: COpaquePointer?, creationOptions: Int, accessOptions: Int, sharingOptions: Int, options: UInt, oplockBreakingHandler: COpaquePointer?, interopHandle: COpaquePointer?): Int</code></li><li><code>IStorageFolderHandleAccessImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IStorageFolderHandleAccessImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IStorageItemHandleAccess"><code>open class IStorageItemHandleAccess(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windowsstoragecom/nn-windowsstoragecom-istorageitemhandleaccess">Microsoft</a><ul><li><code>fun Create(accessOptions: Int, sharingOptions: Int, options: UInt, oplockBreakingHandler: CPointer&lt;*&gt;?, interopHandle: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Create(accessOptions: Int, sharingOptions: Int, options: UInt, oplockBreakingHandler: CValuesRef&lt;*&gt;?, interopHandle: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IStorageItemHandleAccess.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IStorageItemHandleAccessImpl"><code>interface IStorageItemHandleAccessImpl</code><ul><li><code>fun Create(accessOptions: Int, sharingOptions: Int, options: UInt, oplockBreakingHandler: COpaquePointer?, interopHandle: COpaquePointer?): Int</code></li><li><code>IStorageItemHandleAccessImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IStorageItemHandleAccessImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IUnbufferedFileHandleOplockCallback"><code>open class IUnbufferedFileHandleOplockCallback(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windowsstoragecom/nn-windowsstoragecom-iunbufferedfilehandleoplockcallback">Microsoft</a><ul><li><code>fun OnBrokenCallback(): Int</code></li><li><code>IUnbufferedFileHandleOplockCallback.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IUnbufferedFileHandleOplockCallbackImpl"><code>interface IUnbufferedFileHandleOplockCallbackImpl</code><ul><li><code>fun OnBrokenCallback(): Int</code></li><li><code>IUnbufferedFileHandleOplockCallbackImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IUnbufferedFileHandleOplockCallbackImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IUnbufferedFileHandleProvider"><code>open class IUnbufferedFileHandleProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windowsstoragecom/nn-windowsstoragecom-iunbufferedfilehandleprovider">Microsoft</a><ul><li><code>fun OpenUnbufferedFileHandle(oplockBreakCallback: CPointer&lt;*&gt;?, fileHandle: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OpenUnbufferedFileHandle(oplockBreakCallback: CValuesRef&lt;*&gt;?, fileHandle: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CloseUnbufferedFileHandle(): Int</code></li><li><code>IUnbufferedFileHandleProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IUnbufferedFileHandleProviderImpl"><code>interface IUnbufferedFileHandleProviderImpl</code><ul><li><code>fun OpenUnbufferedFileHandle(oplockBreakCallback: COpaquePointer?, fileHandle: COpaquePointer?): Int</code></li><li><code>fun CloseUnbufferedFileHandle(): Int</code></li><li><code>IUnbufferedFileHandleProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IUnbufferedFileHandleProviderImpl.face: ComFace</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="HAO_NONE"><code>const val HAO_NONE: Int = 0</code></div>
+<div class="d" id="HAO_READ_ATTRIBUTES"><code>const val HAO_READ_ATTRIBUTES: Int = 128</code></div>
+<div class="d" id="HAO_READ"><code>const val HAO_READ: Int = 1179785</code></div>
+<div class="d" id="HAO_WRITE"><code>const val HAO_WRITE: Int = 1179926</code></div>
+<div class="d" id="HAO_DELETE"><code>const val HAO_DELETE: Int = 65536</code></div>
+<div class="d" id="HCO_CREATE_NEW"><code>const val HCO_CREATE_NEW: Int = 1</code></div>
+<div class="d" id="HCO_CREATE_ALWAYS"><code>const val HCO_CREATE_ALWAYS: Int = 2</code></div>
+<div class="d" id="HCO_OPEN_EXISTING"><code>const val HCO_OPEN_EXISTING: Int = 3</code></div>
+<div class="d" id="HCO_OPEN_ALWAYS"><code>const val HCO_OPEN_ALWAYS: Int = 4</code></div>
+<div class="d" id="HCO_TRUNCATE_EXISTING"><code>const val HCO_TRUNCATE_EXISTING: Int = 5</code></div>
+<div class="d" id="HO_NONE"><code>const val HO_NONE: UInt = 0x0u</code></div>
+<div class="d" id="HO_OPEN_REQUIRING_OPLOCK"><code>const val HO_OPEN_REQUIRING_OPLOCK: UInt = 0x40000u</code></div>
+<div class="d" id="HO_DELETE_ON_CLOSE"><code>const val HO_DELETE_ON_CLOSE: UInt = 0x4000000u</code></div>
+<div class="d" id="HO_SEQUENTIAL_SCAN"><code>const val HO_SEQUENTIAL_SCAN: UInt = 0x8000000u</code></div>
+<div class="d" id="HO_RANDOM_ACCESS"><code>const val HO_RANDOM_ACCESS: UInt = 0x10000000u</code></div>
+<div class="d" id="HO_NO_BUFFERING"><code>const val HO_NO_BUFFERING: UInt = 0x20000000u</code></div>
+<div class="d" id="HO_OVERLAPPED"><code>const val HO_OVERLAPPED: UInt = 0x40000000u</code></div>
+<div class="d" id="HO_WRITE_THROUGH"><code>const val HO_WRITE_THROUGH: UInt = 0x80000000u</code></div>
+<div class="d" id="HSO_SHARE_NONE"><code>const val HSO_SHARE_NONE: Int = 0</code></div>
+<div class="d" id="HSO_SHARE_READ"><code>const val HSO_SHARE_READ: Int = 1</code></div>
+<div class="d" id="HSO_SHARE_WRITE"><code>const val HSO_SHARE_WRITE: Int = 2</code></div>
+<div class="d" id="HSO_SHARE_DELETE"><code>const val HSO_SHARE_DELETE: Int = 4</code></div>
+</main>
+</body>
+</html>

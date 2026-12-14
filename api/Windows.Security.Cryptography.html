@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Security.Cryptography</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Security.Cryptography</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-security-cryptography:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.security.cryptography.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.security.cryptography">Microsoft's documentation of Windows.Security.Cryptography</a></p>
+<h2>Types</h2>
+<div class="d" id="BinaryStringEncoding"><code>object BinaryStringEncoding</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.Cryptography.BinaryStringEncoding">Microsoft</a><ul><li><code>const val Utf8: Int = 0</code></li><li><code>const val Utf16LE: Int = 1</code></li><li><code>const val Utf16BE: Int = 2</code></li></ul></div>
+<div class="d" id="CryptographicBuffer"><code>class CryptographicBuffer(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.Cryptography.CryptographicBuffer">Microsoft</a><ul><li><code>CryptographicBuffer.compare(object1: Inspectable?, object2: Inspectable?): Boolean</code></li><li><code>CryptographicBuffer.generateRandom(length: UInt): windows.storage.streams.IBuffer?</code></li><li><code>CryptographicBuffer.generateRandomNumber(): UInt</code></li><li><code>CryptographicBuffer.decodeFromHexString(value0: String): windows.storage.streams.IBuffer?</code></li><li><code>CryptographicBuffer.encodeToHexString(buffer: Inspectable?): String</code></li><li><code>CryptographicBuffer.decodeFromBase64String(value0: String): windows.storage.streams.IBuffer?</code></li><li><code>CryptographicBuffer.encodeToBase64String(buffer: Inspectable?): String</code></li><li><code>CryptographicBuffer.convertStringToBinary(value0: String, encoding: Int): windows.storage.streams.IBuffer?</code></li><li><code>CryptographicBuffer.convertBinaryToString(encoding: Int, buffer: Inspectable?): String</code></li></ul></div>
+</main>
+</body>
+</html>

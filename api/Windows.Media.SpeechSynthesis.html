@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Media.SpeechSynthesis</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Media.SpeechSynthesis</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-media-speechsynthesis:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.media.speechsynthesis.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.media.speechsynthesis">Microsoft's documentation of Windows.Media.SpeechSynthesis</a></p>
+<h2>Types</h2>
+<div class="d" id="SpeechAppendedSilence"><code>object SpeechAppendedSilence</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.SpeechSynthesis.SpeechAppendedSilence">Microsoft</a><ul><li><code>const val Default: Int = 0</code></li><li><code>const val Min: Int = 1</code></li></ul></div>
+<div class="d" id="SpeechPunctuationSilence"><code>object SpeechPunctuationSilence</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.SpeechSynthesis.SpeechPunctuationSilence">Microsoft</a><ul><li><code>const val Default: Int = 0</code></li><li><code>const val Min: Int = 1</code></li></ul></div>
+<div class="d" id="IVectorView_IMediaMarker"><code>class IVectorView_IMediaMarker(ptr: COpaquePointer) : ComVector&lt;windows.media.IMediaMarker?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.media.IMediaMarker?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_IMediaMarker.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_TimedMetadataTrack"><code>class IVectorView_TimedMetadataTrack(ptr: COpaquePointer) : ComVector&lt;windows.media.core.TimedMetadataTrack?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.media.core.TimedMetadataTrack?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_TimedMetadataTrack.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpeechSynthesisStream"><code>class SpeechSynthesisStream(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.SpeechSynthesis.SpeechSynthesisStream">Microsoft</a><ul><li><code>val markers: windows.media.speechsynthesis.IVectorView_IMediaMarker?</code></li><li><code>val contentType: String</code></li><li><code>var size: ULong</code></li><li><code>fun getInputStreamAt(position: ULong): windows.storage.streams.IInputStream?</code></li><li><code>fun getOutputStreamAt(position: ULong): windows.storage.streams.IOutputStream?</code></li><li><code>val position: ULong</code></li><li><code>fun seek(position: ULong): Unit</code></li><li><code>fun cloneStream(): windows.storage.streams.IRandomAccessStream?</code></li><li><code>val canRead: Boolean</code></li><li><code>val canWrite: Boolean</code></li><li><code>fun close(): Unit</code></li><li><code>val timedMetadataTracks: windows.media.speechsynthesis.IVectorView_TimedMetadataTrack?</code></li><li><code>SpeechSynthesisStream.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_VoiceInformation"><code>class IVectorView_VoiceInformation(ptr: COpaquePointer) : ComVector&lt;windows.media.speechsynthesis.VoiceInformation?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.media.speechsynthesis.VoiceInformation?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_VoiceInformation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpeechSynthesizer"><code>class SpeechSynthesizer(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.SpeechSynthesis.SpeechSynthesizer">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var voice: windows.media.speechsynthesis.VoiceInformation?</code></li><li><code>fun close(): Unit</code></li><li><code>val options: windows.media.speechsynthesis.SpeechSynthesizerOptions?</code></li><li><code>SpeechSynthesizer.IID: CValue&lt;GUID&gt;</code></li><li><code>SpeechSynthesizer.allVoices: windows.media.speechsynthesis.IVectorView_VoiceInformation?</code></li><li><code>SpeechSynthesizer.defaultVoice: windows.media.speechsynthesis.VoiceInformation?</code></li></ul></div>
+<div class="d" id="SpeechSynthesizerOptions"><code>class SpeechSynthesizerOptions(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.SpeechSynthesis.SpeechSynthesizerOptions">Microsoft</a><ul><li><code>var includeWordBoundaryMetadata: Boolean</code></li><li><code>var includeSentenceBoundaryMetadata: Boolean</code></li><li><code>var audioVolume: Double</code></li><li><code>var speakingRate: Double</code></li><li><code>var audioPitch: Double</code></li><li><code>var appendedSilence: Int</code></li><li><code>var punctuationSilence: Int</code></li><li><code>SpeechSynthesizerOptions.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="VoiceGender"><code>object VoiceGender</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.SpeechSynthesis.VoiceGender">Microsoft</a><ul><li><code>const val Male: Int = 0</code></li><li><code>const val Female: Int = 1</code></li></ul></div>
+<div class="d" id="VoiceInformation"><code>class VoiceInformation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.SpeechSynthesis.VoiceInformation">Microsoft</a><ul><li><code>val displayName: String</code></li><li><code>val id: String</code></li><li><code>val language: String</code></li><li><code>val description: String</code></li><li><code>val gender: Int</code></li><li><code>VoiceInformation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_IMediaMarker"><code>val IID_IVectorView_IMediaMarker: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperationWithProgress_UInt32_UInt32"><code>val IID_IAsyncOperationWithProgress_UInt32_UInt32: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_Boolean"><code>val IID_IAsyncOperation_Boolean: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperationWithProgress_IBuffer_UInt32"><code>val IID_IAsyncOperationWithProgress_IBuffer_UInt32: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_TimedMetadataTrack"><code>val IID_IVectorView_TimedMetadataTrack: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_SpeechSynthesisStream"><code>val IID_IAsyncOperation_SpeechSynthesisStream: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_VoiceInformation"><code>val IID_IVectorView_VoiceInformation: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

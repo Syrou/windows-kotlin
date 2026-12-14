@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Xaml.Navigation</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Xaml.Navigation</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-xaml:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.xaml.navigation.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.xaml.navigation">Microsoft's documentation of Windows.UI.Xaml.Navigation</a></p>
+<h2>Types</h2>
+<div class="d" id="FrameNavigationOptions"><code>class FrameNavigationOptions(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Navigation.FrameNavigationOptions">Microsoft</a><ul><li><code>var isNavigationStackEnabled: Boolean</code></li><li><code>var transitionInfoOverride: windows.ui.xaml.media.animation.NavigationTransitionInfo?</code></li><li><code>FrameNavigationOptions.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="NavigatingCancelEventArgs"><code>class NavigatingCancelEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Navigation.NavigatingCancelEventArgs">Microsoft</a><ul><li><code>var cancel: Boolean</code></li><li><code>val navigationMode: Int</code></li><li><code>val parameter: Inspectable?</code></li><li><code>val navigationTransitionInfo: windows.ui.xaml.media.animation.NavigationTransitionInfo?</code></li><li><code>NavigatingCancelEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="NavigationCacheMode"><code>object NavigationCacheMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Navigation.NavigationCacheMode">Microsoft</a><ul><li><code>const val Disabled: Int = 0</code></li><li><code>const val Required: Int = 1</code></li><li><code>const val Enabled: Int = 2</code></li></ul></div>
+<div class="d" id="NavigationEventArgs"><code>class NavigationEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Navigation.NavigationEventArgs">Microsoft</a><ul><li><code>val content: Inspectable?</code></li><li><code>val parameter: Inspectable?</code></li><li><code>val navigationMode: Int</code></li><li><code>var uri: windows.foundation.Uri?</code></li><li><code>val navigationTransitionInfo: windows.ui.xaml.media.animation.NavigationTransitionInfo?</code></li><li><code>NavigationEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="NavigationFailedEventArgs"><code>class NavigationFailedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Navigation.NavigationFailedEventArgs">Microsoft</a><ul><li><code>val exception: windows.foundation.HResult</code></li><li><code>var handled: Boolean</code></li><li><code>NavigationFailedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="NavigationMode"><code>object NavigationMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Navigation.NavigationMode">Microsoft</a><ul><li><code>const val New: Int = 0</code></li><li><code>const val Back: Int = 1</code></li><li><code>const val Forward: Int = 2</code></li><li><code>const val Refresh: Int = 3</code></li></ul></div>
+<div class="d" id="PageStackEntry"><code>class PageStackEntry(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Navigation.PageStackEntry">Microsoft</a><ul><li><code>val parameter: Inspectable?</code></li><li><code>val navigationTransitionInfo: windows.ui.xaml.media.animation.NavigationTransitionInfo?</code></li><li><code>PageStackEntry.IID: CValue&lt;GUID&gt;</code></li><li><code>PageStackEntry.sourcePageTypeProperty: windows.ui.xaml.DependencyProperty?</code></li></ul></div>
+</main>
+</body>
+</html>

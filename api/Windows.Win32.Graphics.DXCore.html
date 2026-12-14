@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Graphics.DXCore</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Graphics.DXCore</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-graphics-dxcore:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.graphics.dxcore.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="DXCoreAdapterEngineIndex"><code>class DXCoreAdapterEngineIndex(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var physicalAdapterIndex: UInt</code></li><li><code>var engineIndex: UInt</code></li></ul></div>
+<div class="d" id="DXCoreAdapterMemoryBudget"><code>class DXCoreAdapterMemoryBudget(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/ns-dxcore_interface-dxcoreadaptermemorybudget">Microsoft</a><ul><li><code>var budget: ULong</code></li><li><code>var currentUsage: ULong</code></li><li><code>var availableForReservation: ULong</code></li><li><code>var currentReservation: ULong</code></li></ul></div>
+<div class="d" id="DXCoreAdapterMemoryBudgetNodeSegmentGroup"><code>class DXCoreAdapterMemoryBudgetNodeSegmentGroup(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/ns-dxcore_interface-dxcoreadaptermemorybudgetnodesegmentgroup">Microsoft</a><ul><li><code>var nodeIndex: UInt</code></li><li><code>var segmentGroup: UInt</code></li></ul></div>
+<div class="d" id="DXCoreAdapterPreference"><code>typealias DXCoreAdapterPreference = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/ne-dxcore_interface-dxcoreadapterpreference">Microsoft</a></div>
+<div class="d" id="DXCoreAdapterProcessSetQueryInput"><code>class DXCoreAdapterProcessSetQueryInput(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var arraySize: UInt</code></li><li><code>var processIds: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DXCoreAdapterProcessSetQueryOutput"><code>class DXCoreAdapterProcessSetQueryOutput(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var processesWritten: UInt</code></li><li><code>var processesTotal: UInt</code></li></ul></div>
+<div class="d" id="DXCoreAdapterProperty"><code>typealias DXCoreAdapterProperty = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/ne-dxcore_interface-dxcoreadapterproperty">Microsoft</a></div>
+<div class="d" id="DXCoreAdapterState"><code>typealias DXCoreAdapterState = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/ne-dxcore_interface-dxcoreadapterstate">Microsoft</a></div>
+<div class="d" id="DXCoreEngineNamePropertyInput"><code>class DXCoreEngineNamePropertyInput(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val adapterEngineIndex: DXCoreAdapterEngineIndex</code></li><li><code>var engineNameLength: UInt</code></li><li><code>var engineName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DXCoreEngineNamePropertyOutput"><code>class DXCoreEngineNamePropertyOutput(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var engineNameLength: UInt</code></li></ul></div>
+<div class="d" id="DXCoreEngineQueryInput"><code>class DXCoreEngineQueryInput(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val adapterEngineIndex: DXCoreAdapterEngineIndex</code></li><li><code>var processId: UInt</code></li></ul></div>
+<div class="d" id="DXCoreEngineQueryOutput"><code>class DXCoreEngineQueryOutput(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var runningTime: ULong</code></li><li><code>var processQuerySucceeded: UByte</code></li></ul></div>
+<div class="d" id="DXCoreFrequencyQueryOutput"><code>class DXCoreFrequencyQueryOutput(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var frequency: ULong</code></li><li><code>var maxFrequency: ULong</code></li><li><code>var maxOverclockedFrequency: ULong</code></li></ul></div>
+<div class="d" id="DXCoreHardwareID"><code>class DXCoreHardwareID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/ns-dxcore_interface-dxcorehardwareid">Microsoft</a><ul><li><code>var vendorID: UInt</code></li><li><code>var deviceID: UInt</code></li><li><code>var subSysID: UInt</code></li><li><code>var revision: UInt</code></li></ul></div>
+<div class="d" id="DXCoreHardwareIDParts"><code>class DXCoreHardwareIDParts(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var vendorID: UInt</code></li><li><code>var deviceID: UInt</code></li><li><code>var subSystemID: UInt</code></li><li><code>var subVendorID: UInt</code></li><li><code>var revisionID: UInt</code></li></ul></div>
+<div class="d" id="DXCoreHardwareTypeFilterFlags"><code>typealias DXCoreHardwareTypeFilterFlags = UInt</code></div>
+<div class="d" id="DXCoreMemoryQueryInput"><code>class DXCoreMemoryQueryInput(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var physicalAdapterIndex: UInt</code></li><li><code>var memoryType: UInt</code></li></ul></div>
+<div class="d" id="DXCoreMemoryType"><code>typealias DXCoreMemoryType = UInt</code></div>
+<div class="d" id="DXCoreMemoryUsage"><code>class DXCoreMemoryUsage(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var committed: ULong</code></li><li><code>var resident: ULong</code></li></ul></div>
+<div class="d" id="DXCoreNotificationType"><code>typealias DXCoreNotificationType = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/ne-dxcore_interface-dxcorenotificationtype">Microsoft</a></div>
+<div class="d" id="DXCoreProcessMemoryQueryInput"><code>class DXCoreProcessMemoryQueryInput(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var physicalAdapterIndex: UInt</code></li><li><code>var memoryType: UInt</code></li><li><code>var processId: UInt</code></li></ul></div>
+<div class="d" id="DXCoreProcessMemoryQueryOutput"><code>class DXCoreProcessMemoryQueryOutput(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val memoryUsage: DXCoreMemoryUsage</code></li><li><code>var processQuerySucceeded: UByte</code></li></ul></div>
+<div class="d" id="DXCoreRuntimeFilterFlags"><code>typealias DXCoreRuntimeFilterFlags = UInt</code></div>
+<div class="d" id="DXCoreSegmentGroup"><code>typealias DXCoreSegmentGroup = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/ne-dxcore_interface-dxcoresegmentgroup">Microsoft</a></div>
+<div class="d" id="DXCoreSingleAdapterHybridMode"><code>typealias DXCoreSingleAdapterHybridMode = UInt</code></div>
+<div class="d" id="DXCoreWorkload"><code>typealias DXCoreWorkload = UInt</code></div>
+<div class="d" id="IDXCoreAdapter"><code>open class IDXCoreAdapter(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/nn-dxcore_interface-idxcoreadapter">Microsoft</a><ul><li><code>fun IsValid(): UByte</code></li><li><code>fun IsAttributeSupported(attributeGUID: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun IsAttributeSupported(attributeGUID: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun IsPropertySupported(property: UInt): UByte</code></li><li><code>fun GetProperty(property: UInt, bufferSize: ULong, propertyData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetProperty(property: UInt, bufferSize: ULong, propertyData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetPropertySize(property: UInt, bufferSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetPropertySize(property: UInt, bufferSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun IsQueryStateSupported(property: UInt): UByte</code></li><li><code>fun QueryState(state: UInt, inputStateDetailsSize: ULong, inputStateDetails: CPointer&lt;*&gt;?, outputBufferSize: ULong, outputBuffer: CPointer&lt;*&gt;?): Int</code></li><li><code>fun QueryState(state: UInt, inputStateDetailsSize: ULong, inputStateDetails: CValuesRef&lt;*&gt;?, outputBufferSize: ULong, outputBuffer: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun IsSetStateSupported(property: UInt): UByte</code></li><li><code>fun SetState(state: UInt, inputStateDetailsSize: ULong, inputStateDetails: CPointer&lt;*&gt;?, inputDataSize: ULong, inputData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetState(state: UInt, inputStateDetailsSize: ULong, inputStateDetails: CValuesRef&lt;*&gt;?, inputDataSize: ULong, inputData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetFactory(riid: CPointer&lt;*&gt;?, ppvFactory: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetFactory(riid: CValuesRef&lt;*&gt;?, ppvFactory: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDXCoreAdapter.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDXCoreAdapterImpl"><code>interface IDXCoreAdapterImpl</code><ul><li><code>fun GetProperty(property: UInt, bufferSize: ULong, propertyData: COpaquePointer?): Int</code></li><li><code>fun GetPropertySize(property: UInt, bufferSize: COpaquePointer?): Int</code></li><li><code>fun QueryState(state: UInt, inputStateDetailsSize: ULong, inputStateDetails: COpaquePointer?, outputBufferSize: ULong, outputBuffer: COpaquePointer?): Int</code></li><li><code>fun SetState(state: UInt, inputStateDetailsSize: ULong, inputStateDetails: COpaquePointer?, inputDataSize: ULong, inputData: COpaquePointer?): Int</code></li><li><code>fun GetFactory(riid: COpaquePointer?, ppvFactory: COpaquePointer?): Int</code></li><li><code>IDXCoreAdapterImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDXCoreAdapterImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDXCoreAdapter1"><code>open class IDXCoreAdapter1(ptr: COpaquePointer) : IDXCoreAdapter(ptr)</code><ul><li><code>fun GetPropertyWithInput(property: UInt, inputPropertyDetailsSize: ULong, inputPropertyDetails: CPointer&lt;*&gt;?, outputBufferSize: ULong, outputBuffer: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetPropertyWithInput(property: UInt, inputPropertyDetailsSize: ULong, inputPropertyDetails: CValuesRef&lt;*&gt;?, outputBufferSize: ULong, outputBuffer: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDXCoreAdapter1.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDXCoreAdapter1Impl"><code>interface IDXCoreAdapter1Impl : IDXCoreAdapterImpl</code><ul><li><code>fun GetPropertyWithInput(property: UInt, inputPropertyDetailsSize: ULong, inputPropertyDetails: COpaquePointer?, outputBufferSize: ULong, outputBuffer: COpaquePointer?): Int</code></li><li><code>IDXCoreAdapter1Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDXCoreAdapter1Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDXCoreAdapterFactory"><code>open class IDXCoreAdapterFactory(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/nn-dxcore_interface-idxcoreadapterfactory">Microsoft</a><ul><li><code>fun CreateAdapterList(numAttributes: UInt, filterAttributes: CPointer&lt;*&gt;?, riid: CPointer&lt;*&gt;?, ppvAdapterList: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateAdapterList(numAttributes: UInt, filterAttributes: CValuesRef&lt;*&gt;?, riid: CValuesRef&lt;*&gt;?, ppvAdapterList: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetAdapterByLuid(adapterLUID: CPointer&lt;*&gt;?, riid: CPointer&lt;*&gt;?, ppvAdapter: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetAdapterByLuid(adapterLUID: CValuesRef&lt;*&gt;?, riid: CValuesRef&lt;*&gt;?, ppvAdapter: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun IsNotificationTypeSupported(notificationType: UInt): UByte</code></li><li><code>fun RegisterEventNotification(dxCoreObject: CPointer&lt;*&gt;?, notificationType: UInt, callbackFunction: CPointer&lt;*&gt;?, callbackContext: CPointer&lt;*&gt;?, eventCookie: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RegisterEventNotification(dxCoreObject: CValuesRef&lt;*&gt;?, notificationType: UInt, callbackFunction: CValuesRef&lt;*&gt;?, callbackContext: CValuesRef&lt;*&gt;?, eventCookie: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun UnregisterEventNotification(eventCookie: UInt): Int</code></li><li><code>IDXCoreAdapterFactory.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDXCoreAdapterFactoryImpl"><code>interface IDXCoreAdapterFactoryImpl</code><ul><li><code>fun CreateAdapterList(numAttributes: UInt, filterAttributes: COpaquePointer?, riid: COpaquePointer?, ppvAdapterList: COpaquePointer?): Int</code></li><li><code>fun GetAdapterByLuid(adapterLUID: COpaquePointer?, riid: COpaquePointer?, ppvAdapter: COpaquePointer?): Int</code></li><li><code>fun RegisterEventNotification(dxCoreObject: COpaquePointer?, notificationType: UInt, callbackFunction: COpaquePointer?, callbackContext: COpaquePointer?, eventCookie: COpaquePointer?): Int</code></li><li><code>fun UnregisterEventNotification(eventCookie: UInt): Int</code></li><li><code>IDXCoreAdapterFactoryImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDXCoreAdapterFactoryImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDXCoreAdapterFactory1"><code>open class IDXCoreAdapterFactory1(ptr: COpaquePointer) : IDXCoreAdapterFactory(ptr)</code><ul><li><code>fun CreateAdapterListByWorkload(workload: UInt, runtimeFilter: UInt, hardwareTypeFilter: UInt, riid: CPointer&lt;*&gt;?, ppvAdapterList: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateAdapterListByWorkload(workload: UInt, runtimeFilter: UInt, hardwareTypeFilter: UInt, riid: CValuesRef&lt;*&gt;?, ppvAdapterList: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDXCoreAdapterFactory1.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDXCoreAdapterFactory1Impl"><code>interface IDXCoreAdapterFactory1Impl : IDXCoreAdapterFactoryImpl</code><ul><li><code>fun CreateAdapterListByWorkload(workload: UInt, runtimeFilter: UInt, hardwareTypeFilter: UInt, riid: COpaquePointer?, ppvAdapterList: COpaquePointer?): Int</code></li><li><code>IDXCoreAdapterFactory1Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDXCoreAdapterFactory1Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDXCoreAdapterList"><code>open class IDXCoreAdapterList(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dxcore_interface/nn-dxcore_interface-idxcoreadapterlist">Microsoft</a><ul><li><code>fun GetAdapter(index: UInt, riid: CPointer&lt;*&gt;?, ppvAdapter: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetAdapter(index: UInt, riid: CValuesRef&lt;*&gt;?, ppvAdapter: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetAdapterCount(): UInt</code></li><li><code>fun IsStale(): UByte</code></li><li><code>fun GetFactory(riid: CPointer&lt;*&gt;?, ppvFactory: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetFactory(riid: CValuesRef&lt;*&gt;?, ppvFactory: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Sort(numPreferences: UInt, preferences: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Sort(numPreferences: UInt, preferences: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun IsAdapterPreferenceSupported(preference: UInt): UByte</code></li><li><code>IDXCoreAdapterList.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDXCoreAdapterListImpl"><code>interface IDXCoreAdapterListImpl</code><ul><li><code>fun GetAdapter(index: UInt, riid: COpaquePointer?, ppvAdapter: COpaquePointer?): Int</code></li><li><code>fun GetFactory(riid: COpaquePointer?, ppvFactory: COpaquePointer?): Int</code></li><li><code>fun Sort(numPreferences: UInt, preferences: COpaquePointer?): Int</code></li><li><code>IDXCoreAdapterListImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDXCoreAdapterListImpl.face: ComFace</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="DXCoreCreateAdapterFactory"><code>fun DXCoreCreateAdapterFactory(riid: CPointer&lt;*&gt;?, ppvFactory: CPointer&lt;*&gt;?): Int<br>fun DXCoreCreateAdapterFactory(riid: CValuesRef&lt;*&gt;?, ppvFactory: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/dxcore/dxcore/nf-dxcore-dxcorecreateadapterfactory">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="_FACDXCORE"><code>const val _FACDXCORE: UInt = 0x880u</code></div>
+<div class="d" id="DXCORE_ADAPTER_ATTRIBUTE_D3D11_GRAPHICS"><code>val DXCORE_ADAPTER_ATTRIBUTE_D3D11_GRAPHICS: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DXCORE_ADAPTER_ATTRIBUTE_D3D12_GRAPHICS"><code>val DXCORE_ADAPTER_ATTRIBUTE_D3D12_GRAPHICS: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DXCORE_ADAPTER_ATTRIBUTE_D3D12_CORE_COMPUTE"><code>val DXCORE_ADAPTER_ATTRIBUTE_D3D12_CORE_COMPUTE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DXCORE_ADAPTER_ATTRIBUTE_D3D12_GENERIC_ML"><code>val DXCORE_ADAPTER_ATTRIBUTE_D3D12_GENERIC_ML: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DXCORE_ADAPTER_ATTRIBUTE_D3D12_GENERIC_MEDIA"><code>val DXCORE_ADAPTER_ATTRIBUTE_D3D12_GENERIC_MEDIA: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DXCORE_HARDWARE_TYPE_ATTRIBUTE_GPU"><code>val DXCORE_HARDWARE_TYPE_ATTRIBUTE_GPU: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DXCORE_HARDWARE_TYPE_ATTRIBUTE_COMPUTE_ACCELERATOR"><code>val DXCORE_HARDWARE_TYPE_ATTRIBUTE_COMPUTE_ACCELERATOR: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DXCORE_HARDWARE_TYPE_ATTRIBUTE_NPU"><code>val DXCORE_HARDWARE_TYPE_ATTRIBUTE_NPU: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DXCORE_HARDWARE_TYPE_ATTRIBUTE_MEDIA_ACCELERATOR"><code>val DXCORE_HARDWARE_TYPE_ATTRIBUTE_MEDIA_ACCELERATOR: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="Hardware"><code>const val Hardware: UInt = 0x0u</code></div>
+<div class="d" id="MinimumPower"><code>const val MinimumPower: UInt = 0x1u</code></div>
+<div class="d" id="HighPerformance"><code>const val HighPerformance: UInt = 0x2u</code></div>
+<div class="d" id="InstanceLuid"><code>const val InstanceLuid: UInt = 0x0u</code></div>
+<div class="d" id="DriverVersion"><code>const val DriverVersion: UInt = 0x1u</code></div>
+<div class="d" id="DriverDescription"><code>const val DriverDescription: UInt = 0x2u</code></div>
+<div class="d" id="HardwareID"><code>const val HardwareID: UInt = 0x3u</code></div>
+<div class="d" id="KmdModelVersion"><code>const val KmdModelVersion: UInt = 0x4u</code></div>
+<div class="d" id="ComputePreemptionGranularity"><code>const val ComputePreemptionGranularity: UInt = 0x5u</code></div>
+<div class="d" id="GraphicsPreemptionGranularity"><code>const val GraphicsPreemptionGranularity: UInt = 0x6u</code></div>
+<div class="d" id="DedicatedAdapterMemory"><code>const val DedicatedAdapterMemory: UInt = 0x7u</code></div>
+<div class="d" id="DedicatedSystemMemory"><code>const val DedicatedSystemMemory: UInt = 0x8u</code></div>
+<div class="d" id="SharedSystemMemory"><code>const val SharedSystemMemory: UInt = 0x9u</code></div>
+<div class="d" id="AcgCompatible"><code>const val AcgCompatible: UInt = 0xau</code></div>
+<div class="d" id="IsHardware"><code>const val IsHardware: UInt = 0xbu</code></div>
+<div class="d" id="IsIntegrated"><code>const val IsIntegrated: UInt = 0xcu</code></div>
+<div class="d" id="IsDetachable"><code>const val IsDetachable: UInt = 0xdu</code></div>
+<div class="d" id="HardwareIDParts"><code>const val HardwareIDParts: UInt = 0xeu</code></div>
+<div class="d" id="PhysicalAdapterCount"><code>const val PhysicalAdapterCount: UInt = 0xfu</code></div>
+<div class="d" id="AdapterEngineCount"><code>const val AdapterEngineCount: UInt = 0x10u</code></div>
+<div class="d" id="AdapterEngineName"><code>const val AdapterEngineName: UInt = 0x11u</code></div>
+<div class="d" id="IsDriverUpdateInProgress"><code>const val IsDriverUpdateInProgress: UInt = 0x0u</code></div>
+<div class="d" id="AdapterMemoryBudget"><code>const val AdapterMemoryBudget: UInt = 0x1u</code></div>
+<div class="d" id="AdapterMemoryUsageBytes"><code>const val AdapterMemoryUsageBytes: UInt = 0x2u</code></div>
+<div class="d" id="AdapterMemoryUsageByProcessBytes"><code>const val AdapterMemoryUsageByProcessBytes: UInt = 0x3u</code></div>
+<div class="d" id="AdapterEngineRunningTimeMicroseconds"><code>const val AdapterEngineRunningTimeMicroseconds: UInt = 0x4u</code></div>
+<div class="d" id="AdapterEngineRunningTimeByProcessMicroseconds"><code>const val AdapterEngineRunningTimeByProcessMicroseconds: UInt = 0x5u</code></div>
+<div class="d" id="AdapterTemperatureCelsius"><code>const val AdapterTemperatureCelsius: UInt = 0x6u</code></div>
+<div class="d" id="AdapterInUseProcessCount"><code>const val AdapterInUseProcessCount: UInt = 0x7u</code></div>
+<div class="d" id="AdapterInUseProcessSet"><code>const val AdapterInUseProcessSet: UInt = 0x8u</code></div>
+<div class="d" id="AdapterEngineFrequencyHertz"><code>const val AdapterEngineFrequencyHertz: UInt = 0x9u</code></div>
+<div class="d" id="AdapterMemoryFrequencyHertz"><code>const val AdapterMemoryFrequencyHertz: UInt = 0xau</code></div>
+<div class="d" id="SingleAdapterHybridMode"><code>const val SingleAdapterHybridMode: UInt = 0xbu</code></div>
+<div class="d" id="None"><code>const val None: UInt = 0x0u</code></div>
+<div class="d" id="GPU"><code>const val GPU: UInt = 0x1u</code></div>
+<div class="d" id="ComputeAccelerator"><code>const val ComputeAccelerator: UInt = 0x2u</code></div>
+<div class="d" id="NPU"><code>const val NPU: UInt = 0x4u</code></div>
+<div class="d" id="MediaAccelerator"><code>const val MediaAccelerator: UInt = 0x8u</code></div>
+<div class="d" id="Dedicated"><code>const val Dedicated: UInt = 0x0u</code></div>
+<div class="d" id="Shared"><code>const val Shared: UInt = 0x1u</code></div>
+<div class="d" id="AdapterListStale"><code>const val AdapterListStale: UInt = 0x0u</code></div>
+<div class="d" id="AdapterNoLongerValid"><code>const val AdapterNoLongerValid: UInt = 0x1u</code></div>
+<div class="d" id="AdapterBudgetChange"><code>const val AdapterBudgetChange: UInt = 0x2u</code></div>
+<div class="d" id="AdapterHardwareContentProtectionTeardown"><code>const val AdapterHardwareContentProtectionTeardown: UInt = 0x3u</code></div>
+<div class="d" id="D3D11"><code>const val D3D11: UInt = 0x1u</code></div>
+<div class="d" id="D3D12"><code>const val D3D12: UInt = 0x2u</code></div>
+<div class="d" id="Local"><code>const val Local: UInt = 0x0u</code></div>
+<div class="d" id="NonLocal"><code>const val NonLocal: UInt = 0x1u</code></div>
+<div class="d" id="Unspecified"><code>const val Unspecified: UInt = 0x0u</code></div>
+<div class="d" id="Graphics"><code>const val Graphics: UInt = 0x0u</code></div>
+<div class="d" id="Compute"><code>const val Compute: UInt = 0x1u</code></div>
+<div class="d" id="Media"><code>const val Media: UInt = 0x2u</code></div>
+<div class="d" id="MachineLearning"><code>const val MachineLearning: UInt = 0x3u</code></div>
+</main>
+</body>
+</html>

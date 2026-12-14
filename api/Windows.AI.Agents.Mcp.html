@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.AI.Agents.Mcp</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.AI.Agents.Mcp</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ai-agents-mcp:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ai.agents.mcp.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ai.agents.mcp">Microsoft's documentation of Windows.AI.Agents.Mcp</a></p>
+<h2>Types</h2>
+<div class="d" id="IMcpMessageFilterExperimental"><code>class IMcpMessageFilterExperimental(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Agents.Mcp.IMcpMessageFilterExperimental">Microsoft</a><ul><li><code>fun initialize(clientAppUserModelId: String, clientProcessId: UInt, serverIdentity: String, serverName: String, serverProcessId: UInt): Unit</code></li><li><code>fun onMessage(message: String, direction: Int, filterResponse: windows.ai.agents.mcp.McpMessageFilterResponse?): Unit</code></li><li><code>IMcpMessageFilterExperimental.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMcpMessageFilterExperimental2"><code>class IMcpMessageFilterExperimental2(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Agents.Mcp.IMcpMessageFilterExperimental2">Microsoft</a><ul><li><code>fun initialize(clientProcessIdentifier: String, clientProcessId: UInt, serverProcessIdentifier: String, serverProcessId: UInt, serverId: String): Boolean</code></li><li><code>fun onMessage(message: String, direction: Int, filterResponse: windows.ai.agents.mcp.McpMessageFilterResponse?): Unit</code></li><li><code>IMcpMessageFilterExperimental2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMcpMessageFilterResponseExperimental"><code>class IMcpMessageFilterResponseExperimental(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Agents.Mcp.IMcpMessageFilterResponseExperimental">Microsoft</a><ul><li><code>var isAllowed: Boolean</code></li><li><code>var messageIfNotAllowed: String</code></li><li><code>IMcpMessageFilterResponseExperimental.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMcpMessageFilterResponseExperimental2"><code>class IMcpMessageFilterResponseExperimental2(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Agents.Mcp.IMcpMessageFilterResponseExperimental2">Microsoft</a><ul><li><code>fun allow(): Unit</code></li><li><code>fun reject(reason: String): Unit</code></li><li><code>IMcpMessageFilterResponseExperimental2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="McpMessageDirection"><code>object McpMessageDirection</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Agents.Mcp.McpMessageDirection">Microsoft</a><ul><li><code>const val ClientToServer: Int = 0</code></li><li><code>const val ServerToClient: Int = 1</code></li></ul></div>
+<div class="d" id="McpMessageFilterResponse"><code>class McpMessageFilterResponse(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Agents.Mcp.McpMessageFilterResponse">Microsoft</a><ul><li><code>McpMessageFilterResponse.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+</main>
+</body>
+</html>

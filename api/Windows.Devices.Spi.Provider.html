@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Spi.Provider</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Spi.Provider</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-spi-provider:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.spi.provider.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.spi.provider">Microsoft's documentation of Windows.Devices.Spi.Provider</a></p>
+<h2>Types</h2>
+<div class="d" id="ISpiControllerProvider"><code>class ISpiControllerProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.Provider.ISpiControllerProvider">Microsoft</a><ul><li><code>fun getDeviceProvider(settings: windows.devices.spi.provider.ProviderSpiConnectionSettings?): windows.devices.spi.provider.ISpiDeviceProvider?</code></li><li><code>ISpiControllerProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISpiDeviceProvider"><code>class ISpiDeviceProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.Provider.ISpiDeviceProvider">Microsoft</a><ul><li><code>val deviceId: String</code></li><li><code>val connectionSettings: windows.devices.spi.provider.ProviderSpiConnectionSettings?</code></li><li><code>ISpiDeviceProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_ISpiControllerProvider"><code>class IVectorView_ISpiControllerProvider(ptr: COpaquePointer) : ComVector&lt;windows.devices.spi.provider.ISpiControllerProvider?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.spi.provider.ISpiControllerProvider?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_ISpiControllerProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISpiProvider"><code>class ISpiProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.Provider.ISpiProvider">Microsoft</a><ul><li><code>ISpiProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ProviderSpiConnectionSettings"><code>class ProviderSpiConnectionSettings(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.Provider.ProviderSpiConnectionSettings">Microsoft</a><ul><li><code>constructor(chipSelectLine: Int)</code></li><li><code>var chipSelectLine: Int</code></li><li><code>var mode: Int</code></li><li><code>var dataBitLength: Int</code></li><li><code>var clockFrequency: Int</code></li><li><code>var sharingMode: Int</code></li><li><code>ProviderSpiConnectionSettings.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ProviderSpiMode"><code>object ProviderSpiMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.Provider.ProviderSpiMode">Microsoft</a><ul><li><code>const val Mode0: Int = 0</code></li><li><code>const val Mode1: Int = 1</code></li><li><code>const val Mode2: Int = 2</code></li><li><code>const val Mode3: Int = 3</code></li></ul></div>
+<div class="d" id="ProviderSpiSharingMode"><code>object ProviderSpiSharingMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.Provider.ProviderSpiSharingMode">Microsoft</a><ul><li><code>const val Exclusive: Int = 0</code></li><li><code>const val Shared: Int = 1</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_IVectorView_ISpiControllerProvider"><code>val IID_IAsyncOperation_IVectorView_ISpiControllerProvider: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

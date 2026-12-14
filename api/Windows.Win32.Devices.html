@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IEEE1394_API_REQUEST"><code>class IEEE1394_API_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _u_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var RequestNumber: UInt</code></li><li><code>var Flags: UInt</code></li><li><code>val u: _u_e__Union</code></li></ul></div>
+<div class="d" id="IEEE1394_VDEV_PNP_REQUEST"><code>class IEEE1394_VDEV_PNP_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var fulFlags: UInt</code></li><li><code>var Reserved: UInt</code></li><li><code>var InstanceId: ULong</code></li><li><code>var DeviceId: UByte</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="BUS1394_VIRTUAL_DEVICE_LIST_KEY"><code>const val BUS1394_VIRTUAL_DEVICE_LIST_KEY: String = &quot;Virtual Device List&quot;</code></div>
+<div class="d" id="BUS1394_LOCAL_HOST_INSTANCE_KEY"><code>const val BUS1394_LOCAL_HOST_INSTANCE_KEY: String = &quot;LOCAL HOST EUI64&quot;</code></div>
+<div class="d" id="IOCTL_IEEE1394_API_REQUEST"><code>const val IOCTL_IEEE1394_API_REQUEST: UInt = 0x220400u</code></div>
+<div class="d" id="IEEE1394_API_ADD_VIRTUAL_DEVICE"><code>const val IEEE1394_API_ADD_VIRTUAL_DEVICE: UInt = 0x1u</code></div>
+<div class="d" id="IEEE1394_API_REMOVE_VIRTUAL_DEVICE"><code>const val IEEE1394_API_REMOVE_VIRTUAL_DEVICE: UInt = 0x2u</code></div>
+<div class="d" id="IEEE1394_API_DEVICE_ACCESS_TRANSFER"><code>const val IEEE1394_API_DEVICE_ACCESS_TRANSFER: UInt = 0x3u</code></div>
+<div class="d" id="IEEE1394_API_SET_LOCAL_NODE_PROPERTIES"><code>const val IEEE1394_API_SET_LOCAL_NODE_PROPERTIES: UInt = 0x4u</code></div>
+<div class="d" id="IEEE1394_REQUEST_FLAG_UNICODE"><code>const val IEEE1394_REQUEST_FLAG_UNICODE: UInt = 0x1u</code></div>
+<div class="d" id="IEEE1394_REQUEST_FLAG_PERSISTENT"><code>const val IEEE1394_REQUEST_FLAG_PERSISTENT: UInt = 0x2u</code></div>
+<div class="d" id="IEEE1394_REQUEST_FLAG_USE_LOCAL_HOST_EUI"><code>const val IEEE1394_REQUEST_FLAG_USE_LOCAL_HOST_EUI: UInt = 0x4u</code></div>
+<div class="d" id="IEEE1394API_NOTIFICATION_DEVICE_ACCESS"><code>const val IEEE1394API_NOTIFICATION_DEVICE_ACCESS: UInt = 0x1u</code></div>
+<div class="d" id="IEEE1394API_NOTIFICATION_BUS_RESET"><code>const val IEEE1394API_NOTIFICATION_BUS_RESET: UInt = 0x2u</code></div>
+<div class="d" id="IEEE1394API_DEVICE_OWNERSHIP_LOCAL_NODE"><code>const val IEEE1394API_DEVICE_OWNERSHIP_LOCAL_NODE: UInt = 0x1u</code></div>
+<div class="d" id="IEEE1394API_RESOURCE_OWNERSHIP_LOCAL_NODE"><code>const val IEEE1394API_RESOURCE_OWNERSHIP_LOCAL_NODE: UInt = 0x2u</code></div>
+<div class="d" id="IEEE1394API_DEVICE_OWNERSHIP_REMOTE_NODE"><code>const val IEEE1394API_DEVICE_OWNERSHIP_REMOTE_NODE: UInt = 0x4u</code></div>
+<div class="d" id="IEEE1394API_RESOURCE_OWNERSHIP_REMOTE_NODE"><code>const val IEEE1394API_RESOURCE_OWNERSHIP_REMOTE_NODE: UInt = 0x8u</code></div>
+<div class="d" id="IEEE1394API_ACCESS_SHARED_READ"><code>const val IEEE1394API_ACCESS_SHARED_READ: UInt = 0x10u</code></div>
+<div class="d" id="IEEE1394API_ACCESS_SHARED_WRITE"><code>const val IEEE1394API_ACCESS_SHARED_WRITE: UInt = 0x20u</code></div>
+<div class="d" id="IEEE1394API_ACCESS_EXCLUSIVE"><code>const val IEEE1394API_ACCESS_EXCLUSIVE: UInt = 0x40u</code></div>
+<div class="d" id="IEEE1394API_REMOTE_ACCESS_TRANSFER_REQUEST"><code>const val IEEE1394API_REMOTE_ACCESS_TRANSFER_REQUEST: UInt = 0x1u</code></div>
+<div class="d" id="IEEE1394API_BUS_RESET_LOCAL_NODE_IS_ROOT"><code>const val IEEE1394API_BUS_RESET_LOCAL_NODE_IS_ROOT: UInt = 0x1u</code></div>
+<div class="d" id="IEEE1394API_BUS_RESET_LOCAL_NODE_IS_IRM"><code>const val IEEE1394API_BUS_RESET_LOCAL_NODE_IS_IRM: UInt = 0x2u</code></div>
+<div class="d" id="IEEE1394API_BUS_RESET_LOCAL_NODE_INITIATED"><code>const val IEEE1394API_BUS_RESET_LOCAL_NODE_INITIATED: UInt = 0x4u</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.Notifications</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.Notifications</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-notifications:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.notifications.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="INotificationActivationCallback"><code>open class INotificationActivationCallback(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/notificationactivationcallback/nn-notificationactivationcallback-inotificationactivationcallback">Microsoft</a><ul><li><code>fun Activate(appUserModelId: CPointer&lt;*&gt;?, invokedArgs: CPointer&lt;*&gt;?, data: CPointer&lt;*&gt;?, count: UInt): Int</code></li><li><code>fun Activate(appUserModelId: CValuesRef&lt;*&gt;?, invokedArgs: CValuesRef&lt;*&gt;?, data: CValuesRef&lt;*&gt;?, count: UInt): Int</code></li><li><code>INotificationActivationCallback.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="INotificationActivationCallbackImpl"><code>interface INotificationActivationCallbackImpl</code><ul><li><code>fun Activate(appUserModelId: COpaquePointer?, invokedArgs: COpaquePointer?, data: COpaquePointer?, count: UInt): Int</code></li><li><code>INotificationActivationCallbackImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>INotificationActivationCallbackImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="NOTIFICATION_USER_INPUT_DATA"><code>class NOTIFICATION_USER_INPUT_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/notificationactivationcallback/ns-notificationactivationcallback-notification_user_input_data">Microsoft</a><ul><li><code>var Key: COpaquePointer?</code></li><li><code>var Value: COpaquePointer?</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Media.Playlists</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Media.Playlists</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-media-playlists:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.media.playlists.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.media.playlists">Microsoft's documentation of Windows.Media.Playlists</a></p>
+<h2>Types</h2>
+<div class="d" id="IVectorView_StorageFile"><code>class IVectorView_StorageFile(ptr: COpaquePointer) : ComVector&lt;windows.storage.StorageFile?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.storage.StorageFile?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_StorageFile.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVector_StorageFile"><code>class IVector_StorageFile(ptr: COpaquePointer) : ComVector&lt;windows.storage.StorageFile?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.storage.StorageFile?</code></li><li><code>override val size: UInt</code></li><li><code>fun getView(): windows.media.playlists.IVectorView_StorageFile?</code></li><li><code>operator fun set(index: UInt, value0: windows.storage.StorageFile?): Unit</code></li><li><code>fun insertAt(index: UInt, value0: windows.storage.StorageFile?): Unit</code></li><li><code>fun removeAt(index: UInt): Unit</code></li><li><code>fun append(value0: windows.storage.StorageFile?): Unit</code></li><li><code>fun removeAtEnd(): Unit</code></li><li><code>fun clear(): Unit</code></li><li><code>IVector_StorageFile.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="Playlist"><code>class Playlist(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Playlists.Playlist">Microsoft</a><ul><li><code>constructor()</code></li><li><code>val files: windows.media.playlists.IVector_StorageFile?</code></li><li><code>Playlist.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PlaylistFormat"><code>object PlaylistFormat</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Playlists.PlaylistFormat">Microsoft</a><ul><li><code>const val WindowsMedia: Int = 0</code></li><li><code>const val Zune: Int = 1</code></li><li><code>const val M3u: Int = 2</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVector_StorageFile"><code>val IID_IVector_StorageFile: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_StorageFile"><code>val IID_IVectorView_StorageFile: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_StorageFile"><code>val IID_IAsyncOperation_StorageFile: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_Playlist"><code>val IID_IAsyncOperation_Playlist: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

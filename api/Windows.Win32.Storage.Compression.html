@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Storage.Compression</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Storage.Compression</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-storage-compression:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.storage.compression.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="COMPRESSOR_HANDLE"><code>typealias COMPRESSOR_HANDLE = COpaquePointer?</code></div>
+<div class="d" id="COMPRESS_ALGORITHM"><code>typealias COMPRESS_ALGORITHM = UInt</code></div>
+<div class="d" id="COMPRESS_ALLOCATION_ROUTINES"><code>class COMPRESS_ALLOCATION_ROUTINES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/ns-compressapi-compress_allocation_routines">Microsoft</a><ul><li><code>var Allocate: COpaquePointer?</code></li><li><code>var Free: COpaquePointer?</code></li><li><code>var UserContext: COpaquePointer?</code></li></ul></div>
+<div class="d" id="COMPRESS_INFORMATION_CLASS"><code>typealias COMPRESS_INFORMATION_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/ne-compressapi-compress_information_class">Microsoft</a></div>
+<div class="d" id="DECOMPRESSOR_HANDLE"><code>typealias DECOMPRESSOR_HANDLE = COpaquePointer?</code></div>
+<h2>Functions</h2>
+<div class="d" id="CreateCompressor"><code>fun CreateCompressor(Algorithm: UInt, AllocationRoutines: CPointer&lt;*&gt;?, CompressorHandle: CPointer&lt;*&gt;?): Int<br>fun CreateCompressor(Algorithm: UInt, AllocationRoutines: CValuesRef&lt;*&gt;?, CompressorHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createcompressor">Microsoft</a></div>
+<div class="d" id="SetCompressorInformation"><code>fun SetCompressorInformation(CompressorHandle: CPointer&lt;*&gt;?, CompressInformationClass: Int, CompressInformation: CPointer&lt;*&gt;?, CompressInformationSize: ULong): Int<br>fun SetCompressorInformation(CompressorHandle: CValuesRef&lt;*&gt;?, CompressInformationClass: Int, CompressInformation: CValuesRef&lt;*&gt;?, CompressInformationSize: ULong): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-setcompressorinformation">Microsoft</a></div>
+<div class="d" id="QueryCompressorInformation"><code>fun QueryCompressorInformation(CompressorHandle: CPointer&lt;*&gt;?, CompressInformationClass: Int, CompressInformation: CPointer&lt;*&gt;?, CompressInformationSize: ULong): Int<br>fun QueryCompressorInformation(CompressorHandle: CValuesRef&lt;*&gt;?, CompressInformationClass: Int, CompressInformation: CValuesRef&lt;*&gt;?, CompressInformationSize: ULong): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querycompressorinformation">Microsoft</a></div>
+<div class="d" id="Compress"><code>fun Compress(CompressorHandle: CPointer&lt;*&gt;?, UncompressedData: CPointer&lt;*&gt;?, UncompressedDataSize: ULong, CompressedBuffer: CPointer&lt;*&gt;?, CompressedBufferSize: ULong, CompressedDataSize: CPointer&lt;*&gt;?): Int<br>fun Compress(CompressorHandle: CValuesRef&lt;*&gt;?, UncompressedData: CValuesRef&lt;*&gt;?, UncompressedDataSize: ULong, CompressedBuffer: CValuesRef&lt;*&gt;?, CompressedBufferSize: ULong, CompressedDataSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-compress">Microsoft</a></div>
+<div class="d" id="ResetCompressor"><code>fun ResetCompressor(CompressorHandle: CPointer&lt;*&gt;?): Int<br>fun ResetCompressor(CompressorHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-resetcompressor">Microsoft</a></div>
+<div class="d" id="CloseCompressor"><code>fun CloseCompressor(CompressorHandle: CPointer&lt;*&gt;?): Int<br>fun CloseCompressor(CompressorHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-closecompressor">Microsoft</a></div>
+<div class="d" id="CreateDecompressor"><code>fun CreateDecompressor(Algorithm: UInt, AllocationRoutines: CPointer&lt;*&gt;?, DecompressorHandle: CPointer&lt;*&gt;?): Int<br>fun CreateDecompressor(Algorithm: UInt, AllocationRoutines: CValuesRef&lt;*&gt;?, DecompressorHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-createdecompressor">Microsoft</a></div>
+<div class="d" id="SetDecompressorInformation"><code>fun SetDecompressorInformation(DecompressorHandle: CPointer&lt;*&gt;?, CompressInformationClass: Int, CompressInformation: CPointer&lt;*&gt;?, CompressInformationSize: ULong): Int<br>fun SetDecompressorInformation(DecompressorHandle: CValuesRef&lt;*&gt;?, CompressInformationClass: Int, CompressInformation: CValuesRef&lt;*&gt;?, CompressInformationSize: ULong): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-setdecompressorinformation">Microsoft</a></div>
+<div class="d" id="QueryDecompressorInformation"><code>fun QueryDecompressorInformation(DecompressorHandle: CPointer&lt;*&gt;?, CompressInformationClass: Int, CompressInformation: CPointer&lt;*&gt;?, CompressInformationSize: ULong): Int<br>fun QueryDecompressorInformation(DecompressorHandle: CValuesRef&lt;*&gt;?, CompressInformationClass: Int, CompressInformation: CValuesRef&lt;*&gt;?, CompressInformationSize: ULong): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-querydecompressorinformation">Microsoft</a></div>
+<div class="d" id="Decompress"><code>fun Decompress(DecompressorHandle: CPointer&lt;*&gt;?, CompressedData: CPointer&lt;*&gt;?, CompressedDataSize: ULong, UncompressedBuffer: CPointer&lt;*&gt;?, UncompressedBufferSize: ULong, UncompressedDataSize: CPointer&lt;*&gt;?): Int<br>fun Decompress(DecompressorHandle: CValuesRef&lt;*&gt;?, CompressedData: CValuesRef&lt;*&gt;?, CompressedDataSize: ULong, UncompressedBuffer: CValuesRef&lt;*&gt;?, UncompressedBufferSize: ULong, UncompressedDataSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-decompress">Microsoft</a></div>
+<div class="d" id="ResetDecompressor"><code>fun ResetDecompressor(DecompressorHandle: CPointer&lt;*&gt;?): Int<br>fun ResetDecompressor(DecompressorHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-resetdecompressor">Microsoft</a></div>
+<div class="d" id="CloseDecompressor"><code>fun CloseDecompressor(DecompressorHandle: CPointer&lt;*&gt;?): Int<br>fun CloseDecompressor(DecompressorHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/compressapi/nf-compressapi-closedecompressor">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="COMPRESS_ALGORITHM_INVALID"><code>const val COMPRESS_ALGORITHM_INVALID: UInt = 0x0u</code></div>
+<div class="d" id="COMPRESS_ALGORITHM_NULL"><code>const val COMPRESS_ALGORITHM_NULL: UInt = 0x1u</code></div>
+<div class="d" id="COMPRESS_ALGORITHM_MAX"><code>const val COMPRESS_ALGORITHM_MAX: UInt = 0x6u</code></div>
+<div class="d" id="COMPRESS_RAW"><code>const val COMPRESS_RAW: UInt = 0x20000000u</code></div>
+<div class="d" id="COMPRESS_ALGORITHM_MSZIP"><code>const val COMPRESS_ALGORITHM_MSZIP: UInt = 0x2u</code></div>
+<div class="d" id="COMPRESS_ALGORITHM_XPRESS"><code>const val COMPRESS_ALGORITHM_XPRESS: UInt = 0x3u</code></div>
+<div class="d" id="COMPRESS_ALGORITHM_XPRESS_HUFF"><code>const val COMPRESS_ALGORITHM_XPRESS_HUFF: UInt = 0x4u</code></div>
+<div class="d" id="COMPRESS_ALGORITHM_LZMS"><code>const val COMPRESS_ALGORITHM_LZMS: UInt = 0x5u</code></div>
+<div class="d" id="COMPRESS_INFORMATION_CLASS_INVALID"><code>const val COMPRESS_INFORMATION_CLASS_INVALID: Int = 0</code></div>
+<div class="d" id="COMPRESS_INFORMATION_CLASS_BLOCK_SIZE"><code>const val COMPRESS_INFORMATION_CLASS_BLOCK_SIZE: Int = 1</code></div>
+<div class="d" id="COMPRESS_INFORMATION_CLASS_LEVEL"><code>const val COMPRESS_INFORMATION_CLASS_LEVEL: Int = 2</code></div>
+</main>
+</body>
+</html>

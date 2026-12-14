@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.Preview</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.Preview</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-preview:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.preview.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.preview">Microsoft's documentation of Windows.ApplicationModel.Preview</a></p>
+<h2>Types</h2>
+<div class="d" id="StartupAppImpactPreview"><code>object StartupAppImpactPreview</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Preview.StartupAppImpactPreview">Microsoft</a><ul><li><code>const val Unknown: Int = 0</code></li><li><code>const val None: Int = 1</code></li><li><code>const val Low: Int = 2</code></li><li><code>const val Medium: Int = 3</code></li><li><code>const val High: Int = 4</code></li></ul></div>
+<div class="d" id="StartupAppInfoPreview"><code>class StartupAppInfoPreview(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Preview.StartupAppInfoPreview">Microsoft</a><ul><li><code>val displayName: String</code></li><li><code>val publisher: String</code></li><li><code>val isEnabled: Boolean</code></li><li><code>val impact: Int</code></li><li><code>val executablePath: String</code></li><li><code>StartupAppInfoPreview.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_StartupAppInfoPreview"><code>class IVectorView_StartupAppInfoPreview(ptr: COpaquePointer) : ComVector&lt;windows.applicationmodel.preview.StartupAppInfoPreview?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.applicationmodel.preview.StartupAppInfoPreview?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_StartupAppInfoPreview.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="StartupAppsManagerPreview"><code>class StartupAppsManagerPreview(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Preview.StartupAppsManagerPreview">Microsoft</a><ul><li><code>fun getStartupAppInfos(): windows.applicationmodel.preview.IVectorView_StartupAppInfoPreview?</code></li><li><code>StartupAppsManagerPreview.IID: CValue&lt;GUID&gt;</code></li><li><code>StartupAppsManagerPreview.getDefault(): windows.applicationmodel.preview.StartupAppsManagerPreview?</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_StartupAppInfoPreview"><code>val IID_IVectorView_StartupAppInfoPreview: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

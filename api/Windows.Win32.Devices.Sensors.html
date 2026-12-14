@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.Sensors</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.Sensors</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-sensors:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.sensors.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="ACTIVITY_STATE"><code>typealias ACTIVITY_STATE = Int</code></div>
+<div class="d" id="ACTIVITY_STATE_COUNT"><code>typealias ACTIVITY_STATE_COUNT = Int</code></div>
+<div class="d" id="AXIS"><code>typealias AXIS = Int</code></div>
+<div class="d" id="ELEVATION_CHANGE_MODE"><code>typealias ELEVATION_CHANGE_MODE = Int</code></div>
+<div class="d" id="HUMAN_PRESENCE_DETECTION_TYPE"><code>typealias HUMAN_PRESENCE_DETECTION_TYPE = Int</code></div>
+<div class="d" id="HUMAN_PRESENCE_DETECTION_TYPE_COUNT"><code>typealias HUMAN_PRESENCE_DETECTION_TYPE_COUNT = Int</code></div>
+<div class="d" id="ILocationPermissions"><code>open class ILocationPermissions(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/nn-sensorsapi-ilocationpermissions">Microsoft</a><ul><li><code>fun GetGlobalLocationPermission(pfEnabled: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetGlobalLocationPermission(pfEnabled: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CheckLocationCapability(dwClientThreadId: UInt): Int</code></li><li><code>ILocationPermissions.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ILocationPermissionsImpl"><code>interface ILocationPermissionsImpl</code><ul><li><code>fun GetGlobalLocationPermission(pfEnabled: COpaquePointer?): Int</code></li><li><code>fun CheckLocationCapability(dwClientThreadId: UInt): Int</code></li><li><code>ILocationPermissionsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ILocationPermissionsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ISensor"><code>open class ISensor(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/nn-sensorsapi-isensor">Microsoft</a><ul><li><code>fun GetID(pID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetID(pID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetCategory(pSensorCategory: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCategory(pSensorCategory: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetType(pSensorType: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetType(pSensorType: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetFriendlyName(pFriendlyName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetFriendlyName(pFriendlyName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetProperty(key: CPointer&lt;*&gt;?, pProperty: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetProperty(key: CValuesRef&lt;*&gt;?, pProperty: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetProperties(pKeys: CPointer&lt;*&gt;?, ppProperties: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetProperties(pKeys: CValuesRef&lt;*&gt;?, ppProperties: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSupportedDataFields(ppDataFields: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSupportedDataFields(ppDataFields: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetProperties(pProperties: CPointer&lt;*&gt;?, ppResults: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetProperties(pProperties: CValuesRef&lt;*&gt;?, ppResults: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SupportsDataField(key: CPointer&lt;*&gt;?, pIsSupported: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SupportsDataField(key: CValuesRef&lt;*&gt;?, pIsSupported: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetState(pState: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetState(pState: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetData(ppDataReport: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetData(ppDataReport: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SupportsEvent(eventGuid: CPointer&lt;*&gt;?, pIsSupported: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SupportsEvent(eventGuid: CValuesRef&lt;*&gt;?, pIsSupported: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetEventInterest(ppValues: CPointer&lt;*&gt;?, pCount: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetEventInterest(ppValues: CValuesRef&lt;*&gt;?, pCount: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetEventInterest(pValues: CPointer&lt;*&gt;?, count: UInt): Int</code></li><li><code>fun SetEventInterest(pValues: CValuesRef&lt;*&gt;?, count: UInt): Int</code></li><li><code>fun SetEventSink(pEvents: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetEventSink(pEvents: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ISensor.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISensorImpl"><code>interface ISensorImpl</code><ul><li><code>fun GetID(pID: COpaquePointer?): Int</code></li><li><code>fun GetCategory(pSensorCategory: COpaquePointer?): Int</code></li><li><code>fun GetType(pSensorType: COpaquePointer?): Int</code></li><li><code>fun GetFriendlyName(pFriendlyName: COpaquePointer?): Int</code></li><li><code>fun GetProperty(key: COpaquePointer?, pProperty: COpaquePointer?): Int</code></li><li><code>fun GetProperties(pKeys: COpaquePointer?, ppProperties: COpaquePointer?): Int</code></li><li><code>fun GetSupportedDataFields(ppDataFields: COpaquePointer?): Int</code></li><li><code>fun SetProperties(pProperties: COpaquePointer?, ppResults: COpaquePointer?): Int</code></li><li><code>fun SupportsDataField(key: COpaquePointer?, pIsSupported: COpaquePointer?): Int</code></li><li><code>fun GetState(pState: COpaquePointer?): Int</code></li><li><code>fun GetData(ppDataReport: COpaquePointer?): Int</code></li><li><code>fun SupportsEvent(eventGuid: COpaquePointer?, pIsSupported: COpaquePointer?): Int</code></li><li><code>fun GetEventInterest(ppValues: COpaquePointer?, pCount: COpaquePointer?): Int</code></li><li><code>fun SetEventInterest(pValues: COpaquePointer?, count: UInt): Int</code></li><li><code>fun SetEventSink(pEvents: COpaquePointer?): Int</code></li><li><code>ISensorImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISensorImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ISensorCollection"><code>open class ISensorCollection(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/nn-sensorsapi-isensorcollection">Microsoft</a><ul><li><code>fun GetAt(ulIndex: UInt, ppSensor: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetAt(ulIndex: UInt, ppSensor: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetCount(pCount: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCount(pCount: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Add(pSensor: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Add(pSensor: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Remove(pSensor: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Remove(pSensor: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RemoveByID(sensorID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RemoveByID(sensorID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Clear(): Int</code></li><li><code>ISensorCollection.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISensorCollectionImpl"><code>interface ISensorCollectionImpl</code><ul><li><code>fun GetAt(ulIndex: UInt, ppSensor: COpaquePointer?): Int</code></li><li><code>fun GetCount(pCount: COpaquePointer?): Int</code></li><li><code>fun Add(pSensor: COpaquePointer?): Int</code></li><li><code>fun Remove(pSensor: COpaquePointer?): Int</code></li><li><code>fun RemoveByID(sensorID: COpaquePointer?): Int</code></li><li><code>fun Clear(): Int</code></li><li><code>ISensorCollectionImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISensorCollectionImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ISensorDataReport"><code>open class ISensorDataReport(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/nn-sensorsapi-isensordatareport">Microsoft</a><ul><li><code>fun GetTimestamp(pTimeStamp: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetTimestamp(pTimeStamp: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSensorValue(pKey: CPointer&lt;*&gt;?, pValue: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSensorValue(pKey: CValuesRef&lt;*&gt;?, pValue: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSensorValues(pKeys: CPointer&lt;*&gt;?, ppValues: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSensorValues(pKeys: CValuesRef&lt;*&gt;?, ppValues: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ISensorDataReport.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISensorDataReportImpl"><code>interface ISensorDataReportImpl</code><ul><li><code>fun GetTimestamp(pTimeStamp: COpaquePointer?): Int</code></li><li><code>fun GetSensorValue(pKey: COpaquePointer?, pValue: COpaquePointer?): Int</code></li><li><code>fun GetSensorValues(pKeys: COpaquePointer?, ppValues: COpaquePointer?): Int</code></li><li><code>ISensorDataReportImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISensorDataReportImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ISensorEvents"><code>open class ISensorEvents(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/nn-sensorsapi-isensorevents">Microsoft</a><ul><li><code>fun OnStateChanged(pSensor: CPointer&lt;*&gt;?, state: Int): Int</code></li><li><code>fun OnStateChanged(pSensor: CValuesRef&lt;*&gt;?, state: Int): Int</code></li><li><code>fun OnDataUpdated(pSensor: CPointer&lt;*&gt;?, pNewData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OnDataUpdated(pSensor: CValuesRef&lt;*&gt;?, pNewData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun OnEvent(pSensor: CPointer&lt;*&gt;?, eventID: CPointer&lt;*&gt;?, pEventData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OnEvent(pSensor: CValuesRef&lt;*&gt;?, eventID: CValuesRef&lt;*&gt;?, pEventData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun OnLeave(ID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OnLeave(ID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ISensorEvents.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISensorEventsImpl"><code>interface ISensorEventsImpl</code><ul><li><code>fun OnStateChanged(pSensor: COpaquePointer?, state: Int): Int</code></li><li><code>fun OnDataUpdated(pSensor: COpaquePointer?, pNewData: COpaquePointer?): Int</code></li><li><code>fun OnEvent(pSensor: COpaquePointer?, eventID: COpaquePointer?, pEventData: COpaquePointer?): Int</code></li><li><code>fun OnLeave(ID: COpaquePointer?): Int</code></li><li><code>ISensorEventsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISensorEventsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ISensorManager"><code>open class ISensorManager(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/nn-sensorsapi-isensormanager">Microsoft</a><ul><li><code>fun GetSensorsByCategory(sensorCategory: CPointer&lt;*&gt;?, ppSensorsFound: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSensorsByCategory(sensorCategory: CValuesRef&lt;*&gt;?, ppSensorsFound: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSensorsByType(sensorType: CPointer&lt;*&gt;?, ppSensorsFound: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSensorsByType(sensorType: CValuesRef&lt;*&gt;?, ppSensorsFound: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSensorByID(sensorID: CPointer&lt;*&gt;?, ppSensor: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSensorByID(sensorID: CValuesRef&lt;*&gt;?, ppSensor: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetEventSink(pEvents: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetEventSink(pEvents: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RequestPermissions(hParent: CPointer&lt;*&gt;?, pSensors: CPointer&lt;*&gt;?, fModal: Int): Int</code></li><li><code>fun RequestPermissions(hParent: CValuesRef&lt;*&gt;?, pSensors: CValuesRef&lt;*&gt;?, fModal: Int): Int</code></li><li><code>ISensorManager.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISensorManagerImpl"><code>interface ISensorManagerImpl</code><ul><li><code>fun GetSensorsByCategory(sensorCategory: COpaquePointer?, ppSensorsFound: COpaquePointer?): Int</code></li><li><code>fun GetSensorsByType(sensorType: COpaquePointer?, ppSensorsFound: COpaquePointer?): Int</code></li><li><code>fun GetSensorByID(sensorID: COpaquePointer?, ppSensor: COpaquePointer?): Int</code></li><li><code>fun SetEventSink(pEvents: COpaquePointer?): Int</code></li><li><code>fun RequestPermissions(hParent: COpaquePointer?, pSensors: COpaquePointer?, fModal: Int): Int</code></li><li><code>ISensorManagerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISensorManagerImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ISensorManagerEvents"><code>open class ISensorManagerEvents(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/nn-sensorsapi-isensormanagerevents">Microsoft</a><ul><li><code>fun OnSensorEnter(pSensor: CPointer&lt;*&gt;?, state: Int): Int</code></li><li><code>fun OnSensorEnter(pSensor: CValuesRef&lt;*&gt;?, state: Int): Int</code></li><li><code>ISensorManagerEvents.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISensorManagerEventsImpl"><code>interface ISensorManagerEventsImpl</code><ul><li><code>fun OnSensorEnter(pSensor: COpaquePointer?, state: Int): Int</code></li><li><code>ISensorManagerEventsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISensorManagerEventsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="LOCATION_DESIRED_ACCURACY"><code>typealias LOCATION_DESIRED_ACCURACY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/ne-sensorsapi-location_desired_accuracy">Microsoft</a></div>
+<div class="d" id="LOCATION_POSITION_SOURCE"><code>typealias LOCATION_POSITION_SOURCE = Int</code></div>
+<div class="d" id="MAGNETOMETER_ACCURACY"><code>typealias MAGNETOMETER_ACCURACY = Int</code></div>
+<div class="d" id="MATRIX3X3"><code>class MATRIX3X3(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="MagnetometerAccuracy"><code>typealias MagnetometerAccuracy = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/ne-sensorsapi-magnetometeraccuracy">Microsoft</a></div>
+<div class="d" id="PEDOMETER_STEP_TYPE"><code>typealias PEDOMETER_STEP_TYPE = Int</code></div>
+<div class="d" id="PEDOMETER_STEP_TYPE_COUNT"><code>typealias PEDOMETER_STEP_TYPE_COUNT = Int</code></div>
+<div class="d" id="PROXIMITY_SENSOR_CAPABILITIES"><code>typealias PROXIMITY_SENSOR_CAPABILITIES = Int</code></div>
+<div class="d" id="PROXIMITY_TYPE"><code>typealias PROXIMITY_TYPE = Int</code></div>
+<div class="d" id="QUATERNION"><code>class QUATERNION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var X: Float</code></li><li><code>var Y: Float</code></li><li><code>var Z: Float</code></li><li><code>var W: Float</code></li></ul></div>
+<div class="d" id="SENSOR_COLLECTION_LIST"><code>class SENSOR_COLLECTION_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var AllocatedSizeInBytes: UInt</code></li><li><code>var Count: UInt</code></li><li><code>val List: CPointer&lt;SENSOR_VALUE_PAIR&gt;</code></li></ul></div>
+<div class="d" id="SENSOR_CONNECTION_TYPES"><code>typealias SENSOR_CONNECTION_TYPES = Int</code></div>
+<div class="d" id="SENSOR_PROPERTY_LIST"><code>class SENSOR_PROPERTY_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var AllocatedSizeInBytes: UInt</code></li><li><code>var Count: UInt</code></li><li><code>val List: CPointer&lt;platform.windows.PROPERTYKEY&gt;</code></li></ul></div>
+<div class="d" id="SENSOR_STATE"><code>typealias SENSOR_STATE = Int</code></div>
+<div class="d" id="SENSOR_VALUE_PAIR"><code>class SENSOR_VALUE_PAIR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Key: platform.windows.PROPERTYKEY</code></li><li><code>val Value: windows.win32.system.com.structuredstorage.PROPVARIANT</code></li></ul></div>
+<div class="d" id="SIMPLE_DEVICE_ORIENTATION"><code>typealias SIMPLE_DEVICE_ORIENTATION = Int</code></div>
+<div class="d" id="SensorConnectionType"><code>typealias SensorConnectionType = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/ne-sensorsapi-sensorconnectiontype">Microsoft</a></div>
+<div class="d" id="SensorState"><code>typealias SensorState = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sensorsapi/ne-sensorsapi-sensorstate">Microsoft</a></div>
+<div class="d" id="SimpleDeviceOrientation"><code>typealias SimpleDeviceOrientation = Int</code></div>
+<div class="d" id="VEC3D"><code>class VEC3D(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var X: Float</code></li><li><code>var Y: Float</code></li><li><code>var Z: Float</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="GetPerformanceTime"><code>fun GetPerformanceTime(TimeMs: CPointer&lt;*&gt;?): Int<br>fun GetPerformanceTime(TimeMs: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="InitPropVariantFromFloat"><code>fun InitPropVariantFromFloat(fltVal: Float, ppropvar: CPointer&lt;*&gt;?): Int<br>fun InitPropVariantFromFloat(fltVal: Float, ppropvar: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetPropVariant"><code>fun PropKeyFindKeyGetPropVariant(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, TypeCheck: UByte, pValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetPropVariant(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, TypeCheck: UByte, pValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeySetPropVariant"><code>fun PropKeyFindKeySetPropVariant(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, TypeCheck: UByte, pValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeySetPropVariant(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, TypeCheck: UByte, pValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetFileTime"><code>fun PropKeyFindKeyGetFileTime(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetFileTime(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetGuid"><code>fun PropKeyFindKeyGetGuid(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetGuid(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetBool"><code>fun PropKeyFindKeyGetBool(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetBool(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetUlong"><code>fun PropKeyFindKeyGetUlong(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetUlong(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetUshort"><code>fun PropKeyFindKeyGetUshort(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetUshort(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetFloat"><code>fun PropKeyFindKeyGetFloat(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetFloat(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetDouble"><code>fun PropKeyFindKeyGetDouble(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetDouble(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetInt32"><code>fun PropKeyFindKeyGetInt32(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetInt32(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetInt64"><code>fun PropKeyFindKeyGetInt64(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetInt64(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetNthUlong"><code>fun PropKeyFindKeyGetNthUlong(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, Occurrence: UInt, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetNthUlong(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, Occurrence: UInt, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetNthUshort"><code>fun PropKeyFindKeyGetNthUshort(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, Occurrence: UInt, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetNthUshort(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, Occurrence: UInt, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropKeyFindKeyGetNthInt64"><code>fun PropKeyFindKeyGetNthInt64(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, Occurrence: UInt, pRetValue: CPointer&lt;*&gt;?): Int<br>fun PropKeyFindKeyGetNthInt64(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, Occurrence: UInt, pRetValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IsKeyPresentInPropertyList"><code>fun IsKeyPresentInPropertyList(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?): UByte<br>fun IsKeyPresentInPropertyList(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?): UByte</code></div>
+<div class="d" id="IsKeyPresentInCollectionList"><code>fun IsKeyPresentInCollectionList(pList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?): UByte<br>fun IsKeyPresentInCollectionList(pList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?): UByte</code></div>
+<div class="d" id="IsCollectionListSame"><code>fun IsCollectionListSame(ListA: CPointer&lt;*&gt;?, ListB: CPointer&lt;*&gt;?): UByte<br>fun IsCollectionListSame(ListA: CValuesRef&lt;*&gt;?, ListB: CValuesRef&lt;*&gt;?): UByte</code></div>
+<div class="d" id="PropVariantGetInformation"><code>fun PropVariantGetInformation(PropVariantValue: CPointer&lt;*&gt;?, PropVariantOffset: CPointer&lt;*&gt;?, PropVariantSize: CPointer&lt;*&gt;?, PropVariantPointer: CPointer&lt;*&gt;?, RemappedType: CPointer&lt;*&gt;?): Int<br>fun PropVariantGetInformation(PropVariantValue: CValuesRef&lt;*&gt;?, PropVariantOffset: CValuesRef&lt;*&gt;?, PropVariantSize: CValuesRef&lt;*&gt;?, PropVariantPointer: CValuesRef&lt;*&gt;?, RemappedType: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropertiesListCopy"><code>fun PropertiesListCopy(Target: CPointer&lt;*&gt;?, Source: CPointer&lt;*&gt;?): Int<br>fun PropertiesListCopy(Target: CValuesRef&lt;*&gt;?, Source: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="PropertiesListGetFillableCount"><code>fun PropertiesListGetFillableCount(BufferSizeBytes: UInt): UInt</code></div>
+<div class="d" id="CollectionsListGetMarshalledSize"><code>fun CollectionsListGetMarshalledSize(Collection: CPointer&lt;*&gt;?): UInt<br>fun CollectionsListGetMarshalledSize(Collection: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="CollectionsListCopyAndMarshall"><code>fun CollectionsListCopyAndMarshall(Target: CPointer&lt;*&gt;?, Source: CPointer&lt;*&gt;?): Int<br>fun CollectionsListCopyAndMarshall(Target: CValuesRef&lt;*&gt;?, Source: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CollectionsListMarshall"><code>fun CollectionsListMarshall(Target: CPointer&lt;*&gt;?): Int<br>fun CollectionsListMarshall(Target: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CollectionsListGetMarshalledSizeWithoutSerialization"><code>fun CollectionsListGetMarshalledSizeWithoutSerialization(Collection: CPointer&lt;*&gt;?): UInt<br>fun CollectionsListGetMarshalledSizeWithoutSerialization(Collection: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="CollectionsListUpdateMarshalledPointer"><code>fun CollectionsListUpdateMarshalledPointer(Collection: CPointer&lt;*&gt;?): Int<br>fun CollectionsListUpdateMarshalledPointer(Collection: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SerializationBufferAllocate"><code>fun SerializationBufferAllocate(SizeInBytes: UInt, pBuffer: CPointer&lt;*&gt;?): Int<br>fun SerializationBufferAllocate(SizeInBytes: UInt, pBuffer: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SerializationBufferFree"><code>fun SerializationBufferFree(Buffer: CPointer&lt;*&gt;?): Unit<br>fun SerializationBufferFree(Buffer: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="CollectionsListGetSerializedSize"><code>fun CollectionsListGetSerializedSize(Collection: CPointer&lt;*&gt;?): UInt<br>fun CollectionsListGetSerializedSize(Collection: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="CollectionsListSerializeToBuffer"><code>fun CollectionsListSerializeToBuffer(SourceCollection: CPointer&lt;*&gt;?, TargetBufferSizeInBytes: UInt, TargetBuffer: CPointer&lt;*&gt;?): Int<br>fun CollectionsListSerializeToBuffer(SourceCollection: CValuesRef&lt;*&gt;?, TargetBufferSizeInBytes: UInt, TargetBuffer: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CollectionsListAllocateBufferAndSerialize"><code>fun CollectionsListAllocateBufferAndSerialize(SourceCollection: CPointer&lt;*&gt;?, pTargetBufferSizeInBytes: CPointer&lt;*&gt;?, pTargetBuffer: CPointer&lt;*&gt;?): Int<br>fun CollectionsListAllocateBufferAndSerialize(SourceCollection: CValuesRef&lt;*&gt;?, pTargetBufferSizeInBytes: CValuesRef&lt;*&gt;?, pTargetBuffer: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CollectionsListDeserializeFromBuffer"><code>fun CollectionsListDeserializeFromBuffer(SourceBufferSizeInBytes: UInt, SourceBuffer: CPointer&lt;*&gt;?, TargetCollection: CPointer&lt;*&gt;?): Int<br>fun CollectionsListDeserializeFromBuffer(SourceBufferSizeInBytes: UInt, SourceBuffer: CValuesRef&lt;*&gt;?, TargetCollection: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SensorCollectionGetAt"><code>fun SensorCollectionGetAt(Index: UInt, pSensorsList: CPointer&lt;*&gt;?, pKey: CPointer&lt;*&gt;?, pValue: CPointer&lt;*&gt;?): Int<br>fun SensorCollectionGetAt(Index: UInt, pSensorsList: CValuesRef&lt;*&gt;?, pKey: CValuesRef&lt;*&gt;?, pValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CollectionsListGetFillableCount"><code>fun CollectionsListGetFillableCount(BufferSizeBytes: UInt): UInt</code></div>
+<div class="d" id="EvaluateActivityThresholds"><code>fun EvaluateActivityThresholds(newSample: CPointer&lt;*&gt;?, oldSample: CPointer&lt;*&gt;?, thresholds: CPointer&lt;*&gt;?): UByte<br>fun EvaluateActivityThresholds(newSample: CValuesRef&lt;*&gt;?, oldSample: CValuesRef&lt;*&gt;?, thresholds: CValuesRef&lt;*&gt;?): UByte</code></div>
+<div class="d" id="CollectionsListSortSubscribedActivitiesByConfidence"><code>fun CollectionsListSortSubscribedActivitiesByConfidence(thresholds: CPointer&lt;*&gt;?, pCollection: CPointer&lt;*&gt;?): Int<br>fun CollectionsListSortSubscribedActivitiesByConfidence(thresholds: CValuesRef&lt;*&gt;?, pCollection: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="InitPropVariantFromCLSIDArray"><code>fun InitPropVariantFromCLSIDArray(members: CPointer&lt;*&gt;?, size: UInt, ppropvar: CPointer&lt;*&gt;?): Int<br>fun InitPropVariantFromCLSIDArray(members: CValuesRef&lt;*&gt;?, size: UInt, ppropvar: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IsSensorSubscribed"><code>fun IsSensorSubscribed(subscriptionList: CPointer&lt;*&gt;?, currentType: CValue&lt;GUID&gt;): UByte<br>fun IsSensorSubscribed(subscriptionList: CValuesRef&lt;*&gt;?, currentType: CValue&lt;GUID&gt;): UByte</code></div>
+<div class="d" id="IsGUIDPresentInList"><code>fun IsGUIDPresentInList(guidArray: CPointer&lt;*&gt;?, arrayLength: UInt, guidElem: CPointer&lt;*&gt;?): UByte<br>fun IsGUIDPresentInList(guidArray: CValuesRef&lt;*&gt;?, arrayLength: UInt, guidElem: CValuesRef&lt;*&gt;?): UByte</code></div>
+<h2>Constants</h2>
+<div class="d" id="ActivityState_Unknown"><code>const val ActivityState_Unknown: Int = 1</code></div>
+<div class="d" id="ActivityState_Stationary"><code>const val ActivityState_Stationary: Int = 2</code></div>
+<div class="d" id="ActivityState_Fidgeting"><code>const val ActivityState_Fidgeting: Int = 4</code></div>
+<div class="d" id="ActivityState_Walking"><code>const val ActivityState_Walking: Int = 8</code></div>
+<div class="d" id="ActivityState_Running"><code>const val ActivityState_Running: Int = 16</code></div>
+<div class="d" id="ActivityState_InVehicle"><code>const val ActivityState_InVehicle: Int = 32</code></div>
+<div class="d" id="ActivityState_Biking"><code>const val ActivityState_Biking: Int = 64</code></div>
+<div class="d" id="ActivityState_Idle"><code>const val ActivityState_Idle: Int = 128</code></div>
+<div class="d" id="ActivityState_Max"><code>const val ActivityState_Max: Int = 256</code></div>
+<div class="d" id="ActivityState_Force_Dword"><code>const val ActivityState_Force_Dword: Int = -1</code></div>
+<div class="d" id="ActivityStateCount"><code>const val ActivityStateCount: Int = 8</code></div>
+<div class="d" id="AXIS_X"><code>const val AXIS_X: Int = 0</code></div>
+<div class="d" id="AXIS_Y"><code>const val AXIS_Y: Int = 1</code></div>
+<div class="d" id="AXIS_Z"><code>const val AXIS_Z: Int = 2</code></div>
+<div class="d" id="AXIS_MAX"><code>const val AXIS_MAX: Int = 3</code></div>
+<div class="d" id="GUID_DEVINTERFACE_SENSOR"><code>val GUID_DEVINTERFACE_SENSOR: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_EVENT_STATE_CHANGED"><code>val SENSOR_EVENT_STATE_CHANGED: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_EVENT_DATA_UPDATED"><code>val SENSOR_EVENT_DATA_UPDATED: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_EVENT_PROPERTY_CHANGED"><code>val SENSOR_EVENT_PROPERTY_CHANGED: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_EVENT_ACCELEROMETER_SHAKE"><code>val SENSOR_EVENT_ACCELEROMETER_SHAKE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_EVENT_PARAMETER_COMMON_GUID"><code>val SENSOR_EVENT_PARAMETER_COMMON_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_EVENT_PARAMETER_EVENT_ID"><code>val SENSOR_EVENT_PARAMETER_EVENT_ID: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_EVENT_PARAMETER_STATE"><code>val SENSOR_EVENT_PARAMETER_STATE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_ERROR_PARAMETER_COMMON_GUID"><code>val SENSOR_ERROR_PARAMETER_COMMON_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_COMMON_GUID"><code>val SENSOR_PROPERTY_COMMON_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_TYPE"><code>val SENSOR_PROPERTY_TYPE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_STATE"><code>val SENSOR_PROPERTY_STATE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_PERSISTENT_UNIQUE_ID"><code>val SENSOR_PROPERTY_PERSISTENT_UNIQUE_ID: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_MANUFACTURER"><code>val SENSOR_PROPERTY_MANUFACTURER: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_MODEL"><code>val SENSOR_PROPERTY_MODEL: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_SERIAL_NUMBER"><code>val SENSOR_PROPERTY_SERIAL_NUMBER: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_FRIENDLY_NAME"><code>val SENSOR_PROPERTY_FRIENDLY_NAME: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_DESCRIPTION"><code>val SENSOR_PROPERTY_DESCRIPTION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_CONNECTION_TYPE"><code>val SENSOR_PROPERTY_CONNECTION_TYPE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_MIN_REPORT_INTERVAL"><code>val SENSOR_PROPERTY_MIN_REPORT_INTERVAL: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_CURRENT_REPORT_INTERVAL"><code>val SENSOR_PROPERTY_CURRENT_REPORT_INTERVAL: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_CHANGE_SENSITIVITY"><code>val SENSOR_PROPERTY_CHANGE_SENSITIVITY: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_DEVICE_PATH"><code>val SENSOR_PROPERTY_DEVICE_PATH: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_LIGHT_RESPONSE_CURVE"><code>val SENSOR_PROPERTY_LIGHT_RESPONSE_CURVE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_ACCURACY"><code>val SENSOR_PROPERTY_ACCURACY: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_RESOLUTION"><code>val SENSOR_PROPERTY_RESOLUTION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_LOCATION_DESIRED_ACCURACY"><code>val SENSOR_PROPERTY_LOCATION_DESIRED_ACCURACY: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_RANGE_MINIMUM"><code>val SENSOR_PROPERTY_RANGE_MINIMUM: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_RANGE_MAXIMUM"><code>val SENSOR_PROPERTY_RANGE_MAXIMUM: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_HID_USAGE"><code>val SENSOR_PROPERTY_HID_USAGE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_RADIO_STATE"><code>val SENSOR_PROPERTY_RADIO_STATE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_RADIO_STATE_PREVIOUS"><code>val SENSOR_PROPERTY_RADIO_STATE_PREVIOUS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_ALL"><code>val SENSOR_CATEGORY_ALL: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_LOCATION"><code>val SENSOR_CATEGORY_LOCATION: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_ENVIRONMENTAL"><code>val SENSOR_CATEGORY_ENVIRONMENTAL: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_MOTION"><code>val SENSOR_CATEGORY_MOTION: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_ORIENTATION"><code>val SENSOR_CATEGORY_ORIENTATION: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_MECHANICAL"><code>val SENSOR_CATEGORY_MECHANICAL: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_ELECTRICAL"><code>val SENSOR_CATEGORY_ELECTRICAL: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_BIOMETRIC"><code>val SENSOR_CATEGORY_BIOMETRIC: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_LIGHT"><code>val SENSOR_CATEGORY_LIGHT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_SCANNER"><code>val SENSOR_CATEGORY_SCANNER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_OTHER"><code>val SENSOR_CATEGORY_OTHER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CATEGORY_UNSUPPORTED"><code>val SENSOR_CATEGORY_UNSUPPORTED: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_LOCATION_GPS"><code>val SENSOR_TYPE_LOCATION_GPS: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_LOCATION_STATIC"><code>val SENSOR_TYPE_LOCATION_STATIC: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_LOCATION_LOOKUP"><code>val SENSOR_TYPE_LOCATION_LOOKUP: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_LOCATION_TRIANGULATION"><code>val SENSOR_TYPE_LOCATION_TRIANGULATION: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_LOCATION_OTHER"><code>val SENSOR_TYPE_LOCATION_OTHER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_LOCATION_BROADCAST"><code>val SENSOR_TYPE_LOCATION_BROADCAST: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_LOCATION_DEAD_RECKONING"><code>val SENSOR_TYPE_LOCATION_DEAD_RECKONING: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_ENVIRONMENTAL_TEMPERATURE"><code>val SENSOR_TYPE_ENVIRONMENTAL_TEMPERATURE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_ENVIRONMENTAL_ATMOSPHERIC_PRESSURE"><code>val SENSOR_TYPE_ENVIRONMENTAL_ATMOSPHERIC_PRESSURE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_ENVIRONMENTAL_HUMIDITY"><code>val SENSOR_TYPE_ENVIRONMENTAL_HUMIDITY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_ENVIRONMENTAL_WIND_SPEED"><code>val SENSOR_TYPE_ENVIRONMENTAL_WIND_SPEED: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_ENVIRONMENTAL_WIND_DIRECTION"><code>val SENSOR_TYPE_ENVIRONMENTAL_WIND_DIRECTION: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_ACCELEROMETER_1D"><code>val SENSOR_TYPE_ACCELEROMETER_1D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_ACCELEROMETER_2D"><code>val SENSOR_TYPE_ACCELEROMETER_2D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_ACCELEROMETER_3D"><code>val SENSOR_TYPE_ACCELEROMETER_3D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_MOTION_DETECTOR"><code>val SENSOR_TYPE_MOTION_DETECTOR: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_GYROMETER_1D"><code>val SENSOR_TYPE_GYROMETER_1D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_GYROMETER_2D"><code>val SENSOR_TYPE_GYROMETER_2D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_GYROMETER_3D"><code>val SENSOR_TYPE_GYROMETER_3D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_SPEEDOMETER"><code>val SENSOR_TYPE_SPEEDOMETER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_COMPASS_1D"><code>val SENSOR_TYPE_COMPASS_1D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_COMPASS_2D"><code>val SENSOR_TYPE_COMPASS_2D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_COMPASS_3D"><code>val SENSOR_TYPE_COMPASS_3D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_INCLINOMETER_1D"><code>val SENSOR_TYPE_INCLINOMETER_1D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_INCLINOMETER_2D"><code>val SENSOR_TYPE_INCLINOMETER_2D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_INCLINOMETER_3D"><code>val SENSOR_TYPE_INCLINOMETER_3D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_DISTANCE_1D"><code>val SENSOR_TYPE_DISTANCE_1D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_DISTANCE_2D"><code>val SENSOR_TYPE_DISTANCE_2D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_DISTANCE_3D"><code>val SENSOR_TYPE_DISTANCE_3D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_AGGREGATED_QUADRANT_ORIENTATION"><code>val SENSOR_TYPE_AGGREGATED_QUADRANT_ORIENTATION: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_AGGREGATED_DEVICE_ORIENTATION"><code>val SENSOR_TYPE_AGGREGATED_DEVICE_ORIENTATION: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_AGGREGATED_SIMPLE_DEVICE_ORIENTATION"><code>val SENSOR_TYPE_AGGREGATED_SIMPLE_DEVICE_ORIENTATION: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_VOLTAGE"><code>val SENSOR_TYPE_VOLTAGE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_CURRENT"><code>val SENSOR_TYPE_CURRENT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_CAPACITANCE"><code>val SENSOR_TYPE_CAPACITANCE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_RESISTANCE"><code>val SENSOR_TYPE_RESISTANCE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_INDUCTANCE"><code>val SENSOR_TYPE_INDUCTANCE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_ELECTRICAL_POWER"><code>val SENSOR_TYPE_ELECTRICAL_POWER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_POTENTIOMETER"><code>val SENSOR_TYPE_POTENTIOMETER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_FREQUENCY"><code>val SENSOR_TYPE_FREQUENCY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_BOOLEAN_SWITCH"><code>val SENSOR_TYPE_BOOLEAN_SWITCH: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_MULTIVALUE_SWITCH"><code>val SENSOR_TYPE_MULTIVALUE_SWITCH: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_FORCE"><code>val SENSOR_TYPE_FORCE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_SCALE"><code>val SENSOR_TYPE_SCALE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_PRESSURE"><code>val SENSOR_TYPE_PRESSURE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_STRAIN"><code>val SENSOR_TYPE_STRAIN: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_BOOLEAN_SWITCH_ARRAY"><code>val SENSOR_TYPE_BOOLEAN_SWITCH_ARRAY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_HUMAN_PRESENCE"><code>val SENSOR_TYPE_HUMAN_PRESENCE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_HUMAN_PROXIMITY"><code>val SENSOR_TYPE_HUMAN_PROXIMITY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_TOUCH"><code>val SENSOR_TYPE_TOUCH: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_AMBIENT_LIGHT"><code>val SENSOR_TYPE_AMBIENT_LIGHT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_RFID_SCANNER"><code>val SENSOR_TYPE_RFID_SCANNER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_BARCODE_SCANNER"><code>val SENSOR_TYPE_BARCODE_SCANNER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_CUSTOM"><code>val SENSOR_TYPE_CUSTOM: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_TYPE_UNKNOWN"><code>val SENSOR_TYPE_UNKNOWN: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_COMMON_GUID"><code>val SENSOR_DATA_TYPE_COMMON_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_TIMESTAMP"><code>val SENSOR_DATA_TYPE_TIMESTAMP: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_LOCATION_GUID"><code>val SENSOR_DATA_TYPE_LOCATION_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_LATITUDE_DEGREES"><code>val SENSOR_DATA_TYPE_LATITUDE_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_LONGITUDE_DEGREES"><code>val SENSOR_DATA_TYPE_LONGITUDE_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ALTITUDE_SEALEVEL_METERS"><code>val SENSOR_DATA_TYPE_ALTITUDE_SEALEVEL_METERS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ALTITUDE_ELLIPSOID_METERS"><code>val SENSOR_DATA_TYPE_ALTITUDE_ELLIPSOID_METERS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SPEED_KNOTS"><code>val SENSOR_DATA_TYPE_SPEED_KNOTS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_TRUE_HEADING_DEGREES"><code>val SENSOR_DATA_TYPE_TRUE_HEADING_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_HEADING_DEGREES"><code>val SENSOR_DATA_TYPE_MAGNETIC_HEADING_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_VARIATION"><code>val SENSOR_DATA_TYPE_MAGNETIC_VARIATION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_FIX_QUALITY"><code>val SENSOR_DATA_TYPE_FIX_QUALITY: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_FIX_TYPE"><code>val SENSOR_DATA_TYPE_FIX_TYPE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_POSITION_DILUTION_OF_PRECISION"><code>val SENSOR_DATA_TYPE_POSITION_DILUTION_OF_PRECISION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_HORIZONAL_DILUTION_OF_PRECISION"><code>val SENSOR_DATA_TYPE_HORIZONAL_DILUTION_OF_PRECISION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_VERTICAL_DILUTION_OF_PRECISION"><code>val SENSOR_DATA_TYPE_VERTICAL_DILUTION_OF_PRECISION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SATELLITES_USED_COUNT"><code>val SENSOR_DATA_TYPE_SATELLITES_USED_COUNT: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SATELLITES_USED_PRNS"><code>val SENSOR_DATA_TYPE_SATELLITES_USED_PRNS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SATELLITES_IN_VIEW"><code>val SENSOR_DATA_TYPE_SATELLITES_IN_VIEW: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SATELLITES_IN_VIEW_PRNS"><code>val SENSOR_DATA_TYPE_SATELLITES_IN_VIEW_PRNS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SATELLITES_IN_VIEW_ELEVATION"><code>val SENSOR_DATA_TYPE_SATELLITES_IN_VIEW_ELEVATION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SATELLITES_IN_VIEW_AZIMUTH"><code>val SENSOR_DATA_TYPE_SATELLITES_IN_VIEW_AZIMUTH: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SATELLITES_IN_VIEW_STN_RATIO"><code>val SENSOR_DATA_TYPE_SATELLITES_IN_VIEW_STN_RATIO: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ERROR_RADIUS_METERS"><code>val SENSOR_DATA_TYPE_ERROR_RADIUS_METERS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ADDRESS1"><code>val SENSOR_DATA_TYPE_ADDRESS1: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ADDRESS2"><code>val SENSOR_DATA_TYPE_ADDRESS2: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CITY"><code>val SENSOR_DATA_TYPE_CITY: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_STATE_PROVINCE"><code>val SENSOR_DATA_TYPE_STATE_PROVINCE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_POSTALCODE"><code>val SENSOR_DATA_TYPE_POSTALCODE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_COUNTRY_REGION"><code>val SENSOR_DATA_TYPE_COUNTRY_REGION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ALTITUDE_ELLIPSOID_ERROR_METERS"><code>val SENSOR_DATA_TYPE_ALTITUDE_ELLIPSOID_ERROR_METERS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ALTITUDE_SEALEVEL_ERROR_METERS"><code>val SENSOR_DATA_TYPE_ALTITUDE_SEALEVEL_ERROR_METERS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_GPS_SELECTION_MODE"><code>val SENSOR_DATA_TYPE_GPS_SELECTION_MODE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_GPS_OPERATION_MODE"><code>val SENSOR_DATA_TYPE_GPS_OPERATION_MODE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_GPS_STATUS"><code>val SENSOR_DATA_TYPE_GPS_STATUS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_GEOIDAL_SEPARATION"><code>val SENSOR_DATA_TYPE_GEOIDAL_SEPARATION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_DGPS_DATA_AGE"><code>val SENSOR_DATA_TYPE_DGPS_DATA_AGE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ALTITUDE_ANTENNA_SEALEVEL_METERS"><code>val SENSOR_DATA_TYPE_ALTITUDE_ANTENNA_SEALEVEL_METERS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_DIFFERENTIAL_REFERENCE_STATION_ID"><code>val SENSOR_DATA_TYPE_DIFFERENTIAL_REFERENCE_STATION_ID: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_NMEA_SENTENCE"><code>val SENSOR_DATA_TYPE_NMEA_SENTENCE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SATELLITES_IN_VIEW_ID"><code>val SENSOR_DATA_TYPE_SATELLITES_IN_VIEW_ID: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_LOCATION_SOURCE"><code>val SENSOR_DATA_TYPE_LOCATION_SOURCE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SATELLITES_USED_PRNS_AND_CONSTELLATIONS"><code>val SENSOR_DATA_TYPE_SATELLITES_USED_PRNS_AND_CONSTELLATIONS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ENVIRONMENTAL_GUID"><code>val SENSOR_DATA_TYPE_ENVIRONMENTAL_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_TEMPERATURE_CELSIUS"><code>val SENSOR_DATA_TYPE_TEMPERATURE_CELSIUS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_RELATIVE_HUMIDITY_PERCENT"><code>val SENSOR_DATA_TYPE_RELATIVE_HUMIDITY_PERCENT: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ATMOSPHERIC_PRESSURE_BAR"><code>val SENSOR_DATA_TYPE_ATMOSPHERIC_PRESSURE_BAR: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_WIND_DIRECTION_DEGREES_ANTICLOCKWISE"><code>val SENSOR_DATA_TYPE_WIND_DIRECTION_DEGREES_ANTICLOCKWISE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_WIND_SPEED_METERS_PER_SECOND"><code>val SENSOR_DATA_TYPE_WIND_SPEED_METERS_PER_SECOND: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MOTION_GUID"><code>val SENSOR_DATA_TYPE_MOTION_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ACCELERATION_X_G"><code>val SENSOR_DATA_TYPE_ACCELERATION_X_G: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ACCELERATION_Y_G"><code>val SENSOR_DATA_TYPE_ACCELERATION_Y_G: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ACCELERATION_Z_G"><code>val SENSOR_DATA_TYPE_ACCELERATION_Z_G: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ANGULAR_ACCELERATION_X_DEGREES_PER_SECOND_SQUARED"><code>val SENSOR_DATA_TYPE_ANGULAR_ACCELERATION_X_DEGREES_PER_SECOND_SQUARED: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ANGULAR_ACCELERATION_Y_DEGREES_PER_SECOND_SQUARED"><code>val SENSOR_DATA_TYPE_ANGULAR_ACCELERATION_Y_DEGREES_PER_SECOND_SQUARED: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ANGULAR_ACCELERATION_Z_DEGREES_PER_SECOND_SQUARED"><code>val SENSOR_DATA_TYPE_ANGULAR_ACCELERATION_Z_DEGREES_PER_SECOND_SQUARED: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SPEED_METERS_PER_SECOND"><code>val SENSOR_DATA_TYPE_SPEED_METERS_PER_SECOND: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MOTION_STATE"><code>val SENSOR_DATA_TYPE_MOTION_STATE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ANGULAR_VELOCITY_X_DEGREES_PER_SECOND"><code>val SENSOR_DATA_TYPE_ANGULAR_VELOCITY_X_DEGREES_PER_SECOND: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ANGULAR_VELOCITY_Y_DEGREES_PER_SECOND"><code>val SENSOR_DATA_TYPE_ANGULAR_VELOCITY_Y_DEGREES_PER_SECOND: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ANGULAR_VELOCITY_Z_DEGREES_PER_SECOND"><code>val SENSOR_DATA_TYPE_ANGULAR_VELOCITY_Z_DEGREES_PER_SECOND: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ORIENTATION_GUID"><code>val SENSOR_DATA_TYPE_ORIENTATION_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_TILT_X_DEGREES"><code>val SENSOR_DATA_TYPE_TILT_X_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_TILT_Y_DEGREES"><code>val SENSOR_DATA_TYPE_TILT_Y_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_TILT_Z_DEGREES"><code>val SENSOR_DATA_TYPE_TILT_Z_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_HEADING_X_DEGREES"><code>val SENSOR_DATA_TYPE_MAGNETIC_HEADING_X_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_HEADING_Y_DEGREES"><code>val SENSOR_DATA_TYPE_MAGNETIC_HEADING_Y_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_HEADING_Z_DEGREES"><code>val SENSOR_DATA_TYPE_MAGNETIC_HEADING_Z_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_DISTANCE_X_METERS"><code>val SENSOR_DATA_TYPE_DISTANCE_X_METERS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_DISTANCE_Y_METERS"><code>val SENSOR_DATA_TYPE_DISTANCE_Y_METERS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_DISTANCE_Z_METERS"><code>val SENSOR_DATA_TYPE_DISTANCE_Z_METERS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_HEADING_COMPENSATED_MAGNETIC_NORTH_DEGREES"><code>val SENSOR_DATA_TYPE_MAGNETIC_HEADING_COMPENSATED_MAGNETIC_NORTH_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_HEADING_COMPENSATED_TRUE_NORTH_DEGREES"><code>val SENSOR_DATA_TYPE_MAGNETIC_HEADING_COMPENSATED_TRUE_NORTH_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_HEADING_MAGNETIC_NORTH_DEGREES"><code>val SENSOR_DATA_TYPE_MAGNETIC_HEADING_MAGNETIC_NORTH_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_HEADING_TRUE_NORTH_DEGREES"><code>val SENSOR_DATA_TYPE_MAGNETIC_HEADING_TRUE_NORTH_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_QUADRANT_ANGLE_DEGREES"><code>val SENSOR_DATA_TYPE_QUADRANT_ANGLE_DEGREES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ROTATION_MATRIX"><code>val SENSOR_DATA_TYPE_ROTATION_MATRIX: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_QUATERNION"><code>val SENSOR_DATA_TYPE_QUATERNION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SIMPLE_DEVICE_ORIENTATION"><code>val SENSOR_DATA_TYPE_SIMPLE_DEVICE_ORIENTATION: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_FIELD_STRENGTH_X_MILLIGAUSS"><code>val SENSOR_DATA_TYPE_MAGNETIC_FIELD_STRENGTH_X_MILLIGAUSS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_FIELD_STRENGTH_Y_MILLIGAUSS"><code>val SENSOR_DATA_TYPE_MAGNETIC_FIELD_STRENGTH_Y_MILLIGAUSS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETIC_FIELD_STRENGTH_Z_MILLIGAUSS"><code>val SENSOR_DATA_TYPE_MAGNETIC_FIELD_STRENGTH_Z_MILLIGAUSS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MAGNETOMETER_ACCURACY"><code>val SENSOR_DATA_TYPE_MAGNETOMETER_ACCURACY: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_GUID_MECHANICAL_GUID"><code>val SENSOR_DATA_TYPE_GUID_MECHANICAL_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_BOOLEAN_SWITCH_STATE"><code>val SENSOR_DATA_TYPE_BOOLEAN_SWITCH_STATE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_MULTIVALUE_SWITCH_STATE"><code>val SENSOR_DATA_TYPE_MULTIVALUE_SWITCH_STATE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_FORCE_NEWTONS"><code>val SENSOR_DATA_TYPE_FORCE_NEWTONS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ABSOLUTE_PRESSURE_PASCAL"><code>val SENSOR_DATA_TYPE_ABSOLUTE_PRESSURE_PASCAL: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_GAUGE_PRESSURE_PASCAL"><code>val SENSOR_DATA_TYPE_GAUGE_PRESSURE_PASCAL: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_STRAIN"><code>val SENSOR_DATA_TYPE_STRAIN: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_WEIGHT_KILOGRAMS"><code>val SENSOR_DATA_TYPE_WEIGHT_KILOGRAMS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_BOOLEAN_SWITCH_ARRAY_STATES"><code>val SENSOR_DATA_TYPE_BOOLEAN_SWITCH_ARRAY_STATES: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_BIOMETRIC_GUID"><code>val SENSOR_DATA_TYPE_BIOMETRIC_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_HUMAN_PRESENCE"><code>val SENSOR_DATA_TYPE_HUMAN_PRESENCE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_HUMAN_PROXIMITY_METERS"><code>val SENSOR_DATA_TYPE_HUMAN_PROXIMITY_METERS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_TOUCH_STATE"><code>val SENSOR_DATA_TYPE_TOUCH_STATE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_LIGHT_GUID"><code>val SENSOR_DATA_TYPE_LIGHT_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_LIGHT_LEVEL_LUX"><code>val SENSOR_DATA_TYPE_LIGHT_LEVEL_LUX: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_LIGHT_TEMPERATURE_KELVIN"><code>val SENSOR_DATA_TYPE_LIGHT_TEMPERATURE_KELVIN: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_LIGHT_CHROMACITY"><code>val SENSOR_DATA_TYPE_LIGHT_CHROMACITY: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_SCANNER_GUID"><code>val SENSOR_DATA_TYPE_SCANNER_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_RFID_TAG_40_BIT"><code>val SENSOR_DATA_TYPE_RFID_TAG_40_BIT: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ELECTRICAL_GUID"><code>val SENSOR_DATA_TYPE_ELECTRICAL_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_VOLTAGE_VOLTS"><code>val SENSOR_DATA_TYPE_VOLTAGE_VOLTS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CURRENT_AMPS"><code>val SENSOR_DATA_TYPE_CURRENT_AMPS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CAPACITANCE_FARAD"><code>val SENSOR_DATA_TYPE_CAPACITANCE_FARAD: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_RESISTANCE_OHMS"><code>val SENSOR_DATA_TYPE_RESISTANCE_OHMS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_INDUCTANCE_HENRY"><code>val SENSOR_DATA_TYPE_INDUCTANCE_HENRY: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ELECTRICAL_POWER_WATTS"><code>val SENSOR_DATA_TYPE_ELECTRICAL_POWER_WATTS: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ELECTRICAL_PERCENT_OF_RANGE"><code>val SENSOR_DATA_TYPE_ELECTRICAL_PERCENT_OF_RANGE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_ELECTRICAL_FREQUENCY_HERTZ"><code>val SENSOR_DATA_TYPE_ELECTRICAL_FREQUENCY_HERTZ: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_GUID"><code>val SENSOR_DATA_TYPE_CUSTOM_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_USAGE"><code>val SENSOR_DATA_TYPE_CUSTOM_USAGE: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_BOOLEAN_ARRAY"><code>val SENSOR_DATA_TYPE_CUSTOM_BOOLEAN_ARRAY: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE1"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE1: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE2"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE2: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE3"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE3: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE4"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE4: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE5"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE5: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE6"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE6: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE7"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE7: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE8"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE8: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE9"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE9: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE10"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE10: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE11"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE11: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE12"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE12: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE13"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE13: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE14"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE14: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE15"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE15: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE16"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE16: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE17"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE17: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE18"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE18: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE19"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE19: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE20"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE20: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE21"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE21: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE22"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE22: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE23"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE23: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE24"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE24: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE25"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE25: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE26"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE26: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE27"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE27: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_DATA_TYPE_CUSTOM_VALUE28"><code>val SENSOR_DATA_TYPE_CUSTOM_VALUE28: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_TEST_GUID"><code>val SENSOR_PROPERTY_TEST_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_CLEAR_ASSISTANCE_DATA"><code>val SENSOR_PROPERTY_CLEAR_ASSISTANCE_DATA: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_TURN_ON_OFF_NMEA"><code>val SENSOR_PROPERTY_TURN_ON_OFF_NMEA: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="GNSS_CLEAR_ALL_ASSISTANCE_DATA"><code>const val GNSS_CLEAR_ALL_ASSISTANCE_DATA: UInt = 0x1u</code></div>
+<div class="d" id="GUID_SensorCategory_All"><code>val GUID_SensorCategory_All: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Biometric"><code>val GUID_SensorCategory_Biometric: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Electrical"><code>val GUID_SensorCategory_Electrical: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Environmental"><code>val GUID_SensorCategory_Environmental: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Light"><code>val GUID_SensorCategory_Light: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Location"><code>val GUID_SensorCategory_Location: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Mechanical"><code>val GUID_SensorCategory_Mechanical: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Motion"><code>val GUID_SensorCategory_Motion: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Orientation"><code>val GUID_SensorCategory_Orientation: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Other"><code>val GUID_SensorCategory_Other: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_PersonalActivity"><code>val GUID_SensorCategory_PersonalActivity: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Scanner"><code>val GUID_SensorCategory_Scanner: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorCategory_Unsupported"><code>val GUID_SensorCategory_Unsupported: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_Accelerometer3D"><code>val GUID_SensorType_Accelerometer3D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_ActivityDetection"><code>val GUID_SensorType_ActivityDetection: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_AmbientLight"><code>val GUID_SensorType_AmbientLight: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_Barometer"><code>val GUID_SensorType_Barometer: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_Custom"><code>val GUID_SensorType_Custom: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_FloorElevation"><code>val GUID_SensorType_FloorElevation: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_GeomagneticOrientation"><code>val GUID_SensorType_GeomagneticOrientation: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_GravityVector"><code>val GUID_SensorType_GravityVector: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_Gyrometer3D"><code>val GUID_SensorType_Gyrometer3D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_Humidity"><code>val GUID_SensorType_Humidity: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_LinearAccelerometer"><code>val GUID_SensorType_LinearAccelerometer: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_Magnetometer3D"><code>val GUID_SensorType_Magnetometer3D: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_Orientation"><code>val GUID_SensorType_Orientation: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_Pedometer"><code>val GUID_SensorType_Pedometer: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_Proximity"><code>val GUID_SensorType_Proximity: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_RelativeOrientation"><code>val GUID_SensorType_RelativeOrientation: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_SimpleDeviceOrientation"><code>val GUID_SensorType_SimpleDeviceOrientation: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_Temperature"><code>val GUID_SensorType_Temperature: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_SensorType_HingeAngle"><code>val GUID_SensorType_HingeAngle: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_PROPERTY_LIST_HEADER_SIZE"><code>const val SENSOR_PROPERTY_LIST_HEADER_SIZE: UInt = 0x8u</code></div>
+<div class="d" id="ElevationChangeMode_Unknown"><code>const val ElevationChangeMode_Unknown: Int = 0</code></div>
+<div class="d" id="ElevationChangeMode_Elevator"><code>const val ElevationChangeMode_Elevator: Int = 1</code></div>
+<div class="d" id="ElevationChangeMode_Stepping"><code>const val ElevationChangeMode_Stepping: Int = 2</code></div>
+<div class="d" id="ElevationChangeMode_Max"><code>const val ElevationChangeMode_Max: Int = 3</code></div>
+<div class="d" id="ElevationChangeMode_Force_Dword"><code>const val ElevationChangeMode_Force_Dword: Int = -1</code></div>
+<div class="d" id="HumanPresenceDetectionType_Undefined"><code>const val HumanPresenceDetectionType_Undefined: Int = 0</code></div>
+<div class="d" id="HumanPresenceDetectionType_VendorDefinedNonBiometric"><code>const val HumanPresenceDetectionType_VendorDefinedNonBiometric: Int = 1</code></div>
+<div class="d" id="HumanPresenceDetectionType_VendorDefinedBiometric"><code>const val HumanPresenceDetectionType_VendorDefinedBiometric: Int = 2</code></div>
+<div class="d" id="HumanPresenceDetectionType_FacialBiometric"><code>const val HumanPresenceDetectionType_FacialBiometric: Int = 4</code></div>
+<div class="d" id="HumanPresenceDetectionType_AudioBiometric"><code>const val HumanPresenceDetectionType_AudioBiometric: Int = 8</code></div>
+<div class="d" id="HumanPresenceDetectionType_Force_Dword"><code>const val HumanPresenceDetectionType_Force_Dword: Int = -1</code></div>
+<div class="d" id="HumanPresenceDetectionTypeCount"><code>const val HumanPresenceDetectionTypeCount: Int = 4</code></div>
+<div class="d" id="LOCATION_DESIRED_ACCURACY_DEFAULT"><code>const val LOCATION_DESIRED_ACCURACY_DEFAULT: Int = 0</code></div>
+<div class="d" id="LOCATION_DESIRED_ACCURACY_HIGH"><code>const val LOCATION_DESIRED_ACCURACY_HIGH: Int = 1</code></div>
+<div class="d" id="LOCATION_POSITION_SOURCE_CELLULAR"><code>const val LOCATION_POSITION_SOURCE_CELLULAR: Int = 0</code></div>
+<div class="d" id="LOCATION_POSITION_SOURCE_SATELLITE"><code>const val LOCATION_POSITION_SOURCE_SATELLITE: Int = 1</code></div>
+<div class="d" id="LOCATION_POSITION_SOURCE_WIFI"><code>const val LOCATION_POSITION_SOURCE_WIFI: Int = 2</code></div>
+<div class="d" id="LOCATION_POSITION_SOURCE_IPADDRESS"><code>const val LOCATION_POSITION_SOURCE_IPADDRESS: Int = 3</code></div>
+<div class="d" id="LOCATION_POSITION_SOURCE_UNKNOWN"><code>const val LOCATION_POSITION_SOURCE_UNKNOWN: Int = 4</code></div>
+<div class="d" id="MagnetometerAccuracy_Unknown"><code>const val MagnetometerAccuracy_Unknown: Int = 0</code></div>
+<div class="d" id="MagnetometerAccuracy_Unreliable"><code>const val MagnetometerAccuracy_Unreliable: Int = 1</code></div>
+<div class="d" id="MagnetometerAccuracy_Approximate"><code>const val MagnetometerAccuracy_Approximate: Int = 2</code></div>
+<div class="d" id="MagnetometerAccuracy_High"><code>const val MagnetometerAccuracy_High: Int = 3</code></div>
+<div class="d" id="MAGNETOMETER_ACCURACY_UNKNOWN"><code>const val MAGNETOMETER_ACCURACY_UNKNOWN: Int = 0</code></div>
+<div class="d" id="MAGNETOMETER_ACCURACY_UNRELIABLE"><code>const val MAGNETOMETER_ACCURACY_UNRELIABLE: Int = 1</code></div>
+<div class="d" id="MAGNETOMETER_ACCURACY_APPROXIMATE"><code>const val MAGNETOMETER_ACCURACY_APPROXIMATE: Int = 2</code></div>
+<div class="d" id="MAGNETOMETER_ACCURACY_HIGH"><code>const val MAGNETOMETER_ACCURACY_HIGH: Int = 3</code></div>
+<div class="d" id="PedometerStepType_Unknown"><code>const val PedometerStepType_Unknown: Int = 1</code></div>
+<div class="d" id="PedometerStepType_Walking"><code>const val PedometerStepType_Walking: Int = 2</code></div>
+<div class="d" id="PedometerStepType_Running"><code>const val PedometerStepType_Running: Int = 4</code></div>
+<div class="d" id="PedometerStepType_Max"><code>const val PedometerStepType_Max: Int = 8</code></div>
+<div class="d" id="PedometerStepType_Force_Dword"><code>const val PedometerStepType_Force_Dword: Int = -1</code></div>
+<div class="d" id="PedometerStepTypeCount"><code>const val PedometerStepTypeCount: Int = 3</code></div>
+<div class="d" id="Proximity_Sensor_Human_Presence_Capable"><code>const val Proximity_Sensor_Human_Presence_Capable: Int = 1</code></div>
+<div class="d" id="Proximity_Sensor_Human_Engagement_Capable"><code>const val Proximity_Sensor_Human_Engagement_Capable: Int = 2</code></div>
+<div class="d" id="Proximity_Sensor_Human_Head_Azimuth_Capable"><code>const val Proximity_Sensor_Human_Head_Azimuth_Capable: Int = 4</code></div>
+<div class="d" id="Proximity_Sensor_Human_Head_Altitude_Capable"><code>const val Proximity_Sensor_Human_Head_Altitude_Capable: Int = 8</code></div>
+<div class="d" id="Proximity_Sensor_Human_Head_Roll_Capable"><code>const val Proximity_Sensor_Human_Head_Roll_Capable: Int = 16</code></div>
+<div class="d" id="Proximity_Sensor_Human_Head_Pitch_Capable"><code>const val Proximity_Sensor_Human_Head_Pitch_Capable: Int = 32</code></div>
+<div class="d" id="Proximity_Sensor_Human_Head_Yaw_Capable"><code>const val Proximity_Sensor_Human_Head_Yaw_Capable: Int = 64</code></div>
+<div class="d" id="Proximity_Sensor_Human_Identification_Capable"><code>const val Proximity_Sensor_Human_Identification_Capable: Int = 128</code></div>
+<div class="d" id="Proximity_Sensor_Multi_Person_Detection_Capable"><code>const val Proximity_Sensor_Multi_Person_Detection_Capable: Int = 256</code></div>
+<div class="d" id="Proximity_Sensor_Supported_Capabilities"><code>const val Proximity_Sensor_Supported_Capabilities: Int = 511</code></div>
+<div class="d" id="ProximityType_ObjectProximity"><code>const val ProximityType_ObjectProximity: Int = 0</code></div>
+<div class="d" id="ProximityType_HumanProximity"><code>const val ProximityType_HumanProximity: Int = 1</code></div>
+<div class="d" id="ProximityType_Force_Dword"><code>const val ProximityType_Force_Dword: Int = -1</code></div>
+<div class="d" id="SensorConnectionType_Integrated"><code>const val SensorConnectionType_Integrated: Int = 0</code></div>
+<div class="d" id="SensorConnectionType_Attached"><code>const val SensorConnectionType_Attached: Int = 1</code></div>
+<div class="d" id="SensorConnectionType_External"><code>const val SensorConnectionType_External: Int = 2</code></div>
+<div class="d" id="SensorState_Initializing"><code>const val SensorState_Initializing: Int = 0</code></div>
+<div class="d" id="SensorState_Idle"><code>const val SensorState_Idle: Int = 1</code></div>
+<div class="d" id="SensorState_Active"><code>const val SensorState_Active: Int = 2</code></div>
+<div class="d" id="SensorState_Error"><code>const val SensorState_Error: Int = 3</code></div>
+<div class="d" id="SimpleDeviceOrientation_NotRotated"><code>const val SimpleDeviceOrientation_NotRotated: Int = 0</code></div>
+<div class="d" id="SimpleDeviceOrientation_Rotated90DegreesCounterclockwise"><code>const val SimpleDeviceOrientation_Rotated90DegreesCounterclockwise: Int = 1</code></div>
+<div class="d" id="SimpleDeviceOrientation_Rotated180DegreesCounterclockwise"><code>const val SimpleDeviceOrientation_Rotated180DegreesCounterclockwise: Int = 2</code></div>
+<div class="d" id="SimpleDeviceOrientation_Rotated270DegreesCounterclockwise"><code>const val SimpleDeviceOrientation_Rotated270DegreesCounterclockwise: Int = 3</code></div>
+<div class="d" id="SimpleDeviceOrientation_Faceup"><code>const val SimpleDeviceOrientation_Faceup: Int = 4</code></div>
+<div class="d" id="SimpleDeviceOrientation_Facedown"><code>const val SimpleDeviceOrientation_Facedown: Int = 5</code></div>
+<div class="d" id="Sensor"><code>val Sensor: CValue&lt;GUID&gt;</code> <a href="https://learn.microsoft.com/windows/win32/medfound/sensor-profile-guids">Microsoft</a></div>
+<div class="d" id="SensorCollection"><code>val SensorCollection: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_CONNECTION_TYPE_PC_INTEGRATED"><code>const val SENSOR_CONNECTION_TYPE_PC_INTEGRATED: Int = 0</code></div>
+<div class="d" id="SENSOR_CONNECTION_TYPE_PC_ATTACHED"><code>const val SENSOR_CONNECTION_TYPE_PC_ATTACHED: Int = 1</code></div>
+<div class="d" id="SENSOR_CONNECTION_TYPE_PC_EXTERNAL"><code>const val SENSOR_CONNECTION_TYPE_PC_EXTERNAL: Int = 2</code></div>
+<div class="d" id="SensorDataReport"><code>val SensorDataReport: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SensorManager"><code>val SensorManager: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SENSOR_STATE_MIN"><code>const val SENSOR_STATE_MIN: Int = 0</code></div>
+<div class="d" id="SENSOR_STATE_READY"><code>const val SENSOR_STATE_READY: Int = 0</code></div>
+<div class="d" id="SENSOR_STATE_NOT_AVAILABLE"><code>const val SENSOR_STATE_NOT_AVAILABLE: Int = 1</code></div>
+<div class="d" id="SENSOR_STATE_NO_DATA"><code>const val SENSOR_STATE_NO_DATA: Int = 2</code></div>
+<div class="d" id="SENSOR_STATE_INITIALIZING"><code>const val SENSOR_STATE_INITIALIZING: Int = 3</code></div>
+<div class="d" id="SENSOR_STATE_ACCESS_DENIED"><code>const val SENSOR_STATE_ACCESS_DENIED: Int = 4</code></div>
+<div class="d" id="SENSOR_STATE_ERROR"><code>const val SENSOR_STATE_ERROR: Int = 5</code></div>
+<div class="d" id="SENSOR_STATE_MAX"><code>const val SENSOR_STATE_MAX: Int = 5</code></div>
+<div class="d" id="SIMPLE_DEVICE_ORIENTATION_NOT_ROTATED"><code>const val SIMPLE_DEVICE_ORIENTATION_NOT_ROTATED: Int = 0</code></div>
+<div class="d" id="SIMPLE_DEVICE_ORIENTATION_ROTATED_90"><code>const val SIMPLE_DEVICE_ORIENTATION_ROTATED_90: Int = 1</code></div>
+<div class="d" id="SIMPLE_DEVICE_ORIENTATION_ROTATED_180"><code>const val SIMPLE_DEVICE_ORIENTATION_ROTATED_180: Int = 2</code></div>
+<div class="d" id="SIMPLE_DEVICE_ORIENTATION_ROTATED_270"><code>const val SIMPLE_DEVICE_ORIENTATION_ROTATED_270: Int = 3</code></div>
+<div class="d" id="SIMPLE_DEVICE_ORIENTATION_ROTATED_FACE_UP"><code>const val SIMPLE_DEVICE_ORIENTATION_ROTATED_FACE_UP: Int = 4</code></div>
+<div class="d" id="SIMPLE_DEVICE_ORIENTATION_ROTATED_FACE_DOWN"><code>const val SIMPLE_DEVICE_ORIENTATION_ROTATED_FACE_DOWN: Int = 5</code></div>
+</main>
+</body>
+</html>

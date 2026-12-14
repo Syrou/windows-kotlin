@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Networking.HttpServer</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Networking.HttpServer</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networking-httpserver:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networking.httpserver.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="HTTP2_SETTINGS_LIMITS_PARAM"><code>class HTTP2_SETTINGS_LIMITS_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Http2MaxSettingsPerFrame: UInt</code></li><li><code>var Http2MaxSettingsPerMinute: UInt</code></li></ul></div>
+<div class="d" id="HTTP2_WINDOW_SIZE_PARAM"><code>class HTTP2_WINDOW_SIZE_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Http2ReceiveWindowSize: UInt</code></li></ul></div>
+<div class="d" id="HTTPAPI_VERSION"><code>class HTTPAPI_VERSION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-httpapi_version">Microsoft</a><ul><li><code>var HttpApiMajorVersion: UShort</code></li><li><code>var HttpApiMinorVersion: UShort</code></li></ul></div>
+<div class="d" id="HTTP_503_RESPONSE_VERBOSITY"><code>typealias HTTP_503_RESPONSE_VERBOSITY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_503_response_verbosity">Microsoft</a></div>
+<div class="d" id="HTTP_AUTHENTICATION_HARDENING_LEVELS"><code>typealias HTTP_AUTHENTICATION_HARDENING_LEVELS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_authentication_hardening_levels">Microsoft</a></div>
+<div class="d" id="HTTP_AUTH_STATUS"><code>typealias HTTP_AUTH_STATUS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_auth_status">Microsoft</a></div>
+<div class="d" id="HTTP_BANDWIDTH_LIMIT_INFO"><code>class HTTP_BANDWIDTH_LIMIT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_bandwidth_limit_info">Microsoft</a><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var MaxBandwidth: UInt</code></li></ul></div>
+<div class="d" id="HTTP_BINDING_INFO"><code>class HTTP_BINDING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_binding_info">Microsoft</a><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var RequestQueueHandle: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_BYTE_RANGE"><code>class HTTP_BYTE_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_byte_range">Microsoft</a><ul><li><code>var StartingOffset: ULong</code></li><li><code>var Length: ULong</code></li></ul></div>
+<div class="d" id="HTTP_CACHE_POLICY"><code>class HTTP_CACHE_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_cache_policy">Microsoft</a><ul><li><code>var Policy: Int</code></li><li><code>var SecondsToLive: UInt</code></li></ul></div>
+<div class="d" id="HTTP_CACHE_POLICY_TYPE"><code>typealias HTTP_CACHE_POLICY_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_cache_policy_type">Microsoft</a></div>
+<div class="d" id="HTTP_CERT_CONFIG_ENTRY"><code>class HTTP_CERT_CONFIG_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val CertHash: CPointer&lt;UByteVar&gt;</code></li><li><code>val CertStoreName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="HTTP_CERT_CONFIG_PARAM"><code>class HTTP_CERT_CONFIG_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var CertConfigCount: UInt</code></li><li><code>var CertConfigs: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_CHANNEL_BIND_INFO"><code>class HTTP_CHANNEL_BIND_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_channel_bind_info">Microsoft</a><ul><li><code>var Hardening: Int</code></li><li><code>var Flags: UInt</code></li><li><code>var ServiceNames: COpaquePointer?</code></li><li><code>var NumberOfServiceNames: UInt</code></li></ul></div>
+<div class="d" id="HTTP_CONNECTION_LIMIT_INFO"><code>class HTTP_CONNECTION_LIMIT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_connection_limit_info">Microsoft</a><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var MaxConnections: UInt</code></li></ul></div>
+<div class="d" id="HTTP_COOKED_URL"><code>class HTTP_COOKED_URL(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_cooked_url">Microsoft</a><ul><li><code>var FullUrlLength: UShort</code></li><li><code>var HostLength: UShort</code></li><li><code>var AbsPathLength: UShort</code></li><li><code>var QueryStringLength: UShort</code></li><li><code>var pFullUrl: COpaquePointer?</code></li><li><code>var pHost: COpaquePointer?</code></li><li><code>var pAbsPath: COpaquePointer?</code></li><li><code>var pQueryString: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_CREATE_REQUEST_QUEUE_PROPERTY_ID"><code>typealias HTTP_CREATE_REQUEST_QUEUE_PROPERTY_ID = Int</code></div>
+<div class="d" id="HTTP_CREATE_REQUEST_QUEUE_PROPERTY_INFO"><code>class HTTP_CREATE_REQUEST_QUEUE_PROPERTY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PropertyId: Int</code></li><li><code>var PropertyInfoLength: UInt</code></li><li><code>var PropertyInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_DATA_CHUNK"><code>class HTTP_DATA_CHUNK(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_data_chunk">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var DataChunkType: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="HTTP_DATA_CHUNK_TYPE"><code>typealias HTTP_DATA_CHUNK_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_data_chunk_type">Microsoft</a></div>
+<div class="d" id="HTTP_DELEGATE_REQUEST_PROPERTY_ID"><code>typealias HTTP_DELEGATE_REQUEST_PROPERTY_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_delegate_request_property_id">Microsoft</a></div>
+<div class="d" id="HTTP_DELEGATE_REQUEST_PROPERTY_INFO"><code>class HTTP_DELEGATE_REQUEST_PROPERTY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_delegate_request_property_info">Microsoft</a><ul><li><code>var PropertyId: Int</code></li><li><code>var PropertyInfoLength: UInt</code></li><li><code>var PropertyInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_ENABLED_STATE"><code>typealias HTTP_ENABLED_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_enabled_state">Microsoft</a></div>
+<div class="d" id="HTTP_ERROR_HEADERS_PARAM"><code>class HTTP_ERROR_HEADERS_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var StatusCode: UShort</code></li><li><code>var HeaderCount: UShort</code></li><li><code>var Headers: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_FAST_FORWARD_INFO"><code>class HTTP_FAST_FORWARD_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var EnableFastForwarding: UByte</code></li></ul></div>
+<div class="d" id="HTTP_FEATURE_ID"><code>typealias HTTP_FEATURE_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_feature_id">Microsoft</a></div>
+<div class="d" id="HTTP_FLOWRATE_INFO"><code>class HTTP_FLOWRATE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_flowrate_info">Microsoft</a><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var MaxBandwidth: UInt</code></li><li><code>var MaxPeakBandwidth: UInt</code></li><li><code>var BurstSize: UInt</code></li></ul></div>
+<div class="d" id="HTTP_HEADER_ID"><code>typealias HTTP_HEADER_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_header_id">Microsoft</a></div>
+<div class="d" id="HTTP_INITIALIZE"><code>typealias HTTP_INITIALIZE = UInt</code></div>
+<div class="d" id="HTTP_KNOWN_HEADER"><code>class HTTP_KNOWN_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_known_header">Microsoft</a><ul><li><code>var RawValueLength: UShort</code></li><li><code>var pRawValue: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_LISTEN_ENDPOINT_INFO"><code>class HTTP_LISTEN_ENDPOINT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_listen_endpoint_info">Microsoft</a><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var EnableSharing: UByte</code></li></ul></div>
+<div class="d" id="HTTP_LOGGING_INFO"><code>class HTTP_LOGGING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_logging_info">Microsoft</a><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var LoggingFlags: UInt</code></li><li><code>var SoftwareName: COpaquePointer?</code></li><li><code>var SoftwareNameLength: UShort</code></li><li><code>var DirectoryNameLength: UShort</code></li><li><code>var DirectoryName: COpaquePointer?</code></li><li><code>var Format: Int</code></li><li><code>var Fields: UInt</code></li><li><code>var pExtFields: COpaquePointer?</code></li><li><code>var NumOfExtFields: UShort</code></li><li><code>var MaxRecordSize: UShort</code></li><li><code>var RolloverType: Int</code></li><li><code>var RolloverSize: UInt</code></li><li><code>var pSecurityDescriptor: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_LOGGING_ROLLOVER_TYPE"><code>typealias HTTP_LOGGING_ROLLOVER_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_logging_rollover_type">Microsoft</a></div>
+<div class="d" id="HTTP_LOGGING_TYPE"><code>typealias HTTP_LOGGING_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_logging_type">Microsoft</a></div>
+<div class="d" id="HTTP_LOG_DATA"><code>class HTTP_LOG_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_log_data">Microsoft</a><ul><li><code>var Type: Int</code></li></ul></div>
+<div class="d" id="HTTP_LOG_DATA_TYPE"><code>typealias HTTP_LOG_DATA_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_log_data_type">Microsoft</a></div>
+<div class="d" id="HTTP_LOG_FIELDS_DATA"><code>class HTTP_LOG_FIELDS_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_log_fields_data">Microsoft</a><ul><li><code>val Base: HTTP_LOG_DATA</code></li><li><code>var UserNameLength: UShort</code></li><li><code>var UriStemLength: UShort</code></li><li><code>var ClientIpLength: UShort</code></li><li><code>var ServerNameLength: UShort</code></li><li><code>var ServiceNameLength: UShort</code></li><li><code>var ServerIpLength: UShort</code></li><li><code>var MethodLength: UShort</code></li><li><code>var UriQueryLength: UShort</code></li><li><code>var HostLength: UShort</code></li><li><code>var UserAgentLength: UShort</code></li><li><code>var CookieLength: UShort</code></li><li><code>var ReferrerLength: UShort</code></li><li><code>var UserName: COpaquePointer?</code></li><li><code>var UriStem: COpaquePointer?</code></li><li><code>var ClientIp: COpaquePointer?</code></li><li><code>var ServerName: COpaquePointer?</code></li><li><code>var ServiceName: COpaquePointer?</code></li><li><code>var ServerIp: COpaquePointer?</code></li><li><code>var Method: COpaquePointer?</code></li><li><code>var UriQuery: COpaquePointer?</code></li><li><code>var Host: COpaquePointer?</code></li><li><code>var UserAgent: COpaquePointer?</code></li><li><code>var Cookie: COpaquePointer?</code></li><li><code>var Referrer: COpaquePointer?</code></li><li><code>var ServerPort: UShort</code></li><li><code>var ProtocolStatus: UShort</code></li><li><code>var Win32Status: UInt</code></li><li><code>var MethodNum: Int</code></li><li><code>var SubStatus: UShort</code></li></ul></div>
+<div class="d" id="HTTP_MULTIPLE_KNOWN_HEADERS"><code>class HTTP_MULTIPLE_KNOWN_HEADERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_multiple_known_headers">Microsoft</a><ul><li><code>var HeaderId: Int</code></li><li><code>var Flags: UInt</code></li><li><code>var KnownHeaderCount: UShort</code></li><li><code>var KnownHeaders: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_PERFORMANCE_PARAM"><code>class HTTP_PERFORMANCE_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Type: Int</code></li><li><code>var BufferSize: UInt</code></li><li><code>var Buffer: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_PERFORMANCE_PARAM_TYPE"><code>typealias HTTP_PERFORMANCE_PARAM_TYPE = Int</code></div>
+<div class="d" id="HTTP_PROPERTY_FLAGS"><code>class HTTP_PROPERTY_FLAGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_property_flags">Microsoft</a><ul><li><code>var _bitfield: UInt</code></li></ul></div>
+<div class="d" id="HTTP_PROTECTION_LEVEL_INFO"><code>class HTTP_PROTECTION_LEVEL_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var Level: Int</code></li></ul></div>
+<div class="d" id="HTTP_PROTECTION_LEVEL_TYPE"><code>typealias HTTP_PROTECTION_LEVEL_TYPE = Int</code></div>
+<div class="d" id="HTTP_QOS_SETTING_INFO"><code>class HTTP_QOS_SETTING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_qos_setting_info">Microsoft</a><ul><li><code>var QosType: Int</code></li><li><code>var QosSetting: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_QOS_SETTING_TYPE"><code>typealias HTTP_QOS_SETTING_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_qos_setting_type">Microsoft</a></div>
+<div class="d" id="HTTP_QUERY_REQUEST_QUALIFIER_QUIC"><code>class HTTP_QUERY_REQUEST_QUALIFIER_QUIC(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Freshness: ULong</code></li></ul></div>
+<div class="d" id="HTTP_QUERY_REQUEST_QUALIFIER_TCP"><code>class HTTP_QUERY_REQUEST_QUALIFIER_TCP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Freshness: ULong</code></li></ul></div>
+<div class="d" id="HTTP_QUIC_API_TIMINGS"><code>class HTTP_QUIC_API_TIMINGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ConnectionTimings: HTTP_QUIC_CONNECTION_API_TIMINGS</code></li><li><code>val StreamTimings: HTTP_QUIC_STREAM_API_TIMINGS</code></li></ul></div>
+<div class="d" id="HTTP_QUIC_CONNECTION_API_TIMINGS"><code>class HTTP_QUIC_CONNECTION_API_TIMINGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var OpenTime: ULong</code></li><li><code>var CloseTime: ULong</code></li><li><code>var StartTime: ULong</code></li><li><code>var ShutdownTime: ULong</code></li><li><code>var SecConfigCreateTime: ULong</code></li><li><code>var SecConfigDeleteTime: ULong</code></li><li><code>var GetParamCount: ULong</code></li><li><code>var GetParamSum: ULong</code></li><li><code>var SetParamCount: ULong</code></li><li><code>var SetParamSum: ULong</code></li><li><code>var SetCallbackHandlerCount: ULong</code></li><li><code>var SetCallbackHandlerSum: ULong</code></li><li><code>val ControlStreamTimings: HTTP_QUIC_STREAM_API_TIMINGS</code></li></ul></div>
+<div class="d" id="HTTP_QUIC_STREAM_API_TIMINGS"><code>class HTTP_QUIC_STREAM_API_TIMINGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var OpenCount: ULong</code></li><li><code>var OpenSum: ULong</code></li><li><code>var CloseCount: ULong</code></li><li><code>var CloseSum: ULong</code></li><li><code>var StartCount: ULong</code></li><li><code>var StartSum: ULong</code></li><li><code>var ShutdownCount: ULong</code></li><li><code>var ShutdownSum: ULong</code></li><li><code>var SendCount: ULong</code></li><li><code>var SendSum: ULong</code></li><li><code>var ReceiveSetEnabledCount: ULong</code></li><li><code>var ReceiveSetEnabledSum: ULong</code></li><li><code>var GetParamCount: ULong</code></li><li><code>var GetParamSum: ULong</code></li><li><code>var SetParamCount: ULong</code></li><li><code>var SetParamSum: ULong</code></li><li><code>var SetCallbackHandlerCount: ULong</code></li><li><code>var SetCallbackHandlerSum: ULong</code></li></ul></div>
+<div class="d" id="HTTP_QUIC_STREAM_REQUEST_STATS"><code>class HTTP_QUIC_STREAM_REQUEST_STATS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var StreamWaitStart: ULong</code></li><li><code>var StreamWaitEnd: ULong</code></li><li><code>var RequestHeadersCompressionStart: ULong</code></li><li><code>var RequestHeadersCompressionEnd: ULong</code></li><li><code>var ResponseHeadersDecompressionStart: ULong</code></li><li><code>var ResponseHeadersDecompressionEnd: ULong</code></li><li><code>var RequestHeadersCompressedSize: ULong</code></li><li><code>var ResponseHeadersCompressedSize: ULong</code></li></ul></div>
+<div class="d" id="HTTP_RECEIVE_HTTP_REQUEST_FLAGS"><code>typealias HTTP_RECEIVE_HTTP_REQUEST_FLAGS = UInt</code></div>
+<div class="d" id="HTTP_REQUEST_AUTH_INFO"><code>class HTTP_REQUEST_AUTH_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_request_auth_info">Microsoft</a><ul><li><code>var AuthStatus: Int</code></li><li><code>var SecStatus: Int</code></li><li><code>var Flags: UInt</code></li><li><code>var AuthType: Int</code></li><li><code>var AccessToken: COpaquePointer?</code></li><li><code>var ContextAttributes: UInt</code></li><li><code>var PackedContextLength: UInt</code></li><li><code>var PackedContextType: UInt</code></li><li><code>var PackedContext: COpaquePointer?</code></li><li><code>var MutualAuthDataLength: UInt</code></li><li><code>var pMutualAuthData: COpaquePointer?</code></li><li><code>var PackageNameLength: UShort</code></li><li><code>var pPackageName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_AUTH_TYPE"><code>typealias HTTP_REQUEST_AUTH_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_request_auth_type">Microsoft</a></div>
+<div class="d" id="HTTP_REQUEST_CHANNEL_BIND_STATUS"><code>class HTTP_REQUEST_CHANNEL_BIND_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_request_channel_bind_status">Microsoft</a><ul><li><code>var ServiceName: COpaquePointer?</code></li><li><code>var ChannelToken: COpaquePointer?</code></li><li><code>var ChannelTokenSize: UInt</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_DSCP_INFO"><code>class HTTP_REQUEST_DSCP_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var DscpTag: UByte</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_HEADERS"><code>class HTTP_REQUEST_HEADERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_request_headers">Microsoft</a><ul><li><code>var UnknownHeaderCount: UShort</code></li><li><code>var pUnknownHeaders: COpaquePointer?</code></li><li><code>var TrailerCount: UShort</code></li><li><code>var pTrailers: COpaquePointer?</code></li><li><code>val KnownHeaders: CPointer&lt;HTTP_KNOWN_HEADER&gt;</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_INFO"><code>class HTTP_REQUEST_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_request_info">Microsoft</a><ul><li><code>var InfoType: Int</code></li><li><code>var InfoLength: UInt</code></li><li><code>var pInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_INFO_PROPERTY_INFO"><code>class HTTP_REQUEST_INFO_PROPERTY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var RequestInfoFlags: ULong</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_INFO_TYPE"><code>typealias HTTP_REQUEST_INFO_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_request_info_type">Microsoft</a></div>
+<div class="d" id="HTTP_REQUEST_INITIAL_PACKET_TTL_INFO"><code>class HTTP_REQUEST_INITIAL_PACKET_TTL_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var InitialPacketTtl: UByte</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_PROPERTY"><code>typealias HTTP_REQUEST_PROPERTY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_request_property">Microsoft</a></div>
+<div class="d" id="HTTP_REQUEST_PROPERTY_SNI"><code>class HTTP_REQUEST_PROPERTY_SNI(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Hostname: CPointer&lt;UShortVar&gt;</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_PROPERTY_STREAM_ERROR"><code>class HTTP_REQUEST_PROPERTY_STREAM_ERROR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_request_property_stream_error">Microsoft</a><ul><li><code>var ErrorCode: UInt</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_QUEUE_HANDLE"><code>class HTTP_REQUEST_QUEUE_HANDLE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Value: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_SIZING_INFO"><code>class HTTP_REQUEST_SIZING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Flags: ULong</code></li><li><code>var RequestIndex: UInt</code></li><li><code>var RequestSizingCount: UInt</code></li><li><code>val RequestSizing: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_SIZING_TYPE"><code>typealias HTTP_REQUEST_SIZING_TYPE = Int</code></div>
+<div class="d" id="HTTP_REQUEST_TIMING_INFO"><code>class HTTP_REQUEST_TIMING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RequestTimingCount: UInt</code></li><li><code>val RequestTiming: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_TIMING_TYPE"><code>typealias HTTP_REQUEST_TIMING_TYPE = Int</code></div>
+<div class="d" id="HTTP_REQUEST_TOKEN_BINDING_INFO"><code>class HTTP_REQUEST_TOKEN_BINDING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var TokenBinding: COpaquePointer?</code></li><li><code>var TokenBindingSize: UInt</code></li><li><code>var EKM: COpaquePointer?</code></li><li><code>var EKMSize: UInt</code></li><li><code>var KeyType: UByte</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_TRANSPORT_IDLE_CONNECTION_TIMEOUT_INFO"><code>class HTTP_REQUEST_TRANSPORT_IDLE_CONNECTION_TIMEOUT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var TransportIdleConnectionTimeout: UShort</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_V1"><code>class HTTP_REQUEST_V1(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_request_v1">Microsoft</a><ul><li><code>var Flags: UInt</code></li><li><code>var ConnectionId: ULong</code></li><li><code>var RequestId: ULong</code></li><li><code>var UrlContext: ULong</code></li><li><code>val Version: HTTP_VERSION</code></li><li><code>var Verb: Int</code></li><li><code>var UnknownVerbLength: UShort</code></li><li><code>var RawUrlLength: UShort</code></li><li><code>var pUnknownVerb: COpaquePointer?</code></li><li><code>var pRawUrl: COpaquePointer?</code></li><li><code>val CookedUrl: HTTP_COOKED_URL</code></li><li><code>val Address: HTTP_TRANSPORT_ADDRESS</code></li><li><code>val Headers: HTTP_REQUEST_HEADERS</code></li><li><code>var BytesReceived: ULong</code></li><li><code>var EntityChunkCount: UShort</code></li><li><code>var pEntityChunks: COpaquePointer?</code></li><li><code>var RawConnectionId: ULong</code></li><li><code>var pSslInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_REQUEST_V2"><code>class HTTP_REQUEST_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_request_v2">Microsoft</a><ul><li><code>val Base: HTTP_REQUEST_V1</code></li><li><code>var RequestInfoCount: UShort</code></li><li><code>var pRequestInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_RESPONSE_HEADERS"><code>class HTTP_RESPONSE_HEADERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_response_headers">Microsoft</a><ul><li><code>var UnknownHeaderCount: UShort</code></li><li><code>var pUnknownHeaders: COpaquePointer?</code></li><li><code>var TrailerCount: UShort</code></li><li><code>var pTrailers: COpaquePointer?</code></li><li><code>val KnownHeaders: CPointer&lt;HTTP_KNOWN_HEADER&gt;</code></li></ul></div>
+<div class="d" id="HTTP_RESPONSE_INFO"><code>class HTTP_RESPONSE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_response_info">Microsoft</a><ul><li><code>var Type: Int</code></li><li><code>var Length: UInt</code></li><li><code>var pInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_RESPONSE_INFO_TYPE"><code>typealias HTTP_RESPONSE_INFO_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_response_info_type">Microsoft</a></div>
+<div class="d" id="HTTP_RESPONSE_V1"><code>class HTTP_RESPONSE_V1(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_response_v1">Microsoft</a><ul><li><code>var Flags: UInt</code></li><li><code>val Version: HTTP_VERSION</code></li><li><code>var StatusCode: UShort</code></li><li><code>var ReasonLength: UShort</code></li><li><code>var pReason: COpaquePointer?</code></li><li><code>val Headers: HTTP_RESPONSE_HEADERS</code></li><li><code>var EntityChunkCount: UShort</code></li><li><code>var pEntityChunks: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_RESPONSE_V2"><code>class HTTP_RESPONSE_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_response_v2">Microsoft</a><ul><li><code>val Base: HTTP_RESPONSE_V1</code></li><li><code>var ResponseInfoCount: UShort</code></li><li><code>var pResponseInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_SCHEME"><code>typealias HTTP_SCHEME = Int</code></div>
+<div class="d" id="HTTP_SERVER_AUTHENTICATION_BASIC_PARAMS"><code>class HTTP_SERVER_AUTHENTICATION_BASIC_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_server_authentication_basic_params">Microsoft</a><ul><li><code>var RealmLength: UShort</code></li><li><code>var Realm: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_SERVER_AUTHENTICATION_DIGEST_PARAMS"><code>class HTTP_SERVER_AUTHENTICATION_DIGEST_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_server_authentication_digest_params">Microsoft</a><ul><li><code>var DomainNameLength: UShort</code></li><li><code>var DomainName: COpaquePointer?</code></li><li><code>var RealmLength: UShort</code></li><li><code>var Realm: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_SERVER_AUTHENTICATION_INFO"><code>class HTTP_SERVER_AUTHENTICATION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_server_authentication_info">Microsoft</a><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var AuthSchemes: UInt</code></li><li><code>var ReceiveMutualAuth: UByte</code></li><li><code>var ReceiveContextHandle: UByte</code></li><li><code>var DisableNTLMCredentialCaching: UByte</code></li><li><code>var ExFlags: UByte</code></li><li><code>val DigestParams: HTTP_SERVER_AUTHENTICATION_DIGEST_PARAMS</code></li><li><code>val BasicParams: HTTP_SERVER_AUTHENTICATION_BASIC_PARAMS</code></li></ul></div>
+<div class="d" id="HTTP_SERVER_PROPERTY"><code>typealias HTTP_SERVER_PROPERTY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_server_property">Microsoft</a></div>
+<div class="d" id="HTTP_SERVICE_BINDING_A"><code>class HTTP_SERVICE_BINDING_A(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_binding_a">Microsoft</a><ul><li><code>val Base: HTTP_SERVICE_BINDING_BASE</code></li><li><code>var Buffer: COpaquePointer?</code></li><li><code>var BufferSize: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_BINDING_BASE"><code>class HTTP_SERVICE_BINDING_BASE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_binding_base">Microsoft</a><ul><li><code>var Type: Int</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_BINDING_TYPE"><code>typealias HTTP_SERVICE_BINDING_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_service_binding_type">Microsoft</a></div>
+<div class="d" id="HTTP_SERVICE_BINDING_W"><code>class HTTP_SERVICE_BINDING_W(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_binding_w">Microsoft</a><ul><li><code>val Base: HTTP_SERVICE_BINDING_BASE</code></li><li><code>var Buffer: COpaquePointer?</code></li><li><code>var BufferSize: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_CACHE_KEY"><code>typealias HTTP_SERVICE_CONFIG_CACHE_KEY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_service_config_cache_key">Microsoft</a></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_CACHE_SET"><code>class HTTP_SERVICE_CONFIG_CACHE_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_cache_set">Microsoft</a><ul><li><code>var KeyDesc: Int</code></li><li><code>var ParamDesc: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_ID"><code>typealias HTTP_SERVICE_CONFIG_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_service_config_id">Microsoft</a></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_IP_LISTEN_PARAM"><code>class HTTP_SERVICE_CONFIG_IP_LISTEN_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ip_listen_param">Microsoft</a><ul><li><code>var AddrLength: UShort</code></li><li><code>var pAddress: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_IP_LISTEN_QUERY"><code>class HTTP_SERVICE_CONFIG_IP_LISTEN_QUERY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ip_listen_query">Microsoft</a><ul><li><code>var AddrCount: UInt</code></li><li><code>val AddrList: CPointer&lt;windows.win32.networking.winsock.SOCKADDR_STORAGE&gt;</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_QUERY_TYPE"><code>typealias HTTP_SERVICE_CONFIG_QUERY_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_service_config_query_type">Microsoft</a></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SETTING_KEY"><code>typealias HTTP_SERVICE_CONFIG_SETTING_KEY = Int</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SETTING_SET"><code>class HTTP_SERVICE_CONFIG_SETTING_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var KeyDesc: Int</code></li><li><code>var ParamDesc: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_CCS_KEY"><code>class HTTP_SERVICE_CONFIG_SSL_CCS_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ssl_ccs_key">Microsoft</a><ul><li><code>val LocalAddress: windows.win32.networking.winsock.SOCKADDR_STORAGE</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_CCS_QUERY"><code>class HTTP_SERVICE_CONFIG_SSL_CCS_QUERY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ssl_ccs_query">Microsoft</a><ul><li><code>var QueryDesc: Int</code></li><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_CCS_KEY</code></li><li><code>var dwToken: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_CCS_QUERY_EX"><code>class HTTP_SERVICE_CONFIG_SSL_CCS_QUERY_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var QueryDesc: Int</code></li><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_CCS_KEY</code></li><li><code>var dwToken: UInt</code></li><li><code>var ParamType: Int</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_CCS_SET"><code>class HTTP_SERVICE_CONFIG_SSL_CCS_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ssl_ccs_set">Microsoft</a><ul><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_CCS_KEY</code></li><li><code>val ParamDesc: HTTP_SERVICE_CONFIG_SSL_PARAM</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_CCS_SET_EX"><code>class HTTP_SERVICE_CONFIG_SSL_CCS_SET_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_CCS_KEY</code></li><li><code>val ParamDesc: HTTP_SERVICE_CONFIG_SSL_PARAM_EX</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_KEY"><code>class HTTP_SERVICE_CONFIG_SSL_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ssl_key">Microsoft</a><ul><li><code>var pIpPort: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_KEY_EX"><code>class HTTP_SERVICE_CONFIG_SSL_KEY_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val IpPort: windows.win32.networking.winsock.SOCKADDR_STORAGE</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_PARAM"><code>class HTTP_SERVICE_CONFIG_SSL_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ssl_param">Microsoft</a><ul><li><code>var SslHashLength: UInt</code></li><li><code>var pSslHash: COpaquePointer?</code></li><li><code>val AppId: GUID</code></li><li><code>var pSslCertStoreName: COpaquePointer?</code></li><li><code>var DefaultCertCheckMode: UInt</code></li><li><code>var DefaultRevocationFreshnessTime: UInt</code></li><li><code>var DefaultRevocationUrlRetrievalTimeout: UInt</code></li><li><code>var pDefaultSslCtlIdentifier: COpaquePointer?</code></li><li><code>var pDefaultSslCtlStoreName: COpaquePointer?</code></li><li><code>var DefaultFlags: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_PARAM_EX"><code>class HTTP_SERVICE_CONFIG_SSL_PARAM_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var ParamType: Int</code></li><li><code>var Flags: ULong</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_QUERY"><code>class HTTP_SERVICE_CONFIG_SSL_QUERY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ssl_query">Microsoft</a><ul><li><code>var QueryDesc: Int</code></li><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_KEY</code></li><li><code>var dwToken: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_QUERY_EX"><code>class HTTP_SERVICE_CONFIG_SSL_QUERY_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var QueryDesc: Int</code></li><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_KEY_EX</code></li><li><code>var dwToken: UInt</code></li><li><code>var ParamType: Int</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_SET"><code>class HTTP_SERVICE_CONFIG_SSL_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ssl_set">Microsoft</a><ul><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_KEY</code></li><li><code>val ParamDesc: HTTP_SERVICE_CONFIG_SSL_PARAM</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_SET_EX"><code>class HTTP_SERVICE_CONFIG_SSL_SET_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_KEY_EX</code></li><li><code>val ParamDesc: HTTP_SERVICE_CONFIG_SSL_PARAM_EX</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_SNI_KEY"><code>class HTTP_SERVICE_CONFIG_SSL_SNI_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ssl_sni_key">Microsoft</a><ul><li><code>val IpPort: windows.win32.networking.winsock.SOCKADDR_STORAGE</code></li><li><code>var Host: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_SNI_QUERY"><code>class HTTP_SERVICE_CONFIG_SSL_SNI_QUERY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ssl_sni_query">Microsoft</a><ul><li><code>var QueryDesc: Int</code></li><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_SNI_KEY</code></li><li><code>var dwToken: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_SNI_QUERY_EX"><code>class HTTP_SERVICE_CONFIG_SSL_SNI_QUERY_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var QueryDesc: Int</code></li><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_SNI_KEY</code></li><li><code>var dwToken: UInt</code></li><li><code>var ParamType: Int</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_SNI_SET"><code>class HTTP_SERVICE_CONFIG_SSL_SNI_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_ssl_sni_set">Microsoft</a><ul><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_SNI_KEY</code></li><li><code>val ParamDesc: HTTP_SERVICE_CONFIG_SSL_PARAM</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_SNI_SET_EX"><code>class HTTP_SERVICE_CONFIG_SSL_SNI_SET_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_SSL_SNI_KEY</code></li><li><code>val ParamDesc: HTTP_SERVICE_CONFIG_SSL_PARAM_EX</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_TIMEOUT_KEY"><code>typealias HTTP_SERVICE_CONFIG_TIMEOUT_KEY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_service_config_timeout_key">Microsoft</a></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_TIMEOUT_SET"><code>class HTTP_SERVICE_CONFIG_TIMEOUT_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_timeout_set">Microsoft</a><ul><li><code>var KeyDesc: Int</code></li><li><code>var ParamDesc: UShort</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_URLACL_KEY"><code>class HTTP_SERVICE_CONFIG_URLACL_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_urlacl_key">Microsoft</a><ul><li><code>var pUrlPrefix: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_URLACL_PARAM"><code>class HTTP_SERVICE_CONFIG_URLACL_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_urlacl_param">Microsoft</a><ul><li><code>var pStringSecurityDescriptor: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_URLACL_QUERY"><code>class HTTP_SERVICE_CONFIG_URLACL_QUERY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_urlacl_query">Microsoft</a><ul><li><code>var QueryDesc: Int</code></li><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_URLACL_KEY</code></li><li><code>var dwToken: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_URLACL_SET"><code>class HTTP_SERVICE_CONFIG_URLACL_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_service_config_urlacl_set">Microsoft</a><ul><li><code>val KeyDesc: HTTP_SERVICE_CONFIG_URLACL_KEY</code></li><li><code>val ParamDesc: HTTP_SERVICE_CONFIG_URLACL_PARAM</code></li></ul></div>
+<div class="d" id="HTTP_SSL_CLIENT_CERT_INFO"><code>class HTTP_SSL_CLIENT_CERT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_ssl_client_cert_info">Microsoft</a><ul><li><code>var CertFlags: UInt</code></li><li><code>var CertEncodedSize: UInt</code></li><li><code>var pCertEncoded: COpaquePointer?</code></li><li><code>var Token: COpaquePointer?</code></li><li><code>var CertDeniedByMapper: UByte</code></li></ul></div>
+<div class="d" id="HTTP_SSL_INFO"><code>class HTTP_SSL_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_ssl_info">Microsoft</a><ul><li><code>var ServerCertKeySize: UShort</code></li><li><code>var ConnectionKeySize: UShort</code></li><li><code>var ServerCertIssuerSize: UInt</code></li><li><code>var ServerCertSubjectSize: UInt</code></li><li><code>var pServerCertIssuer: COpaquePointer?</code></li><li><code>var pServerCertSubject: COpaquePointer?</code></li><li><code>var pClientCertInfo: COpaquePointer?</code></li><li><code>var SslClientCertNegotiated: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SSL_PROTOCOL_INFO"><code>class HTTP_SSL_PROTOCOL_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Protocol: UInt</code></li><li><code>var CipherType: UInt</code></li><li><code>var CipherStrength: UInt</code></li><li><code>var HashType: UInt</code></li><li><code>var HashStrength: UInt</code></li><li><code>var KeyExchangeType: UInt</code></li><li><code>var KeyExchangeStrength: UInt</code></li></ul></div>
+<div class="d" id="HTTP_SSL_SERVICE_CONFIG_EX_PARAM_TYPE"><code>typealias HTTP_SSL_SERVICE_CONFIG_EX_PARAM_TYPE = Int</code></div>
+<div class="d" id="HTTP_STATE_INFO"><code>class HTTP_STATE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_state_info">Microsoft</a><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var State: Int</code></li></ul></div>
+<div class="d" id="HTTP_TIMEOUT_LIMIT_INFO"><code>class HTTP_TIMEOUT_LIMIT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_timeout_limit_info">Microsoft</a><ul><li><code>val Flags: HTTP_PROPERTY_FLAGS</code></li><li><code>var EntityBody: UShort</code></li><li><code>var DrainEntityBody: UShort</code></li><li><code>var RequestQueue: UShort</code></li><li><code>var IdleConnection: UShort</code></li><li><code>var HeaderWait: UShort</code></li><li><code>var MinSendRate: UInt</code></li></ul></div>
+<div class="d" id="HTTP_TLS_RESTRICTIONS_PARAM"><code>class HTTP_TLS_RESTRICTIONS_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RestrictionCount: UInt</code></li><li><code>var TlsRestrictions: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_TLS_SESSION_TICKET_KEYS_PARAM"><code>class HTTP_TLS_SESSION_TICKET_KEYS_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var SessionTicketKeyCount: UInt</code></li><li><code>var SessionTicketKeys: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_TRANSPORT_ADDRESS"><code>class HTTP_TRANSPORT_ADDRESS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_transport_address">Microsoft</a><ul><li><code>var pRemoteAddress: COpaquePointer?</code></li><li><code>var pLocalAddress: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_UNKNOWN_HEADER"><code>class HTTP_UNKNOWN_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_unknown_header">Microsoft</a><ul><li><code>var NameLength: UShort</code></li><li><code>var RawValueLength: UShort</code></li><li><code>var pName: COpaquePointer?</code></li><li><code>var pRawValue: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_VERB"><code>typealias HTTP_VERB = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ne-http-http_verb">Microsoft</a></div>
+<div class="d" id="HTTP_VERSION"><code>class HTTP_VERSION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/http/ns-http-http_version">Microsoft</a><ul><li><code>var MajorVersion: UShort</code></li><li><code>var MinorVersion: UShort</code></li></ul></div>
+<div class="d" id="HTTP_WINHTTP_FAST_FORWARDING_DATA"><code>class HTTP_WINHTTP_FAST_FORWARDING_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="HTTP_WSK_API_TIMINGS"><code>class HTTP_WSK_API_TIMINGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ConnectCount: ULong</code></li><li><code>var ConnectSum: ULong</code></li><li><code>var DisconnectCount: ULong</code></li><li><code>var DisconnectSum: ULong</code></li><li><code>var SendCount: ULong</code></li><li><code>var SendSum: ULong</code></li><li><code>var ReceiveCount: ULong</code></li><li><code>var ReceiveSum: ULong</code></li><li><code>var ReleaseCount: ULong</code></li><li><code>var ReleaseSum: ULong</code></li><li><code>var ControlSocketCount: ULong</code></li><li><code>var ControlSocketSum: ULong</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="HttpInitialize"><code>fun HttpInitialize(Version: CValue&lt;HTTPAPI_VERSION&gt;, Flags: UInt, pReserved: CPointer&lt;*&gt;?): UInt<br>fun HttpInitialize(Version: CValue&lt;HTTPAPI_VERSION&gt;, Flags: UInt, pReserved: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpinitialize">Microsoft</a></div>
+<div class="d" id="HttpTerminate"><code>fun HttpTerminate(Flags: UInt, pReserved: CPointer&lt;*&gt;?): UInt<br>fun HttpTerminate(Flags: UInt, pReserved: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpterminate">Microsoft</a></div>
+<div class="d" id="HttpCreateHttpHandle"><code>fun HttpCreateHttpHandle(RequestQueueHandle: CPointer&lt;*&gt;?, Reserved: UInt): UInt<br>fun HttpCreateHttpHandle(RequestQueueHandle: CValuesRef&lt;*&gt;?, Reserved: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreatehttphandle">Microsoft</a></div>
+<div class="d" id="HttpCreateRequestQueue"><code>fun HttpCreateRequestQueue(Version: CValue&lt;HTTPAPI_VERSION&gt;, Name: CPointer&lt;*&gt;?, SecurityAttributes: CPointer&lt;*&gt;?, Flags: UInt, RequestQueueHandle: CPointer&lt;*&gt;?): UInt<br>fun HttpCreateRequestQueue(Version: CValue&lt;HTTPAPI_VERSION&gt;, Name: CValuesRef&lt;*&gt;?, SecurityAttributes: CValuesRef&lt;*&gt;?, Flags: UInt, RequestQueueHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreaterequestqueue">Microsoft</a></div>
+<div class="d" id="HttpCloseRequestQueue"><code>fun HttpCloseRequestQueue(RequestQueueHandle: CValue&lt;HTTP_REQUEST_QUEUE_HANDLE&gt;): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloserequestqueue">Microsoft</a></div>
+<div class="d" id="HttpSetRequestQueueProperty"><code>fun HttpSetRequestQueueProperty(RequestQueueHandle: CPointer&lt;*&gt;?, Property: Int, PropertyInformation: CPointer&lt;*&gt;?, PropertyInformationLength: UInt, Reserved1: UInt, Reserved2: CPointer&lt;*&gt;?): UInt<br>fun HttpSetRequestQueueProperty(RequestQueueHandle: CValuesRef&lt;*&gt;?, Property: Int, PropertyInformation: CValuesRef&lt;*&gt;?, PropertyInformationLength: UInt, Reserved1: UInt, Reserved2: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsetrequestqueueproperty">Microsoft</a></div>
+<div class="d" id="HttpQueryRequestQueueProperty"><code>fun HttpQueryRequestQueueProperty(RequestQueueHandle: CPointer&lt;*&gt;?, Property: Int, PropertyInformation: CPointer&lt;*&gt;?, PropertyInformationLength: UInt, Reserved1: UInt, ReturnLength: CPointer&lt;*&gt;?, Reserved2: CPointer&lt;*&gt;?): UInt<br>fun HttpQueryRequestQueueProperty(RequestQueueHandle: CValuesRef&lt;*&gt;?, Property: Int, PropertyInformation: CValuesRef&lt;*&gt;?, PropertyInformationLength: UInt, Reserved1: UInt, ReturnLength: CValuesRef&lt;*&gt;?, Reserved2: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpqueryrequestqueueproperty">Microsoft</a></div>
+<div class="d" id="HttpSetRequestProperty"><code>fun HttpSetRequestProperty(RequestQueueHandle: CPointer&lt;*&gt;?, Id: ULong, PropertyId: Int, Input: CPointer&lt;*&gt;?, InputPropertySize: UInt, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpSetRequestProperty(RequestQueueHandle: CValuesRef&lt;*&gt;?, Id: ULong, PropertyId: Int, Input: CValuesRef&lt;*&gt;?, InputPropertySize: UInt, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsetrequestproperty">Microsoft</a></div>
+<div class="d" id="HttpQueryRequestProperty"><code>fun HttpQueryRequestProperty(RequestQueueHandle: CPointer&lt;*&gt;?, Id: ULong, PropertyId: Int, Qualifier: CPointer&lt;*&gt;?, QualifierSize: UInt, Output: CPointer&lt;*&gt;?, OutputBufferSize: UInt, BytesReturned: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpQueryRequestProperty(RequestQueueHandle: CValuesRef&lt;*&gt;?, Id: ULong, PropertyId: Int, Qualifier: CValuesRef&lt;*&gt;?, QualifierSize: UInt, Output: CValuesRef&lt;*&gt;?, OutputBufferSize: UInt, BytesReturned: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="HttpShutdownRequestQueue"><code>fun HttpShutdownRequestQueue(RequestQueueHandle: CPointer&lt;*&gt;?): UInt<br>fun HttpShutdownRequestQueue(RequestQueueHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpshutdownrequestqueue">Microsoft</a></div>
+<div class="d" id="HttpReceiveClientCertificate"><code>fun HttpReceiveClientCertificate(RequestQueueHandle: CPointer&lt;*&gt;?, ConnectionId: ULong, Flags: UInt, SslClientCertInfo: CPointer&lt;*&gt;?, SslClientCertInfoSize: UInt, BytesReceived: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpReceiveClientCertificate(RequestQueueHandle: CValuesRef&lt;*&gt;?, ConnectionId: ULong, Flags: UInt, SslClientCertInfo: CValuesRef&lt;*&gt;?, SslClientCertInfoSize: UInt, BytesReceived: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpreceiveclientcertificate">Microsoft</a></div>
+<div class="d" id="HttpCreateServerSession"><code>fun HttpCreateServerSession(Version: CValue&lt;HTTPAPI_VERSION&gt;, ServerSessionId: CPointer&lt;*&gt;?, Reserved: UInt): UInt<br>fun HttpCreateServerSession(Version: CValue&lt;HTTPAPI_VERSION&gt;, ServerSessionId: CValuesRef&lt;*&gt;?, Reserved: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreateserversession">Microsoft</a></div>
+<div class="d" id="HttpCloseServerSession"><code>fun HttpCloseServerSession(ServerSessionId: ULong): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloseserversession">Microsoft</a></div>
+<div class="d" id="HttpQueryServerSessionProperty"><code>fun HttpQueryServerSessionProperty(ServerSessionId: ULong, Property: Int, PropertyInformation: CPointer&lt;*&gt;?, PropertyInformationLength: UInt, ReturnLength: CPointer&lt;*&gt;?): UInt<br>fun HttpQueryServerSessionProperty(ServerSessionId: ULong, Property: Int, PropertyInformation: CValuesRef&lt;*&gt;?, PropertyInformationLength: UInt, ReturnLength: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpqueryserversessionproperty">Microsoft</a></div>
+<div class="d" id="HttpSetServerSessionProperty"><code>fun HttpSetServerSessionProperty(ServerSessionId: ULong, Property: Int, PropertyInformation: CPointer&lt;*&gt;?, PropertyInformationLength: UInt): UInt<br>fun HttpSetServerSessionProperty(ServerSessionId: ULong, Property: Int, PropertyInformation: CValuesRef&lt;*&gt;?, PropertyInformationLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsetserversessionproperty">Microsoft</a></div>
+<div class="d" id="HttpAddUrl"><code>fun HttpAddUrl(RequestQueueHandle: CPointer&lt;*&gt;?, FullyQualifiedUrl: CPointer&lt;*&gt;?, Reserved: CPointer&lt;*&gt;?): UInt<br>fun HttpAddUrl(RequestQueueHandle: CValuesRef&lt;*&gt;?, FullyQualifiedUrl: CValuesRef&lt;*&gt;?, Reserved: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpaddurl">Microsoft</a></div>
+<div class="d" id="HttpRemoveUrl"><code>fun HttpRemoveUrl(RequestQueueHandle: CPointer&lt;*&gt;?, FullyQualifiedUrl: CPointer&lt;*&gt;?): UInt<br>fun HttpRemoveUrl(RequestQueueHandle: CValuesRef&lt;*&gt;?, FullyQualifiedUrl: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpremoveurl">Microsoft</a></div>
+<div class="d" id="HttpCreateUrlGroup"><code>fun HttpCreateUrlGroup(ServerSessionId: ULong, pUrlGroupId: CPointer&lt;*&gt;?, Reserved: UInt): UInt<br>fun HttpCreateUrlGroup(ServerSessionId: ULong, pUrlGroupId: CValuesRef&lt;*&gt;?, Reserved: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcreateurlgroup">Microsoft</a></div>
+<div class="d" id="HttpCloseUrlGroup"><code>fun HttpCloseUrlGroup(UrlGroupId: ULong): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcloseurlgroup">Microsoft</a></div>
+<div class="d" id="HttpAddUrlToUrlGroup"><code>fun HttpAddUrlToUrlGroup(UrlGroupId: ULong, pFullyQualifiedUrl: CPointer&lt;*&gt;?, UrlContext: ULong, Reserved: UInt): UInt<br>fun HttpAddUrlToUrlGroup(UrlGroupId: ULong, pFullyQualifiedUrl: CValuesRef&lt;*&gt;?, UrlContext: ULong, Reserved: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpaddurltourlgroup">Microsoft</a></div>
+<div class="d" id="HttpRemoveUrlFromUrlGroup"><code>fun HttpRemoveUrlFromUrlGroup(UrlGroupId: ULong, pFullyQualifiedUrl: CPointer&lt;*&gt;?, Flags: UInt): UInt<br>fun HttpRemoveUrlFromUrlGroup(UrlGroupId: ULong, pFullyQualifiedUrl: CValuesRef&lt;*&gt;?, Flags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpremoveurlfromurlgroup">Microsoft</a></div>
+<div class="d" id="HttpSetUrlGroupProperty"><code>fun HttpSetUrlGroupProperty(UrlGroupId: ULong, Property: Int, PropertyInformation: CPointer&lt;*&gt;?, PropertyInformationLength: UInt): UInt<br>fun HttpSetUrlGroupProperty(UrlGroupId: ULong, Property: Int, PropertyInformation: CValuesRef&lt;*&gt;?, PropertyInformationLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpseturlgroupproperty">Microsoft</a></div>
+<div class="d" id="HttpQueryUrlGroupProperty"><code>fun HttpQueryUrlGroupProperty(UrlGroupId: ULong, Property: Int, PropertyInformation: CPointer&lt;*&gt;?, PropertyInformationLength: UInt, ReturnLength: CPointer&lt;*&gt;?): UInt<br>fun HttpQueryUrlGroupProperty(UrlGroupId: ULong, Property: Int, PropertyInformation: CValuesRef&lt;*&gt;?, PropertyInformationLength: UInt, ReturnLength: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpqueryurlgroupproperty">Microsoft</a></div>
+<div class="d" id="HttpPrepareUrl"><code>fun HttpPrepareUrl(Reserved: CPointer&lt;*&gt;?, Flags: UInt, Url: CPointer&lt;*&gt;?, PreparedUrl: CPointer&lt;*&gt;?): UInt<br>fun HttpPrepareUrl(Reserved: CValuesRef&lt;*&gt;?, Flags: UInt, Url: CValuesRef&lt;*&gt;?, PreparedUrl: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpprepareurl">Microsoft</a></div>
+<div class="d" id="HttpReceiveHttpRequest"><code>fun HttpReceiveHttpRequest(RequestQueueHandle: CPointer&lt;*&gt;?, RequestId: ULong, Flags: UInt, RequestBuffer: CPointer&lt;*&gt;?, RequestBufferLength: UInt, BytesReturned: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpReceiveHttpRequest(RequestQueueHandle: CValuesRef&lt;*&gt;?, RequestId: ULong, Flags: UInt, RequestBuffer: CValuesRef&lt;*&gt;?, RequestBufferLength: UInt, BytesReturned: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpreceivehttprequest">Microsoft</a></div>
+<div class="d" id="HttpReceiveRequestEntityBody"><code>fun HttpReceiveRequestEntityBody(RequestQueueHandle: CPointer&lt;*&gt;?, RequestId: ULong, Flags: UInt, EntityBuffer: CPointer&lt;*&gt;?, EntityBufferLength: UInt, BytesReturned: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpReceiveRequestEntityBody(RequestQueueHandle: CValuesRef&lt;*&gt;?, RequestId: ULong, Flags: UInt, EntityBuffer: CValuesRef&lt;*&gt;?, EntityBufferLength: UInt, BytesReturned: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpreceiverequestentitybody">Microsoft</a></div>
+<div class="d" id="HttpSendHttpResponse"><code>fun HttpSendHttpResponse(RequestQueueHandle: CPointer&lt;*&gt;?, RequestId: ULong, Flags: UInt, HttpResponse: CPointer&lt;*&gt;?, CachePolicy: CPointer&lt;*&gt;?, BytesSent: CPointer&lt;*&gt;?, Reserved1: CPointer&lt;*&gt;?, Reserved2: UInt, Overlapped: CPointer&lt;*&gt;?, LogData: CPointer&lt;*&gt;?): UInt<br>fun HttpSendHttpResponse(RequestQueueHandle: CValuesRef&lt;*&gt;?, RequestId: ULong, Flags: UInt, HttpResponse: CValuesRef&lt;*&gt;?, CachePolicy: CValuesRef&lt;*&gt;?, BytesSent: CValuesRef&lt;*&gt;?, Reserved1: CValuesRef&lt;*&gt;?, Reserved2: UInt, Overlapped: CValuesRef&lt;*&gt;?, LogData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsendhttpresponse">Microsoft</a></div>
+<div class="d" id="HttpSendResponseEntityBody"><code>fun HttpSendResponseEntityBody(RequestQueueHandle: CPointer&lt;*&gt;?, RequestId: ULong, Flags: UInt, EntityChunkCount: UShort, EntityChunks: CPointer&lt;*&gt;?, BytesSent: CPointer&lt;*&gt;?, Reserved1: CPointer&lt;*&gt;?, Reserved2: UInt, Overlapped: CPointer&lt;*&gt;?, LogData: CPointer&lt;*&gt;?): UInt<br>fun HttpSendResponseEntityBody(RequestQueueHandle: CValuesRef&lt;*&gt;?, RequestId: ULong, Flags: UInt, EntityChunkCount: UShort, EntityChunks: CValuesRef&lt;*&gt;?, BytesSent: CValuesRef&lt;*&gt;?, Reserved1: CValuesRef&lt;*&gt;?, Reserved2: UInt, Overlapped: CValuesRef&lt;*&gt;?, LogData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsendresponseentitybody">Microsoft</a></div>
+<div class="d" id="HttpDeclarePush"><code>fun HttpDeclarePush(RequestQueueHandle: CPointer&lt;*&gt;?, RequestId: ULong, Verb: Int, Path: CPointer&lt;*&gt;?, Query: CPointer&lt;*&gt;?, Headers: CPointer&lt;*&gt;?): UInt<br>fun HttpDeclarePush(RequestQueueHandle: CValuesRef&lt;*&gt;?, RequestId: ULong, Verb: Int, Path: CValuesRef&lt;*&gt;?, Query: CValuesRef&lt;*&gt;?, Headers: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpdeclarepush">Microsoft</a></div>
+<div class="d" id="HttpWaitForDisconnect"><code>fun HttpWaitForDisconnect(RequestQueueHandle: CPointer&lt;*&gt;?, ConnectionId: ULong, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpWaitForDisconnect(RequestQueueHandle: CValuesRef&lt;*&gt;?, ConnectionId: ULong, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpwaitfordisconnect">Microsoft</a></div>
+<div class="d" id="HttpWaitForDisconnectEx"><code>fun HttpWaitForDisconnectEx(RequestQueueHandle: CPointer&lt;*&gt;?, ConnectionId: ULong, Reserved: UInt, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpWaitForDisconnectEx(RequestQueueHandle: CValuesRef&lt;*&gt;?, ConnectionId: ULong, Reserved: UInt, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpwaitfordisconnectex">Microsoft</a></div>
+<div class="d" id="HttpCancelHttpRequest"><code>fun HttpCancelHttpRequest(RequestQueueHandle: CPointer&lt;*&gt;?, RequestId: ULong, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpCancelHttpRequest(RequestQueueHandle: CValuesRef&lt;*&gt;?, RequestId: ULong, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpcancelhttprequest">Microsoft</a></div>
+<div class="d" id="HttpWaitForDemandStart"><code>fun HttpWaitForDemandStart(RequestQueueHandle: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpWaitForDemandStart(RequestQueueHandle: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpwaitfordemandstart">Microsoft</a></div>
+<div class="d" id="HttpIsFeatureSupported"><code>fun HttpIsFeatureSupported(FeatureId: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpisfeaturesupported">Microsoft</a></div>
+<div class="d" id="HttpDelegateRequestEx"><code>fun HttpDelegateRequestEx(RequestQueueHandle: CPointer&lt;*&gt;?, DelegateQueueHandle: CPointer&lt;*&gt;?, RequestId: ULong, DelegateUrlGroupId: ULong, PropertyInfoSetSize: UInt, PropertyInfoSet: CPointer&lt;*&gt;?): UInt<br>fun HttpDelegateRequestEx(RequestQueueHandle: CValuesRef&lt;*&gt;?, DelegateQueueHandle: CValuesRef&lt;*&gt;?, RequestId: ULong, DelegateUrlGroupId: ULong, PropertyInfoSetSize: UInt, PropertyInfoSet: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpdelegaterequestex">Microsoft</a></div>
+<div class="d" id="HttpFindUrlGroupId"><code>fun HttpFindUrlGroupId(FullyQualifiedUrl: CPointer&lt;*&gt;?, RequestQueueHandle: CPointer&lt;*&gt;?, UrlGroupId: CPointer&lt;*&gt;?): UInt<br>fun HttpFindUrlGroupId(FullyQualifiedUrl: CValuesRef&lt;*&gt;?, RequestQueueHandle: CValuesRef&lt;*&gt;?, UrlGroupId: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpfindurlgroupid">Microsoft</a></div>
+<div class="d" id="HttpFlushResponseCache"><code>fun HttpFlushResponseCache(RequestQueueHandle: CPointer&lt;*&gt;?, UrlPrefix: CPointer&lt;*&gt;?, Flags: UInt, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpFlushResponseCache(RequestQueueHandle: CValuesRef&lt;*&gt;?, UrlPrefix: CValuesRef&lt;*&gt;?, Flags: UInt, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpflushresponsecache">Microsoft</a></div>
+<div class="d" id="HttpAddFragmentToCache"><code>fun HttpAddFragmentToCache(RequestQueueHandle: CPointer&lt;*&gt;?, UrlPrefix: CPointer&lt;*&gt;?, DataChunk: CPointer&lt;*&gt;?, CachePolicy: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpAddFragmentToCache(RequestQueueHandle: CValuesRef&lt;*&gt;?, UrlPrefix: CValuesRef&lt;*&gt;?, DataChunk: CValuesRef&lt;*&gt;?, CachePolicy: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpaddfragmenttocache">Microsoft</a></div>
+<div class="d" id="HttpReadFragmentFromCache"><code>fun HttpReadFragmentFromCache(RequestQueueHandle: CPointer&lt;*&gt;?, UrlPrefix: CPointer&lt;*&gt;?, ByteRange: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferLength: UInt, BytesRead: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpReadFragmentFromCache(RequestQueueHandle: CValuesRef&lt;*&gt;?, UrlPrefix: CValuesRef&lt;*&gt;?, ByteRange: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferLength: UInt, BytesRead: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpreadfragmentfromcache">Microsoft</a></div>
+<div class="d" id="HttpSetServiceConfiguration"><code>fun HttpSetServiceConfiguration(ServiceHandle: CPointer&lt;*&gt;?, ConfigId: Int, pConfigInformation: CPointer&lt;*&gt;?, ConfigInformationLength: UInt, pOverlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpSetServiceConfiguration(ServiceHandle: CValuesRef&lt;*&gt;?, ConfigId: Int, pConfigInformation: CValuesRef&lt;*&gt;?, ConfigInformationLength: UInt, pOverlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpsetserviceconfiguration">Microsoft</a></div>
+<div class="d" id="HttpUpdateServiceConfiguration"><code>fun HttpUpdateServiceConfiguration(Handle: CPointer&lt;*&gt;?, ConfigId: Int, ConfigInfo: CPointer&lt;*&gt;?, ConfigInfoLength: UInt, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpUpdateServiceConfiguration(Handle: CValuesRef&lt;*&gt;?, ConfigId: Int, ConfigInfo: CValuesRef&lt;*&gt;?, ConfigInfoLength: UInt, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpupdateserviceconfiguration">Microsoft</a></div>
+<div class="d" id="HttpDeleteServiceConfiguration"><code>fun HttpDeleteServiceConfiguration(ServiceHandle: CPointer&lt;*&gt;?, ConfigId: Int, pConfigInformation: CPointer&lt;*&gt;?, ConfigInformationLength: UInt, pOverlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpDeleteServiceConfiguration(ServiceHandle: CValuesRef&lt;*&gt;?, ConfigId: Int, pConfigInformation: CValuesRef&lt;*&gt;?, ConfigInformationLength: UInt, pOverlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpdeleteserviceconfiguration">Microsoft</a></div>
+<div class="d" id="HttpQueryServiceConfiguration"><code>fun HttpQueryServiceConfiguration(ServiceHandle: CPointer&lt;*&gt;?, ConfigId: Int, pInput: CPointer&lt;*&gt;?, InputLength: UInt, pOutput: CPointer&lt;*&gt;?, OutputLength: UInt, pReturnLength: CPointer&lt;*&gt;?, pOverlapped: CPointer&lt;*&gt;?): UInt<br>fun HttpQueryServiceConfiguration(ServiceHandle: CValuesRef&lt;*&gt;?, ConfigId: Int, pInput: CValuesRef&lt;*&gt;?, InputLength: UInt, pOutput: CValuesRef&lt;*&gt;?, OutputLength: UInt, pReturnLength: CValuesRef&lt;*&gt;?, pOverlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/http/nf-http-httpqueryserviceconfiguration">Microsoft</a></div>
+<div class="d" id="HttpGetExtension"><code>fun HttpGetExtension(Version: CValue&lt;HTTPAPI_VERSION&gt;, Extension: UInt, Buffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun HttpGetExtension(Version: CValue&lt;HTTPAPI_VERSION&gt;, Extension: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code></div>
+<h2>Constants</h2>
+<div class="d" id="HTTP_DEMAND_CBT"><code>const val HTTP_DEMAND_CBT: UInt = 0x4u</code></div>
+<div class="d" id="HTTP_MAX_SERVER_QUEUE_LENGTH"><code>const val HTTP_MAX_SERVER_QUEUE_LENGTH: UInt = 0x7fffffffu</code></div>
+<div class="d" id="HTTP_MIN_SERVER_QUEUE_LENGTH"><code>const val HTTP_MIN_SERVER_QUEUE_LENGTH: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_AUTH_ENABLE_BASIC"><code>const val HTTP_AUTH_ENABLE_BASIC: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_AUTH_ENABLE_DIGEST"><code>const val HTTP_AUTH_ENABLE_DIGEST: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_AUTH_ENABLE_NTLM"><code>const val HTTP_AUTH_ENABLE_NTLM: UInt = 0x4u</code></div>
+<div class="d" id="HTTP_AUTH_ENABLE_NEGOTIATE"><code>const val HTTP_AUTH_ENABLE_NEGOTIATE: UInt = 0x8u</code></div>
+<div class="d" id="HTTP_AUTH_ENABLE_KERBEROS"><code>const val HTTP_AUTH_ENABLE_KERBEROS: UInt = 0x10u</code></div>
+<div class="d" id="HTTP_AUTH_EX_FLAG_ENABLE_KERBEROS_CREDENTIAL_CACHING"><code>const val HTTP_AUTH_EX_FLAG_ENABLE_KERBEROS_CREDENTIAL_CACHING: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_AUTH_EX_FLAG_CAPTURE_CREDENTIAL"><code>const val HTTP_AUTH_EX_FLAG_CAPTURE_CREDENTIAL: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_CHANNEL_BIND_PROXY"><code>const val HTTP_CHANNEL_BIND_PROXY: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_CHANNEL_BIND_PROXY_COHOSTING"><code>const val HTTP_CHANNEL_BIND_PROXY_COHOSTING: UInt = 0x20u</code></div>
+<div class="d" id="HTTP_CHANNEL_BIND_NO_SERVICE_NAME_CHECK"><code>const val HTTP_CHANNEL_BIND_NO_SERVICE_NAME_CHECK: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_CHANNEL_BIND_DOTLESS_SERVICE"><code>const val HTTP_CHANNEL_BIND_DOTLESS_SERVICE: UInt = 0x4u</code></div>
+<div class="d" id="HTTP_CHANNEL_BIND_SECURE_CHANNEL_TOKEN"><code>const val HTTP_CHANNEL_BIND_SECURE_CHANNEL_TOKEN: UInt = 0x8u</code></div>
+<div class="d" id="HTTP_CHANNEL_BIND_CLIENT_SERVICE"><code>const val HTTP_CHANNEL_BIND_CLIENT_SERVICE: UInt = 0x10u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_DATE"><code>const val HTTP_LOG_FIELD_DATE: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_TIME"><code>const val HTTP_LOG_FIELD_TIME: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_CLIENT_IP"><code>const val HTTP_LOG_FIELD_CLIENT_IP: UInt = 0x4u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_USER_NAME"><code>const val HTTP_LOG_FIELD_USER_NAME: UInt = 0x8u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_SITE_NAME"><code>const val HTTP_LOG_FIELD_SITE_NAME: UInt = 0x10u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_COMPUTER_NAME"><code>const val HTTP_LOG_FIELD_COMPUTER_NAME: UInt = 0x20u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_SERVER_IP"><code>const val HTTP_LOG_FIELD_SERVER_IP: UInt = 0x40u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_METHOD"><code>const val HTTP_LOG_FIELD_METHOD: UInt = 0x80u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_URI_STEM"><code>const val HTTP_LOG_FIELD_URI_STEM: UInt = 0x100u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_URI_QUERY"><code>const val HTTP_LOG_FIELD_URI_QUERY: UInt = 0x200u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_STATUS"><code>const val HTTP_LOG_FIELD_STATUS: UInt = 0x400u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_WIN32_STATUS"><code>const val HTTP_LOG_FIELD_WIN32_STATUS: UInt = 0x800u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_BYTES_SENT"><code>const val HTTP_LOG_FIELD_BYTES_SENT: UInt = 0x1000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_BYTES_RECV"><code>const val HTTP_LOG_FIELD_BYTES_RECV: UInt = 0x2000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_TIME_TAKEN"><code>const val HTTP_LOG_FIELD_TIME_TAKEN: UInt = 0x4000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_SERVER_PORT"><code>const val HTTP_LOG_FIELD_SERVER_PORT: UInt = 0x8000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_USER_AGENT"><code>const val HTTP_LOG_FIELD_USER_AGENT: UInt = 0x10000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_COOKIE"><code>const val HTTP_LOG_FIELD_COOKIE: UInt = 0x20000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_REFERER"><code>const val HTTP_LOG_FIELD_REFERER: UInt = 0x40000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_VERSION"><code>const val HTTP_LOG_FIELD_VERSION: UInt = 0x80000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_HOST"><code>const val HTTP_LOG_FIELD_HOST: UInt = 0x100000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_SUB_STATUS"><code>const val HTTP_LOG_FIELD_SUB_STATUS: UInt = 0x200000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_STREAM_ID"><code>const val HTTP_LOG_FIELD_STREAM_ID: UInt = 0x8000000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_STREAM_ID_EX"><code>const val HTTP_LOG_FIELD_STREAM_ID_EX: UInt = 0x10000000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_TRANSPORT_TYPE"><code>const val HTTP_LOG_FIELD_TRANSPORT_TYPE: UInt = 0x20000000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_CLIENT_PORT"><code>const val HTTP_LOG_FIELD_CLIENT_PORT: UInt = 0x400000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_URI"><code>const val HTTP_LOG_FIELD_URI: UInt = 0x800000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_SITE_ID"><code>const val HTTP_LOG_FIELD_SITE_ID: UInt = 0x1000000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_REASON"><code>const val HTTP_LOG_FIELD_REASON: UInt = 0x2000000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_QUEUE_NAME"><code>const val HTTP_LOG_FIELD_QUEUE_NAME: UInt = 0x4000000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_CORRELATION_ID"><code>const val HTTP_LOG_FIELD_CORRELATION_ID: UInt = 0x40000000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_FAULT_CODE"><code>const val HTTP_LOG_FIELD_FAULT_CODE: UInt = 0x80000000u</code></div>
+<div class="d" id="HTTP_LOG_FIELD_EXT_FAULT_CODE_EXT"><code>const val HTTP_LOG_FIELD_EXT_FAULT_CODE_EXT: ULong = 0x1uL</code></div>
+<div class="d" id="HTTP_LOGGING_FLAG_LOCAL_TIME_ROLLOVER"><code>const val HTTP_LOGGING_FLAG_LOCAL_TIME_ROLLOVER: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_LOGGING_FLAG_USE_UTF8_CONVERSION"><code>const val HTTP_LOGGING_FLAG_USE_UTF8_CONVERSION: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_LOGGING_FLAG_LOG_ERRORS_ONLY"><code>const val HTTP_LOGGING_FLAG_LOG_ERRORS_ONLY: UInt = 0x4u</code></div>
+<div class="d" id="HTTP_LOGGING_FLAG_LOG_SUCCESS_ONLY"><code>const val HTTP_LOGGING_FLAG_LOG_SUCCESS_ONLY: UInt = 0x8u</code></div>
+<div class="d" id="HTTP_CREATE_REQUEST_QUEUE_FLAG_OPEN_EXISTING"><code>const val HTTP_CREATE_REQUEST_QUEUE_FLAG_OPEN_EXISTING: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_CREATE_REQUEST_QUEUE_FLAG_CONTROLLER"><code>const val HTTP_CREATE_REQUEST_QUEUE_FLAG_CONTROLLER: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_CREATE_REQUEST_QUEUE_FLAG_DELEGATION"><code>const val HTTP_CREATE_REQUEST_QUEUE_FLAG_DELEGATION: UInt = 0x8u</code></div>
+<div class="d" id="HTTP_RECEIVE_REQUEST_ENTITY_BODY_FLAG_FILL_BUFFER"><code>const val HTTP_RECEIVE_REQUEST_ENTITY_BODY_FLAG_FILL_BUFFER: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_SEND_RESPONSE_FLAG_DISCONNECT"><code>const val HTTP_SEND_RESPONSE_FLAG_DISCONNECT: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_SEND_RESPONSE_FLAG_MORE_DATA"><code>const val HTTP_SEND_RESPONSE_FLAG_MORE_DATA: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_SEND_RESPONSE_FLAG_BUFFER_DATA"><code>const val HTTP_SEND_RESPONSE_FLAG_BUFFER_DATA: UInt = 0x4u</code></div>
+<div class="d" id="HTTP_SEND_RESPONSE_FLAG_ENABLE_NAGLING"><code>const val HTTP_SEND_RESPONSE_FLAG_ENABLE_NAGLING: UInt = 0x8u</code></div>
+<div class="d" id="HTTP_SEND_RESPONSE_FLAG_PROCESS_RANGES"><code>const val HTTP_SEND_RESPONSE_FLAG_PROCESS_RANGES: UInt = 0x20u</code></div>
+<div class="d" id="HTTP_SEND_RESPONSE_FLAG_OPAQUE"><code>const val HTTP_SEND_RESPONSE_FLAG_OPAQUE: UInt = 0x40u</code></div>
+<div class="d" id="HTTP_SEND_RESPONSE_FLAG_GOAWAY"><code>const val HTTP_SEND_RESPONSE_FLAG_GOAWAY: UInt = 0x100u</code></div>
+<div class="d" id="HTTP_SEND_RESPONSE_FLAG_AUTOMATIC_CHUNKING"><code>const val HTTP_SEND_RESPONSE_FLAG_AUTOMATIC_CHUNKING: UInt = 0x200u</code></div>
+<div class="d" id="HTTP_FLUSH_RESPONSE_FLAG_RECURSIVE"><code>const val HTTP_FLUSH_RESPONSE_FLAG_RECURSIVE: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_URL_FLAG_REMOVE_ALL"><code>const val HTTP_URL_FLAG_REMOVE_ALL: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_RECEIVE_SECURE_CHANNEL_TOKEN"><code>const val HTTP_RECEIVE_SECURE_CHANNEL_TOKEN: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_RECEIVE_FULL_CHAIN"><code>const val HTTP_RECEIVE_FULL_CHAIN: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_REQUEST_SIZING_INFO_FLAG_TCP_FAST_OPEN"><code>const val HTTP_REQUEST_SIZING_INFO_FLAG_TCP_FAST_OPEN: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_REQUEST_SIZING_INFO_FLAG_TLS_SESSION_RESUMPTION"><code>const val HTTP_REQUEST_SIZING_INFO_FLAG_TLS_SESSION_RESUMPTION: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_REQUEST_SIZING_INFO_FLAG_TLS_FALSE_START"><code>const val HTTP_REQUEST_SIZING_INFO_FLAG_TLS_FALSE_START: UInt = 0x4u</code></div>
+<div class="d" id="HTTP_REQUEST_SIZING_INFO_FLAG_FIRST_REQUEST"><code>const val HTTP_REQUEST_SIZING_INFO_FLAG_FIRST_REQUEST: UInt = 0x8u</code></div>
+<div class="d" id="HTTP_REQUEST_AUTH_FLAG_TOKEN_FOR_CACHED_CRED"><code>const val HTTP_REQUEST_AUTH_FLAG_TOKEN_FOR_CACHED_CRED: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_REQUEST_FLAG_MORE_ENTITY_BODY_EXISTS"><code>const val HTTP_REQUEST_FLAG_MORE_ENTITY_BODY_EXISTS: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_REQUEST_FLAG_IP_ROUTED"><code>const val HTTP_REQUEST_FLAG_IP_ROUTED: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_REQUEST_FLAG_HTTP2"><code>const val HTTP_REQUEST_FLAG_HTTP2: UInt = 0x4u</code></div>
+<div class="d" id="HTTP_REQUEST_FLAG_HTTP3"><code>const val HTTP_REQUEST_FLAG_HTTP3: UInt = 0x8u</code></div>
+<div class="d" id="HTTP_REQUEST_FLAG_FAST_FORWARDING_ALLOWED"><code>const val HTTP_REQUEST_FLAG_FAST_FORWARDING_ALLOWED: UInt = 0x10u</code></div>
+<div class="d" id="HTTP_REQUEST_FLAG_FAST_FORWARDING_RESPONSE_ALLOWED"><code>const val HTTP_REQUEST_FLAG_FAST_FORWARDING_RESPONSE_ALLOWED: UInt = 0x10u</code></div>
+<div class="d" id="HTTP_RESPONSE_FLAG_MULTIPLE_ENCODINGS_AVAILABLE"><code>const val HTTP_RESPONSE_FLAG_MULTIPLE_ENCODINGS_AVAILABLE: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_RESPONSE_FLAG_MORE_ENTITY_BODY_EXISTS"><code>const val HTTP_RESPONSE_FLAG_MORE_ENTITY_BODY_EXISTS: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_RESPONSE_INFO_FLAGS_PRESERVE_ORDER"><code>const val HTTP_RESPONSE_INFO_FLAGS_PRESERVE_ORDER: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_CERT_CHECK_MODE_NO_REVOCATION"><code>const val HTTP_CERT_CHECK_MODE_NO_REVOCATION: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_CERT_CHECK_MODE_CACHED_REVOCATION"><code>const val HTTP_CERT_CHECK_MODE_CACHED_REVOCATION: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_CERT_CHECK_MODE_USE_REVOCATION_FRESHNESS"><code>const val HTTP_CERT_CHECK_MODE_USE_REVOCATION_FRESHNESS: UInt = 0x4u</code></div>
+<div class="d" id="HTTP_CERT_CHECK_MODE_CACHED_URLS"><code>const val HTTP_CERT_CHECK_MODE_CACHED_URLS: UInt = 0x8u</code></div>
+<div class="d" id="HTTP_CERT_CHECK_MODE_NO_AIA"><code>const val HTTP_CERT_CHECK_MODE_NO_AIA: UInt = 0x10u</code></div>
+<div class="d" id="HTTP_CERT_CHECK_MODE_NO_USAGE_CHECK"><code>const val HTTP_CERT_CHECK_MODE_NO_USAGE_CHECK: UInt = 0x10000u</code></div>
+<div class="d" id="HTTP_SSL_CERT_SHA_HASH_LENGTH"><code>const val HTTP_SSL_CERT_SHA_HASH_LENGTH: UInt = 0x14u</code></div>
+<div class="d" id="HTTP_SSL_CERT_STORE_NAME_LENGTH"><code>const val HTTP_SSL_CERT_STORE_NAME_LENGTH: UInt = 0x80u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_USE_DS_MAPPER"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_USE_DS_MAPPER: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_NEGOTIATE_CLIENT_CERT"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_NEGOTIATE_CLIENT_CERT: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_NO_RAW_FILTER"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_NO_RAW_FILTER: UInt = 0x4u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_REJECT"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_REJECT: UInt = 0x8u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_HTTP2"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_HTTP2: UInt = 0x10u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_QUIC"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_QUIC: UInt = 0x20u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_TLS13"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_TLS13: UInt = 0x40u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_OCSP_STAPLING"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_OCSP_STAPLING: UInt = 0x80u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_ENABLE_TOKEN_BINDING"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_ENABLE_TOKEN_BINDING: UInt = 0x100u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_LOG_EXTENDED_EVENTS"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_LOG_EXTENDED_EVENTS: UInt = 0x200u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_LEGACY_TLS"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_LEGACY_TLS: UInt = 0x400u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_ENABLE_SESSION_TICKET"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_ENABLE_SESSION_TICKET: UInt = 0x800u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_TLS12"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_TLS12: UInt = 0x1000u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_ENABLE_CLIENT_CORRELATION"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_ENABLE_CLIENT_CORRELATION: UInt = 0x2000u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_SESSION_ID"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_DISABLE_SESSION_ID: UInt = 0x4000u</code></div>
+<div class="d" id="HTTP_SERVICE_CONFIG_SSL_FLAG_ENABLE_CACHE_CLIENT_HELLO"><code>const val HTTP_SERVICE_CONFIG_SSL_FLAG_ENABLE_CACHE_CLIENT_HELLO: UInt = 0x8000u</code></div>
+<div class="d" id="HTTP_REQUEST_PROPERTY_SNI_HOST_MAX_LENGTH"><code>const val HTTP_REQUEST_PROPERTY_SNI_HOST_MAX_LENGTH: UInt = 0xffu</code></div>
+<div class="d" id="HTTP_REQUEST_PROPERTY_SNI_FLAG_SNI_USED"><code>const val HTTP_REQUEST_PROPERTY_SNI_FLAG_SNI_USED: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_REQUEST_PROPERTY_SNI_FLAG_NO_SNI"><code>const val HTTP_REQUEST_PROPERTY_SNI_FLAG_NO_SNI: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_VERSION_"><code>const val HTTP_VERSION_: String = &quot;HTTP/1.0&quot;</code></div>
+<div class="d" id="Http503ResponseVerbosityBasic"><code>const val Http503ResponseVerbosityBasic: Int = 0</code></div>
+<div class="d" id="Http503ResponseVerbosityLimited"><code>const val Http503ResponseVerbosityLimited: Int = 1</code></div>
+<div class="d" id="Http503ResponseVerbosityFull"><code>const val Http503ResponseVerbosityFull: Int = 2</code></div>
+<div class="d" id="HttpAuthenticationHardeningLegacy"><code>const val HttpAuthenticationHardeningLegacy: Int = 0</code></div>
+<div class="d" id="HttpAuthenticationHardeningMedium"><code>const val HttpAuthenticationHardeningMedium: Int = 1</code></div>
+<div class="d" id="HttpAuthenticationHardeningStrict"><code>const val HttpAuthenticationHardeningStrict: Int = 2</code></div>
+<div class="d" id="HttpAuthStatusSuccess"><code>const val HttpAuthStatusSuccess: Int = 0</code></div>
+<div class="d" id="HttpAuthStatusNotAuthenticated"><code>const val HttpAuthStatusNotAuthenticated: Int = 1</code></div>
+<div class="d" id="HttpAuthStatusFailure"><code>const val HttpAuthStatusFailure: Int = 2</code></div>
+<div class="d" id="HttpCachePolicyNocache"><code>const val HttpCachePolicyNocache: Int = 0</code></div>
+<div class="d" id="HttpCachePolicyUserInvalidates"><code>const val HttpCachePolicyUserInvalidates: Int = 1</code></div>
+<div class="d" id="HttpCachePolicyTimeToLive"><code>const val HttpCachePolicyTimeToLive: Int = 2</code></div>
+<div class="d" id="HttpCachePolicyMaximum"><code>const val HttpCachePolicyMaximum: Int = 3</code></div>
+<div class="d" id="CreateRequestQueueExternalIdProperty"><code>const val CreateRequestQueueExternalIdProperty: Int = 1</code></div>
+<div class="d" id="CreateRequestQueueMax"><code>const val CreateRequestQueueMax: Int = 2</code></div>
+<div class="d" id="HttpDataChunkFromMemory"><code>const val HttpDataChunkFromMemory: Int = 0</code></div>
+<div class="d" id="HttpDataChunkFromFileHandle"><code>const val HttpDataChunkFromFileHandle: Int = 1</code></div>
+<div class="d" id="HttpDataChunkFromFragmentCache"><code>const val HttpDataChunkFromFragmentCache: Int = 2</code></div>
+<div class="d" id="HttpDataChunkFromFragmentCacheEx"><code>const val HttpDataChunkFromFragmentCacheEx: Int = 3</code></div>
+<div class="d" id="HttpDataChunkTrailers"><code>const val HttpDataChunkTrailers: Int = 4</code></div>
+<div class="d" id="HttpDataChunkFromWinHttpFastForwarding"><code>const val HttpDataChunkFromWinHttpFastForwarding: Int = 5</code></div>
+<div class="d" id="HttpDataChunkMaximum"><code>const val HttpDataChunkMaximum: Int = 6</code></div>
+<div class="d" id="DelegateRequestReservedProperty"><code>const val DelegateRequestReservedProperty: Int = 0</code></div>
+<div class="d" id="DelegateRequestDelegateUrlProperty"><code>const val DelegateRequestDelegateUrlProperty: Int = 1</code></div>
+<div class="d" id="HttpEnabledStateActive"><code>const val HttpEnabledStateActive: Int = 0</code></div>
+<div class="d" id="HttpEnabledStateInactive"><code>const val HttpEnabledStateInactive: Int = 1</code></div>
+<div class="d" id="HttpFeatureUnknown"><code>const val HttpFeatureUnknown: Int = 0</code></div>
+<div class="d" id="HttpFeatureResponseTrailers"><code>const val HttpFeatureResponseTrailers: Int = 1</code></div>
+<div class="d" id="HttpFeatureApiTimings"><code>const val HttpFeatureApiTimings: Int = 2</code></div>
+<div class="d" id="HttpFeatureDelegateEx"><code>const val HttpFeatureDelegateEx: Int = 3</code></div>
+<div class="d" id="HttpFeatureHttp3"><code>const val HttpFeatureHttp3: Int = 4</code></div>
+<div class="d" id="HttpFeatureTlsSessionTickets"><code>const val HttpFeatureTlsSessionTickets: Int = 5</code></div>
+<div class="d" id="HttpFeatureDisableTlsSessionId"><code>const val HttpFeatureDisableTlsSessionId: Int = 6</code></div>
+<div class="d" id="HttpFeatureTlsDualCerts"><code>const val HttpFeatureTlsDualCerts: Int = 7</code></div>
+<div class="d" id="HttpFeatureAutomaticChunkedEncoding"><code>const val HttpFeatureAutomaticChunkedEncoding: Int = 8</code></div>
+<div class="d" id="HttpFeatureDedicatedReqQueueDelegationType"><code>const val HttpFeatureDedicatedReqQueueDelegationType: Int = 9</code></div>
+<div class="d" id="HttpFeatureFastForwardResponse"><code>const val HttpFeatureFastForwardResponse: Int = 10</code></div>
+<div class="d" id="HttpFeatureCacheTlsClientHello"><code>const val HttpFeatureCacheTlsClientHello: Int = 11</code></div>
+<div class="d" id="HttpFeatureIdleConnectionTimeoutRequestProperty"><code>const val HttpFeatureIdleConnectionTimeoutRequestProperty: Int = 12</code></div>
+<div class="d" id="HttpFeatureDisableAiaFlag"><code>const val HttpFeatureDisableAiaFlag: Int = 13</code></div>
+<div class="d" id="HttpFeatureDscp"><code>const val HttpFeatureDscp: Int = 14</code></div>
+<div class="d" id="HttpFeatureQueryCipherInfo"><code>const val HttpFeatureQueryCipherInfo: Int = 15</code></div>
+<div class="d" id="HttpFeatureQueryInitialPacketTtl"><code>const val HttpFeatureQueryInitialPacketTtl: Int = 16</code></div>
+<div class="d" id="HttpFeatureTlsHandshakePerformanceCounters"><code>const val HttpFeatureTlsHandshakePerformanceCounters: Int = 17</code></div>
+<div class="d" id="HttpFeatureLast"><code>const val HttpFeatureLast: Int = 18</code></div>
+<div class="d" id="HttpFeaturemax"><code>const val HttpFeaturemax: Int = -1</code></div>
+<div class="d" id="HttpHeaderCacheControl"><code>const val HttpHeaderCacheControl: Int = 0</code></div>
+<div class="d" id="HttpHeaderConnection"><code>const val HttpHeaderConnection: Int = 1</code></div>
+<div class="d" id="HttpHeaderDate"><code>const val HttpHeaderDate: Int = 2</code></div>
+<div class="d" id="HttpHeaderKeepAlive"><code>const val HttpHeaderKeepAlive: Int = 3</code></div>
+<div class="d" id="HttpHeaderPragma"><code>const val HttpHeaderPragma: Int = 4</code></div>
+<div class="d" id="HttpHeaderTrailer"><code>const val HttpHeaderTrailer: Int = 5</code></div>
+<div class="d" id="HttpHeaderTransferEncoding"><code>const val HttpHeaderTransferEncoding: Int = 6</code></div>
+<div class="d" id="HttpHeaderUpgrade"><code>const val HttpHeaderUpgrade: Int = 7</code></div>
+<div class="d" id="HttpHeaderVia"><code>const val HttpHeaderVia: Int = 8</code></div>
+<div class="d" id="HttpHeaderWarning"><code>const val HttpHeaderWarning: Int = 9</code></div>
+<div class="d" id="HttpHeaderAllow"><code>const val HttpHeaderAllow: Int = 10</code></div>
+<div class="d" id="HttpHeaderContentLength"><code>const val HttpHeaderContentLength: Int = 11</code></div>
+<div class="d" id="HttpHeaderContentType"><code>const val HttpHeaderContentType: Int = 12</code></div>
+<div class="d" id="HttpHeaderContentEncoding"><code>const val HttpHeaderContentEncoding: Int = 13</code></div>
+<div class="d" id="HttpHeaderContentLanguage"><code>const val HttpHeaderContentLanguage: Int = 14</code></div>
+<div class="d" id="HttpHeaderContentLocation"><code>const val HttpHeaderContentLocation: Int = 15</code></div>
+<div class="d" id="HttpHeaderContentMd5"><code>const val HttpHeaderContentMd5: Int = 16</code></div>
+<div class="d" id="HttpHeaderContentRange"><code>const val HttpHeaderContentRange: Int = 17</code></div>
+<div class="d" id="HttpHeaderExpires"><code>const val HttpHeaderExpires: Int = 18</code></div>
+<div class="d" id="HttpHeaderLastModified"><code>const val HttpHeaderLastModified: Int = 19</code></div>
+<div class="d" id="HttpHeaderAccept"><code>const val HttpHeaderAccept: Int = 20</code></div>
+<div class="d" id="HttpHeaderAcceptCharset"><code>const val HttpHeaderAcceptCharset: Int = 21</code></div>
+<div class="d" id="HttpHeaderAcceptEncoding"><code>const val HttpHeaderAcceptEncoding: Int = 22</code></div>
+<div class="d" id="HttpHeaderAcceptLanguage"><code>const val HttpHeaderAcceptLanguage: Int = 23</code></div>
+<div class="d" id="HttpHeaderAuthorization"><code>const val HttpHeaderAuthorization: Int = 24</code></div>
+<div class="d" id="HttpHeaderCookie"><code>const val HttpHeaderCookie: Int = 25</code></div>
+<div class="d" id="HttpHeaderExpect"><code>const val HttpHeaderExpect: Int = 26</code></div>
+<div class="d" id="HttpHeaderFrom"><code>const val HttpHeaderFrom: Int = 27</code></div>
+<div class="d" id="HttpHeaderHost"><code>const val HttpHeaderHost: Int = 28</code></div>
+<div class="d" id="HttpHeaderIfMatch"><code>const val HttpHeaderIfMatch: Int = 29</code></div>
+<div class="d" id="HttpHeaderIfModifiedSince"><code>const val HttpHeaderIfModifiedSince: Int = 30</code></div>
+<div class="d" id="HttpHeaderIfNoneMatch"><code>const val HttpHeaderIfNoneMatch: Int = 31</code></div>
+<div class="d" id="HttpHeaderIfRange"><code>const val HttpHeaderIfRange: Int = 32</code></div>
+<div class="d" id="HttpHeaderIfUnmodifiedSince"><code>const val HttpHeaderIfUnmodifiedSince: Int = 33</code></div>
+<div class="d" id="HttpHeaderMaxForwards"><code>const val HttpHeaderMaxForwards: Int = 34</code></div>
+<div class="d" id="HttpHeaderProxyAuthorization"><code>const val HttpHeaderProxyAuthorization: Int = 35</code></div>
+<div class="d" id="HttpHeaderReferer"><code>const val HttpHeaderReferer: Int = 36</code></div>
+<div class="d" id="HttpHeaderRange"><code>const val HttpHeaderRange: Int = 37</code></div>
+<div class="d" id="HttpHeaderTe"><code>const val HttpHeaderTe: Int = 38</code></div>
+<div class="d" id="HttpHeaderTranslate"><code>const val HttpHeaderTranslate: Int = 39</code></div>
+<div class="d" id="HttpHeaderUserAgent"><code>const val HttpHeaderUserAgent: Int = 40</code></div>
+<div class="d" id="HttpHeaderRequestMaximum"><code>const val HttpHeaderRequestMaximum: Int = 41</code></div>
+<div class="d" id="HttpHeaderAcceptRanges"><code>const val HttpHeaderAcceptRanges: Int = 20</code></div>
+<div class="d" id="HttpHeaderAge"><code>const val HttpHeaderAge: Int = 21</code></div>
+<div class="d" id="HttpHeaderEtag"><code>const val HttpHeaderEtag: Int = 22</code></div>
+<div class="d" id="HttpHeaderLocation"><code>const val HttpHeaderLocation: Int = 23</code></div>
+<div class="d" id="HttpHeaderProxyAuthenticate"><code>const val HttpHeaderProxyAuthenticate: Int = 24</code></div>
+<div class="d" id="HttpHeaderRetryAfter"><code>const val HttpHeaderRetryAfter: Int = 25</code></div>
+<div class="d" id="HttpHeaderServer"><code>const val HttpHeaderServer: Int = 26</code></div>
+<div class="d" id="HttpHeaderSetCookie"><code>const val HttpHeaderSetCookie: Int = 27</code></div>
+<div class="d" id="HttpHeaderVary"><code>const val HttpHeaderVary: Int = 28</code></div>
+<div class="d" id="HttpHeaderWwwAuthenticate"><code>const val HttpHeaderWwwAuthenticate: Int = 29</code></div>
+<div class="d" id="HttpHeaderResponseMaximum"><code>const val HttpHeaderResponseMaximum: Int = 30</code></div>
+<div class="d" id="HttpHeaderMaximum"><code>const val HttpHeaderMaximum: Int = 41</code></div>
+<div class="d" id="HTTP_INITIALIZE_CONFIG"><code>const val HTTP_INITIALIZE_CONFIG: UInt = 0x2u</code></div>
+<div class="d" id="HTTP_INITIALIZE_SERVER"><code>const val HTTP_INITIALIZE_SERVER: UInt = 0x1u</code></div>
+<div class="d" id="HttpLoggingRolloverSize"><code>const val HttpLoggingRolloverSize: Int = 0</code></div>
+<div class="d" id="HttpLoggingRolloverDaily"><code>const val HttpLoggingRolloverDaily: Int = 1</code></div>
+<div class="d" id="HttpLoggingRolloverWeekly"><code>const val HttpLoggingRolloverWeekly: Int = 2</code></div>
+<div class="d" id="HttpLoggingRolloverMonthly"><code>const val HttpLoggingRolloverMonthly: Int = 3</code></div>
+<div class="d" id="HttpLoggingRolloverHourly"><code>const val HttpLoggingRolloverHourly: Int = 4</code></div>
+<div class="d" id="HttpLoggingTypeW3C"><code>const val HttpLoggingTypeW3C: Int = 0</code></div>
+<div class="d" id="HttpLoggingTypeIIS"><code>const val HttpLoggingTypeIIS: Int = 1</code></div>
+<div class="d" id="HttpLoggingTypeNCSA"><code>const val HttpLoggingTypeNCSA: Int = 2</code></div>
+<div class="d" id="HttpLoggingTypeRaw"><code>const val HttpLoggingTypeRaw: Int = 3</code></div>
+<div class="d" id="HttpLogDataTypeFields"><code>const val HttpLogDataTypeFields: Int = 0</code></div>
+<div class="d" id="PerformanceParamSendBufferingFlags"><code>const val PerformanceParamSendBufferingFlags: Int = 0</code></div>
+<div class="d" id="PerformanceParamAggressiveICW"><code>const val PerformanceParamAggressiveICW: Int = 1</code></div>
+<div class="d" id="PerformanceParamMaxSendBufferSize"><code>const val PerformanceParamMaxSendBufferSize: Int = 2</code></div>
+<div class="d" id="PerformanceParamMaxConcurrentClientStreams"><code>const val PerformanceParamMaxConcurrentClientStreams: Int = 3</code></div>
+<div class="d" id="PerformanceParamMaxReceiveBufferSize"><code>const val PerformanceParamMaxReceiveBufferSize: Int = 4</code></div>
+<div class="d" id="PerformanceParamDecryptOnSspiThread"><code>const val PerformanceParamDecryptOnSspiThread: Int = 5</code></div>
+<div class="d" id="PerformanceParamMax"><code>const val PerformanceParamMax: Int = 6</code></div>
+<div class="d" id="HttpProtectionLevelUnrestricted"><code>const val HttpProtectionLevelUnrestricted: Int = 0</code></div>
+<div class="d" id="HttpProtectionLevelEdgeRestricted"><code>const val HttpProtectionLevelEdgeRestricted: Int = 1</code></div>
+<div class="d" id="HttpProtectionLevelRestricted"><code>const val HttpProtectionLevelRestricted: Int = 2</code></div>
+<div class="d" id="HttpQosSettingTypeBandwidth"><code>const val HttpQosSettingTypeBandwidth: Int = 0</code></div>
+<div class="d" id="HttpQosSettingTypeConnectionLimit"><code>const val HttpQosSettingTypeConnectionLimit: Int = 1</code></div>
+<div class="d" id="HttpQosSettingTypeFlowRate"><code>const val HttpQosSettingTypeFlowRate: Int = 2</code></div>
+<div class="d" id="HTTP_RECEIVE_REQUEST_FLAG_COPY_BODY"><code>const val HTTP_RECEIVE_REQUEST_FLAG_COPY_BODY: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_RECEIVE_REQUEST_FLAG_FLUSH_BODY"><code>const val HTTP_RECEIVE_REQUEST_FLAG_FLUSH_BODY: UInt = 0x2u</code></div>
+<div class="d" id="HttpRequestAuthTypeNone"><code>const val HttpRequestAuthTypeNone: Int = 0</code></div>
+<div class="d" id="HttpRequestAuthTypeBasic"><code>const val HttpRequestAuthTypeBasic: Int = 1</code></div>
+<div class="d" id="HttpRequestAuthTypeDigest"><code>const val HttpRequestAuthTypeDigest: Int = 2</code></div>
+<div class="d" id="HttpRequestAuthTypeNTLM"><code>const val HttpRequestAuthTypeNTLM: Int = 3</code></div>
+<div class="d" id="HttpRequestAuthTypeNegotiate"><code>const val HttpRequestAuthTypeNegotiate: Int = 4</code></div>
+<div class="d" id="HttpRequestAuthTypeKerberos"><code>const val HttpRequestAuthTypeKerberos: Int = 5</code></div>
+<div class="d" id="HttpRequestInfoTypeAuth"><code>const val HttpRequestInfoTypeAuth: Int = 0</code></div>
+<div class="d" id="HttpRequestInfoTypeChannelBind"><code>const val HttpRequestInfoTypeChannelBind: Int = 1</code></div>
+<div class="d" id="HttpRequestInfoTypeSslProtocol"><code>const val HttpRequestInfoTypeSslProtocol: Int = 2</code></div>
+<div class="d" id="HttpRequestInfoTypeSslTokenBindingDraft"><code>const val HttpRequestInfoTypeSslTokenBindingDraft: Int = 3</code></div>
+<div class="d" id="HttpRequestInfoTypeSslTokenBinding"><code>const val HttpRequestInfoTypeSslTokenBinding: Int = 4</code></div>
+<div class="d" id="HttpRequestInfoTypeRequestTiming"><code>const val HttpRequestInfoTypeRequestTiming: Int = 5</code></div>
+<div class="d" id="HttpRequestInfoTypeTcpInfoV0"><code>const val HttpRequestInfoTypeTcpInfoV0: Int = 6</code></div>
+<div class="d" id="HttpRequestInfoTypeRequestSizing"><code>const val HttpRequestInfoTypeRequestSizing: Int = 7</code></div>
+<div class="d" id="HttpRequestInfoTypeQuicStats"><code>const val HttpRequestInfoTypeQuicStats: Int = 8</code></div>
+<div class="d" id="HttpRequestInfoTypeTcpInfoV1"><code>const val HttpRequestInfoTypeTcpInfoV1: Int = 9</code></div>
+<div class="d" id="HttpRequestInfoTypeQuicStatsV2"><code>const val HttpRequestInfoTypeQuicStatsV2: Int = 10</code></div>
+<div class="d" id="HttpRequestInfoTypeTcpInfoV2"><code>const val HttpRequestInfoTypeTcpInfoV2: Int = 11</code></div>
+<div class="d" id="HttpRequestInfoTypeTransportIdleConnectionTimeout"><code>const val HttpRequestInfoTypeTransportIdleConnectionTimeout: Int = 12</code></div>
+<div class="d" id="HttpRequestInfoTypeDscpTag"><code>const val HttpRequestInfoTypeDscpTag: Int = 13</code></div>
+<div class="d" id="HttpRequestInfoTypeInitialPacketTtl"><code>const val HttpRequestInfoTypeInitialPacketTtl: Int = 14</code></div>
+<div class="d" id="HttpRequestPropertyIsb"><code>const val HttpRequestPropertyIsb: Int = 0</code></div>
+<div class="d" id="HttpRequestPropertyTcpInfoV0"><code>const val HttpRequestPropertyTcpInfoV0: Int = 1</code></div>
+<div class="d" id="HttpRequestPropertyQuicStats"><code>const val HttpRequestPropertyQuicStats: Int = 2</code></div>
+<div class="d" id="HttpRequestPropertyTcpInfoV1"><code>const val HttpRequestPropertyTcpInfoV1: Int = 3</code></div>
+<div class="d" id="HttpRequestPropertySni"><code>const val HttpRequestPropertySni: Int = 4</code></div>
+<div class="d" id="HttpRequestPropertyStreamError"><code>const val HttpRequestPropertyStreamError: Int = 5</code></div>
+<div class="d" id="HttpRequestPropertyWskApiTimings"><code>const val HttpRequestPropertyWskApiTimings: Int = 6</code></div>
+<div class="d" id="HttpRequestPropertyQuicApiTimings"><code>const val HttpRequestPropertyQuicApiTimings: Int = 7</code></div>
+<div class="d" id="HttpRequestPropertyQuicStatsV2"><code>const val HttpRequestPropertyQuicStatsV2: Int = 8</code></div>
+<div class="d" id="HttpRequestPropertyQuicStreamStats"><code>const val HttpRequestPropertyQuicStreamStats: Int = 9</code></div>
+<div class="d" id="HttpRequestPropertyTcpInfoV2"><code>const val HttpRequestPropertyTcpInfoV2: Int = 10</code></div>
+<div class="d" id="HttpRequestPropertyTlsClientHello"><code>const val HttpRequestPropertyTlsClientHello: Int = 11</code></div>
+<div class="d" id="HttpRequestPropertyTransportIdleConnectionTimeout"><code>const val HttpRequestPropertyTransportIdleConnectionTimeout: Int = 12</code></div>
+<div class="d" id="HttpRequestPropertyDscpTag"><code>const val HttpRequestPropertyDscpTag: Int = 13</code></div>
+<div class="d" id="HttpRequestPropertyTlsCipherInfo"><code>const val HttpRequestPropertyTlsCipherInfo: Int = 14</code></div>
+<div class="d" id="HttpRequestSizingTypeTlsHandshakeLeg1ClientData"><code>const val HttpRequestSizingTypeTlsHandshakeLeg1ClientData: Int = 0</code></div>
+<div class="d" id="HttpRequestSizingTypeTlsHandshakeLeg1ServerData"><code>const val HttpRequestSizingTypeTlsHandshakeLeg1ServerData: Int = 1</code></div>
+<div class="d" id="HttpRequestSizingTypeTlsHandshakeLeg2ClientData"><code>const val HttpRequestSizingTypeTlsHandshakeLeg2ClientData: Int = 2</code></div>
+<div class="d" id="HttpRequestSizingTypeTlsHandshakeLeg2ServerData"><code>const val HttpRequestSizingTypeTlsHandshakeLeg2ServerData: Int = 3</code></div>
+<div class="d" id="HttpRequestSizingTypeHeaders"><code>const val HttpRequestSizingTypeHeaders: Int = 4</code></div>
+<div class="d" id="HttpRequestSizingTypeMax"><code>const val HttpRequestSizingTypeMax: Int = 5</code></div>
+<div class="d" id="HttpRequestTimingTypeConnectionStart"><code>const val HttpRequestTimingTypeConnectionStart: Int = 0</code></div>
+<div class="d" id="HttpRequestTimingTypeDataStart"><code>const val HttpRequestTimingTypeDataStart: Int = 1</code></div>
+<div class="d" id="HttpRequestTimingTypeTlsCertificateLoadStart"><code>const val HttpRequestTimingTypeTlsCertificateLoadStart: Int = 2</code></div>
+<div class="d" id="HttpRequestTimingTypeTlsCertificateLoadEnd"><code>const val HttpRequestTimingTypeTlsCertificateLoadEnd: Int = 3</code></div>
+<div class="d" id="HttpRequestTimingTypeTlsHandshakeLeg1Start"><code>const val HttpRequestTimingTypeTlsHandshakeLeg1Start: Int = 4</code></div>
+<div class="d" id="HttpRequestTimingTypeTlsHandshakeLeg1End"><code>const val HttpRequestTimingTypeTlsHandshakeLeg1End: Int = 5</code></div>
+<div class="d" id="HttpRequestTimingTypeTlsHandshakeLeg2Start"><code>const val HttpRequestTimingTypeTlsHandshakeLeg2Start: Int = 6</code></div>
+<div class="d" id="HttpRequestTimingTypeTlsHandshakeLeg2End"><code>const val HttpRequestTimingTypeTlsHandshakeLeg2End: Int = 7</code></div>
+<div class="d" id="HttpRequestTimingTypeTlsAttributesQueryStart"><code>const val HttpRequestTimingTypeTlsAttributesQueryStart: Int = 8</code></div>
+<div class="d" id="HttpRequestTimingTypeTlsAttributesQueryEnd"><code>const val HttpRequestTimingTypeTlsAttributesQueryEnd: Int = 9</code></div>
+<div class="d" id="HttpRequestTimingTypeTlsClientCertQueryStart"><code>const val HttpRequestTimingTypeTlsClientCertQueryStart: Int = 10</code></div>
+<div class="d" id="HttpRequestTimingTypeTlsClientCertQueryEnd"><code>const val HttpRequestTimingTypeTlsClientCertQueryEnd: Int = 11</code></div>
+<div class="d" id="HttpRequestTimingTypeHttp2StreamStart"><code>const val HttpRequestTimingTypeHttp2StreamStart: Int = 12</code></div>
+<div class="d" id="HttpRequestTimingTypeHttp2HeaderDecodeStart"><code>const val HttpRequestTimingTypeHttp2HeaderDecodeStart: Int = 13</code></div>
+<div class="d" id="HttpRequestTimingTypeHttp2HeaderDecodeEnd"><code>const val HttpRequestTimingTypeHttp2HeaderDecodeEnd: Int = 14</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestHeaderParseStart"><code>const val HttpRequestTimingTypeRequestHeaderParseStart: Int = 15</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestHeaderParseEnd"><code>const val HttpRequestTimingTypeRequestHeaderParseEnd: Int = 16</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestRoutingStart"><code>const val HttpRequestTimingTypeRequestRoutingStart: Int = 17</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestRoutingEnd"><code>const val HttpRequestTimingTypeRequestRoutingEnd: Int = 18</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestQueuedForInspection"><code>const val HttpRequestTimingTypeRequestQueuedForInspection: Int = 19</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestDeliveredForInspection"><code>const val HttpRequestTimingTypeRequestDeliveredForInspection: Int = 20</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestReturnedAfterInspection"><code>const val HttpRequestTimingTypeRequestReturnedAfterInspection: Int = 21</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestQueuedForDelegation"><code>const val HttpRequestTimingTypeRequestQueuedForDelegation: Int = 22</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestDeliveredForDelegation"><code>const val HttpRequestTimingTypeRequestDeliveredForDelegation: Int = 23</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestReturnedAfterDelegation"><code>const val HttpRequestTimingTypeRequestReturnedAfterDelegation: Int = 24</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestQueuedForIO"><code>const val HttpRequestTimingTypeRequestQueuedForIO: Int = 25</code></div>
+<div class="d" id="HttpRequestTimingTypeRequestDeliveredForIO"><code>const val HttpRequestTimingTypeRequestDeliveredForIO: Int = 26</code></div>
+<div class="d" id="HttpRequestTimingTypeHttp3StreamStart"><code>const val HttpRequestTimingTypeHttp3StreamStart: Int = 27</code></div>
+<div class="d" id="HttpRequestTimingTypeHttp3HeaderDecodeStart"><code>const val HttpRequestTimingTypeHttp3HeaderDecodeStart: Int = 28</code></div>
+<div class="d" id="HttpRequestTimingTypeHttp3HeaderDecodeEnd"><code>const val HttpRequestTimingTypeHttp3HeaderDecodeEnd: Int = 29</code></div>
+<div class="d" id="HttpRequestTimingTypeMax"><code>const val HttpRequestTimingTypeMax: Int = 30</code></div>
+<div class="d" id="HttpResponseInfoTypeMultipleKnownHeaders"><code>const val HttpResponseInfoTypeMultipleKnownHeaders: Int = 0</code></div>
+<div class="d" id="HttpResponseInfoTypeAuthenticationProperty"><code>const val HttpResponseInfoTypeAuthenticationProperty: Int = 1</code></div>
+<div class="d" id="HttpResponseInfoTypeQoSProperty"><code>const val HttpResponseInfoTypeQoSProperty: Int = 2</code></div>
+<div class="d" id="HttpResponseInfoTypeChannelBind"><code>const val HttpResponseInfoTypeChannelBind: Int = 3</code></div>
+<div class="d" id="HttpSchemeHttp"><code>const val HttpSchemeHttp: Int = 0</code></div>
+<div class="d" id="HttpSchemeHttps"><code>const val HttpSchemeHttps: Int = 1</code></div>
+<div class="d" id="HttpSchemeMaximum"><code>const val HttpSchemeMaximum: Int = 2</code></div>
+<div class="d" id="HttpServerAuthenticationProperty"><code>const val HttpServerAuthenticationProperty: Int = 0</code></div>
+<div class="d" id="HttpServerLoggingProperty"><code>const val HttpServerLoggingProperty: Int = 1</code></div>
+<div class="d" id="HttpServerQosProperty"><code>const val HttpServerQosProperty: Int = 2</code></div>
+<div class="d" id="HttpServerTimeoutsProperty"><code>const val HttpServerTimeoutsProperty: Int = 3</code></div>
+<div class="d" id="HttpServerQueueLengthProperty"><code>const val HttpServerQueueLengthProperty: Int = 4</code></div>
+<div class="d" id="HttpServerStateProperty"><code>const val HttpServerStateProperty: Int = 5</code></div>
+<div class="d" id="HttpServer503VerbosityProperty"><code>const val HttpServer503VerbosityProperty: Int = 6</code></div>
+<div class="d" id="HttpServerBindingProperty"><code>const val HttpServerBindingProperty: Int = 7</code></div>
+<div class="d" id="HttpServerExtendedAuthenticationProperty"><code>const val HttpServerExtendedAuthenticationProperty: Int = 8</code></div>
+<div class="d" id="HttpServerListenEndpointProperty"><code>const val HttpServerListenEndpointProperty: Int = 9</code></div>
+<div class="d" id="HttpServerChannelBindProperty"><code>const val HttpServerChannelBindProperty: Int = 10</code></div>
+<div class="d" id="HttpServerProtectionLevelProperty"><code>const val HttpServerProtectionLevelProperty: Int = 11</code></div>
+<div class="d" id="HttpServerDelegationProperty"><code>const val HttpServerDelegationProperty: Int = 16</code></div>
+<div class="d" id="HttpServerFastForwardingProperty"><code>const val HttpServerFastForwardingProperty: Int = 18</code></div>
+<div class="d" id="HttpServerRequestInfoProperty"><code>const val HttpServerRequestInfoProperty: Int = 19</code></div>
+<div class="d" id="HttpServiceBindingTypeNone"><code>const val HttpServiceBindingTypeNone: Int = 0</code></div>
+<div class="d" id="HttpServiceBindingTypeW"><code>const val HttpServiceBindingTypeW: Int = 1</code></div>
+<div class="d" id="HttpServiceBindingTypeA"><code>const val HttpServiceBindingTypeA: Int = 2</code></div>
+<div class="d" id="MaxCacheResponseSize"><code>const val MaxCacheResponseSize: Int = 0</code></div>
+<div class="d" id="CacheRangeChunkSize"><code>const val CacheRangeChunkSize: Int = 1</code></div>
+<div class="d" id="HttpServiceConfigIPListenList"><code>const val HttpServiceConfigIPListenList: Int = 0</code></div>
+<div class="d" id="HttpServiceConfigSSLCertInfo"><code>const val HttpServiceConfigSSLCertInfo: Int = 1</code></div>
+<div class="d" id="HttpServiceConfigUrlAclInfo"><code>const val HttpServiceConfigUrlAclInfo: Int = 2</code></div>
+<div class="d" id="HttpServiceConfigTimeout"><code>const val HttpServiceConfigTimeout: Int = 3</code></div>
+<div class="d" id="HttpServiceConfigCache"><code>const val HttpServiceConfigCache: Int = 4</code></div>
+<div class="d" id="HttpServiceConfigSslSniCertInfo"><code>const val HttpServiceConfigSslSniCertInfo: Int = 5</code></div>
+<div class="d" id="HttpServiceConfigSslCcsCertInfo"><code>const val HttpServiceConfigSslCcsCertInfo: Int = 6</code></div>
+<div class="d" id="HttpServiceConfigSetting"><code>const val HttpServiceConfigSetting: Int = 7</code></div>
+<div class="d" id="HttpServiceConfigSslCertInfoEx"><code>const val HttpServiceConfigSslCertInfoEx: Int = 8</code></div>
+<div class="d" id="HttpServiceConfigSslSniCertInfoEx"><code>const val HttpServiceConfigSslSniCertInfoEx: Int = 9</code></div>
+<div class="d" id="HttpServiceConfigSslCcsCertInfoEx"><code>const val HttpServiceConfigSslCcsCertInfoEx: Int = 10</code></div>
+<div class="d" id="HttpServiceConfigSslScopedCcsCertInfo"><code>const val HttpServiceConfigSslScopedCcsCertInfo: Int = 11</code></div>
+<div class="d" id="HttpServiceConfigSslScopedCcsCertInfoEx"><code>const val HttpServiceConfigSslScopedCcsCertInfoEx: Int = 12</code></div>
+<div class="d" id="HttpServiceConfigMax"><code>const val HttpServiceConfigMax: Int = 13</code></div>
+<div class="d" id="HttpServiceConfigQueryExact"><code>const val HttpServiceConfigQueryExact: Int = 0</code></div>
+<div class="d" id="HttpServiceConfigQueryNext"><code>const val HttpServiceConfigQueryNext: Int = 1</code></div>
+<div class="d" id="HttpServiceConfigQueryMax"><code>const val HttpServiceConfigQueryMax: Int = 2</code></div>
+<div class="d" id="HttpNone"><code>const val HttpNone: Int = 0</code></div>
+<div class="d" id="HttpTlsThrottle"><code>const val HttpTlsThrottle: Int = 1</code></div>
+<div class="d" id="IdleConnectionTimeout"><code>const val IdleConnectionTimeout: Int = 0</code></div>
+<div class="d" id="HeaderWaitTimeout"><code>const val HeaderWaitTimeout: Int = 1</code></div>
+<div class="d" id="ExParamTypeHttp2Window"><code>const val ExParamTypeHttp2Window: Int = 0</code></div>
+<div class="d" id="ExParamTypeHttp2SettingsLimits"><code>const val ExParamTypeHttp2SettingsLimits: Int = 1</code></div>
+<div class="d" id="ExParamTypeHttpPerformance"><code>const val ExParamTypeHttpPerformance: Int = 2</code></div>
+<div class="d" id="ExParamTypeTlsRestrictions"><code>const val ExParamTypeTlsRestrictions: Int = 3</code></div>
+<div class="d" id="ExParamTypeErrorHeaders"><code>const val ExParamTypeErrorHeaders: Int = 4</code></div>
+<div class="d" id="ExParamTypeTlsSessionTicketKeys"><code>const val ExParamTypeTlsSessionTicketKeys: Int = 5</code></div>
+<div class="d" id="ExParamTypeCertConfig"><code>const val ExParamTypeCertConfig: Int = 6</code></div>
+<div class="d" id="ExParamTypeMax"><code>const val ExParamTypeMax: Int = 7</code></div>
+<div class="d" id="HttpVerbUnparsed"><code>const val HttpVerbUnparsed: Int = 0</code></div>
+<div class="d" id="HttpVerbUnknown"><code>const val HttpVerbUnknown: Int = 1</code></div>
+<div class="d" id="HttpVerbInvalid"><code>const val HttpVerbInvalid: Int = 2</code></div>
+<div class="d" id="HttpVerbOPTIONS"><code>const val HttpVerbOPTIONS: Int = 3</code></div>
+<div class="d" id="HttpVerbGET"><code>const val HttpVerbGET: Int = 4</code></div>
+<div class="d" id="HttpVerbHEAD"><code>const val HttpVerbHEAD: Int = 5</code></div>
+<div class="d" id="HttpVerbPOST"><code>const val HttpVerbPOST: Int = 6</code></div>
+<div class="d" id="HttpVerbPUT"><code>const val HttpVerbPUT: Int = 7</code></div>
+<div class="d" id="HttpVerbDELETE"><code>const val HttpVerbDELETE: Int = 8</code></div>
+<div class="d" id="HttpVerbTRACE"><code>const val HttpVerbTRACE: Int = 9</code></div>
+<div class="d" id="HttpVerbCONNECT"><code>const val HttpVerbCONNECT: Int = 10</code></div>
+<div class="d" id="HttpVerbTRACK"><code>const val HttpVerbTRACK: Int = 11</code></div>
+<div class="d" id="HttpVerbMOVE"><code>const val HttpVerbMOVE: Int = 12</code></div>
+<div class="d" id="HttpVerbCOPY"><code>const val HttpVerbCOPY: Int = 13</code></div>
+<div class="d" id="HttpVerbPROPFIND"><code>const val HttpVerbPROPFIND: Int = 14</code></div>
+<div class="d" id="HttpVerbPROPPATCH"><code>const val HttpVerbPROPPATCH: Int = 15</code></div>
+<div class="d" id="HttpVerbMKCOL"><code>const val HttpVerbMKCOL: Int = 16</code></div>
+<div class="d" id="HttpVerbLOCK"><code>const val HttpVerbLOCK: Int = 17</code></div>
+<div class="d" id="HttpVerbUNLOCK"><code>const val HttpVerbUNLOCK: Int = 18</code></div>
+<div class="d" id="HttpVerbSEARCH"><code>const val HttpVerbSEARCH: Int = 19</code></div>
+<div class="d" id="HttpVerbMaximum"><code>const val HttpVerbMaximum: Int = 20</code></div>
+</main>
+</body>
+</html>

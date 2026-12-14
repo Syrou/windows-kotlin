@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.StationsAndDesktops</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.StationsAndDesktops</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-stationsanddesktops:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.stationsanddesktops.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="BROADCAST_SYSTEM_MESSAGE_FLAGS"><code>typealias BROADCAST_SYSTEM_MESSAGE_FLAGS = UInt</code></div>
+<div class="d" id="BROADCAST_SYSTEM_MESSAGE_INFO"><code>typealias BROADCAST_SYSTEM_MESSAGE_INFO = UInt</code></div>
+<div class="d" id="BSMINFO"><code>class BSMINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-bsminfo">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>var hdesk: COpaquePointer?</code></li><li><code>var hwnd: COpaquePointer?</code></li><li><code>val luid: platform.windows.LUID</code></li></ul></div>
+<div class="d" id="DESKTOP_ACCESS_FLAGS"><code>typealias DESKTOP_ACCESS_FLAGS = UInt</code></div>
+<div class="d" id="DESKTOP_CONTROL_FLAGS"><code>typealias DESKTOP_CONTROL_FLAGS = UInt</code></div>
+<div class="d" id="HDESK"><code>typealias HDESK = COpaquePointer?</code></div>
+<div class="d" id="HWINSTA"><code>typealias HWINSTA = COpaquePointer?</code></div>
+<div class="d" id="USEROBJECTFLAGS"><code>class USEROBJECTFLAGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-userobjectflags">Microsoft</a><ul><li><code>var fInherit: Int</code></li><li><code>var fReserved: Int</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="USER_OBJECT_INFORMATION_INDEX"><code>typealias USER_OBJECT_INFORMATION_INDEX = Int</code></div>
+<h2>Functions</h2>
+<div class="d" id="CreateDesktopA"><code>fun CreateDesktopA(lpszDesktop: CPointer&lt;*&gt;?, lpszDevice: CPointer&lt;*&gt;?, pDevmode: CPointer&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateDesktopA(lpszDesktop: CValuesRef&lt;*&gt;?, lpszDevice: CValuesRef&lt;*&gt;?, pDevmode: CValuesRef&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createdesktopa">Microsoft</a></div>
+<div class="d" id="CreateDesktopW"><code>fun CreateDesktopW(lpszDesktop: CPointer&lt;*&gt;?, lpszDevice: CPointer&lt;*&gt;?, pDevmode: CPointer&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateDesktopW(lpszDesktop: CValuesRef&lt;*&gt;?, lpszDevice: CValuesRef&lt;*&gt;?, pDevmode: CValuesRef&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createdesktopw">Microsoft</a></div>
+<div class="d" id="CreateDesktopExA"><code>fun CreateDesktopExA(lpszDesktop: CPointer&lt;*&gt;?, lpszDevice: CPointer&lt;*&gt;?, pDevmode: CPointer&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CPointer&lt;*&gt;?, ulHeapSize: UInt, pvoid: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateDesktopExA(lpszDesktop: CValuesRef&lt;*&gt;?, lpszDevice: CValuesRef&lt;*&gt;?, pDevmode: CValuesRef&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CValuesRef&lt;*&gt;?, ulHeapSize: UInt, pvoid: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createdesktopexa">Microsoft</a></div>
+<div class="d" id="CreateDesktopExW"><code>fun CreateDesktopExW(lpszDesktop: CPointer&lt;*&gt;?, lpszDevice: CPointer&lt;*&gt;?, pDevmode: CPointer&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CPointer&lt;*&gt;?, ulHeapSize: UInt, pvoid: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateDesktopExW(lpszDesktop: CValuesRef&lt;*&gt;?, lpszDevice: CValuesRef&lt;*&gt;?, pDevmode: CValuesRef&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CValuesRef&lt;*&gt;?, ulHeapSize: UInt, pvoid: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createdesktopexw">Microsoft</a></div>
+<div class="d" id="OpenDesktopA"><code>fun OpenDesktopA(lpszDesktop: CPointer&lt;*&gt;?, dwFlags: UInt, fInherit: Int, dwDesiredAccess: UInt): COpaquePointer?<br>fun OpenDesktopA(lpszDesktop: CValuesRef&lt;*&gt;?, dwFlags: UInt, fInherit: Int, dwDesiredAccess: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-opendesktopa">Microsoft</a></div>
+<div class="d" id="OpenDesktopW"><code>fun OpenDesktopW(lpszDesktop: CPointer&lt;*&gt;?, dwFlags: UInt, fInherit: Int, dwDesiredAccess: UInt): COpaquePointer?<br>fun OpenDesktopW(lpszDesktop: CValuesRef&lt;*&gt;?, dwFlags: UInt, fInherit: Int, dwDesiredAccess: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-opendesktopw">Microsoft</a></div>
+<div class="d" id="OpenInputDesktop"><code>fun OpenInputDesktop(dwFlags: UInt, fInherit: Int, dwDesiredAccess: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-openinputdesktop">Microsoft</a></div>
+<div class="d" id="EnumDesktopsA"><code>fun EnumDesktopsA(hwinsta: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumDesktopsA(hwinsta: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumdesktopsa">Microsoft</a></div>
+<div class="d" id="EnumDesktopsW"><code>fun EnumDesktopsW(hwinsta: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumDesktopsW(hwinsta: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumdesktopsw">Microsoft</a></div>
+<div class="d" id="EnumDesktopWindows"><code>fun EnumDesktopWindows(hDesktop: CPointer&lt;*&gt;?, lpfn: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumDesktopWindows(hDesktop: CValuesRef&lt;*&gt;?, lpfn: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumdesktopwindows">Microsoft</a></div>
+<div class="d" id="SwitchDesktop"><code>fun SwitchDesktop(hDesktop: CPointer&lt;*&gt;?): Int<br>fun SwitchDesktop(hDesktop: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-switchdesktop">Microsoft</a></div>
+<div class="d" id="SetThreadDesktop"><code>fun SetThreadDesktop(hDesktop: CPointer&lt;*&gt;?): Int<br>fun SetThreadDesktop(hDesktop: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setthreaddesktop">Microsoft</a></div>
+<div class="d" id="CloseDesktop"><code>fun CloseDesktop(hDesktop: CPointer&lt;*&gt;?): Int<br>fun CloseDesktop(hDesktop: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-closedesktop">Microsoft</a></div>
+<div class="d" id="GetThreadDesktop"><code>fun GetThreadDesktop(dwThreadId: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getthreaddesktop">Microsoft</a></div>
+<div class="d" id="CreateWindowStationA"><code>fun CreateWindowStationA(lpwinsta: CPointer&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateWindowStationA(lpwinsta: CValuesRef&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createwindowstationa">Microsoft</a></div>
+<div class="d" id="CreateWindowStationW"><code>fun CreateWindowStationW(lpwinsta: CPointer&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateWindowStationW(lpwinsta: CValuesRef&lt;*&gt;?, dwFlags: UInt, dwDesiredAccess: UInt, lpsa: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-createwindowstationw">Microsoft</a></div>
+<div class="d" id="OpenWindowStationA"><code>fun OpenWindowStationA(lpszWinSta: CPointer&lt;*&gt;?, fInherit: Int, dwDesiredAccess: UInt): COpaquePointer?<br>fun OpenWindowStationA(lpszWinSta: CValuesRef&lt;*&gt;?, fInherit: Int, dwDesiredAccess: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-openwindowstationa">Microsoft</a></div>
+<div class="d" id="OpenWindowStationW"><code>fun OpenWindowStationW(lpszWinSta: CPointer&lt;*&gt;?, fInherit: Int, dwDesiredAccess: UInt): COpaquePointer?<br>fun OpenWindowStationW(lpszWinSta: CValuesRef&lt;*&gt;?, fInherit: Int, dwDesiredAccess: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-openwindowstationw">Microsoft</a></div>
+<div class="d" id="EnumWindowStationsA"><code>fun EnumWindowStationsA(lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumWindowStationsA(lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumwindowstationsa">Microsoft</a></div>
+<div class="d" id="EnumWindowStationsW"><code>fun EnumWindowStationsW(lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumWindowStationsW(lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumwindowstationsw">Microsoft</a></div>
+<div class="d" id="CloseWindowStation"><code>fun CloseWindowStation(hWinSta: CPointer&lt;*&gt;?): Int<br>fun CloseWindowStation(hWinSta: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-closewindowstation">Microsoft</a></div>
+<div class="d" id="SetProcessWindowStation"><code>fun SetProcessWindowStation(hWinSta: CPointer&lt;*&gt;?): Int<br>fun SetProcessWindowStation(hWinSta: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setprocesswindowstation">Microsoft</a></div>
+<div class="d" id="GetProcessWindowStation"><code>fun GetProcessWindowStation(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getprocesswindowstation">Microsoft</a></div>
+<div class="d" id="GetUserObjectInformationA"><code>fun GetUserObjectInformationA(hObj: CPointer&lt;*&gt;?, nIndex: Int, pvInfo: CPointer&lt;*&gt;?, nLength: UInt, lpnLengthNeeded: CPointer&lt;*&gt;?): Int<br>fun GetUserObjectInformationA(hObj: CValuesRef&lt;*&gt;?, nIndex: Int, pvInfo: CValuesRef&lt;*&gt;?, nLength: UInt, lpnLengthNeeded: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getuserobjectinformationa">Microsoft</a></div>
+<div class="d" id="GetUserObjectInformationW"><code>fun GetUserObjectInformationW(hObj: CPointer&lt;*&gt;?, nIndex: Int, pvInfo: CPointer&lt;*&gt;?, nLength: UInt, lpnLengthNeeded: CPointer&lt;*&gt;?): Int<br>fun GetUserObjectInformationW(hObj: CValuesRef&lt;*&gt;?, nIndex: Int, pvInfo: CValuesRef&lt;*&gt;?, nLength: UInt, lpnLengthNeeded: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getuserobjectinformationw">Microsoft</a></div>
+<div class="d" id="SetUserObjectInformationA"><code>fun SetUserObjectInformationA(hObj: CPointer&lt;*&gt;?, nIndex: Int, pvInfo: CPointer&lt;*&gt;?, nLength: UInt): Int<br>fun SetUserObjectInformationA(hObj: CValuesRef&lt;*&gt;?, nIndex: Int, pvInfo: CValuesRef&lt;*&gt;?, nLength: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setuserobjectinformationa">Microsoft</a></div>
+<div class="d" id="SetUserObjectInformationW"><code>fun SetUserObjectInformationW(hObj: CPointer&lt;*&gt;?, nIndex: Int, pvInfo: CPointer&lt;*&gt;?, nLength: UInt): Int<br>fun SetUserObjectInformationW(hObj: CValuesRef&lt;*&gt;?, nIndex: Int, pvInfo: CValuesRef&lt;*&gt;?, nLength: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setuserobjectinformationw">Microsoft</a></div>
+<div class="d" id="BroadcastSystemMessageExA"><code>fun BroadcastSystemMessageExA(flags: UInt, lpInfo: CPointer&lt;*&gt;?, Msg: UInt, wParam: ULong, lParam: Long, pbsmInfo: CPointer&lt;*&gt;?): Int<br>fun BroadcastSystemMessageExA(flags: UInt, lpInfo: CValuesRef&lt;*&gt;?, Msg: UInt, wParam: ULong, lParam: Long, pbsmInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-broadcastsystemmessageexa">Microsoft</a></div>
+<div class="d" id="BroadcastSystemMessageExW"><code>fun BroadcastSystemMessageExW(flags: UInt, lpInfo: CPointer&lt;*&gt;?, Msg: UInt, wParam: ULong, lParam: Long, pbsmInfo: CPointer&lt;*&gt;?): Int<br>fun BroadcastSystemMessageExW(flags: UInt, lpInfo: CValuesRef&lt;*&gt;?, Msg: UInt, wParam: ULong, lParam: Long, pbsmInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-broadcastsystemmessageexw">Microsoft</a></div>
+<div class="d" id="BroadcastSystemMessageA"><code>fun BroadcastSystemMessageA(flags: UInt, lpInfo: CPointer&lt;*&gt;?, Msg: UInt, wParam: ULong, lParam: Long): Int<br>fun BroadcastSystemMessageA(flags: UInt, lpInfo: CValuesRef&lt;*&gt;?, Msg: UInt, wParam: ULong, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-broadcastsystemmessagea">Microsoft</a></div>
+<div class="d" id="BroadcastSystemMessageW"><code>fun BroadcastSystemMessageW(flags: UInt, lpInfo: CPointer&lt;*&gt;?, Msg: UInt, wParam: ULong, lParam: Long): Int<br>fun BroadcastSystemMessageW(flags: UInt, lpInfo: CValuesRef&lt;*&gt;?, Msg: UInt, wParam: ULong, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-broadcastsystemmessagew">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="BSF_ALLOWSFW"><code>const val BSF_ALLOWSFW: UInt = 0x80u</code></div>
+<div class="d" id="BSF_FLUSHDISK"><code>const val BSF_FLUSHDISK: UInt = 0x4u</code></div>
+<div class="d" id="BSF_FORCEIFHUNG"><code>const val BSF_FORCEIFHUNG: UInt = 0x20u</code></div>
+<div class="d" id="BSF_IGNORECURRENTTASK"><code>const val BSF_IGNORECURRENTTASK: UInt = 0x2u</code></div>
+<div class="d" id="BSF_NOHANG"><code>const val BSF_NOHANG: UInt = 0x8u</code></div>
+<div class="d" id="BSF_NOTIMEOUTIFNOTHUNG"><code>const val BSF_NOTIMEOUTIFNOTHUNG: UInt = 0x40u</code></div>
+<div class="d" id="BSF_POSTMESSAGE"><code>const val BSF_POSTMESSAGE: UInt = 0x10u</code></div>
+<div class="d" id="BSF_QUERY"><code>const val BSF_QUERY: UInt = 0x1u</code></div>
+<div class="d" id="BSF_SENDNOTIFYMESSAGE"><code>const val BSF_SENDNOTIFYMESSAGE: UInt = 0x100u</code></div>
+<div class="d" id="BSF_LUID"><code>const val BSF_LUID: UInt = 0x400u</code></div>
+<div class="d" id="BSF_RETURNHDESK"><code>const val BSF_RETURNHDESK: UInt = 0x200u</code></div>
+<div class="d" id="BSM_ALLCOMPONENTS"><code>const val BSM_ALLCOMPONENTS: UInt = 0x0u</code></div>
+<div class="d" id="BSM_ALLDESKTOPS"><code>const val BSM_ALLDESKTOPS: UInt = 0x10u</code></div>
+<div class="d" id="BSM_APPLICATIONS"><code>const val BSM_APPLICATIONS: UInt = 0x8u</code></div>
+<div class="d" id="DESKTOP_DELETE"><code>const val DESKTOP_DELETE: UInt = 0x10000u</code></div>
+<div class="d" id="DESKTOP_READ_CONTROL"><code>const val DESKTOP_READ_CONTROL: UInt = 0x20000u</code></div>
+<div class="d" id="DESKTOP_WRITE_DAC"><code>const val DESKTOP_WRITE_DAC: UInt = 0x40000u</code></div>
+<div class="d" id="DESKTOP_WRITE_OWNER"><code>const val DESKTOP_WRITE_OWNER: UInt = 0x80000u</code></div>
+<div class="d" id="DESKTOP_SYNCHRONIZE"><code>const val DESKTOP_SYNCHRONIZE: UInt = 0x100000u</code></div>
+<div class="d" id="DESKTOP_READOBJECTS"><code>const val DESKTOP_READOBJECTS: UInt = 0x1u</code></div>
+<div class="d" id="DESKTOP_CREATEWINDOW"><code>const val DESKTOP_CREATEWINDOW: UInt = 0x2u</code></div>
+<div class="d" id="DESKTOP_CREATEMENU"><code>const val DESKTOP_CREATEMENU: UInt = 0x4u</code></div>
+<div class="d" id="DESKTOP_HOOKCONTROL"><code>const val DESKTOP_HOOKCONTROL: UInt = 0x8u</code></div>
+<div class="d" id="DESKTOP_JOURNALRECORD"><code>const val DESKTOP_JOURNALRECORD: UInt = 0x10u</code></div>
+<div class="d" id="DESKTOP_JOURNALPLAYBACK"><code>const val DESKTOP_JOURNALPLAYBACK: UInt = 0x20u</code></div>
+<div class="d" id="DESKTOP_ENUMERATE"><code>const val DESKTOP_ENUMERATE: UInt = 0x40u</code></div>
+<div class="d" id="DESKTOP_WRITEOBJECTS"><code>const val DESKTOP_WRITEOBJECTS: UInt = 0x80u</code></div>
+<div class="d" id="DESKTOP_SWITCHDESKTOP"><code>const val DESKTOP_SWITCHDESKTOP: UInt = 0x100u</code></div>
+<div class="d" id="DF_ALLOWOTHERACCOUNTHOOK"><code>const val DF_ALLOWOTHERACCOUNTHOOK: UInt = 0x1u</code></div>
+<div class="d" id="UOI_FLAGS"><code>const val UOI_FLAGS: Int = 1</code></div>
+<div class="d" id="UOI_HEAPSIZE"><code>const val UOI_HEAPSIZE: Int = 5</code></div>
+<div class="d" id="UOI_IO"><code>const val UOI_IO: Int = 6</code></div>
+<div class="d" id="UOI_NAME"><code>const val UOI_NAME: Int = 2</code></div>
+<div class="d" id="UOI_TYPE"><code>const val UOI_TYPE: Int = 3</code></div>
+<div class="d" id="UOI_USER_SID"><code>const val UOI_USER_SID: Int = 4</code></div>
+</main>
+</body>
+</html>

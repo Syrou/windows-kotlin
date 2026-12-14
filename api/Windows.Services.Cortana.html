@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Services.Cortana</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Services.Cortana</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-services-cortana:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.services.cortana.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.services.cortana">Microsoft's documentation of Windows.Services.Cortana</a></p>
+<h2>Types</h2>
+<div class="d" id="CortanaActionableInsights"><code>class CortanaActionableInsights(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Cortana.CortanaActionableInsights">Microsoft</a><ul><li><code>val user: windows.system.User?</code></li><li><code>CortanaActionableInsights.IID: CValue&lt;GUID&gt;</code></li><li><code>CortanaActionableInsights.getDefault(): windows.services.cortana.CortanaActionableInsights?</code></li><li><code>CortanaActionableInsights.getForUser(user: windows.system.User?): windows.services.cortana.CortanaActionableInsights?</code></li></ul></div>
+<div class="d" id="CortanaActionableInsightsOptions"><code>class CortanaActionableInsightsOptions(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Cortana.CortanaActionableInsightsOptions">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var contentSourceWebLink: windows.foundation.Uri?</code></li><li><code>var surroundingText: String</code></li><li><code>CortanaActionableInsightsOptions.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="CortanaPermission"><code>object CortanaPermission</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Cortana.CortanaPermission">Microsoft</a><ul><li><code>const val BrowsingHistory: Int = 0</code></li><li><code>const val Calendar: Int = 1</code></li><li><code>const val CallHistory: Int = 2</code></li><li><code>const val Contacts: Int = 3</code></li><li><code>const val Email: Int = 4</code></li><li><code>const val InputPersonalization: Int = 5</code></li><li><code>const val Location: Int = 6</code></li><li><code>const val Messaging: Int = 7</code></li><li><code>const val Microphone: Int = 8</code></li><li><code>const val Personalization: Int = 9</code></li><li><code>const val PhoneCall: Int = 10</code></li></ul></div>
+<div class="d" id="CortanaPermissionsChangeResult"><code>object CortanaPermissionsChangeResult</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Cortana.CortanaPermissionsChangeResult">Microsoft</a><ul><li><code>const val Success: Int = 0</code></li><li><code>const val Unavailable: Int = 1</code></li><li><code>const val DisabledByPolicy: Int = 2</code></li></ul></div>
+<div class="d" id="IIterator_CortanaPermission"><code>class IIterator_CortanaPermission(ptr: COpaquePointer) : ComIterator&lt;Int&gt;(ptr)</code><ul><li><code>override val current: Int</code></li><li><code>override val hasCurrent: Boolean</code></li><li><code>override fun moveNext(): Boolean</code></li><li><code>IIterator_CortanaPermission.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterable_CortanaPermission"><code>class IIterable_CortanaPermission(ptr: COpaquePointer) : ComIterable&lt;Int&gt;(ptr)</code><ul><li><code>override fun first(): windows.services.cortana.IIterator_CortanaPermission?</code></li><li><code>IIterable_CortanaPermission.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="CortanaPermissionsManager"><code>class CortanaPermissionsManager(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Cortana.CortanaPermissionsManager">Microsoft</a><ul><li><code>fun isSupported(): Boolean</code></li><li><code>CortanaPermissionsManager.IID: CValue&lt;GUID&gt;</code></li><li><code>CortanaPermissionsManager.getDefault(): windows.services.cortana.CortanaPermissionsManager?</code></li></ul></div>
+<div class="d" id="CortanaSettings"><code>class CortanaSettings(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Cortana.CortanaSettings">Microsoft</a><ul><li><code>val hasUserConsentToVoiceActivation: Boolean</code></li><li><code>var isVoiceActivationEnabled: Boolean</code></li><li><code>CortanaSettings.IID: CValue&lt;GUID&gt;</code></li><li><code>CortanaSettings.isSupported(): Boolean</code></li><li><code>CortanaSettings.getDefault(): windows.services.cortana.CortanaSettings?</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_Boolean"><code>val IID_IAsyncOperation_Boolean: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterable_CortanaPermission"><code>val IID_IIterable_CortanaPermission: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterator_CortanaPermission"><code>val IID_IIterator_CortanaPermission: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_CortanaPermissionsChangeResult"><code>val IID_IAsyncOperation_CortanaPermissionsChangeResult: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

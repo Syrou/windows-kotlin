@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.TpmBaseServices</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.TpmBaseServices</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-tpmbaseservices:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.tpmbaseservices.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="TBS_COMMAND_LOCALITY"><code>typealias TBS_COMMAND_LOCALITY = UInt</code></div>
+<div class="d" id="TBS_COMMAND_PRIORITY"><code>typealias TBS_COMMAND_PRIORITY = UInt</code></div>
+<div class="d" id="TBS_CONTEXT_PARAMS"><code>class TBS_CONTEXT_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/ns-tbs-tbs_context_params">Microsoft</a><ul><li><code>var version: UInt</code></li></ul></div>
+<div class="d" id="TBS_CONTEXT_PARAMS2"><code>class TBS_CONTEXT_PARAMS2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/ns-tbs-tbs_context_params2">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var version: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="TPM_DEVICE_INFO"><code>class TPM_DEVICE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/ns-tbs-tpm_device_info">Microsoft</a><ul><li><code>var structVersion: UInt</code></li><li><code>var tpmVersion: UInt</code></li><li><code>var tpmInterfaceType: UInt</code></li><li><code>var tpmImpRevision: UInt</code></li></ul></div>
+<div class="d" id="TPM_WNF_PROVISIONING"><code>class TPM_WNF_PROVISIONING(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var status: UInt</code></li><li><code>val message: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="Tbsi_Context_Create"><code>fun Tbsi_Context_Create(pContextParams: CPointer&lt;*&gt;?, phContext: CPointer&lt;*&gt;?): UInt<br>fun Tbsi_Context_Create(pContextParams: CValuesRef&lt;*&gt;?, phContext: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsi_context_create">Microsoft</a></div>
+<div class="d" id="Tbsi_Tpm_Vendor_Maintenance_Mode"><code>fun Tbsi_Tpm_Vendor_Maintenance_Mode(pContextParams: CPointer&lt;*&gt;?, phContext: CPointer&lt;*&gt;?): UInt<br>fun Tbsi_Tpm_Vendor_Maintenance_Mode(pContextParams: CValuesRef&lt;*&gt;?, phContext: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="Tbsip_Context_Close"><code>fun Tbsip_Context_Close(hContext: CPointer&lt;*&gt;?): UInt<br>fun Tbsip_Context_Close(hContext: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsip_context_close">Microsoft</a></div>
+<div class="d" id="Tbsip_Submit_Command"><code>fun Tbsip_Submit_Command(hContext: CPointer&lt;*&gt;?, Locality: UInt, Priority: UInt, pabCommand: CPointer&lt;*&gt;?, cbCommand: UInt, pabResult: CPointer&lt;*&gt;?, pcbResult: CPointer&lt;*&gt;?): UInt<br>fun Tbsip_Submit_Command(hContext: CValuesRef&lt;*&gt;?, Locality: UInt, Priority: UInt, pabCommand: CValuesRef&lt;*&gt;?, cbCommand: UInt, pabResult: CValuesRef&lt;*&gt;?, pcbResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsip_submit_command">Microsoft</a></div>
+<div class="d" id="Tbsip_Cancel_Commands"><code>fun Tbsip_Cancel_Commands(hContext: CPointer&lt;*&gt;?): UInt<br>fun Tbsip_Cancel_Commands(hContext: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsip_cancel_commands">Microsoft</a></div>
+<div class="d" id="Tbsi_Physical_Presence_Command"><code>fun Tbsi_Physical_Presence_Command(hContext: CPointer&lt;*&gt;?, pabInput: CPointer&lt;*&gt;?, cbInput: UInt, pabOutput: CPointer&lt;*&gt;?, pcbOutput: CPointer&lt;*&gt;?): UInt<br>fun Tbsi_Physical_Presence_Command(hContext: CValuesRef&lt;*&gt;?, pabInput: CValuesRef&lt;*&gt;?, cbInput: UInt, pabOutput: CValuesRef&lt;*&gt;?, pcbOutput: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsi_physical_presence_command">Microsoft</a></div>
+<div class="d" id="Tbsi_Get_TCG_Log"><code>fun Tbsi_Get_TCG_Log(hContext: CPointer&lt;*&gt;?, pOutputBuf: CPointer&lt;*&gt;?, pOutputBufLen: CPointer&lt;*&gt;?): UInt<br>fun Tbsi_Get_TCG_Log(hContext: CValuesRef&lt;*&gt;?, pOutputBuf: CValuesRef&lt;*&gt;?, pOutputBufLen: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsi_get_tcg_log">Microsoft</a></div>
+<div class="d" id="Tbsi_GetDeviceInfo"><code>fun Tbsi_GetDeviceInfo(Size: UInt, Info: CPointer&lt;*&gt;?): UInt<br>fun Tbsi_GetDeviceInfo(Size: UInt, Info: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsi_getdeviceinfo">Microsoft</a></div>
+<div class="d" id="Tbsi_Get_OwnerAuth"><code>fun Tbsi_Get_OwnerAuth(hContext: CPointer&lt;*&gt;?, ownerauthType: UInt, pOutputBuf: CPointer&lt;*&gt;?, pOutputBufLen: CPointer&lt;*&gt;?): UInt<br>fun Tbsi_Get_OwnerAuth(hContext: CValuesRef&lt;*&gt;?, ownerauthType: UInt, pOutputBuf: CValuesRef&lt;*&gt;?, pOutputBufLen: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsi_get_ownerauth">Microsoft</a></div>
+<div class="d" id="Tbsi_Revoke_Attestation"><code>fun Tbsi_Revoke_Attestation(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsi_revoke_attestation">Microsoft</a></div>
+<div class="d" id="GetDeviceID"><code>fun GetDeviceID(pbWindowsAIK: CPointer&lt;*&gt;?, cbWindowsAIK: UInt, pcbResult: CPointer&lt;*&gt;?, pfProtectedByTPM: CPointer&lt;*&gt;?): Int<br>fun GetDeviceID(pbWindowsAIK: CValuesRef&lt;*&gt;?, cbWindowsAIK: UInt, pcbResult: CValuesRef&lt;*&gt;?, pfProtectedByTPM: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetDeviceIDString"><code>fun GetDeviceIDString(pszWindowsAIK: CPointer&lt;*&gt;?, cchWindowsAIK: UInt, pcchResult: CPointer&lt;*&gt;?, pfProtectedByTPM: CPointer&lt;*&gt;?): Int<br>fun GetDeviceIDString(pszWindowsAIK: CValuesRef&lt;*&gt;?, cchWindowsAIK: UInt, pcchResult: CValuesRef&lt;*&gt;?, pfProtectedByTPM: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="Tbsi_Create_Windows_Key"><code>fun Tbsi_Create_Windows_Key(keyHandle: UInt): UInt</code></div>
+<div class="d" id="Tbsi_Get_TCG_Log_Ex"><code>fun Tbsi_Get_TCG_Log_Ex(logType: UInt, pbOutput: CPointer&lt;*&gt;?, pcbOutput: CPointer&lt;*&gt;?): UInt<br>fun Tbsi_Get_TCG_Log_Ex(logType: UInt, pbOutput: CValuesRef&lt;*&gt;?, pcbOutput: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tbs/nf-tbs-tbsi_get_tcg_log_ex">Microsoft</a></div>
+<div class="d" id="Tbsi_Is_Tpm_Present"><code>fun Tbsi_Is_Tpm_Present(): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="TBS_CONTEXT_VERSION_ONE"><code>const val TBS_CONTEXT_VERSION_ONE: UInt = 0x1u</code></div>
+<div class="d" id="TBS_SUCCESS"><code>const val TBS_SUCCESS: UInt = 0x0u</code></div>
+<div class="d" id="TBS_OWNERAUTH_TYPE_FULL"><code>const val TBS_OWNERAUTH_TYPE_FULL: UInt = 0x1u</code></div>
+<div class="d" id="TBS_OWNERAUTH_TYPE_ADMIN"><code>const val TBS_OWNERAUTH_TYPE_ADMIN: UInt = 0x2u</code></div>
+<div class="d" id="TBS_OWNERAUTH_TYPE_USER"><code>const val TBS_OWNERAUTH_TYPE_USER: UInt = 0x3u</code></div>
+<div class="d" id="TBS_OWNERAUTH_TYPE_ENDORSEMENT"><code>const val TBS_OWNERAUTH_TYPE_ENDORSEMENT: UInt = 0x4u</code></div>
+<div class="d" id="TBS_OWNERAUTH_TYPE_ENDORSEMENT_20"><code>const val TBS_OWNERAUTH_TYPE_ENDORSEMENT_20: UInt = 0xcu</code></div>
+<div class="d" id="TBS_OWNERAUTH_TYPE_STORAGE_20"><code>const val TBS_OWNERAUTH_TYPE_STORAGE_20: UInt = 0xdu</code></div>
+<div class="d" id="TBS_CONTEXT_VERSION_TWO"><code>const val TBS_CONTEXT_VERSION_TWO: UInt = 0x2u</code></div>
+<div class="d" id="TPM_WNF_INFO_CLEAR_SUCCESSFUL"><code>const val TPM_WNF_INFO_CLEAR_SUCCESSFUL: UInt = 0x1u</code></div>
+<div class="d" id="TPM_WNF_INFO_OWNERSHIP_SUCCESSFUL"><code>const val TPM_WNF_INFO_OWNERSHIP_SUCCESSFUL: UInt = 0x2u</code></div>
+<div class="d" id="TPM_WNF_INFO_NO_REBOOT_REQUIRED"><code>const val TPM_WNF_INFO_NO_REBOOT_REQUIRED: UInt = 0x1u</code></div>
+<div class="d" id="TPM_VERSION_UNKNOWN"><code>const val TPM_VERSION_UNKNOWN: UInt = 0x0u</code></div>
+<div class="d" id="TPM_VERSION_12"><code>const val TPM_VERSION_12: UInt = 0x1u</code></div>
+<div class="d" id="TPM_VERSION_20"><code>const val TPM_VERSION_20: UInt = 0x2u</code></div>
+<div class="d" id="TPM_IFTYPE_UNKNOWN"><code>const val TPM_IFTYPE_UNKNOWN: UInt = 0x0u</code></div>
+<div class="d" id="TPM_IFTYPE_1"><code>const val TPM_IFTYPE_1: UInt = 0x1u</code></div>
+<div class="d" id="TPM_IFTYPE_TRUSTZONE"><code>const val TPM_IFTYPE_TRUSTZONE: UInt = 0x2u</code></div>
+<div class="d" id="TPM_IFTYPE_HW"><code>const val TPM_IFTYPE_HW: UInt = 0x3u</code></div>
+<div class="d" id="TPM_IFTYPE_EMULATOR"><code>const val TPM_IFTYPE_EMULATOR: UInt = 0x4u</code></div>
+<div class="d" id="TPM_IFTYPE_SPB"><code>const val TPM_IFTYPE_SPB: UInt = 0x5u</code></div>
+<div class="d" id="TBS_TCGLOG_SRTM_CURRENT"><code>const val TBS_TCGLOG_SRTM_CURRENT: UInt = 0x0u</code></div>
+<div class="d" id="TBS_TCGLOG_DRTM_CURRENT"><code>const val TBS_TCGLOG_DRTM_CURRENT: UInt = 0x1u</code></div>
+<div class="d" id="TBS_TCGLOG_SRTM_BOOT"><code>const val TBS_TCGLOG_SRTM_BOOT: UInt = 0x2u</code></div>
+<div class="d" id="TBS_TCGLOG_SRTM_RESUME"><code>const val TBS_TCGLOG_SRTM_RESUME: UInt = 0x3u</code></div>
+<div class="d" id="TBS_TCGLOG_DRTM_BOOT"><code>const val TBS_TCGLOG_DRTM_BOOT: UInt = 0x4u</code></div>
+<div class="d" id="TBS_TCGLOG_DRTM_RESUME"><code>const val TBS_TCGLOG_DRTM_RESUME: UInt = 0x5u</code></div>
+<div class="d" id="TBS_COMMAND_LOCALITY_ZERO"><code>const val TBS_COMMAND_LOCALITY_ZERO: UInt = 0x0u</code></div>
+<div class="d" id="TBS_COMMAND_LOCALITY_ONE"><code>const val TBS_COMMAND_LOCALITY_ONE: UInt = 0x1u</code></div>
+<div class="d" id="TBS_COMMAND_LOCALITY_TWO"><code>const val TBS_COMMAND_LOCALITY_TWO: UInt = 0x2u</code></div>
+<div class="d" id="TBS_COMMAND_LOCALITY_THREE"><code>const val TBS_COMMAND_LOCALITY_THREE: UInt = 0x3u</code></div>
+<div class="d" id="TBS_COMMAND_LOCALITY_FOUR"><code>const val TBS_COMMAND_LOCALITY_FOUR: UInt = 0x4u</code></div>
+<div class="d" id="TBS_COMMAND_PRIORITY_LOW"><code>const val TBS_COMMAND_PRIORITY_LOW: UInt = 0x64u</code></div>
+<div class="d" id="TBS_COMMAND_PRIORITY_NORMAL"><code>const val TBS_COMMAND_PRIORITY_NORMAL: UInt = 0xc8u</code></div>
+<div class="d" id="TBS_COMMAND_PRIORITY_SYSTEM"><code>const val TBS_COMMAND_PRIORITY_SYSTEM: UInt = 0x190u</code></div>
+<div class="d" id="TBS_COMMAND_PRIORITY_HIGH"><code>const val TBS_COMMAND_PRIORITY_HIGH: UInt = 0x12cu</code></div>
+<div class="d" id="TBS_COMMAND_PRIORITY_MAX"><code>const val TBS_COMMAND_PRIORITY_MAX: UInt = 0x80000000u</code></div>
+</main>
+</body>
+</html>

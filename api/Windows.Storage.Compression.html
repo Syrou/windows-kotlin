@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Storage.Compression</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Storage.Compression</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-storage-compression:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.storage.compression.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.storage.compression">Microsoft's documentation of Windows.Storage.Compression</a></p>
+<h2>Types</h2>
+<div class="d" id="CompressAlgorithm"><code>object CompressAlgorithm</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Storage.Compression.CompressAlgorithm">Microsoft</a><ul><li><code>const val InvalidAlgorithm: Int = 0</code></li><li><code>const val NullAlgorithm: Int = 1</code></li><li><code>const val Mszip: Int = 2</code></li><li><code>const val Xpress: Int = 3</code></li><li><code>const val XpressHuff: Int = 4</code></li><li><code>const val Lzms: Int = 5</code></li></ul></div>
+<div class="d" id="Compressor"><code>class Compressor(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Storage.Compression.Compressor">Microsoft</a><ul><li><code>constructor(underlyingStream: Inspectable?)</code></li><li><code>constructor(underlyingStream: Inspectable?, algorithm: Int, blockSize: UInt)</code></li><li><code>fun detachStream(): windows.storage.streams.IOutputStream?</code></li><li><code>fun close(): Unit</code></li><li><code>Compressor.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="Decompressor"><code>class Decompressor(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Storage.Compression.Decompressor">Microsoft</a><ul><li><code>constructor(underlyingStream: Inspectable?)</code></li><li><code>fun detachStream(): windows.storage.streams.IInputStream?</code></li><li><code>fun close(): Unit</code></li><li><code>Decompressor.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_Boolean"><code>val IID_IAsyncOperation_Boolean: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperationWithProgress_UInt32_UInt32"><code>val IID_IAsyncOperationWithProgress_UInt32_UInt32: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperationWithProgress_IBuffer_UInt32"><code>val IID_IAsyncOperationWithProgress_IBuffer_UInt32: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

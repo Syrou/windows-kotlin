@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Xaml.Printing</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Xaml.Printing</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-xaml-printing:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.xaml.printing.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.xaml.printing">Microsoft's documentation of Windows.UI.Xaml.Printing</a></p>
+<h2>Types</h2>
+<div class="d" id="AddPagesEventArgs"><code>class AddPagesEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Printing.AddPagesEventArgs">Microsoft</a><ul><li><code>constructor()</code></li><li><code>val printTaskOptions: windows.graphics.printing.PrintTaskOptions?</code></li><li><code>AddPagesEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="GetPreviewPageEventArgs"><code>class GetPreviewPageEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Printing.GetPreviewPageEventArgs">Microsoft</a><ul><li><code>constructor()</code></li><li><code>val pageNumber: Int</code></li><li><code>GetPreviewPageEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PaginateEventArgs"><code>class PaginateEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Printing.PaginateEventArgs">Microsoft</a><ul><li><code>constructor()</code></li><li><code>val printTaskOptions: windows.graphics.printing.PrintTaskOptions?</code></li><li><code>val currentPreviewPageNumber: Int</code></li><li><code>PaginateEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PreviewPageCountType"><code>object PreviewPageCountType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Printing.PreviewPageCountType">Microsoft</a><ul><li><code>const val Final: Int = 0</code></li><li><code>const val Intermediate: Int = 1</code></li></ul></div>
+<div class="d" id="PrintDocument"><code>class PrintDocument(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Printing.PrintDocument">Microsoft</a><ul><li><code>val documentSource: windows.graphics.printing.IPrintDocumentSource?</code></li><li><code>fun onPaginate(handler: (Inspectable?, windows.ui.xaml.printing.PaginateEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onGetPreviewPage(handler: (Inspectable?, windows.ui.xaml.printing.GetPreviewPageEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onAddPages(handler: (Inspectable?, windows.ui.xaml.printing.AddPagesEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun addPage(pageVisual: windows.ui.xaml.UIElement?): Unit</code></li><li><code>fun addPagesComplete(): Unit</code></li><li><code>fun setPreviewPageCount(count: Int, type: Int): Unit</code></li><li><code>fun setPreviewPage(pageNumber: Int, pageVisual: windows.ui.xaml.UIElement?): Unit</code></li><li><code>fun invalidatePreview(): Unit</code></li><li><code>PrintDocument.IID: CValue&lt;GUID&gt;</code></li><li><code>PrintDocument.documentSourceProperty: windows.ui.xaml.DependencyProperty?</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Radios</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Radios</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-radios:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.radios.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.radios">Microsoft's documentation of Windows.Devices.Radios</a></p>
+<h2>Types</h2>
+<div class="d" id="IVectorView_Radio"><code>class IVectorView_Radio(ptr: COpaquePointer) : ComVector&lt;windows.devices.radios.Radio?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.radios.Radio?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_Radio.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="Radio"><code>class Radio(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Radios.Radio">Microsoft</a><ul><li><code>fun onStateChanged(handler: (windows.devices.radios.Radio?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>val state: Int</code></li><li><code>val name: String</code></li><li><code>val kind: Int</code></li><li><code>Radio.IID: CValue&lt;GUID&gt;</code></li><li><code>Radio.getDeviceSelector(): String</code></li></ul></div>
+<div class="d" id="RadioAccessStatus"><code>object RadioAccessStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Radios.RadioAccessStatus">Microsoft</a><ul><li><code>const val Unspecified: Int = 0</code></li><li><code>const val Allowed: Int = 1</code></li><li><code>const val DeniedByUser: Int = 2</code></li><li><code>const val DeniedBySystem: Int = 3</code></li></ul></div>
+<div class="d" id="RadioKind"><code>object RadioKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Radios.RadioKind">Microsoft</a><ul><li><code>const val Other: Int = 0</code></li><li><code>const val WiFi: Int = 1</code></li><li><code>const val MobileBroadband: Int = 2</code></li><li><code>const val Bluetooth: Int = 3</code></li><li><code>const val FM: Int = 4</code></li></ul></div>
+<div class="d" id="RadioState"><code>object RadioState</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Radios.RadioState">Microsoft</a><ul><li><code>const val Unknown: Int = 0</code></li><li><code>const val On: Int = 1</code></li><li><code>const val Off: Int = 2</code></li><li><code>const val Disabled: Int = 3</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_RadioAccessStatus"><code>val IID_IAsyncOperation_RadioAccessStatus: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_IVectorView_Radio"><code>val IID_IAsyncOperation_IVectorView_Radio: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_Radio"><code>val IID_IAsyncOperation_Radio: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

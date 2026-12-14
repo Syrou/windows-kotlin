@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Composition.Core</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Composition.Core</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-composition-core:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.composition.core.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.composition.core">Microsoft's documentation of Windows.UI.Composition.Core</a></p>
+<h2>Types</h2>
+<div class="d" id="CompositorController"><code>class CompositorController(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Composition.Core.CompositorController">Microsoft</a><ul><li><code>constructor()</code></li><li><code>val compositor: windows.ui.composition.Compositor?</code></li><li><code>fun commit(): Unit</code></li><li><code>fun onCommitNeeded(handler: (windows.ui.composition.core.CompositorController?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>fun close(): Unit</code></li><li><code>CompositorController.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+</main>
+</body>
+</html>

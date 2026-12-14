@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Perception.People</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Perception.People</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-perception-people:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.perception.people.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.perception.people">Microsoft's documentation of Windows.Perception.People</a></p>
+<h2>Types</h2>
+<div class="d" id="IReference_SpatialRay"><code>class IReference_SpatialRay(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: windows.perception.spatial.SpatialRay</code></li><li><code>IReference_SpatialRay.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="EyesPose"><code>class EyesPose(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.People.EyesPose">Microsoft</a><ul><li><code>val isCalibrationValid: Boolean</code></li><li><code>val gaze: windows.perception.people.IReference_SpatialRay?</code></li><li><code>val updateTimestamp: windows.perception.PerceptionTimestamp?</code></li><li><code>EyesPose.IID: CValue&lt;GUID&gt;</code></li><li><code>EyesPose.isSupported(): Boolean</code></li></ul></div>
+<div class="d" id="HandJointKind"><code>object HandJointKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.People.HandJointKind">Microsoft</a><ul><li><code>const val Palm: Int = 0</code></li><li><code>const val Wrist: Int = 1</code></li><li><code>const val ThumbMetacarpal: Int = 2</code></li><li><code>const val ThumbProximal: Int = 3</code></li><li><code>const val ThumbDistal: Int = 4</code></li><li><code>const val ThumbTip: Int = 5</code></li><li><code>const val IndexMetacarpal: Int = 6</code></li><li><code>const val IndexProximal: Int = 7</code></li><li><code>const val IndexIntermediate: Int = 8</code></li><li><code>const val IndexDistal: Int = 9</code></li><li><code>const val IndexTip: Int = 10</code></li><li><code>const val MiddleMetacarpal: Int = 11</code></li><li><code>const val MiddleProximal: Int = 12</code></li><li><code>const val MiddleIntermediate: Int = 13</code></li><li><code>const val MiddleDistal: Int = 14</code></li><li><code>const val MiddleTip: Int = 15</code></li><li><code>const val RingMetacarpal: Int = 16</code></li><li><code>const val RingProximal: Int = 17</code></li><li><code>const val RingIntermediate: Int = 18</code></li><li><code>const val RingDistal: Int = 19</code></li><li><code>const val RingTip: Int = 20</code></li><li><code>const val LittleMetacarpal: Int = 21</code></li><li><code>const val LittleProximal: Int = 22</code></li><li><code>const val LittleIntermediate: Int = 23</code></li><li><code>const val LittleDistal: Int = 24</code></li><li><code>const val LittleTip: Int = 25</code></li></ul></div>
+<div class="d" id="HandMeshObserver"><code>class HandMeshObserver(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.People.HandMeshObserver">Microsoft</a><ul><li><code>val source: windows.ui.input.spatial.SpatialInteractionSource?</code></li><li><code>val triangleIndexCount: UInt</code></li><li><code>val vertexCount: UInt</code></li><li><code>fun getVertexStateForPose(handPose: windows.perception.people.HandPose?): windows.perception.people.HandMeshVertexState?</code></li><li><code>val neutralPose: windows.perception.people.HandPose?</code></li><li><code>val neutralPoseVersion: Int</code></li><li><code>val modelId: Int</code></li><li><code>HandMeshObserver.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="HandMeshVertex"><code>data class HandMeshVertex(val position: windows.foundation.numerics.Vector3, val normal: windows.foundation.numerics.Vector3)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.People.HandMeshVertex">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>HandMeshVertex.read(memory: COpaquePointer): HandMeshVertex</code></li></ul></div>
+<div class="d" id="HandMeshVertexState"><code>class HandMeshVertexState(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.People.HandMeshVertexState">Microsoft</a><ul><li><code>val coordinateSystem: windows.perception.spatial.SpatialCoordinateSystem?</code></li><li><code>val updateTimestamp: windows.perception.PerceptionTimestamp?</code></li><li><code>HandMeshVertexState.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="JointPose"><code>data class JointPose(val orientation: windows.foundation.numerics.Quaternion, val position: windows.foundation.numerics.Vector3, val radius: Float, val accuracy: Int)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.People.JointPose">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>JointPose.read(memory: COpaquePointer): JointPose</code></li></ul></div>
+<div class="d" id="HandPose"><code>class HandPose(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.People.HandPose">Microsoft</a><ul><li><code>fun getRelativeJoint(joint: Int, referenceJoint: Int): windows.perception.people.JointPose</code></li><li><code>HandPose.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="HeadPose"><code>class HeadPose(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.People.HeadPose">Microsoft</a><ul><li><code>val position: windows.foundation.numerics.Vector3</code></li><li><code>val forwardDirection: windows.foundation.numerics.Vector3</code></li><li><code>val upDirection: windows.foundation.numerics.Vector3</code></li><li><code>HeadPose.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="JointPoseAccuracy"><code>object JointPoseAccuracy</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.People.JointPoseAccuracy">Microsoft</a><ul><li><code>const val High: Int = 0</code></li><li><code>const val Approximate: Int = 1</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IReference_SpatialRay"><code>val IID_IReference_SpatialRay: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_GazeInputAccessStatus"><code>val IID_IAsyncOperation_GazeInputAccessStatus: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

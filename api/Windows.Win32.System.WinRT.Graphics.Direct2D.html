@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.Graphics.Direct2D</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.Graphics.Direct2D</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-graphics-direct2d:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.graphics.direct2d.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING"><code>typealias GRAPHICS_EFFECT_PROPERTY_MAPPING = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.graphics.effects.interop/ne-windows-graphics-effects-interop-graphics_effect_property_mapping">Microsoft</a></div>
+<div class="d" id="IGeometrySource2DInterop"><code>open class IGeometrySource2DInterop(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetGeometry(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetGeometry(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun TryGetGeometryUsingFactory(factory: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun TryGetGeometryUsingFactory(factory: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IGeometrySource2DInterop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGeometrySource2DInteropImpl"><code>interface IGeometrySource2DInteropImpl</code><ul><li><code>fun GetGeometry(value0: COpaquePointer?): Int</code></li><li><code>fun TryGetGeometryUsingFactory(factory: COpaquePointer?, value0: COpaquePointer?): Int</code></li><li><code>IGeometrySource2DInteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IGeometrySource2DInteropImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IGraphicsEffectD2D1Interop"><code>open class IGraphicsEffectD2D1Interop(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.graphics.effects.interop/nn-windows-graphics-effects-interop-igraphicseffectd2d1interop">Microsoft</a><ul><li><code>fun GetEffectId(id: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetEffectId(id: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetNamedPropertyMapping(name: CPointer&lt;*&gt;?, index: CPointer&lt;*&gt;?, mapping: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetNamedPropertyMapping(name: CValuesRef&lt;*&gt;?, index: CValuesRef&lt;*&gt;?, mapping: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetPropertyCount(count: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetPropertyCount(count: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetProperty(index: UInt, value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetProperty(index: UInt, value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSource(index: UInt, source: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSource(index: UInt, source: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSourceCount(count: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSourceCount(count: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IGraphicsEffectD2D1Interop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGraphicsEffectD2D1InteropImpl"><code>interface IGraphicsEffectD2D1InteropImpl</code><ul><li><code>fun GetEffectId(id: COpaquePointer?): Int</code></li><li><code>fun GetNamedPropertyMapping(name: COpaquePointer?, index: COpaquePointer?, mapping: COpaquePointer?): Int</code></li><li><code>fun GetPropertyCount(count: COpaquePointer?): Int</code></li><li><code>fun GetProperty(index: UInt, value0: COpaquePointer?): Int</code></li><li><code>fun GetSource(index: UInt, source: COpaquePointer?): Int</code></li><li><code>fun GetSourceCount(count: COpaquePointer?): Int</code></li><li><code>IGraphicsEffectD2D1InteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IGraphicsEffectD2D1InteropImpl.face: ComFace</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_UNKNOWN"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_UNKNOWN: Int = 0</code></div>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_DIRECT"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_DIRECT: Int = 1</code></div>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_VECTORX"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_VECTORX: Int = 2</code></div>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_VECTORY"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_VECTORY: Int = 3</code></div>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_VECTORZ"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_VECTORZ: Int = 4</code></div>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_VECTORW"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_VECTORW: Int = 5</code></div>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_RECT_TO_VECTOR4"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_RECT_TO_VECTOR4: Int = 6</code></div>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_RADIANS_TO_DEGREES"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_RADIANS_TO_DEGREES: Int = 7</code></div>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_COLORMATRIX_ALPHA_MODE"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_COLORMATRIX_ALPHA_MODE: Int = 8</code></div>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_COLOR_TO_VECTOR3"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_COLOR_TO_VECTOR3: Int = 9</code></div>
+<div class="d" id="GRAPHICS_EFFECT_PROPERTY_MAPPING_COLOR_TO_VECTOR4"><code>const val GRAPHICS_EFFECT_PROPERTY_MAPPING_COLOR_TO_VECTOR4: Int = 10</code></div>
+</main>
+</body>
+</html>

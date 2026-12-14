@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.System.Diagnostics.DevicePortal</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.System.Diagnostics.DevicePortal</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-system-diagnostics-deviceportal:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.system.diagnostics.deviceportal.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.system.diagnostics.deviceportal">Microsoft's documentation of Windows.System.Diagnostics.DevicePortal</a></p>
+<h2>Types</h2>
+<div class="d" id="DevicePortalConnection"><code>class DevicePortalConnection(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.DevicePortal.DevicePortalConnection">Microsoft</a><ul><li><code>fun onClosed(handler: (windows.system.diagnostics.deviceportal.DevicePortalConnection?, windows.system.diagnostics.deviceportal.DevicePortalConnectionClosedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onRequestReceived(handler: (windows.system.diagnostics.deviceportal.DevicePortalConnection?, windows.system.diagnostics.deviceportal.DevicePortalConnectionRequestReceivedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun getServerMessageWebSocketForRequest(request: windows.web.http.HttpRequestMessage?): windows.networking.sockets.ServerMessageWebSocket?</code></li><li><code>fun getServerMessageWebSocketForRequest(request: windows.web.http.HttpRequestMessage?, messageType: Int, protocol: String): windows.networking.sockets.ServerMessageWebSocket?</code></li><li><code>fun getServerMessageWebSocketForRequest(request: windows.web.http.HttpRequestMessage?, messageType: Int, protocol: String, outboundBufferSizeInBytes: UInt, maxMessageSize: UInt, receiveMode: Int): windows.networking.sockets.ServerMessageWebSocket?</code></li><li><code>fun getServerStreamWebSocketForRequest(request: windows.web.http.HttpRequestMessage?): windows.networking.sockets.ServerStreamWebSocket?</code></li><li><code>fun getServerStreamWebSocketForRequest(request: windows.web.http.HttpRequestMessage?, protocol: String, outboundBufferSizeInBytes: UInt, noDelay: Boolean): windows.networking.sockets.ServerStreamWebSocket?</code></li><li><code>DevicePortalConnection.IID: CValue&lt;GUID&gt;</code></li><li><code>DevicePortalConnection.getForAppServiceConnection(appServiceConnection: windows.applicationmodel.appservice.AppServiceConnection?): windows.system.diagnostics.deviceportal.DevicePortalConnection?</code></li></ul></div>
+<div class="d" id="DevicePortalConnectionClosedEventArgs"><code>class DevicePortalConnectionClosedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.DevicePortal.DevicePortalConnectionClosedEventArgs">Microsoft</a><ul><li><code>val reason: Int</code></li><li><code>DevicePortalConnectionClosedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DevicePortalConnectionClosedReason"><code>object DevicePortalConnectionClosedReason</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.DevicePortal.DevicePortalConnectionClosedReason">Microsoft</a><ul><li><code>const val Unknown: Int = 0</code></li><li><code>const val ResourceLimitsExceeded: Int = 1</code></li><li><code>const val ProtocolError: Int = 2</code></li><li><code>const val NotAuthorized: Int = 3</code></li><li><code>const val UserNotPresent: Int = 4</code></li><li><code>const val ServiceTerminated: Int = 5</code></li></ul></div>
+<div class="d" id="IVectorView_String"><code>class IVectorView_String(ptr: COpaquePointer) : ComVector&lt;String&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): String</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DevicePortalConnectionRequestReceivedEventArgs"><code>class DevicePortalConnectionRequestReceivedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.DevicePortal.DevicePortalConnectionRequestReceivedEventArgs">Microsoft</a><ul><li><code>val requestMessage: windows.web.http.HttpRequestMessage?</code></li><li><code>val responseMessage: windows.web.http.HttpResponseMessage?</code></li><li><code>val isWebSocketUpgradeRequest: Boolean</code></li><li><code>val webSocketProtocolsRequested: windows.system.diagnostics.deviceportal.IVectorView_String?</code></li><li><code>fun getDeferral(): windows.foundation.Deferral?</code></li><li><code>DevicePortalConnectionRequestReceivedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_String"><code>val IID_IVectorView_String: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

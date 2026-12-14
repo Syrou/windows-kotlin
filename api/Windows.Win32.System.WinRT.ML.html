@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.ML</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.ML</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-ml:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.ml.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="ILearningModelDeviceFactoryNative"><code>open class ILearningModelDeviceFactoryNative(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun CreateFromD3D12CommandQueue(value0: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateFromD3D12CommandQueue(value0: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ILearningModelDeviceFactoryNative.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ILearningModelDeviceFactoryNativeImpl"><code>interface ILearningModelDeviceFactoryNativeImpl</code><ul><li><code>fun CreateFromD3D12CommandQueue(value0: COpaquePointer?, result: COpaquePointer?): Int</code></li><li><code>ILearningModelDeviceFactoryNativeImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ILearningModelDeviceFactoryNativeImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ILearningModelOperatorProviderNative"><code>open class ILearningModelOperatorProviderNative(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetRegistry(ppOperatorRegistry: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetRegistry(ppOperatorRegistry: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ILearningModelOperatorProviderNative.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ILearningModelOperatorProviderNativeImpl"><code>interface ILearningModelOperatorProviderNativeImpl</code><ul><li><code>fun GetRegistry(ppOperatorRegistry: COpaquePointer?): Int</code></li><li><code>ILearningModelOperatorProviderNativeImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ILearningModelOperatorProviderNativeImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ILearningModelSessionOptionsNative"><code>open class ILearningModelSessionOptionsNative(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun SetIntraOpNumThreadsOverride(intraOpNumThreads: UInt): Int</code></li><li><code>ILearningModelSessionOptionsNative.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ILearningModelSessionOptionsNativeImpl"><code>interface ILearningModelSessionOptionsNativeImpl</code><ul><li><code>fun SetIntraOpNumThreadsOverride(intraOpNumThreads: UInt): Int</code></li><li><code>ILearningModelSessionOptionsNativeImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ILearningModelSessionOptionsNativeImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ILearningModelSessionOptionsNative1"><code>open class ILearningModelSessionOptionsNative1(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun SetIntraOpThreadSpinning(allowSpinning: UByte): Int</code></li><li><code>ILearningModelSessionOptionsNative1.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ILearningModelSessionOptionsNative1Impl"><code>interface ILearningModelSessionOptionsNative1Impl</code><ul><li><code>fun SetIntraOpThreadSpinning(allowSpinning: UByte): Int</code></li><li><code>ILearningModelSessionOptionsNative1Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>ILearningModelSessionOptionsNative1Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="ITensorNative"><code>open class ITensorNative(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetBuffer(value0: CPointer&lt;*&gt;?, capacity: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetBuffer(value0: CValuesRef&lt;*&gt;?, capacity: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetD3D12Resource(result: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetD3D12Resource(result: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ITensorNative.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ITensorNativeImpl"><code>interface ITensorNativeImpl</code><ul><li><code>fun GetBuffer(value0: COpaquePointer?, capacity: COpaquePointer?): Int</code></li><li><code>fun GetD3D12Resource(result: COpaquePointer?): Int</code></li><li><code>ITensorNativeImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ITensorNativeImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ITensorStaticsNative"><code>open class ITensorStaticsNative(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun CreateFromD3D12Resource(value0: CPointer&lt;*&gt;?, shape: CPointer&lt;*&gt;?, shapeCount: Int, result: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateFromD3D12Resource(value0: CValuesRef&lt;*&gt;?, shape: CValuesRef&lt;*&gt;?, shapeCount: Int, result: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ITensorStaticsNative.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ITensorStaticsNativeImpl"><code>interface ITensorStaticsNativeImpl</code><ul><li><code>fun CreateFromD3D12Resource(value0: COpaquePointer?, shape: COpaquePointer?, shapeCount: Int, result: COpaquePointer?): Int</code></li><li><code>ITensorStaticsNativeImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ITensorStaticsNativeImpl.face: ComFace</code></li></ul></div>
+</main>
+</body>
+</html>

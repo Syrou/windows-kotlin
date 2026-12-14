@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.System.Threading.Core</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.System.Threading.Core</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-system-threading-core:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.system.threading.core.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.system.threading.core">Microsoft's documentation of Windows.System.Threading.Core</a></p>
+<h2>Types</h2>
+<div class="d" id="PreallocatedWorkItem"><code>class PreallocatedWorkItem(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Threading.Core.PreallocatedWorkItem">Microsoft</a><ul><li><code>constructor(handler0: (windows.foundation.IAsyncAction?) -&gt; Unit)</code></li><li><code>constructor(handler0: (windows.foundation.IAsyncAction?) -&gt; Unit, priority: Int)</code></li><li><code>constructor(handler0: (windows.foundation.IAsyncAction?) -&gt; Unit, priority: Int, options: UInt)</code></li><li><code>PreallocatedWorkItem.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SignalNotifier"><code>class SignalNotifier(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Threading.Core.SignalNotifier">Microsoft</a><ul><li><code>fun enable(): Unit</code></li><li><code>fun terminate(): Unit</code></li><li><code>SignalNotifier.IID: CValue&lt;GUID&gt;</code></li><li><code>SignalNotifier.attachToEvent(name: String, handler0: (windows.system.threading.core.SignalNotifier?, Boolean) -&gt; Unit): windows.system.threading.core.SignalNotifier?</code></li><li><code>SignalNotifier.attachToEvent(name: String, handler0: (windows.system.threading.core.SignalNotifier?, Boolean) -&gt; Unit, timeout: windows.foundation.TimeSpan): windows.system.threading.core.SignalNotifier?</code></li><li><code>SignalNotifier.attachToSemaphore(name: String, handler0: (windows.system.threading.core.SignalNotifier?, Boolean) -&gt; Unit): windows.system.threading.core.SignalNotifier?</code></li><li><code>SignalNotifier.attachToSemaphore(name: String, handler0: (windows.system.threading.core.SignalNotifier?, Boolean) -&gt; Unit, timeout: windows.foundation.TimeSpan): windows.system.threading.core.SignalNotifier?</code></li></ul></div>
+</main>
+</body>
+</html>

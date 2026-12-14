@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.IO</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.IO</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-io:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-foundation:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-storage-filesystem:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-system-ioctl:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.io.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.foundation.CloseHandle
+import windows.win32.foundation.GetLastError
+import windows.win32.foundation.INVALID_HANDLE_VALUE
+import windows.win32.storage.filesystem.CreateFileW
+import windows.win32.storage.filesystem.FILE_SHARE_READ
+import windows.win32.storage.filesystem.FILE_SHARE_WRITE
+import windows.win32.storage.filesystem.OPEN_EXISTING
+import windows.win32.system.io.DeviceIoControl
+import windows.win32.system.ioctl.DEVICE_SEEK_PENALTY_DESCRIPTOR
+import windows.win32.system.ioctl.IOCTL_STORAGE_QUERY_PROPERTY
+import windows.win32.system.ioctl.PropertyStandardQuery
+import windows.win32.system.ioctl.STORAGE_PROPERTY_QUERY
+import windows.win32.system.ioctl.StorageDeviceSeekPenaltyProperty
+
+fun main() = memScoped {
+    val drive = CreateFileW(&quot;&quot;&quot;\\.\C:&quot;&quot;&quot;.wcstr, 0u, FILE_SHARE_READ or FILE_SHARE_WRITE, null, OPEN_EXISTING, 0u, null)
+    if (drive == INVALID_HANDLE_VALUE) {
+        println(&quot;cannot open drive C:, error ${GetLastError()}&quot;)
+        return@memScoped
+    }
+    val query = alloc&lt;STORAGE_PROPERTY_QUERY&gt;()
+    query.PropertyId = StorageDeviceSeekPenaltyProperty
+    query.QueryType = PropertyStandardQuery
+    val answer = alloc&lt;DEVICE_SEEK_PENALTY_DESCRIPTOR&gt;()
+    val size = alloc&lt;UIntVar&gt;()
+    val asked = DeviceIoControl(
+        drive, IOCTL_STORAGE_QUERY_PROPERTY,
+        query.ptr, sizeOf&lt;STORAGE_PROPERTY_QUERY&gt;().toUInt(),
+        answer.ptr, sizeOf&lt;DEVICE_SEEK_PENALTY_DESCRIPTOR&gt;().toUInt(),
+        size.ptr, null,
+    )
+    val error = GetLastError()
+    CloseHandle(drive)
+    when {
+        asked == 0 -&gt; println(&quot;drive C: did not answer, error $error&quot;)
+        answer.IncursSeekPenalty.toInt() == 0 -&gt; println(&quot;drive C: is a solid-state drive&quot;)
+        else -&gt; println(&quot;drive C: is a spinning disk&quot;)
+    }
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="IO_STATUS_BLOCK"><code>class IO_STATUS_BLOCK(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var Information: ULong</code></li></ul></div>
+<div class="d" id="OVERLAPPED"><code>class OVERLAPPED(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Internal: ULong</code></li><li><code>var InternalHigh: ULong</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var hEvent: COpaquePointer?</code></li></ul></div>
+<div class="d" id="OVERLAPPED_ENTRY"><code>class OVERLAPPED_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-overlapped_entry">Microsoft</a><ul><li><code>var lpCompletionKey: ULong</code></li><li><code>var lpOverlapped: COpaquePointer?</code></li><li><code>var Internal: ULong</code></li><li><code>var dwNumberOfBytesTransferred: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="CreateIoCompletionPort"><code>fun CreateIoCompletionPort(FileHandle: CPointer&lt;*&gt;?, ExistingCompletionPort: CPointer&lt;*&gt;?, CompletionKey: ULong, NumberOfConcurrentThreads: UInt): COpaquePointer?<br>fun CreateIoCompletionPort(FileHandle: CValuesRef&lt;*&gt;?, ExistingCompletionPort: CValuesRef&lt;*&gt;?, CompletionKey: ULong, NumberOfConcurrentThreads: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-createiocompletionport">Microsoft</a></div>
+<div class="d" id="GetQueuedCompletionStatus"><code>fun GetQueuedCompletionStatus(CompletionPort: CPointer&lt;*&gt;?, lpNumberOfBytesTransferred: CPointer&lt;*&gt;?, lpCompletionKey: CPointer&lt;*&gt;?, lpOverlapped: CPointer&lt;*&gt;?, dwMilliseconds: UInt): Int<br>fun GetQueuedCompletionStatus(CompletionPort: CValuesRef&lt;*&gt;?, lpNumberOfBytesTransferred: CValuesRef&lt;*&gt;?, lpCompletionKey: CValuesRef&lt;*&gt;?, lpOverlapped: CValuesRef&lt;*&gt;?, dwMilliseconds: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getqueuedcompletionstatus">Microsoft</a></div>
+<div class="d" id="GetQueuedCompletionStatusEx"><code>fun GetQueuedCompletionStatusEx(CompletionPort: CPointer&lt;*&gt;?, lpCompletionPortEntries: CPointer&lt;*&gt;?, ulCount: UInt, ulNumEntriesRemoved: CPointer&lt;*&gt;?, dwMilliseconds: UInt, fAlertable: Int): Int<br>fun GetQueuedCompletionStatusEx(CompletionPort: CValuesRef&lt;*&gt;?, lpCompletionPortEntries: CValuesRef&lt;*&gt;?, ulCount: UInt, ulNumEntriesRemoved: CValuesRef&lt;*&gt;?, dwMilliseconds: UInt, fAlertable: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getqueuedcompletionstatusex">Microsoft</a></div>
+<div class="d" id="PostQueuedCompletionStatus"><code>fun PostQueuedCompletionStatus(CompletionPort: CPointer&lt;*&gt;?, dwNumberOfBytesTransferred: UInt, dwCompletionKey: ULong, lpOverlapped: CPointer&lt;*&gt;?): Int<br>fun PostQueuedCompletionStatus(CompletionPort: CValuesRef&lt;*&gt;?, dwNumberOfBytesTransferred: UInt, dwCompletionKey: ULong, lpOverlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-postqueuedcompletionstatus">Microsoft</a></div>
+<div class="d" id="DeviceIoControl"><code>fun DeviceIoControl(hDevice: CPointer&lt;*&gt;?, dwIoControlCode: UInt, lpInBuffer: CPointer&lt;*&gt;?, nInBufferSize: UInt, lpOutBuffer: CPointer&lt;*&gt;?, nOutBufferSize: UInt, lpBytesReturned: CPointer&lt;*&gt;?, lpOverlapped: CPointer&lt;*&gt;?): Int<br>fun DeviceIoControl(hDevice: CValuesRef&lt;*&gt;?, dwIoControlCode: UInt, lpInBuffer: CValuesRef&lt;*&gt;?, nInBufferSize: UInt, lpOutBuffer: CValuesRef&lt;*&gt;?, nOutBufferSize: UInt, lpBytesReturned: CValuesRef&lt;*&gt;?, lpOverlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-deviceiocontrol">Microsoft</a></div>
+<div class="d" id="GetOverlappedResult"><code>fun GetOverlappedResult(hFile: CPointer&lt;*&gt;?, lpOverlapped: CPointer&lt;*&gt;?, lpNumberOfBytesTransferred: CPointer&lt;*&gt;?, bWait: Int): Int<br>fun GetOverlappedResult(hFile: CValuesRef&lt;*&gt;?, lpOverlapped: CValuesRef&lt;*&gt;?, lpNumberOfBytesTransferred: CValuesRef&lt;*&gt;?, bWait: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getoverlappedresult">Microsoft</a></div>
+<div class="d" id="CancelIoEx"><code>fun CancelIoEx(hFile: CPointer&lt;*&gt;?, lpOverlapped: CPointer&lt;*&gt;?): Int<br>fun CancelIoEx(hFile: CValuesRef&lt;*&gt;?, lpOverlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelioex">Microsoft</a></div>
+<div class="d" id="CancelIo"><code>fun CancelIo(hFile: CPointer&lt;*&gt;?): Int<br>fun CancelIo(hFile: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelio">Microsoft</a></div>
+<div class="d" id="GetOverlappedResultEx"><code>fun GetOverlappedResultEx(hFile: CPointer&lt;*&gt;?, lpOverlapped: CPointer&lt;*&gt;?, lpNumberOfBytesTransferred: CPointer&lt;*&gt;?, dwMilliseconds: UInt, bAlertable: Int): Int<br>fun GetOverlappedResultEx(hFile: CValuesRef&lt;*&gt;?, lpOverlapped: CValuesRef&lt;*&gt;?, lpNumberOfBytesTransferred: CValuesRef&lt;*&gt;?, dwMilliseconds: UInt, bAlertable: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-getoverlappedresultex">Microsoft</a></div>
+<div class="d" id="CancelSynchronousIo"><code>fun CancelSynchronousIo(hThread: CPointer&lt;*&gt;?): Int<br>fun CancelSynchronousIo(hThread: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ioapiset/nf-ioapiset-cancelsynchronousio">Microsoft</a></div>
+<div class="d" id="BindIoCompletionCallback"><code>fun BindIoCompletionCallback(FileHandle: CPointer&lt;*&gt;?, Function: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun BindIoCompletionCallback(FileHandle: CValuesRef&lt;*&gt;?, Function: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-bindiocompletioncallback">Microsoft</a></div>
+</main>
+</body>
+</html>

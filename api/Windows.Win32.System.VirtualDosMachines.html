@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.VirtualDosMachines</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.VirtualDosMachines</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-virtualdosmachines:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.virtualdosmachines.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="GLOBALENTRY"><code>class GLOBALENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>var dwAddress: UInt</code></li><li><code>var dwBlockSize: UInt</code></li><li><code>var hBlock: COpaquePointer?</code></li><li><code>var wcLock: UShort</code></li><li><code>var wcPageLock: UShort</code></li><li><code>var wFlags: UShort</code></li><li><code>var wHeapPresent: Int</code></li><li><code>var hOwner: COpaquePointer?</code></li><li><code>var wType: UShort</code></li><li><code>var wData: UShort</code></li><li><code>var dwNext: UInt</code></li><li><code>var dwNextAlt: UInt</code></li></ul></div>
+<div class="d" id="IMAGE_NOTE"><code>class IMAGE_NOTE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Module: CPointer&lt;ByteVar&gt;</code></li><li><code>val FileName: CPointer&lt;ByteVar&gt;</code></li><li><code>var hModule: UShort</code></li><li><code>var hTask: UShort</code></li></ul></div>
+<div class="d" id="MODULEENTRY"><code>class MODULEENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>val szModule: CPointer&lt;ByteVar&gt;</code></li><li><code>var hModule: COpaquePointer?</code></li><li><code>var wcUsage: UShort</code></li><li><code>val szExePath: CPointer&lt;ByteVar&gt;</code></li><li><code>var wNext: UShort</code></li></ul></div>
+<div class="d" id="SEGMENT_NOTE"><code>class SEGMENT_NOTE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Selector1: UShort</code></li><li><code>var Selector2: UShort</code></li><li><code>var Segment: UShort</code></li><li><code>val Module: CPointer&lt;ByteVar&gt;</code></li><li><code>val FileName: CPointer&lt;ByteVar&gt;</code></li><li><code>var Type: UShort</code></li><li><code>var Length: UInt</code></li></ul></div>
+<div class="d" id="TEMP_BP_NOTE"><code>class TEMP_BP_NOTE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Seg: UShort</code></li><li><code>var Offset: UInt</code></li><li><code>var bPM: Int</code></li></ul></div>
+<div class="d" id="VDMCONTEXT"><code>class VDMCONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ContextFlags: UInt</code></li><li><code>var Dr0: UInt</code></li><li><code>var Dr1: UInt</code></li><li><code>var Dr2: UInt</code></li><li><code>var Dr3: UInt</code></li><li><code>var Dr6: UInt</code></li><li><code>var Dr7: UInt</code></li><li><code>val FloatSave: windows.win32.system.kernel.FLOATING_SAVE_AREA</code></li><li><code>var SegGs: UInt</code></li><li><code>var SegFs: UInt</code></li><li><code>var SegEs: UInt</code></li><li><code>var SegDs: UInt</code></li><li><code>var Edi: UInt</code></li><li><code>var Esi: UInt</code></li><li><code>var Ebx: UInt</code></li><li><code>var Edx: UInt</code></li><li><code>var Ecx: UInt</code></li><li><code>var Eax: UInt</code></li><li><code>var Ebp: UInt</code></li><li><code>var Eip: UInt</code></li><li><code>var SegCs: UInt</code></li><li><code>var EFlags: UInt</code></li><li><code>var Esp: UInt</code></li><li><code>var SegSs: UInt</code></li><li><code>val ExtendedRegisters: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="VDMCONTEXT_WITHOUT_XSAVE"><code>class VDMCONTEXT_WITHOUT_XSAVE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ContextFlags: UInt</code></li><li><code>var Dr0: UInt</code></li><li><code>var Dr1: UInt</code></li><li><code>var Dr2: UInt</code></li><li><code>var Dr3: UInt</code></li><li><code>var Dr6: UInt</code></li><li><code>var Dr7: UInt</code></li><li><code>val FloatSave: windows.win32.system.kernel.FLOATING_SAVE_AREA</code></li><li><code>var SegGs: UInt</code></li><li><code>var SegFs: UInt</code></li><li><code>var SegEs: UInt</code></li><li><code>var SegDs: UInt</code></li><li><code>var Edi: UInt</code></li><li><code>var Esi: UInt</code></li><li><code>var Ebx: UInt</code></li><li><code>var Edx: UInt</code></li><li><code>var Ecx: UInt</code></li><li><code>var Eax: UInt</code></li><li><code>var Ebp: UInt</code></li><li><code>var Eip: UInt</code></li><li><code>var SegCs: UInt</code></li><li><code>var EFlags: UInt</code></li><li><code>var Esp: UInt</code></li><li><code>var SegSs: UInt</code></li></ul></div>
+<div class="d" id="VDMLDT_ENTRY"><code>class VDMLDT_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _HighWord_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var LimitLow: UShort</code></li><li><code>var BaseLow: UShort</code></li><li><code>val HighWord: _HighWord_e__Union</code></li></ul></div>
+<div class="d" id="VDM_SEGINFO"><code>class VDM_SEGINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Selector: UShort</code></li><li><code>var SegNumber: UShort</code></li><li><code>var Length: UInt</code></li><li><code>var Type: UShort</code></li><li><code>val ModuleName: CPointer&lt;ByteVar&gt;</code></li><li><code>val FileName: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="VDMCONTEXT_i386"><code>const val VDMCONTEXT_i386: UInt = 0x10000u</code></div>
+<div class="d" id="VDMCONTEXT_i486"><code>const val VDMCONTEXT_i486: UInt = 0x10000u</code></div>
+<div class="d" id="VDM_KGDT_R3_CODE"><code>const val VDM_KGDT_R3_CODE: UInt = 0x18u</code></div>
+<div class="d" id="VDM_MAXIMUM_SUPPORTED_EXTENSION"><code>const val VDM_MAXIMUM_SUPPORTED_EXTENSION: UInt = 0x200u</code></div>
+<div class="d" id="V86FLAGS_CARRY"><code>const val V86FLAGS_CARRY: UInt = 0x1u</code></div>
+<div class="d" id="V86FLAGS_PARITY"><code>const val V86FLAGS_PARITY: UInt = 0x4u</code></div>
+<div class="d" id="V86FLAGS_AUXCARRY"><code>const val V86FLAGS_AUXCARRY: UInt = 0x10u</code></div>
+<div class="d" id="V86FLAGS_ZERO"><code>const val V86FLAGS_ZERO: UInt = 0x40u</code></div>
+<div class="d" id="V86FLAGS_SIGN"><code>const val V86FLAGS_SIGN: UInt = 0x80u</code></div>
+<div class="d" id="V86FLAGS_TRACE"><code>const val V86FLAGS_TRACE: UInt = 0x100u</code></div>
+<div class="d" id="V86FLAGS_INTERRUPT"><code>const val V86FLAGS_INTERRUPT: UInt = 0x200u</code></div>
+<div class="d" id="V86FLAGS_DIRECTION"><code>const val V86FLAGS_DIRECTION: UInt = 0x400u</code></div>
+<div class="d" id="V86FLAGS_OVERFLOW"><code>const val V86FLAGS_OVERFLOW: UInt = 0x800u</code></div>
+<div class="d" id="V86FLAGS_IOPL"><code>const val V86FLAGS_IOPL: UInt = 0x3000u</code></div>
+<div class="d" id="V86FLAGS_IOPL_BITS"><code>const val V86FLAGS_IOPL_BITS: UInt = 0x12u</code></div>
+<div class="d" id="V86FLAGS_RESUME"><code>const val V86FLAGS_RESUME: UInt = 0x10000u</code></div>
+<div class="d" id="V86FLAGS_V86"><code>const val V86FLAGS_V86: UInt = 0x20000u</code></div>
+<div class="d" id="V86FLAGS_ALIGNMENT"><code>const val V86FLAGS_ALIGNMENT: UInt = 0x40000u</code></div>
+<div class="d" id="STATUS_VDM_EVENT"><code>const val STATUS_VDM_EVENT: Int = 1073741829</code></div>
+<div class="d" id="DBG_SEGLOAD"><code>const val DBG_SEGLOAD: UInt = 0x0u</code></div>
+<div class="d" id="DBG_SEGMOVE"><code>const val DBG_SEGMOVE: UInt = 0x1u</code></div>
+<div class="d" id="DBG_SEGFREE"><code>const val DBG_SEGFREE: UInt = 0x2u</code></div>
+<div class="d" id="DBG_MODLOAD"><code>const val DBG_MODLOAD: UInt = 0x3u</code></div>
+<div class="d" id="DBG_MODFREE"><code>const val DBG_MODFREE: UInt = 0x4u</code></div>
+<div class="d" id="DBG_SINGLESTEP"><code>const val DBG_SINGLESTEP: UInt = 0x5u</code></div>
+<div class="d" id="DBG_BREAK"><code>const val DBG_BREAK: UInt = 0x6u</code></div>
+<div class="d" id="DBG_GPFAULT"><code>const val DBG_GPFAULT: UInt = 0x7u</code></div>
+<div class="d" id="DBG_DIVOVERFLOW"><code>const val DBG_DIVOVERFLOW: UInt = 0x8u</code></div>
+<div class="d" id="DBG_INSTRFAULT"><code>const val DBG_INSTRFAULT: UInt = 0x9u</code></div>
+<div class="d" id="DBG_TASKSTART"><code>const val DBG_TASKSTART: UInt = 0xau</code></div>
+<div class="d" id="DBG_TASKSTOP"><code>const val DBG_TASKSTOP: UInt = 0xbu</code></div>
+<div class="d" id="DBG_DLLSTART"><code>const val DBG_DLLSTART: UInt = 0xcu</code></div>
+<div class="d" id="DBG_DLLSTOP"><code>const val DBG_DLLSTOP: UInt = 0xdu</code></div>
+<div class="d" id="DBG_ATTACH"><code>const val DBG_ATTACH: UInt = 0xeu</code></div>
+<div class="d" id="DBG_TOOLHELP"><code>const val DBG_TOOLHELP: UInt = 0xfu</code></div>
+<div class="d" id="DBG_STACKFAULT"><code>const val DBG_STACKFAULT: UInt = 0x10u</code></div>
+<div class="d" id="DBG_WOWINIT"><code>const val DBG_WOWINIT: UInt = 0x11u</code></div>
+<div class="d" id="DBG_TEMPBP"><code>const val DBG_TEMPBP: UInt = 0x12u</code></div>
+<div class="d" id="DBG_MODMOVE"><code>const val DBG_MODMOVE: UInt = 0x13u</code></div>
+<div class="d" id="DBG_INIT"><code>const val DBG_INIT: UInt = 0x14u</code></div>
+<div class="d" id="DBG_GPFAULT2"><code>const val DBG_GPFAULT2: UInt = 0x15u</code></div>
+<div class="d" id="VDMEVENT_NEEDS_INTERACTIVE"><code>const val VDMEVENT_NEEDS_INTERACTIVE: UInt = 0x8000u</code></div>
+<div class="d" id="VDMEVENT_VERBOSE"><code>const val VDMEVENT_VERBOSE: UInt = 0x4000u</code></div>
+<div class="d" id="VDMEVENT_PE"><code>const val VDMEVENT_PE: UInt = 0x2000u</code></div>
+<div class="d" id="VDMEVENT_ALLFLAGS"><code>const val VDMEVENT_ALLFLAGS: UInt = 0xe000u</code></div>
+<div class="d" id="VDMEVENT_V86"><code>const val VDMEVENT_V86: UInt = 0x1u</code></div>
+<div class="d" id="VDMEVENT_PM16"><code>const val VDMEVENT_PM16: UInt = 0x2u</code></div>
+<div class="d" id="MAX_MODULE_NAME"><code>const val MAX_MODULE_NAME: UInt = 0x9u</code></div>
+<div class="d" id="MAX_PATH16"><code>const val MAX_PATH16: UInt = 0xffu</code></div>
+<div class="d" id="SN_CODE"><code>const val SN_CODE: UInt = 0x0u</code></div>
+<div class="d" id="SN_DATA"><code>const val SN_DATA: UInt = 0x1u</code></div>
+<div class="d" id="SN_V86"><code>const val SN_V86: UInt = 0x2u</code></div>
+<div class="d" id="GLOBAL_ALL"><code>const val GLOBAL_ALL: UInt = 0x0u</code></div>
+<div class="d" id="GLOBAL_LRU"><code>const val GLOBAL_LRU: UInt = 0x1u</code></div>
+<div class="d" id="GLOBAL_FREE"><code>const val GLOBAL_FREE: UInt = 0x2u</code></div>
+<div class="d" id="GT_UNKNOWN"><code>const val GT_UNKNOWN: UInt = 0x0u</code></div>
+<div class="d" id="GT_DGROUP"><code>const val GT_DGROUP: UInt = 0x1u</code></div>
+<div class="d" id="GT_DATA"><code>const val GT_DATA: UInt = 0x2u</code></div>
+<div class="d" id="GT_CODE"><code>const val GT_CODE: UInt = 0x3u</code></div>
+<div class="d" id="GT_TASK"><code>const val GT_TASK: UInt = 0x4u</code></div>
+<div class="d" id="GT_RESOURCE"><code>const val GT_RESOURCE: UInt = 0x5u</code></div>
+<div class="d" id="GT_MODULE"><code>const val GT_MODULE: UInt = 0x6u</code></div>
+<div class="d" id="GT_FREE"><code>const val GT_FREE: UInt = 0x7u</code></div>
+<div class="d" id="GT_INTERNAL"><code>const val GT_INTERNAL: UInt = 0x8u</code></div>
+<div class="d" id="GT_SENTINEL"><code>const val GT_SENTINEL: UInt = 0x9u</code></div>
+<div class="d" id="GT_BURGERMASTER"><code>const val GT_BURGERMASTER: UInt = 0xau</code></div>
+<div class="d" id="GD_USERDEFINED"><code>const val GD_USERDEFINED: UInt = 0x0u</code></div>
+<div class="d" id="GD_CURSORCOMPONENT"><code>const val GD_CURSORCOMPONENT: UInt = 0x1u</code></div>
+<div class="d" id="GD_BITMAP"><code>const val GD_BITMAP: UInt = 0x2u</code></div>
+<div class="d" id="GD_ICONCOMPONENT"><code>const val GD_ICONCOMPONENT: UInt = 0x3u</code></div>
+<div class="d" id="GD_MENU"><code>const val GD_MENU: UInt = 0x4u</code></div>
+<div class="d" id="GD_DIALOG"><code>const val GD_DIALOG: UInt = 0x5u</code></div>
+<div class="d" id="GD_STRING"><code>const val GD_STRING: UInt = 0x6u</code></div>
+<div class="d" id="GD_FONTDIR"><code>const val GD_FONTDIR: UInt = 0x7u</code></div>
+<div class="d" id="GD_FONT"><code>const val GD_FONT: UInt = 0x8u</code></div>
+<div class="d" id="GD_ACCELERATORS"><code>const val GD_ACCELERATORS: UInt = 0x9u</code></div>
+<div class="d" id="GD_RCDATA"><code>const val GD_RCDATA: UInt = 0xau</code></div>
+<div class="d" id="GD_ERRTABLE"><code>const val GD_ERRTABLE: UInt = 0xbu</code></div>
+<div class="d" id="GD_CURSOR"><code>const val GD_CURSOR: UInt = 0xcu</code></div>
+<div class="d" id="GD_ICON"><code>const val GD_ICON: UInt = 0xeu</code></div>
+<div class="d" id="GD_NAMETABLE"><code>const val GD_NAMETABLE: UInt = 0xfu</code></div>
+<div class="d" id="GD_MAX_RESOURCE"><code>const val GD_MAX_RESOURCE: UInt = 0xfu</code></div>
+<div class="d" id="WOW_SYSTEM"><code>const val WOW_SYSTEM: UInt = 0x1u</code></div>
+<div class="d" id="VDMDBG_BREAK_DOSTASK"><code>const val VDMDBG_BREAK_DOSTASK: UInt = 0x1u</code></div>
+<div class="d" id="VDMDBG_BREAK_WOWTASK"><code>const val VDMDBG_BREAK_WOWTASK: UInt = 0x2u</code></div>
+<div class="d" id="VDMDBG_BREAK_LOADDLL"><code>const val VDMDBG_BREAK_LOADDLL: UInt = 0x4u</code></div>
+<div class="d" id="VDMDBG_BREAK_EXCEPTIONS"><code>const val VDMDBG_BREAK_EXCEPTIONS: UInt = 0x8u</code></div>
+<div class="d" id="VDMDBG_BREAK_DEBUGGER"><code>const val VDMDBG_BREAK_DEBUGGER: UInt = 0x10u</code></div>
+<div class="d" id="VDMDBG_TRACE_HISTORY"><code>const val VDMDBG_TRACE_HISTORY: UInt = 0x80u</code></div>
+<div class="d" id="VDMDBG_BREAK_DIVIDEBYZERO"><code>const val VDMDBG_BREAK_DIVIDEBYZERO: UInt = 0x100u</code></div>
+<div class="d" id="VDMDBG_INITIAL_FLAGS"><code>const val VDMDBG_INITIAL_FLAGS: UInt = 0x100u</code></div>
+<div class="d" id="VDMDBG_MAX_SYMBOL_BUFFER"><code>const val VDMDBG_MAX_SYMBOL_BUFFER: UInt = 0x100u</code></div>
+<div class="d" id="VDMADDR_V86"><code>const val VDMADDR_V86: UInt = 0x2u</code></div>
+<div class="d" id="VDMADDR_PM16"><code>const val VDMADDR_PM16: UInt = 0x4u</code></div>
+<div class="d" id="VDMADDR_PM32"><code>const val VDMADDR_PM32: UInt = 0x10u</code></div>
+</main>
+</body>
+</html>

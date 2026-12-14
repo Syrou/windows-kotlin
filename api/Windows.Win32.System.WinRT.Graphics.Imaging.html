@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.Graphics.Imaging</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.Graphics.Imaging</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-graphics-imaging:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.graphics.imaging.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="ISoftwareBitmapNative"><code>open class ISoftwareBitmapNative(ptr: COpaquePointer) : windows.win32.system.winrt.IInspectable(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.graphics.imaging.interop/nn-windows-graphics-imaging-interop-isoftwarebitmapnative">Microsoft</a><ul><li><code>fun GetData(riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetData(riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ISoftwareBitmapNative.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISoftwareBitmapNativeImpl"><code>interface ISoftwareBitmapNativeImpl : windows.win32.system.winrt.IInspectableImpl</code><ul><li><code>fun GetData(riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>ISoftwareBitmapNativeImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISoftwareBitmapNativeImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ISoftwareBitmapNativeFactory"><code>open class ISoftwareBitmapNativeFactory(ptr: COpaquePointer) : windows.win32.system.winrt.IInspectable(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.graphics.imaging.interop/nn-windows-graphics-imaging-interop-isoftwarebitmapnativefactory">Microsoft</a><ul><li><code>fun CreateFromWICBitmap(data: CPointer&lt;*&gt;?, forceReadOnly: Int, riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateFromWICBitmap(data: CValuesRef&lt;*&gt;?, forceReadOnly: Int, riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CreateFromMF2DBuffer2(data: CPointer&lt;*&gt;?, subtype: CPointer&lt;*&gt;?, width: UInt, height: UInt, forceReadOnly: Int, minDisplayAperture: CPointer&lt;*&gt;?, riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateFromMF2DBuffer2(data: CValuesRef&lt;*&gt;?, subtype: CValuesRef&lt;*&gt;?, width: UInt, height: UInt, forceReadOnly: Int, minDisplayAperture: CValuesRef&lt;*&gt;?, riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ISoftwareBitmapNativeFactory.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISoftwareBitmapNativeFactoryImpl"><code>interface ISoftwareBitmapNativeFactoryImpl : windows.win32.system.winrt.IInspectableImpl</code><ul><li><code>fun CreateFromWICBitmap(data: COpaquePointer?, forceReadOnly: Int, riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>fun CreateFromMF2DBuffer2(data: COpaquePointer?, subtype: COpaquePointer?, width: UInt, height: UInt, forceReadOnly: Int, minDisplayAperture: COpaquePointer?, riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>ISoftwareBitmapNativeFactoryImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISoftwareBitmapNativeFactoryImpl.face: ComFace</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="CLSID_SoftwareBitmapNativeFactory"><code>val CLSID_SoftwareBitmapNativeFactory: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Enumeration.Pnp</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Enumeration.Pnp</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-enumeration-pnp:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.enumeration.pnp.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.enumeration.pnp">Microsoft's documentation of Windows.Devices.Enumeration.Pnp</a></p>
+<h2>Types</h2>
+<div class="d" id="IMapView_String_Object"><code>class IMapView_String_Object(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>fun lookup(key: String): Inspectable?</code></li><li><code>val size: UInt</code></li><li><code>operator fun contains(key: String): Boolean</code></li><li><code>IMapView_String_Object.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterator_String"><code>class IIterator_String(ptr: COpaquePointer) : ComIterator&lt;String&gt;(ptr)</code><ul><li><code>override val current: String</code></li><li><code>override val hasCurrent: Boolean</code></li><li><code>override fun moveNext(): Boolean</code></li><li><code>IIterator_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterable_String"><code>class IIterable_String(ptr: COpaquePointer) : ComIterable&lt;String&gt;(ptr)</code><ul><li><code>override fun first(): windows.devices.enumeration.pnp.IIterator_String?</code></li><li><code>IIterable_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PnpObject"><code>class PnpObject(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Enumeration.Pnp.PnpObject">Microsoft</a><ul><li><code>val type: Int</code></li><li><code>val id: String</code></li><li><code>val properties: windows.devices.enumeration.pnp.IMapView_String_Object?</code></li><li><code>fun update(updateInfo: windows.devices.enumeration.pnp.PnpObjectUpdate?): Unit</code></li><li><code>PnpObject.IID: CValue&lt;GUID&gt;</code></li><li><code>PnpObject.createWatcher(type: Int, requestedProperties: Inspectable?): windows.devices.enumeration.pnp.PnpObjectWatcher?</code></li><li><code>PnpObject.createWatcher(type: Int, requestedProperties: Inspectable?, aqsFilter: String): windows.devices.enumeration.pnp.PnpObjectWatcher?</code></li></ul></div>
+<div class="d" id="IIterator_PnpObject"><code>class IIterator_PnpObject(ptr: COpaquePointer) : ComIterator&lt;windows.devices.enumeration.pnp.PnpObject?&gt;(ptr)</code><ul><li><code>override val current: windows.devices.enumeration.pnp.PnpObject?</code></li><li><code>override val hasCurrent: Boolean</code></li><li><code>override fun moveNext(): Boolean</code></li><li><code>IIterator_PnpObject.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PnpObjectCollection"><code>class PnpObjectCollection(ptr: COpaquePointer) : ComVector&lt;windows.devices.enumeration.pnp.PnpObject?&gt;(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Enumeration.Pnp.PnpObjectCollection">Microsoft</a><ul><li><code>override operator fun get(index: UInt): windows.devices.enumeration.pnp.PnpObject?</code></li><li><code>override val size: UInt</code></li><li><code>fun first(): windows.devices.enumeration.pnp.IIterator_PnpObject?</code></li><li><code>PnpObjectCollection.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PnpObjectType"><code>object PnpObjectType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Enumeration.Pnp.PnpObjectType">Microsoft</a><ul><li><code>const val Unknown: Int = 0</code></li><li><code>const val DeviceInterface: Int = 1</code></li><li><code>const val DeviceContainer: Int = 2</code></li><li><code>const val Device: Int = 3</code></li><li><code>const val DeviceInterfaceClass: Int = 4</code></li><li><code>const val AssociationEndpoint: Int = 5</code></li><li><code>const val AssociationEndpointContainer: Int = 6</code></li><li><code>const val AssociationEndpointService: Int = 7</code></li><li><code>const val DevicePanel: Int = 8</code></li><li><code>const val AssociationEndpointProtocol: Int = 9</code></li></ul></div>
+<div class="d" id="PnpObjectUpdate"><code>class PnpObjectUpdate(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Enumeration.Pnp.PnpObjectUpdate">Microsoft</a><ul><li><code>val type: Int</code></li><li><code>val id: String</code></li><li><code>val properties: windows.devices.enumeration.pnp.IMapView_String_Object?</code></li><li><code>PnpObjectUpdate.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PnpObjectWatcher"><code>class PnpObjectWatcher(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Enumeration.Pnp.PnpObjectWatcher">Microsoft</a><ul><li><code>fun onAdded(handler: (windows.devices.enumeration.pnp.PnpObjectWatcher?, windows.devices.enumeration.pnp.PnpObject?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onUpdated(handler: (windows.devices.enumeration.pnp.PnpObjectWatcher?, windows.devices.enumeration.pnp.PnpObjectUpdate?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onRemoved(handler: (windows.devices.enumeration.pnp.PnpObjectWatcher?, windows.devices.enumeration.pnp.PnpObjectUpdate?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onEnumerationCompleted(handler: (windows.devices.enumeration.pnp.PnpObjectWatcher?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onStopped(handler: (windows.devices.enumeration.pnp.PnpObjectWatcher?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>val status: Int</code></li><li><code>fun start(): Unit</code></li><li><code>fun stop(): Unit</code></li><li><code>PnpObjectWatcher.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IMapView_String_Object"><code>val IID_IMapView_String_Object: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterable_String"><code>val IID_IIterable_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterator_String"><code>val IID_IIterator_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_PnpObject"><code>val IID_IAsyncOperation_PnpObject: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_PnpObjectCollection"><code>val IID_IAsyncOperation_PnpObjectCollection: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterator_PnpObject"><code>val IID_IIterator_PnpObject: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Background</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Background</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-background:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.background.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.background">Microsoft's documentation of Windows.Devices.Background</a></p>
+<h2>Types</h2>
+<div class="d" id="DeviceServicingDetails"><code>class DeviceServicingDetails(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Background.DeviceServicingDetails">Microsoft</a><ul><li><code>val deviceId: String</code></li><li><code>val arguments: String</code></li><li><code>val expectedDuration: windows.foundation.TimeSpan</code></li><li><code>DeviceServicingDetails.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DeviceUseDetails"><code>class DeviceUseDetails(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Background.DeviceUseDetails">Microsoft</a><ul><li><code>val deviceId: String</code></li><li><code>val arguments: String</code></li><li><code>DeviceUseDetails.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+</main>
+</body>
+</html>

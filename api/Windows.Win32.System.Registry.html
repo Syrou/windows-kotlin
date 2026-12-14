@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Registry</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Registry</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-registry:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-foundation:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.registry.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.foundation.ERROR_SUCCESS
+import windows.win32.system.registry.HKEY_LOCAL_MACHINE
+import windows.win32.system.registry.RRF_RT_REG_SZ
+import windows.win32.system.registry.RegGetValueW
+
+const val CURRENT_VERSION = &quot;&quot;&quot;SOFTWARE\Microsoft\Windows NT\CurrentVersion&quot;&quot;&quot;
+
+fun main() {
+    val product = readText(&quot;ProductName&quot;)
+    val build = readText(&quot;CurrentBuild&quot;)
+    if (product == null || build == null) {
+        println(&quot;cannot read the Windows version from the registry&quot;)
+    } else {
+        println(&quot;$product, build $build&quot;)
+    }
+}
+
+fun readText(name: String): String? = memScoped {
+    val size = alloc&lt;UIntVar&gt;()
+    if (RegGetValueW(HKEY_LOCAL_MACHINE, CURRENT_VERSION.wcstr, name.wcstr, RRF_RT_REG_SZ, null, null, size.ptr) != ERROR_SUCCESS) return null
+    val text = allocArray&lt;UShortVar&gt;((size.value / 2u).toInt())
+    if (RegGetValueW(HKEY_LOCAL_MACHINE, CURRENT_VERSION.wcstr, name.wcstr, RRF_RT_REG_SZ, null, text, size.ptr) != ERROR_SUCCESS) return null
+    text.toKString()
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="DSKTLSYSTEMTIME"><code>class DSKTLSYSTEMTIME(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var wYear: UShort</code></li><li><code>var wMonth: UShort</code></li><li><code>var wDayOfWeek: UShort</code></li><li><code>var wDay: UShort</code></li><li><code>var wHour: UShort</code></li><li><code>var wMinute: UShort</code></li><li><code>var wSecond: UShort</code></li><li><code>var wMilliseconds: UShort</code></li><li><code>var wResult: UShort</code></li></ul></div>
+<div class="d" id="HKEY"><code>typealias HKEY = COpaquePointer?</code></div>
+<div class="d" id="PVALUEA"><code>class PVALUEA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pv_valuename: COpaquePointer?</code></li><li><code>var pv_valuelen: Int</code></li><li><code>var pv_value_context: COpaquePointer?</code></li><li><code>var pv_type: UInt</code></li></ul></div>
+<div class="d" id="PVALUEW"><code>class PVALUEW(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pv_valuename: COpaquePointer?</code></li><li><code>var pv_valuelen: Int</code></li><li><code>var pv_value_context: COpaquePointer?</code></li><li><code>var pv_type: UInt</code></li></ul></div>
+<div class="d" id="REG_CREATE_KEY_DISPOSITION"><code>typealias REG_CREATE_KEY_DISPOSITION = UInt</code></div>
+<div class="d" id="REG_NOTIFY_FILTER"><code>typealias REG_NOTIFY_FILTER = UInt</code></div>
+<div class="d" id="REG_OPEN_CREATE_OPTIONS"><code>typealias REG_OPEN_CREATE_OPTIONS = UInt</code></div>
+<div class="d" id="REG_PROVIDER"><code>class REG_PROVIDER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pi_R0_1val: COpaquePointer?</code></li><li><code>var pi_R0_allvals: COpaquePointer?</code></li><li><code>var pi_R3_1val: COpaquePointer?</code></li><li><code>var pi_R3_allvals: COpaquePointer?</code></li><li><code>var pi_flags: UInt</code></li><li><code>var pi_key_context: COpaquePointer?</code></li></ul></div>
+<div class="d" id="REG_RESTORE_KEY_FLAGS"><code>typealias REG_RESTORE_KEY_FLAGS = Int</code></div>
+<div class="d" id="REG_ROUTINE_FLAGS"><code>typealias REG_ROUTINE_FLAGS = UInt</code></div>
+<div class="d" id="REG_SAM_FLAGS"><code>typealias REG_SAM_FLAGS = UInt</code></div>
+<div class="d" id="REG_SAVE_FORMAT"><code>typealias REG_SAVE_FORMAT = UInt</code></div>
+<div class="d" id="REG_VALUE_TYPE"><code>typealias REG_VALUE_TYPE = UInt</code></div>
+<div class="d" id="VALENTA"><code>class VALENTA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/ns-winreg-valenta">Microsoft</a><ul><li><code>var ve_valuename: COpaquePointer?</code></li><li><code>var ve_valuelen: UInt</code></li><li><code>var ve_valueptr: ULong</code></li><li><code>var ve_type: UInt</code></li></ul></div>
+<div class="d" id="VALENTW"><code>class VALENTW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/ns-winreg-valentw">Microsoft</a><ul><li><code>var ve_valuename: COpaquePointer?</code></li><li><code>var ve_valuelen: UInt</code></li><li><code>var ve_valueptr: ULong</code></li><li><code>var ve_type: UInt</code></li></ul></div>
+<div class="d" id="val_context"><code>class val_context(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var valuelen: Int</code></li><li><code>var value_context: COpaquePointer?</code></li><li><code>var val_buff_ptr: COpaquePointer?</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="RegCloseKey"><code>fun RegCloseKey(hKey: CPointer&lt;*&gt;?): UInt<br>fun RegCloseKey(hKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regclosekey">Microsoft</a></div>
+<div class="d" id="RegOverridePredefKey"><code>fun RegOverridePredefKey(hKey: CPointer&lt;*&gt;?, hNewHKey: CPointer&lt;*&gt;?): UInt<br>fun RegOverridePredefKey(hKey: CValuesRef&lt;*&gt;?, hNewHKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regoverridepredefkey">Microsoft</a></div>
+<div class="d" id="RegOpenUserClassesRoot"><code>fun RegOpenUserClassesRoot(hToken: CPointer&lt;*&gt;?, dwOptions: UInt, samDesired: UInt, phkResult: CPointer&lt;*&gt;?): UInt<br>fun RegOpenUserClassesRoot(hToken: CValuesRef&lt;*&gt;?, dwOptions: UInt, samDesired: UInt, phkResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenuserclassesroot">Microsoft</a></div>
+<div class="d" id="RegOpenCurrentUser"><code>fun RegOpenCurrentUser(samDesired: UInt, phkResult: CPointer&lt;*&gt;?): UInt<br>fun RegOpenCurrentUser(samDesired: UInt, phkResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopencurrentuser">Microsoft</a></div>
+<div class="d" id="RegDisablePredefinedCache"><code>fun RegDisablePredefinedCache(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdisablepredefinedcache">Microsoft</a></div>
+<div class="d" id="RegDisablePredefinedCacheEx"><code>fun RegDisablePredefinedCacheEx(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdisablepredefinedcacheex">Microsoft</a></div>
+<div class="d" id="RegConnectRegistryA"><code>fun RegConnectRegistryA(lpMachineName: CPointer&lt;*&gt;?, hKey: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?): UInt<br>fun RegConnectRegistryA(lpMachineName: CValuesRef&lt;*&gt;?, hKey: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regconnectregistrya">Microsoft</a></div>
+<div class="d" id="RegConnectRegistryW"><code>fun RegConnectRegistryW(lpMachineName: CPointer&lt;*&gt;?, hKey: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?): UInt<br>fun RegConnectRegistryW(lpMachineName: CValuesRef&lt;*&gt;?, hKey: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regconnectregistryw">Microsoft</a></div>
+<div class="d" id="RegConnectRegistryExA"><code>fun RegConnectRegistryExA(lpMachineName: CPointer&lt;*&gt;?, hKey: CPointer&lt;*&gt;?, Flags: UInt, phkResult: CPointer&lt;*&gt;?): Int<br>fun RegConnectRegistryExA(lpMachineName: CValuesRef&lt;*&gt;?, hKey: CValuesRef&lt;*&gt;?, Flags: UInt, phkResult: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RegConnectRegistryExW"><code>fun RegConnectRegistryExW(lpMachineName: CPointer&lt;*&gt;?, hKey: CPointer&lt;*&gt;?, Flags: UInt, phkResult: CPointer&lt;*&gt;?): Int<br>fun RegConnectRegistryExW(lpMachineName: CValuesRef&lt;*&gt;?, hKey: CValuesRef&lt;*&gt;?, Flags: UInt, phkResult: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RegCreateKeyA"><code>fun RegCreateKeyA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?): UInt<br>fun RegCreateKeyA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeya">Microsoft</a></div>
+<div class="d" id="RegCreateKeyW"><code>fun RegCreateKeyW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?): UInt<br>fun RegCreateKeyW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeyw">Microsoft</a></div>
+<div class="d" id="RegCreateKeyExA"><code>fun RegCreateKeyExA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, Reserved: UInt, lpClass: CPointer&lt;*&gt;?, dwOptions: UInt, samDesired: UInt, lpSecurityAttributes: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?, lpdwDisposition: CPointer&lt;*&gt;?): UInt<br>fun RegCreateKeyExA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, Reserved: UInt, lpClass: CValuesRef&lt;*&gt;?, dwOptions: UInt, samDesired: UInt, lpSecurityAttributes: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?, lpdwDisposition: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeyexa">Microsoft</a></div>
+<div class="d" id="RegCreateKeyExW"><code>fun RegCreateKeyExW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, Reserved: UInt, lpClass: CPointer&lt;*&gt;?, dwOptions: UInt, samDesired: UInt, lpSecurityAttributes: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?, lpdwDisposition: CPointer&lt;*&gt;?): UInt<br>fun RegCreateKeyExW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, Reserved: UInt, lpClass: CValuesRef&lt;*&gt;?, dwOptions: UInt, samDesired: UInt, lpSecurityAttributes: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?, lpdwDisposition: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeyexw">Microsoft</a></div>
+<div class="d" id="RegCreateKeyTransactedA"><code>fun RegCreateKeyTransactedA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, Reserved: UInt, lpClass: CPointer&lt;*&gt;?, dwOptions: UInt, samDesired: UInt, lpSecurityAttributes: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?, lpdwDisposition: CPointer&lt;*&gt;?, hTransaction: CPointer&lt;*&gt;?, pExtendedParemeter: CPointer&lt;*&gt;?): UInt<br>fun RegCreateKeyTransactedA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, Reserved: UInt, lpClass: CValuesRef&lt;*&gt;?, dwOptions: UInt, samDesired: UInt, lpSecurityAttributes: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?, lpdwDisposition: CValuesRef&lt;*&gt;?, hTransaction: CValuesRef&lt;*&gt;?, pExtendedParemeter: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeytransacteda">Microsoft</a></div>
+<div class="d" id="RegCreateKeyTransactedW"><code>fun RegCreateKeyTransactedW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, Reserved: UInt, lpClass: CPointer&lt;*&gt;?, dwOptions: UInt, samDesired: UInt, lpSecurityAttributes: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?, lpdwDisposition: CPointer&lt;*&gt;?, hTransaction: CPointer&lt;*&gt;?, pExtendedParemeter: CPointer&lt;*&gt;?): UInt<br>fun RegCreateKeyTransactedW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, Reserved: UInt, lpClass: CValuesRef&lt;*&gt;?, dwOptions: UInt, samDesired: UInt, lpSecurityAttributes: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?, lpdwDisposition: CValuesRef&lt;*&gt;?, hTransaction: CValuesRef&lt;*&gt;?, pExtendedParemeter: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeytransactedw">Microsoft</a></div>
+<div class="d" id="RegDeleteKeyA"><code>fun RegDeleteKeyA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?): UInt<br>fun RegDeleteKeyA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeya">Microsoft</a></div>
+<div class="d" id="RegDeleteKeyW"><code>fun RegDeleteKeyW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?): UInt<br>fun RegDeleteKeyW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyw">Microsoft</a></div>
+<div class="d" id="RegDeleteKeyExA"><code>fun RegDeleteKeyExA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, samDesired: UInt, Reserved: UInt): UInt<br>fun RegDeleteKeyExA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, samDesired: UInt, Reserved: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyexa">Microsoft</a></div>
+<div class="d" id="RegDeleteKeyExW"><code>fun RegDeleteKeyExW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, samDesired: UInt, Reserved: UInt): UInt<br>fun RegDeleteKeyExW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, samDesired: UInt, Reserved: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyexw">Microsoft</a></div>
+<div class="d" id="RegDeleteKeyTransactedA"><code>fun RegDeleteKeyTransactedA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, samDesired: UInt, Reserved: UInt, hTransaction: CPointer&lt;*&gt;?, pExtendedParameter: CPointer&lt;*&gt;?): UInt<br>fun RegDeleteKeyTransactedA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, samDesired: UInt, Reserved: UInt, hTransaction: CValuesRef&lt;*&gt;?, pExtendedParameter: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeytransacteda">Microsoft</a></div>
+<div class="d" id="RegDeleteKeyTransactedW"><code>fun RegDeleteKeyTransactedW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, samDesired: UInt, Reserved: UInt, hTransaction: CPointer&lt;*&gt;?, pExtendedParameter: CPointer&lt;*&gt;?): UInt<br>fun RegDeleteKeyTransactedW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, samDesired: UInt, Reserved: UInt, hTransaction: CValuesRef&lt;*&gt;?, pExtendedParameter: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeytransactedw">Microsoft</a></div>
+<div class="d" id="RegDisableReflectionKey"><code>fun RegDisableReflectionKey(hBase: CPointer&lt;*&gt;?): UInt<br>fun RegDisableReflectionKey(hBase: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdisablereflectionkey">Microsoft</a></div>
+<div class="d" id="RegEnableReflectionKey"><code>fun RegEnableReflectionKey(hBase: CPointer&lt;*&gt;?): UInt<br>fun RegEnableReflectionKey(hBase: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenablereflectionkey">Microsoft</a></div>
+<div class="d" id="RegQueryReflectionKey"><code>fun RegQueryReflectionKey(hBase: CPointer&lt;*&gt;?, bIsReflectionDisabled: CPointer&lt;*&gt;?): UInt<br>fun RegQueryReflectionKey(hBase: CValuesRef&lt;*&gt;?, bIsReflectionDisabled: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryreflectionkey">Microsoft</a></div>
+<div class="d" id="RegDeleteValueA"><code>fun RegDeleteValueA(hKey: CPointer&lt;*&gt;?, lpValueName: CPointer&lt;*&gt;?): UInt<br>fun RegDeleteValueA(hKey: CValuesRef&lt;*&gt;?, lpValueName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletevaluea">Microsoft</a></div>
+<div class="d" id="RegDeleteValueW"><code>fun RegDeleteValueW(hKey: CPointer&lt;*&gt;?, lpValueName: CPointer&lt;*&gt;?): UInt<br>fun RegDeleteValueW(hKey: CValuesRef&lt;*&gt;?, lpValueName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletevaluew">Microsoft</a></div>
+<div class="d" id="RegEnumKeyA"><code>fun RegEnumKeyA(hKey: CPointer&lt;*&gt;?, dwIndex: UInt, lpName: CPointer&lt;*&gt;?, cchName: UInt): UInt<br>fun RegEnumKeyA(hKey: CValuesRef&lt;*&gt;?, dwIndex: UInt, lpName: CValuesRef&lt;*&gt;?, cchName: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumkeya">Microsoft</a></div>
+<div class="d" id="RegEnumKeyW"><code>fun RegEnumKeyW(hKey: CPointer&lt;*&gt;?, dwIndex: UInt, lpName: CPointer&lt;*&gt;?, cchName: UInt): UInt<br>fun RegEnumKeyW(hKey: CValuesRef&lt;*&gt;?, dwIndex: UInt, lpName: CValuesRef&lt;*&gt;?, cchName: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumkeyw">Microsoft</a></div>
+<div class="d" id="RegEnumKeyExA"><code>fun RegEnumKeyExA(hKey: CPointer&lt;*&gt;?, dwIndex: UInt, lpName: CPointer&lt;*&gt;?, lpcchName: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?, lpClass: CPointer&lt;*&gt;?, lpcchClass: CPointer&lt;*&gt;?, lpftLastWriteTime: CPointer&lt;*&gt;?): UInt<br>fun RegEnumKeyExA(hKey: CValuesRef&lt;*&gt;?, dwIndex: UInt, lpName: CValuesRef&lt;*&gt;?, lpcchName: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?, lpClass: CValuesRef&lt;*&gt;?, lpcchClass: CValuesRef&lt;*&gt;?, lpftLastWriteTime: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumkeyexa">Microsoft</a></div>
+<div class="d" id="RegEnumKeyExW"><code>fun RegEnumKeyExW(hKey: CPointer&lt;*&gt;?, dwIndex: UInt, lpName: CPointer&lt;*&gt;?, lpcchName: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?, lpClass: CPointer&lt;*&gt;?, lpcchClass: CPointer&lt;*&gt;?, lpftLastWriteTime: CPointer&lt;*&gt;?): UInt<br>fun RegEnumKeyExW(hKey: CValuesRef&lt;*&gt;?, dwIndex: UInt, lpName: CValuesRef&lt;*&gt;?, lpcchName: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?, lpClass: CValuesRef&lt;*&gt;?, lpcchClass: CValuesRef&lt;*&gt;?, lpftLastWriteTime: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumkeyexw">Microsoft</a></div>
+<div class="d" id="RegEnumValueA"><code>fun RegEnumValueA(hKey: CPointer&lt;*&gt;?, dwIndex: UInt, lpValueName: CPointer&lt;*&gt;?, lpcchValueName: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpData: CPointer&lt;*&gt;?, lpcbData: CPointer&lt;*&gt;?): UInt<br>fun RegEnumValueA(hKey: CValuesRef&lt;*&gt;?, dwIndex: UInt, lpValueName: CValuesRef&lt;*&gt;?, lpcchValueName: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpData: CValuesRef&lt;*&gt;?, lpcbData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumvaluea">Microsoft</a></div>
+<div class="d" id="RegEnumValueW"><code>fun RegEnumValueW(hKey: CPointer&lt;*&gt;?, dwIndex: UInt, lpValueName: CPointer&lt;*&gt;?, lpcchValueName: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpData: CPointer&lt;*&gt;?, lpcbData: CPointer&lt;*&gt;?): UInt<br>fun RegEnumValueW(hKey: CValuesRef&lt;*&gt;?, dwIndex: UInt, lpValueName: CValuesRef&lt;*&gt;?, lpcchValueName: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpData: CValuesRef&lt;*&gt;?, lpcbData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumvaluew">Microsoft</a></div>
+<div class="d" id="RegFlushKey"><code>fun RegFlushKey(hKey: CPointer&lt;*&gt;?): UInt<br>fun RegFlushKey(hKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regflushkey">Microsoft</a></div>
+<div class="d" id="RegGetKeySecurity"><code>fun RegGetKeySecurity(hKey: CPointer&lt;*&gt;?, SecurityInformation: UInt, pSecurityDescriptor: CPointer&lt;*&gt;?, lpcbSecurityDescriptor: CPointer&lt;*&gt;?): UInt<br>fun RegGetKeySecurity(hKey: CValuesRef&lt;*&gt;?, SecurityInformation: UInt, pSecurityDescriptor: CValuesRef&lt;*&gt;?, lpcbSecurityDescriptor: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-reggetkeysecurity">Microsoft</a></div>
+<div class="d" id="RegLoadKeyA"><code>fun RegLoadKeyA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpFile: CPointer&lt;*&gt;?): UInt<br>fun RegLoadKeyA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpFile: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadkeya">Microsoft</a></div>
+<div class="d" id="RegLoadKeyW"><code>fun RegLoadKeyW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpFile: CPointer&lt;*&gt;?): UInt<br>fun RegLoadKeyW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpFile: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadkeyw">Microsoft</a></div>
+<div class="d" id="RegNotifyChangeKeyValue"><code>fun RegNotifyChangeKeyValue(hKey: CPointer&lt;*&gt;?, bWatchSubtree: Int, dwNotifyFilter: UInt, hEvent: CPointer&lt;*&gt;?, fAsynchronous: Int): UInt<br>fun RegNotifyChangeKeyValue(hKey: CValuesRef&lt;*&gt;?, bWatchSubtree: Int, dwNotifyFilter: UInt, hEvent: CValuesRef&lt;*&gt;?, fAsynchronous: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regnotifychangekeyvalue">Microsoft</a></div>
+<div class="d" id="RegOpenKeyA"><code>fun RegOpenKeyA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?): UInt<br>fun RegOpenKeyA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeya">Microsoft</a></div>
+<div class="d" id="RegOpenKeyW"><code>fun RegOpenKeyW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?): UInt<br>fun RegOpenKeyW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyw">Microsoft</a></div>
+<div class="d" id="RegOpenKeyExA"><code>fun RegOpenKeyExA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, ulOptions: UInt, samDesired: UInt, phkResult: CPointer&lt;*&gt;?): UInt<br>fun RegOpenKeyExA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, ulOptions: UInt, samDesired: UInt, phkResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyexa">Microsoft</a></div>
+<div class="d" id="RegOpenKeyExW"><code>fun RegOpenKeyExW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, ulOptions: UInt, samDesired: UInt, phkResult: CPointer&lt;*&gt;?): UInt<br>fun RegOpenKeyExW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, ulOptions: UInt, samDesired: UInt, phkResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyexw">Microsoft</a></div>
+<div class="d" id="RegOpenKeyTransactedA"><code>fun RegOpenKeyTransactedA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, ulOptions: UInt, samDesired: UInt, phkResult: CPointer&lt;*&gt;?, hTransaction: CPointer&lt;*&gt;?, pExtendedParemeter: CPointer&lt;*&gt;?): UInt<br>fun RegOpenKeyTransactedA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, ulOptions: UInt, samDesired: UInt, phkResult: CValuesRef&lt;*&gt;?, hTransaction: CValuesRef&lt;*&gt;?, pExtendedParemeter: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeytransacteda">Microsoft</a></div>
+<div class="d" id="RegOpenKeyTransactedW"><code>fun RegOpenKeyTransactedW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, ulOptions: UInt, samDesired: UInt, phkResult: CPointer&lt;*&gt;?, hTransaction: CPointer&lt;*&gt;?, pExtendedParemeter: CPointer&lt;*&gt;?): UInt<br>fun RegOpenKeyTransactedW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, ulOptions: UInt, samDesired: UInt, phkResult: CValuesRef&lt;*&gt;?, hTransaction: CValuesRef&lt;*&gt;?, pExtendedParemeter: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeytransactedw">Microsoft</a></div>
+<div class="d" id="RegQueryInfoKeyA"><code>fun RegQueryInfoKeyA(hKey: CPointer&lt;*&gt;?, lpClass: CPointer&lt;*&gt;?, lpcchClass: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?, lpcSubKeys: CPointer&lt;*&gt;?, lpcbMaxSubKeyLen: CPointer&lt;*&gt;?, lpcbMaxClassLen: CPointer&lt;*&gt;?, lpcValues: CPointer&lt;*&gt;?, lpcbMaxValueNameLen: CPointer&lt;*&gt;?, lpcbMaxValueLen: CPointer&lt;*&gt;?, lpcbSecurityDescriptor: CPointer&lt;*&gt;?, lpftLastWriteTime: CPointer&lt;*&gt;?): UInt<br>fun RegQueryInfoKeyA(hKey: CValuesRef&lt;*&gt;?, lpClass: CValuesRef&lt;*&gt;?, lpcchClass: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?, lpcSubKeys: CValuesRef&lt;*&gt;?, lpcbMaxSubKeyLen: CValuesRef&lt;*&gt;?, lpcbMaxClassLen: CValuesRef&lt;*&gt;?, lpcValues: CValuesRef&lt;*&gt;?, lpcbMaxValueNameLen: CValuesRef&lt;*&gt;?, lpcbMaxValueLen: CValuesRef&lt;*&gt;?, lpcbSecurityDescriptor: CValuesRef&lt;*&gt;?, lpftLastWriteTime: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryinfokeya">Microsoft</a></div>
+<div class="d" id="RegQueryInfoKeyW"><code>fun RegQueryInfoKeyW(hKey: CPointer&lt;*&gt;?, lpClass: CPointer&lt;*&gt;?, lpcchClass: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?, lpcSubKeys: CPointer&lt;*&gt;?, lpcbMaxSubKeyLen: CPointer&lt;*&gt;?, lpcbMaxClassLen: CPointer&lt;*&gt;?, lpcValues: CPointer&lt;*&gt;?, lpcbMaxValueNameLen: CPointer&lt;*&gt;?, lpcbMaxValueLen: CPointer&lt;*&gt;?, lpcbSecurityDescriptor: CPointer&lt;*&gt;?, lpftLastWriteTime: CPointer&lt;*&gt;?): UInt<br>fun RegQueryInfoKeyW(hKey: CValuesRef&lt;*&gt;?, lpClass: CValuesRef&lt;*&gt;?, lpcchClass: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?, lpcSubKeys: CValuesRef&lt;*&gt;?, lpcbMaxSubKeyLen: CValuesRef&lt;*&gt;?, lpcbMaxClassLen: CValuesRef&lt;*&gt;?, lpcValues: CValuesRef&lt;*&gt;?, lpcbMaxValueNameLen: CValuesRef&lt;*&gt;?, lpcbMaxValueLen: CValuesRef&lt;*&gt;?, lpcbSecurityDescriptor: CValuesRef&lt;*&gt;?, lpftLastWriteTime: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryinfokeyw">Microsoft</a></div>
+<div class="d" id="RegQueryValueA"><code>fun RegQueryValueA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpData: CPointer&lt;*&gt;?, lpcbData: CPointer&lt;*&gt;?): UInt<br>fun RegQueryValueA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpData: CValuesRef&lt;*&gt;?, lpcbData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryvaluea">Microsoft</a></div>
+<div class="d" id="RegQueryValueW"><code>fun RegQueryValueW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpData: CPointer&lt;*&gt;?, lpcbData: CPointer&lt;*&gt;?): UInt<br>fun RegQueryValueW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpData: CValuesRef&lt;*&gt;?, lpcbData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryvaluew">Microsoft</a></div>
+<div class="d" id="RegQueryMultipleValuesA"><code>fun RegQueryMultipleValuesA(hKey: CPointer&lt;*&gt;?, val_list: CPointer&lt;*&gt;?, num_vals: UInt, lpValueBuf: CPointer&lt;*&gt;?, ldwTotsize: CPointer&lt;*&gt;?): UInt<br>fun RegQueryMultipleValuesA(hKey: CValuesRef&lt;*&gt;?, val_list: CValuesRef&lt;*&gt;?, num_vals: UInt, lpValueBuf: CValuesRef&lt;*&gt;?, ldwTotsize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regquerymultiplevaluesa">Microsoft</a></div>
+<div class="d" id="RegQueryMultipleValuesW"><code>fun RegQueryMultipleValuesW(hKey: CPointer&lt;*&gt;?, val_list: CPointer&lt;*&gt;?, num_vals: UInt, lpValueBuf: CPointer&lt;*&gt;?, ldwTotsize: CPointer&lt;*&gt;?): UInt<br>fun RegQueryMultipleValuesW(hKey: CValuesRef&lt;*&gt;?, val_list: CValuesRef&lt;*&gt;?, num_vals: UInt, lpValueBuf: CValuesRef&lt;*&gt;?, ldwTotsize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regquerymultiplevaluesw">Microsoft</a></div>
+<div class="d" id="RegQueryValueExA"><code>fun RegQueryValueExA(hKey: CPointer&lt;*&gt;?, lpValueName: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpData: CPointer&lt;*&gt;?, lpcbData: CPointer&lt;*&gt;?): UInt<br>fun RegQueryValueExA(hKey: CValuesRef&lt;*&gt;?, lpValueName: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpData: CValuesRef&lt;*&gt;?, lpcbData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryvalueexa">Microsoft</a></div>
+<div class="d" id="RegQueryValueExW"><code>fun RegQueryValueExW(hKey: CPointer&lt;*&gt;?, lpValueName: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpData: CPointer&lt;*&gt;?, lpcbData: CPointer&lt;*&gt;?): UInt<br>fun RegQueryValueExW(hKey: CValuesRef&lt;*&gt;?, lpValueName: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpData: CValuesRef&lt;*&gt;?, lpcbData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryvalueexw">Microsoft</a></div>
+<div class="d" id="RegReplaceKeyA"><code>fun RegReplaceKeyA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpNewFile: CPointer&lt;*&gt;?, lpOldFile: CPointer&lt;*&gt;?): UInt<br>fun RegReplaceKeyA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpNewFile: CValuesRef&lt;*&gt;?, lpOldFile: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regreplacekeya">Microsoft</a></div>
+<div class="d" id="RegReplaceKeyW"><code>fun RegReplaceKeyW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpNewFile: CPointer&lt;*&gt;?, lpOldFile: CPointer&lt;*&gt;?): UInt<br>fun RegReplaceKeyW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpNewFile: CValuesRef&lt;*&gt;?, lpOldFile: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regreplacekeyw">Microsoft</a></div>
+<div class="d" id="RegRestoreKeyA"><code>fun RegRestoreKeyA(hKey: CPointer&lt;*&gt;?, lpFile: CPointer&lt;*&gt;?, dwFlags: UInt): UInt<br>fun RegRestoreKeyA(hKey: CValuesRef&lt;*&gt;?, lpFile: CValuesRef&lt;*&gt;?, dwFlags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regrestorekeya">Microsoft</a></div>
+<div class="d" id="RegRestoreKeyW"><code>fun RegRestoreKeyW(hKey: CPointer&lt;*&gt;?, lpFile: CPointer&lt;*&gt;?, dwFlags: UInt): UInt<br>fun RegRestoreKeyW(hKey: CValuesRef&lt;*&gt;?, lpFile: CValuesRef&lt;*&gt;?, dwFlags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regrestorekeyw">Microsoft</a></div>
+<div class="d" id="RegRenameKey"><code>fun RegRenameKey(hKey: CPointer&lt;*&gt;?, lpSubKeyName: CPointer&lt;*&gt;?, lpNewKeyName: CPointer&lt;*&gt;?): UInt<br>fun RegRenameKey(hKey: CValuesRef&lt;*&gt;?, lpSubKeyName: CValuesRef&lt;*&gt;?, lpNewKeyName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regrenamekey">Microsoft</a></div>
+<div class="d" id="RegSaveKeyA"><code>fun RegSaveKeyA(hKey: CPointer&lt;*&gt;?, lpFile: CPointer&lt;*&gt;?, lpSecurityAttributes: CPointer&lt;*&gt;?): UInt<br>fun RegSaveKeyA(hKey: CValuesRef&lt;*&gt;?, lpFile: CValuesRef&lt;*&gt;?, lpSecurityAttributes: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsavekeya">Microsoft</a></div>
+<div class="d" id="RegSaveKeyW"><code>fun RegSaveKeyW(hKey: CPointer&lt;*&gt;?, lpFile: CPointer&lt;*&gt;?, lpSecurityAttributes: CPointer&lt;*&gt;?): UInt<br>fun RegSaveKeyW(hKey: CValuesRef&lt;*&gt;?, lpFile: CValuesRef&lt;*&gt;?, lpSecurityAttributes: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsavekeyw">Microsoft</a></div>
+<div class="d" id="RegSetKeySecurity"><code>fun RegSetKeySecurity(hKey: CPointer&lt;*&gt;?, SecurityInformation: UInt, pSecurityDescriptor: CPointer&lt;*&gt;?): UInt<br>fun RegSetKeySecurity(hKey: CValuesRef&lt;*&gt;?, SecurityInformation: UInt, pSecurityDescriptor: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetkeysecurity">Microsoft</a></div>
+<div class="d" id="RegSetValueA"><code>fun RegSetValueA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, dwType: UInt, lpData: CPointer&lt;*&gt;?, cbData: UInt): UInt<br>fun RegSetValueA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, dwType: UInt, lpData: CValuesRef&lt;*&gt;?, cbData: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvaluea">Microsoft</a></div>
+<div class="d" id="RegSetValueW"><code>fun RegSetValueW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, dwType: UInt, lpData: CPointer&lt;*&gt;?, cbData: UInt): UInt<br>fun RegSetValueW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, dwType: UInt, lpData: CValuesRef&lt;*&gt;?, cbData: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvaluew">Microsoft</a></div>
+<div class="d" id="RegSetValueExA"><code>fun RegSetValueExA(hKey: CPointer&lt;*&gt;?, lpValueName: CPointer&lt;*&gt;?, Reserved: UInt, dwType: UInt, lpData: CPointer&lt;*&gt;?, cbData: UInt): UInt<br>fun RegSetValueExA(hKey: CValuesRef&lt;*&gt;?, lpValueName: CValuesRef&lt;*&gt;?, Reserved: UInt, dwType: UInt, lpData: CValuesRef&lt;*&gt;?, cbData: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvalueexa">Microsoft</a></div>
+<div class="d" id="RegSetValueExW"><code>fun RegSetValueExW(hKey: CPointer&lt;*&gt;?, lpValueName: CPointer&lt;*&gt;?, Reserved: UInt, dwType: UInt, lpData: CPointer&lt;*&gt;?, cbData: UInt): UInt<br>fun RegSetValueExW(hKey: CValuesRef&lt;*&gt;?, lpValueName: CValuesRef&lt;*&gt;?, Reserved: UInt, dwType: UInt, lpData: CValuesRef&lt;*&gt;?, cbData: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvalueexw">Microsoft</a></div>
+<div class="d" id="RegUnLoadKeyA"><code>fun RegUnLoadKeyA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?): UInt<br>fun RegUnLoadKeyA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regunloadkeya">Microsoft</a></div>
+<div class="d" id="RegUnLoadKeyW"><code>fun RegUnLoadKeyW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?): UInt<br>fun RegUnLoadKeyW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regunloadkeyw">Microsoft</a></div>
+<div class="d" id="RegDeleteKeyValueA"><code>fun RegDeleteKeyValueA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpValueName: CPointer&lt;*&gt;?): UInt<br>fun RegDeleteKeyValueA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpValueName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyvaluea">Microsoft</a></div>
+<div class="d" id="RegDeleteKeyValueW"><code>fun RegDeleteKeyValueW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpValueName: CPointer&lt;*&gt;?): UInt<br>fun RegDeleteKeyValueW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpValueName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyvaluew">Microsoft</a></div>
+<div class="d" id="RegSetKeyValueA"><code>fun RegSetKeyValueA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpValueName: CPointer&lt;*&gt;?, dwType: UInt, lpData: CPointer&lt;*&gt;?, cbData: UInt): UInt<br>fun RegSetKeyValueA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpValueName: CValuesRef&lt;*&gt;?, dwType: UInt, lpData: CValuesRef&lt;*&gt;?, cbData: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetkeyvaluea">Microsoft</a></div>
+<div class="d" id="RegSetKeyValueW"><code>fun RegSetKeyValueW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpValueName: CPointer&lt;*&gt;?, dwType: UInt, lpData: CPointer&lt;*&gt;?, cbData: UInt): UInt<br>fun RegSetKeyValueW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpValueName: CValuesRef&lt;*&gt;?, dwType: UInt, lpData: CValuesRef&lt;*&gt;?, cbData: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetkeyvaluew">Microsoft</a></div>
+<div class="d" id="RegDeleteTreeA"><code>fun RegDeleteTreeA(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?): UInt<br>fun RegDeleteTreeA(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletetreea">Microsoft</a></div>
+<div class="d" id="RegDeleteTreeW"><code>fun RegDeleteTreeW(hKey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?): UInt<br>fun RegDeleteTreeW(hKey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletetreew">Microsoft</a></div>
+<div class="d" id="RegCopyTreeA"><code>fun RegCopyTreeA(hKeySrc: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, hKeyDest: CPointer&lt;*&gt;?): UInt<br>fun RegCopyTreeA(hKeySrc: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, hKeyDest: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcopytreea">Microsoft</a></div>
+<div class="d" id="RegGetValueA"><code>fun RegGetValueA(hkey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpValue: CPointer&lt;*&gt;?, dwFlags: UInt, pdwType: CPointer&lt;*&gt;?, pvData: CPointer&lt;*&gt;?, pcbData: CPointer&lt;*&gt;?): UInt<br>fun RegGetValueA(hkey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpValue: CValuesRef&lt;*&gt;?, dwFlags: UInt, pdwType: CValuesRef&lt;*&gt;?, pvData: CValuesRef&lt;*&gt;?, pcbData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-reggetvaluea">Microsoft</a></div>
+<div class="d" id="RegGetValueW"><code>fun RegGetValueW(hkey: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, lpValue: CPointer&lt;*&gt;?, dwFlags: UInt, pdwType: CPointer&lt;*&gt;?, pvData: CPointer&lt;*&gt;?, pcbData: CPointer&lt;*&gt;?): UInt<br>fun RegGetValueW(hkey: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, lpValue: CValuesRef&lt;*&gt;?, dwFlags: UInt, pdwType: CValuesRef&lt;*&gt;?, pvData: CValuesRef&lt;*&gt;?, pcbData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-reggetvaluew">Microsoft</a></div>
+<div class="d" id="RegCopyTreeW"><code>fun RegCopyTreeW(hKeySrc: CPointer&lt;*&gt;?, lpSubKey: CPointer&lt;*&gt;?, hKeyDest: CPointer&lt;*&gt;?): UInt<br>fun RegCopyTreeW(hKeySrc: CValuesRef&lt;*&gt;?, lpSubKey: CValuesRef&lt;*&gt;?, hKeyDest: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcopytreew">Microsoft</a></div>
+<div class="d" id="RegLoadMUIStringA"><code>fun RegLoadMUIStringA(hKey: CPointer&lt;*&gt;?, pszValue: CPointer&lt;*&gt;?, pszOutBuf: CPointer&lt;*&gt;?, cbOutBuf: UInt, pcbData: CPointer&lt;*&gt;?, Flags: UInt, pszDirectory: CPointer&lt;*&gt;?): UInt<br>fun RegLoadMUIStringA(hKey: CValuesRef&lt;*&gt;?, pszValue: CValuesRef&lt;*&gt;?, pszOutBuf: CValuesRef&lt;*&gt;?, cbOutBuf: UInt, pcbData: CValuesRef&lt;*&gt;?, Flags: UInt, pszDirectory: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadmuistringa">Microsoft</a></div>
+<div class="d" id="RegLoadMUIStringW"><code>fun RegLoadMUIStringW(hKey: CPointer&lt;*&gt;?, pszValue: CPointer&lt;*&gt;?, pszOutBuf: CPointer&lt;*&gt;?, cbOutBuf: UInt, pcbData: CPointer&lt;*&gt;?, Flags: UInt, pszDirectory: CPointer&lt;*&gt;?): UInt<br>fun RegLoadMUIStringW(hKey: CValuesRef&lt;*&gt;?, pszValue: CValuesRef&lt;*&gt;?, pszOutBuf: CValuesRef&lt;*&gt;?, cbOutBuf: UInt, pcbData: CValuesRef&lt;*&gt;?, Flags: UInt, pszDirectory: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadmuistringw">Microsoft</a></div>
+<div class="d" id="RegLoadAppKeyA"><code>fun RegLoadAppKeyA(lpFile: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?, samDesired: UInt, dwOptions: UInt, Reserved: UInt): UInt<br>fun RegLoadAppKeyA(lpFile: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?, samDesired: UInt, dwOptions: UInt, Reserved: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadappkeya">Microsoft</a></div>
+<div class="d" id="RegLoadAppKeyW"><code>fun RegLoadAppKeyW(lpFile: CPointer&lt;*&gt;?, phkResult: CPointer&lt;*&gt;?, samDesired: UInt, dwOptions: UInt, Reserved: UInt): UInt<br>fun RegLoadAppKeyW(lpFile: CValuesRef&lt;*&gt;?, phkResult: CValuesRef&lt;*&gt;?, samDesired: UInt, dwOptions: UInt, Reserved: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadappkeyw">Microsoft</a></div>
+<div class="d" id="RegSaveKeyExA"><code>fun RegSaveKeyExA(hKey: CPointer&lt;*&gt;?, lpFile: CPointer&lt;*&gt;?, lpSecurityAttributes: CPointer&lt;*&gt;?, Flags: UInt): UInt<br>fun RegSaveKeyExA(hKey: CValuesRef&lt;*&gt;?, lpFile: CValuesRef&lt;*&gt;?, lpSecurityAttributes: CValuesRef&lt;*&gt;?, Flags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsavekeyexa">Microsoft</a></div>
+<div class="d" id="RegSaveKeyExW"><code>fun RegSaveKeyExW(hKey: CPointer&lt;*&gt;?, lpFile: CPointer&lt;*&gt;?, lpSecurityAttributes: CPointer&lt;*&gt;?, Flags: UInt): UInt<br>fun RegSaveKeyExW(hKey: CValuesRef&lt;*&gt;?, lpFile: CValuesRef&lt;*&gt;?, lpSecurityAttributes: CValuesRef&lt;*&gt;?, Flags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsavekeyexw">Microsoft</a></div>
+<div class="d" id="GetRegistryValueWithFallbackW"><code>fun GetRegistryValueWithFallbackW(hkeyPrimary: CPointer&lt;*&gt;?, pwszPrimarySubKey: CPointer&lt;*&gt;?, hkeyFallback: CPointer&lt;*&gt;?, pwszFallbackSubKey: CPointer&lt;*&gt;?, pwszValue: CPointer&lt;*&gt;?, dwFlags: UInt, pdwType: CPointer&lt;*&gt;?, pvData: CPointer&lt;*&gt;?, cbDataIn: UInt, pcbDataOut: CPointer&lt;*&gt;?): UInt<br>fun GetRegistryValueWithFallbackW(hkeyPrimary: CValuesRef&lt;*&gt;?, pwszPrimarySubKey: CValuesRef&lt;*&gt;?, hkeyFallback: CValuesRef&lt;*&gt;?, pwszFallbackSubKey: CValuesRef&lt;*&gt;?, pwszValue: CValuesRef&lt;*&gt;?, dwFlags: UInt, pdwType: CValuesRef&lt;*&gt;?, pvData: CValuesRef&lt;*&gt;?, cbDataIn: UInt, pcbDataOut: CValuesRef&lt;*&gt;?): UInt</code></div>
+<h2>Constants</h2>
+<div class="d" id="HKEY_CLASSES_ROOT"><code>val HKEY_CLASSES_ROOT: COpaquePointer?</code></div>
+<div class="d" id="HKEY_CURRENT_USER"><code>val HKEY_CURRENT_USER: COpaquePointer?</code></div>
+<div class="d" id="HKEY_LOCAL_MACHINE"><code>val HKEY_LOCAL_MACHINE: COpaquePointer?</code></div>
+<div class="d" id="HKEY_USERS"><code>val HKEY_USERS: COpaquePointer?</code></div>
+<div class="d" id="HKEY_PERFORMANCE_DATA"><code>val HKEY_PERFORMANCE_DATA: COpaquePointer?</code></div>
+<div class="d" id="HKEY_PERFORMANCE_TEXT"><code>val HKEY_PERFORMANCE_TEXT: COpaquePointer?</code></div>
+<div class="d" id="HKEY_PERFORMANCE_NLSTEXT"><code>val HKEY_PERFORMANCE_NLSTEXT: COpaquePointer?</code></div>
+<div class="d" id="HKEY_CURRENT_CONFIG"><code>val HKEY_CURRENT_CONFIG: COpaquePointer?</code></div>
+<div class="d" id="HKEY_DYN_DATA"><code>val HKEY_DYN_DATA: COpaquePointer?</code></div>
+<div class="d" id="HKEY_CURRENT_USER_LOCAL_SETTINGS"><code>val HKEY_CURRENT_USER_LOCAL_SETTINGS: COpaquePointer?</code></div>
+<div class="d" id="REG_PROCESS_APPKEY"><code>const val REG_PROCESS_APPKEY: UInt = 0x1u</code></div>
+<div class="d" id="REG_USE_CURRENT_SECURITY_CONTEXT"><code>const val REG_USE_CURRENT_SECURITY_CONTEXT: UInt = 0x2u</code></div>
+<div class="d" id="PROVIDER_KEEPS_VALUE_LENGTH"><code>const val PROVIDER_KEEPS_VALUE_LENGTH: UInt = 0x1u</code></div>
+<div class="d" id="REG_MUI_STRING_TRUNCATE"><code>const val REG_MUI_STRING_TRUNCATE: UInt = 0x1u</code></div>
+<div class="d" id="REG_SECURE_CONNECTION"><code>const val REG_SECURE_CONNECTION: UInt = 0x1u</code></div>
+<div class="d" id="REG_ALLOW_TRANSPORT_FALLBACK"><code>const val REG_ALLOW_TRANSPORT_FALLBACK: UInt = 0x2u</code></div>
+<div class="d" id="REG_ALLOW_UNSECURE_CONNECTION"><code>const val REG_ALLOW_UNSECURE_CONNECTION: UInt = 0x4u</code></div>
+<div class="d" id="REGSTR_KEY_CLASS"><code>const val REGSTR_KEY_CLASS: String = &quot;Class&quot;</code></div>
+<div class="d" id="REGSTR_KEY_CONFIG"><code>const val REGSTR_KEY_CONFIG: String = &quot;Config&quot;</code></div>
+<div class="d" id="REGSTR_KEY_ENUM"><code>const val REGSTR_KEY_ENUM: String = &quot;Enum&quot;</code></div>
+<div class="d" id="REGSTR_KEY_ROOTENUM"><code>const val REGSTR_KEY_ROOTENUM: String = &quot;Root&quot;</code></div>
+<div class="d" id="REGSTR_KEY_BIOSENUM"><code>const val REGSTR_KEY_BIOSENUM: String = &quot;BIOS&quot;</code></div>
+<div class="d" id="REGSTR_KEY_ACPIENUM"><code>const val REGSTR_KEY_ACPIENUM: String = &quot;ACPI&quot;</code></div>
+<div class="d" id="REGSTR_KEY_PCMCIAENUM"><code>const val REGSTR_KEY_PCMCIAENUM: String = &quot;PCMCIA&quot;</code></div>
+<div class="d" id="REGSTR_KEY_PCIENUM"><code>const val REGSTR_KEY_PCIENUM: String = &quot;PCI&quot;</code></div>
+<div class="d" id="REGSTR_KEY_VPOWERDENUM"><code>const val REGSTR_KEY_VPOWERDENUM: String = &quot;VPOWERD&quot;</code></div>
+<div class="d" id="REGSTR_KEY_ISAENUM"><code>const val REGSTR_KEY_ISAENUM: String = &quot;ISAPnP&quot;</code></div>
+<div class="d" id="REGSTR_KEY_EISAENUM"><code>const val REGSTR_KEY_EISAENUM: String = &quot;EISA&quot;</code></div>
+<div class="d" id="REGSTR_KEY_LOGCONFIG"><code>const val REGSTR_KEY_LOGCONFIG: String = &quot;LogConfig&quot;</code></div>
+<div class="d" id="REGSTR_KEY_SYSTEMBOARD"><code>const val REGSTR_KEY_SYSTEMBOARD: String = &quot;*PNP0C01&quot;</code></div>
+<div class="d" id="REGSTR_KEY_APM"><code>const val REGSTR_KEY_APM: String = &quot;*PNP0C05&quot;</code></div>
+<div class="d" id="REGSTR_KEY_INIUPDATE"><code>const val REGSTR_KEY_INIUPDATE: String = &quot;IniUpdate&quot;</code></div>
+<div class="d" id="REG_KEY_INSTDEV"><code>const val REG_KEY_INSTDEV: String = &quot;Installed&quot;</code></div>
+<div class="d" id="REGSTR_KEY_DOSOPTCDROM"><code>const val REGSTR_KEY_DOSOPTCDROM: String = &quot;CD-ROM&quot;</code></div>
+<div class="d" id="REGSTR_KEY_DOSOPTMOUSE"><code>const val REGSTR_KEY_DOSOPTMOUSE: String = &quot;MOUSE&quot;</code></div>
+<div class="d" id="REGSTR_KEY_KNOWNDOCKINGSTATES"><code>const val REGSTR_KEY_KNOWNDOCKINGSTATES: String = &quot;Hardware Profiles&quot;</code></div>
+<div class="d" id="REGSTR_KEY_DEVICEPARAMETERS"><code>const val REGSTR_KEY_DEVICEPARAMETERS: String = &quot;Device Parameters&quot;</code></div>
+<div class="d" id="REGSTR_KEY_DRIVERPARAMETERS"><code>const val REGSTR_KEY_DRIVERPARAMETERS: String = &quot;Driver Parameters&quot;</code></div>
+<div class="d" id="REGSTR_DEFAULT_INSTANCE"><code>const val REGSTR_DEFAULT_INSTANCE: String = &quot;0000&quot;</code></div>
+<div class="d" id="REGSTR_PATH_SETUP"><code>const val REGSTR_PATH_SETUP: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion&quot;</code></div>
+<div class="d" id="REGSTR_PATH_DRIVERSIGN"><code>const val REGSTR_PATH_DRIVERSIGN: String = &quot;Software\\Microsoft\\Driver Signing&quot;</code></div>
+<div class="d" id="REGSTR_PATH_NONDRIVERSIGN"><code>const val REGSTR_PATH_NONDRIVERSIGN: String = &quot;Software\\Microsoft\\Non-Driver Signing&quot;</code></div>
+<div class="d" id="REGSTR_PATH_DRIVERSIGN_POLICY"><code>const val REGSTR_PATH_DRIVERSIGN_POLICY: String = &quot;Software\\Policies\\Microsoft\\Windows NT\\Driver Signing&quot;</code></div>
+<div class="d" id="REGSTR_PATH_NONDRIVERSIGN_POLICY"><code>const val REGSTR_PATH_NONDRIVERSIGN_POLICY: String = &quot;Software\\Policies\\Microsoft\\Windows NT\\Non-Driver Signing&quot;</code></div>
+<div class="d" id="REGSTR_PATH_PIFCONVERT"><code>const val REGSTR_PATH_PIFCONVERT: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\PIFConvert&quot;</code></div>
+<div class="d" id="REGSTR_PATH_MSDOSOPTS"><code>const val REGSTR_PATH_MSDOSOPTS: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\MS-DOSOptions&quot;</code></div>
+<div class="d" id="REGSTR_PATH_NOSUGGMSDOS"><code>const val REGSTR_PATH_NOSUGGMSDOS: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\NoMSDOSWarn&quot;</code></div>
+<div class="d" id="REGSTR_PATH_NEWDOSBOX"><code>const val REGSTR_PATH_NEWDOSBOX: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\MS-DOSSpecialConfig&quot;</code></div>
+<div class="d" id="REGSTR_PATH_RUNONCE"><code>const val REGSTR_PATH_RUNONCE: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce&quot;</code></div>
+<div class="d" id="REGSTR_PATH_RUNONCEEX"><code>const val REGSTR_PATH_RUNONCEEX: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\RunOnceEx&quot;</code></div>
+<div class="d" id="REGSTR_PATH_RUN"><code>const val REGSTR_PATH_RUN: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Run&quot;</code></div>
+<div class="d" id="REGSTR_PATH_RUNSERVICESONCE"><code>const val REGSTR_PATH_RUNSERVICESONCE: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\RunServicesOnce&quot;</code></div>
+<div class="d" id="REGSTR_PATH_RUNSERVICES"><code>const val REGSTR_PATH_RUNSERVICES: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\RunServices&quot;</code></div>
+<div class="d" id="REGSTR_PATH_EXPLORER"><code>const val REGSTR_PATH_EXPLORER: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Explorer&quot;</code></div>
+<div class="d" id="REGSTR_PATH_PROPERTYSYSTEM"><code>const val REGSTR_PATH_PROPERTYSYSTEM: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\PropertySystem&quot;</code></div>
+<div class="d" id="REGSTR_PATH_DETECT"><code>const val REGSTR_PATH_DETECT: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Detect&quot;</code></div>
+<div class="d" id="REGSTR_PATH_APPPATHS"><code>const val REGSTR_PATH_APPPATHS: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\App Paths&quot;</code></div>
+<div class="d" id="REGSTR_PATH_UNINSTALL"><code>const val REGSTR_PATH_UNINSTALL: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall&quot;</code></div>
+<div class="d" id="REGSTR_PATH_REALMODENET"><code>const val REGSTR_PATH_REALMODENET: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Network\\Real Mode Net&quot;</code></div>
+<div class="d" id="REGSTR_PATH_NETEQUIV"><code>const val REGSTR_PATH_NETEQUIV: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Network\\Equivalent&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CVNETWORK"><code>const val REGSTR_PATH_CVNETWORK: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Network&quot;</code></div>
+<div class="d" id="REGSTR_PATH_WMI_SECURITY"><code>const val REGSTR_PATH_WMI_SECURITY: String = &quot;System\\CurrentControlSet\\Control\\Wmi\\Security&quot;</code></div>
+<div class="d" id="REGSTR_PATH_RELIABILITY"><code>const val REGSTR_PATH_RELIABILITY: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Reliability&quot;</code></div>
+<div class="d" id="REGSTR_PATH_RELIABILITY_POLICY"><code>const val REGSTR_PATH_RELIABILITY_POLICY: String = &quot;Software\\Policies\\Microsoft\\Windows NT\\Reliability&quot;</code></div>
+<div class="d" id="REGSTR_PATH_RELIABILITY_POLICY_SHUTDOWNREASONUI"><code>const val REGSTR_PATH_RELIABILITY_POLICY_SHUTDOWNREASONUI: String = &quot;ShutdownReasonUI&quot;</code></div>
+<div class="d" id="REGSTR_PATH_RELIABILITY_POLICY_SNAPSHOT"><code>const val REGSTR_PATH_RELIABILITY_POLICY_SNAPSHOT: String = &quot;Snapshot&quot;</code></div>
+<div class="d" id="REGSTR_PATH_RELIABILITY_POLICY_REPORTSNAPSHOT"><code>const val REGSTR_PATH_RELIABILITY_POLICY_REPORTSNAPSHOT: String = &quot;ReportSnapshot&quot;</code></div>
+<div class="d" id="REGSTR_PATH_REINSTALL"><code>const val REGSTR_PATH_REINSTALL: String = &quot;SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Reinstall&quot;</code></div>
+<div class="d" id="REGSTR_PATH_NT_CURRENTVERSION"><code>const val REGSTR_PATH_NT_CURRENTVERSION: String = &quot;Software\\Microsoft\\Windows NT\\CurrentVersion&quot;</code></div>
+<div class="d" id="REGSTR_PATH_VOLUMECACHE"><code>const val REGSTR_PATH_VOLUMECACHE: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VolumeCaches&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISPLAY"><code>const val REGSTR_VAL_DISPLAY: String = &quot;display&quot;</code></div>
+<div class="d" id="REGSTR_PATH_IDCONFIGDB"><code>const val REGSTR_PATH_IDCONFIGDB: String = &quot;System\\CurrentControlSet\\Control\\IDConfigDB&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CRITICALDEVICEDATABASE"><code>const val REGSTR_PATH_CRITICALDEVICEDATABASE: String = &quot;System\\CurrentControlSet\\Control\\CriticalDeviceDatabase&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CLASS"><code>const val REGSTR_PATH_CLASS: String = &quot;System\\CurrentControlSet\\Services\\Class&quot;</code></div>
+<div class="d" id="REGSTR_PATH_DISPLAYSETTINGS"><code>const val REGSTR_PATH_DISPLAYSETTINGS: String = &quot;Display\\Settings&quot;</code></div>
+<div class="d" id="REGSTR_PATH_FONTS"><code>const val REGSTR_PATH_FONTS: String = &quot;Display\\Fonts&quot;</code></div>
+<div class="d" id="REGSTR_PATH_ENUM"><code>const val REGSTR_PATH_ENUM: String = &quot;Enum&quot;</code></div>
+<div class="d" id="REGSTR_PATH_ROOT"><code>const val REGSTR_PATH_ROOT: String = &quot;Enum\\Root&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CURRENTCONTROLSET"><code>const val REGSTR_PATH_CURRENTCONTROLSET: String = &quot;System\\CurrentControlSet&quot;</code></div>
+<div class="d" id="REGSTR_PATH_SYSTEMENUM"><code>const val REGSTR_PATH_SYSTEMENUM: String = &quot;System\\CurrentControlSet\\Enum&quot;</code></div>
+<div class="d" id="REGSTR_PATH_HWPROFILES"><code>const val REGSTR_PATH_HWPROFILES: String = &quot;System\\CurrentControlSet\\Hardware Profiles&quot;</code></div>
+<div class="d" id="REGSTR_PATH_HWPROFILESCURRENT"><code>const val REGSTR_PATH_HWPROFILESCURRENT: String = &quot;System\\CurrentControlSet\\Hardware Profiles\\Current&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CLASS_NT"><code>const val REGSTR_PATH_CLASS_NT: String = &quot;System\\CurrentControlSet\\Control\\Class&quot;</code></div>
+<div class="d" id="REGSTR_PATH_PER_HW_ID_STORAGE"><code>const val REGSTR_PATH_PER_HW_ID_STORAGE: String = &quot;Software\\Microsoft\\Windows NT\\CurrentVersion\\PerHwIdStorage&quot;</code></div>
+<div class="d" id="REGSTR_PATH_DEVICE_CLASSES"><code>const val REGSTR_PATH_DEVICE_CLASSES: String = &quot;System\\CurrentControlSet\\Control\\DeviceClasses&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CODEVICEINSTALLERS"><code>const val REGSTR_PATH_CODEVICEINSTALLERS: String = &quot;System\\CurrentControlSet\\Control\\CoDeviceInstallers&quot;</code></div>
+<div class="d" id="REGSTR_PATH_BUSINFORMATION"><code>const val REGSTR_PATH_BUSINFORMATION: String = &quot;System\\CurrentControlSet\\Control\\PnP\\BusInformation&quot;</code></div>
+<div class="d" id="REGSTR_PATH_SERVICES"><code>const val REGSTR_PATH_SERVICES: String = &quot;System\\CurrentControlSet\\Services&quot;</code></div>
+<div class="d" id="REGSTR_PATH_VXD"><code>const val REGSTR_PATH_VXD: String = &quot;System\\CurrentControlSet\\Services\\VxD&quot;</code></div>
+<div class="d" id="REGSTR_PATH_IOS"><code>const val REGSTR_PATH_IOS: String = &quot;System\\CurrentControlSet\\Services\\VxD\\IOS&quot;</code></div>
+<div class="d" id="REGSTR_PATH_VMM"><code>const val REGSTR_PATH_VMM: String = &quot;System\\CurrentControlSet\\Services\\VxD\\VMM&quot;</code></div>
+<div class="d" id="REGSTR_PATH_VPOWERD"><code>const val REGSTR_PATH_VPOWERD: String = &quot;System\\CurrentControlSet\\Services\\VxD\\VPOWERD&quot;</code></div>
+<div class="d" id="REGSTR_PATH_VNETSUP"><code>const val REGSTR_PATH_VNETSUP: String = &quot;System\\CurrentControlSet\\Services\\VxD\\VNETSUP&quot;</code></div>
+<div class="d" id="REGSTR_PATH_NWREDIR"><code>const val REGSTR_PATH_NWREDIR: String = &quot;System\\CurrentControlSet\\Services\\VxD\\NWREDIR&quot;</code></div>
+<div class="d" id="REGSTR_PATH_NCPSERVER"><code>const val REGSTR_PATH_NCPSERVER: String = &quot;System\\CurrentControlSet\\Services\\NcpServer\\Parameters&quot;</code></div>
+<div class="d" id="REGSTR_PATH_VCOMM"><code>const val REGSTR_PATH_VCOMM: String = &quot;System\\CurrentControlSet\\Services\\VxD\\VCOMM&quot;</code></div>
+<div class="d" id="REGSTR_PATH_IOARB"><code>const val REGSTR_PATH_IOARB: String = &quot;System\\CurrentControlSet\\Services\\Arbitrators\\IOArb&quot;</code></div>
+<div class="d" id="REGSTR_PATH_ADDRARB"><code>const val REGSTR_PATH_ADDRARB: String = &quot;System\\CurrentControlSet\\Services\\Arbitrators\\AddrArb&quot;</code></div>
+<div class="d" id="REGSTR_PATH_DMAARB"><code>const val REGSTR_PATH_DMAARB: String = &quot;System\\CurrentControlSet\\Services\\Arbitrators\\DMAArb&quot;</code></div>
+<div class="d" id="REGSTR_PATH_IRQARB"><code>const val REGSTR_PATH_IRQARB: String = &quot;System\\CurrentControlSet\\Services\\Arbitrators\\IRQArb&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CODEPAGE"><code>const val REGSTR_PATH_CODEPAGE: String = &quot;System\\CurrentControlSet\\Control\\Nls\\Codepage&quot;</code></div>
+<div class="d" id="REGSTR_PATH_FILESYSTEM"><code>const val REGSTR_PATH_FILESYSTEM: String = &quot;System\\CurrentControlSet\\Control\\FileSystem&quot;</code></div>
+<div class="d" id="REGSTR_PATH_FILESYSTEM_NOVOLTRACK"><code>const val REGSTR_PATH_FILESYSTEM_NOVOLTRACK: String = &quot;System\\CurrentControlSet\\Control\\FileSystem\\NoVolTrack&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CDFS"><code>const val REGSTR_PATH_CDFS: String = &quot;System\\CurrentControlSet\\Control\\FileSystem\\CDFS&quot;</code></div>
+<div class="d" id="REGSTR_PATH_WINBOOT"><code>const val REGSTR_PATH_WINBOOT: String = &quot;System\\CurrentControlSet\\Control\\WinBoot&quot;</code></div>
+<div class="d" id="REGSTR_PATH_INSTALLEDFILES"><code>const val REGSTR_PATH_INSTALLEDFILES: String = &quot;System\\CurrentControlSet\\Control\\InstalledFiles&quot;</code></div>
+<div class="d" id="REGSTR_PATH_VMM32FILES"><code>const val REGSTR_PATH_VMM32FILES: String = &quot;System\\CurrentControlSet\\Control\\VMM32Files&quot;</code></div>
+<div class="d" id="REGSTR_MAX_VALUE_LENGTH"><code>const val REGSTR_MAX_VALUE_LENGTH: UInt = 0x100u</code></div>
+<div class="d" id="REGSTR_KEY_DEVICE_PROPERTIES"><code>const val REGSTR_KEY_DEVICE_PROPERTIES: String = &quot;Properties&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SERVICE"><code>const val REGSTR_VAL_SERVICE: String = &quot;Service&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CLASSGUID"><code>const val REGSTR_VAL_CLASSGUID: String = &quot;ClassGUID&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISABLECOUNT"><code>const val REGSTR_VAL_DISABLECOUNT: String = &quot;DisableCount&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DOCKSTATE"><code>const val REGSTR_VAL_DOCKSTATE: String = &quot;DockState&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEVICE_INSTANCE"><code>const val REGSTR_VAL_DEVICE_INSTANCE: String = &quot;DeviceInstance&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYMBOLIC_LINK"><code>const val REGSTR_VAL_SYMBOLIC_LINK: String = &quot;SymbolicLink&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEFAULT"><code>const val REGSTR_VAL_DEFAULT: String = &quot;Default&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LOWERFILTERS"><code>const val REGSTR_VAL_LOWERFILTERS: String = &quot;LowerFilters&quot;</code></div>
+<div class="d" id="REGSTR_VAL_UPPERFILTERS"><code>const val REGSTR_VAL_UPPERFILTERS: String = &quot;UpperFilters&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LOCATION_INFORMATION"><code>const val REGSTR_VAL_LOCATION_INFORMATION: String = &quot;LocationInformation&quot;</code></div>
+<div class="d" id="REGSTR_VAL_UI_NUMBER"><code>const val REGSTR_VAL_UI_NUMBER: String = &quot;UINumber&quot;</code></div>
+<div class="d" id="REGSTR_VAL_UI_NUMBER_DESC_FORMAT"><code>const val REGSTR_VAL_UI_NUMBER_DESC_FORMAT: String = &quot;UINumberDescFormat&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CAPABILITIES"><code>const val REGSTR_VAL_CAPABILITIES: String = &quot;Capabilities&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ADDRESS"><code>const val REGSTR_VAL_ADDRESS: String = &quot;Address&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEVICE_TYPE"><code>const val REGSTR_VAL_DEVICE_TYPE: String = &quot;DeviceType&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEVICE_CHARACTERISTICS"><code>const val REGSTR_VAL_DEVICE_CHARACTERISTICS: String = &quot;DeviceCharacteristics&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEVICE_SECURITY_DESCRIPTOR"><code>const val REGSTR_VAL_DEVICE_SECURITY_DESCRIPTOR: String = &quot;Security&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEVICE_EXCLUSIVE"><code>const val REGSTR_VAL_DEVICE_EXCLUSIVE: String = &quot;Exclusive&quot;</code></div>
+<div class="d" id="REGSTR_VAL_RESOURCE_PICKER_TAGS"><code>const val REGSTR_VAL_RESOURCE_PICKER_TAGS: String = &quot;ResourcePickerTags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_RESOURCE_PICKER_EXCEPTIONS"><code>const val REGSTR_VAL_RESOURCE_PICKER_EXCEPTIONS: String = &quot;ResourcePickerExceptions&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CUSTOM_PROPERTY_CACHE_DATE"><code>const val REGSTR_VAL_CUSTOM_PROPERTY_CACHE_DATE: String = &quot;CustomPropertyCacheDate&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CUSTOM_PROPERTY_HW_ID_KEY"><code>const val REGSTR_VAL_CUSTOM_PROPERTY_HW_ID_KEY: String = &quot;CustomPropertyHwIdKey&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LAST_UPDATE_TIME"><code>const val REGSTR_VAL_LAST_UPDATE_TIME: String = &quot;LastUpdateTime&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CONTAINERID"><code>const val REGSTR_VAL_CONTAINERID: String = &quot;ContainerID&quot;</code></div>
+<div class="d" id="REGSTR_VAL_EJECT_PRIORITY"><code>const val REGSTR_VAL_EJECT_PRIORITY: String = &quot;EjectPriority&quot;</code></div>
+<div class="d" id="REGSTR_KEY_CONTROL"><code>const val REGSTR_KEY_CONTROL: String = &quot;Control&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ACTIVESERVICE"><code>const val REGSTR_VAL_ACTIVESERVICE: String = &quot;ActiveService&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LINKED"><code>const val REGSTR_VAL_LINKED: String = &quot;Linked&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PHYSICALDEVICEOBJECT"><code>const val REGSTR_VAL_PHYSICALDEVICEOBJECT: String = &quot;PhysicalDeviceObject&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REMOVAL_POLICY"><code>const val REGSTR_VAL_REMOVAL_POLICY: String = &quot;RemovalPolicy&quot;</code></div>
+<div class="d" id="REGSTR_KEY_FILTERS"><code>const val REGSTR_KEY_FILTERS: String = &quot;Filters&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LOWER_FILTER_DEFAULT_LEVEL"><code>const val REGSTR_VAL_LOWER_FILTER_DEFAULT_LEVEL: String = &quot;LowerFilterDefaultLevel&quot;</code></div>
+<div class="d" id="REGSTR_VAL_UPPER_FILTER_DEFAULT_LEVEL"><code>const val REGSTR_VAL_UPPER_FILTER_DEFAULT_LEVEL: String = &quot;UpperFilterDefaultLevel&quot;</code></div>
+<div class="d" id="REGSTR_KEY_LOWER_FILTER_LEVEL_DEFAULT"><code>const val REGSTR_KEY_LOWER_FILTER_LEVEL_DEFAULT: String = &quot;*Lower&quot;</code></div>
+<div class="d" id="REGSTR_KEY_UPPER_FILTER_LEVEL_DEFAULT"><code>const val REGSTR_KEY_UPPER_FILTER_LEVEL_DEFAULT: String = &quot;*Upper&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LOWER_FILTER_LEVELS"><code>const val REGSTR_VAL_LOWER_FILTER_LEVELS: String = &quot;LowerFilterLevels&quot;</code></div>
+<div class="d" id="REGSTR_VAL_UPPER_FILTER_LEVELS"><code>const val REGSTR_VAL_UPPER_FILTER_LEVELS: String = &quot;UpperFilterLevels&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CURRENT_VERSION"><code>const val REGSTR_VAL_CURRENT_VERSION: String = &quot;CurrentVersion&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CURRENT_BUILD"><code>const val REGSTR_VAL_CURRENT_BUILD: String = &quot;CurrentBuildNumber&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CURRENT_CSDVERSION"><code>const val REGSTR_VAL_CURRENT_CSDVERSION: String = &quot;CSDVersion&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CURRENT_TYPE"><code>const val REGSTR_VAL_CURRENT_TYPE: String = &quot;CurrentType&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BITSPERPIXEL"><code>const val REGSTR_VAL_BITSPERPIXEL: String = &quot;BitsPerPixel&quot;</code></div>
+<div class="d" id="REGSTR_VAL_RESOLUTION"><code>const val REGSTR_VAL_RESOLUTION: String = &quot;Resolution&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DPILOGICALX"><code>const val REGSTR_VAL_DPILOGICALX: String = &quot;DPILogicalX&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DPILOGICALY"><code>const val REGSTR_VAL_DPILOGICALY: String = &quot;DPILogicalY&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DPIPHYSICALX"><code>const val REGSTR_VAL_DPIPHYSICALX: String = &quot;DPIPhysicalX&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DPIPHYSICALY"><code>const val REGSTR_VAL_DPIPHYSICALY: String = &quot;DPIPhysicalY&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REFRESHRATE"><code>const val REGSTR_VAL_REFRESHRATE: String = &quot;RefreshRate&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISPLAYFLAGS"><code>const val REGSTR_VAL_DISPLAYFLAGS: String = &quot;DisplayFlags&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CONTROLPANEL"><code>const val REGSTR_PATH_CONTROLPANEL: String = &quot;Control Panel&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CONTROLSFOLDER"><code>const val REGSTR_PATH_CONTROLSFOLDER: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Controls Folder&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DOSCP"><code>const val REGSTR_VAL_DOSCP: String = &quot;OEMCP&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WINCP"><code>const val REGSTR_VAL_WINCP: String = &quot;ACP&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DONTUSEMEM"><code>const val REGSTR_VAL_DONTUSEMEM: String = &quot;DontAllocLastMem&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYSTEMROOT"><code>const val REGSTR_VAL_SYSTEMROOT: String = &quot;SystemRoot&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BOOTCOUNT"><code>const val REGSTR_VAL_BOOTCOUNT: String = &quot;BootCount&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REALNETSTART"><code>const val REGSTR_VAL_REALNETSTART: String = &quot;RealNetStart&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MEDIA"><code>const val REGSTR_VAL_MEDIA: String = &quot;MediaPath&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CONFIG"><code>const val REGSTR_VAL_CONFIG: String = &quot;ConfigPath&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEVICEPATH"><code>const val REGSTR_VAL_DEVICEPATH: String = &quot;DevicePath&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SRCPATH"><code>const val REGSTR_VAL_SRCPATH: String = &quot;SourcePath&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DRIVERCACHEPATH"><code>const val REGSTR_VAL_DRIVERCACHEPATH: String = &quot;DriverCachePath&quot;</code></div>
+<div class="d" id="REGSTR_VAL_OLDWINDIR"><code>const val REGSTR_VAL_OLDWINDIR: String = &quot;OldWinDir&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SETUPFLAGS"><code>const val REGSTR_VAL_SETUPFLAGS: String = &quot;SetupFlags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REGOWNER"><code>const val REGSTR_VAL_REGOWNER: String = &quot;RegisteredOwner&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REGORGANIZATION"><code>const val REGSTR_VAL_REGORGANIZATION: String = &quot;RegisteredOrganization&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LICENSINGINFO"><code>const val REGSTR_VAL_LICENSINGINFO: String = &quot;LicensingInfo&quot;</code></div>
+<div class="d" id="REGSTR_VAL_OLDMSDOSVER"><code>const val REGSTR_VAL_OLDMSDOSVER: String = &quot;OldMSDOSVer&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FIRSTINSTALLDATETIME"><code>const val REGSTR_VAL_FIRSTINSTALLDATETIME: String = &quot;FirstInstallDateTime&quot;</code></div>
+<div class="d" id="REGSTR_VAL_INSTALLTYPE"><code>const val REGSTR_VAL_INSTALLTYPE: String = &quot;InstallType&quot;</code></div>
+<div class="d" id="IT_COMPACT"><code>const val IT_COMPACT: UInt = 0x0u</code></div>
+<div class="d" id="IT_TYPICAL"><code>const val IT_TYPICAL: UInt = 0x1u</code></div>
+<div class="d" id="IT_PORTABLE"><code>const val IT_PORTABLE: UInt = 0x2u</code></div>
+<div class="d" id="IT_CUSTOM"><code>const val IT_CUSTOM: UInt = 0x3u</code></div>
+<div class="d" id="REGSTR_VAL_WRAPPER"><code>const val REGSTR_VAL_WRAPPER: String = &quot;Wrapper&quot;</code></div>
+<div class="d" id="REGSTR_KEY_RUNHISTORY"><code>const val REGSTR_KEY_RUNHISTORY: String = &quot;RunHistory&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTALIVEINTERVAL"><code>const val REGSTR_VAL_LASTALIVEINTERVAL: String = &quot;TimeStampInterval&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DIRTYSHUTDOWN"><code>const val REGSTR_VAL_DIRTYSHUTDOWN: String = &quot;DirtyShutdown&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DIRTYSHUTDOWNTIME"><code>const val REGSTR_VAL_DIRTYSHUTDOWNTIME: String = &quot;DirtyShutdownTime&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BT"><code>const val REGSTR_VAL_BT: String = &quot;6005BT&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTCOMPUTERNAME"><code>const val REGSTR_VAL_LASTCOMPUTERNAME: String = &quot;LastComputerName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTALIVEBT"><code>const val REGSTR_VAL_LASTALIVEBT: String = &quot;LastAliveBT&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTALIVESTAMP"><code>const val REGSTR_VAL_LASTALIVESTAMP: String = &quot;LastAliveStamp&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTALIVESTAMPFORCED"><code>const val REGSTR_VAL_LASTALIVESTAMPFORCED: String = &quot;LastAliveStampForced&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTALIVESTAMPINTERVAL"><code>const val REGSTR_VAL_LASTALIVESTAMPINTERVAL: String = &quot;LastAliveStampInterval&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTALIVESTAMPPOLICYINTERVAL"><code>const val REGSTR_VAL_LASTALIVESTAMPPOLICYINTERVAL: String = &quot;LastAliveStampPolicyInterval&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTALIVEUPTIME"><code>const val REGSTR_VAL_LASTALIVEUPTIME: String = &quot;LastAliveUptime&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTALIVEPMPOLICY"><code>const val REGSTR_VAL_LASTALIVEPMPOLICY: String = &quot;LastAlivePMPolicy&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REASONCODE"><code>const val REGSTR_VAL_REASONCODE: String = &quot;ReasonCode&quot;</code></div>
+<div class="d" id="REGSTR_VAL_COMMENT"><code>const val REGSTR_VAL_COMMENT: String = &quot;Comment&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHUTDOWNREASON"><code>const val REGSTR_VAL_SHUTDOWNREASON: String = &quot;ShutdownReason&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHUTDOWNREASON_CODE"><code>const val REGSTR_VAL_SHUTDOWNREASON_CODE: String = &quot;ShutdownReasonCode&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHUTDOWNREASON_COMMENT"><code>const val REGSTR_VAL_SHUTDOWNREASON_COMMENT: String = &quot;ShutdownReasonComment&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHUTDOWNREASON_PROCESS"><code>const val REGSTR_VAL_SHUTDOWNREASON_PROCESS: String = &quot;ShutdownReasonProcess&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHUTDOWNREASON_USERNAME"><code>const val REGSTR_VAL_SHUTDOWNREASON_USERNAME: String = &quot;ShutdownReasonUserName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHOWREASONUI"><code>const val REGSTR_VAL_SHOWREASONUI: String = &quot;ShutdownReasonUI&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHUTDOWN_IGNORE_PREDEFINED"><code>const val REGSTR_VAL_SHUTDOWN_IGNORE_PREDEFINED: String = &quot;ShutdownIgnorePredefinedReasons&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHUTDOWN_STATE_SNAPSHOT"><code>const val REGSTR_VAL_SHUTDOWN_STATE_SNAPSHOT: String = &quot;ShutdownStateSnapshot&quot;</code></div>
+<div class="d" id="REGSTR_KEY_SETUP"><code>const val REGSTR_KEY_SETUP: String = &quot;\\Setup&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BOOTDIR"><code>const val REGSTR_VAL_BOOTDIR: String = &quot;BootDir&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WINBOOTDIR"><code>const val REGSTR_VAL_WINBOOTDIR: String = &quot;WinbootDir&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WINDIR"><code>const val REGSTR_VAL_WINDIR: String = &quot;WinDir&quot;</code></div>
+<div class="d" id="REGSTR_VAL_APPINSTPATH"><code>const val REGSTR_VAL_APPINSTPATH: String = &quot;AppInstallPath&quot;</code></div>
+<div class="d" id="REGSTR_KEY_EBDFILESLOCAL"><code>const val REGSTR_KEY_EBDFILESLOCAL: String = &quot;EBDFilesLocale&quot;</code></div>
+<div class="d" id="REGSTR_KEY_EBDFILESKEYBOARD"><code>const val REGSTR_KEY_EBDFILESKEYBOARD: String = &quot;EBDFilesKeyboard&quot;</code></div>
+<div class="d" id="REGSTR_KEY_EBDAUTOEXECBATLOCAL"><code>const val REGSTR_KEY_EBDAUTOEXECBATLOCAL: String = &quot;EBDAutoexecBatLocale&quot;</code></div>
+<div class="d" id="REGSTR_KEY_EBDAUTOEXECBATKEYBOARD"><code>const val REGSTR_KEY_EBDAUTOEXECBATKEYBOARD: String = &quot;EBDAutoexecBatKeyboard&quot;</code></div>
+<div class="d" id="REGSTR_KEY_EBDCONFIGSYSLOCAL"><code>const val REGSTR_KEY_EBDCONFIGSYSLOCAL: String = &quot;EBDConfigSysLocale&quot;</code></div>
+<div class="d" id="REGSTR_KEY_EBDCONFIGSYSKEYBOARD"><code>const val REGSTR_KEY_EBDCONFIGSYSKEYBOARD: String = &quot;EBDConfigSysKeyboard&quot;</code></div>
+<div class="d" id="REGSTR_VAL_POLICY"><code>const val REGSTR_VAL_POLICY: String = &quot;Policy&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BEHAVIOR_ON_FAILED_VERIFY"><code>const val REGSTR_VAL_BEHAVIOR_ON_FAILED_VERIFY: String = &quot;BehaviorOnFailedVerify&quot;</code></div>
+<div class="d" id="DRIVERSIGN_NONE"><code>const val DRIVERSIGN_NONE: UInt = 0x0u</code></div>
+<div class="d" id="DRIVERSIGN_WARNING"><code>const val DRIVERSIGN_WARNING: UInt = 0x1u</code></div>
+<div class="d" id="DRIVERSIGN_BLOCKING"><code>const val DRIVERSIGN_BLOCKING: UInt = 0x2u</code></div>
+<div class="d" id="REGSTR_VAL_MSDOSMODE"><code>const val REGSTR_VAL_MSDOSMODE: String = &quot;MSDOSMode&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MSDOSMODEDISCARD"><code>const val REGSTR_VAL_MSDOSMODEDISCARD: String = &quot;Discard&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DOSOPTGLOBALFLAGS"><code>const val REGSTR_VAL_DOSOPTGLOBALFLAGS: String = &quot;GlobalFlags&quot;</code></div>
+<div class="d" id="DOSOPTGF_DEFCLEAN"><code>const val DOSOPTGF_DEFCLEAN: Int = 1</code></div>
+<div class="d" id="REGSTR_VAL_DOSOPTFLAGS"><code>const val REGSTR_VAL_DOSOPTFLAGS: String = &quot;Flags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_OPTORDER"><code>const val REGSTR_VAL_OPTORDER: String = &quot;Order&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CONFIGSYS"><code>const val REGSTR_VAL_CONFIGSYS: String = &quot;Config.Sys&quot;</code></div>
+<div class="d" id="REGSTR_VAL_AUTOEXEC"><code>const val REGSTR_VAL_AUTOEXEC: String = &quot;Autoexec.Bat&quot;</code></div>
+<div class="d" id="REGSTR_VAL_STDDOSOPTION"><code>const val REGSTR_VAL_STDDOSOPTION: String = &quot;StdOption&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DOSOPTTIP"><code>const val REGSTR_VAL_DOSOPTTIP: String = &quot;TipText&quot;</code></div>
+<div class="d" id="DOSOPTF_DEFAULT"><code>const val DOSOPTF_DEFAULT: Int = 1</code></div>
+<div class="d" id="DOSOPTF_SUPPORTED"><code>const val DOSOPTF_SUPPORTED: Int = 2</code></div>
+<div class="d" id="DOSOPTF_ALWAYSUSE"><code>const val DOSOPTF_ALWAYSUSE: Int = 4</code></div>
+<div class="d" id="DOSOPTF_USESPMODE"><code>const val DOSOPTF_USESPMODE: Int = 8</code></div>
+<div class="d" id="DOSOPTF_PROVIDESUMB"><code>const val DOSOPTF_PROVIDESUMB: Int = 16</code></div>
+<div class="d" id="DOSOPTF_NEEDSETUP"><code>const val DOSOPTF_NEEDSETUP: Int = 32</code></div>
+<div class="d" id="DOSOPTF_INDOSSTART"><code>const val DOSOPTF_INDOSSTART: Int = 64</code></div>
+<div class="d" id="DOSOPTF_MULTIPLE"><code>const val DOSOPTF_MULTIPLE: Int = 128</code></div>
+<div class="d" id="SUF_FIRSTTIME"><code>const val SUF_FIRSTTIME: Int = 1</code></div>
+<div class="d" id="SUF_EXPRESS"><code>const val SUF_EXPRESS: Int = 2</code></div>
+<div class="d" id="SUF_BATCHINF"><code>const val SUF_BATCHINF: Int = 4</code></div>
+<div class="d" id="SUF_CLEAN"><code>const val SUF_CLEAN: Int = 8</code></div>
+<div class="d" id="SUF_INSETUP"><code>const val SUF_INSETUP: Int = 16</code></div>
+<div class="d" id="SUF_NETSETUP"><code>const val SUF_NETSETUP: Int = 32</code></div>
+<div class="d" id="SUF_NETHDBOOT"><code>const val SUF_NETHDBOOT: Int = 64</code></div>
+<div class="d" id="SUF_NETRPLBOOT"><code>const val SUF_NETRPLBOOT: Int = 128</code></div>
+<div class="d" id="SUF_SBSCOPYOK"><code>const val SUF_SBSCOPYOK: Int = 256</code></div>
+<div class="d" id="REGSTR_VAL_DOSPAGER"><code>const val REGSTR_VAL_DOSPAGER: String = &quot;DOSPager&quot;</code></div>
+<div class="d" id="REGSTR_VAL_VXDGROUPS"><code>const val REGSTR_VAL_VXDGROUPS: String = &quot;VXDGroups&quot;</code></div>
+<div class="d" id="REGSTR_VAL_VPOWERDFLAGS"><code>const val REGSTR_VAL_VPOWERDFLAGS: String = &quot;Flags&quot;</code></div>
+<div class="d" id="VPDF_DISABLEPWRMGMT"><code>const val VPDF_DISABLEPWRMGMT: UInt = 0x1u</code></div>
+<div class="d" id="VPDF_FORCEAPM10MODE"><code>const val VPDF_FORCEAPM10MODE: UInt = 0x2u</code></div>
+<div class="d" id="VPDF_SKIPINTELSLCHECK"><code>const val VPDF_SKIPINTELSLCHECK: UInt = 0x4u</code></div>
+<div class="d" id="VPDF_DISABLEPWRSTATUSPOLL"><code>const val VPDF_DISABLEPWRSTATUSPOLL: UInt = 0x8u</code></div>
+<div class="d" id="VPDF_DISABLERINGRESUME"><code>const val VPDF_DISABLERINGRESUME: UInt = 0x10u</code></div>
+<div class="d" id="VPDF_SHOWMULTIBATT"><code>const val VPDF_SHOWMULTIBATT: UInt = 0x20u</code></div>
+<div class="d" id="BIF_SHOWSIMILARDRIVERS"><code>const val BIF_SHOWSIMILARDRIVERS: UInt = 0x1u</code></div>
+<div class="d" id="BIF_RAWDEVICENEEDSDRIVER"><code>const val BIF_RAWDEVICENEEDSDRIVER: UInt = 0x2u</code></div>
+<div class="d" id="REGSTR_VAL_WORKGROUP"><code>const val REGSTR_VAL_WORKGROUP: String = &quot;Workgroup&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DIRECTHOST"><code>const val REGSTR_VAL_DIRECTHOST: String = &quot;DirectHost&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FILESHARING"><code>const val REGSTR_VAL_FILESHARING: String = &quot;FileSharing&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRINTSHARING"><code>const val REGSTR_VAL_PRINTSHARING: String = &quot;PrintSharing&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FIRSTNETDRIVE"><code>const val REGSTR_VAL_FIRSTNETDRIVE: String = &quot;FirstNetworkDrive&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MAXCONNECTIONS"><code>const val REGSTR_VAL_MAXCONNECTIONS: String = &quot;MaxConnections&quot;</code></div>
+<div class="d" id="REGSTR_VAL_APISUPPORT"><code>const val REGSTR_VAL_APISUPPORT: String = &quot;APISupport&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MAXRETRY"><code>const val REGSTR_VAL_MAXRETRY: String = &quot;MaxRetry&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MINRETRY"><code>const val REGSTR_VAL_MINRETRY: String = &quot;MinRetry&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SUPPORTLFN"><code>const val REGSTR_VAL_SUPPORTLFN: String = &quot;SupportLFN&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SUPPORTBURST"><code>const val REGSTR_VAL_SUPPORTBURST: String = &quot;SupportBurst&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SUPPORTTUNNELLING"><code>const val REGSTR_VAL_SUPPORTTUNNELLING: String = &quot;SupportTunnelling&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FULLTRACE"><code>const val REGSTR_VAL_FULLTRACE: String = &quot;FullTrace&quot;</code></div>
+<div class="d" id="REGSTR_VAL_READCACHING"><code>const val REGSTR_VAL_READCACHING: String = &quot;ReadCaching&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHOWDOTS"><code>const val REGSTR_VAL_SHOWDOTS: String = &quot;ShowDots&quot;</code></div>
+<div class="d" id="REGSTR_VAL_GAPTIME"><code>const val REGSTR_VAL_GAPTIME: String = &quot;GapTime&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SEARCHMODE"><code>const val REGSTR_VAL_SEARCHMODE: String = &quot;SearchMode&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHELLVERSION"><code>const val REGSTR_VAL_SHELLVERSION: String = &quot;ShellVersion&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MAXLIP"><code>const val REGSTR_VAL_MAXLIP: String = &quot;MaxLIP&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRESERVECASE"><code>const val REGSTR_VAL_PRESERVECASE: String = &quot;PreserveCase&quot;</code></div>
+<div class="d" id="REGSTR_VAL_OPTIMIZESFN"><code>const val REGSTR_VAL_OPTIMIZESFN: String = &quot;OptimizeSFN&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NCP_BROWSEMASTER"><code>const val REGSTR_VAL_NCP_BROWSEMASTER: String = &quot;BrowseMaster&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NCP_USEPEERBROWSING"><code>const val REGSTR_VAL_NCP_USEPEERBROWSING: String = &quot;Use_PeerBrowsing&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NCP_USESAP"><code>const val REGSTR_VAL_NCP_USESAP: String = &quot;Use_Sap&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PCCARD_POWER"><code>const val REGSTR_VAL_PCCARD_POWER: String = &quot;EnablePowerManagement&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WIN31FILESYSTEM"><code>const val REGSTR_VAL_WIN31FILESYSTEM: String = &quot;Win31FileSystem&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRESERVELONGNAMES"><code>const val REGSTR_VAL_PRESERVELONGNAMES: String = &quot;PreserveLongNames&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DRIVEWRITEBEHIND"><code>const val REGSTR_VAL_DRIVEWRITEBEHIND: String = &quot;DriveWriteBehind&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ASYNCFILECOMMIT"><code>const val REGSTR_VAL_ASYNCFILECOMMIT: String = &quot;AsyncFileCommit&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PATHCACHECOUNT"><code>const val REGSTR_VAL_PATHCACHECOUNT: String = &quot;PathCache&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NAMECACHECOUNT"><code>const val REGSTR_VAL_NAMECACHECOUNT: String = &quot;NameCache&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CONTIGFILEALLOC"><code>const val REGSTR_VAL_CONTIGFILEALLOC: String = &quot;ContigFileAllocSize&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FREESPACERATIO"><code>const val REGSTR_VAL_FREESPACERATIO: String = &quot;FreeSpaceRatio&quot;</code></div>
+<div class="d" id="REGSTR_VAL_VOLIDLETIMEOUT"><code>const val REGSTR_VAL_VOLIDLETIMEOUT: String = &quot;VolumeIdleTimeout&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BUFFIDLETIMEOUT"><code>const val REGSTR_VAL_BUFFIDLETIMEOUT: String = &quot;BufferIdleTimeout&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BUFFAGETIMEOUT"><code>const val REGSTR_VAL_BUFFAGETIMEOUT: String = &quot;BufferAgeTimeout&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NAMENUMERICTAIL"><code>const val REGSTR_VAL_NAMENUMERICTAIL: String = &quot;NameNumericTail&quot;</code></div>
+<div class="d" id="REGSTR_VAL_READAHEADTHRESHOLD"><code>const val REGSTR_VAL_READAHEADTHRESHOLD: String = &quot;ReadAheadThreshold&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DOUBLEBUFFER"><code>const val REGSTR_VAL_DOUBLEBUFFER: String = &quot;DoubleBuffer&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SOFTCOMPATMODE"><code>const val REGSTR_VAL_SOFTCOMPATMODE: String = &quot;SoftCompatMode&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DRIVESPINDOWN"><code>const val REGSTR_VAL_DRIVESPINDOWN: String = &quot;DriveSpinDown&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FORCEPMIO"><code>const val REGSTR_VAL_FORCEPMIO: String = &quot;ForcePMIO&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FORCERMIO"><code>const val REGSTR_VAL_FORCERMIO: String = &quot;ForceRMIO&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTBOOTPMDRVS"><code>const val REGSTR_VAL_LASTBOOTPMDRVS: String = &quot;LastBootPMDrvs&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ACSPINDOWNPREVIOUS"><code>const val REGSTR_VAL_ACSPINDOWNPREVIOUS: String = &quot;ACSpinDownPrevious&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BATSPINDOWNPREVIOUS"><code>const val REGSTR_VAL_BATSPINDOWNPREVIOUS: String = &quot;BatSpinDownPrevious&quot;</code></div>
+<div class="d" id="REGSTR_VAL_VIRTUALHDIRQ"><code>const val REGSTR_VAL_VIRTUALHDIRQ: String = &quot;VirtualHDIRQ&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SRVNAMECACHECOUNT"><code>const val REGSTR_VAL_SRVNAMECACHECOUNT: String = &quot;ServerNameCacheMax&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SRVNAMECACHE"><code>const val REGSTR_VAL_SRVNAMECACHE: String = &quot;ServerNameCache&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SRVNAMECACHENETPROV"><code>const val REGSTR_VAL_SRVNAMECACHENETPROV: String = &quot;ServerNameCacheNumNets&quot;</code></div>
+<div class="d" id="REGSTR_VAL_AUTOMOUNT"><code>const val REGSTR_VAL_AUTOMOUNT: String = &quot;AutoMountDrives&quot;</code></div>
+<div class="d" id="REGSTR_VAL_COMPRESSIONMETHOD"><code>const val REGSTR_VAL_COMPRESSIONMETHOD: String = &quot;CompressionAlgorithm&quot;</code></div>
+<div class="d" id="REGSTR_VAL_COMPRESSIONTHRESHOLD"><code>const val REGSTR_VAL_COMPRESSIONTHRESHOLD: String = &quot;CompressionThreshold&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ACDRIVESPINDOWN"><code>const val REGSTR_VAL_ACDRIVESPINDOWN: String = &quot;ACDriveSpinDown&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BATDRIVESPINDOWN"><code>const val REGSTR_VAL_BATDRIVESPINDOWN: String = &quot;BatDriveSpinDown&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDCACHESIZE"><code>const val REGSTR_VAL_CDCACHESIZE: String = &quot;CacheSize&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDPREFETCH"><code>const val REGSTR_VAL_CDPREFETCH: String = &quot;Prefetch&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDPREFETCHTAIL"><code>const val REGSTR_VAL_CDPREFETCHTAIL: String = &quot;PrefetchTail&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDRAWCACHE"><code>const val REGSTR_VAL_CDRAWCACHE: String = &quot;RawCache&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDEXTERRORS"><code>const val REGSTR_VAL_CDEXTERRORS: String = &quot;ExtendedErrors&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDSVDSENSE"><code>const val REGSTR_VAL_CDSVDSENSE: String = &quot;SVDSense&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDSHOWVERSIONS"><code>const val REGSTR_VAL_CDSHOWVERSIONS: String = &quot;ShowVersions&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDCOMPATNAMES"><code>const val REGSTR_VAL_CDCOMPATNAMES: String = &quot;MSCDEXCompatNames&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDNOREADAHEAD"><code>const val REGSTR_VAL_CDNOREADAHEAD: String = &quot;NoReadAhead&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SCSI"><code>const val REGSTR_VAL_SCSI: String = &quot;SCSI\\&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ESDI"><code>const val REGSTR_VAL_ESDI: String = &quot;ESDI\\&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FLOP"><code>const val REGSTR_VAL_FLOP: String = &quot;FLOP\\&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISK"><code>const val REGSTR_VAL_DISK: String = &quot;GenDisk&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDROM"><code>const val REGSTR_VAL_CDROM: String = &quot;GenCD&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TAPE"><code>const val REGSTR_VAL_TAPE: String = &quot;TAPE&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SCANNER"><code>const val REGSTR_VAL_SCANNER: String = &quot;SCANNER&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FLOPPY"><code>const val REGSTR_VAL_FLOPPY: String = &quot;FLOPPY&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SCSITID"><code>const val REGSTR_VAL_SCSITID: String = &quot;SCSITargetID&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SCSILUN"><code>const val REGSTR_VAL_SCSILUN: String = &quot;SCSILUN&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REVLEVEL"><code>const val REGSTR_VAL_REVLEVEL: String = &quot;RevisionLevel&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRODUCTID"><code>const val REGSTR_VAL_PRODUCTID: String = &quot;ProductId&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRODUCTTYPE"><code>const val REGSTR_VAL_PRODUCTTYPE: String = &quot;ProductType&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEVTYPE"><code>const val REGSTR_VAL_DEVTYPE: String = &quot;DeviceType&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REMOVABLE"><code>const val REGSTR_VAL_REMOVABLE: String = &quot;Removable&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CURDRVLET"><code>const val REGSTR_VAL_CURDRVLET: String = &quot;CurrentDriveLetterAssignment&quot;</code></div>
+<div class="d" id="REGSTR_VAL_USRDRVLET"><code>const val REGSTR_VAL_USRDRVLET: String = &quot;UserDriveLetterAssignment&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYNCDATAXFER"><code>const val REGSTR_VAL_SYNCDATAXFER: String = &quot;SyncDataXfer&quot;</code></div>
+<div class="d" id="REGSTR_VAL_AUTOINSNOTE"><code>const val REGSTR_VAL_AUTOINSNOTE: String = &quot;AutoInsertNotification&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISCONNECT"><code>const val REGSTR_VAL_DISCONNECT: String = &quot;Disconnect&quot;</code></div>
+<div class="d" id="REGSTR_VAL_INT13"><code>const val REGSTR_VAL_INT13: String = &quot;Int13&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PMODE_INT13"><code>const val REGSTR_VAL_PMODE_INT13: String = &quot;PModeInt13&quot;</code></div>
+<div class="d" id="REGSTR_VAL_USERSETTINGS"><code>const val REGSTR_VAL_USERSETTINGS: String = &quot;AdapterSettings&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NOIDE"><code>const val REGSTR_VAL_NOIDE: String = &quot;NoIDE&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISKCLASSNAME"><code>const val REGSTR_VAL_DISKCLASSNAME: String = &quot;DiskDrive&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CDROMCLASSNAME"><code>const val REGSTR_VAL_CDROMCLASSNAME: String = &quot;CDROM&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FORCELOAD"><code>const val REGSTR_VAL_FORCELOAD: String = &quot;ForceLoadPD&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FORCEFIFO"><code>const val REGSTR_VAL_FORCEFIFO: String = &quot;ForceFIFO&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FORCECL"><code>const val REGSTR_VAL_FORCECL: String = &quot;ForceChangeLine&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NOUSECLASS"><code>const val REGSTR_VAL_NOUSECLASS: String = &quot;NoUseClass&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NOINSTALLCLASS"><code>const val REGSTR_VAL_NOINSTALLCLASS: String = &quot;NoInstallClass&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NODISPLAYCLASS"><code>const val REGSTR_VAL_NODISPLAYCLASS: String = &quot;NoDisplayClass&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SILENTINSTALL"><code>const val REGSTR_VAL_SILENTINSTALL: String = &quot;SilentInstall&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FSFILTERCLASS"><code>const val REGSTR_VAL_FSFILTERCLASS: String = &quot;FSFilterClass&quot;</code></div>
+<div class="d" id="REGSTR_KEY_PCMCIA_CLASS"><code>const val REGSTR_KEY_PCMCIA_CLASS: String = &quot;PCMCIA&quot;</code></div>
+<div class="d" id="REGSTR_KEY_SCSI_CLASS"><code>const val REGSTR_KEY_SCSI_CLASS: String = &quot;SCSIAdapter&quot;</code></div>
+<div class="d" id="REGSTR_KEY_PORTS_CLASS"><code>const val REGSTR_KEY_PORTS_CLASS: String = &quot;ports&quot;</code></div>
+<div class="d" id="REGSTR_KEY_MEDIA_CLASS"><code>const val REGSTR_KEY_MEDIA_CLASS: String = &quot;MEDIA&quot;</code></div>
+<div class="d" id="REGSTR_KEY_DISPLAY_CLASS"><code>const val REGSTR_KEY_DISPLAY_CLASS: String = &quot;Display&quot;</code></div>
+<div class="d" id="REGSTR_KEY_KEYBOARD_CLASS"><code>const val REGSTR_KEY_KEYBOARD_CLASS: String = &quot;Keyboard&quot;</code></div>
+<div class="d" id="REGSTR_KEY_MOUSE_CLASS"><code>const val REGSTR_KEY_MOUSE_CLASS: String = &quot;Mouse&quot;</code></div>
+<div class="d" id="REGSTR_KEY_MONITOR_CLASS"><code>const val REGSTR_KEY_MONITOR_CLASS: String = &quot;Monitor&quot;</code></div>
+<div class="d" id="REGSTR_KEY_MODEM_CLASS"><code>const val REGSTR_KEY_MODEM_CLASS: String = &quot;Modem&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PCMCIA_OPT"><code>const val REGSTR_VAL_PCMCIA_OPT: String = &quot;Options&quot;</code></div>
+<div class="d" id="PCMCIA_OPT_HAVE_SOCKET"><code>const val PCMCIA_OPT_HAVE_SOCKET: Int = 1</code></div>
+<div class="d" id="PCMCIA_OPT_AUTOMEM"><code>const val PCMCIA_OPT_AUTOMEM: Int = 4</code></div>
+<div class="d" id="PCMCIA_OPT_NO_SOUND"><code>const val PCMCIA_OPT_NO_SOUND: Int = 8</code></div>
+<div class="d" id="PCMCIA_OPT_NO_AUDIO"><code>const val PCMCIA_OPT_NO_AUDIO: Int = 16</code></div>
+<div class="d" id="PCMCIA_OPT_NO_APMREMOVE"><code>const val PCMCIA_OPT_NO_APMREMOVE: Int = 32</code></div>
+<div class="d" id="REGSTR_VAL_PCMCIA_MEM"><code>const val REGSTR_VAL_PCMCIA_MEM: String = &quot;Memory&quot;</code></div>
+<div class="d" id="PCMCIA_DEF_MEMBEGIN"><code>const val PCMCIA_DEF_MEMBEGIN: UInt = 0xc0000u</code></div>
+<div class="d" id="PCMCIA_DEF_MEMEND"><code>const val PCMCIA_DEF_MEMEND: UInt = 0xffffffu</code></div>
+<div class="d" id="PCMCIA_DEF_MEMLEN"><code>const val PCMCIA_DEF_MEMLEN: UInt = 0x1000u</code></div>
+<div class="d" id="REGSTR_VAL_PCMCIA_ALLOC"><code>const val REGSTR_VAL_PCMCIA_ALLOC: String = &quot;AllocMemWin&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PCMCIA_ATAD"><code>const val REGSTR_VAL_PCMCIA_ATAD: String = &quot;ATADelay&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PCMCIA_SIZ"><code>const val REGSTR_VAL_PCMCIA_SIZ: String = &quot;MinRegionSize&quot;</code></div>
+<div class="d" id="PCMCIA_DEF_MIN_REGION"><code>const val PCMCIA_DEF_MIN_REGION: UInt = 0x10000u</code></div>
+<div class="d" id="REGSTR_VAL_P1284MDL"><code>const val REGSTR_VAL_P1284MDL: String = &quot;Model&quot;</code></div>
+<div class="d" id="REGSTR_VAL_P1284MFG"><code>const val REGSTR_VAL_P1284MFG: String = &quot;Manufacturer&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ISAPNP"><code>const val REGSTR_VAL_ISAPNP: String = &quot;ISAPNP&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ISAPNP_RDP_OVERRIDE"><code>const val REGSTR_VAL_ISAPNP_RDP_OVERRIDE: String = &quot;RDPOverRide&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PCI"><code>const val REGSTR_VAL_PCI: String = &quot;PCI&quot;</code></div>
+<div class="d" id="REGSTR_PCI_OPTIONS"><code>const val REGSTR_PCI_OPTIONS: String = &quot;Options&quot;</code></div>
+<div class="d" id="REGSTR_PCI_DUAL_IDE"><code>const val REGSTR_PCI_DUAL_IDE: String = &quot;PCIDualIDE&quot;</code></div>
+<div class="d" id="PCI_OPTIONS_USE_BIOS"><code>const val PCI_OPTIONS_USE_BIOS: Int = 1</code></div>
+<div class="d" id="PCI_OPTIONS_USE_IRQ_STEERING"><code>const val PCI_OPTIONS_USE_IRQ_STEERING: Int = 2</code></div>
+<div class="d" id="AGP_FLAG_NO_1X_RATE"><code>const val AGP_FLAG_NO_1X_RATE: Int = 1</code></div>
+<div class="d" id="AGP_FLAG_NO_2X_RATE"><code>const val AGP_FLAG_NO_2X_RATE: Int = 2</code></div>
+<div class="d" id="AGP_FLAG_NO_4X_RATE"><code>const val AGP_FLAG_NO_4X_RATE: Int = 4</code></div>
+<div class="d" id="AGP_FLAG_NO_8X_RATE"><code>const val AGP_FLAG_NO_8X_RATE: Int = 8</code></div>
+<div class="d" id="AGP_FLAG_REVERSE_INITIALIZATION"><code>const val AGP_FLAG_REVERSE_INITIALIZATION: Int = 128</code></div>
+<div class="d" id="AGP_FLAG_NO_SBA_ENABLE"><code>const val AGP_FLAG_NO_SBA_ENABLE: Int = 256</code></div>
+<div class="d" id="AGP_FLAG_NO_FW_ENABLE"><code>const val AGP_FLAG_NO_FW_ENABLE: Int = 512</code></div>
+<div class="d" id="AGP_FLAG_SPECIAL_TARGET"><code>const val AGP_FLAG_SPECIAL_TARGET: Int = 1048575</code></div>
+<div class="d" id="AGP_FLAG_SPECIAL_RESERVE"><code>const val AGP_FLAG_SPECIAL_RESERVE: Int = 1015808</code></div>
+<div class="d" id="REGSTR_KEY_CRASHES"><code>const val REGSTR_KEY_CRASHES: String = &quot;Crashes&quot;</code></div>
+<div class="d" id="REGSTR_KEY_DANGERS"><code>const val REGSTR_KEY_DANGERS: String = &quot;Dangers&quot;</code></div>
+<div class="d" id="REGSTR_KEY_DETMODVARS"><code>const val REGSTR_KEY_DETMODVARS: String = &quot;DetModVars&quot;</code></div>
+<div class="d" id="REGSTR_KEY_NDISINFO"><code>const val REGSTR_KEY_NDISINFO: String = &quot;NDISInfo&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PROTINIPATH"><code>const val REGSTR_VAL_PROTINIPATH: String = &quot;ProtIniPath&quot;</code></div>
+<div class="d" id="REGSTR_VAL_RESOURCES"><code>const val REGSTR_VAL_RESOURCES: String = &quot;Resources&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CRASHFUNCS"><code>const val REGSTR_VAL_CRASHFUNCS: String = &quot;CrashFuncs&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CLASS"><code>const val REGSTR_VAL_CLASS: String = &quot;Class&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CLASSDESC"><code>const val REGSTR_VAL_CLASSDESC: String = &quot;ClassDesc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEVDESC"><code>const val REGSTR_VAL_DEVDESC: String = &quot;DeviceDesc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BOOTCONFIG"><code>const val REGSTR_VAL_BOOTCONFIG: String = &quot;BootConfig&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DETFUNC"><code>const val REGSTR_VAL_DETFUNC: String = &quot;DetFunc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DETFLAGS"><code>const val REGSTR_VAL_DETFLAGS: String = &quot;DetFlags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_COMPATIBLEIDS"><code>const val REGSTR_VAL_COMPATIBLEIDS: String = &quot;CompatibleIDs&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DETCONFIG"><code>const val REGSTR_VAL_DETCONFIG: String = &quot;DetConfig&quot;</code></div>
+<div class="d" id="REGSTR_VAL_VERIFYKEY"><code>const val REGSTR_VAL_VERIFYKEY: String = &quot;VerifyKey&quot;</code></div>
+<div class="d" id="REGSTR_VAL_COMINFO"><code>const val REGSTR_VAL_COMINFO: String = &quot;ComInfo&quot;</code></div>
+<div class="d" id="REGSTR_VAL_INFNAME"><code>const val REGSTR_VAL_INFNAME: String = &quot;InfName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CARDSPECIFIC"><code>const val REGSTR_VAL_CARDSPECIFIC: String = &quot;CardSpecific&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NETOSTYPE"><code>const val REGSTR_VAL_NETOSTYPE: String = &quot;NetOSType&quot;</code></div>
+<div class="d" id="REGSTR_DATA_NETOS_NDIS"><code>const val REGSTR_DATA_NETOS_NDIS: String = &quot;NDIS&quot;</code></div>
+<div class="d" id="REGSTR_DATA_NETOS_ODI"><code>const val REGSTR_DATA_NETOS_ODI: String = &quot;ODI&quot;</code></div>
+<div class="d" id="REGSTR_DATA_NETOS_IPX"><code>const val REGSTR_DATA_NETOS_IPX: String = &quot;IPX&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MFG"><code>const val REGSTR_VAL_MFG: String = &quot;Mfg&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SCAN_ONLY_FIRST"><code>const val REGSTR_VAL_SCAN_ONLY_FIRST: String = &quot;ScanOnlyFirstDrive&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHARE_IRQ"><code>const val REGSTR_VAL_SHARE_IRQ: String = &quot;ForceIRQSharing&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NONSTANDARD_ATAPI"><code>const val REGSTR_VAL_NONSTANDARD_ATAPI: String = &quot;NonStandardATAPI&quot;</code></div>
+<div class="d" id="REGSTR_VAL_IDE_FORCE_SERIALIZE"><code>const val REGSTR_VAL_IDE_FORCE_SERIALIZE: String = &quot;ForceSerialization&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MAX_HCID_LEN"><code>const val REGSTR_VAL_MAX_HCID_LEN: UInt = 0x400u</code></div>
+<div class="d" id="REGSTR_VAL_HWREV"><code>const val REGSTR_VAL_HWREV: String = &quot;HWRevision&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ENABLEINTS"><code>const val REGSTR_VAL_ENABLEINTS: String = &quot;EnableInts&quot;</code></div>
+<div class="d" id="REGDF_NOTDETIO"><code>const val REGDF_NOTDETIO: UInt = 0x1u</code></div>
+<div class="d" id="REGDF_NOTDETMEM"><code>const val REGDF_NOTDETMEM: UInt = 0x2u</code></div>
+<div class="d" id="REGDF_NOTDETIRQ"><code>const val REGDF_NOTDETIRQ: UInt = 0x4u</code></div>
+<div class="d" id="REGDF_NOTDETDMA"><code>const val REGDF_NOTDETDMA: UInt = 0x8u</code></div>
+<div class="d" id="REGDF_NEEDFULLCONFIG"><code>const val REGDF_NEEDFULLCONFIG: UInt = 0x10u</code></div>
+<div class="d" id="REGDF_GENFORCEDCONFIG"><code>const val REGDF_GENFORCEDCONFIG: UInt = 0x20u</code></div>
+<div class="d" id="REGDF_NODETCONFIG"><code>const val REGDF_NODETCONFIG: UInt = 0x8000u</code></div>
+<div class="d" id="REGDF_CONFLICTIO"><code>const val REGDF_CONFLICTIO: UInt = 0x10000u</code></div>
+<div class="d" id="REGDF_CONFLICTMEM"><code>const val REGDF_CONFLICTMEM: UInt = 0x20000u</code></div>
+<div class="d" id="REGDF_CONFLICTIRQ"><code>const val REGDF_CONFLICTIRQ: UInt = 0x40000u</code></div>
+<div class="d" id="REGDF_CONFLICTDMA"><code>const val REGDF_CONFLICTDMA: UInt = 0x80000u</code></div>
+<div class="d" id="REGDF_MAPIRQ2TO9"><code>const val REGDF_MAPIRQ2TO9: UInt = 0x100000u</code></div>
+<div class="d" id="REGDF_NOTVERIFIED"><code>const val REGDF_NOTVERIFIED: UInt = 0x80000000u</code></div>
+<div class="d" id="REGSTR_VAL_APMBIOSVER"><code>const val REGSTR_VAL_APMBIOSVER: String = &quot;APMBiosVer&quot;</code></div>
+<div class="d" id="REGSTR_VAL_APMFLAGS"><code>const val REGSTR_VAL_APMFLAGS: String = &quot;APMFlags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SLSUPPORT"><code>const val REGSTR_VAL_SLSUPPORT: String = &quot;SLSupport&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MACHINETYPE"><code>const val REGSTR_VAL_MACHINETYPE: String = &quot;MachineType&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SETUPMACHINETYPE"><code>const val REGSTR_VAL_SETUPMACHINETYPE: String = &quot;SetupMachineType&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_UNKNOWN"><code>const val REGSTR_MACHTYPE_UNKNOWN: String = &quot;Unknown&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPC"><code>const val REGSTR_MACHTYPE_IBMPC: String = &quot;IBM PC&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPCJR"><code>const val REGSTR_MACHTYPE_IBMPCJR: String = &quot;IBM PCjr&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPCCONV"><code>const val REGSTR_MACHTYPE_IBMPCCONV: String = &quot;IBM PC Convertible&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPCXT"><code>const val REGSTR_MACHTYPE_IBMPCXT: String = &quot;IBM PC/XT&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPCXT_286"><code>const val REGSTR_MACHTYPE_IBMPCXT_286: String = &quot;IBM PC/XT 286&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPCAT"><code>const val REGSTR_MACHTYPE_IBMPCAT: String = &quot;IBM PC/AT&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_25"><code>const val REGSTR_MACHTYPE_IBMPS2_25: String = &quot;IBM PS/2-25&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_30_286"><code>const val REGSTR_MACHTYPE_IBMPS2_30_286: String = &quot;IBM PS/2-30 286&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_30"><code>const val REGSTR_MACHTYPE_IBMPS2_30: String = &quot;IBM PS/2-30&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_50"><code>const val REGSTR_MACHTYPE_IBMPS2_50: String = &quot;IBM PS/2-50&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_50Z"><code>const val REGSTR_MACHTYPE_IBMPS2_50Z: String = &quot;IBM PS/2-50Z&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_55SX"><code>const val REGSTR_MACHTYPE_IBMPS2_55SX: String = &quot;IBM PS/2-55SX&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_60"><code>const val REGSTR_MACHTYPE_IBMPS2_60: String = &quot;IBM PS/2-60&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_65SX"><code>const val REGSTR_MACHTYPE_IBMPS2_65SX: String = &quot;IBM PS/2-65SX&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_70"><code>const val REGSTR_MACHTYPE_IBMPS2_70: String = &quot;IBM PS/2-70&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_P70"><code>const val REGSTR_MACHTYPE_IBMPS2_P70: String = &quot;IBM PS/2-P70&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_70_80"><code>const val REGSTR_MACHTYPE_IBMPS2_70_80: String = &quot;IBM PS/2-70/80&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_80"><code>const val REGSTR_MACHTYPE_IBMPS2_80: String = &quot;IBM PS/2-80&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS2_90"><code>const val REGSTR_MACHTYPE_IBMPS2_90: String = &quot;IBM PS/2-90&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_IBMPS1"><code>const val REGSTR_MACHTYPE_IBMPS1: String = &quot;IBM PS/1&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_PHOENIX_PCAT"><code>const val REGSTR_MACHTYPE_PHOENIX_PCAT: String = &quot;Phoenix PC/AT Compatible&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_HP_VECTRA"><code>const val REGSTR_MACHTYPE_HP_VECTRA: String = &quot;HP Vectra&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_ATT_PC"><code>const val REGSTR_MACHTYPE_ATT_PC: String = &quot;AT&amp;T PC&quot;</code></div>
+<div class="d" id="REGSTR_MACHTYPE_ZENITH_PC"><code>const val REGSTR_MACHTYPE_ZENITH_PC: String = &quot;Zenith PC&quot;</code></div>
+<div class="d" id="REGSTR_VAL_APMMENUSUSPEND"><code>const val REGSTR_VAL_APMMENUSUSPEND: String = &quot;APMMenuSuspend&quot;</code></div>
+<div class="d" id="APMMENUSUSPEND_DISABLED"><code>const val APMMENUSUSPEND_DISABLED: UInt = 0x0u</code></div>
+<div class="d" id="APMMENUSUSPEND_ENABLED"><code>const val APMMENUSUSPEND_ENABLED: UInt = 0x1u</code></div>
+<div class="d" id="APMMENUSUSPEND_UNDOCKED"><code>const val APMMENUSUSPEND_UNDOCKED: UInt = 0x2u</code></div>
+<div class="d" id="APMMENUSUSPEND_NOCHANGE"><code>const val APMMENUSUSPEND_NOCHANGE: UInt = 0x80u</code></div>
+<div class="d" id="REGSTR_VAL_APMACTIMEOUT"><code>const val REGSTR_VAL_APMACTIMEOUT: String = &quot;APMACTimeout&quot;</code></div>
+<div class="d" id="REGSTR_VAL_APMBATTIMEOUT"><code>const val REGSTR_VAL_APMBATTIMEOUT: String = &quot;APMBatTimeout&quot;</code></div>
+<div class="d" id="APMTIMEOUT_DISABLED"><code>const val APMTIMEOUT_DISABLED: UInt = 0x0u</code></div>
+<div class="d" id="REGSTR_VAL_APMSHUTDOWNPOWER"><code>const val REGSTR_VAL_APMSHUTDOWNPOWER: String = &quot;APMShutDownPower&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BUSTYPE"><code>const val REGSTR_VAL_BUSTYPE: String = &quot;BusType&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CPU"><code>const val REGSTR_VAL_CPU: String = &quot;CPU&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NDP"><code>const val REGSTR_VAL_NDP: String = &quot;NDP&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PNPBIOSVER"><code>const val REGSTR_VAL_PNPBIOSVER: String = &quot;PnPBIOSVer&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PNPSTRUCOFFSET"><code>const val REGSTR_VAL_PNPSTRUCOFFSET: String = &quot;PnPStrucOffset&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PCIBIOSVER"><code>const val REGSTR_VAL_PCIBIOSVER: String = &quot;PCIBIOSVer&quot;</code></div>
+<div class="d" id="REGSTR_VAL_HWMECHANISM"><code>const val REGSTR_VAL_HWMECHANISM: String = &quot;HWMechanism&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LASTPCIBUSNUM"><code>const val REGSTR_VAL_LASTPCIBUSNUM: String = &quot;LastPCIBusNum&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CONVMEM"><code>const val REGSTR_VAL_CONVMEM: String = &quot;ConvMem&quot;</code></div>
+<div class="d" id="REGSTR_VAL_EXTMEM"><code>const val REGSTR_VAL_EXTMEM: String = &quot;ExtMem&quot;</code></div>
+<div class="d" id="REGSTR_VAL_COMPUTERNAME"><code>const val REGSTR_VAL_COMPUTERNAME: String = &quot;ComputerName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BIOSNAME"><code>const val REGSTR_VAL_BIOSNAME: String = &quot;BIOSName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BIOSVERSION"><code>const val REGSTR_VAL_BIOSVERSION: String = &quot;BIOSVersion&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BIOSDATE"><code>const val REGSTR_VAL_BIOSDATE: String = &quot;BIOSDate&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MODEL"><code>const val REGSTR_VAL_MODEL: String = &quot;Model&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SUBMODEL"><code>const val REGSTR_VAL_SUBMODEL: String = &quot;Submodel&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REVISION"><code>const val REGSTR_VAL_REVISION: String = &quot;Revision&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FIFODEPTH"><code>const val REGSTR_VAL_FIFODEPTH: String = &quot;FIFODepth&quot;</code></div>
+<div class="d" id="REGSTR_VAL_RDINTTHRESHOLD"><code>const val REGSTR_VAL_RDINTTHRESHOLD: String = &quot;RDIntThreshold&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WRINTTHRESHOLD"><code>const val REGSTR_VAL_WRINTTHRESHOLD: String = &quot;WRIntThreshold&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRIORITY"><code>const val REGSTR_VAL_PRIORITY: String = &quot;Priority&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DRIVER"><code>const val REGSTR_VAL_DRIVER: String = &quot;Driver&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FUNCDESC"><code>const val REGSTR_VAL_FUNCDESC: String = &quot;FunctionDesc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FORCEDCONFIG"><code>const val REGSTR_VAL_FORCEDCONFIG: String = &quot;ForcedConfig&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CONFIGFLAGS"><code>const val REGSTR_VAL_CONFIGFLAGS: String = &quot;ConfigFlags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CSCONFIGFLAGS"><code>const val REGSTR_VAL_CSCONFIGFLAGS: String = &quot;CSConfigFlags&quot;</code></div>
+<div class="d" id="CSCONFIGFLAG_BITS"><code>const val CSCONFIGFLAG_BITS: UInt = 0x7u</code></div>
+<div class="d" id="CSCONFIGFLAG_DISABLED"><code>const val CSCONFIGFLAG_DISABLED: UInt = 0x1u</code></div>
+<div class="d" id="CSCONFIGFLAG_DO_NOT_CREATE"><code>const val CSCONFIGFLAG_DO_NOT_CREATE: UInt = 0x2u</code></div>
+<div class="d" id="CSCONFIGFLAG_DO_NOT_START"><code>const val CSCONFIGFLAG_DO_NOT_START: UInt = 0x4u</code></div>
+<div class="d" id="DMSTATEFLAG_APPLYTOALL"><code>const val DMSTATEFLAG_APPLYTOALL: UInt = 0x1u</code></div>
+<div class="d" id="REGSTR_VAL_ROOT_DEVNODE"><code>const val REGSTR_VAL_ROOT_DEVNODE: String = &quot;HTREE\\ROOT\\0&quot;</code></div>
+<div class="d" id="REGSTR_VAL_RESERVED_DEVNODE"><code>const val REGSTR_VAL_RESERVED_DEVNODE: String = &quot;HTREE\\RESERVED\\0&quot;</code></div>
+<div class="d" id="REGSTR_PATH_MULTI_FUNCTION"><code>const val REGSTR_PATH_MULTI_FUNCTION: String = &quot;MF&quot;</code></div>
+<div class="d" id="REGSTR_VAL_RESOURCE_MAP"><code>const val REGSTR_VAL_RESOURCE_MAP: String = &quot;ResourceMap&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CHILD_PREFIX"><code>const val REGSTR_PATH_CHILD_PREFIX: String = &quot;Child&quot;</code></div>
+<div class="d" id="NUM_RESOURCE_MAP"><code>const val NUM_RESOURCE_MAP: UInt = 0x100u</code></div>
+<div class="d" id="REGSTR_VAL_MF_FLAGS"><code>const val REGSTR_VAL_MF_FLAGS: String = &quot;MFFlags&quot;</code></div>
+<div class="d" id="MF_FLAGS_EVEN_IF_NO_RESOURCE"><code>const val MF_FLAGS_EVEN_IF_NO_RESOURCE: UInt = 0x1u</code></div>
+<div class="d" id="MF_FLAGS_NO_CREATE_IF_NO_RESOURCE"><code>const val MF_FLAGS_NO_CREATE_IF_NO_RESOURCE: UInt = 0x2u</code></div>
+<div class="d" id="MF_FLAGS_FILL_IN_UNKNOWN_RESOURCE"><code>const val MF_FLAGS_FILL_IN_UNKNOWN_RESOURCE: UInt = 0x4u</code></div>
+<div class="d" id="MF_FLAGS_CREATE_BUT_NO_SHOW_DISABLED"><code>const val MF_FLAGS_CREATE_BUT_NO_SHOW_DISABLED: UInt = 0x8u</code></div>
+<div class="d" id="REGSTR_VAL_EISA_RANGES"><code>const val REGSTR_VAL_EISA_RANGES: String = &quot;EISARanges&quot;</code></div>
+<div class="d" id="REGSTR_VAL_EISA_FUNCTIONS"><code>const val REGSTR_VAL_EISA_FUNCTIONS: String = &quot;EISAFunctions&quot;</code></div>
+<div class="d" id="REGSTR_VAL_EISA_FUNCTIONS_MASK"><code>const val REGSTR_VAL_EISA_FUNCTIONS_MASK: String = &quot;EISAFunctionsMask&quot;</code></div>
+<div class="d" id="REGSTR_VAL_EISA_FLAGS"><code>const val REGSTR_VAL_EISA_FLAGS: String = &quot;EISAFlags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_EISA_SIMULATE_INT15"><code>const val REGSTR_VAL_EISA_SIMULATE_INT15: String = &quot;EISASimulateInt15&quot;</code></div>
+<div class="d" id="EISAFLAG_NO_IO_MERGE"><code>const val EISAFLAG_NO_IO_MERGE: UInt = 0x1u</code></div>
+<div class="d" id="EISAFLAG_SLOT_IO_FIRST"><code>const val EISAFLAG_SLOT_IO_FIRST: UInt = 0x2u</code></div>
+<div class="d" id="EISA_NO_MAX_FUNCTION"><code>const val EISA_NO_MAX_FUNCTION: UInt = 0xffu</code></div>
+<div class="d" id="NUM_EISA_RANGES"><code>const val NUM_EISA_RANGES: UInt = 0x4u</code></div>
+<div class="d" id="REGSTR_VAL_DRVDESC"><code>const val REGSTR_VAL_DRVDESC: String = &quot;DriverDesc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEVLOADER"><code>const val REGSTR_VAL_DEVLOADER: String = &quot;DevLoader&quot;</code></div>
+<div class="d" id="REGSTR_VAL_STATICVXD"><code>const val REGSTR_VAL_STATICVXD: String = &quot;StaticVxD&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PROPERTIES"><code>const val REGSTR_VAL_PROPERTIES: String = &quot;Properties&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MANUFACTURER"><code>const val REGSTR_VAL_MANUFACTURER: String = &quot;Manufacturer&quot;</code></div>
+<div class="d" id="REGSTR_VAL_EXISTS"><code>const val REGSTR_VAL_EXISTS: String = &quot;Exists&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CMENUMFLAGS"><code>const val REGSTR_VAL_CMENUMFLAGS: String = &quot;CMEnumFlags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CMDRIVFLAGS"><code>const val REGSTR_VAL_CMDRIVFLAGS: String = &quot;CMDrivFlags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ENUMERATOR"><code>const val REGSTR_VAL_ENUMERATOR: String = &quot;Enumerator&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DEVICEDRIVER"><code>const val REGSTR_VAL_DEVICEDRIVER: String = &quot;DeviceDriver&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PORTNAME"><code>const val REGSTR_VAL_PORTNAME: String = &quot;PortName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_INFPATH"><code>const val REGSTR_VAL_INFPATH: String = &quot;InfPath&quot;</code></div>
+<div class="d" id="REGSTR_VAL_INFSECTION"><code>const val REGSTR_VAL_INFSECTION: String = &quot;InfSection&quot;</code></div>
+<div class="d" id="REGSTR_VAL_INFSECTIONEXT"><code>const val REGSTR_VAL_INFSECTIONEXT: String = &quot;InfSectionExt&quot;</code></div>
+<div class="d" id="REGSTR_VAL_POLLING"><code>const val REGSTR_VAL_POLLING: String = &quot;Polling&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DONTLOADIFCONFLICT"><code>const val REGSTR_VAL_DONTLOADIFCONFLICT: String = &quot;DontLoadIfConflict&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PORTSUBCLASS"><code>const val REGSTR_VAL_PORTSUBCLASS: String = &quot;PortSubClass&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NETCLEAN"><code>const val REGSTR_VAL_NETCLEAN: String = &quot;NetClean&quot;</code></div>
+<div class="d" id="REGSTR_VAL_IDE_NO_SERIALIZE"><code>const val REGSTR_VAL_IDE_NO_SERIALIZE: String = &quot;IDENoSerialize&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NOCMOSORFDPT"><code>const val REGSTR_VAL_NOCMOSORFDPT: String = &quot;NoCMOSorFDPT&quot;</code></div>
+<div class="d" id="REGSTR_VAL_COMVERIFYBASE"><code>const val REGSTR_VAL_COMVERIFYBASE: String = &quot;COMVerifyBase&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MATCHINGDEVID"><code>const val REGSTR_VAL_MATCHINGDEVID: String = &quot;MatchingDeviceId&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DRIVERDATE"><code>const val REGSTR_VAL_DRIVERDATE: String = &quot;DriverDate&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DRIVERDATEDATA"><code>const val REGSTR_VAL_DRIVERDATEDATA: String = &quot;DriverDateData&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DRIVERVERSION"><code>const val REGSTR_VAL_DRIVERVERSION: String = &quot;DriverVersion&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LOCATION_INFORMATION_OVERRIDE"><code>const val REGSTR_VAL_LOCATION_INFORMATION_OVERRIDE: String = &quot;LocationInformationOverride&quot;</code></div>
+<div class="d" id="REGSTR_KEY_OVERRIDE"><code>const val REGSTR_KEY_OVERRIDE: String = &quot;Override&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CONFIGMG"><code>const val REGSTR_VAL_CONFIGMG: String = &quot;CONFIGMG&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYSDM"><code>const val REGSTR_VAL_SYSDM: String = &quot;SysDM&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYSDMFUNC"><code>const val REGSTR_VAL_SYSDMFUNC: String = &quot;SysDMFunc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRIVATE"><code>const val REGSTR_VAL_PRIVATE: String = &quot;Private&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRIVATEFUNC"><code>const val REGSTR_VAL_PRIVATEFUNC: String = &quot;PrivateFunc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DETECT"><code>const val REGSTR_VAL_DETECT: String = &quot;Detect&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DETECTFUNC"><code>const val REGSTR_VAL_DETECTFUNC: String = &quot;DetectFunc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ASKFORCONFIG"><code>const val REGSTR_VAL_ASKFORCONFIG: String = &quot;AskForConfig&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ASKFORCONFIGFUNC"><code>const val REGSTR_VAL_ASKFORCONFIGFUNC: String = &quot;AskForConfigFunc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WAITFORUNDOCK"><code>const val REGSTR_VAL_WAITFORUNDOCK: String = &quot;WaitForUndock&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WAITFORUNDOCKFUNC"><code>const val REGSTR_VAL_WAITFORUNDOCKFUNC: String = &quot;WaitForUndockFunc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REMOVEROMOKAY"><code>const val REGSTR_VAL_REMOVEROMOKAY: String = &quot;RemoveRomOkay&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REMOVEROMOKAYFUNC"><code>const val REGSTR_VAL_REMOVEROMOKAYFUNC: String = &quot;RemoveRomOkayFunc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CURCONFIG"><code>const val REGSTR_VAL_CURCONFIG: String = &quot;CurrentConfig&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FRIENDLYNAME"><code>const val REGSTR_VAL_FRIENDLYNAME: String = &quot;FriendlyName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CURRENTCONFIG"><code>const val REGSTR_VAL_CURRENTCONFIG: String = &quot;CurrentConfig&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MAP"><code>const val REGSTR_VAL_MAP: String = &quot;Map&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ID"><code>const val REGSTR_VAL_ID: String = &quot;CurrentID&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DOCKED"><code>const val REGSTR_VAL_DOCKED: String = &quot;CurrentDockedState&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CHECKSUM"><code>const val REGSTR_VAL_CHECKSUM: String = &quot;CurrentChecksum&quot;</code></div>
+<div class="d" id="REGSTR_VAL_HWDETECT"><code>const val REGSTR_VAL_HWDETECT: String = &quot;HardwareDetect&quot;</code></div>
+<div class="d" id="REGSTR_VAL_INHIBITRESULTS"><code>const val REGSTR_VAL_INHIBITRESULTS: String = &quot;InhibitResults&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PROFILEFLAGS"><code>const val REGSTR_VAL_PROFILEFLAGS: String = &quot;ProfileFlags&quot;</code></div>
+<div class="d" id="REGSTR_KEY_PCMCIA"><code>const val REGSTR_KEY_PCMCIA: String = &quot;PCMCIA\\&quot;</code></div>
+<div class="d" id="REGSTR_KEY_PCUNKNOWN"><code>const val REGSTR_KEY_PCUNKNOWN: String = &quot;UNKNOWN_MANUFACTURER&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PCSSDRIVER"><code>const val REGSTR_VAL_PCSSDRIVER: String = &quot;Driver&quot;</code></div>
+<div class="d" id="REGSTR_KEY_PCMTD"><code>const val REGSTR_KEY_PCMTD: String = &quot;MTD-&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PCMTDRIVER"><code>const val REGSTR_VAL_PCMTDRIVER: String = &quot;MTD&quot;</code></div>
+<div class="d" id="REGSTR_VAL_HARDWAREID"><code>const val REGSTR_VAL_HARDWAREID: String = &quot;HardwareID&quot;</code></div>
+<div class="d" id="REGSTR_VAL_INSTALLER"><code>const val REGSTR_VAL_INSTALLER: String = &quot;Installer&quot;</code></div>
+<div class="d" id="REGSTR_VAL_INSTALLER_32"><code>const val REGSTR_VAL_INSTALLER_32: String = &quot;Installer32&quot;</code></div>
+<div class="d" id="REGSTR_VAL_INSICON"><code>const val REGSTR_VAL_INSICON: String = &quot;Icon&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ENUMPROPPAGES"><code>const val REGSTR_VAL_ENUMPROPPAGES: String = &quot;EnumPropPages&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ENUMPROPPAGES_32"><code>const val REGSTR_VAL_ENUMPROPPAGES_32: String = &quot;EnumPropPages32&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BASICPROPERTIES"><code>const val REGSTR_VAL_BASICPROPERTIES: String = &quot;BasicProperties&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BASICPROPERTIES_32"><code>const val REGSTR_VAL_BASICPROPERTIES_32: String = &quot;BasicProperties32&quot;</code></div>
+<div class="d" id="REGSTR_VAL_COINSTALLERS_32"><code>const val REGSTR_VAL_COINSTALLERS_32: String = &quot;CoInstallers32&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRIVATEPROBLEM"><code>const val REGSTR_VAL_PRIVATEPROBLEM: String = &quot;PrivateProblem&quot;</code></div>
+<div class="d" id="REGSTR_KEY_CURRENT"><code>const val REGSTR_KEY_CURRENT: String = &quot;Current&quot;</code></div>
+<div class="d" id="REGSTR_KEY_DEFAULT"><code>const val REGSTR_KEY_DEFAULT: String = &quot;Default&quot;</code></div>
+<div class="d" id="REGSTR_KEY_MODES"><code>const val REGSTR_KEY_MODES: String = &quot;Modes&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MODE"><code>const val REGSTR_VAL_MODE: String = &quot;Mode&quot;</code></div>
+<div class="d" id="REGSTR_VAL_BPP"><code>const val REGSTR_VAL_BPP: String = &quot;BPP&quot;</code></div>
+<div class="d" id="REGSTR_VAL_HRES"><code>const val REGSTR_VAL_HRES: String = &quot;HRes&quot;</code></div>
+<div class="d" id="REGSTR_VAL_VRES"><code>const val REGSTR_VAL_VRES: String = &quot;VRes&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FONTSIZE"><code>const val REGSTR_VAL_FONTSIZE: String = &quot;FontSize&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DRV"><code>const val REGSTR_VAL_DRV: String = &quot;drv&quot;</code></div>
+<div class="d" id="REGSTR_VAL_GRB"><code>const val REGSTR_VAL_GRB: String = &quot;grb&quot;</code></div>
+<div class="d" id="REGSTR_VAL_VDD"><code>const val REGSTR_VAL_VDD: String = &quot;vdd&quot;</code></div>
+<div class="d" id="REGSTR_VAL_VER"><code>const val REGSTR_VAL_VER: String = &quot;Ver&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MAXRES"><code>const val REGSTR_VAL_MAXRES: String = &quot;MaxResolution&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DPMS"><code>const val REGSTR_VAL_DPMS: String = &quot;DPMS&quot;</code></div>
+<div class="d" id="REGSTR_VAL_RESUMERESET"><code>const val REGSTR_VAL_RESUMERESET: String = &quot;ResumeReset&quot;</code></div>
+<div class="d" id="REGSTR_KEY_SYSTEM"><code>const val REGSTR_KEY_SYSTEM: String = &quot;System&quot;</code></div>
+<div class="d" id="REGSTR_KEY_USER"><code>const val REGSTR_KEY_USER: String = &quot;User&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DPI"><code>const val REGSTR_VAL_DPI: String = &quot;dpi&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PCICOPTIONS"><code>const val REGSTR_VAL_PCICOPTIONS: String = &quot;PCICOptions&quot;</code></div>
+<div class="d" id="PCIC_DEFAULT_IRQMASK"><code>const val PCIC_DEFAULT_IRQMASK: UInt = 0x4eb8u</code></div>
+<div class="d" id="PCIC_DEFAULT_NUMSOCKETS"><code>const val PCIC_DEFAULT_NUMSOCKETS: UInt = 0x0u</code></div>
+<div class="d" id="REGSTR_VAL_PCICIRQMAP"><code>const val REGSTR_VAL_PCICIRQMAP: String = &quot;PCICIRQMap&quot;</code></div>
+<div class="d" id="REGSTR_PATH_APPEARANCE"><code>const val REGSTR_PATH_APPEARANCE: String = &quot;Control Panel\\Appearance&quot;</code></div>
+<div class="d" id="REGSTR_PATH_LOOKSCHEMES"><code>const val REGSTR_PATH_LOOKSCHEMES: String = &quot;Control Panel\\Appearance\\Schemes&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CUSTOMCOLORS"><code>const val REGSTR_VAL_CUSTOMCOLORS: String = &quot;CustomColors&quot;</code></div>
+<div class="d" id="REGSTR_PATH_SCREENSAVE"><code>const val REGSTR_PATH_SCREENSAVE: String = &quot;Control Panel\\Desktop&quot;</code></div>
+<div class="d" id="REGSTR_VALUE_USESCRPASSWORD"><code>const val REGSTR_VALUE_USESCRPASSWORD: String = &quot;ScreenSaveUsePassword&quot;</code></div>
+<div class="d" id="REGSTR_VALUE_SCRPASSWORD"><code>const val REGSTR_VALUE_SCRPASSWORD: String = &quot;ScreenSave_Data&quot;</code></div>
+<div class="d" id="REGSTR_VALUE_LOWPOWERTIMEOUT"><code>const val REGSTR_VALUE_LOWPOWERTIMEOUT: String = &quot;ScreenSaveLowPowerTimeout&quot;</code></div>
+<div class="d" id="REGSTR_VALUE_POWEROFFTIMEOUT"><code>const val REGSTR_VALUE_POWEROFFTIMEOUT: String = &quot;ScreenSavePowerOffTimeout&quot;</code></div>
+<div class="d" id="REGSTR_VALUE_LOWPOWERACTIVE"><code>const val REGSTR_VALUE_LOWPOWERACTIVE: String = &quot;ScreenSaveLowPowerActive&quot;</code></div>
+<div class="d" id="REGSTR_VALUE_POWEROFFACTIVE"><code>const val REGSTR_VALUE_POWEROFFACTIVE: String = &quot;ScreenSavePowerOffActive&quot;</code></div>
+<div class="d" id="REGSTR_PATH_WINDOWSAPPLETS"><code>const val REGSTR_PATH_WINDOWSAPPLETS: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Applets&quot;</code></div>
+<div class="d" id="REGSTR_PATH_SYSTRAY"><code>const val REGSTR_PATH_SYSTRAY: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Applets\\SysTray&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYSTRAYSVCS"><code>const val REGSTR_VAL_SYSTRAYSVCS: String = &quot;Services&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYSTRAYBATFLAGS"><code>const val REGSTR_VAL_SYSTRAYBATFLAGS: String = &quot;PowerFlags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYSTRAYPCCARDFLAGS"><code>const val REGSTR_VAL_SYSTRAYPCCARDFLAGS: String = &quot;PCMCIAFlags&quot;</code></div>
+<div class="d" id="REGSTR_PATH_NETWORK_USERSETTINGS"><code>const val REGSTR_PATH_NETWORK_USERSETTINGS: String = &quot;Network&quot;</code></div>
+<div class="d" id="REGSTR_KEY_NETWORK_PERSISTENT"><code>const val REGSTR_KEY_NETWORK_PERSISTENT: String = &quot;\\Persistent&quot;</code></div>
+<div class="d" id="REGSTR_KEY_NETWORK_RECENT"><code>const val REGSTR_KEY_NETWORK_RECENT: String = &quot;\\Recent&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REMOTE_PATH"><code>const val REGSTR_VAL_REMOTE_PATH: String = &quot;RemotePath&quot;</code></div>
+<div class="d" id="REGSTR_VAL_USER_NAME"><code>const val REGSTR_VAL_USER_NAME: String = &quot;UserName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PROVIDER_NAME"><code>const val REGSTR_VAL_PROVIDER_NAME: String = &quot;ProviderName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CONNECTION_TYPE"><code>const val REGSTR_VAL_CONNECTION_TYPE: String = &quot;ConnectionType&quot;</code></div>
+<div class="d" id="REGSTR_VAL_UPGRADE"><code>const val REGSTR_VAL_UPGRADE: String = &quot;Upgrade&quot;</code></div>
+<div class="d" id="REGSTR_KEY_LOGON"><code>const val REGSTR_KEY_LOGON: String = &quot;\\Logon&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MUSTBEVALIDATED"><code>const val REGSTR_VAL_MUSTBEVALIDATED: String = &quot;MustBeValidated&quot;</code></div>
+<div class="d" id="REGSTR_VAL_RUNLOGINSCRIPT"><code>const val REGSTR_VAL_RUNLOGINSCRIPT: String = &quot;ProcessLoginScript&quot;</code></div>
+<div class="d" id="REGSTR_KEY_NETWORKPROVIDER"><code>const val REGSTR_KEY_NETWORKPROVIDER: String = &quot;\\NetworkProvider&quot;</code></div>
+<div class="d" id="REGSTR_VAL_AUTHENT_AGENT"><code>const val REGSTR_VAL_AUTHENT_AGENT: String = &quot;AuthenticatingAgent&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PREFREDIR"><code>const val REGSTR_VAL_PREFREDIR: String = &quot;PreferredRedir&quot;</code></div>
+<div class="d" id="REGSTR_VAL_AUTOSTART"><code>const val REGSTR_VAL_AUTOSTART: String = &quot;AutoStart&quot;</code></div>
+<div class="d" id="REGSTR_VAL_AUTOLOGON"><code>const val REGSTR_VAL_AUTOLOGON: String = &quot;AutoLogon&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NETCARD"><code>const val REGSTR_VAL_NETCARD: String = &quot;Netcard&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TRANSPORT"><code>const val REGSTR_VAL_TRANSPORT: String = &quot;Transport&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DYNAMIC"><code>const val REGSTR_VAL_DYNAMIC: String = &quot;Dynamic&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TRANSITION"><code>const val REGSTR_VAL_TRANSITION: String = &quot;Transition&quot;</code></div>
+<div class="d" id="REGSTR_VAL_STATICDRIVE"><code>const val REGSTR_VAL_STATICDRIVE: String = &quot;StaticDrive&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LOADHI"><code>const val REGSTR_VAL_LOADHI: String = &quot;LoadHi&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LOADRMDRIVERS"><code>const val REGSTR_VAL_LOADRMDRIVERS: String = &quot;LoadRMDrivers&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SETUPN"><code>const val REGSTR_VAL_SETUPN: String = &quot;SetupN&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SETUPNPATH"><code>const val REGSTR_VAL_SETUPNPATH: String = &quot;SetupNPath&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WRKGRP_FORCEMAPPING"><code>const val REGSTR_VAL_WRKGRP_FORCEMAPPING: String = &quot;WrkgrpForceMapping&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WRKGRP_REQUIRED"><code>const val REGSTR_VAL_WRKGRP_REQUIRED: String = &quot;WrkgrpRequired&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CURRENT_CONTROL_SET"><code>const val REGSTR_PATH_CURRENT_CONTROL_SET: String = &quot;System\\CurrentControlSet\\Control&quot;</code></div>
+<div class="d" id="REGSTR_VAL_CURRENT_USER"><code>const val REGSTR_VAL_CURRENT_USER: String = &quot;Current User&quot;</code></div>
+<div class="d" id="REGSTR_PATH_PWDPROVIDER"><code>const val REGSTR_PATH_PWDPROVIDER: String = &quot;System\\CurrentControlSet\\Control\\PwdProvider&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PWDPROVIDER_PATH"><code>const val REGSTR_VAL_PWDPROVIDER_PATH: String = &quot;ProviderPath&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PWDPROVIDER_DESC"><code>const val REGSTR_VAL_PWDPROVIDER_DESC: String = &quot;Description&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PWDPROVIDER_CHANGEPWD"><code>const val REGSTR_VAL_PWDPROVIDER_CHANGEPWD: String = &quot;ChangePassword&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PWDPROVIDER_CHANGEPWDHWND"><code>const val REGSTR_VAL_PWDPROVIDER_CHANGEPWDHWND: String = &quot;ChangePasswordHwnd&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PWDPROVIDER_GETPWDSTATUS"><code>const val REGSTR_VAL_PWDPROVIDER_GETPWDSTATUS: String = &quot;GetPasswordStatus&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PWDPROVIDER_ISNP"><code>const val REGSTR_VAL_PWDPROVIDER_ISNP: String = &quot;NetworkProvider&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PWDPROVIDER_CHANGEORDER"><code>const val REGSTR_VAL_PWDPROVIDER_CHANGEORDER: String = &quot;ChangeOrder&quot;</code></div>
+<div class="d" id="REGSTR_PATH_POLICIES"><code>const val REGSTR_PATH_POLICIES: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Policies&quot;</code></div>
+<div class="d" id="REGSTR_PATH_UPDATE"><code>const val REGSTR_PATH_UPDATE: String = &quot;System\\CurrentControlSet\\Control\\Update&quot;</code></div>
+<div class="d" id="REGSTR_VALUE_ENABLE"><code>const val REGSTR_VALUE_ENABLE: String = &quot;Enable&quot;</code></div>
+<div class="d" id="REGSTR_VALUE_VERBOSE"><code>const val REGSTR_VALUE_VERBOSE: String = &quot;Verbose&quot;</code></div>
+<div class="d" id="REGSTR_VALUE_NETPATH"><code>const val REGSTR_VALUE_NETPATH: String = &quot;NetworkPath&quot;</code></div>
+<div class="d" id="REGSTR_VALUE_DEFAULTLOC"><code>const val REGSTR_VALUE_DEFAULTLOC: String = &quot;UseDefaultNetLocation&quot;</code></div>
+<div class="d" id="REGSTR_KEY_NETWORK"><code>const val REGSTR_KEY_NETWORK: String = &quot;Network&quot;</code></div>
+<div class="d" id="REGSTR_KEY_PRINTERS"><code>const val REGSTR_KEY_PRINTERS: String = &quot;Printers&quot;</code></div>
+<div class="d" id="REGSTR_KEY_WINOLDAPP"><code>const val REGSTR_KEY_WINOLDAPP: String = &quot;WinOldApp&quot;</code></div>
+<div class="d" id="REGSTR_KEY_EXPLORER"><code>const val REGSTR_KEY_EXPLORER: String = &quot;Explorer&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NOFILESHARING"><code>const val REGSTR_VAL_NOFILESHARING: String = &quot;NoFileSharing&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NOPRINTSHARING"><code>const val REGSTR_VAL_NOPRINTSHARING: String = &quot;NoPrintSharing&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NOFILESHARINGCTRL"><code>const val REGSTR_VAL_NOFILESHARINGCTRL: String = &quot;NoFileSharingControl&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NOPRINTSHARINGCTRL"><code>const val REGSTR_VAL_NOPRINTSHARINGCTRL: String = &quot;NoPrintSharingControl&quot;</code></div>
+<div class="d" id="REGSTR_VAL_HIDESHAREPWDS"><code>const val REGSTR_VAL_HIDESHAREPWDS: String = &quot;HideSharePwds&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISABLEPWDCACHING"><code>const val REGSTR_VAL_DISABLEPWDCACHING: String = &quot;DisablePwdCaching&quot;</code></div>
+<div class="d" id="REGSTR_VAL_ALPHANUMPWDS"><code>const val REGSTR_VAL_ALPHANUMPWDS: String = &quot;AlphanumPwds&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NETSETUP_DISABLE"><code>const val REGSTR_VAL_NETSETUP_DISABLE: String = &quot;NoNetSetup&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NETSETUP_NOCONFIGPAGE"><code>const val REGSTR_VAL_NETSETUP_NOCONFIGPAGE: String = &quot;NoNetSetupConfigPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NETSETUP_NOIDPAGE"><code>const val REGSTR_VAL_NETSETUP_NOIDPAGE: String = &quot;NoNetSetupIDPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NETSETUP_NOSECURITYPAGE"><code>const val REGSTR_VAL_NETSETUP_NOSECURITYPAGE: String = &quot;NoNetSetupSecurityPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYSTEMCPL_NOVIRTMEMPAGE"><code>const val REGSTR_VAL_SYSTEMCPL_NOVIRTMEMPAGE: String = &quot;NoVirtMemPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYSTEMCPL_NODEVMGRPAGE"><code>const val REGSTR_VAL_SYSTEMCPL_NODEVMGRPAGE: String = &quot;NoDevMgrPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYSTEMCPL_NOCONFIGPAGE"><code>const val REGSTR_VAL_SYSTEMCPL_NOCONFIGPAGE: String = &quot;NoConfigPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SYSTEMCPL_NOFILESYSPAGE"><code>const val REGSTR_VAL_SYSTEMCPL_NOFILESYSPAGE: String = &quot;NoFileSysPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISPCPL_NODISPCPL"><code>const val REGSTR_VAL_DISPCPL_NODISPCPL: String = &quot;NoDispCPL&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISPCPL_NOBACKGROUNDPAGE"><code>const val REGSTR_VAL_DISPCPL_NOBACKGROUNDPAGE: String = &quot;NoDispBackgroundPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISPCPL_NOSCRSAVPAGE"><code>const val REGSTR_VAL_DISPCPL_NOSCRSAVPAGE: String = &quot;NoDispScrSavPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISPCPL_NOAPPEARANCEPAGE"><code>const val REGSTR_VAL_DISPCPL_NOAPPEARANCEPAGE: String = &quot;NoDispAppearancePage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISPCPL_NOSETTINGSPAGE"><code>const val REGSTR_VAL_DISPCPL_NOSETTINGSPAGE: String = &quot;NoDispSettingsPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SECCPL_NOSECCPL"><code>const val REGSTR_VAL_SECCPL_NOSECCPL: String = &quot;NoSecCPL&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SECCPL_NOPWDPAGE"><code>const val REGSTR_VAL_SECCPL_NOPWDPAGE: String = &quot;NoPwdPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SECCPL_NOADMINPAGE"><code>const val REGSTR_VAL_SECCPL_NOADMINPAGE: String = &quot;NoAdminPage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SECCPL_NOPROFILEPAGE"><code>const val REGSTR_VAL_SECCPL_NOPROFILEPAGE: String = &quot;NoProfilePage&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRINTERS_HIDETABS"><code>const val REGSTR_VAL_PRINTERS_HIDETABS: String = &quot;NoPrinterTabs&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRINTERS_NODELETE"><code>const val REGSTR_VAL_PRINTERS_NODELETE: String = &quot;NoDeletePrinter&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRINTERS_NOADD"><code>const val REGSTR_VAL_PRINTERS_NOADD: String = &quot;NoAddPrinter&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WINOLDAPP_DISABLED"><code>const val REGSTR_VAL_WINOLDAPP_DISABLED: String = &quot;Disabled&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WINOLDAPP_NOREALMODE"><code>const val REGSTR_VAL_WINOLDAPP_NOREALMODE: String = &quot;NoRealMode&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NOENTIRENETWORK"><code>const val REGSTR_VAL_NOENTIRENETWORK: String = &quot;NoEntireNetwork&quot;</code></div>
+<div class="d" id="REGSTR_VAL_NOWORKGROUPCONTENTS"><code>const val REGSTR_VAL_NOWORKGROUPCONTENTS: String = &quot;NoWorkgroupContents&quot;</code></div>
+<div class="d" id="REGSTR_VAL_UNDOCK_WITHOUT_LOGON"><code>const val REGSTR_VAL_UNDOCK_WITHOUT_LOGON: String = &quot;UndockWithoutLogon&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MINPWDLEN"><code>const val REGSTR_VAL_MINPWDLEN: String = &quot;MinPwdLen&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PWDEXPIRATION"><code>const val REGSTR_VAL_PWDEXPIRATION: String = &quot;PwdExpiration&quot;</code></div>
+<div class="d" id="REGSTR_VAL_WIN31PROVIDER"><code>const val REGSTR_VAL_WIN31PROVIDER: String = &quot;Win31Provider&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DISABLEREGTOOLS"><code>const val REGSTR_VAL_DISABLEREGTOOLS: String = &quot;DisableRegistryTools&quot;</code></div>
+<div class="d" id="REGSTR_PATH_WINLOGON"><code>const val REGSTR_PATH_WINLOGON: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Winlogon&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LEGALNOTICECAPTION"><code>const val REGSTR_VAL_LEGALNOTICECAPTION: String = &quot;LegalNoticeCaption&quot;</code></div>
+<div class="d" id="REGSTR_VAL_LEGALNOTICETEXT"><code>const val REGSTR_VAL_LEGALNOTICETEXT: String = &quot;LegalNoticeText&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DRIVE_SPINDOWN"><code>const val REGSTR_VAL_DRIVE_SPINDOWN: String = &quot;NoDispSpinDown&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHUTDOWN_FLAGS"><code>const val REGSTR_VAL_SHUTDOWN_FLAGS: String = &quot;ShutdownFlags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_RESTRICTRUN"><code>const val REGSTR_VAL_RESTRICTRUN: String = &quot;RestrictRun&quot;</code></div>
+<div class="d" id="REGSTR_KEY_POL_USERS"><code>const val REGSTR_KEY_POL_USERS: String = &quot;Users&quot;</code></div>
+<div class="d" id="REGSTR_KEY_POL_COMPUTERS"><code>const val REGSTR_KEY_POL_COMPUTERS: String = &quot;Computers&quot;</code></div>
+<div class="d" id="REGSTR_KEY_POL_USERGROUPS"><code>const val REGSTR_KEY_POL_USERGROUPS: String = &quot;UserGroups&quot;</code></div>
+<div class="d" id="REGSTR_KEY_POL_DEFAULT"><code>const val REGSTR_KEY_POL_DEFAULT: String = &quot;.default&quot;</code></div>
+<div class="d" id="REGSTR_KEY_POL_USERGROUPDATA"><code>const val REGSTR_KEY_POL_USERGROUPDATA: String = &quot;GroupData\\UserGroups\\Priority&quot;</code></div>
+<div class="d" id="REGSTR_PATH_TIMEZONE"><code>const val REGSTR_PATH_TIMEZONE: String = &quot;System\\CurrentControlSet\\Control\\TimeZoneInformation&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZBIAS"><code>const val REGSTR_VAL_TZBIAS: String = &quot;Bias&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZDLTBIAS"><code>const val REGSTR_VAL_TZDLTBIAS: String = &quot;DaylightBias&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZSTDBIAS"><code>const val REGSTR_VAL_TZSTDBIAS: String = &quot;StandardBias&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZACTBIAS"><code>const val REGSTR_VAL_TZACTBIAS: String = &quot;ActiveTimeBias&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZDLTFLAG"><code>const val REGSTR_VAL_TZDLTFLAG: String = &quot;DaylightFlag&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZSTDSTART"><code>const val REGSTR_VAL_TZSTDSTART: String = &quot;StandardStart&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZDLTSTART"><code>const val REGSTR_VAL_TZDLTSTART: String = &quot;DaylightStart&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZDLTNAME"><code>const val REGSTR_VAL_TZDLTNAME: String = &quot;DaylightName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZSTDNAME"><code>const val REGSTR_VAL_TZSTDNAME: String = &quot;StandardName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZNOCHANGESTART"><code>const val REGSTR_VAL_TZNOCHANGESTART: String = &quot;NoChangeStart&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZNOCHANGEEND"><code>const val REGSTR_VAL_TZNOCHANGEEND: String = &quot;NoChangeEnd&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TZNOAUTOTIME"><code>const val REGSTR_VAL_TZNOAUTOTIME: String = &quot;DisableAutoDaylightTimeSet&quot;</code></div>
+<div class="d" id="REGSTR_PATH_FLOATINGPOINTPROCESSOR"><code>const val REGSTR_PATH_FLOATINGPOINTPROCESSOR: String = &quot;HARDWARE\\DESCRIPTION\\System\\FloatingPointProcessor&quot;</code></div>
+<div class="d" id="REGSTR_PATH_FLOATINGPOINTPROCESSOR0"><code>const val REGSTR_PATH_FLOATINGPOINTPROCESSOR0: String = &quot;HARDWARE\\DESCRIPTION\\System\\FloatingPointProcessor\\0&quot;</code></div>
+<div class="d" id="REGSTR_PATH_COMPUTRNAME"><code>const val REGSTR_PATH_COMPUTRNAME: String = &quot;System\\CurrentControlSet\\Control\\ComputerName\\ComputerName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_COMPUTRNAME"><code>const val REGSTR_VAL_COMPUTRNAME: String = &quot;ComputerName&quot;</code></div>
+<div class="d" id="REGSTR_PATH_SHUTDOWN"><code>const val REGSTR_PATH_SHUTDOWN: String = &quot;System\\CurrentControlSet\\Control\\Shutdown&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FORCEREBOOT"><code>const val REGSTR_VAL_FORCEREBOOT: String = &quot;ForceReboot&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SETUPPROGRAMRAN"><code>const val REGSTR_VAL_SETUPPROGRAMRAN: String = &quot;SetupProgramRan&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DOES_POLLING"><code>const val REGSTR_VAL_DOES_POLLING: String = &quot;PollingSupportNeeded&quot;</code></div>
+<div class="d" id="REGSTR_PATH_KNOWNDLLS"><code>const val REGSTR_PATH_KNOWNDLLS: String = &quot;System\\CurrentControlSet\\Control\\SessionManager\\KnownDLLs&quot;</code></div>
+<div class="d" id="REGSTR_PATH_KNOWN16DLLS"><code>const val REGSTR_PATH_KNOWN16DLLS: String = &quot;System\\CurrentControlSet\\Control\\SessionManager\\Known16DLLs&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CHECKVERDLLS"><code>const val REGSTR_PATH_CHECKVERDLLS: String = &quot;System\\CurrentControlSet\\Control\\SessionManager\\CheckVerDLLs&quot;</code></div>
+<div class="d" id="REGSTR_PATH_WARNVERDLLS"><code>const val REGSTR_PATH_WARNVERDLLS: String = &quot;System\\CurrentControlSet\\Control\\SessionManager\\WarnVerDLLs&quot;</code></div>
+<div class="d" id="REGSTR_PATH_HACKINIFILE"><code>const val REGSTR_PATH_HACKINIFILE: String = &quot;System\\CurrentControlSet\\Control\\SessionManager\\HackIniFiles&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CHECKBADAPPS"><code>const val REGSTR_PATH_CHECKBADAPPS: String = &quot;System\\CurrentControlSet\\Control\\SessionManager\\CheckBadApps&quot;</code></div>
+<div class="d" id="REGSTR_PATH_APPPATCH"><code>const val REGSTR_PATH_APPPATCH: String = &quot;System\\CurrentControlSet\\Control\\SessionManager\\AppPatches&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CHECKBADAPPS400"><code>const val REGSTR_PATH_CHECKBADAPPS400: String = &quot;System\\CurrentControlSet\\Control\\SessionManager\\CheckBadApps400&quot;</code></div>
+<div class="d" id="REGSTR_PATH_KNOWNVXDS"><code>const val REGSTR_PATH_KNOWNVXDS: String = &quot;System\\CurrentControlSet\\Control\\SessionManager\\KnownVxDs&quot;</code></div>
+<div class="d" id="REGSTR_VAL_UNINSTALLER_DISPLAYNAME"><code>const val REGSTR_VAL_UNINSTALLER_DISPLAYNAME: String = &quot;DisplayName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_UNINSTALLER_COMMANDLINE"><code>const val REGSTR_VAL_UNINSTALLER_COMMANDLINE: String = &quot;UninstallString&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REINSTALL_DISPLAYNAME"><code>const val REGSTR_VAL_REINSTALL_DISPLAYNAME: String = &quot;DisplayName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REINSTALL_STRING"><code>const val REGSTR_VAL_REINSTALL_STRING: String = &quot;ReinstallString&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REINSTALL_DEVICEINSTANCEIDS"><code>const val REGSTR_VAL_REINSTALL_DEVICEINSTANCEIDS: String = &quot;DeviceInstanceIds&quot;</code></div>
+<div class="d" id="REGSTR_PATH_DESKTOP"><code>const val REGSTR_PATH_DESKTOP: String = &quot;Control Panel\\Desktop&quot;</code></div>
+<div class="d" id="REGSTR_PATH_MOUSE"><code>const val REGSTR_PATH_MOUSE: String = &quot;Control Panel\\Mouse&quot;</code></div>
+<div class="d" id="REGSTR_PATH_KEYBOARD"><code>const val REGSTR_PATH_KEYBOARD: String = &quot;Control Panel\\Keyboard&quot;</code></div>
+<div class="d" id="REGSTR_PATH_COLORS"><code>const val REGSTR_PATH_COLORS: String = &quot;Control Panel\\Colors&quot;</code></div>
+<div class="d" id="REGSTR_PATH_SOUND"><code>const val REGSTR_PATH_SOUND: String = &quot;Control Panel\\Sound&quot;</code></div>
+<div class="d" id="REGSTR_PATH_METRICS"><code>const val REGSTR_PATH_METRICS: String = &quot;Control Panel\\Desktop\\WindowMetrics&quot;</code></div>
+<div class="d" id="REGSTR_PATH_ICONS"><code>const val REGSTR_PATH_ICONS: String = &quot;Control Panel\\Icons&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CURSORS"><code>const val REGSTR_PATH_CURSORS: String = &quot;Control Panel\\Cursors&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CHECKDISK"><code>const val REGSTR_PATH_CHECKDISK: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Applets\\Check Drive&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CHECKDISKSET"><code>const val REGSTR_PATH_CHECKDISKSET: String = &quot;Settings&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CHECKDISKUDRVS"><code>const val REGSTR_PATH_CHECKDISKUDRVS: String = &quot;NoUnknownDDErrDrvs&quot;</code></div>
+<div class="d" id="REGSTR_PATH_FAULT"><code>const val REGSTR_PATH_FAULT: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Fault&quot;</code></div>
+<div class="d" id="REGSTR_VAL_FAULT_LOGFILE"><code>const val REGSTR_VAL_FAULT_LOGFILE: String = &quot;LogFile&quot;</code></div>
+<div class="d" id="REGSTR_PATH_AEDEBUG"><code>const val REGSTR_PATH_AEDEBUG: String = &quot;Software\\Microsoft\\Windows NT\\CurrentVersion\\AeDebug&quot;</code></div>
+<div class="d" id="REGSTR_VAL_AEDEBUG_DEBUGGER"><code>const val REGSTR_VAL_AEDEBUG_DEBUGGER: String = &quot;Debugger&quot;</code></div>
+<div class="d" id="REGSTR_VAL_AEDEBUG_AUTO"><code>const val REGSTR_VAL_AEDEBUG_AUTO: String = &quot;Auto&quot;</code></div>
+<div class="d" id="REGSTR_PATH_GRPCONV"><code>const val REGSTR_PATH_GRPCONV: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\GrpConv&quot;</code></div>
+<div class="d" id="REGSTR_VAL_REGITEMDELETEMESSAGE"><code>const val REGSTR_VAL_REGITEMDELETEMESSAGE: String = &quot;Removal Message&quot;</code></div>
+<div class="d" id="REGSTR_PATH_LASTCHECK"><code>const val REGSTR_PATH_LASTCHECK: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\LastCheck&quot;</code></div>
+<div class="d" id="REGSTR_PATH_LASTOPTIMIZE"><code>const val REGSTR_PATH_LASTOPTIMIZE: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\LastOptimize&quot;</code></div>
+<div class="d" id="REGSTR_PATH_LASTBACKUP"><code>const val REGSTR_PATH_LASTBACKUP: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\LastBackup&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CHKLASTCHECK"><code>const val REGSTR_PATH_CHKLASTCHECK: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Applets\\Check Drive\\LastCheck&quot;</code></div>
+<div class="d" id="REGSTR_PATH_CHKLASTSURFAN"><code>const val REGSTR_PATH_CHKLASTSURFAN: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Applets\\Check Drive\\LastSurfaceAnalysis&quot;</code></div>
+<div class="d" id="DTRESULTOK"><code>const val DTRESULTOK: UInt = 0x0u</code></div>
+<div class="d" id="DTRESULTFIX"><code>const val DTRESULTFIX: UInt = 0x1u</code></div>
+<div class="d" id="DTRESULTPROB"><code>const val DTRESULTPROB: UInt = 0x2u</code></div>
+<div class="d" id="DTRESULTPART"><code>const val DTRESULTPART: UInt = 0x3u</code></div>
+<div class="d" id="REGSTR_KEY_SHARES"><code>const val REGSTR_KEY_SHARES: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Network\\LanMan&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHARES_FLAGS"><code>const val REGSTR_VAL_SHARES_FLAGS: String = &quot;Flags&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHARES_TYPE"><code>const val REGSTR_VAL_SHARES_TYPE: String = &quot;Type&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHARES_PATH"><code>const val REGSTR_VAL_SHARES_PATH: String = &quot;Path&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHARES_REMARK"><code>const val REGSTR_VAL_SHARES_REMARK: String = &quot;Remark&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHARES_RW_PASS"><code>const val REGSTR_VAL_SHARES_RW_PASS: String = &quot;Parm1&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SHARES_RO_PASS"><code>const val REGSTR_VAL_SHARES_RO_PASS: String = &quot;Parm2&quot;</code></div>
+<div class="d" id="REGSTR_PATH_PRINT"><code>const val REGSTR_PATH_PRINT: String = &quot;System\\CurrentControlSet\\Control\\Print&quot;</code></div>
+<div class="d" id="REGSTR_PATH_PRINTERS"><code>const val REGSTR_PATH_PRINTERS: String = &quot;System\\CurrentControlSet\\Control\\Print\\Printers&quot;</code></div>
+<div class="d" id="REGSTR_PATH_PROVIDERS"><code>const val REGSTR_PATH_PROVIDERS: String = &quot;System\\CurrentControlSet\\Control\\Print\\Providers&quot;</code></div>
+<div class="d" id="REGSTR_PATH_MONITORS"><code>const val REGSTR_PATH_MONITORS: String = &quot;System\\CurrentControlSet\\Control\\Print\\Monitors&quot;</code></div>
+<div class="d" id="REGSTR_PATH_ENVIRONMENTS"><code>const val REGSTR_PATH_ENVIRONMENTS: String = &quot;System\\CurrentControlSet\\Control\\Print\\Environments&quot;</code></div>
+<div class="d" id="REGSTR_VAL_START_ON_BOOT"><code>const val REGSTR_VAL_START_ON_BOOT: String = &quot;StartOnBoot&quot;</code></div>
+<div class="d" id="REGSTR_VAL_PRINTERS_MASK"><code>const val REGSTR_VAL_PRINTERS_MASK: String = &quot;PrintersMask&quot;</code></div>
+<div class="d" id="REGSTR_VAL_DOS_SPOOL_MASK"><code>const val REGSTR_VAL_DOS_SPOOL_MASK: String = &quot;DOSSpoolMask&quot;</code></div>
+<div class="d" id="REGSTR_KEY_CURRENT_ENV"><code>const val REGSTR_KEY_CURRENT_ENV: String = &quot;\\Windows 4.0&quot;</code></div>
+<div class="d" id="REGSTR_KEY_DRIVERS"><code>const val REGSTR_KEY_DRIVERS: String = &quot;\\Drivers&quot;</code></div>
+<div class="d" id="REGSTR_KEY_PRINT_PROC"><code>const val REGSTR_KEY_PRINT_PROC: String = &quot;\\Print Processors&quot;</code></div>
+<div class="d" id="REGSTR_PATH_EVENTLABELS"><code>const val REGSTR_PATH_EVENTLABELS: String = &quot;AppEvents\\EventLabels&quot;</code></div>
+<div class="d" id="REGSTR_PATH_SCHEMES"><code>const val REGSTR_PATH_SCHEMES: String = &quot;AppEvents\\Schemes&quot;</code></div>
+<div class="d" id="REGSTR_PATH_MULTIMEDIA_AUDIO"><code>const val REGSTR_PATH_MULTIMEDIA_AUDIO: String = &quot;Software\\Microsoft\\Multimedia\\Audio&quot;</code></div>
+<div class="d" id="REGSTR_KEY_JOYCURR"><code>const val REGSTR_KEY_JOYCURR: String = &quot;CurrentJoystickSettings&quot;</code></div>
+<div class="d" id="REGSTR_KEY_JOYSETTINGS"><code>const val REGSTR_KEY_JOYSETTINGS: String = &quot;JoystickSettings&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYUSERVALUES"><code>const val REGSTR_VAL_JOYUSERVALUES: String = &quot;JoystickUserValues&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYCALLOUT"><code>const val REGSTR_VAL_JOYCALLOUT: String = &quot;JoystickCallout&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYNCONFIG"><code>const val REGSTR_VAL_JOYNCONFIG: String = &quot;Joystick%dConfiguration&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYNOEMNAME"><code>const val REGSTR_VAL_JOYNOEMNAME: String = &quot;Joystick%dOEMName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYNOEMCALLOUT"><code>const val REGSTR_VAL_JOYNOEMCALLOUT: String = &quot;Joystick%dOEMCallout&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCALLOUT"><code>const val REGSTR_VAL_JOYOEMCALLOUT: String = &quot;OEMCallout&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMNAME"><code>const val REGSTR_VAL_JOYOEMNAME: String = &quot;OEMName&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMDATA"><code>const val REGSTR_VAL_JOYOEMDATA: String = &quot;OEMData&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMXYLABEL"><code>const val REGSTR_VAL_JOYOEMXYLABEL: String = &quot;OEMXYLabel&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMZLABEL"><code>const val REGSTR_VAL_JOYOEMZLABEL: String = &quot;OEMZLabel&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMRLABEL"><code>const val REGSTR_VAL_JOYOEMRLABEL: String = &quot;OEMRLabel&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMPOVLABEL"><code>const val REGSTR_VAL_JOYOEMPOVLABEL: String = &quot;OEMPOVLabel&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMULABEL"><code>const val REGSTR_VAL_JOYOEMULABEL: String = &quot;OEMULabel&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMVLABEL"><code>const val REGSTR_VAL_JOYOEMVLABEL: String = &quot;OEMVLabel&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMTESTMOVEDESC"><code>const val REGSTR_VAL_JOYOEMTESTMOVEDESC: String = &quot;OEMTestMoveDesc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMTESTBUTTONDESC"><code>const val REGSTR_VAL_JOYOEMTESTBUTTONDESC: String = &quot;OEMTestButtonDesc&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMTESTMOVECAP"><code>const val REGSTR_VAL_JOYOEMTESTMOVECAP: String = &quot;OEMTestMoveCap&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMTESTBUTTONCAP"><code>const val REGSTR_VAL_JOYOEMTESTBUTTONCAP: String = &quot;OEMTestButtonCap&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMTESTWINCAP"><code>const val REGSTR_VAL_JOYOEMTESTWINCAP: String = &quot;OEMTestWinCap&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCALCAP"><code>const val REGSTR_VAL_JOYOEMCALCAP: String = &quot;OEMCalCap&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCALWINCAP"><code>const val REGSTR_VAL_JOYOEMCALWINCAP: String = &quot;OEMCalWinCap&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL1"><code>const val REGSTR_VAL_JOYOEMCAL1: String = &quot;OEMCal1&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL2"><code>const val REGSTR_VAL_JOYOEMCAL2: String = &quot;OEMCal2&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL3"><code>const val REGSTR_VAL_JOYOEMCAL3: String = &quot;OEMCal3&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL4"><code>const val REGSTR_VAL_JOYOEMCAL4: String = &quot;OEMCal4&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL5"><code>const val REGSTR_VAL_JOYOEMCAL5: String = &quot;OEMCal5&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL6"><code>const val REGSTR_VAL_JOYOEMCAL6: String = &quot;OEMCal6&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL7"><code>const val REGSTR_VAL_JOYOEMCAL7: String = &quot;OEMCal7&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL8"><code>const val REGSTR_VAL_JOYOEMCAL8: String = &quot;OEMCal8&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL9"><code>const val REGSTR_VAL_JOYOEMCAL9: String = &quot;OEMCal9&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL10"><code>const val REGSTR_VAL_JOYOEMCAL10: String = &quot;OEMCal10&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL11"><code>const val REGSTR_VAL_JOYOEMCAL11: String = &quot;OEMCal11&quot;</code></div>
+<div class="d" id="REGSTR_VAL_JOYOEMCAL12"><code>const val REGSTR_VAL_JOYOEMCAL12: String = &quot;OEMCal12&quot;</code></div>
+<div class="d" id="REGSTR_VAL_AUDIO_BITMAP"><code>const val REGSTR_VAL_AUDIO_BITMAP: String = &quot;bitmap&quot;</code></div>
+<div class="d" id="REGSTR_VAL_AUDIO_ICON"><code>const val REGSTR_VAL_AUDIO_ICON: String = &quot;icon&quot;</code></div>
+<div class="d" id="REGSTR_PATH_DEVICEINSTALLER"><code>const val REGSTR_PATH_DEVICEINSTALLER: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\Device Installer&quot;</code></div>
+<div class="d" id="REGSTR_PATH_DIFX"><code>const val REGSTR_PATH_DIFX: String = &quot;Software\\Microsoft\\Windows\\CurrentVersion\\DIFX&quot;</code></div>
+<div class="d" id="REGSTR_VAL_SEARCHOPTIONS"><code>const val REGSTR_VAL_SEARCHOPTIONS: String = &quot;SearchOptions&quot;</code></div>
+<div class="d" id="REGSTR_PATH_BIOSINFO"><code>const val REGSTR_PATH_BIOSINFO: String = &quot;System\\CurrentControlSet\\Control\\BiosInfo&quot;</code></div>
+<div class="d" id="REGSTR_PATH_PCIIR"><code>const val REGSTR_PATH_PCIIR: String = &quot;System\\CurrentControlSet\\Control\\Pnp\\PciIrqRouting&quot;</code></div>
+<div class="d" id="REGSTR_VAL_OPTIONS"><code>const val REGSTR_VAL_OPTIONS: String = &quot;Options&quot;</code></div>
+<div class="d" id="REGSTR_VAL_STAT"><code>const val REGSTR_VAL_STAT: String = &quot;Status&quot;</code></div>
+<div class="d" id="REGSTR_VAL_TABLE_STAT"><code>const val REGSTR_VAL_TABLE_STAT: String = &quot;TableStatus&quot;</code></div>
+<div class="d" id="REGSTR_VAL_MINIPORT_STAT"><code>const val REGSTR_VAL_MINIPORT_STAT: String = &quot;MiniportStatus&quot;</code></div>
+<div class="d" id="PIR_OPTION_ENABLED"><code>const val PIR_OPTION_ENABLED: UInt = 0x1u</code></div>
+<div class="d" id="PIR_OPTION_REGISTRY"><code>const val PIR_OPTION_REGISTRY: UInt = 0x2u</code></div>
+<div class="d" id="PIR_OPTION_MSSPEC"><code>const val PIR_OPTION_MSSPEC: UInt = 0x4u</code></div>
+<div class="d" id="PIR_OPTION_REALMODE"><code>const val PIR_OPTION_REALMODE: UInt = 0x8u</code></div>
+<div class="d" id="PIR_OPTION_DEFAULT"><code>const val PIR_OPTION_DEFAULT: UInt = 0xfu</code></div>
+<div class="d" id="PIR_STATUS_ERROR"><code>const val PIR_STATUS_ERROR: UInt = 0x0u</code></div>
+<div class="d" id="PIR_STATUS_ENABLED"><code>const val PIR_STATUS_ENABLED: UInt = 0x1u</code></div>
+<div class="d" id="PIR_STATUS_DISABLED"><code>const val PIR_STATUS_DISABLED: UInt = 0x2u</code></div>
+<div class="d" id="PIR_STATUS_MAX"><code>const val PIR_STATUS_MAX: UInt = 0x3u</code></div>
+<div class="d" id="PIR_STATUS_TABLE_REGISTRY"><code>const val PIR_STATUS_TABLE_REGISTRY: UInt = 0x0u</code></div>
+<div class="d" id="PIR_STATUS_TABLE_MSSPEC"><code>const val PIR_STATUS_TABLE_MSSPEC: UInt = 0x1u</code></div>
+<div class="d" id="PIR_STATUS_TABLE_REALMODE"><code>const val PIR_STATUS_TABLE_REALMODE: UInt = 0x2u</code></div>
+<div class="d" id="PIR_STATUS_TABLE_NONE"><code>const val PIR_STATUS_TABLE_NONE: UInt = 0x3u</code></div>
+<div class="d" id="PIR_STATUS_TABLE_ERROR"><code>const val PIR_STATUS_TABLE_ERROR: UInt = 0x4u</code></div>
+<div class="d" id="PIR_STATUS_TABLE_BAD"><code>const val PIR_STATUS_TABLE_BAD: UInt = 0x5u</code></div>
+<div class="d" id="PIR_STATUS_TABLE_SUCCESS"><code>const val PIR_STATUS_TABLE_SUCCESS: UInt = 0x6u</code></div>
+<div class="d" id="PIR_STATUS_TABLE_MAX"><code>const val PIR_STATUS_TABLE_MAX: UInt = 0x7u</code></div>
+<div class="d" id="PIR_STATUS_MINIPORT_NORMAL"><code>const val PIR_STATUS_MINIPORT_NORMAL: UInt = 0x0u</code></div>
+<div class="d" id="PIR_STATUS_MINIPORT_COMPATIBLE"><code>const val PIR_STATUS_MINIPORT_COMPATIBLE: UInt = 0x1u</code></div>
+<div class="d" id="PIR_STATUS_MINIPORT_OVERRIDE"><code>const val PIR_STATUS_MINIPORT_OVERRIDE: UInt = 0x2u</code></div>
+<div class="d" id="PIR_STATUS_MINIPORT_NONE"><code>const val PIR_STATUS_MINIPORT_NONE: UInt = 0x3u</code></div>
+<div class="d" id="PIR_STATUS_MINIPORT_ERROR"><code>const val PIR_STATUS_MINIPORT_ERROR: UInt = 0x4u</code></div>
+<div class="d" id="PIR_STATUS_MINIPORT_NOKEY"><code>const val PIR_STATUS_MINIPORT_NOKEY: UInt = 0x5u</code></div>
+<div class="d" id="PIR_STATUS_MINIPORT_SUCCESS"><code>const val PIR_STATUS_MINIPORT_SUCCESS: UInt = 0x6u</code></div>
+<div class="d" id="PIR_STATUS_MINIPORT_INVALID"><code>const val PIR_STATUS_MINIPORT_INVALID: UInt = 0x7u</code></div>
+<div class="d" id="PIR_STATUS_MINIPORT_MAX"><code>const val PIR_STATUS_MINIPORT_MAX: UInt = 0x8u</code></div>
+<div class="d" id="REGSTR_PATH_LASTGOOD"><code>const val REGSTR_PATH_LASTGOOD: String = &quot;System\\LastKnownGoodRecovery\\LastGood&quot;</code></div>
+<div class="d" id="REGSTR_PATH_LASTGOODTMP"><code>const val REGSTR_PATH_LASTGOODTMP: String = &quot;System\\LastKnownGoodRecovery\\LastGood.Tmp&quot;</code></div>
+<div class="d" id="LASTGOOD_OPERATION"><code>const val LASTGOOD_OPERATION: UInt = 0xffu</code></div>
+<div class="d" id="LASTGOOD_OPERATION_NOPOSTPROC"><code>const val LASTGOOD_OPERATION_NOPOSTPROC: UInt = 0x0u</code></div>
+<div class="d" id="LASTGOOD_OPERATION_DELETE"><code>const val LASTGOOD_OPERATION_DELETE: UInt = 0x1u</code></div>
+<div class="d" id="REG_CREATED_NEW_KEY"><code>const val REG_CREATED_NEW_KEY: UInt = 0x1u</code></div>
+<div class="d" id="REG_OPENED_EXISTING_KEY"><code>const val REG_OPENED_EXISTING_KEY: UInt = 0x2u</code></div>
+<div class="d" id="REG_NOTIFY_CHANGE_NAME"><code>const val REG_NOTIFY_CHANGE_NAME: UInt = 0x1u</code></div>
+<div class="d" id="REG_NOTIFY_CHANGE_ATTRIBUTES"><code>const val REG_NOTIFY_CHANGE_ATTRIBUTES: UInt = 0x2u</code></div>
+<div class="d" id="REG_NOTIFY_CHANGE_LAST_SET"><code>const val REG_NOTIFY_CHANGE_LAST_SET: UInt = 0x4u</code></div>
+<div class="d" id="REG_NOTIFY_CHANGE_SECURITY"><code>const val REG_NOTIFY_CHANGE_SECURITY: UInt = 0x8u</code></div>
+<div class="d" id="REG_NOTIFY_THREAD_AGNOSTIC"><code>const val REG_NOTIFY_THREAD_AGNOSTIC: UInt = 0x10000000u</code></div>
+<div class="d" id="REG_OPTION_RESERVED"><code>const val REG_OPTION_RESERVED: UInt = 0x0u</code></div>
+<div class="d" id="REG_OPTION_NON_VOLATILE"><code>const val REG_OPTION_NON_VOLATILE: UInt = 0x0u</code></div>
+<div class="d" id="REG_OPTION_VOLATILE"><code>const val REG_OPTION_VOLATILE: UInt = 0x1u</code></div>
+<div class="d" id="REG_OPTION_CREATE_LINK"><code>const val REG_OPTION_CREATE_LINK: UInt = 0x2u</code></div>
+<div class="d" id="REG_OPTION_BACKUP_RESTORE"><code>const val REG_OPTION_BACKUP_RESTORE: UInt = 0x4u</code></div>
+<div class="d" id="REG_OPTION_OPEN_LINK"><code>const val REG_OPTION_OPEN_LINK: UInt = 0x8u</code></div>
+<div class="d" id="REG_OPTION_DONT_VIRTUALIZE"><code>const val REG_OPTION_DONT_VIRTUALIZE: UInt = 0x10u</code></div>
+<div class="d" id="REG_FORCE_RESTORE"><code>const val REG_FORCE_RESTORE: Int = 8</code></div>
+<div class="d" id="REG_WHOLE_HIVE_VOLATILE"><code>const val REG_WHOLE_HIVE_VOLATILE: Int = 1</code></div>
+<div class="d" id="RRF_RT_DWORD"><code>const val RRF_RT_DWORD: UInt = 0x18u</code></div>
+<div class="d" id="RRF_RT_QWORD"><code>const val RRF_RT_QWORD: UInt = 0x48u</code></div>
+<div class="d" id="RRF_RT_REG_NONE"><code>const val RRF_RT_REG_NONE: UInt = 0x1u</code></div>
+<div class="d" id="RRF_RT_REG_SZ"><code>const val RRF_RT_REG_SZ: UInt = 0x2u</code></div>
+<div class="d" id="RRF_RT_REG_EXPAND_SZ"><code>const val RRF_RT_REG_EXPAND_SZ: UInt = 0x4u</code></div>
+<div class="d" id="RRF_RT_REG_BINARY"><code>const val RRF_RT_REG_BINARY: UInt = 0x8u</code></div>
+<div class="d" id="RRF_RT_REG_DWORD"><code>const val RRF_RT_REG_DWORD: UInt = 0x10u</code></div>
+<div class="d" id="RRF_RT_REG_MULTI_SZ"><code>const val RRF_RT_REG_MULTI_SZ: UInt = 0x20u</code></div>
+<div class="d" id="RRF_RT_REG_QWORD"><code>const val RRF_RT_REG_QWORD: UInt = 0x40u</code></div>
+<div class="d" id="RRF_RT_ANY"><code>const val RRF_RT_ANY: UInt = 0xffffu</code></div>
+<div class="d" id="RRF_SUBKEY_WOW6464KEY"><code>const val RRF_SUBKEY_WOW6464KEY: UInt = 0x10000u</code></div>
+<div class="d" id="RRF_SUBKEY_WOW6432KEY"><code>const val RRF_SUBKEY_WOW6432KEY: UInt = 0x20000u</code></div>
+<div class="d" id="RRF_WOW64_MASK"><code>const val RRF_WOW64_MASK: UInt = 0x30000u</code></div>
+<div class="d" id="RRF_NOEXPAND"><code>const val RRF_NOEXPAND: UInt = 0x10000000u</code></div>
+<div class="d" id="RRF_ZEROONFAILURE"><code>const val RRF_ZEROONFAILURE: UInt = 0x20000000u</code></div>
+<div class="d" id="KEY_QUERY_VALUE"><code>const val KEY_QUERY_VALUE: UInt = 0x1u</code></div>
+<div class="d" id="KEY_SET_VALUE"><code>const val KEY_SET_VALUE: UInt = 0x2u</code></div>
+<div class="d" id="KEY_CREATE_SUB_KEY"><code>const val KEY_CREATE_SUB_KEY: UInt = 0x4u</code></div>
+<div class="d" id="KEY_ENUMERATE_SUB_KEYS"><code>const val KEY_ENUMERATE_SUB_KEYS: UInt = 0x8u</code></div>
+<div class="d" id="KEY_NOTIFY"><code>const val KEY_NOTIFY: UInt = 0x10u</code></div>
+<div class="d" id="KEY_CREATE_LINK"><code>const val KEY_CREATE_LINK: UInt = 0x20u</code></div>
+<div class="d" id="KEY_WOW64_32KEY"><code>const val KEY_WOW64_32KEY: UInt = 0x200u</code></div>
+<div class="d" id="KEY_WOW64_64KEY"><code>const val KEY_WOW64_64KEY: UInt = 0x100u</code></div>
+<div class="d" id="KEY_WOW64_RES"><code>const val KEY_WOW64_RES: UInt = 0x300u</code></div>
+<div class="d" id="KEY_READ"><code>const val KEY_READ: UInt = 0x20019u</code></div>
+<div class="d" id="KEY_WRITE"><code>const val KEY_WRITE: UInt = 0x20006u</code></div>
+<div class="d" id="KEY_EXECUTE"><code>const val KEY_EXECUTE: UInt = 0x20019u</code></div>
+<div class="d" id="KEY_ALL_ACCESS"><code>const val KEY_ALL_ACCESS: UInt = 0xf003fu</code></div>
+<div class="d" id="REG_STANDARD_FORMAT"><code>const val REG_STANDARD_FORMAT: UInt = 0x1u</code></div>
+<div class="d" id="REG_LATEST_FORMAT"><code>const val REG_LATEST_FORMAT: UInt = 0x2u</code></div>
+<div class="d" id="REG_NO_COMPRESSION"><code>const val REG_NO_COMPRESSION: UInt = 0x4u</code></div>
+<div class="d" id="REG_NONE"><code>const val REG_NONE: UInt = 0x0u</code></div>
+<div class="d" id="REG_SZ"><code>const val REG_SZ: UInt = 0x1u</code></div>
+<div class="d" id="REG_EXPAND_SZ"><code>const val REG_EXPAND_SZ: UInt = 0x2u</code></div>
+<div class="d" id="REG_BINARY"><code>const val REG_BINARY: UInt = 0x3u</code></div>
+<div class="d" id="REG_DWORD"><code>const val REG_DWORD: UInt = 0x4u</code></div>
+<div class="d" id="REG_DWORD_LITTLE_ENDIAN"><code>const val REG_DWORD_LITTLE_ENDIAN: UInt = 0x4u</code></div>
+<div class="d" id="REG_DWORD_BIG_ENDIAN"><code>const val REG_DWORD_BIG_ENDIAN: UInt = 0x5u</code></div>
+<div class="d" id="REG_LINK"><code>const val REG_LINK: UInt = 0x6u</code></div>
+<div class="d" id="REG_MULTI_SZ"><code>const val REG_MULTI_SZ: UInt = 0x7u</code></div>
+<div class="d" id="REG_RESOURCE_LIST"><code>const val REG_RESOURCE_LIST: UInt = 0x8u</code></div>
+<div class="d" id="REG_FULL_RESOURCE_DESCRIPTOR"><code>const val REG_FULL_RESOURCE_DESCRIPTOR: UInt = 0x9u</code></div>
+<div class="d" id="REG_RESOURCE_REQUIREMENTS_LIST"><code>const val REG_RESOURCE_REQUIREMENTS_LIST: UInt = 0xau</code></div>
+<div class="d" id="REG_QWORD"><code>const val REG_QWORD: UInt = 0xbu</code></div>
+<div class="d" id="REG_QWORD_LITTLE_ENDIAN"><code>const val REG_QWORD_LITTLE_ENDIAN: UInt = 0xbu</code></div>
+</main>
+</body>
+</html>

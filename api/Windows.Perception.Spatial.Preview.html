@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Perception.Spatial.Preview</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Perception.Spatial.Preview</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-perception-spatial-preview:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.perception.spatial.preview.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.perception.spatial.preview">Microsoft's documentation of Windows.Perception.Spatial.Preview</a></p>
+<h2>Types</h2>
+<div class="d" id="SpatialGraphInteropFrameOfReferencePreview"><code>class SpatialGraphInteropFrameOfReferencePreview(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.Spatial.Preview.SpatialGraphInteropFrameOfReferencePreview">Microsoft</a><ul><li><code>val coordinateSystem: windows.perception.spatial.SpatialCoordinateSystem?</code></li><li><code>val coordinateSystemToNodeTransform: windows.foundation.numerics.Matrix4x4</code></li><li><code>SpatialGraphInteropFrameOfReferencePreview.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpatialGraphInteropPreview"><code>class SpatialGraphInteropPreview(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.Spatial.Preview.SpatialGraphInteropPreview">Microsoft</a><ul><li><code>SpatialGraphInteropPreview.tryCreateFrameOfReference(coordinateSystem: windows.perception.spatial.SpatialCoordinateSystem?): windows.perception.spatial.preview.SpatialGraphInteropFrameOfReferencePreview?</code></li><li><code>SpatialGraphInteropPreview.tryCreateFrameOfReference(coordinateSystem: windows.perception.spatial.SpatialCoordinateSystem?, relativePosition: windows.foundation.numerics.Vector3): windows.perception.spatial.preview.SpatialGraphInteropFrameOfReferencePreview?</code></li><li><code>SpatialGraphInteropPreview.tryCreateFrameOfReference(coordinateSystem: windows.perception.spatial.SpatialCoordinateSystem?, relativePosition: windows.foundation.numerics.Vector3, relativeOrientation: windows.foundation.numerics.Quaternion): windows.perception.spatial.preview.SpatialGraphInteropFrameOfReferencePreview?</code></li></ul></div>
+</main>
+</body>
+</html>

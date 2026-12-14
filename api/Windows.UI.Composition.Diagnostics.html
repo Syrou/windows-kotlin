@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Composition.Diagnostics</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Composition.Diagnostics</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-composition-diagnostics:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.composition.diagnostics.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.composition.diagnostics">Microsoft's documentation of Windows.UI.Composition.Diagnostics</a></p>
+<h2>Types</h2>
+<div class="d" id="CompositionDebugHeatMaps"><code>class CompositionDebugHeatMaps(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Composition.Diagnostics.CompositionDebugHeatMaps">Microsoft</a><ul><li><code>fun hide(subtree: windows.ui.composition.Visual?): Unit</code></li><li><code>fun showMemoryUsage(subtree: windows.ui.composition.Visual?): Unit</code></li><li><code>fun showOverdraw(subtree: windows.ui.composition.Visual?, contentKinds: UInt): Unit</code></li><li><code>fun showRedraw(subtree: windows.ui.composition.Visual?): Unit</code></li><li><code>CompositionDebugHeatMaps.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="CompositionDebugOverdrawContentKinds"><code>object CompositionDebugOverdrawContentKinds</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Composition.Diagnostics.CompositionDebugOverdrawContentKinds">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val OffscreenRendered: Int = 1</code></li><li><code>const val Colors: Int = 2</code></li><li><code>const val Effects: Int = 4</code></li><li><code>const val Shadows: Int = 8</code></li><li><code>const val Lights: Int = 16</code></li><li><code>const val Surfaces: Int = 32</code></li><li><code>const val SwapChains: Int = 64</code></li><li><code>const val All: Int = -1</code></li></ul></div>
+<div class="d" id="CompositionDebugSettings"><code>class CompositionDebugSettings(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Composition.Diagnostics.CompositionDebugSettings">Microsoft</a><ul><li><code>val heatMaps: windows.ui.composition.diagnostics.CompositionDebugHeatMaps?</code></li><li><code>CompositionDebugSettings.IID: CValue&lt;GUID&gt;</code></li><li><code>CompositionDebugSettings.tryGetSettings(compositor: windows.ui.composition.Compositor?): windows.ui.composition.diagnostics.CompositionDebugSettings?</code></li></ul></div>
+</main>
+</body>
+</html>

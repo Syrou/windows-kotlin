@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.NetworkManagement.Multicast</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.NetworkManagement.Multicast</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networkmanagement-multicast:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networkmanagement.multicast.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IPNG_ADDRESS"><code>class IPNG_ADDRESS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/ns-madcapcl-ipng_address">Microsoft</a><ul><li><code>var IpAddrV4: UInt</code></li><li><code>val IpAddrV6: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="MCAST_CLIENT_UID"><code>class MCAST_CLIENT_UID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/ns-madcapcl-mcast_client_uid">Microsoft</a><ul><li><code>var ClientUID: COpaquePointer?</code></li><li><code>var ClientUIDLength: UInt</code></li></ul></div>
+<div class="d" id="MCAST_LEASE_REQUEST"><code>class MCAST_LEASE_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/ns-madcapcl-mcast_lease_request">Microsoft</a><ul><li><code>var LeaseStartTime: Int</code></li><li><code>var MaxLeaseStartTime: Int</code></li><li><code>var LeaseDuration: UInt</code></li><li><code>var MinLeaseDuration: UInt</code></li><li><code>val ServerAddress: IPNG_ADDRESS</code></li><li><code>var MinAddrCount: UShort</code></li><li><code>var AddrCount: UShort</code></li><li><code>var pAddrBuf: COpaquePointer?</code></li></ul></div>
+<div class="d" id="MCAST_LEASE_RESPONSE"><code>class MCAST_LEASE_RESPONSE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/ns-madcapcl-mcast_lease_response">Microsoft</a><ul><li><code>var LeaseStartTime: Int</code></li><li><code>var LeaseEndTime: Int</code></li><li><code>val ServerAddress: IPNG_ADDRESS</code></li><li><code>var AddrCount: UShort</code></li><li><code>var pAddrBuf: COpaquePointer?</code></li></ul></div>
+<div class="d" id="MCAST_SCOPE_CTX"><code>class MCAST_SCOPE_CTX(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/ns-madcapcl-mcast_scope_ctx">Microsoft</a><ul><li><code>val ScopeID: IPNG_ADDRESS</code></li><li><code>val Interface: IPNG_ADDRESS</code></li><li><code>val ServerID: IPNG_ADDRESS</code></li></ul></div>
+<div class="d" id="MCAST_SCOPE_ENTRY"><code>class MCAST_SCOPE_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/ns-madcapcl-mcast_scope_entry">Microsoft</a><ul><li><code>val ScopeCtx: MCAST_SCOPE_CTX</code></li><li><code>val LastAddr: IPNG_ADDRESS</code></li><li><code>var TTL: UInt</code></li><li><code>val ScopeDesc: windows.win32.foundation.UNICODE_STRING</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="McastApiStartup"><code>fun McastApiStartup(Version: CPointer&lt;*&gt;?): UInt<br>fun McastApiStartup(Version: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/nf-madcapcl-mcastapistartup">Microsoft</a></div>
+<div class="d" id="McastApiCleanup"><code>fun McastApiCleanup(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/nf-madcapcl-mcastapicleanup">Microsoft</a></div>
+<div class="d" id="McastGenUID"><code>fun McastGenUID(pRequestID: CPointer&lt;*&gt;?): UInt<br>fun McastGenUID(pRequestID: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/nf-madcapcl-mcastgenuid">Microsoft</a></div>
+<div class="d" id="McastEnumerateScopes"><code>fun McastEnumerateScopes(AddrFamily: UShort, ReQuery: Int, pScopeList: CPointer&lt;*&gt;?, pScopeLen: CPointer&lt;*&gt;?, pScopeCount: CPointer&lt;*&gt;?): UInt<br>fun McastEnumerateScopes(AddrFamily: UShort, ReQuery: Int, pScopeList: CValuesRef&lt;*&gt;?, pScopeLen: CValuesRef&lt;*&gt;?, pScopeCount: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/nf-madcapcl-mcastenumeratescopes">Microsoft</a></div>
+<div class="d" id="McastRequestAddress"><code>fun McastRequestAddress(AddrFamily: UShort, pRequestID: CPointer&lt;*&gt;?, pScopeCtx: CPointer&lt;*&gt;?, pAddrRequest: CPointer&lt;*&gt;?, pAddrResponse: CPointer&lt;*&gt;?): UInt<br>fun McastRequestAddress(AddrFamily: UShort, pRequestID: CValuesRef&lt;*&gt;?, pScopeCtx: CValuesRef&lt;*&gt;?, pAddrRequest: CValuesRef&lt;*&gt;?, pAddrResponse: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/nf-madcapcl-mcastrequestaddress">Microsoft</a></div>
+<div class="d" id="McastRenewAddress"><code>fun McastRenewAddress(AddrFamily: UShort, pRequestID: CPointer&lt;*&gt;?, pRenewRequest: CPointer&lt;*&gt;?, pRenewResponse: CPointer&lt;*&gt;?): UInt<br>fun McastRenewAddress(AddrFamily: UShort, pRequestID: CValuesRef&lt;*&gt;?, pRenewRequest: CValuesRef&lt;*&gt;?, pRenewResponse: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/nf-madcapcl-mcastrenewaddress">Microsoft</a></div>
+<div class="d" id="McastReleaseAddress"><code>fun McastReleaseAddress(AddrFamily: UShort, pRequestID: CPointer&lt;*&gt;?, pReleaseRequest: CPointer&lt;*&gt;?): UInt<br>fun McastReleaseAddress(AddrFamily: UShort, pRequestID: CValuesRef&lt;*&gt;?, pReleaseRequest: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/madcapcl/nf-madcapcl-mcastreleaseaddress">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="MCAST_CLIENT_ID_LEN"><code>const val MCAST_CLIENT_ID_LEN: UInt = 0x11u</code></div>
+<div class="d" id="MCAST_API_CURRENT_VERSION"><code>const val MCAST_API_CURRENT_VERSION: Int = 1</code></div>
+<div class="d" id="MCAST_API_VERSION_0"><code>const val MCAST_API_VERSION_0: Int = 0</code></div>
+<div class="d" id="MCAST_API_VERSION_1"><code>const val MCAST_API_VERSION_1: Int = 1</code></div>
+</main>
+</body>
+</html>

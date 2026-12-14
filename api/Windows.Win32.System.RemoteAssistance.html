@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.RemoteAssistance</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.RemoteAssistance</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-remoteassistance:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.remoteassistance.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="DRendezvousSessionEvents"><code>open class DRendezvousSessionEvents(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/rendezvoussession/nn-rendezvoussession-drendezvoussessionevents">Microsoft</a><ul><li><code>DRendezvousSessionEvents.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DRendezvousSessionEventsImpl"><code>interface DRendezvousSessionEventsImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>DRendezvousSessionEventsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>DRendezvousSessionEventsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IRendezvousApplication"><code>open class IRendezvousApplication(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/rendezvoussession/nn-rendezvoussession-irendezvousapplication">Microsoft</a><ul><li><code>fun SetRendezvousSession(pRendezvousSession: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetRendezvousSession(pRendezvousSession: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IRendezvousApplication.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IRendezvousApplicationImpl"><code>interface IRendezvousApplicationImpl</code><ul><li><code>fun SetRendezvousSession(pRendezvousSession: COpaquePointer?): Int</code></li><li><code>IRendezvousApplicationImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IRendezvousApplicationImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IRendezvousSession"><code>open class IRendezvousSession(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/rendezvoussession/nn-rendezvoussession-irendezvoussession">Microsoft</a><ul><li><code>fun get_State(pSessionState: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_State(pSessionState: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_RemoteUser(bstrUserName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_RemoteUser(bstrUserName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_Flags(pFlags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_Flags(pFlags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SendContextData(bstrData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SendContextData(bstrData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Terminate(hr: Int, bstrAppData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Terminate(hr: Int, bstrAppData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IRendezvousSession.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IRendezvousSessionImpl"><code>interface IRendezvousSessionImpl</code><ul><li><code>fun get_State(pSessionState: COpaquePointer?): Int</code></li><li><code>fun get_RemoteUser(bstrUserName: COpaquePointer?): Int</code></li><li><code>fun get_Flags(pFlags: COpaquePointer?): Int</code></li><li><code>fun SendContextData(bstrData: COpaquePointer?): Int</code></li><li><code>fun Terminate(hr: Int, bstrAppData: COpaquePointer?): Int</code></li><li><code>IRendezvousSessionImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IRendezvousSessionImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="RENDEZVOUS_SESSION_FLAGS"><code>typealias RENDEZVOUS_SESSION_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/rendezvoussession/ne-rendezvoussession-rendezvous_session_flags">Microsoft</a></div>
+<div class="d" id="RENDEZVOUS_SESSION_STATE"><code>typealias RENDEZVOUS_SESSION_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/rendezvoussession/ne-rendezvoussession-rendezvous_session_state">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="DISPID_EVENT_ON_STATE_CHANGED"><code>const val DISPID_EVENT_ON_STATE_CHANGED: UInt = 0x5u</code></div>
+<div class="d" id="DISPID_EVENT_ON_TERMINATION"><code>const val DISPID_EVENT_ON_TERMINATION: UInt = 0x6u</code></div>
+<div class="d" id="DISPID_EVENT_ON_CONTEXT_DATA"><code>const val DISPID_EVENT_ON_CONTEXT_DATA: UInt = 0x7u</code></div>
+<div class="d" id="DISPID_EVENT_ON_SEND_ERROR"><code>const val DISPID_EVENT_ON_SEND_ERROR: UInt = 0x8u</code></div>
+<div class="d" id="RSF_NONE"><code>const val RSF_NONE: Int = 0</code></div>
+<div class="d" id="RSF_INVITER"><code>const val RSF_INVITER: Int = 1</code></div>
+<div class="d" id="RSF_INVITEE"><code>const val RSF_INVITEE: Int = 2</code></div>
+<div class="d" id="RSF_ORIGINAL_INVITER"><code>const val RSF_ORIGINAL_INVITER: Int = 4</code></div>
+<div class="d" id="RSF_REMOTE_LEGACYSESSION"><code>const val RSF_REMOTE_LEGACYSESSION: Int = 8</code></div>
+<div class="d" id="RSF_REMOTE_WIN7SESSION"><code>const val RSF_REMOTE_WIN7SESSION: Int = 16</code></div>
+<div class="d" id="RSS_UNKNOWN"><code>const val RSS_UNKNOWN: Int = 0</code></div>
+<div class="d" id="RSS_READY"><code>const val RSS_READY: Int = 1</code></div>
+<div class="d" id="RSS_INVITATION"><code>const val RSS_INVITATION: Int = 2</code></div>
+<div class="d" id="RSS_ACCEPTED"><code>const val RSS_ACCEPTED: Int = 3</code></div>
+<div class="d" id="RSS_CONNECTED"><code>const val RSS_CONNECTED: Int = 4</code></div>
+<div class="d" id="RSS_CANCELLED"><code>const val RSS_CANCELLED: Int = 5</code></div>
+<div class="d" id="RSS_DECLINED"><code>const val RSS_DECLINED: Int = 6</code></div>
+<div class="d" id="RSS_TERMINATED"><code>const val RSS_TERMINATED: Int = 7</code></div>
+<div class="d" id="RendezvousApplication"><code>val RendezvousApplication: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

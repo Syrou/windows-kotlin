@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Storage.OperationRecorder</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Storage.OperationRecorder</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-storage-operationrecorder:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.storage.operationrecorder.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="OPERATION_END_PARAMETERS"><code>class OPERATION_END_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-operation_end_parameters">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var OperationId: UInt</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<div class="d" id="OPERATION_END_PARAMETERS_FLAGS"><code>typealias OPERATION_END_PARAMETERS_FLAGS = UInt</code></div>
+<div class="d" id="OPERATION_START_FLAGS"><code>typealias OPERATION_START_FLAGS = UInt</code></div>
+<div class="d" id="OPERATION_START_PARAMETERS"><code>class OPERATION_START_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-operation_start_parameters">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var OperationId: UInt</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="OperationStart"><code>fun OperationStart(OperationStartParams: CPointer&lt;*&gt;?): Int<br>fun OperationStart(OperationStartParams: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-operationstart">Microsoft</a></div>
+<div class="d" id="OperationEnd"><code>fun OperationEnd(OperationEndParams: CPointer&lt;*&gt;?): Int<br>fun OperationEnd(OperationEndParams: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-operationend">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="OPERATION_END_DISCARD"><code>const val OPERATION_END_DISCARD: UInt = 0x1u</code></div>
+<div class="d" id="OPERATION_START_TRACE_CURRENT_THREAD"><code>const val OPERATION_START_TRACE_CURRENT_THREAD: UInt = 0x1u</code></div>
+</main>
+</body>
+</html>

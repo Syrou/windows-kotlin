@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices">Microsoft's documentation of Windows.Devices</a></p>
+<h2>Types</h2>
+<div class="d" id="ILowLevelDevicesAggregateProvider"><code>class ILowLevelDevicesAggregateProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.ILowLevelDevicesAggregateProvider">Microsoft</a><ul><li><code>val adcControllerProvider: windows.devices.adc.provider.IAdcControllerProvider?</code></li><li><code>val pwmControllerProvider: windows.devices.pwm.provider.IPwmControllerProvider?</code></li><li><code>val gpioControllerProvider: windows.devices.gpio.provider.IGpioControllerProvider?</code></li><li><code>val i2cControllerProvider: windows.devices.i2c.provider.II2cControllerProvider?</code></li><li><code>val spiControllerProvider: windows.devices.spi.provider.ISpiControllerProvider?</code></li><li><code>ILowLevelDevicesAggregateProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LowLevelDevicesAggregateProvider"><code>class LowLevelDevicesAggregateProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.LowLevelDevicesAggregateProvider">Microsoft</a><ul><li><code>constructor(adc: Inspectable?, pwm: Inspectable?, gpio: Inspectable?, i2c: Inspectable?, spi: Inspectable?)</code></li><li><code>val adcControllerProvider: windows.devices.adc.provider.IAdcControllerProvider?</code></li><li><code>val pwmControllerProvider: windows.devices.pwm.provider.IPwmControllerProvider?</code></li><li><code>val gpioControllerProvider: windows.devices.gpio.provider.IGpioControllerProvider?</code></li><li><code>val i2cControllerProvider: windows.devices.i2c.provider.II2cControllerProvider?</code></li><li><code>val spiControllerProvider: windows.devices.spi.provider.ISpiControllerProvider?</code></li><li><code>LowLevelDevicesAggregateProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LowLevelDevicesController"><code>class LowLevelDevicesController(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.LowLevelDevicesController">Microsoft</a><ul><li><code>LowLevelDevicesController.IID: CValue&lt;GUID&gt;</code></li><li><code>LowLevelDevicesController.defaultProvider: windows.devices.ILowLevelDevicesAggregateProvider?</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.ErrorReporting</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.ErrorReporting</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-errorreporting:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.errorreporting.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="EFaultRepRetVal"><code>typealias EFaultRepRetVal = Int</code></div>
+<div class="d" id="HREPORT"><code>typealias HREPORT = COpaquePointer?</code></div>
+<div class="d" id="HREPORTSTORE"><code>typealias HREPORTSTORE = COpaquePointer?</code></div>
+<div class="d" id="REPORT_STORE_TYPES"><code>typealias REPORT_STORE_TYPES = Int</code></div>
+<div class="d" id="WER_CONSENT"><code>typealias WER_CONSENT = Int</code></div>
+<div class="d" id="WER_DUMP_CUSTOM_OPTIONS"><code>class WER_DUMP_CUSTOM_OPTIONS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/ns-werapi-wer_dump_custom_options">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var dwMask: UInt</code></li><li><code>var dwDumpFlags: UInt</code></li><li><code>var bOnlyThisThread: Int</code></li><li><code>var dwExceptionThreadFlags: UInt</code></li><li><code>var dwOtherThreadFlags: UInt</code></li><li><code>var dwExceptionThreadExFlags: UInt</code></li><li><code>var dwOtherThreadExFlags: UInt</code></li><li><code>var dwPreferredModuleFlags: UInt</code></li><li><code>var dwOtherModuleFlags: UInt</code></li><li><code>val wzPreferredModuleList: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="WER_DUMP_CUSTOM_OPTIONS_V2"><code>class WER_DUMP_CUSTOM_OPTIONS_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>var dwMask: UInt</code></li><li><code>var dwDumpFlags: UInt</code></li><li><code>var bOnlyThisThread: Int</code></li><li><code>var dwExceptionThreadFlags: UInt</code></li><li><code>var dwOtherThreadFlags: UInt</code></li><li><code>var dwExceptionThreadExFlags: UInt</code></li><li><code>var dwOtherThreadExFlags: UInt</code></li><li><code>var dwPreferredModuleFlags: UInt</code></li><li><code>var dwOtherModuleFlags: UInt</code></li><li><code>val wzPreferredModuleList: CPointer&lt;UShortVar&gt;</code></li><li><code>var dwPreferredModuleResetFlags: UInt</code></li><li><code>var dwOtherModuleResetFlags: UInt</code></li></ul></div>
+<div class="d" id="WER_DUMP_CUSTOM_OPTIONS_V3"><code>class WER_DUMP_CUSTOM_OPTIONS_V3(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>var dwMask: UInt</code></li><li><code>var dwDumpFlags: UInt</code></li><li><code>var bOnlyThisThread: Int</code></li><li><code>var dwExceptionThreadFlags: UInt</code></li><li><code>var dwOtherThreadFlags: UInt</code></li><li><code>var dwExceptionThreadExFlags: UInt</code></li><li><code>var dwOtherThreadExFlags: UInt</code></li><li><code>var dwPreferredModuleFlags: UInt</code></li><li><code>var dwOtherModuleFlags: UInt</code></li><li><code>val wzPreferredModuleList: CPointer&lt;UShortVar&gt;</code></li><li><code>var dwPreferredModuleResetFlags: UInt</code></li><li><code>var dwOtherModuleResetFlags: UInt</code></li><li><code>var pvDumpKey: COpaquePointer?</code></li><li><code>var hSnapshot: COpaquePointer?</code></li><li><code>var dwThreadID: UInt</code></li></ul></div>
+<div class="d" id="WER_DUMP_TYPE"><code>typealias WER_DUMP_TYPE = Int</code></div>
+<div class="d" id="WER_EXCEPTION_INFORMATION"><code>class WER_EXCEPTION_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/ns-werapi-wer_exception_information">Microsoft</a><ul><li><code>var pExceptionPointers: COpaquePointer?</code></li><li><code>var bClientPointers: Int</code></li></ul></div>
+<div class="d" id="WER_FAULT_REPORTING"><code>typealias WER_FAULT_REPORTING = UInt</code></div>
+<div class="d" id="WER_FILE"><code>typealias WER_FILE = UInt</code></div>
+<div class="d" id="WER_FILE_TYPE"><code>typealias WER_FILE_TYPE = Int</code></div>
+<div class="d" id="WER_REGISTER_FILE_TYPE"><code>typealias WER_REGISTER_FILE_TYPE = Int</code></div>
+<div class="d" id="WER_REPORT_INFORMATION"><code>class WER_REPORT_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/ns-werapi-wer_report_information">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var hProcess: COpaquePointer?</code></li><li><code>val wzConsentKey: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzFriendlyEventName: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzApplicationName: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzApplicationPath: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzDescription: CPointer&lt;UShortVar&gt;</code></li><li><code>var hwndParent: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WER_REPORT_INFORMATION_V3"><code>class WER_REPORT_INFORMATION_V3(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>var hProcess: COpaquePointer?</code></li><li><code>val wzConsentKey: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzFriendlyEventName: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzApplicationName: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzApplicationPath: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzDescription: CPointer&lt;UShortVar&gt;</code></li><li><code>var hwndParent: COpaquePointer?</code></li><li><code>val wzNamespacePartner: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzNamespaceGroup: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="WER_REPORT_INFORMATION_V4"><code>class WER_REPORT_INFORMATION_V4(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>var hProcess: COpaquePointer?</code></li><li><code>val wzConsentKey: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzFriendlyEventName: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzApplicationName: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzApplicationPath: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzDescription: CPointer&lt;UShortVar&gt;</code></li><li><code>var hwndParent: COpaquePointer?</code></li><li><code>val wzNamespacePartner: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzNamespaceGroup: CPointer&lt;UShortVar&gt;</code></li><li><code>val rgbApplicationIdentity: CPointer&lt;UByteVar&gt;</code></li><li><code>var hSnapshot: COpaquePointer?</code></li><li><code>var hDeleteFilesImpersonationToken: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WER_REPORT_INFORMATION_V5"><code>class WER_REPORT_INFORMATION_V5(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>var hProcess: COpaquePointer?</code></li><li><code>val wzConsentKey: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzFriendlyEventName: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzApplicationName: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzApplicationPath: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzDescription: CPointer&lt;UShortVar&gt;</code></li><li><code>var hwndParent: COpaquePointer?</code></li><li><code>val wzNamespacePartner: CPointer&lt;UShortVar&gt;</code></li><li><code>val wzNamespaceGroup: CPointer&lt;UShortVar&gt;</code></li><li><code>val rgbApplicationIdentity: CPointer&lt;UByteVar&gt;</code></li><li><code>var hSnapshot: COpaquePointer?</code></li><li><code>var hDeleteFilesImpersonationToken: COpaquePointer?</code></li><li><code>var submitResultMax: Int</code></li></ul></div>
+<div class="d" id="WER_REPORT_METADATA_V1"><code>class WER_REPORT_METADATA_V1(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Signature: WER_REPORT_SIGNATURE</code></li><li><code>val BucketId: GUID</code></li><li><code>val ReportId: GUID</code></li><li><code>val CreationTime: platform.windows.FILETIME</code></li><li><code>var SizeInBytes: ULong</code></li></ul></div>
+<div class="d" id="WER_REPORT_METADATA_V2"><code>class WER_REPORT_METADATA_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/ns-werapi-wer_report_metadata_v2">Microsoft</a><ul><li><code>val Signature: WER_REPORT_SIGNATURE</code></li><li><code>val BucketId: GUID</code></li><li><code>val ReportId: GUID</code></li><li><code>val CreationTime: platform.windows.FILETIME</code></li><li><code>var SizeInBytes: ULong</code></li><li><code>val CabId: CPointer&lt;UShortVar&gt;</code></li><li><code>var ReportStatus: UInt</code></li><li><code>val ReportIntegratorId: GUID</code></li><li><code>var NumberOfFiles: UInt</code></li><li><code>var SizeOfFileNames: UInt</code></li><li><code>var FileNames: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WER_REPORT_METADATA_V3"><code>class WER_REPORT_METADATA_V3(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Signature: WER_REPORT_SIGNATURE</code></li><li><code>val BucketId: GUID</code></li><li><code>val ReportId: GUID</code></li><li><code>val CreationTime: platform.windows.FILETIME</code></li><li><code>var SizeInBytes: ULong</code></li><li><code>val CabId: CPointer&lt;UShortVar&gt;</code></li><li><code>var ReportStatus: UInt</code></li><li><code>val ReportIntegratorId: GUID</code></li><li><code>var NumberOfFiles: UInt</code></li><li><code>var SizeOfFileNames: UInt</code></li><li><code>var FileNames: COpaquePointer?</code></li><li><code>val FriendlyEventName: CPointer&lt;UShortVar&gt;</code></li><li><code>val ApplicationName: CPointer&lt;UShortVar&gt;</code></li><li><code>val ApplicationPath: CPointer&lt;UShortVar&gt;</code></li><li><code>val Description: CPointer&lt;UShortVar&gt;</code></li><li><code>val BucketIdString: CPointer&lt;UShortVar&gt;</code></li><li><code>var LegacyBucketId: ULong</code></li></ul></div>
+<div class="d" id="WER_REPORT_PARAMETER"><code>class WER_REPORT_PARAMETER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Name: CPointer&lt;UShortVar&gt;</code></li><li><code>val Value: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="WER_REPORT_SIGNATURE"><code>class WER_REPORT_SIGNATURE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val EventName: CPointer&lt;UShortVar&gt;</code></li><li><code>val Parameters: CPointer&lt;WER_REPORT_PARAMETER&gt;</code></li></ul></div>
+<div class="d" id="WER_REPORT_TYPE"><code>typealias WER_REPORT_TYPE = Int</code></div>
+<div class="d" id="WER_REPORT_UI"><code>typealias WER_REPORT_UI = Int</code></div>
+<div class="d" id="WER_RUNTIME_EXCEPTION_INFORMATION"><code>class WER_RUNTIME_EXCEPTION_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/ns-werapi-wer_runtime_exception_information">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var hProcess: COpaquePointer?</code></li><li><code>var hThread: COpaquePointer?</code></li><li><code>val exceptionRecord: windows.win32.system.diagnostics.debug.EXCEPTION_RECORD</code></li><li><code>val context: windows.win32.system.diagnostics.debug.CONTEXT</code></li><li><code>var pwszReportId: COpaquePointer?</code></li><li><code>var bIsFatal: Int</code></li><li><code>var dwReserved: UInt</code></li></ul></div>
+<div class="d" id="WER_SUBMIT_FLAGS"><code>typealias WER_SUBMIT_FLAGS = UInt</code></div>
+<div class="d" id="WER_SUBMIT_RESULT"><code>typealias WER_SUBMIT_RESULT = Int</code></div>
+<h2>Functions</h2>
+<div class="d" id="WerReportCreate"><code>fun WerReportCreate(pwzEventType: CPointer&lt;*&gt;?, repType: Int, pReportInformation: CPointer&lt;*&gt;?, phReportHandle: CPointer&lt;*&gt;?): Int<br>fun WerReportCreate(pwzEventType: CValuesRef&lt;*&gt;?, repType: Int, pReportInformation: CValuesRef&lt;*&gt;?, phReportHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werreportcreate">Microsoft</a></div>
+<div class="d" id="WerReportSetParameter"><code>fun WerReportSetParameter(hReportHandle: CPointer&lt;*&gt;?, dwparamID: UInt, pwzName: CPointer&lt;*&gt;?, pwzValue: CPointer&lt;*&gt;?): Int<br>fun WerReportSetParameter(hReportHandle: CValuesRef&lt;*&gt;?, dwparamID: UInt, pwzName: CValuesRef&lt;*&gt;?, pwzValue: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werreportsetparameter">Microsoft</a></div>
+<div class="d" id="WerReportAddFile"><code>fun WerReportAddFile(hReportHandle: CPointer&lt;*&gt;?, pwzPath: CPointer&lt;*&gt;?, repFileType: Int, dwFileFlags: UInt): Int<br>fun WerReportAddFile(hReportHandle: CValuesRef&lt;*&gt;?, pwzPath: CValuesRef&lt;*&gt;?, repFileType: Int, dwFileFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werreportaddfile">Microsoft</a></div>
+<div class="d" id="WerReportSetUIOption"><code>fun WerReportSetUIOption(hReportHandle: CPointer&lt;*&gt;?, repUITypeID: Int, pwzValue: CPointer&lt;*&gt;?): Int<br>fun WerReportSetUIOption(hReportHandle: CValuesRef&lt;*&gt;?, repUITypeID: Int, pwzValue: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werreportsetuioption">Microsoft</a></div>
+<div class="d" id="WerReportSubmit"><code>fun WerReportSubmit(hReportHandle: CPointer&lt;*&gt;?, consent: Int, dwFlags: UInt, pSubmitResult: CPointer&lt;*&gt;?): Int<br>fun WerReportSubmit(hReportHandle: CValuesRef&lt;*&gt;?, consent: Int, dwFlags: UInt, pSubmitResult: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werreportsubmit">Microsoft</a></div>
+<div class="d" id="WerReportAddDump"><code>fun WerReportAddDump(hReportHandle: CPointer&lt;*&gt;?, hProcess: CPointer&lt;*&gt;?, hThread: CPointer&lt;*&gt;?, dumpType: Int, pExceptionParam: CPointer&lt;*&gt;?, pDumpCustomOptions: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun WerReportAddDump(hReportHandle: CValuesRef&lt;*&gt;?, hProcess: CValuesRef&lt;*&gt;?, hThread: CValuesRef&lt;*&gt;?, dumpType: Int, pExceptionParam: CValuesRef&lt;*&gt;?, pDumpCustomOptions: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werreportadddump">Microsoft</a></div>
+<div class="d" id="WerReportCloseHandle"><code>fun WerReportCloseHandle(hReportHandle: CPointer&lt;*&gt;?): Int<br>fun WerReportCloseHandle(hReportHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werreportclosehandle">Microsoft</a></div>
+<div class="d" id="WerRegisterFile"><code>fun WerRegisterFile(pwzFile: CPointer&lt;*&gt;?, regFileType: Int, dwFlags: UInt): Int<br>fun WerRegisterFile(pwzFile: CValuesRef&lt;*&gt;?, regFileType: Int, dwFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregisterfile">Microsoft</a></div>
+<div class="d" id="WerUnregisterFile"><code>fun WerUnregisterFile(pwzFilePath: CPointer&lt;*&gt;?): Int<br>fun WerUnregisterFile(pwzFilePath: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werunregisterfile">Microsoft</a></div>
+<div class="d" id="WerRegisterMemoryBlock"><code>fun WerRegisterMemoryBlock(pvAddress: CPointer&lt;*&gt;?, dwSize: UInt): Int<br>fun WerRegisterMemoryBlock(pvAddress: CValuesRef&lt;*&gt;?, dwSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregistermemoryblock">Microsoft</a></div>
+<div class="d" id="WerUnregisterMemoryBlock"><code>fun WerUnregisterMemoryBlock(pvAddress: CPointer&lt;*&gt;?): Int<br>fun WerUnregisterMemoryBlock(pvAddress: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werunregistermemoryblock">Microsoft</a></div>
+<div class="d" id="WerRegisterExcludedMemoryBlock"><code>fun WerRegisterExcludedMemoryBlock(address0: CPointer&lt;*&gt;?, size: UInt): Int<br>fun WerRegisterExcludedMemoryBlock(address0: CValuesRef&lt;*&gt;?, size: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregisterexcludedmemoryblock">Microsoft</a></div>
+<div class="d" id="WerUnregisterExcludedMemoryBlock"><code>fun WerUnregisterExcludedMemoryBlock(address0: CPointer&lt;*&gt;?): Int<br>fun WerUnregisterExcludedMemoryBlock(address0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werunregisterexcludedmemoryblock">Microsoft</a></div>
+<div class="d" id="WerRegisterCustomMetadata"><code>fun WerRegisterCustomMetadata(key: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): Int<br>fun WerRegisterCustomMetadata(key: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregistercustommetadata">Microsoft</a></div>
+<div class="d" id="WerUnregisterCustomMetadata"><code>fun WerUnregisterCustomMetadata(key: CPointer&lt;*&gt;?): Int<br>fun WerUnregisterCustomMetadata(key: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werunregistercustommetadata">Microsoft</a></div>
+<div class="d" id="WerRegisterAdditionalProcess"><code>fun WerRegisterAdditionalProcess(processId: UInt, captureExtraInfoForThreadId: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregisteradditionalprocess">Microsoft</a></div>
+<div class="d" id="WerUnregisterAdditionalProcess"><code>fun WerUnregisterAdditionalProcess(processId: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werunregisteradditionalprocess">Microsoft</a></div>
+<div class="d" id="WerRegisterAppLocalDump"><code>fun WerRegisterAppLocalDump(localAppDataRelativePath: CPointer&lt;*&gt;?): Int<br>fun WerRegisterAppLocalDump(localAppDataRelativePath: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregisterapplocaldump">Microsoft</a></div>
+<div class="d" id="WerUnregisterAppLocalDump"><code>fun WerUnregisterAppLocalDump(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werunregisterapplocaldump">Microsoft</a></div>
+<div class="d" id="WerSetFlags"><code>fun WerSetFlags(dwFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-wersetflags">Microsoft</a></div>
+<div class="d" id="WerGetFlags"><code>fun WerGetFlags(hProcess: CPointer&lt;*&gt;?, pdwFlags: CPointer&lt;*&gt;?): Int<br>fun WerGetFlags(hProcess: CValuesRef&lt;*&gt;?, pdwFlags: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-wergetflags">Microsoft</a></div>
+<div class="d" id="WerAddExcludedApplication"><code>fun WerAddExcludedApplication(pwzExeName: CPointer&lt;*&gt;?, bAllUsers: Int): Int<br>fun WerAddExcludedApplication(pwzExeName: CValuesRef&lt;*&gt;?, bAllUsers: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-weraddexcludedapplication">Microsoft</a></div>
+<div class="d" id="WerRemoveExcludedApplication"><code>fun WerRemoveExcludedApplication(pwzExeName: CPointer&lt;*&gt;?, bAllUsers: Int): Int<br>fun WerRemoveExcludedApplication(pwzExeName: CValuesRef&lt;*&gt;?, bAllUsers: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werremoveexcludedapplication">Microsoft</a></div>
+<div class="d" id="WerRegisterRuntimeExceptionModule"><code>fun WerRegisterRuntimeExceptionModule(pwszOutOfProcessCallbackDll: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?): Int<br>fun WerRegisterRuntimeExceptionModule(pwszOutOfProcessCallbackDll: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werregisterruntimeexceptionmodule">Microsoft</a></div>
+<div class="d" id="WerUnregisterRuntimeExceptionModule"><code>fun WerUnregisterRuntimeExceptionModule(pwszOutOfProcessCallbackDll: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?): Int<br>fun WerUnregisterRuntimeExceptionModule(pwszOutOfProcessCallbackDll: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werunregisterruntimeexceptionmodule">Microsoft</a></div>
+<div class="d" id="WerStoreOpen"><code>fun WerStoreOpen(repStoreType: Int, phReportStore: CPointer&lt;*&gt;?): Int<br>fun WerStoreOpen(repStoreType: Int, phReportStore: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werstoreopen">Microsoft</a></div>
+<div class="d" id="WerStoreClose"><code>fun WerStoreClose(hReportStore: CPointer&lt;*&gt;?): Unit<br>fun WerStoreClose(hReportStore: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werstoreclose">Microsoft</a></div>
+<div class="d" id="WerStoreGetFirstReportKey"><code>fun WerStoreGetFirstReportKey(hReportStore: CPointer&lt;*&gt;?, ppszReportKey: CPointer&lt;*&gt;?): Int<br>fun WerStoreGetFirstReportKey(hReportStore: CValuesRef&lt;*&gt;?, ppszReportKey: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werstoregetfirstreportkey">Microsoft</a></div>
+<div class="d" id="WerStoreGetNextReportKey"><code>fun WerStoreGetNextReportKey(hReportStore: CPointer&lt;*&gt;?, ppszReportKey: CPointer&lt;*&gt;?): Int<br>fun WerStoreGetNextReportKey(hReportStore: CValuesRef&lt;*&gt;?, ppszReportKey: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werstoregetnextreportkey">Microsoft</a></div>
+<div class="d" id="WerStoreQueryReportMetadataV2"><code>fun WerStoreQueryReportMetadataV2(hReportStore: CPointer&lt;*&gt;?, pszReportKey: CPointer&lt;*&gt;?, pReportMetadata: CPointer&lt;*&gt;?): Int<br>fun WerStoreQueryReportMetadataV2(hReportStore: CValuesRef&lt;*&gt;?, pszReportKey: CValuesRef&lt;*&gt;?, pReportMetadata: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werstorequeryreportmetadatav2">Microsoft</a></div>
+<div class="d" id="WerStoreQueryReportMetadataV3"><code>fun WerStoreQueryReportMetadataV3(hReportStore: CPointer&lt;*&gt;?, pszReportKey: CPointer&lt;*&gt;?, pReportMetadata: CPointer&lt;*&gt;?): Int<br>fun WerStoreQueryReportMetadataV3(hReportStore: CValuesRef&lt;*&gt;?, pszReportKey: CValuesRef&lt;*&gt;?, pReportMetadata: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WerFreeString"><code>fun WerFreeString(pwszStr: CPointer&lt;*&gt;?): Unit<br>fun WerFreeString(pwszStr: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/werapi/nf-werapi-werfreestring">Microsoft</a></div>
+<div class="d" id="WerStorePurge"><code>fun WerStorePurge(): Int</code></div>
+<div class="d" id="WerStoreGetReportCount"><code>fun WerStoreGetReportCount(hReportStore: CPointer&lt;*&gt;?, pdwReportCount: CPointer&lt;*&gt;?): Int<br>fun WerStoreGetReportCount(hReportStore: CValuesRef&lt;*&gt;?, pdwReportCount: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WerStoreGetSizeOnDisk"><code>fun WerStoreGetSizeOnDisk(hReportStore: CPointer&lt;*&gt;?, pqwSizeInBytes: CPointer&lt;*&gt;?): Int<br>fun WerStoreGetSizeOnDisk(hReportStore: CValuesRef&lt;*&gt;?, pqwSizeInBytes: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WerStoreQueryReportMetadataV1"><code>fun WerStoreQueryReportMetadataV1(hReportStore: CPointer&lt;*&gt;?, pszReportKey: CPointer&lt;*&gt;?, pReportMetadata: CPointer&lt;*&gt;?): Int<br>fun WerStoreQueryReportMetadataV1(hReportStore: CValuesRef&lt;*&gt;?, pszReportKey: CValuesRef&lt;*&gt;?, pReportMetadata: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WerStoreUploadReport"><code>fun WerStoreUploadReport(hReportStore: CPointer&lt;*&gt;?, pszReportKey: CPointer&lt;*&gt;?, dwFlags: UInt, pSubmitResult: CPointer&lt;*&gt;?): Int<br>fun WerStoreUploadReport(hReportStore: CValuesRef&lt;*&gt;?, pszReportKey: CValuesRef&lt;*&gt;?, dwFlags: UInt, pSubmitResult: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ReportFault"><code>fun ReportFault(pep: CPointer&lt;*&gt;?, dwOpt: UInt): Int<br>fun ReportFault(pep: CValuesRef&lt;*&gt;?, dwOpt: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-reportfault">Microsoft</a></div>
+<div class="d" id="AddERExcludedApplicationA"><code>fun AddERExcludedApplicationA(szApplication: CPointer&lt;*&gt;?): Int<br>fun AddERExcludedApplicationA(szApplication: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-adderexcludedapplicationa">Microsoft</a></div>
+<div class="d" id="AddERExcludedApplicationW"><code>fun AddERExcludedApplicationW(wszApplication: CPointer&lt;*&gt;?): Int<br>fun AddERExcludedApplicationW(wszApplication: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-adderexcludedapplicationw">Microsoft</a></div>
+<div class="d" id="WerReportHang"><code>fun WerReportHang(hwndHungApp: CPointer&lt;*&gt;?, pwzHungApplicationName: CPointer&lt;*&gt;?): Int<br>fun WerReportHang(hwndHungApp: CValuesRef&lt;*&gt;?, pwzHungApplicationName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/errorrep/nf-errorrep-werreporthang">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="WER_FAULT_REPORTING_NO_UI"><code>const val WER_FAULT_REPORTING_NO_UI: UInt = 0x20u</code></div>
+<div class="d" id="WER_FAULT_REPORTING_FLAG_NO_HEAP_ON_QUEUE"><code>const val WER_FAULT_REPORTING_FLAG_NO_HEAP_ON_QUEUE: UInt = 0x40u</code></div>
+<div class="d" id="WER_FAULT_REPORTING_DISABLE_SNAPSHOT_CRASH"><code>const val WER_FAULT_REPORTING_DISABLE_SNAPSHOT_CRASH: UInt = 0x80u</code></div>
+<div class="d" id="WER_FAULT_REPORTING_DISABLE_SNAPSHOT_HANG"><code>const val WER_FAULT_REPORTING_DISABLE_SNAPSHOT_HANG: UInt = 0x100u</code></div>
+<div class="d" id="WER_FAULT_REPORTING_CRITICAL"><code>const val WER_FAULT_REPORTING_CRITICAL: UInt = 0x200u</code></div>
+<div class="d" id="WER_FAULT_REPORTING_DURABLE"><code>const val WER_FAULT_REPORTING_DURABLE: UInt = 0x400u</code></div>
+<div class="d" id="WER_MAX_TOTAL_PARAM_LENGTH"><code>const val WER_MAX_TOTAL_PARAM_LENGTH: UInt = 0x6b8u</code></div>
+<div class="d" id="WER_MAX_PREFERRED_MODULES"><code>const val WER_MAX_PREFERRED_MODULES: UInt = 0x80u</code></div>
+<div class="d" id="WER_MAX_PREFERRED_MODULES_BUFFER"><code>const val WER_MAX_PREFERRED_MODULES_BUFFER: UInt = 0x100u</code></div>
+<div class="d" id="APPCRASH_EVENT"><code>const val APPCRASH_EVENT: String = &quot;APPCRASH&quot;</code></div>
+<div class="d" id="PACKAGED_APPCRASH_EVENT"><code>const val PACKAGED_APPCRASH_EVENT: String = &quot;MoAppCrash&quot;</code></div>
+<div class="d" id="WER_P0"><code>const val WER_P0: UInt = 0x0u</code></div>
+<div class="d" id="WER_P1"><code>const val WER_P1: UInt = 0x1u</code></div>
+<div class="d" id="WER_P2"><code>const val WER_P2: UInt = 0x2u</code></div>
+<div class="d" id="WER_P3"><code>const val WER_P3: UInt = 0x3u</code></div>
+<div class="d" id="WER_P4"><code>const val WER_P4: UInt = 0x4u</code></div>
+<div class="d" id="WER_P5"><code>const val WER_P5: UInt = 0x5u</code></div>
+<div class="d" id="WER_P6"><code>const val WER_P6: UInt = 0x6u</code></div>
+<div class="d" id="WER_P7"><code>const val WER_P7: UInt = 0x7u</code></div>
+<div class="d" id="WER_P8"><code>const val WER_P8: UInt = 0x8u</code></div>
+<div class="d" id="WER_P9"><code>const val WER_P9: UInt = 0x9u</code></div>
+<div class="d" id="WER_FILE_COMPRESSED"><code>const val WER_FILE_COMPRESSED: UInt = 0x4u</code></div>
+<div class="d" id="WER_SUBMIT_BYPASS_POWER_THROTTLING"><code>const val WER_SUBMIT_BYPASS_POWER_THROTTLING: UInt = 0x4000u</code></div>
+<div class="d" id="WER_SUBMIT_BYPASS_NETWORK_COST_THROTTLING"><code>const val WER_SUBMIT_BYPASS_NETWORK_COST_THROTTLING: UInt = 0x8000u</code></div>
+<div class="d" id="WER_DUMP_MASK_START"><code>const val WER_DUMP_MASK_START: UInt = 0x1u</code></div>
+<div class="d" id="WER_DUMP_NOHEAP_ONQUEUE"><code>const val WER_DUMP_NOHEAP_ONQUEUE: UInt = 0x1u</code></div>
+<div class="d" id="WER_DUMP_AUXILIARY"><code>const val WER_DUMP_AUXILIARY: UInt = 0x2u</code></div>
+<div class="d" id="WER_DUMP_AUX_PROMOTE"><code>const val WER_DUMP_AUX_PROMOTE: UInt = 0x4u</code></div>
+<div class="d" id="WER_MAX_REGISTERED_ENTRIES"><code>const val WER_MAX_REGISTERED_ENTRIES: UInt = 0x200u</code></div>
+<div class="d" id="WER_MAX_REGISTERED_METADATA"><code>const val WER_MAX_REGISTERED_METADATA: UInt = 0x8u</code></div>
+<div class="d" id="WER_MAX_REGISTERED_DUMPCOLLECTION"><code>const val WER_MAX_REGISTERED_DUMPCOLLECTION: UInt = 0x4u</code></div>
+<div class="d" id="WER_METADATA_KEY_MAX_LENGTH"><code>const val WER_METADATA_KEY_MAX_LENGTH: UInt = 0x40u</code></div>
+<div class="d" id="WER_METADATA_VALUE_MAX_LENGTH"><code>const val WER_METADATA_VALUE_MAX_LENGTH: UInt = 0x80u</code></div>
+<div class="d" id="WER_MAX_SIGNATURE_NAME_LENGTH"><code>const val WER_MAX_SIGNATURE_NAME_LENGTH: UInt = 0x80u</code></div>
+<div class="d" id="WER_MAX_EVENT_NAME_LENGTH"><code>const val WER_MAX_EVENT_NAME_LENGTH: UInt = 0x40u</code></div>
+<div class="d" id="WER_MAX_PARAM_LENGTH"><code>const val WER_MAX_PARAM_LENGTH: UInt = 0x104u</code></div>
+<div class="d" id="WER_MAX_PARAM_COUNT"><code>const val WER_MAX_PARAM_COUNT: UInt = 0xau</code></div>
+<div class="d" id="WER_MAX_FRIENDLY_EVENT_NAME_LENGTH"><code>const val WER_MAX_FRIENDLY_EVENT_NAME_LENGTH: UInt = 0x80u</code></div>
+<div class="d" id="WER_MAX_APPLICATION_NAME_LENGTH"><code>const val WER_MAX_APPLICATION_NAME_LENGTH: UInt = 0x80u</code></div>
+<div class="d" id="WER_MAX_DESCRIPTION_LENGTH"><code>const val WER_MAX_DESCRIPTION_LENGTH: UInt = 0x200u</code></div>
+<div class="d" id="WER_MAX_BUCKET_ID_STRING_LENGTH"><code>const val WER_MAX_BUCKET_ID_STRING_LENGTH: UInt = 0x104u</code></div>
+<div class="d" id="WER_MAX_LOCAL_DUMP_SUBPATH_LENGTH"><code>const val WER_MAX_LOCAL_DUMP_SUBPATH_LENGTH: UInt = 0x40u</code></div>
+<div class="d" id="WER_MAX_REGISTERED_RUNTIME_EXCEPTION_MODULES"><code>const val WER_MAX_REGISTERED_RUNTIME_EXCEPTION_MODULES: UInt = 0x10u</code></div>
+<div class="d" id="WER_RUNTIME_EXCEPTION_EVENT_FUNCTION"><code>const val WER_RUNTIME_EXCEPTION_EVENT_FUNCTION: String = &quot;OutOfProcessExceptionEventCallback&quot;</code></div>
+<div class="d" id="WER_RUNTIME_EXCEPTION_EVENT_SIGNATURE_FUNCTION"><code>const val WER_RUNTIME_EXCEPTION_EVENT_SIGNATURE_FUNCTION: String = &quot;OutOfProcessExceptionEventSignatureCallback&quot;</code></div>
+<div class="d" id="WER_RUNTIME_EXCEPTION_DEBUGGER_LAUNCH"><code>const val WER_RUNTIME_EXCEPTION_DEBUGGER_LAUNCH: String = &quot;OutOfProcessExceptionEventDebuggerLaunchCallback&quot;</code></div>
+<div class="d" id="frrvOk"><code>const val frrvOk: Int = 0</code></div>
+<div class="d" id="frrvOkManifest"><code>const val frrvOkManifest: Int = 1</code></div>
+<div class="d" id="frrvOkQueued"><code>const val frrvOkQueued: Int = 2</code></div>
+<div class="d" id="frrvErr"><code>const val frrvErr: Int = 3</code></div>
+<div class="d" id="frrvErrNoDW"><code>const val frrvErrNoDW: Int = 4</code></div>
+<div class="d" id="frrvErrTimeout"><code>const val frrvErrTimeout: Int = 5</code></div>
+<div class="d" id="frrvLaunchDebugger"><code>const val frrvLaunchDebugger: Int = 6</code></div>
+<div class="d" id="frrvOkHeadless"><code>const val frrvOkHeadless: Int = 7</code></div>
+<div class="d" id="frrvErrAnotherInstance"><code>const val frrvErrAnotherInstance: Int = 8</code></div>
+<div class="d" id="frrvErrNoMemory"><code>const val frrvErrNoMemory: Int = 9</code></div>
+<div class="d" id="frrvErrDoubleFault"><code>const val frrvErrDoubleFault: Int = 10</code></div>
+<div class="d" id="E_STORE_USER_ARCHIVE"><code>const val E_STORE_USER_ARCHIVE: Int = 0</code></div>
+<div class="d" id="E_STORE_USER_QUEUE"><code>const val E_STORE_USER_QUEUE: Int = 1</code></div>
+<div class="d" id="E_STORE_MACHINE_ARCHIVE"><code>const val E_STORE_MACHINE_ARCHIVE: Int = 2</code></div>
+<div class="d" id="E_STORE_MACHINE_QUEUE"><code>const val E_STORE_MACHINE_QUEUE: Int = 3</code></div>
+<div class="d" id="E_STORE_INVALID"><code>const val E_STORE_INVALID: Int = 4</code></div>
+<div class="d" id="WerConsentNotAsked"><code>const val WerConsentNotAsked: Int = 1</code></div>
+<div class="d" id="WerConsentApproved"><code>const val WerConsentApproved: Int = 2</code></div>
+<div class="d" id="WerConsentDenied"><code>const val WerConsentDenied: Int = 3</code></div>
+<div class="d" id="WerConsentAlwaysPrompt"><code>const val WerConsentAlwaysPrompt: Int = 4</code></div>
+<div class="d" id="WerConsentMax"><code>const val WerConsentMax: Int = 5</code></div>
+<div class="d" id="WerDumpTypeNone"><code>const val WerDumpTypeNone: Int = 0</code></div>
+<div class="d" id="WerDumpTypeMicroDump"><code>const val WerDumpTypeMicroDump: Int = 1</code></div>
+<div class="d" id="WerDumpTypeMiniDump"><code>const val WerDumpTypeMiniDump: Int = 2</code></div>
+<div class="d" id="WerDumpTypeHeapDump"><code>const val WerDumpTypeHeapDump: Int = 3</code></div>
+<div class="d" id="WerDumpTypeTriageDump"><code>const val WerDumpTypeTriageDump: Int = 4</code></div>
+<div class="d" id="WerDumpTypeMax"><code>const val WerDumpTypeMax: Int = 5</code></div>
+<div class="d" id="WER_FAULT_REPORTING_FLAG_DISABLE_THREAD_SUSPENSION"><code>const val WER_FAULT_REPORTING_FLAG_DISABLE_THREAD_SUSPENSION: UInt = 0x4u</code></div>
+<div class="d" id="WER_FAULT_REPORTING_FLAG_NOHEAP"><code>const val WER_FAULT_REPORTING_FLAG_NOHEAP: UInt = 0x1u</code></div>
+<div class="d" id="WER_FAULT_REPORTING_FLAG_QUEUE"><code>const val WER_FAULT_REPORTING_FLAG_QUEUE: UInt = 0x2u</code></div>
+<div class="d" id="WER_FAULT_REPORTING_FLAG_QUEUE_UPLOAD"><code>const val WER_FAULT_REPORTING_FLAG_QUEUE_UPLOAD: UInt = 0x8u</code></div>
+<div class="d" id="WER_FAULT_REPORTING_ALWAYS_SHOW_UI"><code>const val WER_FAULT_REPORTING_ALWAYS_SHOW_UI: UInt = 0x10u</code></div>
+<div class="d" id="WER_FILE_ANONYMOUS_DATA"><code>const val WER_FILE_ANONYMOUS_DATA: UInt = 0x2u</code></div>
+<div class="d" id="WER_FILE_DELETE_WHEN_DONE"><code>const val WER_FILE_DELETE_WHEN_DONE: UInt = 0x1u</code></div>
+<div class="d" id="WerFileTypeMicrodump"><code>const val WerFileTypeMicrodump: Int = 1</code></div>
+<div class="d" id="WerFileTypeMinidump"><code>const val WerFileTypeMinidump: Int = 2</code></div>
+<div class="d" id="WerFileTypeHeapdump"><code>const val WerFileTypeHeapdump: Int = 3</code></div>
+<div class="d" id="WerFileTypeUserDocument"><code>const val WerFileTypeUserDocument: Int = 4</code></div>
+<div class="d" id="WerFileTypeOther"><code>const val WerFileTypeOther: Int = 5</code></div>
+<div class="d" id="WerFileTypeTriagedump"><code>const val WerFileTypeTriagedump: Int = 6</code></div>
+<div class="d" id="WerFileTypeCustomDump"><code>const val WerFileTypeCustomDump: Int = 7</code></div>
+<div class="d" id="WerFileTypeAuxiliaryDump"><code>const val WerFileTypeAuxiliaryDump: Int = 8</code></div>
+<div class="d" id="WerFileTypeEtlTrace"><code>const val WerFileTypeEtlTrace: Int = 9</code></div>
+<div class="d" id="WerFileTypeAuxiliaryHeapDump"><code>const val WerFileTypeAuxiliaryHeapDump: Int = 10</code></div>
+<div class="d" id="WerFileTypeMax"><code>const val WerFileTypeMax: Int = 11</code></div>
+<div class="d" id="WerRegFileTypeUserDocument"><code>const val WerRegFileTypeUserDocument: Int = 1</code></div>
+<div class="d" id="WerRegFileTypeOther"><code>const val WerRegFileTypeOther: Int = 2</code></div>
+<div class="d" id="WerRegFileTypeMax"><code>const val WerRegFileTypeMax: Int = 3</code></div>
+<div class="d" id="WerReportNonCritical"><code>const val WerReportNonCritical: Int = 0</code></div>
+<div class="d" id="WerReportCritical"><code>const val WerReportCritical: Int = 1</code></div>
+<div class="d" id="WerReportApplicationCrash"><code>const val WerReportApplicationCrash: Int = 2</code></div>
+<div class="d" id="WerReportApplicationHang"><code>const val WerReportApplicationHang: Int = 3</code></div>
+<div class="d" id="WerReportKernel"><code>const val WerReportKernel: Int = 4</code></div>
+<div class="d" id="WerReportInvalid"><code>const val WerReportInvalid: Int = 5</code></div>
+<div class="d" id="WerUIAdditionalDataDlgHeader"><code>const val WerUIAdditionalDataDlgHeader: Int = 1</code></div>
+<div class="d" id="WerUIIconFilePath"><code>const val WerUIIconFilePath: Int = 2</code></div>
+<div class="d" id="WerUIConsentDlgHeader"><code>const val WerUIConsentDlgHeader: Int = 3</code></div>
+<div class="d" id="WerUIConsentDlgBody"><code>const val WerUIConsentDlgBody: Int = 4</code></div>
+<div class="d" id="WerUIOnlineSolutionCheckText"><code>const val WerUIOnlineSolutionCheckText: Int = 5</code></div>
+<div class="d" id="WerUIOfflineSolutionCheckText"><code>const val WerUIOfflineSolutionCheckText: Int = 6</code></div>
+<div class="d" id="WerUICloseText"><code>const val WerUICloseText: Int = 7</code></div>
+<div class="d" id="WerUICloseDlgHeader"><code>const val WerUICloseDlgHeader: Int = 8</code></div>
+<div class="d" id="WerUICloseDlgBody"><code>const val WerUICloseDlgBody: Int = 9</code></div>
+<div class="d" id="WerUICloseDlgButtonText"><code>const val WerUICloseDlgButtonText: Int = 10</code></div>
+<div class="d" id="WerUIMax"><code>const val WerUIMax: Int = 11</code></div>
+<div class="d" id="WER_SUBMIT_ADD_REGISTERED_DATA"><code>const val WER_SUBMIT_ADD_REGISTERED_DATA: UInt = 0x10u</code></div>
+<div class="d" id="WER_SUBMIT_HONOR_RECOVERY"><code>const val WER_SUBMIT_HONOR_RECOVERY: UInt = 0x1u</code></div>
+<div class="d" id="WER_SUBMIT_HONOR_RESTART"><code>const val WER_SUBMIT_HONOR_RESTART: UInt = 0x2u</code></div>
+<div class="d" id="WER_SUBMIT_NO_ARCHIVE"><code>const val WER_SUBMIT_NO_ARCHIVE: UInt = 0x100u</code></div>
+<div class="d" id="WER_SUBMIT_NO_CLOSE_UI"><code>const val WER_SUBMIT_NO_CLOSE_UI: UInt = 0x40u</code></div>
+<div class="d" id="WER_SUBMIT_NO_QUEUE"><code>const val WER_SUBMIT_NO_QUEUE: UInt = 0x80u</code></div>
+<div class="d" id="WER_SUBMIT_OUTOFPROCESS"><code>const val WER_SUBMIT_OUTOFPROCESS: UInt = 0x20u</code></div>
+<div class="d" id="WER_SUBMIT_OUTOFPROCESS_ASYNC"><code>const val WER_SUBMIT_OUTOFPROCESS_ASYNC: UInt = 0x400u</code></div>
+<div class="d" id="WER_SUBMIT_QUEUE"><code>const val WER_SUBMIT_QUEUE: UInt = 0x4u</code></div>
+<div class="d" id="WER_SUBMIT_SHOW_DEBUG"><code>const val WER_SUBMIT_SHOW_DEBUG: UInt = 0x8u</code></div>
+<div class="d" id="WER_SUBMIT_START_MINIMIZED"><code>const val WER_SUBMIT_START_MINIMIZED: UInt = 0x200u</code></div>
+<div class="d" id="WER_SUBMIT_BYPASS_DATA_THROTTLING"><code>const val WER_SUBMIT_BYPASS_DATA_THROTTLING: UInt = 0x800u</code></div>
+<div class="d" id="WER_SUBMIT_ARCHIVE_PARAMETERS_ONLY"><code>const val WER_SUBMIT_ARCHIVE_PARAMETERS_ONLY: UInt = 0x1000u</code></div>
+<div class="d" id="WER_SUBMIT_REPORT_MACHINE_ID"><code>const val WER_SUBMIT_REPORT_MACHINE_ID: UInt = 0x2000u</code></div>
+<div class="d" id="WerReportQueued"><code>const val WerReportQueued: Int = 1</code></div>
+<div class="d" id="WerReportUploaded"><code>const val WerReportUploaded: Int = 2</code></div>
+<div class="d" id="WerReportDebug"><code>const val WerReportDebug: Int = 3</code></div>
+<div class="d" id="WerReportFailed"><code>const val WerReportFailed: Int = 4</code></div>
+<div class="d" id="WerDisabled"><code>const val WerDisabled: Int = 5</code></div>
+<div class="d" id="WerReportCancelled"><code>const val WerReportCancelled: Int = 6</code></div>
+<div class="d" id="WerDisabledQueue"><code>const val WerDisabledQueue: Int = 7</code></div>
+<div class="d" id="WerReportAsync"><code>const val WerReportAsync: Int = 8</code></div>
+<div class="d" id="WerCustomAction"><code>const val WerCustomAction: Int = 9</code></div>
+<div class="d" id="WerThrottled"><code>const val WerThrottled: Int = 10</code></div>
+<div class="d" id="WerReportUploadedCab"><code>const val WerReportUploadedCab: Int = 11</code></div>
+<div class="d" id="WerStorageLocationNotFound"><code>const val WerStorageLocationNotFound: Int = 12</code></div>
+<div class="d" id="WerSubmitResultMax"><code>const val WerSubmitResultMax: Int = 13</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Media.Audio.XAudio2</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Media.Audio.XAudio2</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-media-audio-xaudio2:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.media.audio.xaudio2.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="FXECHO_INITDATA"><code>class FXECHO_INITDATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xapofx/ns-xapofx-fxecho_initdata">Microsoft</a><ul><li><code>var MaxDelay: Float</code></li></ul></div>
+<div class="d" id="FXECHO_PARAMETERS"><code>class FXECHO_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xapofx/ns-xapofx-fxecho_parameters">Microsoft</a><ul><li><code>var WetDryMix: Float</code></li><li><code>var Feedback: Float</code></li><li><code>var Delay: Float</code></li></ul></div>
+<div class="d" id="FXEQ_PARAMETERS"><code>class FXEQ_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xapofx/ns-xapofx-fxeq_parameters">Microsoft</a><ul><li><code>var FrequencyCenter0: Float</code></li><li><code>var Gain0: Float</code></li><li><code>var Bandwidth0: Float</code></li><li><code>var FrequencyCenter1: Float</code></li><li><code>var Gain1: Float</code></li><li><code>var Bandwidth1: Float</code></li><li><code>var FrequencyCenter2: Float</code></li><li><code>var Gain2: Float</code></li><li><code>var Bandwidth2: Float</code></li><li><code>var FrequencyCenter3: Float</code></li><li><code>var Gain3: Float</code></li><li><code>var Bandwidth3: Float</code></li></ul></div>
+<div class="d" id="FXMASTERINGLIMITER_PARAMETERS"><code>class FXMASTERINGLIMITER_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xapofx/ns-xapofx-fxmasteringlimiter_parameters">Microsoft</a><ul><li><code>var Release: UInt</code></li><li><code>var Loudness: UInt</code></li></ul></div>
+<div class="d" id="FXREVERB_PARAMETERS"><code>class FXREVERB_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xapofx/ns-xapofx-fxreverb_parameters">Microsoft</a><ul><li><code>var Diffusion: Float</code></li><li><code>var RoomSize: Float</code></li></ul></div>
+<div class="d" id="HrtfApoInit"><code>class HrtfApoInit(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/ns-hrtfapoapi-hrtfapoinit">Microsoft</a><ul><li><code>var distanceDecay: COpaquePointer?</code></li><li><code>var directivity: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HrtfDirectivity"><code>class HrtfDirectivity(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/ns-hrtfapoapi-hrtfdirectivity">Microsoft</a><ul><li><code>var type: Int</code></li><li><code>var scaling: Float</code></li></ul></div>
+<div class="d" id="HrtfDirectivityCardioid"><code>class HrtfDirectivityCardioid(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/ns-hrtfapoapi-hrtfdirectivitycardioid">Microsoft</a><ul><li><code>val directivity: HrtfDirectivity</code></li><li><code>var order: Float</code></li></ul></div>
+<div class="d" id="HrtfDirectivityCone"><code>class HrtfDirectivityCone(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/ns-hrtfapoapi-hrtfdirectivitycone">Microsoft</a><ul><li><code>val directivity: HrtfDirectivity</code></li><li><code>var innerAngle: Float</code></li><li><code>var outerAngle: Float</code></li></ul></div>
+<div class="d" id="HrtfDirectivityType"><code>typealias HrtfDirectivityType = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/ne-hrtfapoapi-hrtfdirectivitytype">Microsoft</a></div>
+<div class="d" id="HrtfDistanceDecay"><code>class HrtfDistanceDecay(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/ns-hrtfapoapi-hrtfdistancedecay">Microsoft</a><ul><li><code>var type: Int</code></li><li><code>var maxGain: Float</code></li><li><code>var minGain: Float</code></li><li><code>var unityGainDistance: Float</code></li><li><code>var cutoffDistance: Float</code></li></ul></div>
+<div class="d" id="HrtfDistanceDecayType"><code>typealias HrtfDistanceDecayType = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/ne-hrtfapoapi-hrtfdistancedecaytype">Microsoft</a></div>
+<div class="d" id="HrtfEnvironment"><code>typealias HrtfEnvironment = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/ne-hrtfapoapi-hrtfenvironment">Microsoft</a></div>
+<div class="d" id="HrtfOrientation"><code>class HrtfOrientation(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/ns-hrtfapoapi-hrtforientation">Microsoft</a><ul><li><code>val element: CPointer&lt;FloatVar&gt;</code></li></ul></div>
+<div class="d" id="HrtfPosition"><code>class HrtfPosition(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/ns-hrtfapoapi-hrtfposition">Microsoft</a><ul><li><code>var x: Float</code></li><li><code>var y: Float</code></li><li><code>var z: Float</code></li></ul></div>
+<div class="d" id="IXAPO"><code>open class IXAPO(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xapo/nn-xapo-ixapo">Microsoft</a><ul><li><code>fun GetRegistrationProperties(ppRegistrationProperties: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetRegistrationProperties(ppRegistrationProperties: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun IsInputFormatSupported(pOutputFormat: CPointer&lt;*&gt;?, pRequestedInputFormat: CPointer&lt;*&gt;?, ppSupportedInputFormat: CPointer&lt;*&gt;?): Int</code></li><li><code>fun IsInputFormatSupported(pOutputFormat: CValuesRef&lt;*&gt;?, pRequestedInputFormat: CValuesRef&lt;*&gt;?, ppSupportedInputFormat: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun IsOutputFormatSupported(pInputFormat: CPointer&lt;*&gt;?, pRequestedOutputFormat: CPointer&lt;*&gt;?, ppSupportedOutputFormat: CPointer&lt;*&gt;?): Int</code></li><li><code>fun IsOutputFormatSupported(pInputFormat: CValuesRef&lt;*&gt;?, pRequestedOutputFormat: CValuesRef&lt;*&gt;?, ppSupportedOutputFormat: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Initialize(pData: CPointer&lt;*&gt;?, DataByteSize: UInt): Int</code></li><li><code>fun Initialize(pData: CValuesRef&lt;*&gt;?, DataByteSize: UInt): Int</code></li><li><code>fun Reset(): Unit</code></li><li><code>fun LockForProcess(InputLockedParameterCount: UInt, pInputLockedParameters: CPointer&lt;*&gt;?, OutputLockedParameterCount: UInt, pOutputLockedParameters: CPointer&lt;*&gt;?): Int</code></li><li><code>fun LockForProcess(InputLockedParameterCount: UInt, pInputLockedParameters: CValuesRef&lt;*&gt;?, OutputLockedParameterCount: UInt, pOutputLockedParameters: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun UnlockForProcess(): Unit</code></li><li><code>fun Process(InputProcessParameterCount: UInt, pInputProcessParameters: CPointer&lt;*&gt;?, OutputProcessParameterCount: UInt, pOutputProcessParameters: CPointer&lt;*&gt;?, IsEnabled: Int): Unit</code></li><li><code>fun Process(InputProcessParameterCount: UInt, pInputProcessParameters: CValuesRef&lt;*&gt;?, OutputProcessParameterCount: UInt, pOutputProcessParameters: CValuesRef&lt;*&gt;?, IsEnabled: Int): Unit</code></li><li><code>fun CalcInputFrames(OutputFrameCount: UInt): UInt</code></li><li><code>fun CalcOutputFrames(InputFrameCount: UInt): UInt</code></li><li><code>IXAPO.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IXAPOImpl"><code>interface IXAPOImpl</code><ul><li><code>fun GetRegistrationProperties(ppRegistrationProperties: COpaquePointer?): Int</code></li><li><code>fun IsInputFormatSupported(pOutputFormat: COpaquePointer?, pRequestedInputFormat: COpaquePointer?, ppSupportedInputFormat: COpaquePointer?): Int</code></li><li><code>fun IsOutputFormatSupported(pInputFormat: COpaquePointer?, pRequestedOutputFormat: COpaquePointer?, ppSupportedOutputFormat: COpaquePointer?): Int</code></li><li><code>fun Initialize(pData: COpaquePointer?, DataByteSize: UInt): Int</code></li><li><code>fun LockForProcess(InputLockedParameterCount: UInt, pInputLockedParameters: COpaquePointer?, OutputLockedParameterCount: UInt, pOutputLockedParameters: COpaquePointer?): Int</code></li><li><code>IXAPOImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IXAPOImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IXAPOHrtfParameters"><code>open class IXAPOHrtfParameters(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/nn-hrtfapoapi-ixapohrtfparameters">Microsoft</a><ul><li><code>fun SetSourcePosition(position: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetSourcePosition(position: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetSourceOrientation(orientation: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetSourceOrientation(orientation: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetSourceGain(gain: Float): Int</code></li><li><code>fun SetEnvironment(environment: Int): Int</code></li><li><code>IXAPOHrtfParameters.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IXAPOHrtfParametersImpl"><code>interface IXAPOHrtfParametersImpl</code><ul><li><code>fun SetSourcePosition(position: COpaquePointer?): Int</code></li><li><code>fun SetSourceOrientation(orientation: COpaquePointer?): Int</code></li><li><code>fun SetSourceGain(gain: Float): Int</code></li><li><code>fun SetEnvironment(environment: Int): Int</code></li><li><code>IXAPOHrtfParametersImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IXAPOHrtfParametersImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IXAPOParameters"><code>open class IXAPOParameters(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xapo/nn-xapo-ixapoparameters">Microsoft</a><ul><li><code>fun SetParameters(pParameters: CPointer&lt;*&gt;?, ParameterByteSize: UInt): Unit</code></li><li><code>fun SetParameters(pParameters: CValuesRef&lt;*&gt;?, ParameterByteSize: UInt): Unit</code></li><li><code>fun GetParameters(pParameters: CPointer&lt;*&gt;?, ParameterByteSize: UInt): Unit</code></li><li><code>fun GetParameters(pParameters: CValuesRef&lt;*&gt;?, ParameterByteSize: UInt): Unit</code></li><li><code>IXAPOParameters.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IXAPOParametersImpl"><code>interface IXAPOParametersImpl</code><ul><li><code>IXAPOParametersImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IXAPOParametersImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IXAudio2"><code>open class IXAudio2(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/nn-xaudio2-ixaudio2">Microsoft</a><ul><li><code>fun RegisterForCallbacks(pCallback: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RegisterForCallbacks(pCallback: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun UnregisterForCallbacks(pCallback: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun UnregisterForCallbacks(pCallback: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun CreateSourceVoice(ppSourceVoice: CPointer&lt;*&gt;?, pSourceFormat: CPointer&lt;*&gt;?, Flags: UInt, MaxFrequencyRatio: Float, pCallback: CPointer&lt;*&gt;?, pSendList: CPointer&lt;*&gt;?, pEffectChain: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateSourceVoice(ppSourceVoice: CValuesRef&lt;*&gt;?, pSourceFormat: CValuesRef&lt;*&gt;?, Flags: UInt, MaxFrequencyRatio: Float, pCallback: CValuesRef&lt;*&gt;?, pSendList: CValuesRef&lt;*&gt;?, pEffectChain: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CreateSubmixVoice(ppSubmixVoice: CPointer&lt;*&gt;?, InputChannels: UInt, InputSampleRate: UInt, Flags: UInt, ProcessingStage: UInt, pSendList: CPointer&lt;*&gt;?, pEffectChain: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateSubmixVoice(ppSubmixVoice: CValuesRef&lt;*&gt;?, InputChannels: UInt, InputSampleRate: UInt, Flags: UInt, ProcessingStage: UInt, pSendList: CValuesRef&lt;*&gt;?, pEffectChain: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CreateMasteringVoice(ppMasteringVoice: CPointer&lt;*&gt;?, InputChannels: UInt, InputSampleRate: UInt, Flags: UInt, szDeviceId: CPointer&lt;*&gt;?, pEffectChain: CPointer&lt;*&gt;?, StreamCategory: Int): Int</code></li><li><code>fun CreateMasteringVoice(ppMasteringVoice: CValuesRef&lt;*&gt;?, InputChannels: UInt, InputSampleRate: UInt, Flags: UInt, szDeviceId: CValuesRef&lt;*&gt;?, pEffectChain: CValuesRef&lt;*&gt;?, StreamCategory: Int): Int</code></li><li><code>fun StartEngine(): Int</code></li><li><code>fun StopEngine(): Unit</code></li><li><code>fun CommitChanges(OperationSet: UInt): Int</code></li><li><code>fun GetPerformanceData(pPerfData: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetPerformanceData(pPerfData: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun SetDebugConfiguration(pDebugConfiguration: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun SetDebugConfiguration(pDebugConfiguration: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>IXAudio2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IXAudio2Impl"><code>interface IXAudio2Impl</code><ul><li><code>fun RegisterForCallbacks(pCallback: COpaquePointer?): Int</code></li><li><code>fun CreateSourceVoice(ppSourceVoice: COpaquePointer?, pSourceFormat: COpaquePointer?, Flags: UInt, MaxFrequencyRatio: Float, pCallback: COpaquePointer?, pSendList: COpaquePointer?, pEffectChain: COpaquePointer?): Int</code></li><li><code>fun CreateSubmixVoice(ppSubmixVoice: COpaquePointer?, InputChannels: UInt, InputSampleRate: UInt, Flags: UInt, ProcessingStage: UInt, pSendList: COpaquePointer?, pEffectChain: COpaquePointer?): Int</code></li><li><code>fun CreateMasteringVoice(ppMasteringVoice: COpaquePointer?, InputChannels: UInt, InputSampleRate: UInt, Flags: UInt, szDeviceId: COpaquePointer?, pEffectChain: COpaquePointer?, StreamCategory: Int): Int</code></li><li><code>fun StartEngine(): Int</code></li><li><code>fun CommitChanges(OperationSet: UInt): Int</code></li><li><code>IXAudio2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IXAudio2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IXAudio2EngineCallback"><code>open class IXAudio2EngineCallback(ptr: COpaquePointer) : ComObject(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/nn-xaudio2-ixaudio2enginecallback">Microsoft</a><ul><li><code>fun OnProcessingPassStart(): Unit</code></li><li><code>fun OnProcessingPassEnd(): Unit</code></li><li><code>fun OnCriticalError(Error: Int): Unit</code></li></ul></div>
+<div class="d" id="IXAudio2Extension"><code>open class IXAudio2Extension(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetProcessingQuantum(quantumNumerator: CPointer&lt;*&gt;?, quantumDenominator: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetProcessingQuantum(quantumNumerator: CValuesRef&lt;*&gt;?, quantumDenominator: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun GetProcessor(processor: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetProcessor(processor: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>IXAudio2Extension.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IXAudio2ExtensionImpl"><code>interface IXAudio2ExtensionImpl</code><ul><li><code>IXAudio2ExtensionImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IXAudio2ExtensionImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IXAudio2MasteringVoice"><code>open class IXAudio2MasteringVoice(ptr: COpaquePointer) : IXAudio2Voice(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/nn-xaudio2-ixaudio2masteringvoice">Microsoft</a><ul><li><code>fun GetChannelMask(pChannelmask: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetChannelMask(pChannelmask: CValuesRef&lt;*&gt;?): Int</code></li></ul></div>
+<div class="d" id="IXAudio2SourceVoice"><code>open class IXAudio2SourceVoice(ptr: COpaquePointer) : IXAudio2Voice(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/nn-xaudio2-ixaudio2sourcevoice">Microsoft</a><ul><li><code>fun Start(Flags: UInt, OperationSet: UInt): Int</code></li><li><code>fun Stop(Flags: UInt, OperationSet: UInt): Int</code></li><li><code>fun SubmitSourceBuffer(pBuffer: CPointer&lt;*&gt;?, pBufferWMA: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SubmitSourceBuffer(pBuffer: CValuesRef&lt;*&gt;?, pBufferWMA: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun FlushSourceBuffers(): Int</code></li><li><code>fun Discontinuity(): Int</code></li><li><code>fun ExitLoop(OperationSet: UInt): Int</code></li><li><code>fun GetState(pVoiceState: CPointer&lt;*&gt;?, Flags: UInt): Unit</code></li><li><code>fun GetState(pVoiceState: CValuesRef&lt;*&gt;?, Flags: UInt): Unit</code></li><li><code>fun SetFrequencyRatio(Ratio: Float, OperationSet: UInt): Int</code></li><li><code>fun GetFrequencyRatio(pRatio: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetFrequencyRatio(pRatio: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun SetSourceSampleRate(NewSourceSampleRate: UInt): Int</code></li></ul></div>
+<div class="d" id="IXAudio2SubmixVoice"><code>open class IXAudio2SubmixVoice(ptr: COpaquePointer) : IXAudio2Voice(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/nn-xaudio2-ixaudio2submixvoice">Microsoft</a></div>
+<div class="d" id="IXAudio2Voice"><code>open class IXAudio2Voice(ptr: COpaquePointer) : ComObject(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/nn-xaudio2-ixaudio2voice">Microsoft</a><ul><li><code>fun GetVoiceDetails(pVoiceDetails: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetVoiceDetails(pVoiceDetails: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun SetOutputVoices(pSendList: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetOutputVoices(pSendList: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetEffectChain(pEffectChain: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetEffectChain(pEffectChain: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnableEffect(EffectIndex: UInt, OperationSet: UInt): Int</code></li><li><code>fun DisableEffect(EffectIndex: UInt, OperationSet: UInt): Int</code></li><li><code>fun GetEffectState(EffectIndex: UInt, pEnabled: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetEffectState(EffectIndex: UInt, pEnabled: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun SetEffectParameters(EffectIndex: UInt, pParameters: CPointer&lt;*&gt;?, ParametersByteSize: UInt, OperationSet: UInt): Int</code></li><li><code>fun SetEffectParameters(EffectIndex: UInt, pParameters: CValuesRef&lt;*&gt;?, ParametersByteSize: UInt, OperationSet: UInt): Int</code></li><li><code>fun GetEffectParameters(EffectIndex: UInt, pParameters: CPointer&lt;*&gt;?, ParametersByteSize: UInt): Int</code></li><li><code>fun GetEffectParameters(EffectIndex: UInt, pParameters: CValuesRef&lt;*&gt;?, ParametersByteSize: UInt): Int</code></li><li><code>fun SetFilterParameters(pParameters: CPointer&lt;*&gt;?, OperationSet: UInt): Int</code></li><li><code>fun SetFilterParameters(pParameters: CValuesRef&lt;*&gt;?, OperationSet: UInt): Int</code></li><li><code>fun GetFilterParameters(pParameters: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetFilterParameters(pParameters: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun SetOutputFilterParameters(pDestinationVoice: CPointer&lt;*&gt;?, pParameters: CPointer&lt;*&gt;?, OperationSet: UInt): Int</code></li><li><code>fun SetOutputFilterParameters(pDestinationVoice: CValuesRef&lt;*&gt;?, pParameters: CValuesRef&lt;*&gt;?, OperationSet: UInt): Int</code></li><li><code>fun GetOutputFilterParameters(pDestinationVoice: CPointer&lt;*&gt;?, pParameters: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetOutputFilterParameters(pDestinationVoice: CValuesRef&lt;*&gt;?, pParameters: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun SetVolume(Volume: Float, OperationSet: UInt): Int</code></li><li><code>fun GetVolume(pVolume: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetVolume(pVolume: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun SetChannelVolumes(Channels: UInt, pVolumes: CPointer&lt;*&gt;?, OperationSet: UInt): Int</code></li><li><code>fun SetChannelVolumes(Channels: UInt, pVolumes: CValuesRef&lt;*&gt;?, OperationSet: UInt): Int</code></li><li><code>fun GetChannelVolumes(Channels: UInt, pVolumes: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetChannelVolumes(Channels: UInt, pVolumes: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun SetOutputMatrix(pDestinationVoice: CPointer&lt;*&gt;?, SourceChannels: UInt, DestinationChannels: UInt, pLevelMatrix: CPointer&lt;*&gt;?, OperationSet: UInt): Int</code></li><li><code>fun SetOutputMatrix(pDestinationVoice: CValuesRef&lt;*&gt;?, SourceChannels: UInt, DestinationChannels: UInt, pLevelMatrix: CValuesRef&lt;*&gt;?, OperationSet: UInt): Int</code></li><li><code>fun GetOutputMatrix(pDestinationVoice: CPointer&lt;*&gt;?, SourceChannels: UInt, DestinationChannels: UInt, pLevelMatrix: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetOutputMatrix(pDestinationVoice: CValuesRef&lt;*&gt;?, SourceChannels: UInt, DestinationChannels: UInt, pLevelMatrix: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun DestroyVoice(): Unit</code></li></ul></div>
+<div class="d" id="IXAudio2VoiceCallback"><code>open class IXAudio2VoiceCallback(ptr: COpaquePointer) : ComObject(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/nn-xaudio2-ixaudio2voicecallback">Microsoft</a><ul><li><code>fun OnVoiceProcessingPassStart(BytesRequired: UInt): Unit</code></li><li><code>fun OnVoiceProcessingPassEnd(): Unit</code></li><li><code>fun OnStreamEnd(): Unit</code></li><li><code>fun OnBufferStart(pBufferContext: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun OnBufferStart(pBufferContext: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun OnBufferEnd(pBufferContext: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun OnBufferEnd(pBufferContext: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun OnLoopEnd(pBufferContext: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun OnLoopEnd(pBufferContext: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun OnVoiceError(pBufferContext: CPointer&lt;*&gt;?, Error: Int): Unit</code></li><li><code>fun OnVoiceError(pBufferContext: CValuesRef&lt;*&gt;?, Error: Int): Unit</code></li></ul></div>
+<div class="d" id="XAPO_BUFFER_FLAGS"><code>typealias XAPO_BUFFER_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/xapo/ne-xapo-xapo_buffer_flags">Microsoft</a></div>
+<div class="d" id="XAPO_LOCKFORPROCESS_PARAMETERS"><code>class XAPO_LOCKFORPROCESS_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xapo/ns-xapo-xapo_lockforprocess_parameters">Microsoft</a><ul><li><code>var pFormat: COpaquePointer?</code></li><li><code>var MaxFrameCount: UInt</code></li></ul></div>
+<div class="d" id="XAPO_PROCESS_BUFFER_PARAMETERS"><code>class XAPO_PROCESS_BUFFER_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xapo/ns-xapo-xapo_process_buffer_parameters">Microsoft</a><ul><li><code>var pBuffer: COpaquePointer?</code></li><li><code>var BufferFlags: Int</code></li><li><code>var ValidFrameCount: UInt</code></li></ul></div>
+<div class="d" id="XAPO_REGISTRATION_PROPERTIES"><code>class XAPO_REGISTRATION_PROPERTIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xapo/ns-xapo-xapo_registration_properties">Microsoft</a><ul><li><code>val clsid: GUID</code></li><li><code>val FriendlyName: CPointer&lt;UShortVar&gt;</code></li><li><code>val CopyrightInfo: CPointer&lt;UShortVar&gt;</code></li><li><code>var MajorVersion: UInt</code></li><li><code>var MinorVersion: UInt</code></li><li><code>var Flags: UInt</code></li><li><code>var MinInputBufferCount: UInt</code></li><li><code>var MaxInputBufferCount: UInt</code></li><li><code>var MinOutputBufferCount: UInt</code></li><li><code>var MaxOutputBufferCount: UInt</code></li></ul></div>
+<div class="d" id="XAUDIO2FX_REVERB_I3DL2_PARAMETERS"><code>class XAUDIO2FX_REVERB_I3DL2_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2fx/ns-xaudio2fx-xaudio2fx_reverb_i3dl2_parameters">Microsoft</a><ul><li><code>var WetDryMix: Float</code></li><li><code>var Room: Int</code></li><li><code>var RoomHF: Int</code></li><li><code>var RoomRolloffFactor: Float</code></li><li><code>var DecayTime: Float</code></li><li><code>var DecayHFRatio: Float</code></li><li><code>var Reflections: Int</code></li><li><code>var ReflectionsDelay: Float</code></li><li><code>var Reverb: Int</code></li><li><code>var ReverbDelay: Float</code></li><li><code>var Diffusion: Float</code></li><li><code>var Density: Float</code></li><li><code>var HFReference: Float</code></li></ul></div>
+<div class="d" id="XAUDIO2FX_REVERB_PARAMETERS"><code>class XAUDIO2FX_REVERB_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2fx/ns-xaudio2fx-xaudio2fx_reverb_parameters">Microsoft</a><ul><li><code>var WetDryMix: Float</code></li><li><code>var ReflectionsDelay: UInt</code></li><li><code>var ReverbDelay: UByte</code></li><li><code>var RearDelay: UByte</code></li><li><code>var SideDelay: UByte</code></li><li><code>var PositionLeft: UByte</code></li><li><code>var PositionRight: UByte</code></li><li><code>var PositionMatrixLeft: UByte</code></li><li><code>var PositionMatrixRight: UByte</code></li><li><code>var EarlyDiffusion: UByte</code></li><li><code>var LateDiffusion: UByte</code></li><li><code>var LowEQGain: UByte</code></li><li><code>var LowEQCutoff: UByte</code></li><li><code>var HighEQGain: UByte</code></li><li><code>var HighEQCutoff: UByte</code></li><li><code>var RoomFilterFreq: Float</code></li><li><code>var RoomFilterMain: Float</code></li><li><code>var RoomFilterHF: Float</code></li><li><code>var ReflectionsGain: Float</code></li><li><code>var ReverbGain: Float</code></li><li><code>var DecayTime: Float</code></li><li><code>var Density: Float</code></li><li><code>var RoomSize: Float</code></li><li><code>var DisableLateField: Int</code></li></ul></div>
+<div class="d" id="XAUDIO2FX_VOLUMEMETER_LEVELS"><code>class XAUDIO2FX_VOLUMEMETER_LEVELS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2fx/ns-xaudio2fx-xaudio2fx_volumemeter_levels">Microsoft</a><ul><li><code>var pPeakLevels: COpaquePointer?</code></li><li><code>var pRMSLevels: COpaquePointer?</code></li><li><code>var ChannelCount: UInt</code></li></ul></div>
+<div class="d" id="XAUDIO2_BUFFER"><code>class XAUDIO2_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_buffer">Microsoft</a><ul><li><code>var Flags: UInt</code></li><li><code>var AudioBytes: UInt</code></li><li><code>var pAudioData: COpaquePointer?</code></li><li><code>var PlayBegin: UInt</code></li><li><code>var PlayLength: UInt</code></li><li><code>var LoopBegin: UInt</code></li><li><code>var LoopLength: UInt</code></li><li><code>var LoopCount: UInt</code></li><li><code>var pContext: COpaquePointer?</code></li></ul></div>
+<div class="d" id="XAUDIO2_BUFFER_WMA"><code>class XAUDIO2_BUFFER_WMA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_buffer_wma">Microsoft</a><ul><li><code>var pDecodedPacketCumulativeBytes: COpaquePointer?</code></li><li><code>var PacketCount: UInt</code></li></ul></div>
+<div class="d" id="XAUDIO2_DEBUG_CONFIGURATION"><code>class XAUDIO2_DEBUG_CONFIGURATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_debug_configuration">Microsoft</a><ul><li><code>var TraceMask: UInt</code></li><li><code>var BreakMask: UInt</code></li><li><code>var LogThreadID: Int</code></li><li><code>var LogFileline: Int</code></li><li><code>var LogFunctionName: Int</code></li><li><code>var LogTiming: Int</code></li></ul></div>
+<div class="d" id="XAUDIO2_EFFECT_CHAIN"><code>class XAUDIO2_EFFECT_CHAIN(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_effect_chain">Microsoft</a><ul><li><code>var EffectCount: UInt</code></li><li><code>var pEffectDescriptors: COpaquePointer?</code></li></ul></div>
+<div class="d" id="XAUDIO2_EFFECT_DESCRIPTOR"><code>class XAUDIO2_EFFECT_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_effect_descriptor">Microsoft</a><ul><li><code>var pEffect: COpaquePointer?</code></li><li><code>var InitialState: Int</code></li><li><code>var OutputChannels: UInt</code></li></ul></div>
+<div class="d" id="XAUDIO2_FILTER_PARAMETERS"><code>class XAUDIO2_FILTER_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_filter_parameters">Microsoft</a><ul><li><code>var Type: Int</code></li><li><code>var Frequency: Float</code></li><li><code>var OneOverQ: Float</code></li></ul></div>
+<div class="d" id="XAUDIO2_FILTER_TYPE"><code>typealias XAUDIO2_FILTER_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ne-xaudio2-xaudio2_filter_type">Microsoft</a></div>
+<div class="d" id="XAUDIO2_PERFORMANCE_DATA"><code>class XAUDIO2_PERFORMANCE_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_performance_data">Microsoft</a><ul><li><code>var AudioCyclesSinceLastQuery: ULong</code></li><li><code>var TotalCyclesSinceLastQuery: ULong</code></li><li><code>var MinimumCyclesPerQuantum: UInt</code></li><li><code>var MaximumCyclesPerQuantum: UInt</code></li><li><code>var MemoryUsageInBytes: UInt</code></li><li><code>var CurrentLatencyInSamples: UInt</code></li><li><code>var GlitchesSinceEngineStarted: UInt</code></li><li><code>var ActiveSourceVoiceCount: UInt</code></li><li><code>var TotalSourceVoiceCount: UInt</code></li><li><code>var ActiveSubmixVoiceCount: UInt</code></li><li><code>var ActiveResamplerCount: UInt</code></li><li><code>var ActiveMatrixMixCount: UInt</code></li><li><code>var ActiveXmaSourceVoices: UInt</code></li><li><code>var ActiveXmaStreams: UInt</code></li></ul></div>
+<div class="d" id="XAUDIO2_SEND_DESCRIPTOR"><code>class XAUDIO2_SEND_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_send_descriptor">Microsoft</a><ul><li><code>var Flags: UInt</code></li><li><code>var pOutputVoice: COpaquePointer?</code></li></ul></div>
+<div class="d" id="XAUDIO2_VOICE_DETAILS"><code>class XAUDIO2_VOICE_DETAILS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_voice_details">Microsoft</a><ul><li><code>var CreationFlags: UInt</code></li><li><code>var ActiveFlags: UInt</code></li><li><code>var InputChannels: UInt</code></li><li><code>var InputSampleRate: UInt</code></li></ul></div>
+<div class="d" id="XAUDIO2_VOICE_SENDS"><code>class XAUDIO2_VOICE_SENDS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_voice_sends">Microsoft</a><ul><li><code>var SendCount: UInt</code></li><li><code>var pSends: COpaquePointer?</code></li></ul></div>
+<div class="d" id="XAUDIO2_VOICE_STATE"><code>class XAUDIO2_VOICE_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xaudio2/ns-xaudio2-xaudio2_voice_state">Microsoft</a><ul><li><code>var pCurrentBufferContext: COpaquePointer?</code></li><li><code>var BuffersQueued: UInt</code></li><li><code>var SamplesPlayed: ULong</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="CreateFX"><code>fun CreateFX(clsid: CPointer&lt;*&gt;?, pEffect: CPointer&lt;*&gt;?, pInitDat: CPointer&lt;*&gt;?, InitDataByteSize: UInt): Int<br>fun CreateFX(clsid: CValuesRef&lt;*&gt;?, pEffect: CValuesRef&lt;*&gt;?, pInitDat: CValuesRef&lt;*&gt;?, InitDataByteSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/xapofx/nf-xapofx-createfx">Microsoft</a></div>
+<div class="d" id="XAudio2CreateWithVersionInfo"><code>fun XAudio2CreateWithVersionInfo(ppXAudio2: CPointer&lt;*&gt;?, Flags: UInt, XAudio2Processor: UInt, ntddiVersion: UInt): Int<br>fun XAudio2CreateWithVersionInfo(ppXAudio2: CValuesRef&lt;*&gt;?, Flags: UInt, XAudio2Processor: UInt, ntddiVersion: UInt): Int</code></div>
+<div class="d" id="CreateAudioVolumeMeter"><code>fun CreateAudioVolumeMeter(ppApo: CPointer&lt;*&gt;?): Int<br>fun CreateAudioVolumeMeter(ppApo: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CreateAudioReverb"><code>fun CreateAudioReverb(ppApo: CPointer&lt;*&gt;?): Int<br>fun CreateAudioReverb(ppApo: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CreateHrtfApo"><code>fun CreateHrtfApo(init: CPointer&lt;*&gt;?, xApo: CPointer&lt;*&gt;?): Int<br>fun CreateHrtfApo(init: CValuesRef&lt;*&gt;?, xApo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/hrtfapoapi/nf-hrtfapoapi-createhrtfapo">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="FXEQ_MIN_FRAMERATE"><code>const val FXEQ_MIN_FRAMERATE: UInt = 0x55f0u</code></div>
+<div class="d" id="FXEQ_MAX_FRAMERATE"><code>const val FXEQ_MAX_FRAMERATE: UInt = 0xbb80u</code></div>
+<div class="d" id="FXEQ_MIN_FREQUENCY_CENTER"><code>const val FXEQ_MIN_FREQUENCY_CENTER: Float = 20.0f</code></div>
+<div class="d" id="FXEQ_MAX_FREQUENCY_CENTER"><code>const val FXEQ_MAX_FREQUENCY_CENTER: Float = 20000.0f</code></div>
+<div class="d" id="FXEQ_DEFAULT_FREQUENCY_CENTER_0"><code>const val FXEQ_DEFAULT_FREQUENCY_CENTER_0: Float = 100.0f</code></div>
+<div class="d" id="FXEQ_DEFAULT_FREQUENCY_CENTER_1"><code>const val FXEQ_DEFAULT_FREQUENCY_CENTER_1: Float = 800.0f</code></div>
+<div class="d" id="FXEQ_DEFAULT_FREQUENCY_CENTER_2"><code>const val FXEQ_DEFAULT_FREQUENCY_CENTER_2: Float = 2000.0f</code></div>
+<div class="d" id="FXEQ_DEFAULT_FREQUENCY_CENTER_3"><code>const val FXEQ_DEFAULT_FREQUENCY_CENTER_3: Float = 10000.0f</code></div>
+<div class="d" id="FXEQ_MIN_GAIN"><code>const val FXEQ_MIN_GAIN: Float = 0.126f</code></div>
+<div class="d" id="FXEQ_MAX_GAIN"><code>const val FXEQ_MAX_GAIN: Float = 7.94f</code></div>
+<div class="d" id="FXEQ_DEFAULT_GAIN"><code>const val FXEQ_DEFAULT_GAIN: Float = 1.0f</code></div>
+<div class="d" id="FXEQ_MIN_BANDWIDTH"><code>const val FXEQ_MIN_BANDWIDTH: Float = 0.1f</code></div>
+<div class="d" id="FXEQ_MAX_BANDWIDTH"><code>const val FXEQ_MAX_BANDWIDTH: Float = 2.0f</code></div>
+<div class="d" id="FXEQ_DEFAULT_BANDWIDTH"><code>const val FXEQ_DEFAULT_BANDWIDTH: Float = 1.0f</code></div>
+<div class="d" id="FXMASTERINGLIMITER_MIN_RELEASE"><code>const val FXMASTERINGLIMITER_MIN_RELEASE: UInt = 0x1u</code></div>
+<div class="d" id="FXMASTERINGLIMITER_MAX_RELEASE"><code>const val FXMASTERINGLIMITER_MAX_RELEASE: UInt = 0x14u</code></div>
+<div class="d" id="FXMASTERINGLIMITER_DEFAULT_RELEASE"><code>const val FXMASTERINGLIMITER_DEFAULT_RELEASE: UInt = 0x6u</code></div>
+<div class="d" id="FXMASTERINGLIMITER_MIN_LOUDNESS"><code>const val FXMASTERINGLIMITER_MIN_LOUDNESS: UInt = 0x1u</code></div>
+<div class="d" id="FXMASTERINGLIMITER_MAX_LOUDNESS"><code>const val FXMASTERINGLIMITER_MAX_LOUDNESS: UInt = 0x708u</code></div>
+<div class="d" id="FXMASTERINGLIMITER_DEFAULT_LOUDNESS"><code>const val FXMASTERINGLIMITER_DEFAULT_LOUDNESS: UInt = 0x3e8u</code></div>
+<div class="d" id="FXREVERB_MIN_DIFFUSION"><code>const val FXREVERB_MIN_DIFFUSION: Float = 0.0f</code></div>
+<div class="d" id="FXREVERB_MAX_DIFFUSION"><code>const val FXREVERB_MAX_DIFFUSION: Float = 1.0f</code></div>
+<div class="d" id="FXREVERB_DEFAULT_DIFFUSION"><code>const val FXREVERB_DEFAULT_DIFFUSION: Float = 0.9f</code></div>
+<div class="d" id="FXREVERB_MIN_ROOMSIZE"><code>const val FXREVERB_MIN_ROOMSIZE: Float = 1.0E-4f</code></div>
+<div class="d" id="FXREVERB_MAX_ROOMSIZE"><code>const val FXREVERB_MAX_ROOMSIZE: Float = 1.0f</code></div>
+<div class="d" id="FXREVERB_DEFAULT_ROOMSIZE"><code>const val FXREVERB_DEFAULT_ROOMSIZE: Float = 0.6f</code></div>
+<div class="d" id="FXLOUDNESS_DEFAULT_MOMENTARY_MS"><code>const val FXLOUDNESS_DEFAULT_MOMENTARY_MS: UInt = 0x190u</code></div>
+<div class="d" id="FXLOUDNESS_DEFAULT_SHORTTERM_MS"><code>const val FXLOUDNESS_DEFAULT_SHORTTERM_MS: UInt = 0xbb8u</code></div>
+<div class="d" id="FXECHO_MIN_WETDRYMIX"><code>const val FXECHO_MIN_WETDRYMIX: Float = 0.0f</code></div>
+<div class="d" id="FXECHO_MAX_WETDRYMIX"><code>const val FXECHO_MAX_WETDRYMIX: Float = 1.0f</code></div>
+<div class="d" id="FXECHO_DEFAULT_WETDRYMIX"><code>const val FXECHO_DEFAULT_WETDRYMIX: Float = 0.5f</code></div>
+<div class="d" id="FXECHO_MIN_FEEDBACK"><code>const val FXECHO_MIN_FEEDBACK: Float = 0.0f</code></div>
+<div class="d" id="FXECHO_MAX_FEEDBACK"><code>const val FXECHO_MAX_FEEDBACK: Float = 1.0f</code></div>
+<div class="d" id="FXECHO_DEFAULT_FEEDBACK"><code>const val FXECHO_DEFAULT_FEEDBACK: Float = 0.5f</code></div>
+<div class="d" id="FXECHO_MIN_DELAY"><code>const val FXECHO_MIN_DELAY: Float = 1.0f</code></div>
+<div class="d" id="FXECHO_MAX_DELAY"><code>const val FXECHO_MAX_DELAY: Float = 2000.0f</code></div>
+<div class="d" id="FXECHO_DEFAULT_DELAY"><code>const val FXECHO_DEFAULT_DELAY: Float = 500.0f</code></div>
+<div class="d" id="XAUDIO2_DLL_A"><code>const val XAUDIO2_DLL_A: String = &quot;xaudio2_9.dll&quot;</code></div>
+<div class="d" id="XAUDIO2_DLL_W"><code>const val XAUDIO2_DLL_W: String = &quot;xaudio2_9.dll&quot;</code></div>
+<div class="d" id="XAUDIO2D_DLL_A"><code>const val XAUDIO2D_DLL_A: String = &quot;xaudio2_9d.dll&quot;</code></div>
+<div class="d" id="XAUDIO2D_DLL_W"><code>const val XAUDIO2D_DLL_W: String = &quot;xaudio2_9d.dll&quot;</code></div>
+<div class="d" id="XAUDIO2_DLL"><code>const val XAUDIO2_DLL: String = &quot;xaudio2_9.dll&quot;</code></div>
+<div class="d" id="XAUDIO2D_DLL"><code>const val XAUDIO2D_DLL: String = &quot;xaudio2_9d.dll&quot;</code></div>
+<div class="d" id="XAUDIO2_MAX_BUFFER_BYTES"><code>const val XAUDIO2_MAX_BUFFER_BYTES: UInt = 0x80000000u</code></div>
+<div class="d" id="XAUDIO2_MAX_QUEUED_BUFFERS"><code>const val XAUDIO2_MAX_QUEUED_BUFFERS: UInt = 0x40u</code></div>
+<div class="d" id="XAUDIO2_MAX_BUFFERS_SYSTEM"><code>const val XAUDIO2_MAX_BUFFERS_SYSTEM: UInt = 0x2u</code></div>
+<div class="d" id="XAUDIO2_MAX_AUDIO_CHANNELS"><code>const val XAUDIO2_MAX_AUDIO_CHANNELS: UInt = 0x40u</code></div>
+<div class="d" id="XAUDIO2_MIN_SAMPLE_RATE"><code>const val XAUDIO2_MIN_SAMPLE_RATE: UInt = 0x3e8u</code></div>
+<div class="d" id="XAUDIO2_MAX_SAMPLE_RATE"><code>const val XAUDIO2_MAX_SAMPLE_RATE: UInt = 0x5dc00u</code></div>
+<div class="d" id="XAUDIO2_MAX_VOLUME_LEVEL"><code>const val XAUDIO2_MAX_VOLUME_LEVEL: Float = 1.6777216E7f</code></div>
+<div class="d" id="XAUDIO2_MAX_FREQ_RATIO"><code>const val XAUDIO2_MAX_FREQ_RATIO: Float = 1024.0f</code></div>
+<div class="d" id="XAUDIO2_DEFAULT_FREQ_RATIO"><code>const val XAUDIO2_DEFAULT_FREQ_RATIO: Float = 2.0f</code></div>
+<div class="d" id="XAUDIO2_MAX_FILTER_ONEOVERQ"><code>const val XAUDIO2_MAX_FILTER_ONEOVERQ: Float = 1.5f</code></div>
+<div class="d" id="XAUDIO2_MAX_FILTER_FREQUENCY"><code>const val XAUDIO2_MAX_FILTER_FREQUENCY: Float = 1.0f</code></div>
+<div class="d" id="XAUDIO2_MAX_LOOP_COUNT"><code>const val XAUDIO2_MAX_LOOP_COUNT: UInt = 0xfeu</code></div>
+<div class="d" id="XAUDIO2_MAX_INSTANCES"><code>const val XAUDIO2_MAX_INSTANCES: UInt = 0x8u</code></div>
+<div class="d" id="XAUDIO2_MAX_RATIO_TIMES_RATE_XMA_MONO"><code>const val XAUDIO2_MAX_RATIO_TIMES_RATE_XMA_MONO: UInt = 0x927c0u</code></div>
+<div class="d" id="XAUDIO2_MAX_RATIO_TIMES_RATE_XMA_MULTICHANNEL"><code>const val XAUDIO2_MAX_RATIO_TIMES_RATE_XMA_MULTICHANNEL: UInt = 0x493e0u</code></div>
+<div class="d" id="XAUDIO2_COMMIT_NOW"><code>const val XAUDIO2_COMMIT_NOW: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2_COMMIT_ALL"><code>const val XAUDIO2_COMMIT_ALL: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2_NO_LOOP_REGION"><code>const val XAUDIO2_NO_LOOP_REGION: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2_LOOP_INFINITE"><code>const val XAUDIO2_LOOP_INFINITE: UInt = 0xffu</code></div>
+<div class="d" id="XAUDIO2_DEFAULT_CHANNELS"><code>const val XAUDIO2_DEFAULT_CHANNELS: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2_DEFAULT_SAMPLERATE"><code>const val XAUDIO2_DEFAULT_SAMPLERATE: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2_DEBUG_ENGINE"><code>const val XAUDIO2_DEBUG_ENGINE: UInt = 0x1u</code></div>
+<div class="d" id="XAUDIO2_VOICE_NOPITCH"><code>const val XAUDIO2_VOICE_NOPITCH: UInt = 0x2u</code></div>
+<div class="d" id="XAUDIO2_VOICE_NOSRC"><code>const val XAUDIO2_VOICE_NOSRC: UInt = 0x4u</code></div>
+<div class="d" id="XAUDIO2_VOICE_USEFILTER"><code>const val XAUDIO2_VOICE_USEFILTER: UInt = 0x8u</code></div>
+<div class="d" id="XAUDIO2_PLAY_TAILS"><code>const val XAUDIO2_PLAY_TAILS: UInt = 0x20u</code></div>
+<div class="d" id="XAUDIO2_END_OF_STREAM"><code>const val XAUDIO2_END_OF_STREAM: UInt = 0x40u</code></div>
+<div class="d" id="XAUDIO2_SEND_USEFILTER"><code>const val XAUDIO2_SEND_USEFILTER: UInt = 0x80u</code></div>
+<div class="d" id="XAUDIO2_VOICE_NOSAMPLESPLAYED"><code>const val XAUDIO2_VOICE_NOSAMPLESPLAYED: UInt = 0x100u</code></div>
+<div class="d" id="XAUDIO2_STOP_ENGINE_WHEN_IDLE"><code>const val XAUDIO2_STOP_ENGINE_WHEN_IDLE: UInt = 0x2000u</code></div>
+<div class="d" id="XAUDIO2_1024_QUANTUM"><code>const val XAUDIO2_1024_QUANTUM: UInt = 0x8000u</code></div>
+<div class="d" id="XAUDIO2_NO_VIRTUAL_AUDIO_CLIENT"><code>const val XAUDIO2_NO_VIRTUAL_AUDIO_CLIENT: UInt = 0x10000u</code></div>
+<div class="d" id="XAUDIO2_DEFAULT_FILTER_FREQUENCY"><code>const val XAUDIO2_DEFAULT_FILTER_FREQUENCY: Float = 1.0f</code></div>
+<div class="d" id="XAUDIO2_DEFAULT_FILTER_ONEOVERQ"><code>const val XAUDIO2_DEFAULT_FILTER_ONEOVERQ: Float = 1.0f</code></div>
+<div class="d" id="XAUDIO2_QUANTUM_NUMERATOR"><code>const val XAUDIO2_QUANTUM_NUMERATOR: UInt = 0x1u</code></div>
+<div class="d" id="XAUDIO2_QUANTUM_DENOMINATOR"><code>const val XAUDIO2_QUANTUM_DENOMINATOR: UInt = 0x64u</code></div>
+<div class="d" id="FACILITY_XAUDIO2"><code>const val FACILITY_XAUDIO2: UInt = 0x896u</code></div>
+<div class="d" id="XAUDIO2_E_INVALID_CALL"><code>const val XAUDIO2_E_INVALID_CALL: Int = -2003435519</code></div>
+<div class="d" id="XAUDIO2_E_XMA_DECODER_ERROR"><code>const val XAUDIO2_E_XMA_DECODER_ERROR: Int = -2003435518</code></div>
+<div class="d" id="XAUDIO2_E_XAPO_CREATION_FAILED"><code>const val XAUDIO2_E_XAPO_CREATION_FAILED: Int = -2003435517</code></div>
+<div class="d" id="XAUDIO2_E_DEVICE_INVALIDATED"><code>const val XAUDIO2_E_DEVICE_INVALIDATED: Int = -2003435516</code></div>
+<div class="d" id="Processor1"><code>const val Processor1: UInt = 0x1u</code></div>
+<div class="d" id="Processor2"><code>const val Processor2: UInt = 0x2u</code></div>
+<div class="d" id="Processor3"><code>const val Processor3: UInt = 0x4u</code></div>
+<div class="d" id="Processor4"><code>const val Processor4: UInt = 0x8u</code></div>
+<div class="d" id="Processor5"><code>const val Processor5: UInt = 0x10u</code></div>
+<div class="d" id="Processor6"><code>const val Processor6: UInt = 0x20u</code></div>
+<div class="d" id="Processor7"><code>const val Processor7: UInt = 0x40u</code></div>
+<div class="d" id="Processor8"><code>const val Processor8: UInt = 0x80u</code></div>
+<div class="d" id="Processor9"><code>const val Processor9: UInt = 0x100u</code></div>
+<div class="d" id="Processor10"><code>const val Processor10: UInt = 0x200u</code></div>
+<div class="d" id="Processor11"><code>const val Processor11: UInt = 0x400u</code></div>
+<div class="d" id="Processor12"><code>const val Processor12: UInt = 0x800u</code></div>
+<div class="d" id="Processor13"><code>const val Processor13: UInt = 0x1000u</code></div>
+<div class="d" id="Processor14"><code>const val Processor14: UInt = 0x2000u</code></div>
+<div class="d" id="Processor15"><code>const val Processor15: UInt = 0x4000u</code></div>
+<div class="d" id="Processor16"><code>const val Processor16: UInt = 0x8000u</code></div>
+<div class="d" id="Processor17"><code>const val Processor17: UInt = 0x10000u</code></div>
+<div class="d" id="Processor18"><code>const val Processor18: UInt = 0x20000u</code></div>
+<div class="d" id="Processor19"><code>const val Processor19: UInt = 0x40000u</code></div>
+<div class="d" id="Processor20"><code>const val Processor20: UInt = 0x80000u</code></div>
+<div class="d" id="Processor21"><code>const val Processor21: UInt = 0x100000u</code></div>
+<div class="d" id="Processor22"><code>const val Processor22: UInt = 0x200000u</code></div>
+<div class="d" id="Processor23"><code>const val Processor23: UInt = 0x400000u</code></div>
+<div class="d" id="Processor24"><code>const val Processor24: UInt = 0x800000u</code></div>
+<div class="d" id="Processor25"><code>const val Processor25: UInt = 0x1000000u</code></div>
+<div class="d" id="Processor26"><code>const val Processor26: UInt = 0x2000000u</code></div>
+<div class="d" id="Processor27"><code>const val Processor27: UInt = 0x4000000u</code></div>
+<div class="d" id="Processor28"><code>const val Processor28: UInt = 0x8000000u</code></div>
+<div class="d" id="Processor29"><code>const val Processor29: UInt = 0x10000000u</code></div>
+<div class="d" id="Processor30"><code>const val Processor30: UInt = 0x20000000u</code></div>
+<div class="d" id="Processor31"><code>const val Processor31: UInt = 0x40000000u</code></div>
+<div class="d" id="Processor32"><code>const val Processor32: UInt = 0x80000000u</code></div>
+<div class="d" id="XAUDIO2_ANY_PROCESSOR"><code>const val XAUDIO2_ANY_PROCESSOR: UInt = 0xffffffffu</code></div>
+<div class="d" id="XAUDIO2_USE_DEFAULT_PROCESSOR"><code>const val XAUDIO2_USE_DEFAULT_PROCESSOR: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2_DEFAULT_PROCESSOR"><code>const val XAUDIO2_DEFAULT_PROCESSOR: UInt = 0x1u</code></div>
+<div class="d" id="XAUDIO2_LOG_ERRORS"><code>const val XAUDIO2_LOG_ERRORS: UInt = 0x1u</code></div>
+<div class="d" id="XAUDIO2_LOG_WARNINGS"><code>const val XAUDIO2_LOG_WARNINGS: UInt = 0x2u</code></div>
+<div class="d" id="XAUDIO2_LOG_INFO"><code>const val XAUDIO2_LOG_INFO: UInt = 0x4u</code></div>
+<div class="d" id="XAUDIO2_LOG_DETAIL"><code>const val XAUDIO2_LOG_DETAIL: UInt = 0x8u</code></div>
+<div class="d" id="XAUDIO2_LOG_API_CALLS"><code>const val XAUDIO2_LOG_API_CALLS: UInt = 0x10u</code></div>
+<div class="d" id="XAUDIO2_LOG_FUNC_CALLS"><code>const val XAUDIO2_LOG_FUNC_CALLS: UInt = 0x20u</code></div>
+<div class="d" id="XAUDIO2_LOG_TIMING"><code>const val XAUDIO2_LOG_TIMING: UInt = 0x40u</code></div>
+<div class="d" id="XAUDIO2_LOG_LOCKS"><code>const val XAUDIO2_LOG_LOCKS: UInt = 0x80u</code></div>
+<div class="d" id="XAUDIO2_LOG_MEMORY"><code>const val XAUDIO2_LOG_MEMORY: UInt = 0x100u</code></div>
+<div class="d" id="XAUDIO2_LOG_STREAMING"><code>const val XAUDIO2_LOG_STREAMING: UInt = 0x1000u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_FRAMERATE"><code>const val XAUDIO2FX_REVERB_MIN_FRAMERATE: UInt = 0x4e20u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_FRAMERATE"><code>const val XAUDIO2FX_REVERB_MAX_FRAMERATE: UInt = 0xbb80u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_WET_DRY_MIX"><code>const val XAUDIO2FX_REVERB_MIN_WET_DRY_MIX: Float = 0.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_REFLECTIONS_DELAY"><code>const val XAUDIO2FX_REVERB_MIN_REFLECTIONS_DELAY: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_REVERB_DELAY"><code>const val XAUDIO2FX_REVERB_MIN_REVERB_DELAY: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_REAR_DELAY"><code>const val XAUDIO2FX_REVERB_MIN_REAR_DELAY: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_7POINT1_SIDE_DELAY"><code>const val XAUDIO2FX_REVERB_MIN_7POINT1_SIDE_DELAY: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_7POINT1_REAR_DELAY"><code>const val XAUDIO2FX_REVERB_MIN_7POINT1_REAR_DELAY: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_POSITION"><code>const val XAUDIO2FX_REVERB_MIN_POSITION: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_DIFFUSION"><code>const val XAUDIO2FX_REVERB_MIN_DIFFUSION: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_LOW_EQ_GAIN"><code>const val XAUDIO2FX_REVERB_MIN_LOW_EQ_GAIN: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_LOW_EQ_CUTOFF"><code>const val XAUDIO2FX_REVERB_MIN_LOW_EQ_CUTOFF: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_HIGH_EQ_GAIN"><code>const val XAUDIO2FX_REVERB_MIN_HIGH_EQ_GAIN: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_HIGH_EQ_CUTOFF"><code>const val XAUDIO2FX_REVERB_MIN_HIGH_EQ_CUTOFF: UInt = 0x0u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_ROOM_FILTER_FREQ"><code>const val XAUDIO2FX_REVERB_MIN_ROOM_FILTER_FREQ: Float = 20.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_ROOM_FILTER_MAIN"><code>const val XAUDIO2FX_REVERB_MIN_ROOM_FILTER_MAIN: Float = -100.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_ROOM_FILTER_HF"><code>const val XAUDIO2FX_REVERB_MIN_ROOM_FILTER_HF: Float = -100.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_REFLECTIONS_GAIN"><code>const val XAUDIO2FX_REVERB_MIN_REFLECTIONS_GAIN: Float = -100.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_REVERB_GAIN"><code>const val XAUDIO2FX_REVERB_MIN_REVERB_GAIN: Float = -100.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_DECAY_TIME"><code>const val XAUDIO2FX_REVERB_MIN_DECAY_TIME: Float = 0.1f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_DENSITY"><code>const val XAUDIO2FX_REVERB_MIN_DENSITY: Float = 0.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MIN_ROOM_SIZE"><code>const val XAUDIO2FX_REVERB_MIN_ROOM_SIZE: Float = 0.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_WET_DRY_MIX"><code>const val XAUDIO2FX_REVERB_MAX_WET_DRY_MIX: Float = 100.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_REFLECTIONS_DELAY"><code>const val XAUDIO2FX_REVERB_MAX_REFLECTIONS_DELAY: UInt = 0x12cu</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_REVERB_DELAY"><code>const val XAUDIO2FX_REVERB_MAX_REVERB_DELAY: UInt = 0x55u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_REAR_DELAY"><code>const val XAUDIO2FX_REVERB_MAX_REAR_DELAY: UInt = 0x5u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_7POINT1_SIDE_DELAY"><code>const val XAUDIO2FX_REVERB_MAX_7POINT1_SIDE_DELAY: UInt = 0x5u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_7POINT1_REAR_DELAY"><code>const val XAUDIO2FX_REVERB_MAX_7POINT1_REAR_DELAY: UInt = 0x14u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_POSITION"><code>const val XAUDIO2FX_REVERB_MAX_POSITION: UInt = 0x1eu</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_DIFFUSION"><code>const val XAUDIO2FX_REVERB_MAX_DIFFUSION: UInt = 0xfu</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_LOW_EQ_GAIN"><code>const val XAUDIO2FX_REVERB_MAX_LOW_EQ_GAIN: UInt = 0xcu</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_LOW_EQ_CUTOFF"><code>const val XAUDIO2FX_REVERB_MAX_LOW_EQ_CUTOFF: UInt = 0x9u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_HIGH_EQ_GAIN"><code>const val XAUDIO2FX_REVERB_MAX_HIGH_EQ_GAIN: UInt = 0x8u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_HIGH_EQ_CUTOFF"><code>const val XAUDIO2FX_REVERB_MAX_HIGH_EQ_CUTOFF: UInt = 0xeu</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_ROOM_FILTER_FREQ"><code>const val XAUDIO2FX_REVERB_MAX_ROOM_FILTER_FREQ: Float = 20000.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_ROOM_FILTER_MAIN"><code>const val XAUDIO2FX_REVERB_MAX_ROOM_FILTER_MAIN: Float = 0.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_ROOM_FILTER_HF"><code>const val XAUDIO2FX_REVERB_MAX_ROOM_FILTER_HF: Float = 0.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_REFLECTIONS_GAIN"><code>const val XAUDIO2FX_REVERB_MAX_REFLECTIONS_GAIN: Float = 20.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_REVERB_GAIN"><code>const val XAUDIO2FX_REVERB_MAX_REVERB_GAIN: Float = 20.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_DENSITY"><code>const val XAUDIO2FX_REVERB_MAX_DENSITY: Float = 100.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_MAX_ROOM_SIZE"><code>const val XAUDIO2FX_REVERB_MAX_ROOM_SIZE: Float = 100.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_WET_DRY_MIX"><code>const val XAUDIO2FX_REVERB_DEFAULT_WET_DRY_MIX: Float = 100.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_REFLECTIONS_DELAY"><code>const val XAUDIO2FX_REVERB_DEFAULT_REFLECTIONS_DELAY: UInt = 0x5u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_REVERB_DELAY"><code>const val XAUDIO2FX_REVERB_DEFAULT_REVERB_DELAY: UInt = 0x5u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_REAR_DELAY"><code>const val XAUDIO2FX_REVERB_DEFAULT_REAR_DELAY: UInt = 0x5u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_7POINT1_SIDE_DELAY"><code>const val XAUDIO2FX_REVERB_DEFAULT_7POINT1_SIDE_DELAY: UInt = 0x5u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_7POINT1_REAR_DELAY"><code>const val XAUDIO2FX_REVERB_DEFAULT_7POINT1_REAR_DELAY: UInt = 0x14u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_POSITION"><code>const val XAUDIO2FX_REVERB_DEFAULT_POSITION: UInt = 0x6u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_POSITION_MATRIX"><code>const val XAUDIO2FX_REVERB_DEFAULT_POSITION_MATRIX: UInt = 0x1bu</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_EARLY_DIFFUSION"><code>const val XAUDIO2FX_REVERB_DEFAULT_EARLY_DIFFUSION: UInt = 0x8u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_LATE_DIFFUSION"><code>const val XAUDIO2FX_REVERB_DEFAULT_LATE_DIFFUSION: UInt = 0x8u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_LOW_EQ_GAIN"><code>const val XAUDIO2FX_REVERB_DEFAULT_LOW_EQ_GAIN: UInt = 0x8u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_LOW_EQ_CUTOFF"><code>const val XAUDIO2FX_REVERB_DEFAULT_LOW_EQ_CUTOFF: UInt = 0x4u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_HIGH_EQ_GAIN"><code>const val XAUDIO2FX_REVERB_DEFAULT_HIGH_EQ_GAIN: UInt = 0x8u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_HIGH_EQ_CUTOFF"><code>const val XAUDIO2FX_REVERB_DEFAULT_HIGH_EQ_CUTOFF: UInt = 0x4u</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_ROOM_FILTER_FREQ"><code>const val XAUDIO2FX_REVERB_DEFAULT_ROOM_FILTER_FREQ: Float = 5000.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_ROOM_FILTER_MAIN"><code>const val XAUDIO2FX_REVERB_DEFAULT_ROOM_FILTER_MAIN: Float = 0.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_ROOM_FILTER_HF"><code>const val XAUDIO2FX_REVERB_DEFAULT_ROOM_FILTER_HF: Float = 0.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_REFLECTIONS_GAIN"><code>const val XAUDIO2FX_REVERB_DEFAULT_REFLECTIONS_GAIN: Float = 0.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_REVERB_GAIN"><code>const val XAUDIO2FX_REVERB_DEFAULT_REVERB_GAIN: Float = 0.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_DECAY_TIME"><code>const val XAUDIO2FX_REVERB_DEFAULT_DECAY_TIME: Float = 1.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_DENSITY"><code>const val XAUDIO2FX_REVERB_DEFAULT_DENSITY: Float = 100.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_ROOM_SIZE"><code>const val XAUDIO2FX_REVERB_DEFAULT_ROOM_SIZE: Float = 100.0f</code></div>
+<div class="d" id="XAUDIO2FX_REVERB_DEFAULT_DISABLE_LATE_FIELD"><code>const val XAUDIO2FX_REVERB_DEFAULT_DISABLE_LATE_FIELD: UInt = 0x0u</code></div>
+<div class="d" id="HRTF_MAX_GAIN_LIMIT"><code>const val HRTF_MAX_GAIN_LIMIT: Float = 12.0f</code></div>
+<div class="d" id="HRTF_MIN_GAIN_LIMIT"><code>const val HRTF_MIN_GAIN_LIMIT: Float = -96.0f</code></div>
+<div class="d" id="HRTF_MIN_UNITY_GAIN_DISTANCE"><code>const val HRTF_MIN_UNITY_GAIN_DISTANCE: Float = 0.05f</code></div>
+<div class="d" id="HRTF_DEFAULT_UNITY_GAIN_DISTANCE"><code>const val HRTF_DEFAULT_UNITY_GAIN_DISTANCE: Float = 1.0f</code></div>
+<div class="d" id="FACILITY_XAPO"><code>const val FACILITY_XAPO: UInt = 0x897u</code></div>
+<div class="d" id="XAPO_E_FORMAT_UNSUPPORTED"><code>const val XAPO_E_FORMAT_UNSUPPORTED: Int = -2003369983</code></div>
+<div class="d" id="XAPO_MIN_CHANNELS"><code>const val XAPO_MIN_CHANNELS: UInt = 0x1u</code></div>
+<div class="d" id="XAPO_MAX_CHANNELS"><code>const val XAPO_MAX_CHANNELS: UInt = 0x40u</code></div>
+<div class="d" id="XAPO_MIN_FRAMERATE"><code>const val XAPO_MIN_FRAMERATE: UInt = 0x3e8u</code></div>
+<div class="d" id="XAPO_MAX_FRAMERATE"><code>const val XAPO_MAX_FRAMERATE: UInt = 0x5dc00u</code></div>
+<div class="d" id="XAPO_REGISTRATION_STRING_LENGTH"><code>const val XAPO_REGISTRATION_STRING_LENGTH: UInt = 0x100u</code></div>
+<div class="d" id="XAPO_FLAG_CHANNELS_MUST_MATCH"><code>const val XAPO_FLAG_CHANNELS_MUST_MATCH: UInt = 0x1u</code></div>
+<div class="d" id="XAPO_FLAG_FRAMERATE_MUST_MATCH"><code>const val XAPO_FLAG_FRAMERATE_MUST_MATCH: UInt = 0x2u</code></div>
+<div class="d" id="XAPO_FLAG_BITSPERSAMPLE_MUST_MATCH"><code>const val XAPO_FLAG_BITSPERSAMPLE_MUST_MATCH: UInt = 0x4u</code></div>
+<div class="d" id="XAPO_FLAG_BUFFERCOUNT_MUST_MATCH"><code>const val XAPO_FLAG_BUFFERCOUNT_MUST_MATCH: UInt = 0x8u</code></div>
+<div class="d" id="XAPO_FLAG_INPLACE_REQUIRED"><code>const val XAPO_FLAG_INPLACE_REQUIRED: UInt = 0x20u</code></div>
+<div class="d" id="XAPO_FLAG_INPLACE_SUPPORTED"><code>const val XAPO_FLAG_INPLACE_SUPPORTED: UInt = 0x10u</code></div>
+<div class="d" id="SPEAKER_MONO"><code>const val SPEAKER_MONO: UInt = 0x4u</code></div>
+<div class="d" id="X3DAUDIO_HANDLE_BYTESIZE"><code>const val X3DAUDIO_HANDLE_BYTESIZE: UInt = 0x14u</code></div>
+<div class="d" id="X3DAUDIO_PI"><code>const val X3DAUDIO_PI: Float = 3.1415927f</code></div>
+<div class="d" id="X3DAUDIO_2PI"><code>const val X3DAUDIO_2PI: Float = 6.2831855f</code></div>
+<div class="d" id="X3DAUDIO_SPEED_OF_SOUND"><code>const val X3DAUDIO_SPEED_OF_SOUND: Float = 343.5f</code></div>
+<div class="d" id="X3DAUDIO_CALCULATE_MATRIX"><code>const val X3DAUDIO_CALCULATE_MATRIX: UInt = 0x1u</code></div>
+<div class="d" id="X3DAUDIO_CALCULATE_DELAY"><code>const val X3DAUDIO_CALCULATE_DELAY: UInt = 0x2u</code></div>
+<div class="d" id="X3DAUDIO_CALCULATE_LPF_DIRECT"><code>const val X3DAUDIO_CALCULATE_LPF_DIRECT: UInt = 0x4u</code></div>
+<div class="d" id="X3DAUDIO_CALCULATE_LPF_REVERB"><code>const val X3DAUDIO_CALCULATE_LPF_REVERB: UInt = 0x8u</code></div>
+<div class="d" id="X3DAUDIO_CALCULATE_REVERB"><code>const val X3DAUDIO_CALCULATE_REVERB: UInt = 0x10u</code></div>
+<div class="d" id="X3DAUDIO_CALCULATE_DOPPLER"><code>const val X3DAUDIO_CALCULATE_DOPPLER: UInt = 0x20u</code></div>
+<div class="d" id="X3DAUDIO_CALCULATE_EMITTER_ANGLE"><code>const val X3DAUDIO_CALCULATE_EMITTER_ANGLE: UInt = 0x40u</code></div>
+<div class="d" id="X3DAUDIO_CALCULATE_ZEROCENTER"><code>const val X3DAUDIO_CALCULATE_ZEROCENTER: UInt = 0x10000u</code></div>
+<div class="d" id="X3DAUDIO_CALCULATE_REDIRECT_TO_LFE"><code>const val X3DAUDIO_CALCULATE_REDIRECT_TO_LFE: UInt = 0x20000u</code></div>
+<div class="d" id="AudioReverb"><code>val AudioReverb: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="AudioVolumeMeter"><code>val AudioVolumeMeter: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="FXEQ"><code>val FXEQ: CValue&lt;GUID&gt;</code> <a href="https://learn.microsoft.com/windows/win32/xaudio2/fxeq-constants">Microsoft</a></div>
+<div class="d" id="FXEcho"><code>val FXEcho: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="FXMasteringLimiter"><code>val FXMasteringLimiter: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="FXReverb"><code>val FXReverb: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="OmniDirectional"><code>const val OmniDirectional: Int = 0</code></div>
+<div class="d" id="Cardioid"><code>const val Cardioid: Int = 1</code></div>
+<div class="d" id="Cone"><code>const val Cone: Int = 2</code></div>
+<div class="d" id="NaturalDecay"><code>const val NaturalDecay: Int = 0</code></div>
+<div class="d" id="CustomDecay"><code>const val CustomDecay: Int = 1</code></div>
+<div class="d" id="Small"><code>const val Small: Int = 0</code></div>
+<div class="d" id="Medium"><code>const val Medium: Int = 1</code></div>
+<div class="d" id="Large"><code>const val Large: Int = 2</code></div>
+<div class="d" id="Outdoors"><code>const val Outdoors: Int = 3</code></div>
+<div class="d" id="XAPO_BUFFER_SILENT"><code>const val XAPO_BUFFER_SILENT: Int = 0</code></div>
+<div class="d" id="XAPO_BUFFER_VALID"><code>const val XAPO_BUFFER_VALID: Int = 1</code></div>
+<div class="d" id="LowPassFilter"><code>const val LowPassFilter: Int = 0</code></div>
+<div class="d" id="BandPassFilter"><code>const val BandPassFilter: Int = 1</code></div>
+<div class="d" id="HighPassFilter"><code>const val HighPassFilter: Int = 2</code></div>
+<div class="d" id="NotchFilter"><code>const val NotchFilter: Int = 3</code></div>
+<div class="d" id="LowPassOnePoleFilter"><code>const val LowPassOnePoleFilter: Int = 4</code></div>
+<div class="d" id="HighPassOnePoleFilter"><code>const val HighPassOnePoleFilter: Int = 5</code></div>
+</main>
+</body>
+</html>

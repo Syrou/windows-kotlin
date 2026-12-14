@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Pwm.Provider</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Pwm.Provider</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-pwm-provider:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.pwm.provider.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.pwm.provider">Microsoft's documentation of Windows.Devices.Pwm.Provider</a></p>
+<h2>Types</h2>
+<div class="d" id="IPwmControllerProvider"><code>class IPwmControllerProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Pwm.Provider.IPwmControllerProvider">Microsoft</a><ul><li><code>val pinCount: Int</code></li><li><code>val actualFrequency: Double</code></li><li><code>fun setDesiredFrequency(frequency: Double): Double</code></li><li><code>val maxFrequency: Double</code></li><li><code>val minFrequency: Double</code></li><li><code>fun acquirePin(pin: Int): Unit</code></li><li><code>fun releasePin(pin: Int): Unit</code></li><li><code>fun enablePin(pin: Int): Unit</code></li><li><code>fun disablePin(pin: Int): Unit</code></li><li><code>fun setPulseParameters(pin: Int, dutyCycle: Double, invertPolarity: Boolean): Unit</code></li><li><code>IPwmControllerProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_IPwmControllerProvider"><code>class IVectorView_IPwmControllerProvider(ptr: COpaquePointer) : ComVector&lt;windows.devices.pwm.provider.IPwmControllerProvider?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.pwm.provider.IPwmControllerProvider?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_IPwmControllerProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IPwmProvider"><code>class IPwmProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Pwm.Provider.IPwmProvider">Microsoft</a><ul><li><code>fun getControllers(): windows.devices.pwm.provider.IVectorView_IPwmControllerProvider?</code></li><li><code>IPwmProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_IPwmControllerProvider"><code>val IID_IVectorView_IPwmControllerProvider: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

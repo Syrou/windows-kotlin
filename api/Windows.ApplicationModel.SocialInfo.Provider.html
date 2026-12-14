@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.SocialInfo.Provider</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.SocialInfo.Provider</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-socialinfo-provider:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.socialinfo.provider.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.socialinfo.provider">Microsoft's documentation of Windows.ApplicationModel.SocialInfo.Provider</a></p>
+<h2>Types</h2>
+<div class="d" id="SocialDashboardItemUpdater"><code>class SocialDashboardItemUpdater(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.SocialInfo.Provider.SocialDashboardItemUpdater">Microsoft</a><ul><li><code>val ownerRemoteId: String</code></li><li><code>val content: windows.applicationmodel.socialinfo.SocialFeedContent?</code></li><li><code>var timestamp: windows.foundation.DateTime</code></li><li><code>var thumbnail: windows.applicationmodel.socialinfo.SocialItemThumbnail?</code></li><li><code>var targetUri: windows.foundation.Uri?</code></li><li><code>SocialDashboardItemUpdater.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_SocialFeedItem"><code>class IVectorView_SocialFeedItem(ptr: COpaquePointer) : ComVector&lt;windows.applicationmodel.socialinfo.SocialFeedItem?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.applicationmodel.socialinfo.SocialFeedItem?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_SocialFeedItem.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVector_SocialFeedItem"><code>class IVector_SocialFeedItem(ptr: COpaquePointer) : ComVector&lt;windows.applicationmodel.socialinfo.SocialFeedItem?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.applicationmodel.socialinfo.SocialFeedItem?</code></li><li><code>override val size: UInt</code></li><li><code>fun getView(): windows.applicationmodel.socialinfo.provider.IVectorView_SocialFeedItem?</code></li><li><code>operator fun set(index: UInt, value0: windows.applicationmodel.socialinfo.SocialFeedItem?): Unit</code></li><li><code>fun insertAt(index: UInt, value0: windows.applicationmodel.socialinfo.SocialFeedItem?): Unit</code></li><li><code>fun removeAt(index: UInt): Unit</code></li><li><code>fun append(value0: windows.applicationmodel.socialinfo.SocialFeedItem?): Unit</code></li><li><code>fun removeAtEnd(): Unit</code></li><li><code>fun clear(): Unit</code></li><li><code>IVector_SocialFeedItem.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SocialFeedUpdater"><code>class SocialFeedUpdater(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.SocialInfo.Provider.SocialFeedUpdater">Microsoft</a><ul><li><code>val ownerRemoteId: String</code></li><li><code>val kind: Int</code></li><li><code>val items: windows.applicationmodel.socialinfo.provider.IVector_SocialFeedItem?</code></li><li><code>SocialFeedUpdater.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SocialInfoProviderManager"><code>class SocialInfoProviderManager(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.SocialInfo.Provider.SocialInfoProviderManager">Microsoft</a><ul><li><code>SocialInfoProviderManager.updateBadgeCountValue(itemRemoteId: String, newCount: Int): Unit</code></li><li><code>SocialInfoProviderManager.reportNewContentAvailable(contactRemoteId: String, kind: Int): Unit</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVector_SocialFeedItem"><code>val IID_IVector_SocialFeedItem: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_SocialFeedItem"><code>val IID_IVectorView_SocialFeedItem: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_SocialFeedUpdater"><code>val IID_IAsyncOperation_SocialFeedUpdater: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_SocialDashboardItemUpdater"><code>val IID_IAsyncOperation_SocialDashboardItemUpdater: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_Boolean"><code>val IID_IAsyncOperation_Boolean: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

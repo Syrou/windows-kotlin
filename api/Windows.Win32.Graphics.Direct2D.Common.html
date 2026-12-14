@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Graphics.Direct2D.Common</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Graphics.Direct2D.Common</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-graphics-direct2d-common:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.graphics.direct2d.common.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE"><code>typealias D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1effects/ne-d2d1effects-d2d1_2daffinetransform_interpolation_mode">Microsoft</a></div>
+<div class="d" id="D2D1_ALPHA_MODE"><code>typealias D2D1_ALPHA_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ne-dcommon-d2d1_alpha_mode">Microsoft</a></div>
+<div class="d" id="D2D1_BEZIER_SEGMENT"><code>class D2D1_BEZIER_SEGMENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_bezier_segment">Microsoft</a><ul><li><code>val point1: D2D_POINT_2F</code></li><li><code>val point2: D2D_POINT_2F</code></li><li><code>val point3: D2D_POINT_2F</code></li></ul></div>
+<div class="d" id="D2D1_BLEND_MODE"><code>typealias D2D1_BLEND_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1effects/ne-d2d1effects-d2d1_blend_mode">Microsoft</a></div>
+<div class="d" id="D2D1_BORDER_MODE"><code>typealias D2D1_BORDER_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1effects/ne-d2d1effects-d2d1_border_mode">Microsoft</a></div>
+<div class="d" id="D2D1_COLORMATRIX_ALPHA_MODE"><code>typealias D2D1_COLORMATRIX_ALPHA_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1effects/ne-d2d1effects-d2d1_colormatrix_alpha_mode">Microsoft</a></div>
+<div class="d" id="D2D1_COLOR_F"><code>class D2D1_COLOR_F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/Direct2D/d2d1-color-f">Microsoft</a><ul><li><code>var r: Float</code></li><li><code>var g: Float</code></li><li><code>var b: Float</code></li><li><code>var a: Float</code></li></ul></div>
+<div class="d" id="D2D1_COMPOSITE_MODE"><code>typealias D2D1_COMPOSITE_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1_1/ne-d2d1_1-d2d1_composite_mode">Microsoft</a></div>
+<div class="d" id="D2D1_FIGURE_BEGIN"><code>typealias D2D1_FIGURE_BEGIN = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1/ne-d2d1-d2d1_figure_begin">Microsoft</a></div>
+<div class="d" id="D2D1_FIGURE_END"><code>typealias D2D1_FIGURE_END = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1/ne-d2d1-d2d1_figure_end">Microsoft</a></div>
+<div class="d" id="D2D1_FILL_MODE"><code>typealias D2D1_FILL_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1/ne-d2d1-d2d1_fill_mode">Microsoft</a></div>
+<div class="d" id="D2D1_GRADIENT_STOP"><code>class D2D1_GRADIENT_STOP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1/ns-d2d1-d2d1_gradient_stop">Microsoft</a><ul><li><code>var position: Float</code></li><li><code>val color: D2D1_COLOR_F</code></li></ul></div>
+<div class="d" id="D2D1_PATH_SEGMENT"><code>typealias D2D1_PATH_SEGMENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1/ne-d2d1-d2d1_path_segment">Microsoft</a></div>
+<div class="d" id="D2D1_PIXEL_FORMAT"><code>class D2D1_PIXEL_FORMAT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d1_pixel_format">Microsoft</a><ul><li><code>var format: Int</code></li><li><code>var alphaMode: Int</code></li></ul></div>
+<div class="d" id="D2D1_TURBULENCE_NOISE"><code>typealias D2D1_TURBULENCE_NOISE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1effects/ne-d2d1effects-d2d1_turbulence_noise">Microsoft</a></div>
+<div class="d" id="D2D_COLOR_F"><code>class D2D_COLOR_F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/Direct2D/d2d-color-f">Microsoft</a><ul><li><code>var r: Float</code></li><li><code>var g: Float</code></li><li><code>var b: Float</code></li><li><code>var a: Float</code></li></ul></div>
+<div class="d" id="D2D_MATRIX_3X2_F"><code>class D2D_MATRIX_3X2_F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_matrix_3x2_f">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="D2D_MATRIX_4X3_F"><code>class D2D_MATRIX_4X3_F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_matrix_4x3_f">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="D2D_MATRIX_4X4_F"><code>class D2D_MATRIX_4X4_F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_matrix_4x4_f">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="D2D_MATRIX_5X4_F"><code>class D2D_MATRIX_5X4_F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_matrix_5x4_f">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="D2D_POINT_2F"><code>class D2D_POINT_2F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_point_2f">Microsoft</a><ul><li><code>var x: Float</code></li><li><code>var y: Float</code></li></ul></div>
+<div class="d" id="D2D_POINT_2U"><code>class D2D_POINT_2U(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_point_2u">Microsoft</a><ul><li><code>var x: UInt</code></li><li><code>var y: UInt</code></li></ul></div>
+<div class="d" id="D2D_RECT_F"><code>class D2D_RECT_F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_rect_f">Microsoft</a><ul><li><code>var left: Float</code></li><li><code>var top: Float</code></li><li><code>var right: Float</code></li><li><code>var bottom: Float</code></li></ul></div>
+<div class="d" id="D2D_RECT_U"><code>class D2D_RECT_U(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_rect_u">Microsoft</a><ul><li><code>var left: UInt</code></li><li><code>var top: UInt</code></li><li><code>var right: UInt</code></li><li><code>var bottom: UInt</code></li></ul></div>
+<div class="d" id="D2D_SIZE_F"><code>class D2D_SIZE_F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_size_f">Microsoft</a><ul><li><code>var width: Float</code></li><li><code>var height: Float</code></li></ul></div>
+<div class="d" id="D2D_SIZE_U"><code>class D2D_SIZE_U(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_size_u">Microsoft</a><ul><li><code>var width: UInt</code></li><li><code>var height: UInt</code></li></ul></div>
+<div class="d" id="D2D_VECTOR_2F"><code>class D2D_VECTOR_2F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_vector_2f">Microsoft</a><ul><li><code>var x: Float</code></li><li><code>var y: Float</code></li></ul></div>
+<div class="d" id="D2D_VECTOR_3F"><code>class D2D_VECTOR_3F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_vector_3f">Microsoft</a><ul><li><code>var x: Float</code></li><li><code>var y: Float</code></li><li><code>var z: Float</code></li></ul></div>
+<div class="d" id="D2D_VECTOR_4F"><code>class D2D_VECTOR_4F(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dcommon/ns-dcommon-d2d_vector_4f">Microsoft</a><ul><li><code>var x: Float</code></li><li><code>var y: Float</code></li><li><code>var z: Float</code></li><li><code>var w: Float</code></li></ul></div>
+<div class="d" id="ID2D1SimplifiedGeometrySink"><code>open class ID2D1SimplifiedGeometrySink(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/d2d1/nn-d2d1-id2d1simplifiedgeometrysink">Microsoft</a><ul><li><code>fun SetFillMode(fillMode: Int): Unit</code></li><li><code>fun SetSegmentFlags(vertexFlags: Int): Unit</code></li><li><code>fun BeginFigure(startPoint: CValue&lt;D2D_POINT_2F&gt;, figureBegin: Int): Unit</code></li><li><code>fun AddLines(points: CPointer&lt;*&gt;?, pointsCount: UInt): Unit</code></li><li><code>fun AddLines(points: CValuesRef&lt;*&gt;?, pointsCount: UInt): Unit</code></li><li><code>fun AddBeziers(beziers: CPointer&lt;*&gt;?, beziersCount: UInt): Unit</code></li><li><code>fun AddBeziers(beziers: CValuesRef&lt;*&gt;?, beziersCount: UInt): Unit</code></li><li><code>fun EndFigure(figureEnd: Int): Unit</code></li><li><code>fun Close(): Int</code></li><li><code>ID2D1SimplifiedGeometrySink.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ID2D1SimplifiedGeometrySinkImpl"><code>interface ID2D1SimplifiedGeometrySinkImpl</code><ul><li><code>fun Close(): Int</code></li><li><code>ID2D1SimplifiedGeometrySinkImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ID2D1SimplifiedGeometrySinkImpl.face: ComFace</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_NEAREST_NEIGHBOR"><code>const val D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_NEAREST_NEIGHBOR: Int = 0</code></div>
+<div class="d" id="D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_LINEAR"><code>const val D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_LINEAR: Int = 1</code></div>
+<div class="d" id="D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_CUBIC"><code>const val D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_CUBIC: Int = 2</code></div>
+<div class="d" id="D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_MULTI_SAMPLE_LINEAR"><code>const val D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_MULTI_SAMPLE_LINEAR: Int = 3</code></div>
+<div class="d" id="D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_ANISOTROPIC"><code>const val D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_ANISOTROPIC: Int = 4</code></div>
+<div class="d" id="D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC"><code>const val D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE_HIGH_QUALITY_CUBIC: Int = 5</code></div>
+<div class="d" id="D2D1_ALPHA_MODE_UNKNOWN"><code>const val D2D1_ALPHA_MODE_UNKNOWN: Int = 0</code></div>
+<div class="d" id="D2D1_ALPHA_MODE_PREMULTIPLIED"><code>const val D2D1_ALPHA_MODE_PREMULTIPLIED: Int = 1</code></div>
+<div class="d" id="D2D1_ALPHA_MODE_STRAIGHT"><code>const val D2D1_ALPHA_MODE_STRAIGHT: Int = 2</code></div>
+<div class="d" id="D2D1_ALPHA_MODE_IGNORE"><code>const val D2D1_ALPHA_MODE_IGNORE: Int = 3</code></div>
+<div class="d" id="D2D1_BLEND_MODE_MULTIPLY"><code>const val D2D1_BLEND_MODE_MULTIPLY: Int = 0</code></div>
+<div class="d" id="D2D1_BLEND_MODE_SCREEN"><code>const val D2D1_BLEND_MODE_SCREEN: Int = 1</code></div>
+<div class="d" id="D2D1_BLEND_MODE_DARKEN"><code>const val D2D1_BLEND_MODE_DARKEN: Int = 2</code></div>
+<div class="d" id="D2D1_BLEND_MODE_LIGHTEN"><code>const val D2D1_BLEND_MODE_LIGHTEN: Int = 3</code></div>
+<div class="d" id="D2D1_BLEND_MODE_DISSOLVE"><code>const val D2D1_BLEND_MODE_DISSOLVE: Int = 4</code></div>
+<div class="d" id="D2D1_BLEND_MODE_COLOR_BURN"><code>const val D2D1_BLEND_MODE_COLOR_BURN: Int = 5</code></div>
+<div class="d" id="D2D1_BLEND_MODE_LINEAR_BURN"><code>const val D2D1_BLEND_MODE_LINEAR_BURN: Int = 6</code></div>
+<div class="d" id="D2D1_BLEND_MODE_DARKER_COLOR"><code>const val D2D1_BLEND_MODE_DARKER_COLOR: Int = 7</code></div>
+<div class="d" id="D2D1_BLEND_MODE_LIGHTER_COLOR"><code>const val D2D1_BLEND_MODE_LIGHTER_COLOR: Int = 8</code></div>
+<div class="d" id="D2D1_BLEND_MODE_COLOR_DODGE"><code>const val D2D1_BLEND_MODE_COLOR_DODGE: Int = 9</code></div>
+<div class="d" id="D2D1_BLEND_MODE_LINEAR_DODGE"><code>const val D2D1_BLEND_MODE_LINEAR_DODGE: Int = 10</code></div>
+<div class="d" id="D2D1_BLEND_MODE_OVERLAY"><code>const val D2D1_BLEND_MODE_OVERLAY: Int = 11</code></div>
+<div class="d" id="D2D1_BLEND_MODE_SOFT_LIGHT"><code>const val D2D1_BLEND_MODE_SOFT_LIGHT: Int = 12</code></div>
+<div class="d" id="D2D1_BLEND_MODE_HARD_LIGHT"><code>const val D2D1_BLEND_MODE_HARD_LIGHT: Int = 13</code></div>
+<div class="d" id="D2D1_BLEND_MODE_VIVID_LIGHT"><code>const val D2D1_BLEND_MODE_VIVID_LIGHT: Int = 14</code></div>
+<div class="d" id="D2D1_BLEND_MODE_LINEAR_LIGHT"><code>const val D2D1_BLEND_MODE_LINEAR_LIGHT: Int = 15</code></div>
+<div class="d" id="D2D1_BLEND_MODE_PIN_LIGHT"><code>const val D2D1_BLEND_MODE_PIN_LIGHT: Int = 16</code></div>
+<div class="d" id="D2D1_BLEND_MODE_HARD_MIX"><code>const val D2D1_BLEND_MODE_HARD_MIX: Int = 17</code></div>
+<div class="d" id="D2D1_BLEND_MODE_DIFFERENCE"><code>const val D2D1_BLEND_MODE_DIFFERENCE: Int = 18</code></div>
+<div class="d" id="D2D1_BLEND_MODE_EXCLUSION"><code>const val D2D1_BLEND_MODE_EXCLUSION: Int = 19</code></div>
+<div class="d" id="D2D1_BLEND_MODE_HUE"><code>const val D2D1_BLEND_MODE_HUE: Int = 20</code></div>
+<div class="d" id="D2D1_BLEND_MODE_SATURATION"><code>const val D2D1_BLEND_MODE_SATURATION: Int = 21</code></div>
+<div class="d" id="D2D1_BLEND_MODE_COLOR"><code>const val D2D1_BLEND_MODE_COLOR: Int = 22</code></div>
+<div class="d" id="D2D1_BLEND_MODE_LUMINOSITY"><code>const val D2D1_BLEND_MODE_LUMINOSITY: Int = 23</code></div>
+<div class="d" id="D2D1_BLEND_MODE_SUBTRACT"><code>const val D2D1_BLEND_MODE_SUBTRACT: Int = 24</code></div>
+<div class="d" id="D2D1_BLEND_MODE_DIVISION"><code>const val D2D1_BLEND_MODE_DIVISION: Int = 25</code></div>
+<div class="d" id="D2D1_BORDER_MODE_SOFT"><code>const val D2D1_BORDER_MODE_SOFT: Int = 0</code></div>
+<div class="d" id="D2D1_BORDER_MODE_HARD"><code>const val D2D1_BORDER_MODE_HARD: Int = 1</code></div>
+<div class="d" id="D2D1_COLORMATRIX_ALPHA_MODE_PREMULTIPLIED"><code>const val D2D1_COLORMATRIX_ALPHA_MODE_PREMULTIPLIED: Int = 1</code></div>
+<div class="d" id="D2D1_COLORMATRIX_ALPHA_MODE_STRAIGHT"><code>const val D2D1_COLORMATRIX_ALPHA_MODE_STRAIGHT: Int = 2</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_SOURCE_OVER"><code>const val D2D1_COMPOSITE_MODE_SOURCE_OVER: Int = 0</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_DESTINATION_OVER"><code>const val D2D1_COMPOSITE_MODE_DESTINATION_OVER: Int = 1</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_SOURCE_IN"><code>const val D2D1_COMPOSITE_MODE_SOURCE_IN: Int = 2</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_DESTINATION_IN"><code>const val D2D1_COMPOSITE_MODE_DESTINATION_IN: Int = 3</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_SOURCE_OUT"><code>const val D2D1_COMPOSITE_MODE_SOURCE_OUT: Int = 4</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_DESTINATION_OUT"><code>const val D2D1_COMPOSITE_MODE_DESTINATION_OUT: Int = 5</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_SOURCE_ATOP"><code>const val D2D1_COMPOSITE_MODE_SOURCE_ATOP: Int = 6</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_DESTINATION_ATOP"><code>const val D2D1_COMPOSITE_MODE_DESTINATION_ATOP: Int = 7</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_XOR"><code>const val D2D1_COMPOSITE_MODE_XOR: Int = 8</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_PLUS"><code>const val D2D1_COMPOSITE_MODE_PLUS: Int = 9</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_SOURCE_COPY"><code>const val D2D1_COMPOSITE_MODE_SOURCE_COPY: Int = 10</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_BOUNDED_SOURCE_COPY"><code>const val D2D1_COMPOSITE_MODE_BOUNDED_SOURCE_COPY: Int = 11</code></div>
+<div class="d" id="D2D1_COMPOSITE_MODE_MASK_INVERT"><code>const val D2D1_COMPOSITE_MODE_MASK_INVERT: Int = 12</code></div>
+<div class="d" id="D2D1_FIGURE_BEGIN_FILLED"><code>const val D2D1_FIGURE_BEGIN_FILLED: Int = 0</code></div>
+<div class="d" id="D2D1_FIGURE_BEGIN_HOLLOW"><code>const val D2D1_FIGURE_BEGIN_HOLLOW: Int = 1</code></div>
+<div class="d" id="D2D1_FIGURE_END_OPEN"><code>const val D2D1_FIGURE_END_OPEN: Int = 0</code></div>
+<div class="d" id="D2D1_FIGURE_END_CLOSED"><code>const val D2D1_FIGURE_END_CLOSED: Int = 1</code></div>
+<div class="d" id="D2D1_FILL_MODE_ALTERNATE"><code>const val D2D1_FILL_MODE_ALTERNATE: Int = 0</code></div>
+<div class="d" id="D2D1_FILL_MODE_WINDING"><code>const val D2D1_FILL_MODE_WINDING: Int = 1</code></div>
+<div class="d" id="D2D1_PATH_SEGMENT_NONE"><code>const val D2D1_PATH_SEGMENT_NONE: Int = 0</code></div>
+<div class="d" id="D2D1_PATH_SEGMENT_FORCE_UNSTROKED"><code>const val D2D1_PATH_SEGMENT_FORCE_UNSTROKED: Int = 1</code></div>
+<div class="d" id="D2D1_PATH_SEGMENT_FORCE_ROUND_LINE_JOIN"><code>const val D2D1_PATH_SEGMENT_FORCE_ROUND_LINE_JOIN: Int = 2</code></div>
+<div class="d" id="D2D1_TURBULENCE_NOISE_FRACTAL_SUM"><code>const val D2D1_TURBULENCE_NOISE_FRACTAL_SUM: Int = 0</code></div>
+<div class="d" id="D2D1_TURBULENCE_NOISE_TURBULENCE"><code>const val D2D1_TURBULENCE_NOISE_TURBULENCE: Int = 1</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.DeviceQuery</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.DeviceQuery</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-devicequery:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.devicequery.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="DEVPROP_FILTER_EXPRESSION"><code>class DEVPROP_FILTER_EXPRESSION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Operator: UInt</code></li><li><code>val Property: windows.win32.devices.properties.DEVPROPERTY</code></li></ul></div>
+<div class="d" id="DEVPROP_OPERATOR"><code>typealias DEVPROP_OPERATOR = UInt</code></div>
+<div class="d" id="DEV_OBJECT"><code>class DEV_OBJECT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ObjectType: Int</code></li><li><code>var pszObjectId: COpaquePointer?</code></li><li><code>var cPropertyCount: UInt</code></li><li><code>var pProperties: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DEV_OBJECT_TYPE"><code>typealias DEV_OBJECT_TYPE = Int</code></div>
+<div class="d" id="DEV_QUERY_FLAGS"><code>typealias DEV_QUERY_FLAGS = Int</code></div>
+<div class="d" id="DEV_QUERY_PARAMETER"><code>class DEV_QUERY_PARAMETER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Key: windows.win32.foundation.DEVPROPKEY</code></li><li><code>var Type: UInt</code></li><li><code>var BufferSize: UInt</code></li><li><code>var Buffer: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DEV_QUERY_RESULT_ACTION"><code>typealias DEV_QUERY_RESULT_ACTION = Int</code></div>
+<div class="d" id="DEV_QUERY_RESULT_ACTION_DATA"><code>class DEV_QUERY_RESULT_ACTION_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _DEV_QUERY_RESULT_UPDATE_PAYLOAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Action: Int</code></li><li><code>val Data: _DEV_QUERY_RESULT_UPDATE_PAYLOAD</code></li></ul></div>
+<div class="d" id="DEV_QUERY_STATE"><code>typealias DEV_QUERY_STATE = Int</code></div>
+<div class="d" id="HDEVQUERY"><code>typealias HDEVQUERY = COpaquePointer?</code></div>
+<h2>Functions</h2>
+<div class="d" id="DevCreateObjectQuery"><code>fun DevCreateObjectQuery(ObjectType: Int, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CPointer&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CPointer&lt;*&gt;?, pCallback: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?, phDevQuery: CPointer&lt;*&gt;?): Int<br>fun DevCreateObjectQuery(ObjectType: Int, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CValuesRef&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CValuesRef&lt;*&gt;?, pCallback: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?, phDevQuery: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DevCreateObjectQueryEx"><code>fun DevCreateObjectQueryEx(ObjectType: Int, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CPointer&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CPointer&lt;*&gt;?, cExtendedParameterCount: UInt, pExtendedParameters: CPointer&lt;*&gt;?, pCallback: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?, phDevQuery: CPointer&lt;*&gt;?): Int<br>fun DevCreateObjectQueryEx(ObjectType: Int, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CValuesRef&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CValuesRef&lt;*&gt;?, cExtendedParameterCount: UInt, pExtendedParameters: CValuesRef&lt;*&gt;?, pCallback: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?, phDevQuery: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DevCreateObjectQueryFromId"><code>fun DevCreateObjectQueryFromId(ObjectType: Int, pszObjectId: CPointer&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CPointer&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CPointer&lt;*&gt;?, pCallback: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?, phDevQuery: CPointer&lt;*&gt;?): Int<br>fun DevCreateObjectQueryFromId(ObjectType: Int, pszObjectId: CValuesRef&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CValuesRef&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CValuesRef&lt;*&gt;?, pCallback: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?, phDevQuery: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DevCreateObjectQueryFromIdEx"><code>fun DevCreateObjectQueryFromIdEx(ObjectType: Int, pszObjectId: CPointer&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CPointer&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CPointer&lt;*&gt;?, cExtendedParameterCount: UInt, pExtendedParameters: CPointer&lt;*&gt;?, pCallback: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?, phDevQuery: CPointer&lt;*&gt;?): Int<br>fun DevCreateObjectQueryFromIdEx(ObjectType: Int, pszObjectId: CValuesRef&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CValuesRef&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CValuesRef&lt;*&gt;?, cExtendedParameterCount: UInt, pExtendedParameters: CValuesRef&lt;*&gt;?, pCallback: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?, phDevQuery: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DevCreateObjectQueryFromIds"><code>fun DevCreateObjectQueryFromIds(ObjectType: Int, pszzObjectIds: CPointer&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CPointer&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CPointer&lt;*&gt;?, pCallback: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?, phDevQuery: CPointer&lt;*&gt;?): Int<br>fun DevCreateObjectQueryFromIds(ObjectType: Int, pszzObjectIds: CValuesRef&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CValuesRef&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CValuesRef&lt;*&gt;?, pCallback: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?, phDevQuery: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DevCreateObjectQueryFromIdsEx"><code>fun DevCreateObjectQueryFromIdsEx(ObjectType: Int, pszzObjectIds: CPointer&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CPointer&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CPointer&lt;*&gt;?, cExtendedParameterCount: UInt, pExtendedParameters: CPointer&lt;*&gt;?, pCallback: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?, phDevQuery: CPointer&lt;*&gt;?): Int<br>fun DevCreateObjectQueryFromIdsEx(ObjectType: Int, pszzObjectIds: CValuesRef&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CValuesRef&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CValuesRef&lt;*&gt;?, cExtendedParameterCount: UInt, pExtendedParameters: CValuesRef&lt;*&gt;?, pCallback: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?, phDevQuery: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DevCloseObjectQuery"><code>fun DevCloseObjectQuery(hDevQuery: CPointer&lt;*&gt;?): Unit<br>fun DevCloseObjectQuery(hDevQuery: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="DevGetObjects"><code>fun DevGetObjects(ObjectType: Int, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CPointer&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CPointer&lt;*&gt;?, pcObjectCount: CPointer&lt;*&gt;?, ppObjects: CPointer&lt;*&gt;?): Int<br>fun DevGetObjects(ObjectType: Int, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CValuesRef&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CValuesRef&lt;*&gt;?, pcObjectCount: CValuesRef&lt;*&gt;?, ppObjects: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DevGetObjectsEx"><code>fun DevGetObjectsEx(ObjectType: Int, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CPointer&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CPointer&lt;*&gt;?, cExtendedParameterCount: UInt, pExtendedParameters: CPointer&lt;*&gt;?, pcObjectCount: CPointer&lt;*&gt;?, ppObjects: CPointer&lt;*&gt;?): Int<br>fun DevGetObjectsEx(ObjectType: Int, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CValuesRef&lt;*&gt;?, cFilterExpressionCount: UInt, pFilter: CValuesRef&lt;*&gt;?, cExtendedParameterCount: UInt, pExtendedParameters: CValuesRef&lt;*&gt;?, pcObjectCount: CValuesRef&lt;*&gt;?, ppObjects: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DevFreeObjects"><code>fun DevFreeObjects(cObjectCount: UInt, pObjects: CPointer&lt;*&gt;?): Unit<br>fun DevFreeObjects(cObjectCount: UInt, pObjects: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="DevGetObjectProperties"><code>fun DevGetObjectProperties(ObjectType: Int, pszObjectId: CPointer&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CPointer&lt;*&gt;?, pcPropertyCount: CPointer&lt;*&gt;?, ppProperties: CPointer&lt;*&gt;?): Int<br>fun DevGetObjectProperties(ObjectType: Int, pszObjectId: CValuesRef&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CValuesRef&lt;*&gt;?, pcPropertyCount: CValuesRef&lt;*&gt;?, ppProperties: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DevGetObjectPropertiesEx"><code>fun DevGetObjectPropertiesEx(ObjectType: Int, pszObjectId: CPointer&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CPointer&lt;*&gt;?, cExtendedParameterCount: UInt, pExtendedParameters: CPointer&lt;*&gt;?, pcPropertyCount: CPointer&lt;*&gt;?, ppProperties: CPointer&lt;*&gt;?): Int<br>fun DevGetObjectPropertiesEx(ObjectType: Int, pszObjectId: CValuesRef&lt;*&gt;?, QueryFlags: UInt, cRequestedProperties: UInt, pRequestedProperties: CValuesRef&lt;*&gt;?, cExtendedParameterCount: UInt, pExtendedParameters: CValuesRef&lt;*&gt;?, pcPropertyCount: CValuesRef&lt;*&gt;?, ppProperties: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DevFreeObjectProperties"><code>fun DevFreeObjectProperties(cPropertyCount: UInt, pProperties: CPointer&lt;*&gt;?): Unit<br>fun DevFreeObjectProperties(cPropertyCount: UInt, pProperties: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="DevFindProperty"><code>fun DevFindProperty(pKey: CPointer&lt;*&gt;?, Store: Int, pszLocaleName: CPointer&lt;*&gt;?, cProperties: UInt, pProperties: CPointer&lt;*&gt;?): COpaquePointer?<br>fun DevFindProperty(pKey: CValuesRef&lt;*&gt;?, Store: Int, pszLocaleName: CValuesRef&lt;*&gt;?, cProperties: UInt, pProperties: CValuesRef&lt;*&gt;?): COpaquePointer?</code></div>
+<h2>Constants</h2>
+<div class="d" id="DEVPROP_OPERATOR_MODIFIER_NOT"><code>const val DEVPROP_OPERATOR_MODIFIER_NOT: UInt = 0x10000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_MODIFIER_IGNORE_CASE"><code>const val DEVPROP_OPERATOR_MODIFIER_IGNORE_CASE: UInt = 0x20000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_NONE"><code>const val DEVPROP_OPERATOR_NONE: UInt = 0x0u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_EXISTS"><code>const val DEVPROP_OPERATOR_EXISTS: UInt = 0x1u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_NOT_EXISTS"><code>const val DEVPROP_OPERATOR_NOT_EXISTS: UInt = 0x10001u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_EQUALS"><code>const val DEVPROP_OPERATOR_EQUALS: UInt = 0x2u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_NOT_EQUALS"><code>const val DEVPROP_OPERATOR_NOT_EQUALS: UInt = 0x10002u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_GREATER_THAN"><code>const val DEVPROP_OPERATOR_GREATER_THAN: UInt = 0x3u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_LESS_THAN"><code>const val DEVPROP_OPERATOR_LESS_THAN: UInt = 0x4u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_GREATER_THAN_EQUALS"><code>const val DEVPROP_OPERATOR_GREATER_THAN_EQUALS: UInt = 0x5u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_LESS_THAN_EQUALS"><code>const val DEVPROP_OPERATOR_LESS_THAN_EQUALS: UInt = 0x6u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_EQUALS_IGNORE_CASE"><code>const val DEVPROP_OPERATOR_EQUALS_IGNORE_CASE: UInt = 0x20002u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_NOT_EQUALS_IGNORE_CASE"><code>const val DEVPROP_OPERATOR_NOT_EQUALS_IGNORE_CASE: UInt = 0x30002u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_BITWISE_AND"><code>const val DEVPROP_OPERATOR_BITWISE_AND: UInt = 0x7u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_BITWISE_OR"><code>const val DEVPROP_OPERATOR_BITWISE_OR: UInt = 0x8u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_BEGINS_WITH"><code>const val DEVPROP_OPERATOR_BEGINS_WITH: UInt = 0x9u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_ENDS_WITH"><code>const val DEVPROP_OPERATOR_ENDS_WITH: UInt = 0xau</code></div>
+<div class="d" id="DEVPROP_OPERATOR_CONTAINS"><code>const val DEVPROP_OPERATOR_CONTAINS: UInt = 0xbu</code></div>
+<div class="d" id="DEVPROP_OPERATOR_BEGINS_WITH_IGNORE_CASE"><code>const val DEVPROP_OPERATOR_BEGINS_WITH_IGNORE_CASE: UInt = 0x20009u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_ENDS_WITH_IGNORE_CASE"><code>const val DEVPROP_OPERATOR_ENDS_WITH_IGNORE_CASE: UInt = 0x2000au</code></div>
+<div class="d" id="DEVPROP_OPERATOR_CONTAINS_IGNORE_CASE"><code>const val DEVPROP_OPERATOR_CONTAINS_IGNORE_CASE: UInt = 0x2000bu</code></div>
+<div class="d" id="DEVPROP_OPERATOR_LIST_CONTAINS"><code>const val DEVPROP_OPERATOR_LIST_CONTAINS: UInt = 0x1000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_LIST_ELEMENT_BEGINS_WITH"><code>const val DEVPROP_OPERATOR_LIST_ELEMENT_BEGINS_WITH: UInt = 0x2000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_LIST_ELEMENT_ENDS_WITH"><code>const val DEVPROP_OPERATOR_LIST_ELEMENT_ENDS_WITH: UInt = 0x3000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_LIST_ELEMENT_CONTAINS"><code>const val DEVPROP_OPERATOR_LIST_ELEMENT_CONTAINS: UInt = 0x4000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_LIST_CONTAINS_IGNORE_CASE"><code>const val DEVPROP_OPERATOR_LIST_CONTAINS_IGNORE_CASE: UInt = 0x21000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_LIST_ELEMENT_BEGINS_WITH_IGNORE_CASE"><code>const val DEVPROP_OPERATOR_LIST_ELEMENT_BEGINS_WITH_IGNORE_CASE: UInt = 0x22000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_LIST_ELEMENT_ENDS_WITH_IGNORE_CASE"><code>const val DEVPROP_OPERATOR_LIST_ELEMENT_ENDS_WITH_IGNORE_CASE: UInt = 0x23000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_LIST_ELEMENT_CONTAINS_IGNORE_CASE"><code>const val DEVPROP_OPERATOR_LIST_ELEMENT_CONTAINS_IGNORE_CASE: UInt = 0x24000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_AND_OPEN"><code>const val DEVPROP_OPERATOR_AND_OPEN: UInt = 0x100000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_AND_CLOSE"><code>const val DEVPROP_OPERATOR_AND_CLOSE: UInt = 0x200000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_OR_OPEN"><code>const val DEVPROP_OPERATOR_OR_OPEN: UInt = 0x300000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_OR_CLOSE"><code>const val DEVPROP_OPERATOR_OR_CLOSE: UInt = 0x400000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_NOT_OPEN"><code>const val DEVPROP_OPERATOR_NOT_OPEN: UInt = 0x500000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_NOT_CLOSE"><code>const val DEVPROP_OPERATOR_NOT_CLOSE: UInt = 0x600000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_ARRAY_CONTAINS"><code>const val DEVPROP_OPERATOR_ARRAY_CONTAINS: UInt = 0x10000000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_MASK_EVAL"><code>const val DEVPROP_OPERATOR_MASK_EVAL: UInt = 0xfffu</code></div>
+<div class="d" id="DEVPROP_OPERATOR_MASK_LIST"><code>const val DEVPROP_OPERATOR_MASK_LIST: UInt = 0xf000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_MASK_MODIFIER"><code>const val DEVPROP_OPERATOR_MASK_MODIFIER: UInt = 0xf0000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_MASK_NOT_LOGICAL"><code>const val DEVPROP_OPERATOR_MASK_NOT_LOGICAL: UInt = 0xf00fffffu</code></div>
+<div class="d" id="DEVPROP_OPERATOR_MASK_LOGICAL"><code>const val DEVPROP_OPERATOR_MASK_LOGICAL: UInt = 0xff00000u</code></div>
+<div class="d" id="DEVPROP_OPERATOR_MASK_ARRAY"><code>const val DEVPROP_OPERATOR_MASK_ARRAY: UInt = 0xf0000000u</code></div>
+<div class="d" id="DevObjectTypeUnknown"><code>const val DevObjectTypeUnknown: Int = 0</code></div>
+<div class="d" id="DevObjectTypeDeviceInterface"><code>const val DevObjectTypeDeviceInterface: Int = 1</code></div>
+<div class="d" id="DevObjectTypeDeviceContainer"><code>const val DevObjectTypeDeviceContainer: Int = 2</code></div>
+<div class="d" id="DevObjectTypeDevice"><code>const val DevObjectTypeDevice: Int = 3</code></div>
+<div class="d" id="DevObjectTypeDeviceInterfaceClass"><code>const val DevObjectTypeDeviceInterfaceClass: Int = 4</code></div>
+<div class="d" id="DevObjectTypeAEP"><code>const val DevObjectTypeAEP: Int = 5</code></div>
+<div class="d" id="DevObjectTypeAEPContainer"><code>const val DevObjectTypeAEPContainer: Int = 6</code></div>
+<div class="d" id="DevObjectTypeDeviceInstallerClass"><code>const val DevObjectTypeDeviceInstallerClass: Int = 7</code></div>
+<div class="d" id="DevObjectTypeDeviceInterfaceDisplay"><code>const val DevObjectTypeDeviceInterfaceDisplay: Int = 8</code></div>
+<div class="d" id="DevObjectTypeDeviceContainerDisplay"><code>const val DevObjectTypeDeviceContainerDisplay: Int = 9</code></div>
+<div class="d" id="DevObjectTypeAEPService"><code>const val DevObjectTypeAEPService: Int = 10</code></div>
+<div class="d" id="DevObjectTypeDevicePanel"><code>const val DevObjectTypeDevicePanel: Int = 11</code></div>
+<div class="d" id="DevObjectTypeAEPProtocol"><code>const val DevObjectTypeAEPProtocol: Int = 12</code></div>
+<div class="d" id="DevQueryFlagNone"><code>const val DevQueryFlagNone: Int = 0</code></div>
+<div class="d" id="DevQueryFlagUpdateResults"><code>const val DevQueryFlagUpdateResults: Int = 1</code></div>
+<div class="d" id="DevQueryFlagAllProperties"><code>const val DevQueryFlagAllProperties: Int = 2</code></div>
+<div class="d" id="DevQueryFlagLocalize"><code>const val DevQueryFlagLocalize: Int = 4</code></div>
+<div class="d" id="DevQueryFlagAsyncClose"><code>const val DevQueryFlagAsyncClose: Int = 8</code></div>
+<div class="d" id="DevQueryResultStateChange"><code>const val DevQueryResultStateChange: Int = 0</code></div>
+<div class="d" id="DevQueryResultAdd"><code>const val DevQueryResultAdd: Int = 1</code></div>
+<div class="d" id="DevQueryResultUpdate"><code>const val DevQueryResultUpdate: Int = 2</code></div>
+<div class="d" id="DevQueryResultRemove"><code>const val DevQueryResultRemove: Int = 3</code></div>
+<div class="d" id="DevQueryStateInitialized"><code>const val DevQueryStateInitialized: Int = 0</code></div>
+<div class="d" id="DevQueryStateEnumCompleted"><code>const val DevQueryStateEnumCompleted: Int = 1</code></div>
+<div class="d" id="DevQueryStateAborted"><code>const val DevQueryStateAborted: Int = 2</code></div>
+<div class="d" id="DevQueryStateClosed"><code>const val DevQueryStateClosed: Int = 3</code></div>
+</main>
+</body>
+</html>

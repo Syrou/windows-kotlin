@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Management.Policies</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Management.Policies</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-management-policies:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.management.policies.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.management.policies">Microsoft's documentation of Windows.Management.Policies</a></p>
+<h2>Types</h2>
+<div class="d" id="NamedPolicy"><code>class NamedPolicy(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Management.Policies.NamedPolicy">Microsoft</a><ul><li><code>NamedPolicy.getPolicyFromPath(area: String, name: String): windows.management.policies.NamedPolicyData?</code></li><li><code>NamedPolicy.getPolicyFromPathForUser(user: windows.system.User?, area: String, name: String): windows.management.policies.NamedPolicyData?</code></li></ul></div>
+<div class="d" id="NamedPolicyData"><code>class NamedPolicyData(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Management.Policies.NamedPolicyData">Microsoft</a><ul><li><code>val area: String</code></li><li><code>val name: String</code></li><li><code>val kind: Int</code></li><li><code>val isManaged: Boolean</code></li><li><code>val isUserPolicy: Boolean</code></li><li><code>val user: windows.system.User?</code></li><li><code>fun getBoolean(): Boolean</code></li><li><code>fun getBinary(): windows.storage.streams.IBuffer?</code></li><li><code>fun getInt32(): Int</code></li><li><code>fun getInt64(): Long</code></li><li><code>fun getString(): String</code></li><li><code>fun onChanged(handler: (windows.management.policies.NamedPolicyData?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>NamedPolicyData.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="NamedPolicyKind"><code>object NamedPolicyKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Management.Policies.NamedPolicyKind">Microsoft</a><ul><li><code>const val Invalid: Int = 0</code></li><li><code>const val Binary: Int = 1</code></li><li><code>const val Boolean: Int = 2</code></li><li><code>const val Int32: Int = 3</code></li><li><code>const val Int64: Int = 4</code></li><li><code>const val String: Int = 5</code></li></ul></div>
+</main>
+</body>
+</html>

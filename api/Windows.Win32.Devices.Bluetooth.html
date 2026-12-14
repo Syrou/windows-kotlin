@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.Bluetooth</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.Bluetooth</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-bluetooth:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.bluetooth.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="AUTHENTICATION_REQUIREMENTS"><code>typealias AUTHENTICATION_REQUIREMENTS = Int</code></div>
+<div class="d" id="BLUETOOTH_ADDRESS"><code>class BLUETOOTH_ADDRESS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="BLUETOOTH_AUTHENTICATE_RESPONSE"><code>class BLUETOOTH_AUTHENTICATE_RESPONSE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_authenticate_response">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val bthAddressRemote: BLUETOOTH_ADDRESS</code></li><li><code>var authMethod: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var negativeResponse: UByte</code></li></ul></div>
+<div class="d" id="BLUETOOTH_AUTHENTICATION_CALLBACK_PARAMS"><code>class BLUETOOTH_AUTHENTICATION_CALLBACK_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_authentication_callback_params">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val deviceInfo: BLUETOOTH_DEVICE_INFO</code></li><li><code>var authenticationMethod: Int</code></li><li><code>var ioCapability: Int</code></li><li><code>var authenticationRequirements: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="BLUETOOTH_AUTHENTICATION_METHOD"><code>typealias BLUETOOTH_AUTHENTICATION_METHOD = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ne-bluetoothapis-bluetooth_authentication_method">Microsoft</a></div>
+<div class="d" id="BLUETOOTH_AUTHENTICATION_REQUIREMENTS"><code>typealias BLUETOOTH_AUTHENTICATION_REQUIREMENTS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ne-bluetoothapis-bluetooth_authentication_requirements">Microsoft</a></div>
+<div class="d" id="BLUETOOTH_COD_PAIRS"><code>class BLUETOOTH_COD_PAIRS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_cod_pairs">Microsoft</a><ul><li><code>var ulCODMask: UInt</code></li><li><code>var pcszDescription: COpaquePointer?</code></li></ul></div>
+<div class="d" id="BLUETOOTH_DEVICE_INFO"><code>class BLUETOOTH_DEVICE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>val Address: BLUETOOTH_ADDRESS</code></li><li><code>var ulClassofDevice: UInt</code></li><li><code>var fConnected: Int</code></li><li><code>var fRemembered: Int</code></li><li><code>var fAuthenticated: Int</code></li><li><code>val stLastSeen: platform.windows.SYSTEMTIME</code></li><li><code>val stLastUsed: platform.windows.SYSTEMTIME</code></li><li><code>val szName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="BLUETOOTH_DEVICE_SEARCH_PARAMS"><code>class BLUETOOTH_DEVICE_SEARCH_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_device_search_params">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var fReturnAuthenticated: Int</code></li><li><code>var fReturnRemembered: Int</code></li><li><code>var fReturnUnknown: Int</code></li><li><code>var fReturnConnected: Int</code></li><li><code>var fIssueInquiry: Int</code></li><li><code>var cTimeoutMultiplier: UByte</code></li><li><code>var hRadio: COpaquePointer?</code></li></ul></div>
+<div class="d" id="BLUETOOTH_FIND_RADIO_PARAMS"><code>class BLUETOOTH_FIND_RADIO_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_find_radio_params">Microsoft</a><ul><li><code>var dwSize: UInt</code></li></ul></div>
+<div class="d" id="BLUETOOTH_GATT_VALUE_CHANGED_EVENT"><code>class BLUETOOTH_GATT_VALUE_CHANGED_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthledef/ns-bthledef-bluetooth_gatt_value_changed_event">Microsoft</a><ul><li><code>var ChangedAttributeHandle: UShort</code></li><li><code>var CharacteristicValueDataSize: ULong</code></li><li><code>var CharacteristicValue: COpaquePointer?</code></li></ul></div>
+<div class="d" id="BLUETOOTH_GATT_VALUE_CHANGED_EVENT_REGISTRATION"><code>class BLUETOOTH_GATT_VALUE_CHANGED_EVENT_REGISTRATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthledef/ns-bthledef-bluetooth_gatt_value_changed_event_registration">Microsoft</a><ul><li><code>var NumCharacteristics: UShort</code></li><li><code>val Characteristics: CPointer&lt;BTH_LE_GATT_CHARACTERISTIC&gt;</code></li></ul></div>
+<div class="d" id="BLUETOOTH_IO_CAPABILITY"><code>typealias BLUETOOTH_IO_CAPABILITY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ne-bluetoothapis-bluetooth_io_capability">Microsoft</a></div>
+<div class="d" id="BLUETOOTH_LOCAL_SERVICE_INFO"><code>class BLUETOOTH_LOCAL_SERVICE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Enabled: Int</code></li><li><code>val btAddr: BLUETOOTH_ADDRESS</code></li><li><code>val szName: CPointer&lt;UShortVar&gt;</code></li><li><code>val szDeviceString: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="BLUETOOTH_NUMERIC_COMPARISON_INFO"><code>class BLUETOOTH_NUMERIC_COMPARISON_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_numeric_comparison_info">Microsoft</a><ul><li><code>var NumericValue: UInt</code></li></ul></div>
+<div class="d" id="BLUETOOTH_OOB_DATA_INFO"><code>class BLUETOOTH_OOB_DATA_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_oob_data_info">Microsoft</a><ul><li><code>val C: CPointer&lt;UByteVar&gt;</code></li><li><code>val R: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="BLUETOOTH_PASSKEY_INFO"><code>class BLUETOOTH_PASSKEY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_passkey_info">Microsoft</a><ul><li><code>var passkey: UInt</code></li></ul></div>
+<div class="d" id="BLUETOOTH_PIN_INFO"><code>class BLUETOOTH_PIN_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_pin_info">Microsoft</a><ul><li><code>val pin: CPointer&lt;UByteVar&gt;</code></li><li><code>var pinLength: UByte</code></li></ul></div>
+<div class="d" id="BLUETOOTH_RADIO_INFO"><code>class BLUETOOTH_RADIO_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_radio_info">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>val address: BLUETOOTH_ADDRESS</code></li><li><code>val szName: CPointer&lt;UShortVar&gt;</code></li><li><code>var ulClassofDevice: UInt</code></li><li><code>var lmpSubversion: UShort</code></li><li><code>var manufacturer: UShort</code></li></ul></div>
+<div class="d" id="BLUETOOTH_SELECT_DEVICE_PARAMS"><code>class BLUETOOTH_SELECT_DEVICE_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-bluetooth_select_device_params">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var cNumOfClasses: UInt</code></li><li><code>var prgClassOfDevices: COpaquePointer?</code></li><li><code>var pszInfo: COpaquePointer?</code></li><li><code>var hwndParent: COpaquePointer?</code></li><li><code>var fForceAuthentication: Int</code></li><li><code>var fShowAuthenticated: Int</code></li><li><code>var fShowRemembered: Int</code></li><li><code>var fShowUnknown: Int</code></li><li><code>var fAddNewDeviceWizard: Int</code></li><li><code>var fSkipServicesPage: Int</code></li><li><code>var pfnDeviceCallback: COpaquePointer?</code></li><li><code>var pvParam: COpaquePointer?</code></li><li><code>var cNumDevices: UInt</code></li><li><code>var pDevices: COpaquePointer?</code></li></ul></div>
+<div class="d" id="BTH_DEVICE_INFO"><code>class BTH_DEVICE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthdef/ns-bthdef-bth_device_info">Microsoft</a><ul><li><code>var flags: UInt</code></li><li><code>var address: ULong</code></li><li><code>var classOfDevice: UInt</code></li><li><code>val name: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="BTH_HCI_EVENT_INFO"><code>class BTH_HCI_EVENT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthdef/ns-bthdef-bth_hci_event_info">Microsoft</a><ul><li><code>var bthAddress: ULong</code></li><li><code>var connectionType: UByte</code></li><li><code>var connected: UByte</code></li></ul></div>
+<div class="d" id="BTH_INFO_REQ"><code>class BTH_INFO_REQ(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var btAddr: ULong</code></li><li><code>var infoType: UShort</code></li></ul></div>
+<div class="d" id="BTH_INFO_RSP"><code>class BTH_INFO_RSP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var result: UShort</code></li><li><code>var dataLen: UByte</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="BTH_L2CAP_EVENT_INFO"><code>class BTH_L2CAP_EVENT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthdef/ns-bthdef-bth_l2cap_event_info">Microsoft</a><ul><li><code>var bthAddress: ULong</code></li><li><code>var psm: UShort</code></li><li><code>var connected: UByte</code></li><li><code>var initiated: UByte</code></li></ul></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC"><code>class BTH_LE_GATT_CHARACTERISTIC(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthledef/ns-bthledef-bth_le_gatt_characteristic">Microsoft</a><ul><li><code>var ServiceHandle: UShort</code></li><li><code>val CharacteristicUuid: BTH_LE_UUID</code></li><li><code>var AttributeHandle: UShort</code></li><li><code>var CharacteristicValueHandle: UShort</code></li><li><code>var IsBroadcastable: UByte</code></li><li><code>var IsReadable: UByte</code></li><li><code>var IsWritable: UByte</code></li><li><code>var IsWritableWithoutResponse: UByte</code></li><li><code>var IsSignedWritable: UByte</code></li><li><code>var IsNotifiable: UByte</code></li><li><code>var IsIndicatable: UByte</code></li><li><code>var HasExtendedProperties: UByte</code></li></ul></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_VALUE"><code>class BTH_LE_GATT_CHARACTERISTIC_VALUE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthledef/ns-bthledef-bth_le_gatt_characteristic_value">Microsoft</a><ul><li><code>var DataSize: UInt</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="BTH_LE_GATT_DESCRIPTOR"><code>class BTH_LE_GATT_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthledef/ns-bthledef-bth_le_gatt_descriptor">Microsoft</a><ul><li><code>var ServiceHandle: UShort</code></li><li><code>var CharacteristicHandle: UShort</code></li><li><code>var DescriptorType: Int</code></li><li><code>val DescriptorUuid: BTH_LE_UUID</code></li><li><code>var AttributeHandle: UShort</code></li></ul></div>
+<div class="d" id="BTH_LE_GATT_DESCRIPTOR_TYPE"><code>typealias BTH_LE_GATT_DESCRIPTOR_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bthledef/ne-bthledef-bth_le_gatt_descriptor_type">Microsoft</a></div>
+<div class="d" id="BTH_LE_GATT_DESCRIPTOR_VALUE"><code>class BTH_LE_GATT_DESCRIPTOR_VALUE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthledef/ns-bthledef-bth_le_gatt_descriptor_value">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var DescriptorType: Int</code></li><li><code>val DescriptorUuid: BTH_LE_UUID</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var DataSize: UInt</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="BTH_LE_GATT_EVENT_TYPE"><code>typealias BTH_LE_GATT_EVENT_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bthledef/ne-bthledef-bth_le_gatt_event_type">Microsoft</a></div>
+<div class="d" id="BTH_LE_GATT_SERVICE"><code>class BTH_LE_GATT_SERVICE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthledef/ns-bthledef-bth_le_gatt_service">Microsoft</a><ul><li><code>val ServiceUuid: BTH_LE_UUID</code></li><li><code>var AttributeHandle: UShort</code></li></ul></div>
+<div class="d" id="BTH_LE_UUID"><code>class BTH_LE_UUID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthledef/ns-bthledef-bth_le_uuid">Microsoft</a><ul><li><code>class _Value_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var IsShortUuid: UByte</code></li><li><code>val Value: _Value_e__Union</code></li></ul></div>
+<div class="d" id="BTH_PING_REQ"><code>class BTH_PING_REQ(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var btAddr: ULong</code></li><li><code>var dataLen: UByte</code></li><li><code>val data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="BTH_PING_RSP"><code>class BTH_PING_RSP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dataLen: UByte</code></li><li><code>val data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="BTH_QUERY_DEVICE"><code>class BTH_QUERY_DEVICE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/ws2bth/ns-ws2bth-bth_query_device">Microsoft</a><ul><li><code>var LAP: UInt</code></li><li><code>var length: UByte</code></li></ul></div>
+<div class="d" id="BTH_QUERY_SERVICE"><code>class BTH_QUERY_SERVICE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/ws2bth/ns-ws2bth-bth_query_service">Microsoft</a><ul><li><code>var type: UInt</code></li><li><code>var serviceHandle: UInt</code></li><li><code>val uuids: CPointer&lt;SdpQueryUuid&gt;</code></li><li><code>var numRange: UInt</code></li><li><code>val pRange: CPointer&lt;SdpAttributeRange&gt;</code></li></ul></div>
+<div class="d" id="BTH_RADIO_IN_RANGE"><code>class BTH_RADIO_IN_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthdef/ns-bthdef-bth_radio_in_range">Microsoft</a><ul><li><code>val deviceInfo: BTH_DEVICE_INFO</code></li><li><code>var previousDeviceFlags: UInt</code></li></ul></div>
+<div class="d" id="BTH_SET_SERVICE"><code>class BTH_SET_SERVICE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/ws2bth/ns-ws2bth-bth_set_service">Microsoft</a><ul><li><code>var pSdpVersion: COpaquePointer?</code></li><li><code>var pRecordHandle: COpaquePointer?</code></li><li><code>var fCodService: UInt</code></li><li><code>val Reserved: CPointer&lt;UIntVar&gt;</code></li><li><code>var ulRecordLength: UInt</code></li><li><code>val pRecord: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="HANDLE_SDP_TYPE"><code>typealias HANDLE_SDP_TYPE = ULong</code></div>
+<div class="d" id="HBLUETOOTH_DEVICE_FIND"><code>typealias HBLUETOOTH_DEVICE_FIND = COpaquePointer?</code></div>
+<div class="d" id="HBLUETOOTH_RADIO_FIND"><code>typealias HBLUETOOTH_RADIO_FIND = COpaquePointer?</code></div>
+<div class="d" id="IO_CAPABILITY"><code>typealias IO_CAPABILITY = Int</code></div>
+<div class="d" id="NodeContainerType"><code>typealias NodeContainerType = Int</code></div>
+<div class="d" id="RFCOMM_COMMAND"><code>class RFCOMM_COMMAND(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Data_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var CmdType: UInt</code></li><li><code>val Data: _Data_e__Union</code></li></ul></div>
+<div class="d" id="RFCOMM_MSC_DATA"><code>class RFCOMM_MSC_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Signals: UByte</code></li><li><code>var Break: UByte</code></li></ul></div>
+<div class="d" id="RFCOMM_RLS_DATA"><code>class RFCOMM_RLS_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var LineStatus: UByte</code></li></ul></div>
+<div class="d" id="RFCOMM_RPN_DATA"><code>class RFCOMM_RPN_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Baud: UByte</code></li><li><code>var Data: UByte</code></li><li><code>var FlowControl: UByte</code></li><li><code>var XonChar: UByte</code></li><li><code>var XoffChar: UByte</code></li><li><code>var ParameterMask1: UByte</code></li><li><code>var ParameterMask2: UByte</code></li></ul></div>
+<div class="d" id="SDP_ELEMENT_DATA"><code>class SDP_ELEMENT_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-sdp_element_data">Microsoft</a><ul><li><code>class _data_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var type: Int</code></li><li><code>var specificType: Int</code></li><li><code>val data: _data_e__Union</code></li></ul></div>
+<div class="d" id="SDP_LARGE_INTEGER_16"><code>class SDP_LARGE_INTEGER_16(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var LowPart: ULong</code></li><li><code>var HighPart: Long</code></li></ul></div>
+<div class="d" id="SDP_SPECIFICTYPE"><code>typealias SDP_SPECIFICTYPE = Int</code></div>
+<div class="d" id="SDP_STRING_TYPE_DATA"><code>class SDP_STRING_TYPE_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/ns-bluetoothapis-sdp_string_type_data">Microsoft</a><ul><li><code>var encoding: UShort</code></li><li><code>var mibeNum: UShort</code></li><li><code>var attributeId: UShort</code></li></ul></div>
+<div class="d" id="SDP_TYPE"><code>typealias SDP_TYPE = Int</code></div>
+<div class="d" id="SDP_ULARGE_INTEGER_16"><code>class SDP_ULARGE_INTEGER_16(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var LowPart: ULong</code></li><li><code>var HighPart: ULong</code></li></ul></div>
+<div class="d" id="SOCKADDR_BTH"><code>class SOCKADDR_BTH(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/ws2bth/ns-ws2bth-sockaddr_bth">Microsoft</a><ul><li><code>var addressFamily: UShort</code></li><li><code>var btAddr: ULong</code></li><li><code>val serviceClassId: GUID</code></li><li><code>var port: UInt</code></li></ul></div>
+<div class="d" id="SdpAttributeRange"><code>class SdpAttributeRange(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthsdpdef/ns-bthsdpdef-sdpattributerange">Microsoft</a><ul><li><code>var minAttribute: UShort</code></li><li><code>var maxAttribute: UShort</code></li></ul></div>
+<div class="d" id="SdpQueryUuid"><code>class SdpQueryUuid(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthsdpdef/ns-bthsdpdef-sdpqueryuuid">Microsoft</a><ul><li><code>val u: SdpQueryUuidUnion</code></li><li><code>var uuidType: UShort</code></li></ul></div>
+<div class="d" id="SdpQueryUuidUnion"><code>class SdpQueryUuidUnion(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/bthsdpdef/ns-bthsdpdef-sdpqueryuuidunion">Microsoft</a><ul><li><code>val uuid128: GUID</code></li><li><code>var uuid32: UInt</code></li><li><code>var uuid16: UShort</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="BluetoothFindFirstRadio"><code>fun BluetoothFindFirstRadio(pbtfrp: CPointer&lt;*&gt;?, phRadio: CPointer&lt;*&gt;?): COpaquePointer?<br>fun BluetoothFindFirstRadio(pbtfrp: CValuesRef&lt;*&gt;?, phRadio: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindfirstradio">Microsoft</a></div>
+<div class="d" id="BluetoothFindNextRadio"><code>fun BluetoothFindNextRadio(hFind: CPointer&lt;*&gt;?, phRadio: CPointer&lt;*&gt;?): Int<br>fun BluetoothFindNextRadio(hFind: CValuesRef&lt;*&gt;?, phRadio: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindnextradio">Microsoft</a></div>
+<div class="d" id="BluetoothFindRadioClose"><code>fun BluetoothFindRadioClose(hFind: CPointer&lt;*&gt;?): Int<br>fun BluetoothFindRadioClose(hFind: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindradioclose">Microsoft</a></div>
+<div class="d" id="BluetoothGetRadioInfo"><code>fun BluetoothGetRadioInfo(hRadio: CPointer&lt;*&gt;?, pRadioInfo: CPointer&lt;*&gt;?): UInt<br>fun BluetoothGetRadioInfo(hRadio: CValuesRef&lt;*&gt;?, pRadioInfo: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothgetradioinfo">Microsoft</a></div>
+<div class="d" id="BluetoothFindFirstDevice"><code>fun BluetoothFindFirstDevice(pbtsp: CPointer&lt;*&gt;?, pbtdi: CPointer&lt;*&gt;?): COpaquePointer?<br>fun BluetoothFindFirstDevice(pbtsp: CValuesRef&lt;*&gt;?, pbtdi: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindfirstdevice">Microsoft</a></div>
+<div class="d" id="BluetoothFindNextDevice"><code>fun BluetoothFindNextDevice(hFind: CPointer&lt;*&gt;?, pbtdi: CPointer&lt;*&gt;?): Int<br>fun BluetoothFindNextDevice(hFind: CValuesRef&lt;*&gt;?, pbtdi: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfindnextdevice">Microsoft</a></div>
+<div class="d" id="BluetoothFindDeviceClose"><code>fun BluetoothFindDeviceClose(hFind: CPointer&lt;*&gt;?): Int<br>fun BluetoothFindDeviceClose(hFind: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothfinddeviceclose">Microsoft</a></div>
+<div class="d" id="BluetoothGetDeviceInfo"><code>fun BluetoothGetDeviceInfo(hRadio: CPointer&lt;*&gt;?, pbtdi: CPointer&lt;*&gt;?): UInt<br>fun BluetoothGetDeviceInfo(hRadio: CValuesRef&lt;*&gt;?, pbtdi: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothgetdeviceinfo">Microsoft</a></div>
+<div class="d" id="BluetoothUpdateDeviceRecord"><code>fun BluetoothUpdateDeviceRecord(pbtdi: CPointer&lt;*&gt;?): UInt<br>fun BluetoothUpdateDeviceRecord(pbtdi: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothupdatedevicerecord">Microsoft</a></div>
+<div class="d" id="BluetoothRemoveDevice"><code>fun BluetoothRemoveDevice(pAddress: CPointer&lt;*&gt;?): UInt<br>fun BluetoothRemoveDevice(pAddress: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothremovedevice">Microsoft</a></div>
+<div class="d" id="BluetoothSelectDevices"><code>fun BluetoothSelectDevices(pbtsdp: CPointer&lt;*&gt;?): Int<br>fun BluetoothSelectDevices(pbtsdp: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothselectdevices">Microsoft</a></div>
+<div class="d" id="BluetoothSelectDevicesFree"><code>fun BluetoothSelectDevicesFree(pbtsdp: CPointer&lt;*&gt;?): Int<br>fun BluetoothSelectDevicesFree(pbtsdp: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothselectdevicesfree">Microsoft</a></div>
+<div class="d" id="BluetoothDisplayDeviceProperties"><code>fun BluetoothDisplayDeviceProperties(hwndParent: CPointer&lt;*&gt;?, pbtdi: CPointer&lt;*&gt;?): Int<br>fun BluetoothDisplayDeviceProperties(hwndParent: CValuesRef&lt;*&gt;?, pbtdi: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothdisplaydeviceproperties">Microsoft</a></div>
+<div class="d" id="BluetoothAuthenticateDevice"><code>fun BluetoothAuthenticateDevice(hwndParent: CPointer&lt;*&gt;?, hRadio: CPointer&lt;*&gt;?, pbtbi: CPointer&lt;*&gt;?, pszPasskey: CPointer&lt;*&gt;?, ulPasskeyLength: UInt): UInt<br>fun BluetoothAuthenticateDevice(hwndParent: CValuesRef&lt;*&gt;?, hRadio: CValuesRef&lt;*&gt;?, pbtbi: CValuesRef&lt;*&gt;?, pszPasskey: CValuesRef&lt;*&gt;?, ulPasskeyLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothauthenticatedevice">Microsoft</a></div>
+<div class="d" id="BluetoothAuthenticateDeviceEx"><code>fun BluetoothAuthenticateDeviceEx(hwndParentIn: CPointer&lt;*&gt;?, hRadioIn: CPointer&lt;*&gt;?, pbtdiInout: CPointer&lt;*&gt;?, pbtOobData: CPointer&lt;*&gt;?, authenticationRequirement: Int): UInt<br>fun BluetoothAuthenticateDeviceEx(hwndParentIn: CValuesRef&lt;*&gt;?, hRadioIn: CValuesRef&lt;*&gt;?, pbtdiInout: CValuesRef&lt;*&gt;?, pbtOobData: CValuesRef&lt;*&gt;?, authenticationRequirement: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothauthenticatedeviceex">Microsoft</a></div>
+<div class="d" id="BluetoothAuthenticateMultipleDevices"><code>fun BluetoothAuthenticateMultipleDevices(hwndParent: CPointer&lt;*&gt;?, hRadio: CPointer&lt;*&gt;?, cDevices: UInt, rgbtdi: CPointer&lt;*&gt;?): UInt<br>fun BluetoothAuthenticateMultipleDevices(hwndParent: CValuesRef&lt;*&gt;?, hRadio: CValuesRef&lt;*&gt;?, cDevices: UInt, rgbtdi: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothauthenticatemultipledevices">Microsoft</a></div>
+<div class="d" id="BluetoothSetServiceState"><code>fun BluetoothSetServiceState(hRadio: CPointer&lt;*&gt;?, pbtdi: CPointer&lt;*&gt;?, pGuidService: CPointer&lt;*&gt;?, dwServiceFlags: UInt): UInt<br>fun BluetoothSetServiceState(hRadio: CValuesRef&lt;*&gt;?, pbtdi: CValuesRef&lt;*&gt;?, pGuidService: CValuesRef&lt;*&gt;?, dwServiceFlags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsetservicestate">Microsoft</a></div>
+<div class="d" id="BluetoothEnumerateInstalledServices"><code>fun BluetoothEnumerateInstalledServices(hRadio: CPointer&lt;*&gt;?, pbtdi: CPointer&lt;*&gt;?, pcServiceInout: CPointer&lt;*&gt;?, pGuidServices: CPointer&lt;*&gt;?): UInt<br>fun BluetoothEnumerateInstalledServices(hRadio: CValuesRef&lt;*&gt;?, pbtdi: CValuesRef&lt;*&gt;?, pcServiceInout: CValuesRef&lt;*&gt;?, pGuidServices: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothenumerateinstalledservices">Microsoft</a></div>
+<div class="d" id="BluetoothEnableDiscovery"><code>fun BluetoothEnableDiscovery(hRadio: CPointer&lt;*&gt;?, fEnabled: Int): Int<br>fun BluetoothEnableDiscovery(hRadio: CValuesRef&lt;*&gt;?, fEnabled: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothenablediscovery">Microsoft</a></div>
+<div class="d" id="BluetoothIsDiscoverable"><code>fun BluetoothIsDiscoverable(hRadio: CPointer&lt;*&gt;?): Int<br>fun BluetoothIsDiscoverable(hRadio: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothisdiscoverable">Microsoft</a></div>
+<div class="d" id="BluetoothEnableIncomingConnections"><code>fun BluetoothEnableIncomingConnections(hRadio: CPointer&lt;*&gt;?, fEnabled: Int): Int<br>fun BluetoothEnableIncomingConnections(hRadio: CValuesRef&lt;*&gt;?, fEnabled: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothenableincomingconnections">Microsoft</a></div>
+<div class="d" id="BluetoothIsConnectable"><code>fun BluetoothIsConnectable(hRadio: CPointer&lt;*&gt;?): Int<br>fun BluetoothIsConnectable(hRadio: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothisconnectable">Microsoft</a></div>
+<div class="d" id="BluetoothRegisterForAuthentication"><code>fun BluetoothRegisterForAuthentication(pbtdi: CPointer&lt;*&gt;?, phRegHandle: CPointer&lt;*&gt;?, pfnCallback: CPointer&lt;*&gt;?, pvParam: CPointer&lt;*&gt;?): UInt<br>fun BluetoothRegisterForAuthentication(pbtdi: CValuesRef&lt;*&gt;?, phRegHandle: CValuesRef&lt;*&gt;?, pfnCallback: CValuesRef&lt;*&gt;?, pvParam: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothregisterforauthentication">Microsoft</a></div>
+<div class="d" id="BluetoothRegisterForAuthenticationEx"><code>fun BluetoothRegisterForAuthenticationEx(pbtdiIn: CPointer&lt;*&gt;?, phRegHandleOut: CPointer&lt;*&gt;?, pfnCallbackIn: CPointer&lt;*&gt;?, pvParam: CPointer&lt;*&gt;?): UInt<br>fun BluetoothRegisterForAuthenticationEx(pbtdiIn: CValuesRef&lt;*&gt;?, phRegHandleOut: CValuesRef&lt;*&gt;?, pfnCallbackIn: CValuesRef&lt;*&gt;?, pvParam: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothregisterforauthenticationex">Microsoft</a></div>
+<div class="d" id="BluetoothUnregisterAuthentication"><code>fun BluetoothUnregisterAuthentication(hRegHandle: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothunregisterauthentication">Microsoft</a></div>
+<div class="d" id="BluetoothSendAuthenticationResponse"><code>fun BluetoothSendAuthenticationResponse(hRadio: CPointer&lt;*&gt;?, pbtdi: CPointer&lt;*&gt;?, pszPasskey: CPointer&lt;*&gt;?): UInt<br>fun BluetoothSendAuthenticationResponse(hRadio: CValuesRef&lt;*&gt;?, pbtdi: CValuesRef&lt;*&gt;?, pszPasskey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsendauthenticationresponse">Microsoft</a></div>
+<div class="d" id="BluetoothSendAuthenticationResponseEx"><code>fun BluetoothSendAuthenticationResponseEx(hRadioIn: CPointer&lt;*&gt;?, pauthResponse: CPointer&lt;*&gt;?): UInt<br>fun BluetoothSendAuthenticationResponseEx(hRadioIn: CValuesRef&lt;*&gt;?, pauthResponse: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsendauthenticationresponseex">Microsoft</a></div>
+<div class="d" id="BluetoothSdpGetElementData"><code>fun BluetoothSdpGetElementData(pSdpStream: CPointer&lt;*&gt;?, cbSdpStreamLength: UInt, pData: CPointer&lt;*&gt;?): UInt<br>fun BluetoothSdpGetElementData(pSdpStream: CValuesRef&lt;*&gt;?, cbSdpStreamLength: UInt, pData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsdpgetelementdata">Microsoft</a></div>
+<div class="d" id="BluetoothSdpGetContainerElementData"><code>fun BluetoothSdpGetContainerElementData(pContainerStream: CPointer&lt;*&gt;?, cbContainerLength: UInt, pElement: CPointer&lt;*&gt;?, pData: CPointer&lt;*&gt;?): UInt<br>fun BluetoothSdpGetContainerElementData(pContainerStream: CValuesRef&lt;*&gt;?, cbContainerLength: UInt, pElement: CValuesRef&lt;*&gt;?, pData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsdpgetcontainerelementdata">Microsoft</a></div>
+<div class="d" id="BluetoothSdpGetAttributeValue"><code>fun BluetoothSdpGetAttributeValue(pRecordStream: CPointer&lt;*&gt;?, cbRecordLength: UInt, usAttributeId: UShort, pAttributeData: CPointer&lt;*&gt;?): UInt<br>fun BluetoothSdpGetAttributeValue(pRecordStream: CValuesRef&lt;*&gt;?, cbRecordLength: UInt, usAttributeId: UShort, pAttributeData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsdpgetattributevalue">Microsoft</a></div>
+<div class="d" id="BluetoothSdpGetString"><code>fun BluetoothSdpGetString(pRecordStream: CPointer&lt;*&gt;?, cbRecordLength: UInt, pStringData: CPointer&lt;*&gt;?, usStringOffset: UShort, pszString: CPointer&lt;*&gt;?, pcchStringLength: CPointer&lt;*&gt;?): UInt<br>fun BluetoothSdpGetString(pRecordStream: CValuesRef&lt;*&gt;?, cbRecordLength: UInt, pStringData: CValuesRef&lt;*&gt;?, usStringOffset: UShort, pszString: CValuesRef&lt;*&gt;?, pcchStringLength: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsdpgetstring">Microsoft</a></div>
+<div class="d" id="BluetoothSdpEnumAttributes"><code>fun BluetoothSdpEnumAttributes(pSDPStream: CPointer&lt;*&gt;?, cbStreamSize: UInt, pfnCallback: CPointer&lt;*&gt;?, pvParam: CPointer&lt;*&gt;?): Int<br>fun BluetoothSdpEnumAttributes(pSDPStream: CValuesRef&lt;*&gt;?, cbStreamSize: UInt, pfnCallback: CValuesRef&lt;*&gt;?, pvParam: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsdpenumattributes">Microsoft</a></div>
+<div class="d" id="BluetoothSetLocalServiceInfo"><code>fun BluetoothSetLocalServiceInfo(hRadioIn: CPointer&lt;*&gt;?, pClassGuid: CPointer&lt;*&gt;?, ulInstance: UInt, pServiceInfoIn: CPointer&lt;*&gt;?): UInt<br>fun BluetoothSetLocalServiceInfo(hRadioIn: CValuesRef&lt;*&gt;?, pClassGuid: CValuesRef&lt;*&gt;?, ulInstance: UInt, pServiceInfoIn: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothsetlocalserviceinfo">Microsoft</a></div>
+<div class="d" id="BluetoothIsVersionAvailable"><code>fun BluetoothIsVersionAvailable(MajorVersion: UByte, MinorVersion: UByte): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothapis/nf-bluetoothapis-bluetoothisversionavailable">Microsoft</a></div>
+<div class="d" id="BluetoothGATTGetServices"><code>fun BluetoothGATTGetServices(hDevice: CPointer&lt;*&gt;?, ServicesBufferCount: UShort, ServicesBuffer: CPointer&lt;*&gt;?, ServicesBufferActual: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun BluetoothGATTGetServices(hDevice: CValuesRef&lt;*&gt;?, ServicesBufferCount: UShort, ServicesBuffer: CValuesRef&lt;*&gt;?, ServicesBufferActual: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattgetservices">Microsoft</a></div>
+<div class="d" id="BluetoothGATTGetIncludedServices"><code>fun BluetoothGATTGetIncludedServices(hDevice: CPointer&lt;*&gt;?, ParentService: CPointer&lt;*&gt;?, IncludedServicesBufferCount: UShort, IncludedServicesBuffer: CPointer&lt;*&gt;?, IncludedServicesBufferActual: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun BluetoothGATTGetIncludedServices(hDevice: CValuesRef&lt;*&gt;?, ParentService: CValuesRef&lt;*&gt;?, IncludedServicesBufferCount: UShort, IncludedServicesBuffer: CValuesRef&lt;*&gt;?, IncludedServicesBufferActual: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattgetincludedservices">Microsoft</a></div>
+<div class="d" id="BluetoothGATTGetCharacteristics"><code>fun BluetoothGATTGetCharacteristics(hDevice: CPointer&lt;*&gt;?, Service: CPointer&lt;*&gt;?, CharacteristicsBufferCount: UShort, CharacteristicsBuffer: CPointer&lt;*&gt;?, CharacteristicsBufferActual: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun BluetoothGATTGetCharacteristics(hDevice: CValuesRef&lt;*&gt;?, Service: CValuesRef&lt;*&gt;?, CharacteristicsBufferCount: UShort, CharacteristicsBuffer: CValuesRef&lt;*&gt;?, CharacteristicsBufferActual: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattgetcharacteristics">Microsoft</a></div>
+<div class="d" id="BluetoothGATTGetDescriptors"><code>fun BluetoothGATTGetDescriptors(hDevice: CPointer&lt;*&gt;?, Characteristic: CPointer&lt;*&gt;?, DescriptorsBufferCount: UShort, DescriptorsBuffer: CPointer&lt;*&gt;?, DescriptorsBufferActual: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun BluetoothGATTGetDescriptors(hDevice: CValuesRef&lt;*&gt;?, Characteristic: CValuesRef&lt;*&gt;?, DescriptorsBufferCount: UShort, DescriptorsBuffer: CValuesRef&lt;*&gt;?, DescriptorsBufferActual: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattgetdescriptors">Microsoft</a></div>
+<div class="d" id="BluetoothGATTGetCharacteristicValue"><code>fun BluetoothGATTGetCharacteristicValue(hDevice: CPointer&lt;*&gt;?, Characteristic: CPointer&lt;*&gt;?, CharacteristicValueDataSize: UInt, CharacteristicValue: CPointer&lt;*&gt;?, CharacteristicValueSizeRequired: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun BluetoothGATTGetCharacteristicValue(hDevice: CValuesRef&lt;*&gt;?, Characteristic: CValuesRef&lt;*&gt;?, CharacteristicValueDataSize: UInt, CharacteristicValue: CValuesRef&lt;*&gt;?, CharacteristicValueSizeRequired: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattgetcharacteristicvalue">Microsoft</a></div>
+<div class="d" id="BluetoothGATTGetDescriptorValue"><code>fun BluetoothGATTGetDescriptorValue(hDevice: CPointer&lt;*&gt;?, Descriptor: CPointer&lt;*&gt;?, DescriptorValueDataSize: UInt, DescriptorValue: CPointer&lt;*&gt;?, DescriptorValueSizeRequired: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun BluetoothGATTGetDescriptorValue(hDevice: CValuesRef&lt;*&gt;?, Descriptor: CValuesRef&lt;*&gt;?, DescriptorValueDataSize: UInt, DescriptorValue: CValuesRef&lt;*&gt;?, DescriptorValueSizeRequired: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattgetdescriptorvalue">Microsoft</a></div>
+<div class="d" id="BluetoothGATTBeginReliableWrite"><code>fun BluetoothGATTBeginReliableWrite(hDevice: CPointer&lt;*&gt;?, ReliableWriteContext: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun BluetoothGATTBeginReliableWrite(hDevice: CValuesRef&lt;*&gt;?, ReliableWriteContext: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattbeginreliablewrite">Microsoft</a></div>
+<div class="d" id="BluetoothGATTSetCharacteristicValue"><code>fun BluetoothGATTSetCharacteristicValue(hDevice: CPointer&lt;*&gt;?, Characteristic: CPointer&lt;*&gt;?, CharacteristicValue: CPointer&lt;*&gt;?, ReliableWriteContext: ULong, Flags: UInt): Int<br>fun BluetoothGATTSetCharacteristicValue(hDevice: CValuesRef&lt;*&gt;?, Characteristic: CValuesRef&lt;*&gt;?, CharacteristicValue: CValuesRef&lt;*&gt;?, ReliableWriteContext: ULong, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattsetcharacteristicvalue">Microsoft</a></div>
+<div class="d" id="BluetoothGATTEndReliableWrite"><code>fun BluetoothGATTEndReliableWrite(hDevice: CPointer&lt;*&gt;?, ReliableWriteContext: ULong, Flags: UInt): Int<br>fun BluetoothGATTEndReliableWrite(hDevice: CValuesRef&lt;*&gt;?, ReliableWriteContext: ULong, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattendreliablewrite">Microsoft</a></div>
+<div class="d" id="BluetoothGATTAbortReliableWrite"><code>fun BluetoothGATTAbortReliableWrite(hDevice: CPointer&lt;*&gt;?, ReliableWriteContext: ULong, Flags: UInt): Int<br>fun BluetoothGATTAbortReliableWrite(hDevice: CValuesRef&lt;*&gt;?, ReliableWriteContext: ULong, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattabortreliablewrite">Microsoft</a></div>
+<div class="d" id="BluetoothGATTSetDescriptorValue"><code>fun BluetoothGATTSetDescriptorValue(hDevice: CPointer&lt;*&gt;?, Descriptor: CPointer&lt;*&gt;?, DescriptorValue: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun BluetoothGATTSetDescriptorValue(hDevice: CValuesRef&lt;*&gt;?, Descriptor: CValuesRef&lt;*&gt;?, DescriptorValue: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattsetdescriptorvalue">Microsoft</a></div>
+<div class="d" id="BluetoothGATTRegisterEvent"><code>fun BluetoothGATTRegisterEvent(hService: CPointer&lt;*&gt;?, EventType: Int, EventParameterIn: CPointer&lt;*&gt;?, Callback: CPointer&lt;*&gt;?, CallbackContext: CPointer&lt;*&gt;?, pEventHandle: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun BluetoothGATTRegisterEvent(hService: CValuesRef&lt;*&gt;?, EventType: Int, EventParameterIn: CValuesRef&lt;*&gt;?, Callback: CValuesRef&lt;*&gt;?, CallbackContext: CValuesRef&lt;*&gt;?, pEventHandle: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattregisterevent">Microsoft</a></div>
+<div class="d" id="BluetoothGATTUnregisterEvent"><code>fun BluetoothGATTUnregisterEvent(EventHandle: Long, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/bluetoothleapis/nf-bluetoothleapis-bluetoothgattunregisterevent">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="MITMProtectionNotRequired"><code>const val MITMProtectionNotRequired: Int = 0</code></div>
+<div class="d" id="MITMProtectionRequired"><code>const val MITMProtectionRequired: Int = 1</code></div>
+<div class="d" id="MITMProtectionNotRequiredBonding"><code>const val MITMProtectionNotRequiredBonding: Int = 2</code></div>
+<div class="d" id="MITMProtectionRequiredBonding"><code>const val MITMProtectionRequiredBonding: Int = 3</code></div>
+<div class="d" id="MITMProtectionNotRequiredGeneralBonding"><code>const val MITMProtectionNotRequiredGeneralBonding: Int = 4</code></div>
+<div class="d" id="MITMProtectionRequiredGeneralBonding"><code>const val MITMProtectionRequiredGeneralBonding: Int = 5</code></div>
+<div class="d" id="MITMProtectionNotDefined"><code>const val MITMProtectionNotDefined: Int = 255</code></div>
+<div class="d" id="BTH_MAJORVERSION"><code>const val BTH_MAJORVERSION: UInt = 0x2u</code></div>
+<div class="d" id="BTH_MINORVERSION"><code>const val BTH_MINORVERSION: UInt = 0x1u</code></div>
+<div class="d" id="GUID_BTHPORT_DEVICE_INTERFACE"><code>val GUID_BTHPORT_DEVICE_INTERFACE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_BTH_RFCOMM_SERVICE_DEVICE_INTERFACE"><code>val GUID_BTH_RFCOMM_SERVICE_DEVICE_INTERFACE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_BLUETOOTH_RADIO_IN_RANGE"><code>val GUID_BLUETOOTH_RADIO_IN_RANGE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_BLUETOOTH_RADIO_OUT_OF_RANGE"><code>val GUID_BLUETOOTH_RADIO_OUT_OF_RANGE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_BLUETOOTH_L2CAP_EVENT"><code>val GUID_BLUETOOTH_L2CAP_EVENT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_BLUETOOTH_HCI_EVENT"><code>val GUID_BLUETOOTH_HCI_EVENT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_BLUETOOTH_AUTHENTICATION_REQUEST"><code>val GUID_BLUETOOTH_AUTHENTICATION_REQUEST: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_BLUETOOTH_KEYPRESS_EVENT"><code>val GUID_BLUETOOTH_KEYPRESS_EVENT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_BLUETOOTH_HCI_VENDOR_EVENT"><code>val GUID_BLUETOOTH_HCI_VENDOR_EVENT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="Bluetooth_Base_UUID"><code>val Bluetooth_Base_UUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SDP_PROTOCOL_UUID16"><code>const val SDP_PROTOCOL_UUID16: UInt = 0x1u</code></div>
+<div class="d" id="UDP_PROTOCOL_UUID16"><code>const val UDP_PROTOCOL_UUID16: UInt = 0x2u</code></div>
+<div class="d" id="RFCOMM_PROTOCOL_UUID16"><code>const val RFCOMM_PROTOCOL_UUID16: UInt = 0x3u</code></div>
+<div class="d" id="TCP_PROTOCOL_UUID16"><code>const val TCP_PROTOCOL_UUID16: UInt = 0x4u</code></div>
+<div class="d" id="TCSBIN_PROTOCOL_UUID16"><code>const val TCSBIN_PROTOCOL_UUID16: UInt = 0x5u</code></div>
+<div class="d" id="TCSAT_PROTOCOL_UUID16"><code>const val TCSAT_PROTOCOL_UUID16: UInt = 0x6u</code></div>
+<div class="d" id="ATT_PROTOCOL_UUID16"><code>const val ATT_PROTOCOL_UUID16: UInt = 0x7u</code></div>
+<div class="d" id="OBEX_PROTOCOL_UUID16"><code>const val OBEX_PROTOCOL_UUID16: UInt = 0x8u</code></div>
+<div class="d" id="IP_PROTOCOL_UUID16"><code>const val IP_PROTOCOL_UUID16: UInt = 0x9u</code></div>
+<div class="d" id="FTP_PROTOCOL_UUID16"><code>const val FTP_PROTOCOL_UUID16: UInt = 0xau</code></div>
+<div class="d" id="HTTP_PROTOCOL_UUID16"><code>const val HTTP_PROTOCOL_UUID16: UInt = 0xcu</code></div>
+<div class="d" id="WSP_PROTOCOL_UUID16"><code>const val WSP_PROTOCOL_UUID16: UInt = 0xeu</code></div>
+<div class="d" id="BNEP_PROTOCOL_UUID16"><code>const val BNEP_PROTOCOL_UUID16: UInt = 0xfu</code></div>
+<div class="d" id="UPNP_PROTOCOL_UUID16"><code>const val UPNP_PROTOCOL_UUID16: UInt = 0x10u</code></div>
+<div class="d" id="HID_PROTOCOL_UUID16"><code>const val HID_PROTOCOL_UUID16: UInt = 0x11u</code></div>
+<div class="d" id="HCCC_PROTOCOL_UUID16"><code>const val HCCC_PROTOCOL_UUID16: UInt = 0x12u</code></div>
+<div class="d" id="HCDC_PROTOCOL_UUID16"><code>const val HCDC_PROTOCOL_UUID16: UInt = 0x14u</code></div>
+<div class="d" id="HCN_PROTOCOL_UUID16"><code>const val HCN_PROTOCOL_UUID16: UInt = 0x16u</code></div>
+<div class="d" id="AVCTP_PROTOCOL_UUID16"><code>const val AVCTP_PROTOCOL_UUID16: UInt = 0x17u</code></div>
+<div class="d" id="AVDTP_PROTOCOL_UUID16"><code>const val AVDTP_PROTOCOL_UUID16: UInt = 0x19u</code></div>
+<div class="d" id="CMPT_PROTOCOL_UUID16"><code>const val CMPT_PROTOCOL_UUID16: UInt = 0x1bu</code></div>
+<div class="d" id="UDI_C_PLANE_PROTOCOL_UUID16"><code>const val UDI_C_PLANE_PROTOCOL_UUID16: UInt = 0x1du</code></div>
+<div class="d" id="L2CAP_PROTOCOL_UUID16"><code>const val L2CAP_PROTOCOL_UUID16: UInt = 0x100u</code></div>
+<div class="d" id="ServiceDiscoveryServerServiceClassID_UUID16"><code>const val ServiceDiscoveryServerServiceClassID_UUID16: UInt = 0x1000u</code></div>
+<div class="d" id="BrowseGroupDescriptorServiceClassID_UUID16"><code>const val BrowseGroupDescriptorServiceClassID_UUID16: UInt = 0x1001u</code></div>
+<div class="d" id="PublicBrowseGroupServiceClassID_UUID16"><code>const val PublicBrowseGroupServiceClassID_UUID16: UInt = 0x1002u</code></div>
+<div class="d" id="SerialPortServiceClassID_UUID16"><code>const val SerialPortServiceClassID_UUID16: UInt = 0x1101u</code></div>
+<div class="d" id="LANAccessUsingPPPServiceClassID_UUID16"><code>const val LANAccessUsingPPPServiceClassID_UUID16: UInt = 0x1102u</code></div>
+<div class="d" id="DialupNetworkingServiceClassID_UUID16"><code>const val DialupNetworkingServiceClassID_UUID16: UInt = 0x1103u</code></div>
+<div class="d" id="IrMCSyncServiceClassID_UUID16"><code>const val IrMCSyncServiceClassID_UUID16: UInt = 0x1104u</code></div>
+<div class="d" id="OBEXObjectPushServiceClassID_UUID16"><code>const val OBEXObjectPushServiceClassID_UUID16: UInt = 0x1105u</code></div>
+<div class="d" id="OBEXFileTransferServiceClassID_UUID16"><code>const val OBEXFileTransferServiceClassID_UUID16: UInt = 0x1106u</code></div>
+<div class="d" id="IrMcSyncCommandServiceClassID_UUID16"><code>const val IrMcSyncCommandServiceClassID_UUID16: UInt = 0x1107u</code></div>
+<div class="d" id="HeadsetServiceClassID_UUID16"><code>const val HeadsetServiceClassID_UUID16: UInt = 0x1108u</code></div>
+<div class="d" id="CordlessTelephonyServiceClassID_UUID16"><code>const val CordlessTelephonyServiceClassID_UUID16: UInt = 0x1109u</code></div>
+<div class="d" id="AudioSourceServiceClassID_UUID16"><code>const val AudioSourceServiceClassID_UUID16: UInt = 0x110au</code></div>
+<div class="d" id="AudioSinkServiceClassID_UUID16"><code>const val AudioSinkServiceClassID_UUID16: UInt = 0x110bu</code></div>
+<div class="d" id="AVRemoteControlTargetServiceClassID_UUID16"><code>const val AVRemoteControlTargetServiceClassID_UUID16: UInt = 0x110cu</code></div>
+<div class="d" id="AVRemoteControlServiceClassID_UUID16"><code>const val AVRemoteControlServiceClassID_UUID16: UInt = 0x110eu</code></div>
+<div class="d" id="AVRemoteControlControllerServiceClass_UUID16"><code>const val AVRemoteControlControllerServiceClass_UUID16: UInt = 0x110fu</code></div>
+<div class="d" id="IntercomServiceClassID_UUID16"><code>const val IntercomServiceClassID_UUID16: UInt = 0x1110u</code></div>
+<div class="d" id="FaxServiceClassID_UUID16"><code>const val FaxServiceClassID_UUID16: UInt = 0x1111u</code></div>
+<div class="d" id="HeadsetAudioGatewayServiceClassID_UUID16"><code>const val HeadsetAudioGatewayServiceClassID_UUID16: UInt = 0x1112u</code></div>
+<div class="d" id="WAPServiceClassID_UUID16"><code>const val WAPServiceClassID_UUID16: UInt = 0x1113u</code></div>
+<div class="d" id="WAPClientServiceClassID_UUID16"><code>const val WAPClientServiceClassID_UUID16: UInt = 0x1114u</code></div>
+<div class="d" id="PANUServiceClassID_UUID16"><code>const val PANUServiceClassID_UUID16: UInt = 0x1115u</code></div>
+<div class="d" id="NAPServiceClassID_UUID16"><code>const val NAPServiceClassID_UUID16: UInt = 0x1116u</code></div>
+<div class="d" id="GNServiceClassID_UUID16"><code>const val GNServiceClassID_UUID16: UInt = 0x1117u</code></div>
+<div class="d" id="DirectPrintingServiceClassID_UUID16"><code>const val DirectPrintingServiceClassID_UUID16: UInt = 0x1118u</code></div>
+<div class="d" id="ReferencePrintingServiceClassID_UUID16"><code>const val ReferencePrintingServiceClassID_UUID16: UInt = 0x1119u</code></div>
+<div class="d" id="ImagingResponderServiceClassID_UUID16"><code>const val ImagingResponderServiceClassID_UUID16: UInt = 0x111bu</code></div>
+<div class="d" id="ImagingAutomaticArchiveServiceClassID_UUID16"><code>const val ImagingAutomaticArchiveServiceClassID_UUID16: UInt = 0x111cu</code></div>
+<div class="d" id="ImagingReferenceObjectsServiceClassID_UUID16"><code>const val ImagingReferenceObjectsServiceClassID_UUID16: UInt = 0x111du</code></div>
+<div class="d" id="HandsfreeServiceClassID_UUID16"><code>const val HandsfreeServiceClassID_UUID16: UInt = 0x111eu</code></div>
+<div class="d" id="HandsfreeAudioGatewayServiceClassID_UUID16"><code>const val HandsfreeAudioGatewayServiceClassID_UUID16: UInt = 0x111fu</code></div>
+<div class="d" id="DirectPrintingReferenceObjectsServiceClassID_UUID16"><code>const val DirectPrintingReferenceObjectsServiceClassID_UUID16: UInt = 0x1120u</code></div>
+<div class="d" id="ReflectsUIServiceClassID_UUID16"><code>const val ReflectsUIServiceClassID_UUID16: UInt = 0x1121u</code></div>
+<div class="d" id="PrintingStatusServiceClassID_UUID16"><code>const val PrintingStatusServiceClassID_UUID16: UInt = 0x1123u</code></div>
+<div class="d" id="HumanInterfaceDeviceServiceClassID_UUID16"><code>const val HumanInterfaceDeviceServiceClassID_UUID16: UInt = 0x1124u</code></div>
+<div class="d" id="HCRPrintServiceClassID_UUID16"><code>const val HCRPrintServiceClassID_UUID16: UInt = 0x1126u</code></div>
+<div class="d" id="HCRScanServiceClassID_UUID16"><code>const val HCRScanServiceClassID_UUID16: UInt = 0x1127u</code></div>
+<div class="d" id="CommonISDNAccessServiceClassID_UUID16"><code>const val CommonISDNAccessServiceClassID_UUID16: UInt = 0x1128u</code></div>
+<div class="d" id="VideoConferencingGWServiceClassID_UUID16"><code>const val VideoConferencingGWServiceClassID_UUID16: UInt = 0x1129u</code></div>
+<div class="d" id="UDIMTServiceClassID_UUID16"><code>const val UDIMTServiceClassID_UUID16: UInt = 0x112au</code></div>
+<div class="d" id="UDITAServiceClassID_UUID16"><code>const val UDITAServiceClassID_UUID16: UInt = 0x112bu</code></div>
+<div class="d" id="AudioVideoServiceClassID_UUID16"><code>const val AudioVideoServiceClassID_UUID16: UInt = 0x112cu</code></div>
+<div class="d" id="SimAccessServiceClassID_UUID16"><code>const val SimAccessServiceClassID_UUID16: UInt = 0x112du</code></div>
+<div class="d" id="PhonebookAccessPceServiceClassID_UUID16"><code>const val PhonebookAccessPceServiceClassID_UUID16: UInt = 0x112eu</code></div>
+<div class="d" id="PhonebookAccessPseServiceClassID_UUID16"><code>const val PhonebookAccessPseServiceClassID_UUID16: UInt = 0x112fu</code></div>
+<div class="d" id="HeadsetHSServiceClassID_UUID16"><code>const val HeadsetHSServiceClassID_UUID16: UInt = 0x1131u</code></div>
+<div class="d" id="MessageAccessServerServiceClassID_UUID16"><code>const val MessageAccessServerServiceClassID_UUID16: UInt = 0x1132u</code></div>
+<div class="d" id="MessageNotificationServerServiceClassID_UUID16"><code>const val MessageNotificationServerServiceClassID_UUID16: UInt = 0x1133u</code></div>
+<div class="d" id="GNSSServerServiceClassID_UUID16"><code>const val GNSSServerServiceClassID_UUID16: UInt = 0x1136u</code></div>
+<div class="d" id="ThreeDimensionalDisplayServiceClassID_UUID16"><code>const val ThreeDimensionalDisplayServiceClassID_UUID16: UInt = 0x1137u</code></div>
+<div class="d" id="ThreeDimensionalGlassesServiceClassID_UUID16"><code>const val ThreeDimensionalGlassesServiceClassID_UUID16: UInt = 0x1138u</code></div>
+<div class="d" id="MPSServiceClassID_UUID16"><code>const val MPSServiceClassID_UUID16: UInt = 0x113bu</code></div>
+<div class="d" id="CTNAccessServiceClassID_UUID16"><code>const val CTNAccessServiceClassID_UUID16: UInt = 0x113cu</code></div>
+<div class="d" id="CTNNotificationServiceClassID_UUID16"><code>const val CTNNotificationServiceClassID_UUID16: UInt = 0x113du</code></div>
+<div class="d" id="PnPInformationServiceClassID_UUID16"><code>const val PnPInformationServiceClassID_UUID16: UInt = 0x1200u</code></div>
+<div class="d" id="GenericNetworkingServiceClassID_UUID16"><code>const val GenericNetworkingServiceClassID_UUID16: UInt = 0x1201u</code></div>
+<div class="d" id="GenericFileTransferServiceClassID_UUID16"><code>const val GenericFileTransferServiceClassID_UUID16: UInt = 0x1202u</code></div>
+<div class="d" id="GenericAudioServiceClassID_UUID16"><code>const val GenericAudioServiceClassID_UUID16: UInt = 0x1203u</code></div>
+<div class="d" id="GenericTelephonyServiceClassID_UUID16"><code>const val GenericTelephonyServiceClassID_UUID16: UInt = 0x1204u</code></div>
+<div class="d" id="UPnpServiceClassID_UUID16"><code>const val UPnpServiceClassID_UUID16: UInt = 0x1205u</code></div>
+<div class="d" id="UPnpIpServiceClassID_UUID16"><code>const val UPnpIpServiceClassID_UUID16: UInt = 0x1206u</code></div>
+<div class="d" id="ESdpUpnpIpPanServiceClassID_UUID16"><code>const val ESdpUpnpIpPanServiceClassID_UUID16: UInt = 0x1300u</code></div>
+<div class="d" id="ESdpUpnpIpLapServiceClassID_UUID16"><code>const val ESdpUpnpIpLapServiceClassID_UUID16: UInt = 0x1301u</code></div>
+<div class="d" id="ESdpUpnpL2capServiceClassID_UUID16"><code>const val ESdpUpnpL2capServiceClassID_UUID16: UInt = 0x1302u</code></div>
+<div class="d" id="VideoSourceServiceClassID_UUID16"><code>const val VideoSourceServiceClassID_UUID16: UInt = 0x1303u</code></div>
+<div class="d" id="VideoSinkServiceClassID_UUID16"><code>const val VideoSinkServiceClassID_UUID16: UInt = 0x1304u</code></div>
+<div class="d" id="HealthDeviceProfileSourceServiceClassID_UUID16"><code>const val HealthDeviceProfileSourceServiceClassID_UUID16: UInt = 0x1401u</code></div>
+<div class="d" id="HealthDeviceProfileSinkServiceClassID_UUID16"><code>const val HealthDeviceProfileSinkServiceClassID_UUID16: UInt = 0x1402u</code></div>
+<div class="d" id="AdvancedAudioDistributionProfileID_UUID16"><code>const val AdvancedAudioDistributionProfileID_UUID16: UInt = 0x110du</code></div>
+<div class="d" id="ImagingServiceProfileID_UUID16"><code>const val ImagingServiceProfileID_UUID16: UInt = 0x111au</code></div>
+<div class="d" id="BasicPrintingProfileID_UUID16"><code>const val BasicPrintingProfileID_UUID16: UInt = 0x1122u</code></div>
+<div class="d" id="HardcopyCableReplacementProfileID_UUID16"><code>const val HardcopyCableReplacementProfileID_UUID16: UInt = 0x1125u</code></div>
+<div class="d" id="PhonebookAccessProfileID_UUID16"><code>const val PhonebookAccessProfileID_UUID16: UInt = 0x1130u</code></div>
+<div class="d" id="MessageAccessProfileID_UUID16"><code>const val MessageAccessProfileID_UUID16: UInt = 0x1134u</code></div>
+<div class="d" id="GNSSProfileID_UUID16"><code>const val GNSSProfileID_UUID16: UInt = 0x1135u</code></div>
+<div class="d" id="ThreeDimensionalSynchronizationProfileID_UUID16"><code>const val ThreeDimensionalSynchronizationProfileID_UUID16: UInt = 0x1139u</code></div>
+<div class="d" id="MPSProfileID_UUID16"><code>const val MPSProfileID_UUID16: UInt = 0x113au</code></div>
+<div class="d" id="CTNProfileID_UUID16"><code>const val CTNProfileID_UUID16: UInt = 0x113eu</code></div>
+<div class="d" id="VideoDistributionProfileID_UUID16"><code>const val VideoDistributionProfileID_UUID16: UInt = 0x1305u</code></div>
+<div class="d" id="HealthDeviceProfileID_UUID16"><code>const val HealthDeviceProfileID_UUID16: UInt = 0x1400u</code></div>
+<div class="d" id="VideoConferencingServiceClassID_UUID16"><code>const val VideoConferencingServiceClassID_UUID16: UInt = 0x110fu</code></div>
+<div class="d" id="CommonISDNAccessServiceClass_UUID16"><code>const val CommonISDNAccessServiceClass_UUID16: UInt = 0x1128u</code></div>
+<div class="d" id="VideoConferencingGWServiceClass_UUID16"><code>const val VideoConferencingGWServiceClass_UUID16: UInt = 0x1129u</code></div>
+<div class="d" id="UDIMTServiceClass_UUID16"><code>const val UDIMTServiceClass_UUID16: UInt = 0x112au</code></div>
+<div class="d" id="UDITAServiceClass_UUID16"><code>const val UDITAServiceClass_UUID16: UInt = 0x112bu</code></div>
+<div class="d" id="AudioVideoServiceClass_UUID16"><code>const val AudioVideoServiceClass_UUID16: UInt = 0x112cu</code></div>
+<div class="d" id="CordlessServiceClassID_UUID16"><code>const val CordlessServiceClassID_UUID16: UInt = 0x1109u</code></div>
+<div class="d" id="AudioSinkSourceServiceClassID_UUID16"><code>const val AudioSinkSourceServiceClassID_UUID16: UInt = 0x110bu</code></div>
+<div class="d" id="AdvancedAudioDistributionServiceClassID_UUID16"><code>const val AdvancedAudioDistributionServiceClassID_UUID16: UInt = 0x110du</code></div>
+<div class="d" id="ImagingServiceClassID_UUID16"><code>const val ImagingServiceClassID_UUID16: UInt = 0x111au</code></div>
+<div class="d" id="BasicPrintingServiceClassID_UUID16"><code>const val BasicPrintingServiceClassID_UUID16: UInt = 0x1122u</code></div>
+<div class="d" id="HardcopyCableReplacementServiceClassID_UUID16"><code>const val HardcopyCableReplacementServiceClassID_UUID16: UInt = 0x1125u</code></div>
+<div class="d" id="BTH_MAX_NAME_SIZE"><code>const val BTH_MAX_NAME_SIZE: UInt = 0xf8u</code></div>
+<div class="d" id="BTH_MAX_PIN_SIZE"><code>const val BTH_MAX_PIN_SIZE: UInt = 0x10u</code></div>
+<div class="d" id="BTH_LINK_KEY_LENGTH"><code>const val BTH_LINK_KEY_LENGTH: UInt = 0x10u</code></div>
+<div class="d" id="BTH_MFG_ERICSSON"><code>const val BTH_MFG_ERICSSON: UInt = 0x0u</code></div>
+<div class="d" id="BTH_MFG_NOKIA"><code>const val BTH_MFG_NOKIA: UInt = 0x1u</code></div>
+<div class="d" id="BTH_MFG_INTEL"><code>const val BTH_MFG_INTEL: UInt = 0x2u</code></div>
+<div class="d" id="BTH_MFG_IBM"><code>const val BTH_MFG_IBM: UInt = 0x3u</code></div>
+<div class="d" id="BTH_MFG_TOSHIBA"><code>const val BTH_MFG_TOSHIBA: UInt = 0x4u</code></div>
+<div class="d" id="BTH_MFG_3COM"><code>const val BTH_MFG_3COM: UInt = 0x5u</code></div>
+<div class="d" id="BTH_MFG_MICROSOFT"><code>const val BTH_MFG_MICROSOFT: UInt = 0x6u</code></div>
+<div class="d" id="BTH_MFG_LUCENT"><code>const val BTH_MFG_LUCENT: UInt = 0x7u</code></div>
+<div class="d" id="BTH_MFG_MOTOROLA"><code>const val BTH_MFG_MOTOROLA: UInt = 0x8u</code></div>
+<div class="d" id="BTH_MFG_INFINEON"><code>const val BTH_MFG_INFINEON: UInt = 0x9u</code></div>
+<div class="d" id="BTH_MFG_CSR"><code>const val BTH_MFG_CSR: UInt = 0xau</code></div>
+<div class="d" id="BTH_MFG_SILICONWAVE"><code>const val BTH_MFG_SILICONWAVE: UInt = 0xbu</code></div>
+<div class="d" id="BTH_MFG_DIGIANSWER"><code>const val BTH_MFG_DIGIANSWER: UInt = 0xcu</code></div>
+<div class="d" id="BTH_MFG_TI"><code>const val BTH_MFG_TI: UInt = 0xdu</code></div>
+<div class="d" id="BTH_MFG_PARTHUS"><code>const val BTH_MFG_PARTHUS: UInt = 0xeu</code></div>
+<div class="d" id="BTH_MFG_BROADCOM"><code>const val BTH_MFG_BROADCOM: UInt = 0xfu</code></div>
+<div class="d" id="BTH_MFG_MITEL"><code>const val BTH_MFG_MITEL: UInt = 0x10u</code></div>
+<div class="d" id="BTH_MFG_WIDCOMM"><code>const val BTH_MFG_WIDCOMM: UInt = 0x11u</code></div>
+<div class="d" id="BTH_MFG_ZEEVO"><code>const val BTH_MFG_ZEEVO: UInt = 0x12u</code></div>
+<div class="d" id="BTH_MFG_ATMEL"><code>const val BTH_MFG_ATMEL: UInt = 0x13u</code></div>
+<div class="d" id="BTH_MFG_MITSIBUSHI"><code>const val BTH_MFG_MITSIBUSHI: UInt = 0x14u</code></div>
+<div class="d" id="BTH_MFG_RTX_TELECOM"><code>const val BTH_MFG_RTX_TELECOM: UInt = 0x15u</code></div>
+<div class="d" id="BTH_MFG_KC_TECHNOLOGY"><code>const val BTH_MFG_KC_TECHNOLOGY: UInt = 0x16u</code></div>
+<div class="d" id="BTH_MFG_NEWLOGIC"><code>const val BTH_MFG_NEWLOGIC: UInt = 0x17u</code></div>
+<div class="d" id="BTH_MFG_TRANSILICA"><code>const val BTH_MFG_TRANSILICA: UInt = 0x18u</code></div>
+<div class="d" id="BTH_MFG_ROHDE_SCHWARZ"><code>const val BTH_MFG_ROHDE_SCHWARZ: UInt = 0x19u</code></div>
+<div class="d" id="BTH_MFG_TTPCOM"><code>const val BTH_MFG_TTPCOM: UInt = 0x1au</code></div>
+<div class="d" id="BTH_MFG_SIGNIA"><code>const val BTH_MFG_SIGNIA: UInt = 0x1bu</code></div>
+<div class="d" id="BTH_MFG_CONEXANT"><code>const val BTH_MFG_CONEXANT: UInt = 0x1cu</code></div>
+<div class="d" id="BTH_MFG_QUALCOMM"><code>const val BTH_MFG_QUALCOMM: UInt = 0x1du</code></div>
+<div class="d" id="BTH_MFG_INVENTEL"><code>const val BTH_MFG_INVENTEL: UInt = 0x1eu</code></div>
+<div class="d" id="BTH_MFG_AVM_BERLIN"><code>const val BTH_MFG_AVM_BERLIN: UInt = 0x1fu</code></div>
+<div class="d" id="BTH_MFG_BANDSPEED"><code>const val BTH_MFG_BANDSPEED: UInt = 0x20u</code></div>
+<div class="d" id="BTH_MFG_MANSELLA"><code>const val BTH_MFG_MANSELLA: UInt = 0x21u</code></div>
+<div class="d" id="BTH_MFG_NEC"><code>const val BTH_MFG_NEC: UInt = 0x22u</code></div>
+<div class="d" id="BTH_MFG_WAVEPLUS_TECHNOLOGY_CO"><code>const val BTH_MFG_WAVEPLUS_TECHNOLOGY_CO: UInt = 0x23u</code></div>
+<div class="d" id="BTH_MFG_ALCATEL"><code>const val BTH_MFG_ALCATEL: UInt = 0x24u</code></div>
+<div class="d" id="BTH_MFG_PHILIPS_SEMICONDUCTOR"><code>const val BTH_MFG_PHILIPS_SEMICONDUCTOR: UInt = 0x25u</code></div>
+<div class="d" id="BTH_MFG_C_TECHNOLOGIES"><code>const val BTH_MFG_C_TECHNOLOGIES: UInt = 0x26u</code></div>
+<div class="d" id="BTH_MFG_OPEN_INTERFACE"><code>const val BTH_MFG_OPEN_INTERFACE: UInt = 0x27u</code></div>
+<div class="d" id="BTH_MFG_RF_MICRO_DEVICES"><code>const val BTH_MFG_RF_MICRO_DEVICES: UInt = 0x28u</code></div>
+<div class="d" id="BTH_MFG_HITACHI"><code>const val BTH_MFG_HITACHI: UInt = 0x29u</code></div>
+<div class="d" id="BTH_MFG_SYMBOL_TECHNOLOGIES"><code>const val BTH_MFG_SYMBOL_TECHNOLOGIES: UInt = 0x2au</code></div>
+<div class="d" id="BTH_MFG_TENOVIS"><code>const val BTH_MFG_TENOVIS: UInt = 0x2bu</code></div>
+<div class="d" id="BTH_MFG_MACRONIX_INTERNATIONAL"><code>const val BTH_MFG_MACRONIX_INTERNATIONAL: UInt = 0x2cu</code></div>
+<div class="d" id="BTH_MFG_MARVELL"><code>const val BTH_MFG_MARVELL: UInt = 0x48u</code></div>
+<div class="d" id="BTH_MFG_APPLE"><code>const val BTH_MFG_APPLE: UInt = 0x4cu</code></div>
+<div class="d" id="BTH_MFG_NORDIC_SEMICONDUCTORS_ASA"><code>const val BTH_MFG_NORDIC_SEMICONDUCTORS_ASA: UInt = 0x59u</code></div>
+<div class="d" id="BTH_MFG_ARUBA_NETWORKS"><code>const val BTH_MFG_ARUBA_NETWORKS: UInt = 0x11bu</code></div>
+<div class="d" id="BTH_MFG_INTERNAL_USE"><code>const val BTH_MFG_INTERNAL_USE: UInt = 0xffffu</code></div>
+<div class="d" id="SAP_BIT_OFFSET"><code>const val SAP_BIT_OFFSET: UInt = 0x0u</code></div>
+<div class="d" id="COD_FORMAT_BIT_OFFSET"><code>const val COD_FORMAT_BIT_OFFSET: UInt = 0x0u</code></div>
+<div class="d" id="COD_MINOR_BIT_OFFSET"><code>const val COD_MINOR_BIT_OFFSET: UInt = 0x2u</code></div>
+<div class="d" id="COD_FORMAT_MASK"><code>const val COD_FORMAT_MASK: UInt = 0x3u</code></div>
+<div class="d" id="COD_MINOR_MASK"><code>const val COD_MINOR_MASK: UInt = 0xfcu</code></div>
+<div class="d" id="COD_MAJOR_MASK"><code>const val COD_MAJOR_MASK: UInt = 0x1f00u</code></div>
+<div class="d" id="COD_SERVICE_MASK"><code>const val COD_SERVICE_MASK: UInt = 0xffe000u</code></div>
+<div class="d" id="COD_VERSION"><code>const val COD_VERSION: UInt = 0x0u</code></div>
+<div class="d" id="COD_SERVICE_LIMITED"><code>const val COD_SERVICE_LIMITED: UInt = 0x1u</code></div>
+<div class="d" id="COD_SERVICE_LE_AUDIO"><code>const val COD_SERVICE_LE_AUDIO: UInt = 0x2u</code></div>
+<div class="d" id="COD_SERVICE_POSITIONING"><code>const val COD_SERVICE_POSITIONING: UInt = 0x8u</code></div>
+<div class="d" id="COD_SERVICE_NETWORKING"><code>const val COD_SERVICE_NETWORKING: UInt = 0x10u</code></div>
+<div class="d" id="COD_SERVICE_RENDERING"><code>const val COD_SERVICE_RENDERING: UInt = 0x20u</code></div>
+<div class="d" id="COD_SERVICE_CAPTURING"><code>const val COD_SERVICE_CAPTURING: UInt = 0x40u</code></div>
+<div class="d" id="COD_SERVICE_OBJECT_XFER"><code>const val COD_SERVICE_OBJECT_XFER: UInt = 0x80u</code></div>
+<div class="d" id="COD_SERVICE_AUDIO"><code>const val COD_SERVICE_AUDIO: UInt = 0x100u</code></div>
+<div class="d" id="COD_SERVICE_TELEPHONY"><code>const val COD_SERVICE_TELEPHONY: UInt = 0x200u</code></div>
+<div class="d" id="COD_SERVICE_INFORMATION"><code>const val COD_SERVICE_INFORMATION: UInt = 0x400u</code></div>
+<div class="d" id="COD_SERVICE_MAX_COUNT"><code>const val COD_SERVICE_MAX_COUNT: UInt = 0xau</code></div>
+<div class="d" id="COD_MAJOR_MISCELLANEOUS"><code>const val COD_MAJOR_MISCELLANEOUS: UInt = 0x0u</code></div>
+<div class="d" id="COD_MAJOR_COMPUTER"><code>const val COD_MAJOR_COMPUTER: UInt = 0x1u</code></div>
+<div class="d" id="COD_MAJOR_PHONE"><code>const val COD_MAJOR_PHONE: UInt = 0x2u</code></div>
+<div class="d" id="COD_MAJOR_LAN_ACCESS"><code>const val COD_MAJOR_LAN_ACCESS: UInt = 0x3u</code></div>
+<div class="d" id="COD_MAJOR_AUDIO"><code>const val COD_MAJOR_AUDIO: UInt = 0x4u</code></div>
+<div class="d" id="COD_MAJOR_PERIPHERAL"><code>const val COD_MAJOR_PERIPHERAL: UInt = 0x5u</code></div>
+<div class="d" id="COD_MAJOR_IMAGING"><code>const val COD_MAJOR_IMAGING: UInt = 0x6u</code></div>
+<div class="d" id="COD_MAJOR_WEARABLE"><code>const val COD_MAJOR_WEARABLE: UInt = 0x7u</code></div>
+<div class="d" id="COD_MAJOR_TOY"><code>const val COD_MAJOR_TOY: UInt = 0x8u</code></div>
+<div class="d" id="COD_MAJOR_HEALTH"><code>const val COD_MAJOR_HEALTH: UInt = 0x9u</code></div>
+<div class="d" id="COD_MAJOR_UNCLASSIFIED"><code>const val COD_MAJOR_UNCLASSIFIED: UInt = 0x1fu</code></div>
+<div class="d" id="COD_COMPUTER_MINOR_UNCLASSIFIED"><code>const val COD_COMPUTER_MINOR_UNCLASSIFIED: UInt = 0x0u</code></div>
+<div class="d" id="COD_COMPUTER_MINOR_DESKTOP"><code>const val COD_COMPUTER_MINOR_DESKTOP: UInt = 0x1u</code></div>
+<div class="d" id="COD_COMPUTER_MINOR_SERVER"><code>const val COD_COMPUTER_MINOR_SERVER: UInt = 0x2u</code></div>
+<div class="d" id="COD_COMPUTER_MINOR_LAPTOP"><code>const val COD_COMPUTER_MINOR_LAPTOP: UInt = 0x3u</code></div>
+<div class="d" id="COD_COMPUTER_MINOR_HANDHELD"><code>const val COD_COMPUTER_MINOR_HANDHELD: UInt = 0x4u</code></div>
+<div class="d" id="COD_COMPUTER_MINOR_PALM"><code>const val COD_COMPUTER_MINOR_PALM: UInt = 0x5u</code></div>
+<div class="d" id="COD_COMPUTER_MINOR_WEARABLE"><code>const val COD_COMPUTER_MINOR_WEARABLE: UInt = 0x6u</code></div>
+<div class="d" id="COD_PHONE_MINOR_UNCLASSIFIED"><code>const val COD_PHONE_MINOR_UNCLASSIFIED: UInt = 0x0u</code></div>
+<div class="d" id="COD_PHONE_MINOR_CELLULAR"><code>const val COD_PHONE_MINOR_CELLULAR: UInt = 0x1u</code></div>
+<div class="d" id="COD_PHONE_MINOR_CORDLESS"><code>const val COD_PHONE_MINOR_CORDLESS: UInt = 0x2u</code></div>
+<div class="d" id="COD_PHONE_MINOR_SMART"><code>const val COD_PHONE_MINOR_SMART: UInt = 0x3u</code></div>
+<div class="d" id="COD_PHONE_MINOR_WIRED_MODEM"><code>const val COD_PHONE_MINOR_WIRED_MODEM: UInt = 0x4u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_UNCLASSIFIED"><code>const val COD_AUDIO_MINOR_UNCLASSIFIED: UInt = 0x0u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_HEADSET"><code>const val COD_AUDIO_MINOR_HEADSET: UInt = 0x1u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_HANDS_FREE"><code>const val COD_AUDIO_MINOR_HANDS_FREE: UInt = 0x2u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_HEADSET_HANDS_FREE"><code>const val COD_AUDIO_MINOR_HEADSET_HANDS_FREE: UInt = 0x3u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_MICROPHONE"><code>const val COD_AUDIO_MINOR_MICROPHONE: UInt = 0x4u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_LOUDSPEAKER"><code>const val COD_AUDIO_MINOR_LOUDSPEAKER: UInt = 0x5u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_HEADPHONES"><code>const val COD_AUDIO_MINOR_HEADPHONES: UInt = 0x6u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_PORTABLE_AUDIO"><code>const val COD_AUDIO_MINOR_PORTABLE_AUDIO: UInt = 0x7u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_CAR_AUDIO"><code>const val COD_AUDIO_MINOR_CAR_AUDIO: UInt = 0x8u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_SET_TOP_BOX"><code>const val COD_AUDIO_MINOR_SET_TOP_BOX: UInt = 0x9u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_HIFI_AUDIO"><code>const val COD_AUDIO_MINOR_HIFI_AUDIO: UInt = 0xau</code></div>
+<div class="d" id="COD_AUDIO_MINOR_VCR"><code>const val COD_AUDIO_MINOR_VCR: UInt = 0xbu</code></div>
+<div class="d" id="COD_AUDIO_MINOR_VIDEO_CAMERA"><code>const val COD_AUDIO_MINOR_VIDEO_CAMERA: UInt = 0xcu</code></div>
+<div class="d" id="COD_AUDIO_MINOR_CAMCORDER"><code>const val COD_AUDIO_MINOR_CAMCORDER: UInt = 0xdu</code></div>
+<div class="d" id="COD_AUDIO_MINOR_VIDEO_MONITOR"><code>const val COD_AUDIO_MINOR_VIDEO_MONITOR: UInt = 0xeu</code></div>
+<div class="d" id="COD_AUDIO_MINOR_VIDEO_DISPLAY_LOUDSPEAKER"><code>const val COD_AUDIO_MINOR_VIDEO_DISPLAY_LOUDSPEAKER: UInt = 0xfu</code></div>
+<div class="d" id="COD_AUDIO_MINOR_VIDEO_DISPLAY_CONFERENCING"><code>const val COD_AUDIO_MINOR_VIDEO_DISPLAY_CONFERENCING: UInt = 0x10u</code></div>
+<div class="d" id="COD_AUDIO_MINOR_GAMING_TOY"><code>const val COD_AUDIO_MINOR_GAMING_TOY: UInt = 0x12u</code></div>
+<div class="d" id="COD_PERIPHERAL_MINOR_KEYBOARD_MASK"><code>const val COD_PERIPHERAL_MINOR_KEYBOARD_MASK: UInt = 0x10u</code></div>
+<div class="d" id="COD_PERIPHERAL_MINOR_POINTER_MASK"><code>const val COD_PERIPHERAL_MINOR_POINTER_MASK: UInt = 0x20u</code></div>
+<div class="d" id="COD_PERIPHERAL_MINOR_NO_CATEGORY"><code>const val COD_PERIPHERAL_MINOR_NO_CATEGORY: UInt = 0x0u</code></div>
+<div class="d" id="COD_PERIPHERAL_MINOR_JOYSTICK"><code>const val COD_PERIPHERAL_MINOR_JOYSTICK: UInt = 0x1u</code></div>
+<div class="d" id="COD_PERIPHERAL_MINOR_GAMEPAD"><code>const val COD_PERIPHERAL_MINOR_GAMEPAD: UInt = 0x2u</code></div>
+<div class="d" id="COD_PERIPHERAL_MINOR_REMOTE_CONTROL"><code>const val COD_PERIPHERAL_MINOR_REMOTE_CONTROL: UInt = 0x3u</code></div>
+<div class="d" id="COD_PERIPHERAL_MINOR_SENSING"><code>const val COD_PERIPHERAL_MINOR_SENSING: UInt = 0x4u</code></div>
+<div class="d" id="COD_IMAGING_MINOR_DISPLAY_MASK"><code>const val COD_IMAGING_MINOR_DISPLAY_MASK: UInt = 0x4u</code></div>
+<div class="d" id="COD_IMAGING_MINOR_CAMERA_MASK"><code>const val COD_IMAGING_MINOR_CAMERA_MASK: UInt = 0x8u</code></div>
+<div class="d" id="COD_IMAGING_MINOR_SCANNER_MASK"><code>const val COD_IMAGING_MINOR_SCANNER_MASK: UInt = 0x10u</code></div>
+<div class="d" id="COD_IMAGING_MINOR_PRINTER_MASK"><code>const val COD_IMAGING_MINOR_PRINTER_MASK: UInt = 0x20u</code></div>
+<div class="d" id="COD_WEARABLE_MINOR_WRIST_WATCH"><code>const val COD_WEARABLE_MINOR_WRIST_WATCH: UInt = 0x1u</code></div>
+<div class="d" id="COD_WEARABLE_MINOR_PAGER"><code>const val COD_WEARABLE_MINOR_PAGER: UInt = 0x2u</code></div>
+<div class="d" id="COD_WEARABLE_MINOR_JACKET"><code>const val COD_WEARABLE_MINOR_JACKET: UInt = 0x3u</code></div>
+<div class="d" id="COD_WEARABLE_MINOR_HELMET"><code>const val COD_WEARABLE_MINOR_HELMET: UInt = 0x4u</code></div>
+<div class="d" id="COD_WEARABLE_MINOR_GLASSES"><code>const val COD_WEARABLE_MINOR_GLASSES: UInt = 0x5u</code></div>
+<div class="d" id="COD_TOY_MINOR_ROBOT"><code>const val COD_TOY_MINOR_ROBOT: UInt = 0x1u</code></div>
+<div class="d" id="COD_TOY_MINOR_VEHICLE"><code>const val COD_TOY_MINOR_VEHICLE: UInt = 0x2u</code></div>
+<div class="d" id="COD_TOY_MINOR_DOLL_ACTION_FIGURE"><code>const val COD_TOY_MINOR_DOLL_ACTION_FIGURE: UInt = 0x3u</code></div>
+<div class="d" id="COD_TOY_MINOR_CONTROLLER"><code>const val COD_TOY_MINOR_CONTROLLER: UInt = 0x4u</code></div>
+<div class="d" id="COD_TOY_MINOR_GAME"><code>const val COD_TOY_MINOR_GAME: UInt = 0x5u</code></div>
+<div class="d" id="COD_HEALTH_MINOR_BLOOD_PRESSURE_MONITOR"><code>const val COD_HEALTH_MINOR_BLOOD_PRESSURE_MONITOR: UInt = 0x1u</code></div>
+<div class="d" id="COD_HEALTH_MINOR_THERMOMETER"><code>const val COD_HEALTH_MINOR_THERMOMETER: UInt = 0x2u</code></div>
+<div class="d" id="COD_HEALTH_MINOR_WEIGHING_SCALE"><code>const val COD_HEALTH_MINOR_WEIGHING_SCALE: UInt = 0x3u</code></div>
+<div class="d" id="COD_HEALTH_MINOR_GLUCOSE_METER"><code>const val COD_HEALTH_MINOR_GLUCOSE_METER: UInt = 0x4u</code></div>
+<div class="d" id="COD_HEALTH_MINOR_PULSE_OXIMETER"><code>const val COD_HEALTH_MINOR_PULSE_OXIMETER: UInt = 0x5u</code></div>
+<div class="d" id="COD_HEALTH_MINOR_HEART_PULSE_MONITOR"><code>const val COD_HEALTH_MINOR_HEART_PULSE_MONITOR: UInt = 0x6u</code></div>
+<div class="d" id="COD_HEALTH_MINOR_HEALTH_DATA_DISPLAY"><code>const val COD_HEALTH_MINOR_HEALTH_DATA_DISPLAY: UInt = 0x7u</code></div>
+<div class="d" id="COD_HEALTH_MINOR_STEP_COUNTER"><code>const val COD_HEALTH_MINOR_STEP_COUNTER: UInt = 0x8u</code></div>
+<div class="d" id="COD_LAN_ACCESS_BIT_OFFSET"><code>const val COD_LAN_ACCESS_BIT_OFFSET: UInt = 0x5u</code></div>
+<div class="d" id="COD_LAN_MINOR_MASK"><code>const val COD_LAN_MINOR_MASK: UInt = 0x1cu</code></div>
+<div class="d" id="COD_LAN_ACCESS_MASK"><code>const val COD_LAN_ACCESS_MASK: UInt = 0xe0u</code></div>
+<div class="d" id="COD_LAN_MINOR_UNCLASSIFIED"><code>const val COD_LAN_MINOR_UNCLASSIFIED: UInt = 0x0u</code></div>
+<div class="d" id="COD_LAN_ACCESS_0_USED"><code>const val COD_LAN_ACCESS_0_USED: UInt = 0x0u</code></div>
+<div class="d" id="COD_LAN_ACCESS_17_USED"><code>const val COD_LAN_ACCESS_17_USED: UInt = 0x1u</code></div>
+<div class="d" id="COD_LAN_ACCESS_33_USED"><code>const val COD_LAN_ACCESS_33_USED: UInt = 0x2u</code></div>
+<div class="d" id="COD_LAN_ACCESS_50_USED"><code>const val COD_LAN_ACCESS_50_USED: UInt = 0x3u</code></div>
+<div class="d" id="COD_LAN_ACCESS_67_USED"><code>const val COD_LAN_ACCESS_67_USED: UInt = 0x4u</code></div>
+<div class="d" id="COD_LAN_ACCESS_83_USED"><code>const val COD_LAN_ACCESS_83_USED: UInt = 0x5u</code></div>
+<div class="d" id="COD_LAN_ACCESS_99_USED"><code>const val COD_LAN_ACCESS_99_USED: UInt = 0x6u</code></div>
+<div class="d" id="COD_LAN_ACCESS_FULL"><code>const val COD_LAN_ACCESS_FULL: UInt = 0x7u</code></div>
+<div class="d" id="BTH_EIR_FLAGS_ID"><code>const val BTH_EIR_FLAGS_ID: UInt = 0x1u</code></div>
+<div class="d" id="BTH_EIR_16_UUIDS_PARTIAL_ID"><code>const val BTH_EIR_16_UUIDS_PARTIAL_ID: UInt = 0x2u</code></div>
+<div class="d" id="BTH_EIR_16_UUIDS_COMPLETE_ID"><code>const val BTH_EIR_16_UUIDS_COMPLETE_ID: UInt = 0x3u</code></div>
+<div class="d" id="BTH_EIR_32_UUIDS_PARTIAL_ID"><code>const val BTH_EIR_32_UUIDS_PARTIAL_ID: UInt = 0x4u</code></div>
+<div class="d" id="BTH_EIR_32_UUIDS_COMPLETE_ID"><code>const val BTH_EIR_32_UUIDS_COMPLETE_ID: UInt = 0x5u</code></div>
+<div class="d" id="BTH_EIR_128_UUIDS_PARTIAL_ID"><code>const val BTH_EIR_128_UUIDS_PARTIAL_ID: UInt = 0x6u</code></div>
+<div class="d" id="BTH_EIR_128_UUIDS_COMPLETE_ID"><code>const val BTH_EIR_128_UUIDS_COMPLETE_ID: UInt = 0x7u</code></div>
+<div class="d" id="BTH_EIR_LOCAL_NAME_PARTIAL_ID"><code>const val BTH_EIR_LOCAL_NAME_PARTIAL_ID: UInt = 0x8u</code></div>
+<div class="d" id="BTH_EIR_LOCAL_NAME_COMPLETE_ID"><code>const val BTH_EIR_LOCAL_NAME_COMPLETE_ID: UInt = 0x9u</code></div>
+<div class="d" id="BTH_EIR_TX_POWER_LEVEL_ID"><code>const val BTH_EIR_TX_POWER_LEVEL_ID: UInt = 0xau</code></div>
+<div class="d" id="BTH_EIR_OOB_OPT_DATA_LEN_ID"><code>const val BTH_EIR_OOB_OPT_DATA_LEN_ID: UInt = 0xbu</code></div>
+<div class="d" id="BTH_EIR_OOB_BD_ADDR_ID"><code>const val BTH_EIR_OOB_BD_ADDR_ID: UInt = 0xcu</code></div>
+<div class="d" id="BTH_EIR_OOB_COD_ID"><code>const val BTH_EIR_OOB_COD_ID: UInt = 0xdu</code></div>
+<div class="d" id="BTH_EIR_OOB_SP_HASH_ID"><code>const val BTH_EIR_OOB_SP_HASH_ID: UInt = 0xeu</code></div>
+<div class="d" id="BTH_EIR_OOB_SP_RANDOMIZER_ID"><code>const val BTH_EIR_OOB_SP_RANDOMIZER_ID: UInt = 0xfu</code></div>
+<div class="d" id="BTH_EIR_MANUFACTURER_ID"><code>const val BTH_EIR_MANUFACTURER_ID: UInt = 0xffu</code></div>
+<div class="d" id="BTH_EIR_SIZE"><code>const val BTH_EIR_SIZE: UInt = 0xf0u</code></div>
+<div class="d" id="LAP_GIAC_VALUE"><code>const val LAP_GIAC_VALUE: UInt = 0x9e8b33u</code></div>
+<div class="d" id="LAP_LIAC_VALUE"><code>const val LAP_LIAC_VALUE: UInt = 0x9e8b00u</code></div>
+<div class="d" id="BTH_ADDR_IAC_FIRST"><code>const val BTH_ADDR_IAC_FIRST: UInt = 0x9e8b00u</code></div>
+<div class="d" id="BTH_ADDR_IAC_LAST"><code>const val BTH_ADDR_IAC_LAST: UInt = 0x9e8b3fu</code></div>
+<div class="d" id="BTH_ADDR_LIAC"><code>const val BTH_ADDR_LIAC: UInt = 0x9e8b00u</code></div>
+<div class="d" id="BTH_ADDR_GIAC"><code>const val BTH_ADDR_GIAC: UInt = 0x9e8b33u</code></div>
+<div class="d" id="BTH_ERROR_SUCCESS"><code>const val BTH_ERROR_SUCCESS: UInt = 0x0u</code></div>
+<div class="d" id="BTH_ERROR_UNKNOWN_HCI_COMMAND"><code>const val BTH_ERROR_UNKNOWN_HCI_COMMAND: UInt = 0x1u</code></div>
+<div class="d" id="BTH_ERROR_NO_CONNECTION"><code>const val BTH_ERROR_NO_CONNECTION: UInt = 0x2u</code></div>
+<div class="d" id="BTH_ERROR_HARDWARE_FAILURE"><code>const val BTH_ERROR_HARDWARE_FAILURE: UInt = 0x3u</code></div>
+<div class="d" id="BTH_ERROR_PAGE_TIMEOUT"><code>const val BTH_ERROR_PAGE_TIMEOUT: UInt = 0x4u</code></div>
+<div class="d" id="BTH_ERROR_AUTHENTICATION_FAILURE"><code>const val BTH_ERROR_AUTHENTICATION_FAILURE: UInt = 0x5u</code></div>
+<div class="d" id="BTH_ERROR_KEY_MISSING"><code>const val BTH_ERROR_KEY_MISSING: UInt = 0x6u</code></div>
+<div class="d" id="BTH_ERROR_MEMORY_FULL"><code>const val BTH_ERROR_MEMORY_FULL: UInt = 0x7u</code></div>
+<div class="d" id="BTH_ERROR_CONNECTION_TIMEOUT"><code>const val BTH_ERROR_CONNECTION_TIMEOUT: UInt = 0x8u</code></div>
+<div class="d" id="BTH_ERROR_MAX_NUMBER_OF_CONNECTIONS"><code>const val BTH_ERROR_MAX_NUMBER_OF_CONNECTIONS: UInt = 0x9u</code></div>
+<div class="d" id="BTH_ERROR_MAX_NUMBER_OF_SCO_CONNECTIONS"><code>const val BTH_ERROR_MAX_NUMBER_OF_SCO_CONNECTIONS: UInt = 0xau</code></div>
+<div class="d" id="BTH_ERROR_ACL_CONNECTION_ALREADY_EXISTS"><code>const val BTH_ERROR_ACL_CONNECTION_ALREADY_EXISTS: UInt = 0xbu</code></div>
+<div class="d" id="BTH_ERROR_COMMAND_DISALLOWED"><code>const val BTH_ERROR_COMMAND_DISALLOWED: UInt = 0xcu</code></div>
+<div class="d" id="BTH_ERROR_HOST_REJECTED_LIMITED_RESOURCES"><code>const val BTH_ERROR_HOST_REJECTED_LIMITED_RESOURCES: UInt = 0xdu</code></div>
+<div class="d" id="BTH_ERROR_HOST_REJECTED_SECURITY_REASONS"><code>const val BTH_ERROR_HOST_REJECTED_SECURITY_REASONS: UInt = 0xeu</code></div>
+<div class="d" id="BTH_ERROR_HOST_REJECTED_PERSONAL_DEVICE"><code>const val BTH_ERROR_HOST_REJECTED_PERSONAL_DEVICE: UInt = 0xfu</code></div>
+<div class="d" id="BTH_ERROR_HOST_TIMEOUT"><code>const val BTH_ERROR_HOST_TIMEOUT: UInt = 0x10u</code></div>
+<div class="d" id="BTH_ERROR_UNSUPPORTED_FEATURE_OR_PARAMETER"><code>const val BTH_ERROR_UNSUPPORTED_FEATURE_OR_PARAMETER: UInt = 0x11u</code></div>
+<div class="d" id="BTH_ERROR_INVALID_HCI_PARAMETER"><code>const val BTH_ERROR_INVALID_HCI_PARAMETER: UInt = 0x12u</code></div>
+<div class="d" id="BTH_ERROR_REMOTE_USER_ENDED_CONNECTION"><code>const val BTH_ERROR_REMOTE_USER_ENDED_CONNECTION: UInt = 0x13u</code></div>
+<div class="d" id="BTH_ERROR_REMOTE_LOW_RESOURCES"><code>const val BTH_ERROR_REMOTE_LOW_RESOURCES: UInt = 0x14u</code></div>
+<div class="d" id="BTH_ERROR_REMOTE_POWERING_OFF"><code>const val BTH_ERROR_REMOTE_POWERING_OFF: UInt = 0x15u</code></div>
+<div class="d" id="BTH_ERROR_LOCAL_HOST_TERMINATED_CONNECTION"><code>const val BTH_ERROR_LOCAL_HOST_TERMINATED_CONNECTION: UInt = 0x16u</code></div>
+<div class="d" id="BTH_ERROR_REPEATED_ATTEMPTS"><code>const val BTH_ERROR_REPEATED_ATTEMPTS: UInt = 0x17u</code></div>
+<div class="d" id="BTH_ERROR_PAIRING_NOT_ALLOWED"><code>const val BTH_ERROR_PAIRING_NOT_ALLOWED: UInt = 0x18u</code></div>
+<div class="d" id="BTH_ERROR_UKNOWN_LMP_PDU"><code>const val BTH_ERROR_UKNOWN_LMP_PDU: UInt = 0x19u</code></div>
+<div class="d" id="BTH_ERROR_UNSUPPORTED_REMOTE_FEATURE"><code>const val BTH_ERROR_UNSUPPORTED_REMOTE_FEATURE: UInt = 0x1au</code></div>
+<div class="d" id="BTH_ERROR_SCO_OFFSET_REJECTED"><code>const val BTH_ERROR_SCO_OFFSET_REJECTED: UInt = 0x1bu</code></div>
+<div class="d" id="BTH_ERROR_SCO_INTERVAL_REJECTED"><code>const val BTH_ERROR_SCO_INTERVAL_REJECTED: UInt = 0x1cu</code></div>
+<div class="d" id="BTH_ERROR_SCO_AIRMODE_REJECTED"><code>const val BTH_ERROR_SCO_AIRMODE_REJECTED: UInt = 0x1du</code></div>
+<div class="d" id="BTH_ERROR_INVALID_LMP_PARAMETERS"><code>const val BTH_ERROR_INVALID_LMP_PARAMETERS: UInt = 0x1eu</code></div>
+<div class="d" id="BTH_ERROR_UNSPECIFIED_ERROR"><code>const val BTH_ERROR_UNSPECIFIED_ERROR: UInt = 0x1fu</code></div>
+<div class="d" id="BTH_ERROR_UNSUPPORTED_LMP_PARM_VALUE"><code>const val BTH_ERROR_UNSUPPORTED_LMP_PARM_VALUE: UInt = 0x20u</code></div>
+<div class="d" id="BTH_ERROR_ROLE_CHANGE_NOT_ALLOWED"><code>const val BTH_ERROR_ROLE_CHANGE_NOT_ALLOWED: UInt = 0x21u</code></div>
+<div class="d" id="BTH_ERROR_LMP_RESPONSE_TIMEOUT"><code>const val BTH_ERROR_LMP_RESPONSE_TIMEOUT: UInt = 0x22u</code></div>
+<div class="d" id="BTH_ERROR_LMP_TRANSACTION_COLLISION"><code>const val BTH_ERROR_LMP_TRANSACTION_COLLISION: UInt = 0x23u</code></div>
+<div class="d" id="BTH_ERROR_LMP_PDU_NOT_ALLOWED"><code>const val BTH_ERROR_LMP_PDU_NOT_ALLOWED: UInt = 0x24u</code></div>
+<div class="d" id="BTH_ERROR_ENCRYPTION_MODE_NOT_ACCEPTABLE"><code>const val BTH_ERROR_ENCRYPTION_MODE_NOT_ACCEPTABLE: UInt = 0x25u</code></div>
+<div class="d" id="BTH_ERROR_UNIT_KEY_NOT_USED"><code>const val BTH_ERROR_UNIT_KEY_NOT_USED: UInt = 0x26u</code></div>
+<div class="d" id="BTH_ERROR_QOS_IS_NOT_SUPPORTED"><code>const val BTH_ERROR_QOS_IS_NOT_SUPPORTED: UInt = 0x27u</code></div>
+<div class="d" id="BTH_ERROR_INSTANT_PASSED"><code>const val BTH_ERROR_INSTANT_PASSED: UInt = 0x28u</code></div>
+<div class="d" id="BTH_ERROR_PAIRING_WITH_UNIT_KEY_NOT_SUPPORTED"><code>const val BTH_ERROR_PAIRING_WITH_UNIT_KEY_NOT_SUPPORTED: UInt = 0x29u</code></div>
+<div class="d" id="BTH_ERROR_DIFFERENT_TRANSACTION_COLLISION"><code>const val BTH_ERROR_DIFFERENT_TRANSACTION_COLLISION: UInt = 0x2au</code></div>
+<div class="d" id="BTH_ERROR_QOS_UNACCEPTABLE_PARAMETER"><code>const val BTH_ERROR_QOS_UNACCEPTABLE_PARAMETER: UInt = 0x2cu</code></div>
+<div class="d" id="BTH_ERROR_QOS_REJECTED"><code>const val BTH_ERROR_QOS_REJECTED: UInt = 0x2du</code></div>
+<div class="d" id="BTH_ERROR_CHANNEL_CLASSIFICATION_NOT_SUPPORTED"><code>const val BTH_ERROR_CHANNEL_CLASSIFICATION_NOT_SUPPORTED: UInt = 0x2eu</code></div>
+<div class="d" id="BTH_ERROR_INSUFFICIENT_SECURITY"><code>const val BTH_ERROR_INSUFFICIENT_SECURITY: UInt = 0x2fu</code></div>
+<div class="d" id="BTH_ERROR_PARAMETER_OUT_OF_MANDATORY_RANGE"><code>const val BTH_ERROR_PARAMETER_OUT_OF_MANDATORY_RANGE: UInt = 0x30u</code></div>
+<div class="d" id="BTH_ERROR_ROLE_SWITCH_PENDING"><code>const val BTH_ERROR_ROLE_SWITCH_PENDING: UInt = 0x32u</code></div>
+<div class="d" id="BTH_ERROR_RESERVED_SLOT_VIOLATION"><code>const val BTH_ERROR_RESERVED_SLOT_VIOLATION: UInt = 0x34u</code></div>
+<div class="d" id="BTH_ERROR_ROLE_SWITCH_FAILED"><code>const val BTH_ERROR_ROLE_SWITCH_FAILED: UInt = 0x35u</code></div>
+<div class="d" id="BTH_ERROR_EXTENDED_INQUIRY_RESPONSE_TOO_LARGE"><code>const val BTH_ERROR_EXTENDED_INQUIRY_RESPONSE_TOO_LARGE: UInt = 0x36u</code></div>
+<div class="d" id="BTH_ERROR_SECURE_SIMPLE_PAIRING_NOT_SUPPORTED_BY_HOST"><code>const val BTH_ERROR_SECURE_SIMPLE_PAIRING_NOT_SUPPORTED_BY_HOST: UInt = 0x37u</code></div>
+<div class="d" id="BTH_ERROR_HOST_BUSY_PAIRING"><code>const val BTH_ERROR_HOST_BUSY_PAIRING: UInt = 0x38u</code></div>
+<div class="d" id="BTH_ERROR_CONNECTION_REJECTED_DUE_TO_NO_SUITABLE_CHANNEL_FOUND"><code>const val BTH_ERROR_CONNECTION_REJECTED_DUE_TO_NO_SUITABLE_CHANNEL_FOUND: UInt = 0x39u</code></div>
+<div class="d" id="BTH_ERROR_CONTROLLER_BUSY"><code>const val BTH_ERROR_CONTROLLER_BUSY: UInt = 0x3au</code></div>
+<div class="d" id="BTH_ERROR_UNACCEPTABLE_CONNECTION_INTERVAL"><code>const val BTH_ERROR_UNACCEPTABLE_CONNECTION_INTERVAL: UInt = 0x3bu</code></div>
+<div class="d" id="BTH_ERROR_DIRECTED_ADVERTISING_TIMEOUT"><code>const val BTH_ERROR_DIRECTED_ADVERTISING_TIMEOUT: UInt = 0x3cu</code></div>
+<div class="d" id="BTH_ERROR_CONNECTION_TERMINATED_DUE_TO_MIC_FAILURE"><code>const val BTH_ERROR_CONNECTION_TERMINATED_DUE_TO_MIC_FAILURE: UInt = 0x3du</code></div>
+<div class="d" id="BTH_ERROR_CONNECTION_FAILED_TO_BE_ESTABLISHED"><code>const val BTH_ERROR_CONNECTION_FAILED_TO_BE_ESTABLISHED: UInt = 0x3eu</code></div>
+<div class="d" id="BTH_ERROR_MAC_CONNECTION_FAILED"><code>const val BTH_ERROR_MAC_CONNECTION_FAILED: UInt = 0x3fu</code></div>
+<div class="d" id="BTH_ERROR_COARSE_CLOCK_ADJUSTMENT_REJECTED"><code>const val BTH_ERROR_COARSE_CLOCK_ADJUSTMENT_REJECTED: UInt = 0x40u</code></div>
+<div class="d" id="BTH_ERROR_TYPE_0_SUBMAP_NOT_DEFINED"><code>const val BTH_ERROR_TYPE_0_SUBMAP_NOT_DEFINED: UInt = 0x41u</code></div>
+<div class="d" id="BTH_ERROR_UNKNOWN_ADVERTISING_IDENTIFIER"><code>const val BTH_ERROR_UNKNOWN_ADVERTISING_IDENTIFIER: UInt = 0x42u</code></div>
+<div class="d" id="BTH_ERROR_LIMIT_REACHED"><code>const val BTH_ERROR_LIMIT_REACHED: UInt = 0x43u</code></div>
+<div class="d" id="BTH_ERROR_OPERATION_CANCELLED_BY_HOST"><code>const val BTH_ERROR_OPERATION_CANCELLED_BY_HOST: UInt = 0x44u</code></div>
+<div class="d" id="BTH_ERROR_PACKET_TOO_LONG"><code>const val BTH_ERROR_PACKET_TOO_LONG: UInt = 0x45u</code></div>
+<div class="d" id="BTH_ERROR_UNSPECIFIED"><code>const val BTH_ERROR_UNSPECIFIED: UInt = 0xffu</code></div>
+<div class="d" id="L2CAP_MIN_MTU"><code>const val L2CAP_MIN_MTU: UInt = 0x30u</code></div>
+<div class="d" id="L2CAP_MAX_MTU"><code>const val L2CAP_MAX_MTU: UInt = 0xffffu</code></div>
+<div class="d" id="L2CAP_DEFAULT_MTU"><code>const val L2CAP_DEFAULT_MTU: UInt = 0x2a0u</code></div>
+<div class="d" id="MAX_L2CAP_PING_DATA_LENGTH"><code>const val MAX_L2CAP_PING_DATA_LENGTH: UInt = 0x2cu</code></div>
+<div class="d" id="MAX_L2CAP_INFO_DATA_LENGTH"><code>const val MAX_L2CAP_INFO_DATA_LENGTH: UInt = 0x2cu</code></div>
+<div class="d" id="BDIF_ADDRESS"><code>const val BDIF_ADDRESS: UInt = 0x1u</code></div>
+<div class="d" id="BDIF_COD"><code>const val BDIF_COD: UInt = 0x2u</code></div>
+<div class="d" id="BDIF_NAME"><code>const val BDIF_NAME: UInt = 0x4u</code></div>
+<div class="d" id="BDIF_PAIRED"><code>const val BDIF_PAIRED: UInt = 0x8u</code></div>
+<div class="d" id="BDIF_PERSONAL"><code>const val BDIF_PERSONAL: UInt = 0x10u</code></div>
+<div class="d" id="BDIF_CONNECTED"><code>const val BDIF_CONNECTED: UInt = 0x20u</code></div>
+<div class="d" id="BDIF_SHORT_NAME"><code>const val BDIF_SHORT_NAME: UInt = 0x40u</code></div>
+<div class="d" id="BDIF_VISIBLE"><code>const val BDIF_VISIBLE: UInt = 0x80u</code></div>
+<div class="d" id="BDIF_SSP_SUPPORTED"><code>const val BDIF_SSP_SUPPORTED: UInt = 0x100u</code></div>
+<div class="d" id="BDIF_SSP_PAIRED"><code>const val BDIF_SSP_PAIRED: UInt = 0x200u</code></div>
+<div class="d" id="BDIF_SSP_MITM_PROTECTED"><code>const val BDIF_SSP_MITM_PROTECTED: UInt = 0x400u</code></div>
+<div class="d" id="BDIF_RSSI"><code>const val BDIF_RSSI: UInt = 0x1000u</code></div>
+<div class="d" id="BDIF_EIR"><code>const val BDIF_EIR: UInt = 0x2000u</code></div>
+<div class="d" id="BDIF_BR"><code>const val BDIF_BR: UInt = 0x4000u</code></div>
+<div class="d" id="BDIF_LE"><code>const val BDIF_LE: UInt = 0x8000u</code></div>
+<div class="d" id="BDIF_LE_PAIRED"><code>const val BDIF_LE_PAIRED: UInt = 0x10000u</code></div>
+<div class="d" id="BDIF_LE_PERSONAL"><code>const val BDIF_LE_PERSONAL: UInt = 0x20000u</code></div>
+<div class="d" id="BDIF_LE_MITM_PROTECTED"><code>const val BDIF_LE_MITM_PROTECTED: UInt = 0x40000u</code></div>
+<div class="d" id="BDIF_LE_PRIVACY_ENABLED"><code>const val BDIF_LE_PRIVACY_ENABLED: UInt = 0x80000u</code></div>
+<div class="d" id="BDIF_LE_RANDOM_ADDRESS_TYPE"><code>const val BDIF_LE_RANDOM_ADDRESS_TYPE: UInt = 0x100000u</code></div>
+<div class="d" id="BDIF_LE_DISCOVERABLE"><code>const val BDIF_LE_DISCOVERABLE: UInt = 0x200000u</code></div>
+<div class="d" id="BDIF_LE_NAME"><code>const val BDIF_LE_NAME: UInt = 0x400000u</code></div>
+<div class="d" id="BDIF_LE_VISIBLE"><code>const val BDIF_LE_VISIBLE: UInt = 0x800000u</code></div>
+<div class="d" id="BDIF_LE_CONNECTED"><code>const val BDIF_LE_CONNECTED: UInt = 0x1000000u</code></div>
+<div class="d" id="BDIF_LE_CONNECTABLE"><code>const val BDIF_LE_CONNECTABLE: UInt = 0x2000000u</code></div>
+<div class="d" id="BDIF_BR_SECURE_CONNECTION_PAIRED"><code>const val BDIF_BR_SECURE_CONNECTION_PAIRED: UInt = 0x8000000u</code></div>
+<div class="d" id="BDIF_LE_SECURE_CONNECTION_PAIRED"><code>const val BDIF_LE_SECURE_CONNECTION_PAIRED: UInt = 0x10000000u</code></div>
+<div class="d" id="BDIF_DEBUGKEY"><code>const val BDIF_DEBUGKEY: UInt = 0x20000000u</code></div>
+<div class="d" id="BDIF_LE_DEBUGKEY"><code>const val BDIF_LE_DEBUGKEY: UInt = 0x40000000u</code></div>
+<div class="d" id="BDIF_TX_POWER"><code>const val BDIF_TX_POWER: UInt = 0x80000000u</code></div>
+<div class="d" id="HCI_CONNECTION_TYPE_ACL"><code>const val HCI_CONNECTION_TYPE_ACL: UInt = 0x1u</code></div>
+<div class="d" id="HCI_CONNECTION_TYPE_SCO"><code>const val HCI_CONNECTION_TYPE_SCO: UInt = 0x2u</code></div>
+<div class="d" id="HCI_CONNECTION_TYPE_LE"><code>const val HCI_CONNECTION_TYPE_LE: UInt = 0x3u</code></div>
+<div class="d" id="HCI_CONNNECTION_TYPE_ACL"><code>const val HCI_CONNNECTION_TYPE_ACL: UInt = 0x1u</code></div>
+<div class="d" id="HCI_CONNNECTION_TYPE_SCO"><code>const val HCI_CONNNECTION_TYPE_SCO: UInt = 0x2u</code></div>
+<div class="d" id="BTH_MAX_SERVICE_NAME_SIZE"><code>const val BTH_MAX_SERVICE_NAME_SIZE: UInt = 0x100u</code></div>
+<div class="d" id="MAX_UUIDS_IN_QUERY"><code>const val MAX_UUIDS_IN_QUERY: UInt = 0xcu</code></div>
+<div class="d" id="BTH_VID_DEFAULT_VALUE"><code>const val BTH_VID_DEFAULT_VALUE: UInt = 0xffffu</code></div>
+<div class="d" id="SDP_ERROR_INVALID_SDP_VERSION"><code>const val SDP_ERROR_INVALID_SDP_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="SDP_ERROR_INVALID_RECORD_HANDLE"><code>const val SDP_ERROR_INVALID_RECORD_HANDLE: UInt = 0x2u</code></div>
+<div class="d" id="SDP_ERROR_INVALID_REQUEST_SYNTAX"><code>const val SDP_ERROR_INVALID_REQUEST_SYNTAX: UInt = 0x3u</code></div>
+<div class="d" id="SDP_ERROR_INVALID_PDU_SIZE"><code>const val SDP_ERROR_INVALID_PDU_SIZE: UInt = 0x4u</code></div>
+<div class="d" id="SDP_ERROR_INVALID_CONTINUATION_STATE"><code>const val SDP_ERROR_INVALID_CONTINUATION_STATE: UInt = 0x5u</code></div>
+<div class="d" id="SDP_ERROR_INSUFFICIENT_RESOURCES"><code>const val SDP_ERROR_INSUFFICIENT_RESOURCES: UInt = 0x6u</code></div>
+<div class="d" id="SDP_ATTRIB_RECORD_HANDLE"><code>const val SDP_ATTRIB_RECORD_HANDLE: UInt = 0x0u</code></div>
+<div class="d" id="SDP_ATTRIB_CLASS_ID_LIST"><code>const val SDP_ATTRIB_CLASS_ID_LIST: UInt = 0x1u</code></div>
+<div class="d" id="SDP_ATTRIB_RECORD_STATE"><code>const val SDP_ATTRIB_RECORD_STATE: UInt = 0x2u</code></div>
+<div class="d" id="SDP_ATTRIB_SERVICE_ID"><code>const val SDP_ATTRIB_SERVICE_ID: UInt = 0x3u</code></div>
+<div class="d" id="SDP_ATTRIB_PROTOCOL_DESCRIPTOR_LIST"><code>const val SDP_ATTRIB_PROTOCOL_DESCRIPTOR_LIST: UInt = 0x4u</code></div>
+<div class="d" id="SDP_ATTRIB_BROWSE_GROUP_LIST"><code>const val SDP_ATTRIB_BROWSE_GROUP_LIST: UInt = 0x5u</code></div>
+<div class="d" id="SDP_ATTRIB_LANG_BASE_ATTRIB_ID_LIST"><code>const val SDP_ATTRIB_LANG_BASE_ATTRIB_ID_LIST: UInt = 0x6u</code></div>
+<div class="d" id="SDP_ATTRIB_INFO_TIME_TO_LIVE"><code>const val SDP_ATTRIB_INFO_TIME_TO_LIVE: UInt = 0x7u</code></div>
+<div class="d" id="SDP_ATTRIB_AVAILABILITY"><code>const val SDP_ATTRIB_AVAILABILITY: UInt = 0x8u</code></div>
+<div class="d" id="SDP_ATTRIB_PROFILE_DESCRIPTOR_LIST"><code>const val SDP_ATTRIB_PROFILE_DESCRIPTOR_LIST: UInt = 0x9u</code></div>
+<div class="d" id="SDP_ATTRIB_DOCUMENTATION_URL"><code>const val SDP_ATTRIB_DOCUMENTATION_URL: UInt = 0xau</code></div>
+<div class="d" id="SDP_ATTRIB_CLIENT_EXECUTABLE_URL"><code>const val SDP_ATTRIB_CLIENT_EXECUTABLE_URL: UInt = 0xbu</code></div>
+<div class="d" id="SDP_ATTRIB_ICON_URL"><code>const val SDP_ATTRIB_ICON_URL: UInt = 0xcu</code></div>
+<div class="d" id="SDP_ATTRIB_ADDITIONAL_PROTOCOL_DESCRIPTOR_LIST"><code>const val SDP_ATTRIB_ADDITIONAL_PROTOCOL_DESCRIPTOR_LIST: UInt = 0xdu</code></div>
+<div class="d" id="SDP_ATTRIB_PROFILE_SPECIFIC"><code>const val SDP_ATTRIB_PROFILE_SPECIFIC: UInt = 0x200u</code></div>
+<div class="d" id="LANG_BASE_LANGUAGE_INDEX"><code>const val LANG_BASE_LANGUAGE_INDEX: UInt = 0x0u</code></div>
+<div class="d" id="LANG_BASE_ENCODING_INDEX"><code>const val LANG_BASE_ENCODING_INDEX: UInt = 0x1u</code></div>
+<div class="d" id="LANG_BASE_OFFSET_INDEX"><code>const val LANG_BASE_OFFSET_INDEX: UInt = 0x2u</code></div>
+<div class="d" id="LANG_DEFAULT_ID"><code>const val LANG_DEFAULT_ID: UInt = 0x100u</code></div>
+<div class="d" id="LANGUAGE_EN_US"><code>const val LANGUAGE_EN_US: UInt = 0x656eu</code></div>
+<div class="d" id="ENCODING_UTF_8"><code>const val ENCODING_UTF_8: UInt = 0x6au</code></div>
+<div class="d" id="STRING_NAME_OFFSET"><code>const val STRING_NAME_OFFSET: UInt = 0x0u</code></div>
+<div class="d" id="STRING_DESCRIPTION_OFFSET"><code>const val STRING_DESCRIPTION_OFFSET: UInt = 0x1u</code></div>
+<div class="d" id="STRING_PROVIDER_NAME_OFFSET"><code>const val STRING_PROVIDER_NAME_OFFSET: UInt = 0x2u</code></div>
+<div class="d" id="SDP_ATTRIB_SDP_VERSION_NUMBER_LIST"><code>const val SDP_ATTRIB_SDP_VERSION_NUMBER_LIST: UInt = 0x200u</code></div>
+<div class="d" id="SDP_ATTRIB_SDP_DATABASE_STATE"><code>const val SDP_ATTRIB_SDP_DATABASE_STATE: UInt = 0x201u</code></div>
+<div class="d" id="SDP_ATTRIB_BROWSE_GROUP_ID"><code>const val SDP_ATTRIB_BROWSE_GROUP_ID: UInt = 0x200u</code></div>
+<div class="d" id="SDP_ATTRIB_CORDLESS_EXTERNAL_NETWORK"><code>const val SDP_ATTRIB_CORDLESS_EXTERNAL_NETWORK: UInt = 0x301u</code></div>
+<div class="d" id="SDP_ATTRIB_FAX_CLASS_1_SUPPORT"><code>const val SDP_ATTRIB_FAX_CLASS_1_SUPPORT: UInt = 0x302u</code></div>
+<div class="d" id="SDP_ATTRIB_FAX_CLASS_2_0_SUPPORT"><code>const val SDP_ATTRIB_FAX_CLASS_2_0_SUPPORT: UInt = 0x303u</code></div>
+<div class="d" id="SDP_ATTRIB_FAX_CLASS_2_SUPPORT"><code>const val SDP_ATTRIB_FAX_CLASS_2_SUPPORT: UInt = 0x304u</code></div>
+<div class="d" id="SDP_ATTRIB_FAX_AUDIO_FEEDBACK_SUPPORT"><code>const val SDP_ATTRIB_FAX_AUDIO_FEEDBACK_SUPPORT: UInt = 0x305u</code></div>
+<div class="d" id="SDP_ATTRIB_HEADSET_REMOTE_AUDIO_VOLUME_CONTROL"><code>const val SDP_ATTRIB_HEADSET_REMOTE_AUDIO_VOLUME_CONTROL: UInt = 0x302u</code></div>
+<div class="d" id="SDP_ATTRIB_LAN_LPSUBNET"><code>const val SDP_ATTRIB_LAN_LPSUBNET: UInt = 0x200u</code></div>
+<div class="d" id="SDP_ATTRIB_OBJECT_PUSH_SUPPORTED_FORMATS_LIST"><code>const val SDP_ATTRIB_OBJECT_PUSH_SUPPORTED_FORMATS_LIST: UInt = 0x303u</code></div>
+<div class="d" id="SDP_ATTRIB_SYNCH_SUPPORTED_DATA_STORES_LIST"><code>const val SDP_ATTRIB_SYNCH_SUPPORTED_DATA_STORES_LIST: UInt = 0x301u</code></div>
+<div class="d" id="SDP_ATTRIB_SERVICE_VERSION"><code>const val SDP_ATTRIB_SERVICE_VERSION: UInt = 0x300u</code></div>
+<div class="d" id="SDP_ATTRIB_PAN_NETWORK_ADDRESS"><code>const val SDP_ATTRIB_PAN_NETWORK_ADDRESS: UInt = 0x306u</code></div>
+<div class="d" id="SDP_ATTRIB_PAN_WAP_GATEWAY"><code>const val SDP_ATTRIB_PAN_WAP_GATEWAY: UInt = 0x307u</code></div>
+<div class="d" id="SDP_ATTRIB_PAN_HOME_PAGE_URL"><code>const val SDP_ATTRIB_PAN_HOME_PAGE_URL: UInt = 0x308u</code></div>
+<div class="d" id="SDP_ATTRIB_PAN_WAP_STACK_TYPE"><code>const val SDP_ATTRIB_PAN_WAP_STACK_TYPE: UInt = 0x309u</code></div>
+<div class="d" id="SDP_ATTRIB_PAN_SECURITY_DESCRIPTION"><code>const val SDP_ATTRIB_PAN_SECURITY_DESCRIPTION: UInt = 0x30au</code></div>
+<div class="d" id="SDP_ATTRIB_PAN_NET_ACCESS_TYPE"><code>const val SDP_ATTRIB_PAN_NET_ACCESS_TYPE: UInt = 0x30bu</code></div>
+<div class="d" id="SDP_ATTRIB_PAN_MAX_NET_ACCESS_RATE"><code>const val SDP_ATTRIB_PAN_MAX_NET_ACCESS_RATE: UInt = 0x30cu</code></div>
+<div class="d" id="SDP_ATTRIB_IMAGING_SUPPORTED_CAPABILITIES"><code>const val SDP_ATTRIB_IMAGING_SUPPORTED_CAPABILITIES: UInt = 0x310u</code></div>
+<div class="d" id="SDP_ATTRIB_IMAGING_SUPPORTED_FEATURES"><code>const val SDP_ATTRIB_IMAGING_SUPPORTED_FEATURES: UInt = 0x311u</code></div>
+<div class="d" id="SDP_ATTRIB_IMAGING_SUPPORTED_FUNCTIONS"><code>const val SDP_ATTRIB_IMAGING_SUPPORTED_FUNCTIONS: UInt = 0x312u</code></div>
+<div class="d" id="SDP_ATTRIB_IMAGING_TOTAL_DATA_CAPACITY"><code>const val SDP_ATTRIB_IMAGING_TOTAL_DATA_CAPACITY: UInt = 0x313u</code></div>
+<div class="d" id="SDP_ATTRIB_DI_SPECIFICATION_ID"><code>const val SDP_ATTRIB_DI_SPECIFICATION_ID: UInt = 0x200u</code></div>
+<div class="d" id="SDP_ATTRIB_DI_VENDOR_ID"><code>const val SDP_ATTRIB_DI_VENDOR_ID: UInt = 0x201u</code></div>
+<div class="d" id="SDP_ATTRIB_DI_PRODUCT_ID"><code>const val SDP_ATTRIB_DI_PRODUCT_ID: UInt = 0x202u</code></div>
+<div class="d" id="SDP_ATTRIB_DI_VERSION"><code>const val SDP_ATTRIB_DI_VERSION: UInt = 0x203u</code></div>
+<div class="d" id="SDP_ATTRIB_DI_PRIMARY_RECORD"><code>const val SDP_ATTRIB_DI_PRIMARY_RECORD: UInt = 0x204u</code></div>
+<div class="d" id="SDP_ATTRIB_DI_VENDOR_ID_SOURCE"><code>const val SDP_ATTRIB_DI_VENDOR_ID_SOURCE: UInt = 0x205u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_DEVICE_RELEASE_NUMBER"><code>const val SDP_ATTRIB_HID_DEVICE_RELEASE_NUMBER: UInt = 0x200u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_PARSER_VERSION"><code>const val SDP_ATTRIB_HID_PARSER_VERSION: UInt = 0x201u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_DEVICE_SUBCLASS"><code>const val SDP_ATTRIB_HID_DEVICE_SUBCLASS: UInt = 0x202u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_COUNTRY_CODE"><code>const val SDP_ATTRIB_HID_COUNTRY_CODE: UInt = 0x203u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_VIRTUAL_CABLE"><code>const val SDP_ATTRIB_HID_VIRTUAL_CABLE: UInt = 0x204u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_RECONNECT_INITIATE"><code>const val SDP_ATTRIB_HID_RECONNECT_INITIATE: UInt = 0x205u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_DESCRIPTOR_LIST"><code>const val SDP_ATTRIB_HID_DESCRIPTOR_LIST: UInt = 0x206u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_LANG_ID_BASE_LIST"><code>const val SDP_ATTRIB_HID_LANG_ID_BASE_LIST: UInt = 0x207u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_SDP_DISABLE"><code>const val SDP_ATTRIB_HID_SDP_DISABLE: UInt = 0x208u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_BATTERY_POWER"><code>const val SDP_ATTRIB_HID_BATTERY_POWER: UInt = 0x209u</code></div>
+<div class="d" id="SDP_ATTRIB_HID_REMOTE_WAKE"><code>const val SDP_ATTRIB_HID_REMOTE_WAKE: UInt = 0x20au</code></div>
+<div class="d" id="SDP_ATTRIB_HID_PROFILE_VERSION"><code>const val SDP_ATTRIB_HID_PROFILE_VERSION: UInt = 0x20bu</code></div>
+<div class="d" id="SDP_ATTRIB_HID_SUPERVISION_TIMEOUT"><code>const val SDP_ATTRIB_HID_SUPERVISION_TIMEOUT: UInt = 0x20cu</code></div>
+<div class="d" id="SDP_ATTRIB_HID_NORMALLY_CONNECTABLE"><code>const val SDP_ATTRIB_HID_NORMALLY_CONNECTABLE: UInt = 0x20du</code></div>
+<div class="d" id="SDP_ATTRIB_HID_BOOT_DEVICE"><code>const val SDP_ATTRIB_HID_BOOT_DEVICE: UInt = 0x20eu</code></div>
+<div class="d" id="SDP_ATTRIB_HID_SSR_HOST_MAX_LATENCY"><code>const val SDP_ATTRIB_HID_SSR_HOST_MAX_LATENCY: UInt = 0x20fu</code></div>
+<div class="d" id="SDP_ATTRIB_HID_SSR_HOST_MIN_TIMEOUT"><code>const val SDP_ATTRIB_HID_SSR_HOST_MIN_TIMEOUT: UInt = 0x210u</code></div>
+<div class="d" id="SDP_ATTRIB_A2DP_SUPPORTED_FEATURES"><code>const val SDP_ATTRIB_A2DP_SUPPORTED_FEATURES: UInt = 0x311u</code></div>
+<div class="d" id="SDP_ATTRIB_AVRCP_SUPPORTED_FEATURES"><code>const val SDP_ATTRIB_AVRCP_SUPPORTED_FEATURES: UInt = 0x311u</code></div>
+<div class="d" id="SDP_ATTRIB_HFP_SUPPORTED_FEATURES"><code>const val SDP_ATTRIB_HFP_SUPPORTED_FEATURES: UInt = 0x311u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_CATEGORY_1"><code>const val AVRCP_SUPPORTED_FEATURES_CATEGORY_1: UInt = 0x1u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_CATEGORY_2"><code>const val AVRCP_SUPPORTED_FEATURES_CATEGORY_2: UInt = 0x2u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_CATEGORY_3"><code>const val AVRCP_SUPPORTED_FEATURES_CATEGORY_3: UInt = 0x4u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_CATEGORY_4"><code>const val AVRCP_SUPPORTED_FEATURES_CATEGORY_4: UInt = 0x8u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_CT_BROWSING"><code>const val AVRCP_SUPPORTED_FEATURES_CT_BROWSING: UInt = 0x40u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_CT_COVER_ART_IMAGE_PROPERTIES"><code>const val AVRCP_SUPPORTED_FEATURES_CT_COVER_ART_IMAGE_PROPERTIES: UInt = 0x80u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_CT_COVER_ART_IMAGE"><code>const val AVRCP_SUPPORTED_FEATURES_CT_COVER_ART_IMAGE: UInt = 0x100u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_CT_COVER_ART_LINKED_THUMBNAIL"><code>const val AVRCP_SUPPORTED_FEATURES_CT_COVER_ART_LINKED_THUMBNAIL: UInt = 0x200u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_TG_PLAYER_APPLICATION_SETTINGS"><code>const val AVRCP_SUPPORTED_FEATURES_TG_PLAYER_APPLICATION_SETTINGS: UInt = 0x10u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_TG_GROUP_NAVIGATION"><code>const val AVRCP_SUPPORTED_FEATURES_TG_GROUP_NAVIGATION: UInt = 0x20u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_TG_BROWSING"><code>const val AVRCP_SUPPORTED_FEATURES_TG_BROWSING: UInt = 0x40u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_TG_MULTIPLE_PLAYER_APPLICATIONS"><code>const val AVRCP_SUPPORTED_FEATURES_TG_MULTIPLE_PLAYER_APPLICATIONS: UInt = 0x80u</code></div>
+<div class="d" id="AVRCP_SUPPORTED_FEATURES_TG_COVER_ART"><code>const val AVRCP_SUPPORTED_FEATURES_TG_COVER_ART: UInt = 0x100u</code></div>
+<div class="d" id="A2DP_SINK_SUPPORTED_FEATURES_HEADPHONE"><code>const val A2DP_SINK_SUPPORTED_FEATURES_HEADPHONE: UInt = 0x1u</code></div>
+<div class="d" id="A2DP_SINK_SUPPORTED_FEATURES_SPEAKER"><code>const val A2DP_SINK_SUPPORTED_FEATURES_SPEAKER: UInt = 0x2u</code></div>
+<div class="d" id="A2DP_SINK_SUPPORTED_FEATURES_RECORDER"><code>const val A2DP_SINK_SUPPORTED_FEATURES_RECORDER: UInt = 0x4u</code></div>
+<div class="d" id="A2DP_SINK_SUPPORTED_FEATURES_AMPLIFIER"><code>const val A2DP_SINK_SUPPORTED_FEATURES_AMPLIFIER: UInt = 0x8u</code></div>
+<div class="d" id="A2DP_SOURCE_SUPPORTED_FEATURES_PLAYER"><code>const val A2DP_SOURCE_SUPPORTED_FEATURES_PLAYER: UInt = 0x1u</code></div>
+<div class="d" id="A2DP_SOURCE_SUPPORTED_FEATURES_MICROPHONE"><code>const val A2DP_SOURCE_SUPPORTED_FEATURES_MICROPHONE: UInt = 0x2u</code></div>
+<div class="d" id="A2DP_SOURCE_SUPPORTED_FEATURES_TUNER"><code>const val A2DP_SOURCE_SUPPORTED_FEATURES_TUNER: UInt = 0x4u</code></div>
+<div class="d" id="A2DP_SOURCE_SUPPORTED_FEATURES_MIXER"><code>const val A2DP_SOURCE_SUPPORTED_FEATURES_MIXER: UInt = 0x8u</code></div>
+<div class="d" id="HFP_AG_SDP_SUPPORTED_FEATURE_THREE_WAY_CALLING"><code>const val HFP_AG_SDP_SUPPORTED_FEATURE_THREE_WAY_CALLING: UInt = 0x1u</code></div>
+<div class="d" id="HFP_AG_SDP_SUPPORTED_FEATURE_ECHO_CANCELLATION"><code>const val HFP_AG_SDP_SUPPORTED_FEATURE_ECHO_CANCELLATION: UInt = 0x2u</code></div>
+<div class="d" id="HFP_AG_SDP_SUPPORTED_FEATURE_VOICE_RECOGNITION"><code>const val HFP_AG_SDP_SUPPORTED_FEATURE_VOICE_RECOGNITION: UInt = 0x4u</code></div>
+<div class="d" id="HFP_AG_SDP_SUPPORTED_FEATURE_INBAND_RING_TONE"><code>const val HFP_AG_SDP_SUPPORTED_FEATURE_INBAND_RING_TONE: UInt = 0x8u</code></div>
+<div class="d" id="HFP_AG_SDP_SUPPORTED_FEATURE_VOICE_TAG"><code>const val HFP_AG_SDP_SUPPORTED_FEATURE_VOICE_TAG: UInt = 0x10u</code></div>
+<div class="d" id="HFP_AG_SDP_SUPPORTED_FEATURE_WIDE_BAND_SPEECH"><code>const val HFP_AG_SDP_SUPPORTED_FEATURE_WIDE_BAND_SPEECH: UInt = 0x20u</code></div>
+<div class="d" id="HFP_AG_SDP_SUPPORTED_FEATURE_ENHANCED_VOICE_RECOGNITION"><code>const val HFP_AG_SDP_SUPPORTED_FEATURE_ENHANCED_VOICE_RECOGNITION: UInt = 0x40u</code></div>
+<div class="d" id="HFP_AG_SDP_SUPPORTED_FEATURE_VOICE_RECOGNITION_TEXT"><code>const val HFP_AG_SDP_SUPPORTED_FEATURE_VOICE_RECOGNITION_TEXT: UInt = 0x80u</code></div>
+<div class="d" id="HFP_AG_SDP_SUPPORTED_FEATURE_SUPER_WIDE_BAND_SPEECH"><code>const val HFP_AG_SDP_SUPPORTED_FEATURE_SUPER_WIDE_BAND_SPEECH: UInt = 0x100u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_THREE_WAY_CALLING"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_THREE_WAY_CALLING: UInt = 0x1u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_ECHO_CANCELLATION"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_ECHO_CANCELLATION: UInt = 0x2u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_VOICE_RECOGNITION"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_VOICE_RECOGNITION: UInt = 0x4u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_INBAND_RING_TONE"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_INBAND_RING_TONE: UInt = 0x8u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_VOICE_TAG"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_VOICE_TAG: UInt = 0x10u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_REJECT_CALL"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_REJECT_CALL: UInt = 0x20u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_ENHANCED_CALL_STATUS"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_ENHANCED_CALL_STATUS: UInt = 0x40u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_ENHANCED_CALL_CONTROL"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_ENHANCED_CALL_CONTROL: UInt = 0x80u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_EXTENDED_ERROR_CODES"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_EXTENDED_ERROR_CODES: UInt = 0x100u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_CODEC_NEGOTIATION"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_CODEC_NEGOTIATION: UInt = 0x200u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_HF_INDICATORS"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_HF_INDICATORS: UInt = 0x400u</code></div>
+<div class="d" id="HFP_AG_BRSF_SUPPORTED_FEATURE_ESCO_S4_SETTINGS"><code>const val HFP_AG_BRSF_SUPPORTED_FEATURE_ESCO_S4_SETTINGS: UInt = 0x800u</code></div>
+<div class="d" id="HFP_NETWORK_NO_ABILITY_TO_REJECT"><code>const val HFP_NETWORK_NO_ABILITY_TO_REJECT: UInt = 0x0u</code></div>
+<div class="d" id="HFP_NETWORK_ABILITY_TO_REJECT"><code>const val HFP_NETWORK_ABILITY_TO_REJECT: UInt = 0x1u</code></div>
+<div class="d" id="HFP_HF_SDP_SUPPORTED_FEATURE_ECHO_CANCELLATION"><code>const val HFP_HF_SDP_SUPPORTED_FEATURE_ECHO_CANCELLATION: UInt = 0x1u</code></div>
+<div class="d" id="HFP_HF_SDP_SUPPORTED_FEATURE_THREE_WAY_CALLING"><code>const val HFP_HF_SDP_SUPPORTED_FEATURE_THREE_WAY_CALLING: UInt = 0x2u</code></div>
+<div class="d" id="HFP_HF_SDP_SUPPORTED_FEATURE_CLI_PRESENTATION"><code>const val HFP_HF_SDP_SUPPORTED_FEATURE_CLI_PRESENTATION: UInt = 0x4u</code></div>
+<div class="d" id="HFP_HF_SDP_SUPPORTED_FEATURE_VOICE_RECOGNITION"><code>const val HFP_HF_SDP_SUPPORTED_FEATURE_VOICE_RECOGNITION: UInt = 0x8u</code></div>
+<div class="d" id="HFP_HF_SDP_SUPPORTED_FEATURE_REMOTE_VOLUME_CONTROL"><code>const val HFP_HF_SDP_SUPPORTED_FEATURE_REMOTE_VOLUME_CONTROL: UInt = 0x10u</code></div>
+<div class="d" id="HFP_HF_SDP_SUPPORTED_FEATURE_WIDE_BAND_SPEECH"><code>const val HFP_HF_SDP_SUPPORTED_FEATURE_WIDE_BAND_SPEECH: UInt = 0x20u</code></div>
+<div class="d" id="HFP_HF_SDP_SUPPORTED_FEATURE_ENHANCED_VOICE_RECOGNITION"><code>const val HFP_HF_SDP_SUPPORTED_FEATURE_ENHANCED_VOICE_RECOGNITION: UInt = 0x40u</code></div>
+<div class="d" id="HFP_HF_SDP_SUPPORTED_FEATURE_SUPER_WIDE_BAND_SPEECH"><code>const val HFP_HF_SDP_SUPPORTED_FEATURE_SUPER_WIDE_BAND_SPEECH: UInt = 0x80u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_ECHO_CANCELLATION"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_ECHO_CANCELLATION: UInt = 0x1u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_THREE_WAY_CALLING"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_THREE_WAY_CALLING: UInt = 0x2u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_CLI_PRESENTATION"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_CLI_PRESENTATION: UInt = 0x4u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_VOICE_RECOGNITION"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_VOICE_RECOGNITION: UInt = 0x8u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_REMOTE_VOLUME_CONTROL"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_REMOTE_VOLUME_CONTROL: UInt = 0x10u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_ENHANCED_CALL_STATUS"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_ENHANCED_CALL_STATUS: UInt = 0x20u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_ENHANCED_CALL_CONTROL"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_ENHANCED_CALL_CONTROL: UInt = 0x40u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_CODEC_NEGOTIATION"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_CODEC_NEGOTIATION: UInt = 0x80u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_HF_INDICATORS"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_HF_INDICATORS: UInt = 0x100u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_ESCO_S4_SETTINGS"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_ESCO_S4_SETTINGS: UInt = 0x200u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_ENHANCED_VOICE_RECOGNITION"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_ENHANCED_VOICE_RECOGNITION: UInt = 0x400u</code></div>
+<div class="d" id="HFP_HF_BRSF_SUPPORTED_FEATURE_VOICE_RECOGNITION_TEXT"><code>const val HFP_HF_BRSF_SUPPORTED_FEATURE_VOICE_RECOGNITION_TEXT: UInt = 0x800u</code></div>
+<div class="d" id="CORDLESS_EXTERNAL_NETWORK_PSTN"><code>const val CORDLESS_EXTERNAL_NETWORK_PSTN: UInt = 0x1u</code></div>
+<div class="d" id="CORDLESS_EXTERNAL_NETWORK_ISDN"><code>const val CORDLESS_EXTERNAL_NETWORK_ISDN: UInt = 0x2u</code></div>
+<div class="d" id="CORDLESS_EXTERNAL_NETWORK_GSM"><code>const val CORDLESS_EXTERNAL_NETWORK_GSM: UInt = 0x3u</code></div>
+<div class="d" id="CORDLESS_EXTERNAL_NETWORK_CDMA"><code>const val CORDLESS_EXTERNAL_NETWORK_CDMA: UInt = 0x4u</code></div>
+<div class="d" id="CORDLESS_EXTERNAL_NETWORK_ANALOG_CELLULAR"><code>const val CORDLESS_EXTERNAL_NETWORK_ANALOG_CELLULAR: UInt = 0x5u</code></div>
+<div class="d" id="CORDLESS_EXTERNAL_NETWORK_PACKET_SWITCHED"><code>const val CORDLESS_EXTERNAL_NETWORK_PACKET_SWITCHED: UInt = 0x6u</code></div>
+<div class="d" id="CORDLESS_EXTERNAL_NETWORK_OTHER"><code>const val CORDLESS_EXTERNAL_NETWORK_OTHER: UInt = 0x7u</code></div>
+<div class="d" id="OBJECT_PUSH_FORMAT_VCARD_2_1"><code>const val OBJECT_PUSH_FORMAT_VCARD_2_1: UInt = 0x1u</code></div>
+<div class="d" id="OBJECT_PUSH_FORMAT_VCARD_3_0"><code>const val OBJECT_PUSH_FORMAT_VCARD_3_0: UInt = 0x2u</code></div>
+<div class="d" id="OBJECT_PUSH_FORMAT_VCAL_1_0"><code>const val OBJECT_PUSH_FORMAT_VCAL_1_0: UInt = 0x3u</code></div>
+<div class="d" id="OBJECT_PUSH_FORMAT_ICAL_2_0"><code>const val OBJECT_PUSH_FORMAT_ICAL_2_0: UInt = 0x4u</code></div>
+<div class="d" id="OBJECT_PUSH_FORMAT_VNOTE"><code>const val OBJECT_PUSH_FORMAT_VNOTE: UInt = 0x5u</code></div>
+<div class="d" id="OBJECT_PUSH_FORMAT_VMESSAGE"><code>const val OBJECT_PUSH_FORMAT_VMESSAGE: UInt = 0x6u</code></div>
+<div class="d" id="OBJECT_PUSH_FORMAT_ANY"><code>const val OBJECT_PUSH_FORMAT_ANY: UInt = 0xffu</code></div>
+<div class="d" id="SYNCH_DATA_STORE_PHONEBOOK"><code>const val SYNCH_DATA_STORE_PHONEBOOK: UInt = 0x1u</code></div>
+<div class="d" id="SYNCH_DATA_STORE_CALENDAR"><code>const val SYNCH_DATA_STORE_CALENDAR: UInt = 0x3u</code></div>
+<div class="d" id="SYNCH_DATA_STORE_NOTES"><code>const val SYNCH_DATA_STORE_NOTES: UInt = 0x5u</code></div>
+<div class="d" id="SYNCH_DATA_STORE_MESSAGES"><code>const val SYNCH_DATA_STORE_MESSAGES: UInt = 0x6u</code></div>
+<div class="d" id="DI_VENDOR_ID_SOURCE_BLUETOOTH_SIG"><code>const val DI_VENDOR_ID_SOURCE_BLUETOOTH_SIG: UInt = 0x1u</code></div>
+<div class="d" id="DI_VENDOR_ID_SOURCE_USB_IF"><code>const val DI_VENDOR_ID_SOURCE_USB_IF: UInt = 0x2u</code></div>
+<div class="d" id="PSM_SDP"><code>const val PSM_SDP: UInt = 0x1u</code></div>
+<div class="d" id="PSM_RFCOMM"><code>const val PSM_RFCOMM: UInt = 0x3u</code></div>
+<div class="d" id="PSM_TCS_BIN"><code>const val PSM_TCS_BIN: UInt = 0x5u</code></div>
+<div class="d" id="PSM_TCS_BIN_CORDLESS"><code>const val PSM_TCS_BIN_CORDLESS: UInt = 0x7u</code></div>
+<div class="d" id="PSM_BNEP"><code>const val PSM_BNEP: UInt = 0xfu</code></div>
+<div class="d" id="PSM_HID_CONTROL"><code>const val PSM_HID_CONTROL: UInt = 0x11u</code></div>
+<div class="d" id="PSM_HID_INTERRUPT"><code>const val PSM_HID_INTERRUPT: UInt = 0x13u</code></div>
+<div class="d" id="PSM_UPNP"><code>const val PSM_UPNP: UInt = 0x15u</code></div>
+<div class="d" id="PSM_AVCTP"><code>const val PSM_AVCTP: UInt = 0x17u</code></div>
+<div class="d" id="PSM_AVDTP"><code>const val PSM_AVDTP: UInt = 0x19u</code></div>
+<div class="d" id="PSM_AVCTP_BROWSE"><code>const val PSM_AVCTP_BROWSE: UInt = 0x1bu</code></div>
+<div class="d" id="PSM_UDI_C_PLANE"><code>const val PSM_UDI_C_PLANE: UInt = 0x1du</code></div>
+<div class="d" id="PSM_ATT"><code>const val PSM_ATT: UInt = 0x1fu</code></div>
+<div class="d" id="PSM_3DSP"><code>const val PSM_3DSP: UInt = 0x21u</code></div>
+<div class="d" id="PSM_LE_IPSP"><code>const val PSM_LE_IPSP: UInt = 0x23u</code></div>
+<div class="d" id="STR_ADDR_FMTA"><code>const val STR_ADDR_FMTA: String = &quot;(%02x:%02x:%02x:%02x:%02x:%02x)&quot;</code></div>
+<div class="d" id="STR_ADDR_FMTW"><code>const val STR_ADDR_FMTW: String = &quot;(%02x:%02x:%02x:%02x:%02x:%02x)&quot;</code></div>
+<div class="d" id="STR_ADDR_SHORT_FMTA"><code>const val STR_ADDR_SHORT_FMTA: String = &quot;%04x%08x&quot;</code></div>
+<div class="d" id="STR_ADDR_SHORT_FMTW"><code>const val STR_ADDR_SHORT_FMTW: String = &quot;%04x%08x&quot;</code></div>
+<div class="d" id="STR_USBHCI_CLASS_HARDWAREIDA"><code>const val STR_USBHCI_CLASS_HARDWAREIDA: String = &quot;USB\\Class_E0&amp;SubClass_01&amp;Prot_01&quot;</code></div>
+<div class="d" id="STR_USBHCI_CLASS_HARDWAREIDW"><code>const val STR_USBHCI_CLASS_HARDWAREIDW: String = &quot;USB\\Class_E0&amp;SubClass_01&amp;Prot_01&quot;</code></div>
+<div class="d" id="STR_ADDR_FMT"><code>const val STR_ADDR_FMT: String = &quot;(%02x:%02x:%02x:%02x:%02x:%02x)&quot;</code></div>
+<div class="d" id="STR_ADDR_SHORT_FMT"><code>const val STR_ADDR_SHORT_FMT: String = &quot;%04x%08x&quot;</code></div>
+<div class="d" id="STR_USBHCI_CLASS_HARDWAREID"><code>const val STR_USBHCI_CLASS_HARDWAREID: String = &quot;USB\\Class_E0&amp;SubClass_01&amp;Prot_01&quot;</code></div>
+<div class="d" id="BTH_IOCTL_BASE"><code>const val BTH_IOCTL_BASE: UInt = 0x0u</code></div>
+<div class="d" id="SDP_CONNECT_CACHE"><code>const val SDP_CONNECT_CACHE: UInt = 0x1u</code></div>
+<div class="d" id="SDP_CONNECT_ALLOW_PIN"><code>const val SDP_CONNECT_ALLOW_PIN: UInt = 0x2u</code></div>
+<div class="d" id="SDP_REQUEST_TO_DEFAULT"><code>const val SDP_REQUEST_TO_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="SDP_REQUEST_TO_MIN"><code>const val SDP_REQUEST_TO_MIN: UInt = 0xau</code></div>
+<div class="d" id="SDP_REQUEST_TO_MAX"><code>const val SDP_REQUEST_TO_MAX: UInt = 0x2du</code></div>
+<div class="d" id="SERVICE_OPTION_DO_NOT_PUBLISH"><code>const val SERVICE_OPTION_DO_NOT_PUBLISH: UInt = 0x2u</code></div>
+<div class="d" id="SERVICE_OPTION_NO_PUBLIC_BROWSE"><code>const val SERVICE_OPTION_NO_PUBLIC_BROWSE: UInt = 0x4u</code></div>
+<div class="d" id="SERVICE_OPTION_DO_NOT_PUBLISH_EIR"><code>const val SERVICE_OPTION_DO_NOT_PUBLISH_EIR: UInt = 0x8u</code></div>
+<div class="d" id="SERVICE_SECURITY_USE_DEFAULTS"><code>const val SERVICE_SECURITY_USE_DEFAULTS: UInt = 0x0u</code></div>
+<div class="d" id="SERVICE_SECURITY_NONE"><code>const val SERVICE_SECURITY_NONE: UInt = 0x1u</code></div>
+<div class="d" id="SERVICE_SECURITY_AUTHORIZE"><code>const val SERVICE_SECURITY_AUTHORIZE: UInt = 0x2u</code></div>
+<div class="d" id="SERVICE_SECURITY_AUTHENTICATE"><code>const val SERVICE_SECURITY_AUTHENTICATE: UInt = 0x4u</code></div>
+<div class="d" id="SERVICE_SECURITY_ENCRYPT_REQUIRED"><code>const val SERVICE_SECURITY_ENCRYPT_REQUIRED: UInt = 0x10u</code></div>
+<div class="d" id="SERVICE_SECURITY_ENCRYPT_OPTIONAL"><code>const val SERVICE_SECURITY_ENCRYPT_OPTIONAL: UInt = 0x20u</code></div>
+<div class="d" id="SERVICE_SECURITY_DISABLED"><code>const val SERVICE_SECURITY_DISABLED: UInt = 0x10000000u</code></div>
+<div class="d" id="SERVICE_SECURITY_NO_ASK"><code>const val SERVICE_SECURITY_NO_ASK: UInt = 0x20000000u</code></div>
+<div class="d" id="SDP_SEARCH_NO_PARSE_CHECK"><code>const val SDP_SEARCH_NO_PARSE_CHECK: UInt = 0x1u</code></div>
+<div class="d" id="SDP_SEARCH_NO_FORMAT_CHECK"><code>const val SDP_SEARCH_NO_FORMAT_CHECK: UInt = 0x2u</code></div>
+<div class="d" id="BTH_HOST_FEATURE_ENHANCED_RETRANSMISSION_MODE"><code>const val BTH_HOST_FEATURE_ENHANCED_RETRANSMISSION_MODE: ULong = 0x1uL</code></div>
+<div class="d" id="BTH_HOST_FEATURE_STREAMING_MODE"><code>const val BTH_HOST_FEATURE_STREAMING_MODE: ULong = 0x2uL</code></div>
+<div class="d" id="BTH_HOST_FEATURE_LOW_ENERGY"><code>const val BTH_HOST_FEATURE_LOW_ENERGY: ULong = 0x4uL</code></div>
+<div class="d" id="BTH_HOST_FEATURE_SCO_HCI"><code>const val BTH_HOST_FEATURE_SCO_HCI: ULong = 0x8uL</code></div>
+<div class="d" id="BTH_HOST_FEATURE_SCO_HCIBYPASS"><code>const val BTH_HOST_FEATURE_SCO_HCIBYPASS: ULong = 0x10uL</code></div>
+<div class="d" id="BLUETOOTH_MAX_NAME_SIZE"><code>const val BLUETOOTH_MAX_NAME_SIZE: UInt = 0xf8u</code></div>
+<div class="d" id="BLUETOOTH_MAX_PASSKEY_SIZE"><code>const val BLUETOOTH_MAX_PASSKEY_SIZE: UInt = 0x10u</code></div>
+<div class="d" id="BLUETOOTH_MAX_PASSKEY_BUFFER_SIZE"><code>const val BLUETOOTH_MAX_PASSKEY_BUFFER_SIZE: UInt = 0x11u</code></div>
+<div class="d" id="BLUETOOTH_MAX_SERVICE_NAME_SIZE"><code>const val BLUETOOTH_MAX_SERVICE_NAME_SIZE: UInt = 0x100u</code></div>
+<div class="d" id="BLUETOOTH_DEVICE_NAME_SIZE"><code>const val BLUETOOTH_DEVICE_NAME_SIZE: UInt = 0x100u</code></div>
+<div class="d" id="BLUETOOTH_SERVICE_DISABLE"><code>const val BLUETOOTH_SERVICE_DISABLE: UInt = 0x0u</code></div>
+<div class="d" id="BLUETOOTH_SERVICE_ENABLE"><code>const val BLUETOOTH_SERVICE_ENABLE: UInt = 0x1u</code></div>
+<div class="d" id="GUID_BLUETOOTHLE_DEVICE_INTERFACE"><code>val GUID_BLUETOOTHLE_DEVICE_INTERFACE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_BLUETOOTH_GATT_SERVICE_DEVICE_INTERFACE"><code>val GUID_BLUETOOTH_GATT_SERVICE_DEVICE_INTERFACE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BTH_LE_ATT_BLUETOOTH_BASE_GUID"><code>val BTH_LE_ATT_BLUETOOTH_BASE_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BTH_LE_SERVICE_GAP"><code>const val BTH_LE_SERVICE_GAP: UInt = 0x1800u</code></div>
+<div class="d" id="BTH_LE_SERVICE_GATT"><code>const val BTH_LE_SERVICE_GATT: UInt = 0x1801u</code></div>
+<div class="d" id="BTH_LE_GATT_ATTRIBUTE_TYPE_PRIMARY_SERVICE"><code>const val BTH_LE_GATT_ATTRIBUTE_TYPE_PRIMARY_SERVICE: UInt = 0x2800u</code></div>
+<div class="d" id="BTH_LE_GATT_ATTRIBUTE_TYPE_SECONDARY_SERVICE"><code>const val BTH_LE_GATT_ATTRIBUTE_TYPE_SECONDARY_SERVICE: UInt = 0x2801u</code></div>
+<div class="d" id="BTH_LE_GATT_ATTRIBUTE_TYPE_INCLUDE"><code>const val BTH_LE_GATT_ATTRIBUTE_TYPE_INCLUDE: UInt = 0x2802u</code></div>
+<div class="d" id="BTH_LE_GATT_ATTRIBUTE_TYPE_CHARACTERISTIC"><code>const val BTH_LE_GATT_ATTRIBUTE_TYPE_CHARACTERISTIC: UInt = 0x2803u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_EXTENDED_PROPERTIES"><code>const val BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_EXTENDED_PROPERTIES: UInt = 0x2900u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_USER_DESCRIPTION"><code>const val BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_USER_DESCRIPTION: UInt = 0x2901u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_CLIENT_CONFIGURATION"><code>const val BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_CLIENT_CONFIGURATION: UInt = 0x2902u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_SERVER_CONFIGURATION"><code>const val BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_SERVER_CONFIGURATION: UInt = 0x2903u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_FORMAT"><code>const val BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_FORMAT: UInt = 0x2904u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_AGGREGATE_FORMAT"><code>const val BTH_LE_GATT_CHARACTERISTIC_DESCRIPTOR_AGGREGATE_FORMAT: UInt = 0x2905u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_TYPE_DEVICE_NAME"><code>const val BTH_LE_GATT_CHARACTERISTIC_TYPE_DEVICE_NAME: UInt = 0x2a00u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_TYPE_APPEARANCE"><code>const val BTH_LE_GATT_CHARACTERISTIC_TYPE_APPEARANCE: UInt = 0x2a01u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_TYPE_PERIPHERAL_PRIVACY_FLAG"><code>const val BTH_LE_GATT_CHARACTERISTIC_TYPE_PERIPHERAL_PRIVACY_FLAG: UInt = 0x2a02u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_TYPE_RECONNECTION_ADDRESS"><code>const val BTH_LE_GATT_CHARACTERISTIC_TYPE_RECONNECTION_ADDRESS: UInt = 0x2a03u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_TYPE_PERIPHERAL_PREFERED_CONNECTION_PARAMETER"><code>const val BTH_LE_GATT_CHARACTERISTIC_TYPE_PERIPHERAL_PREFERED_CONNECTION_PARAMETER: UInt = 0x2a04u</code></div>
+<div class="d" id="BTH_LE_GATT_CHARACTERISTIC_TYPE_SERVICE_CHANGED"><code>const val BTH_LE_GATT_CHARACTERISTIC_TYPE_SERVICE_CHANGED: UInt = 0x2a05u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_OFFSET"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_OFFSET: UInt = 0x6u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_MASK"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_MASK: UInt = 0x3ffu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_SUB_CATEGORY_MASK"><code>const val BTH_LE_GAP_APPEARANCE_SUB_CATEGORY_MASK: UInt = 0x3fu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_UNCATEGORIZED"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_UNCATEGORIZED: UInt = 0x0u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_PHONE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_PHONE: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_COMPUTER"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_COMPUTER: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_WATCH"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_WATCH: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_CLOCK"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_CLOCK: UInt = 0x4u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_DISPLAY"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_DISPLAY: UInt = 0x5u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_REMOTE_CONTROL"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_REMOTE_CONTROL: UInt = 0x6u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_EYE_GLASSES"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_EYE_GLASSES: UInt = 0x7u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_TAG"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_TAG: UInt = 0x8u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_KEYRING"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_KEYRING: UInt = 0x9u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_MEDIA_PLAYER"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_MEDIA_PLAYER: UInt = 0xau</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_BARCODE_SCANNER"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_BARCODE_SCANNER: UInt = 0xbu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_THERMOMETER"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_THERMOMETER: UInt = 0xcu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_HEART_RATE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_HEART_RATE: UInt = 0xdu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_BLOOD_PRESSURE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_BLOOD_PRESSURE: UInt = 0xeu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_HID"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_HID: UInt = 0xfu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_GLUCOSE_METER"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_GLUCOSE_METER: UInt = 0x10u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_RUNNING_WALKING_SENSOR"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_RUNNING_WALKING_SENSOR: UInt = 0x11u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_CYCLING"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_CYCLING: UInt = 0x12u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_CONTROL_DEVICE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_CONTROL_DEVICE: UInt = 0x13u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_NETWORK_DEVICE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_NETWORK_DEVICE: UInt = 0x14u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_SENSOR"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_SENSOR: UInt = 0x15u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_LIGHT_FIXTURES"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_LIGHT_FIXTURES: UInt = 0x16u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_FAN"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_FAN: UInt = 0x17u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_HVAC"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_HVAC: UInt = 0x18u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_AIR_CONDITIONING"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_AIR_CONDITIONING: UInt = 0x19u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_HUMIDIFIER"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_HUMIDIFIER: UInt = 0x1au</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_HEATING"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_HEATING: UInt = 0x1bu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_ACCESS_CONTROL"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_ACCESS_CONTROL: UInt = 0x1cu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_MOTORIZED_DEVICE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_MOTORIZED_DEVICE: UInt = 0x1du</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_POWER_DEVICE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_POWER_DEVICE: UInt = 0x1eu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_LIGHT_SOURCE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_LIGHT_SOURCE: UInt = 0x1fu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_WINDOW_COVERING"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_WINDOW_COVERING: UInt = 0x20u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_AUDIO_SINK"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_AUDIO_SINK: UInt = 0x21u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_AUDIO_SOURCE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_AUDIO_SOURCE: UInt = 0x22u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_MOTORIZED_VEHICLE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_MOTORIZED_VEHICLE: UInt = 0x23u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_DOMESTIC_APPLIANCE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_DOMESTIC_APPLIANCE: UInt = 0x24u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_WEARABLE_AUDIO_DEVICE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_WEARABLE_AUDIO_DEVICE: UInt = 0x25u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_AIRCRAFT"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_AIRCRAFT: UInt = 0x26u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_AV_EQUIPMENT"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_AV_EQUIPMENT: UInt = 0x27u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_DISPLAY_EQUIPMENT"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_DISPLAY_EQUIPMENT: UInt = 0x28u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_HEARING_AID"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_HEARING_AID: UInt = 0x29u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_GAMING"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_GAMING: UInt = 0x2au</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_SIGNAGE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_SIGNAGE: UInt = 0x2bu</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_PLUSE_OXIMETER"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_PLUSE_OXIMETER: UInt = 0x31u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_WEIGHT_SCALE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_WEIGHT_SCALE: UInt = 0x32u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_PERSONAL_MOBILITY_DEVICE"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_PERSONAL_MOBILITY_DEVICE: UInt = 0x33u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_CONTINUOUS_GLUCOSE_MONITOR"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_CONTINUOUS_GLUCOSE_MONITOR: UInt = 0x34u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_INSULIN_PUMP"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_INSULIN_PUMP: UInt = 0x35u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_MEDICATION_DELIVERY"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_MEDICATION_DELIVERY: UInt = 0x36u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CATEGORY_OUTDOOR_SPORTS_ACTIVITY"><code>const val BTH_LE_GAP_APPEARANCE_CATEGORY_OUTDOOR_SPORTS_ACTIVITY: UInt = 0x51u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_SUBCATEGORY_GENERIC"><code>const val BTH_LE_GAP_APPEARANCE_SUBCATEGORY_GENERIC: UInt = 0x0u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_WATCH_SUBCATEGORY_SPORTS_WATCH"><code>const val BTH_LE_GAP_APPEARANCE_WATCH_SUBCATEGORY_SPORTS_WATCH: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_THERMOMETER_SUBCATEGORY_EAR"><code>const val BTH_LE_GAP_APPEARANCE_THERMOMETER_SUBCATEGORY_EAR: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HEART_RATE_SUBCATEGORY_HEART_RATE_BELT"><code>const val BTH_LE_GAP_APPEARANCE_HEART_RATE_SUBCATEGORY_HEART_RATE_BELT: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_BLOOD_PRESSURE_SUBCATEGORY_ARM"><code>const val BTH_LE_GAP_APPEARANCE_BLOOD_PRESSURE_SUBCATEGORY_ARM: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_BLOOD_PRESSURE_SUBCATEGORY_WRIST"><code>const val BTH_LE_GAP_APPEARANCE_BLOOD_PRESSURE_SUBCATEGORY_WRIST: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_KEYBOARD"><code>const val BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_KEYBOARD: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_MOUSE"><code>const val BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_MOUSE: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_JOYSTICK"><code>const val BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_JOYSTICK: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_GAMEPAD"><code>const val BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_GAMEPAD: UInt = 0x4u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_DIGITIZER_TABLET"><code>const val BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_DIGITIZER_TABLET: UInt = 0x5u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_CARD_READER"><code>const val BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_CARD_READER: UInt = 0x6u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_DIGITAL_PEN"><code>const val BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_DIGITAL_PEN: UInt = 0x7u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_BARCODE_SCANNER"><code>const val BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_BARCODE_SCANNER: UInt = 0x8u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_TOUCHPAD"><code>const val BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_TOUCHPAD: UInt = 0x9u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_PRESENTATION_REMOTE"><code>const val BTH_LE_GAP_APPEARANCE_HID_SUBCATEGORY_PRESENTATION_REMOTE: UInt = 0xau</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_RUNNING_WALKING_SENSOR_SUBCATEGORY_IN_SHOE"><code>const val BTH_LE_GAP_APPEARANCE_RUNNING_WALKING_SENSOR_SUBCATEGORY_IN_SHOE: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_RUNNING_WALKING_SENSOR_SUBCATEGORY_ON_SHOE"><code>const val BTH_LE_GAP_APPEARANCE_RUNNING_WALKING_SENSOR_SUBCATEGORY_ON_SHOE: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_RUNNING_WALKING_SENSOR_SUBCATEGORY_ON_HIP"><code>const val BTH_LE_GAP_APPEARANCE_RUNNING_WALKING_SENSOR_SUBCATEGORY_ON_HIP: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CYCLING_SUBCATEGORY_CYCLING_COMPUTER"><code>const val BTH_LE_GAP_APPEARANCE_CYCLING_SUBCATEGORY_CYCLING_COMPUTER: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CYCLING_SUBCATEGORY_SPEED_SENSOR"><code>const val BTH_LE_GAP_APPEARANCE_CYCLING_SUBCATEGORY_SPEED_SENSOR: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CYCLING_SUBCATEGORY_CADENCE_SENSOR"><code>const val BTH_LE_GAP_APPEARANCE_CYCLING_SUBCATEGORY_CADENCE_SENSOR: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CYCLING_SUBCATEGORY_POWER_SENSOR"><code>const val BTH_LE_GAP_APPEARANCE_CYCLING_SUBCATEGORY_POWER_SENSOR: UInt = 0x4u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_CYCLING_SUBCATEGORY_SPEED_AND_CADENCE_SENSOR"><code>const val BTH_LE_GAP_APPEARANCE_CYCLING_SUBCATEGORY_SPEED_AND_CADENCE_SENSOR: UInt = 0x5u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SINK_SUBCATEGORY_STANDALONE_SPEAKER"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SINK_SUBCATEGORY_STANDALONE_SPEAKER: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SINK_SUBCATEGORY_SOUNDBAR"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SINK_SUBCATEGORY_SOUNDBAR: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SINK_SUBCATEGORY_BOOKSHELF_SPEAKER"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SINK_SUBCATEGORY_BOOKSHELF_SPEAKER: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SINK_SUBCATEGORY_STANDMOUNTED_SPEAKER"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SINK_SUBCATEGORY_STANDMOUNTED_SPEAKER: UInt = 0x4u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SINK_SUBCATEGORY_SPEAKERPHONE"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SINK_SUBCATEGORY_SPEAKERPHONE: UInt = 0x5u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_MICROPHONE"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_MICROPHONE: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_ALARM"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_ALARM: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_BELL"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_BELL: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_HORN"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_HORN: UInt = 0x4u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_BROADCASTING_DEVICE"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_BROADCASTING_DEVICE: UInt = 0x5u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_SERVICE_DESK"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_SERVICE_DESK: UInt = 0x6u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_KIOSK"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_KIOSK: UInt = 0x7u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_BROADCASTING_ROOM"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_BROADCASTING_ROOM: UInt = 0x8u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_AUDITORIUM"><code>const val BTH_LE_GAP_APPEARANCE_AUDIO_SOURCE_SUBCATEGORY_AUDITORIUM: UInt = 0x9u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_WEARABLE_AUDIO_DEVICE_SUBCATEGORY_EARBUD"><code>const val BTH_LE_GAP_APPEARANCE_WEARABLE_AUDIO_DEVICE_SUBCATEGORY_EARBUD: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_WEARABLE_AUDIO_DEVICE_SUBCATEGORY_HEADSET"><code>const val BTH_LE_GAP_APPEARANCE_WEARABLE_AUDIO_DEVICE_SUBCATEGORY_HEADSET: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_WEARABLE_AUDIO_DEVICE_SUBCATEGORY_HEADPHONES"><code>const val BTH_LE_GAP_APPEARANCE_WEARABLE_AUDIO_DEVICE_SUBCATEGORY_HEADPHONES: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_WEARABLE_AUDIO_DEVICE_SUBCATEGORY_NECKBAND"><code>const val BTH_LE_GAP_APPEARANCE_WEARABLE_AUDIO_DEVICE_SUBCATEGORY_NECKBAND: UInt = 0x4u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HEARING_AID_SUBCATEGORY_IN_EAR_HEARING_AID"><code>const val BTH_LE_GAP_APPEARANCE_HEARING_AID_SUBCATEGORY_IN_EAR_HEARING_AID: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HEARING_AID_SUBCATEGORY_BEHIND_EAR_HEARING_AID"><code>const val BTH_LE_GAP_APPEARANCE_HEARING_AID_SUBCATEGORY_BEHIND_EAR_HEARING_AID: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_HEARING_AID_SUBCATEGORY_COCHLEAR_IMPLANT"><code>const val BTH_LE_GAP_APPEARANCE_HEARING_AID_SUBCATEGORY_COCHLEAR_IMPLANT: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_PULSE_OXIMETER_SUBCATEGORY_FINGERTIP"><code>const val BTH_LE_GAP_APPEARANCE_PULSE_OXIMETER_SUBCATEGORY_FINGERTIP: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_PULSE_OXIMETER_SUBCATEGORY_WRIST_WORN"><code>const val BTH_LE_GAP_APPEARANCE_PULSE_OXIMETER_SUBCATEGORY_WRIST_WORN: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_OUTDOOR_SPORTS_ACTIVITY_SUBCATEGORY_LOCATION_DISPLAY_DEVICE"><code>const val BTH_LE_GAP_APPEARANCE_OUTDOOR_SPORTS_ACTIVITY_SUBCATEGORY_LOCATION_DISPLAY_DEVICE: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_OUTDOOR_SPORTS_ACTIVITY_SUBCATEGORY_LOCATION_NAVIGATION_DISPLAY_DEVICE"><code>const val BTH_LE_GAP_APPEARANCE_OUTDOOR_SPORTS_ACTIVITY_SUBCATEGORY_LOCATION_NAVIGATION_DISPLAY_DEVICE: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_OUTDOOR_SPORTS_ACTIVITY_SUBCATEGORY_LOCATION_POD"><code>const val BTH_LE_GAP_APPEARANCE_OUTDOOR_SPORTS_ACTIVITY_SUBCATEGORY_LOCATION_POD: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_GAP_APPEARANCE_OUTDOOR_SPORTS_ACTIVITY_SUBCATEGORY_LOCATION_NAVIGATION_POD"><code>const val BTH_LE_GAP_APPEARANCE_OUTDOOR_SPORTS_ACTIVITY_SUBCATEGORY_LOCATION_NAVIGATION_POD: UInt = 0x4u</code></div>
+<div class="d" id="BTH_LE_GATT_DEFAULT_MAX_INCLUDED_SERVICES_DEPTH"><code>const val BTH_LE_GATT_DEFAULT_MAX_INCLUDED_SERVICES_DEPTH: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_ATT_TRANSACTION_TIMEOUT"><code>const val BTH_LE_ATT_TRANSACTION_TIMEOUT: UInt = 0x1eu</code></div>
+<div class="d" id="BTH_LE_ATT_MAX_VALUE_SIZE"><code>const val BTH_LE_ATT_MAX_VALUE_SIZE: UInt = 0x200u</code></div>
+<div class="d" id="BTH_LE_ATT_CID"><code>const val BTH_LE_ATT_CID: UInt = 0x4u</code></div>
+<div class="d" id="BTHLEENUM_ATT_MTU_MIN"><code>const val BTHLEENUM_ATT_MTU_MIN: UInt = 0x17u</code></div>
+<div class="d" id="BTHLEENUM_ATT_MTU_MAX"><code>const val BTHLEENUM_ATT_MTU_MAX: UInt = 0xffffu</code></div>
+<div class="d" id="BTHLEENUM_ATT_MTU_DEFAULT"><code>const val BTHLEENUM_ATT_MTU_DEFAULT: UInt = 0x17u</code></div>
+<div class="d" id="BTHLEENUM_ATT_MTU_INITIAL_NEGOTIATION"><code>const val BTHLEENUM_ATT_MTU_INITIAL_NEGOTIATION: UInt = 0x20du</code></div>
+<div class="d" id="BTH_LE_ERROR_INVALID_HANDLE"><code>const val BTH_LE_ERROR_INVALID_HANDLE: UInt = 0x1u</code></div>
+<div class="d" id="BTH_LE_ERROR_READ_NOT_PERMITTED"><code>const val BTH_LE_ERROR_READ_NOT_PERMITTED: UInt = 0x2u</code></div>
+<div class="d" id="BTH_LE_ERROR_WRITE_NOT_PERMITTED"><code>const val BTH_LE_ERROR_WRITE_NOT_PERMITTED: UInt = 0x3u</code></div>
+<div class="d" id="BTH_LE_ERROR_INVALID_PDU"><code>const val BTH_LE_ERROR_INVALID_PDU: UInt = 0x4u</code></div>
+<div class="d" id="BTH_LE_ERROR_INSUFFICIENT_AUTHENTICATION"><code>const val BTH_LE_ERROR_INSUFFICIENT_AUTHENTICATION: UInt = 0x5u</code></div>
+<div class="d" id="BTH_LE_ERROR_REQUEST_NOT_SUPPORTED"><code>const val BTH_LE_ERROR_REQUEST_NOT_SUPPORTED: UInt = 0x6u</code></div>
+<div class="d" id="BTH_LE_ERROR_INVALID_OFFSET"><code>const val BTH_LE_ERROR_INVALID_OFFSET: UInt = 0x7u</code></div>
+<div class="d" id="BTH_LE_ERROR_INSUFFICIENT_AUTHORIZATION"><code>const val BTH_LE_ERROR_INSUFFICIENT_AUTHORIZATION: UInt = 0x8u</code></div>
+<div class="d" id="BTH_LE_ERROR_PREPARE_QUEUE_FULL"><code>const val BTH_LE_ERROR_PREPARE_QUEUE_FULL: UInt = 0x9u</code></div>
+<div class="d" id="BTH_LE_ERROR_ATTRIBUTE_NOT_FOUND"><code>const val BTH_LE_ERROR_ATTRIBUTE_NOT_FOUND: UInt = 0xau</code></div>
+<div class="d" id="BTH_LE_ERROR_ATTRIBUTE_NOT_LONG"><code>const val BTH_LE_ERROR_ATTRIBUTE_NOT_LONG: UInt = 0xbu</code></div>
+<div class="d" id="BTH_LE_ERROR_INSUFFICIENT_ENCRYPTION_KEY_SIZE"><code>const val BTH_LE_ERROR_INSUFFICIENT_ENCRYPTION_KEY_SIZE: UInt = 0xcu</code></div>
+<div class="d" id="BTH_LE_ERROR_INVALID_ATTRIBUTE_VALUE_LENGTH"><code>const val BTH_LE_ERROR_INVALID_ATTRIBUTE_VALUE_LENGTH: UInt = 0xdu</code></div>
+<div class="d" id="BTH_LE_ERROR_UNLIKELY"><code>const val BTH_LE_ERROR_UNLIKELY: UInt = 0xeu</code></div>
+<div class="d" id="BTH_LE_ERROR_INSUFFICIENT_ENCRYPTION"><code>const val BTH_LE_ERROR_INSUFFICIENT_ENCRYPTION: UInt = 0xfu</code></div>
+<div class="d" id="BTH_LE_ERROR_UNSUPPORTED_GROUP_TYPE"><code>const val BTH_LE_ERROR_UNSUPPORTED_GROUP_TYPE: UInt = 0x10u</code></div>
+<div class="d" id="BTH_LE_ERROR_INSUFFICIENT_RESOURCES"><code>const val BTH_LE_ERROR_INSUFFICIENT_RESOURCES: UInt = 0x11u</code></div>
+<div class="d" id="BTH_LE_ERROR_UNKNOWN"><code>const val BTH_LE_ERROR_UNKNOWN: UInt = 0x1000u</code></div>
+<div class="d" id="BLUETOOTH_GATT_FLAG_NONE"><code>const val BLUETOOTH_GATT_FLAG_NONE: UInt = 0x0u</code></div>
+<div class="d" id="BLUETOOTH_GATT_FLAG_CONNECTION_ENCRYPTED"><code>const val BLUETOOTH_GATT_FLAG_CONNECTION_ENCRYPTED: UInt = 0x1u</code></div>
+<div class="d" id="BLUETOOTH_GATT_FLAG_CONNECTION_AUTHENTICATED"><code>const val BLUETOOTH_GATT_FLAG_CONNECTION_AUTHENTICATED: UInt = 0x2u</code></div>
+<div class="d" id="BLUETOOTH_GATT_FLAG_FORCE_READ_FROM_DEVICE"><code>const val BLUETOOTH_GATT_FLAG_FORCE_READ_FROM_DEVICE: UInt = 0x4u</code></div>
+<div class="d" id="BLUETOOTH_GATT_FLAG_FORCE_READ_FROM_CACHE"><code>const val BLUETOOTH_GATT_FLAG_FORCE_READ_FROM_CACHE: UInt = 0x8u</code></div>
+<div class="d" id="BLUETOOTH_GATT_FLAG_SIGNED_WRITE"><code>const val BLUETOOTH_GATT_FLAG_SIGNED_WRITE: UInt = 0x10u</code></div>
+<div class="d" id="BLUETOOTH_GATT_FLAG_WRITE_WITHOUT_RESPONSE"><code>const val BLUETOOTH_GATT_FLAG_WRITE_WITHOUT_RESPONSE: UInt = 0x20u</code></div>
+<div class="d" id="BLUETOOTH_GATT_FLAG_RETURN_ALL"><code>const val BLUETOOTH_GATT_FLAG_RETURN_ALL: UInt = 0x40u</code></div>
+<div class="d" id="BT_PORT_MIN"><code>const val BT_PORT_MIN: UInt = 0x1u</code></div>
+<div class="d" id="BT_PORT_MAX"><code>const val BT_PORT_MAX: UInt = 0xffffu</code></div>
+<div class="d" id="BT_PORT_DYN_FIRST"><code>const val BT_PORT_DYN_FIRST: UInt = 0x1001u</code></div>
+<div class="d" id="AF_BTH"><code>const val AF_BTH: UShort = 32u</code></div>
+<div class="d" id="PF_BTH"><code>const val PF_BTH: UShort = 32u</code></div>
+<div class="d" id="NS_BTH"><code>const val NS_BTH: UInt = 0x10u</code></div>
+<div class="d" id="SVCID_BTH_PROVIDER"><code>val SVCID_BTH_PROVIDER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BTH_ADDR_STRING_SIZE"><code>const val BTH_ADDR_STRING_SIZE: UInt = 0xcu</code></div>
+<div class="d" id="BTHPROTO_RFCOMM"><code>const val BTHPROTO_RFCOMM: UInt = 0x3u</code></div>
+<div class="d" id="BTHPROTO_L2CAP"><code>const val BTHPROTO_L2CAP: UInt = 0x100u</code></div>
+<div class="d" id="SOL_RFCOMM"><code>const val SOL_RFCOMM: UInt = 0x3u</code></div>
+<div class="d" id="SOL_L2CAP"><code>const val SOL_L2CAP: UInt = 0x100u</code></div>
+<div class="d" id="SOL_SDP"><code>const val SOL_SDP: UInt = 0x101u</code></div>
+<div class="d" id="SO_BTH_AUTHENTICATE"><code>const val SO_BTH_AUTHENTICATE: UInt = 0x80000001u</code></div>
+<div class="d" id="SO_BTH_ENCRYPT"><code>const val SO_BTH_ENCRYPT: UInt = 0x2u</code></div>
+<div class="d" id="SO_BTH_MTU"><code>const val SO_BTH_MTU: UInt = 0x80000007u</code></div>
+<div class="d" id="SO_BTH_MTU_MAX"><code>const val SO_BTH_MTU_MAX: UInt = 0x80000008u</code></div>
+<div class="d" id="SO_BTH_MTU_MIN"><code>const val SO_BTH_MTU_MIN: UInt = 0x8000000au</code></div>
+<div class="d" id="RFCOMM_MAX_MTU"><code>const val RFCOMM_MAX_MTU: UInt = 0x3f3u</code></div>
+<div class="d" id="RFCOMM_MIN_MTU"><code>const val RFCOMM_MIN_MTU: UInt = 0x17u</code></div>
+<div class="d" id="BTH_SDP_VERSION"><code>const val BTH_SDP_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="SDP_DEFAULT_INQUIRY_SECONDS"><code>const val SDP_DEFAULT_INQUIRY_SECONDS: UInt = 0x6u</code></div>
+<div class="d" id="SDP_MAX_INQUIRY_SECONDS"><code>const val SDP_MAX_INQUIRY_SECONDS: UInt = 0x3cu</code></div>
+<div class="d" id="SDP_DEFAULT_INQUIRY_MAX_RESPONSES"><code>const val SDP_DEFAULT_INQUIRY_MAX_RESPONSES: UInt = 0xffu</code></div>
+<div class="d" id="SDP_SERVICE_SEARCH_REQUEST"><code>const val SDP_SERVICE_SEARCH_REQUEST: UInt = 0x1u</code></div>
+<div class="d" id="SDP_SERVICE_ATTRIBUTE_REQUEST"><code>const val SDP_SERVICE_ATTRIBUTE_REQUEST: UInt = 0x2u</code></div>
+<div class="d" id="SDP_SERVICE_SEARCH_ATTRIBUTE_REQUEST"><code>const val SDP_SERVICE_SEARCH_ATTRIBUTE_REQUEST: UInt = 0x3u</code></div>
+<div class="d" id="BTHNS_RESULT_DEVICE_CONNECTED"><code>const val BTHNS_RESULT_DEVICE_CONNECTED: UInt = 0x10000u</code></div>
+<div class="d" id="BTHNS_RESULT_DEVICE_REMEMBERED"><code>const val BTHNS_RESULT_DEVICE_REMEMBERED: UInt = 0x20000u</code></div>
+<div class="d" id="BTHNS_RESULT_DEVICE_AUTHENTICATED"><code>const val BTHNS_RESULT_DEVICE_AUTHENTICATED: UInt = 0x40000u</code></div>
+<div class="d" id="RLS_ERROR"><code>const val RLS_ERROR: UInt = 0x1u</code></div>
+<div class="d" id="RLS_OVERRUN"><code>const val RLS_OVERRUN: UInt = 0x2u</code></div>
+<div class="d" id="RLS_PARITY"><code>const val RLS_PARITY: UInt = 0x4u</code></div>
+<div class="d" id="RLS_FRAMING"><code>const val RLS_FRAMING: UInt = 0x8u</code></div>
+<div class="d" id="RPN_BAUD_2400"><code>const val RPN_BAUD_2400: UInt = 0x0u</code></div>
+<div class="d" id="RPN_BAUD_4800"><code>const val RPN_BAUD_4800: UInt = 0x1u</code></div>
+<div class="d" id="RPN_BAUD_7200"><code>const val RPN_BAUD_7200: UInt = 0x2u</code></div>
+<div class="d" id="RPN_BAUD_9600"><code>const val RPN_BAUD_9600: UInt = 0x3u</code></div>
+<div class="d" id="RPN_BAUD_19200"><code>const val RPN_BAUD_19200: UInt = 0x4u</code></div>
+<div class="d" id="RPN_BAUD_38400"><code>const val RPN_BAUD_38400: UInt = 0x5u</code></div>
+<div class="d" id="RPN_BAUD_57600"><code>const val RPN_BAUD_57600: UInt = 0x6u</code></div>
+<div class="d" id="RPN_BAUD_115200"><code>const val RPN_BAUD_115200: UInt = 0x7u</code></div>
+<div class="d" id="RPN_BAUD_230400"><code>const val RPN_BAUD_230400: UInt = 0x8u</code></div>
+<div class="d" id="RPN_DATA_5"><code>const val RPN_DATA_5: UInt = 0x0u</code></div>
+<div class="d" id="RPN_DATA_6"><code>const val RPN_DATA_6: UInt = 0x1u</code></div>
+<div class="d" id="RPN_DATA_7"><code>const val RPN_DATA_7: UInt = 0x2u</code></div>
+<div class="d" id="RPN_DATA_8"><code>const val RPN_DATA_8: UInt = 0x3u</code></div>
+<div class="d" id="RPN_STOP_1"><code>const val RPN_STOP_1: UInt = 0x0u</code></div>
+<div class="d" id="RPN_STOP_1_5"><code>const val RPN_STOP_1_5: UInt = 0x4u</code></div>
+<div class="d" id="RPN_PARITY_NONE"><code>const val RPN_PARITY_NONE: UInt = 0x0u</code></div>
+<div class="d" id="RPN_PARITY_ODD"><code>const val RPN_PARITY_ODD: UInt = 0x8u</code></div>
+<div class="d" id="RPN_PARITY_EVEN"><code>const val RPN_PARITY_EVEN: UInt = 0x18u</code></div>
+<div class="d" id="RPN_PARITY_MARK"><code>const val RPN_PARITY_MARK: UInt = 0x28u</code></div>
+<div class="d" id="RPN_PARITY_SPACE"><code>const val RPN_PARITY_SPACE: UInt = 0x38u</code></div>
+<div class="d" id="RPN_FLOW_X_IN"><code>const val RPN_FLOW_X_IN: UInt = 0x1u</code></div>
+<div class="d" id="RPN_FLOW_X_OUT"><code>const val RPN_FLOW_X_OUT: UInt = 0x2u</code></div>
+<div class="d" id="RPN_FLOW_RTR_IN"><code>const val RPN_FLOW_RTR_IN: UInt = 0x4u</code></div>
+<div class="d" id="RPN_FLOW_RTR_OUT"><code>const val RPN_FLOW_RTR_OUT: UInt = 0x8u</code></div>
+<div class="d" id="RPN_FLOW_RTC_IN"><code>const val RPN_FLOW_RTC_IN: UInt = 0x10u</code></div>
+<div class="d" id="RPN_FLOW_RTC_OUT"><code>const val RPN_FLOW_RTC_OUT: UInt = 0x20u</code></div>
+<div class="d" id="RPN_PARAM_BAUD"><code>const val RPN_PARAM_BAUD: UInt = 0x1u</code></div>
+<div class="d" id="RPN_PARAM_DATA"><code>const val RPN_PARAM_DATA: UInt = 0x2u</code></div>
+<div class="d" id="RPN_PARAM_STOP"><code>const val RPN_PARAM_STOP: UInt = 0x4u</code></div>
+<div class="d" id="RPN_PARAM_PARITY"><code>const val RPN_PARAM_PARITY: UInt = 0x8u</code></div>
+<div class="d" id="RPN_PARAM_P_TYPE"><code>const val RPN_PARAM_P_TYPE: UInt = 0x10u</code></div>
+<div class="d" id="RPN_PARAM_XON"><code>const val RPN_PARAM_XON: UInt = 0x20u</code></div>
+<div class="d" id="RPN_PARAM_XOFF"><code>const val RPN_PARAM_XOFF: UInt = 0x40u</code></div>
+<div class="d" id="RPN_PARAM_X_IN"><code>const val RPN_PARAM_X_IN: UInt = 0x1u</code></div>
+<div class="d" id="RPN_PARAM_X_OUT"><code>const val RPN_PARAM_X_OUT: UInt = 0x2u</code></div>
+<div class="d" id="RPN_PARAM_RTR_IN"><code>const val RPN_PARAM_RTR_IN: UInt = 0x4u</code></div>
+<div class="d" id="RPN_PARAM_RTR_OUT"><code>const val RPN_PARAM_RTR_OUT: UInt = 0x8u</code></div>
+<div class="d" id="RPN_PARAM_RTC_IN"><code>const val RPN_PARAM_RTC_IN: UInt = 0x10u</code></div>
+<div class="d" id="RPN_PARAM_RTC_OUT"><code>const val RPN_PARAM_RTC_OUT: UInt = 0x20u</code></div>
+<div class="d" id="RFCOMM_CMD_NONE"><code>const val RFCOMM_CMD_NONE: UInt = 0x0u</code></div>
+<div class="d" id="RFCOMM_CMD_MSC"><code>const val RFCOMM_CMD_MSC: UInt = 0x1u</code></div>
+<div class="d" id="RFCOMM_CMD_RLS"><code>const val RFCOMM_CMD_RLS: UInt = 0x2u</code></div>
+<div class="d" id="RFCOMM_CMD_RPN"><code>const val RFCOMM_CMD_RPN: UInt = 0x3u</code></div>
+<div class="d" id="RFCOMM_CMD_RPN_REQUEST"><code>const val RFCOMM_CMD_RPN_REQUEST: UInt = 0x4u</code></div>
+<div class="d" id="RFCOMM_CMD_RPN_RESPONSE"><code>const val RFCOMM_CMD_RPN_RESPONSE: UInt = 0x5u</code></div>
+<div class="d" id="BLUETOOTH_AUTHENTICATION_METHOD_LEGACY"><code>const val BLUETOOTH_AUTHENTICATION_METHOD_LEGACY: Int = 1</code></div>
+<div class="d" id="BLUETOOTH_AUTHENTICATION_METHOD_OOB"><code>const val BLUETOOTH_AUTHENTICATION_METHOD_OOB: Int = 2</code></div>
+<div class="d" id="BLUETOOTH_AUTHENTICATION_METHOD_NUMERIC_COMPARISON"><code>const val BLUETOOTH_AUTHENTICATION_METHOD_NUMERIC_COMPARISON: Int = 3</code></div>
+<div class="d" id="BLUETOOTH_AUTHENTICATION_METHOD_PASSKEY_NOTIFICATION"><code>const val BLUETOOTH_AUTHENTICATION_METHOD_PASSKEY_NOTIFICATION: Int = 4</code></div>
+<div class="d" id="BLUETOOTH_AUTHENTICATION_METHOD_PASSKEY"><code>const val BLUETOOTH_AUTHENTICATION_METHOD_PASSKEY: Int = 5</code></div>
+<div class="d" id="BLUETOOTH_MITM_ProtectionNotRequired"><code>const val BLUETOOTH_MITM_ProtectionNotRequired: Int = 0</code></div>
+<div class="d" id="BLUETOOTH_MITM_ProtectionRequired"><code>const val BLUETOOTH_MITM_ProtectionRequired: Int = 1</code></div>
+<div class="d" id="BLUETOOTH_MITM_ProtectionNotRequiredBonding"><code>const val BLUETOOTH_MITM_ProtectionNotRequiredBonding: Int = 2</code></div>
+<div class="d" id="BLUETOOTH_MITM_ProtectionRequiredBonding"><code>const val BLUETOOTH_MITM_ProtectionRequiredBonding: Int = 3</code></div>
+<div class="d" id="BLUETOOTH_MITM_ProtectionNotRequiredGeneralBonding"><code>const val BLUETOOTH_MITM_ProtectionNotRequiredGeneralBonding: Int = 4</code></div>
+<div class="d" id="BLUETOOTH_MITM_ProtectionRequiredGeneralBonding"><code>const val BLUETOOTH_MITM_ProtectionRequiredGeneralBonding: Int = 5</code></div>
+<div class="d" id="BLUETOOTH_MITM_ProtectionNotDefined"><code>const val BLUETOOTH_MITM_ProtectionNotDefined: Int = 255</code></div>
+<div class="d" id="BLUETOOTH_IO_CAPABILITY_DISPLAYONLY"><code>const val BLUETOOTH_IO_CAPABILITY_DISPLAYONLY: Int = 0</code></div>
+<div class="d" id="BLUETOOTH_IO_CAPABILITY_DISPLAYYESNO"><code>const val BLUETOOTH_IO_CAPABILITY_DISPLAYYESNO: Int = 1</code></div>
+<div class="d" id="BLUETOOTH_IO_CAPABILITY_KEYBOARDONLY"><code>const val BLUETOOTH_IO_CAPABILITY_KEYBOARDONLY: Int = 2</code></div>
+<div class="d" id="BLUETOOTH_IO_CAPABILITY_NOINPUTNOOUTPUT"><code>const val BLUETOOTH_IO_CAPABILITY_NOINPUTNOOUTPUT: Int = 3</code></div>
+<div class="d" id="BLUETOOTH_IO_CAPABILITY_UNDEFINED"><code>const val BLUETOOTH_IO_CAPABILITY_UNDEFINED: Int = 255</code></div>
+<div class="d" id="CharacteristicExtendedProperties"><code>const val CharacteristicExtendedProperties: Int = 0</code></div>
+<div class="d" id="CharacteristicUserDescription"><code>const val CharacteristicUserDescription: Int = 1</code></div>
+<div class="d" id="ClientCharacteristicConfiguration"><code>const val ClientCharacteristicConfiguration: Int = 2</code></div>
+<div class="d" id="ServerCharacteristicConfiguration"><code>const val ServerCharacteristicConfiguration: Int = 3</code></div>
+<div class="d" id="CharacteristicFormat"><code>const val CharacteristicFormat: Int = 4</code></div>
+<div class="d" id="CharacteristicAggregateFormat"><code>const val CharacteristicAggregateFormat: Int = 5</code></div>
+<div class="d" id="CustomDescriptor"><code>const val CustomDescriptor: Int = 6</code></div>
+<div class="d" id="CharacteristicValueChangedEvent"><code>const val CharacteristicValueChangedEvent: Int = 0</code></div>
+<div class="d" id="IoCaps_DisplayOnly"><code>const val IoCaps_DisplayOnly: Int = 0</code></div>
+<div class="d" id="IoCaps_DisplayYesNo"><code>const val IoCaps_DisplayYesNo: Int = 1</code></div>
+<div class="d" id="IoCaps_KeyboardOnly"><code>const val IoCaps_KeyboardOnly: Int = 2</code></div>
+<div class="d" id="IoCaps_NoInputNoOutput"><code>const val IoCaps_NoInputNoOutput: Int = 3</code></div>
+<div class="d" id="IoCaps_Undefined"><code>const val IoCaps_Undefined: Int = 255</code></div>
+<div class="d" id="NodeContainerTypeSequence"><code>const val NodeContainerTypeSequence: Int = 0</code></div>
+<div class="d" id="NodeContainerTypeAlternative"><code>const val NodeContainerTypeAlternative: Int = 1</code></div>
+<div class="d" id="SDP_ST_NONE"><code>const val SDP_ST_NONE: Int = 0</code></div>
+<div class="d" id="SDP_ST_UINT8"><code>const val SDP_ST_UINT8: Int = 16</code></div>
+<div class="d" id="SDP_ST_UINT16"><code>const val SDP_ST_UINT16: Int = 272</code></div>
+<div class="d" id="SDP_ST_UINT32"><code>const val SDP_ST_UINT32: Int = 528</code></div>
+<div class="d" id="SDP_ST_UINT64"><code>const val SDP_ST_UINT64: Int = 784</code></div>
+<div class="d" id="SDP_ST_UINT128"><code>const val SDP_ST_UINT128: Int = 1040</code></div>
+<div class="d" id="SDP_ST_INT8"><code>const val SDP_ST_INT8: Int = 32</code></div>
+<div class="d" id="SDP_ST_INT16"><code>const val SDP_ST_INT16: Int = 288</code></div>
+<div class="d" id="SDP_ST_INT32"><code>const val SDP_ST_INT32: Int = 544</code></div>
+<div class="d" id="SDP_ST_INT64"><code>const val SDP_ST_INT64: Int = 800</code></div>
+<div class="d" id="SDP_ST_INT128"><code>const val SDP_ST_INT128: Int = 1056</code></div>
+<div class="d" id="SDP_ST_UUID16"><code>const val SDP_ST_UUID16: Int = 304</code></div>
+<div class="d" id="SDP_ST_UUID32"><code>const val SDP_ST_UUID32: Int = 544</code></div>
+<div class="d" id="SDP_ST_UUID128"><code>const val SDP_ST_UUID128: Int = 1072</code></div>
+<div class="d" id="SDP_TYPE_NIL"><code>const val SDP_TYPE_NIL: Int = 0</code></div>
+<div class="d" id="SDP_TYPE_UINT"><code>const val SDP_TYPE_UINT: Int = 1</code></div>
+<div class="d" id="SDP_TYPE_INT"><code>const val SDP_TYPE_INT: Int = 2</code></div>
+<div class="d" id="SDP_TYPE_UUID"><code>const val SDP_TYPE_UUID: Int = 3</code></div>
+<div class="d" id="SDP_TYPE_STRING"><code>const val SDP_TYPE_STRING: Int = 4</code></div>
+<div class="d" id="SDP_TYPE_BOOLEAN"><code>const val SDP_TYPE_BOOLEAN: Int = 5</code></div>
+<div class="d" id="SDP_TYPE_SEQUENCE"><code>const val SDP_TYPE_SEQUENCE: Int = 6</code></div>
+<div class="d" id="SDP_TYPE_ALTERNATIVE"><code>const val SDP_TYPE_ALTERNATIVE: Int = 7</code></div>
+<div class="d" id="SDP_TYPE_URL"><code>const val SDP_TYPE_URL: Int = 8</code></div>
+<div class="d" id="SDP_TYPE_CONTAINER"><code>const val SDP_TYPE_CONTAINER: Int = 32</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.DeviceAccess</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.DeviceAccess</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-deviceaccess:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.deviceaccess.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="ICreateDeviceAccessAsync"><code>open class ICreateDeviceAccessAsync(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/deviceaccess/nn-deviceaccess-icreatedeviceaccessasync">Microsoft</a><ul><li><code>fun Cancel(): Int</code></li><li><code>fun Wait(timeout: UInt): Int</code></li><li><code>fun Close(): Int</code></li><li><code>fun GetResult(riid: CPointer&lt;*&gt;?, deviceAccess: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetResult(riid: CValuesRef&lt;*&gt;?, deviceAccess: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ICreateDeviceAccessAsync.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ICreateDeviceAccessAsyncImpl"><code>interface ICreateDeviceAccessAsyncImpl</code><ul><li><code>fun Cancel(): Int</code></li><li><code>fun Wait(timeout: UInt): Int</code></li><li><code>fun Close(): Int</code></li><li><code>fun GetResult(riid: COpaquePointer?, deviceAccess: COpaquePointer?): Int</code></li><li><code>ICreateDeviceAccessAsyncImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ICreateDeviceAccessAsyncImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDeviceIoControl"><code>open class IDeviceIoControl(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/deviceaccess/nn-deviceaccess-ideviceiocontrol">Microsoft</a><ul><li><code>fun DeviceIoControlSync(ioControlCode: UInt, inputBuffer: CPointer&lt;*&gt;?, inputBufferSize: UInt, outputBuffer: CPointer&lt;*&gt;?, outputBufferSize: UInt, bytesReturned: CPointer&lt;*&gt;?): Int</code></li><li><code>fun DeviceIoControlSync(ioControlCode: UInt, inputBuffer: CValuesRef&lt;*&gt;?, inputBufferSize: UInt, outputBuffer: CValuesRef&lt;*&gt;?, outputBufferSize: UInt, bytesReturned: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun DeviceIoControlAsync(ioControlCode: UInt, inputBuffer: CPointer&lt;*&gt;?, inputBufferSize: UInt, outputBuffer: CPointer&lt;*&gt;?, outputBufferSize: UInt, requestCompletionCallback: CPointer&lt;*&gt;?, cancelContext: CPointer&lt;*&gt;?): Int</code></li><li><code>fun DeviceIoControlAsync(ioControlCode: UInt, inputBuffer: CValuesRef&lt;*&gt;?, inputBufferSize: UInt, outputBuffer: CValuesRef&lt;*&gt;?, outputBufferSize: UInt, requestCompletionCallback: CValuesRef&lt;*&gt;?, cancelContext: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CancelOperation(cancelContext: ULong): Int</code></li><li><code>IDeviceIoControl.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDeviceIoControlImpl"><code>interface IDeviceIoControlImpl</code><ul><li><code>fun DeviceIoControlSync(ioControlCode: UInt, inputBuffer: COpaquePointer?, inputBufferSize: UInt, outputBuffer: COpaquePointer?, outputBufferSize: UInt, bytesReturned: COpaquePointer?): Int</code></li><li><code>fun DeviceIoControlAsync(ioControlCode: UInt, inputBuffer: COpaquePointer?, inputBufferSize: UInt, outputBuffer: COpaquePointer?, outputBufferSize: UInt, requestCompletionCallback: COpaquePointer?, cancelContext: COpaquePointer?): Int</code></li><li><code>fun CancelOperation(cancelContext: ULong): Int</code></li><li><code>IDeviceIoControlImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDeviceIoControlImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDeviceRequestCompletionCallback"><code>open class IDeviceRequestCompletionCallback(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/deviceaccess/nn-deviceaccess-idevicerequestcompletioncallback">Microsoft</a><ul><li><code>fun Invoke(requestResult: Int, bytesReturned: UInt): Int</code></li><li><code>IDeviceRequestCompletionCallback.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDeviceRequestCompletionCallbackImpl"><code>interface IDeviceRequestCompletionCallbackImpl</code><ul><li><code>fun Invoke(requestResult: Int, bytesReturned: UInt): Int</code></li><li><code>IDeviceRequestCompletionCallbackImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDeviceRequestCompletionCallbackImpl.face: ComFace</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="CreateDeviceAccessInstance"><code>fun CreateDeviceAccessInstance(deviceInterfacePath: CPointer&lt;*&gt;?, desiredAccess: UInt, createAsync: CPointer&lt;*&gt;?): Int<br>fun CreateDeviceAccessInstance(deviceInterfacePath: CValuesRef&lt;*&gt;?, desiredAccess: UInt, createAsync: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/deviceaccess/nf-deviceaccess-createdeviceaccessinstance">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="ED_BASE"><code>const val ED_BASE: Int = 4096</code></div>
+<div class="d" id="DEV_PORT_SIM"><code>const val DEV_PORT_SIM: UInt = 0x1u</code></div>
+<div class="d" id="DEV_PORT_COM1"><code>const val DEV_PORT_COM1: UInt = 0x2u</code></div>
+<div class="d" id="DEV_PORT_COM2"><code>const val DEV_PORT_COM2: UInt = 0x3u</code></div>
+<div class="d" id="DEV_PORT_COM3"><code>const val DEV_PORT_COM3: UInt = 0x4u</code></div>
+<div class="d" id="DEV_PORT_COM4"><code>const val DEV_PORT_COM4: UInt = 0x5u</code></div>
+<div class="d" id="DEV_PORT_DIAQ"><code>const val DEV_PORT_DIAQ: UInt = 0x6u</code></div>
+<div class="d" id="DEV_PORT_ARTI"><code>const val DEV_PORT_ARTI: UInt = 0x7u</code></div>
+<div class="d" id="DEV_PORT_1394"><code>const val DEV_PORT_1394: UInt = 0x8u</code></div>
+<div class="d" id="DEV_PORT_USB"><code>const val DEV_PORT_USB: UInt = 0x9u</code></div>
+<div class="d" id="DEV_PORT_MIN"><code>const val DEV_PORT_MIN: UInt = 0x1u</code></div>
+<div class="d" id="DEV_PORT_MAX"><code>const val DEV_PORT_MAX: UInt = 0x9u</code></div>
+<div class="d" id="ED_TOP"><code>const val ED_TOP: UInt = 0x1u</code></div>
+<div class="d" id="ED_MIDDLE"><code>const val ED_MIDDLE: UInt = 0x2u</code></div>
+<div class="d" id="ED_BOTTOM"><code>const val ED_BOTTOM: UInt = 0x4u</code></div>
+<div class="d" id="ED_LEFT"><code>const val ED_LEFT: UInt = 0x100u</code></div>
+<div class="d" id="ED_CENTER"><code>const val ED_CENTER: UInt = 0x200u</code></div>
+<div class="d" id="ED_RIGHT"><code>const val ED_RIGHT: UInt = 0x400u</code></div>
+<div class="d" id="ED_AUDIO_ALL"><code>const val ED_AUDIO_ALL: UInt = 0x10000000u</code></div>
+<div class="d" id="ED_AUDIO_1"><code>const val ED_AUDIO_1: Int = 1</code></div>
+<div class="d" id="ED_AUDIO_2"><code>const val ED_AUDIO_2: Int = 2</code></div>
+<div class="d" id="ED_AUDIO_3"><code>const val ED_AUDIO_3: Int = 4</code></div>
+<div class="d" id="ED_AUDIO_4"><code>const val ED_AUDIO_4: Int = 8</code></div>
+<div class="d" id="ED_AUDIO_5"><code>const val ED_AUDIO_5: Int = 16</code></div>
+<div class="d" id="ED_AUDIO_6"><code>const val ED_AUDIO_6: Int = 32</code></div>
+<div class="d" id="ED_AUDIO_7"><code>const val ED_AUDIO_7: Int = 64</code></div>
+<div class="d" id="ED_AUDIO_8"><code>const val ED_AUDIO_8: Int = 128</code></div>
+<div class="d" id="ED_AUDIO_9"><code>const val ED_AUDIO_9: Int = 256</code></div>
+<div class="d" id="ED_AUDIO_10"><code>const val ED_AUDIO_10: Int = 512</code></div>
+<div class="d" id="ED_AUDIO_11"><code>const val ED_AUDIO_11: Int = 1024</code></div>
+<div class="d" id="ED_AUDIO_12"><code>const val ED_AUDIO_12: Int = 2048</code></div>
+<div class="d" id="ED_AUDIO_13"><code>const val ED_AUDIO_13: Int = 4096</code></div>
+<div class="d" id="ED_AUDIO_14"><code>const val ED_AUDIO_14: Int = 8192</code></div>
+<div class="d" id="ED_AUDIO_15"><code>const val ED_AUDIO_15: Int = 16384</code></div>
+<div class="d" id="ED_AUDIO_16"><code>const val ED_AUDIO_16: Int = 32768</code></div>
+<div class="d" id="ED_AUDIO_17"><code>const val ED_AUDIO_17: Int = 65536</code></div>
+<div class="d" id="ED_AUDIO_18"><code>const val ED_AUDIO_18: Int = 131072</code></div>
+<div class="d" id="ED_AUDIO_19"><code>const val ED_AUDIO_19: Int = 262144</code></div>
+<div class="d" id="ED_AUDIO_20"><code>const val ED_AUDIO_20: Int = 524288</code></div>
+<div class="d" id="ED_AUDIO_21"><code>const val ED_AUDIO_21: Int = 1048576</code></div>
+<div class="d" id="ED_AUDIO_22"><code>const val ED_AUDIO_22: Int = 2097152</code></div>
+<div class="d" id="ED_AUDIO_23"><code>const val ED_AUDIO_23: Int = 4194304</code></div>
+<div class="d" id="ED_AUDIO_24"><code>const val ED_AUDIO_24: Int = 8388608</code></div>
+<div class="d" id="ED_VIDEO"><code>const val ED_VIDEO: Int = 33554432</code></div>
+<div class="d" id="CLSID_DeviceIoControl"><code>val CLSID_DeviceIoControl: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

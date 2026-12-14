@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.Display</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.Display</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-display:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.display.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IDisplayDeviceInterop"><code>open class IDisplayDeviceInterop(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun CreateSharedHandle(pObject: CPointer&lt;*&gt;?, pSecurityAttributes: CPointer&lt;*&gt;?, Access: UInt, Name: CPointer&lt;*&gt;?, pHandle: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateSharedHandle(pObject: CValuesRef&lt;*&gt;?, pSecurityAttributes: CValuesRef&lt;*&gt;?, Access: UInt, Name: CValuesRef&lt;*&gt;?, pHandle: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun OpenSharedHandle(NTHandle: CPointer&lt;*&gt;?, riid: CValue&lt;GUID&gt;, ppvObj: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OpenSharedHandle(NTHandle: CValuesRef&lt;*&gt;?, riid: CValue&lt;GUID&gt;, ppvObj: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDisplayDeviceInterop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDisplayDeviceInteropImpl"><code>interface IDisplayDeviceInteropImpl</code><ul><li><code>fun CreateSharedHandle(pObject: COpaquePointer?, pSecurityAttributes: COpaquePointer?, Access: UInt, Name: COpaquePointer?, pHandle: COpaquePointer?): Int</code></li><li><code>IDisplayDeviceInteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDisplayDeviceInteropImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDisplayPathInterop"><code>open class IDisplayPathInterop(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun CreateSourcePresentationHandle(pValue: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateSourcePresentationHandle(pValue: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSourceId(pSourceId: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSourceId(pSourceId: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDisplayPathInterop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDisplayPathInteropImpl"><code>interface IDisplayPathInteropImpl</code><ul><li><code>fun CreateSourcePresentationHandle(pValue: COpaquePointer?): Int</code></li><li><code>fun GetSourceId(pSourceId: COpaquePointer?): Int</code></li><li><code>IDisplayPathInteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDisplayPathInteropImpl.face: ComFace</code></li></ul></div>
+</main>
+</body>
+</html>

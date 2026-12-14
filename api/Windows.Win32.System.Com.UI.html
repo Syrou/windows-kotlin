@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Com.UI</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Com.UI</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-com-ui:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.com.ui.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IDummyHICONIncluder"><code>open class IDummyHICONIncluder(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Dummy(h1: CPointer&lt;*&gt;?, h2: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Dummy(h1: CValuesRef&lt;*&gt;?, h2: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDummyHICONIncluder.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDummyHICONIncluderImpl"><code>interface IDummyHICONIncluderImpl</code><ul><li><code>fun Dummy(h1: COpaquePointer?, h2: COpaquePointer?): Int</code></li><li><code>IDummyHICONIncluderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDummyHICONIncluderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IThumbnailExtractor"><code>open class IThumbnailExtractor(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun ExtractThumbnail(pStg: CPointer&lt;*&gt;?, ulLength: UInt, ulHeight: UInt, pulOutputLength: CPointer&lt;*&gt;?, pulOutputHeight: CPointer&lt;*&gt;?, phOutputBitmap: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ExtractThumbnail(pStg: CValuesRef&lt;*&gt;?, ulLength: UInt, ulHeight: UInt, pulOutputLength: CValuesRef&lt;*&gt;?, pulOutputHeight: CValuesRef&lt;*&gt;?, phOutputBitmap: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun OnFileUpdated(pStg: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OnFileUpdated(pStg: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IThumbnailExtractor.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IThumbnailExtractorImpl"><code>interface IThumbnailExtractorImpl</code><ul><li><code>fun ExtractThumbnail(pStg: COpaquePointer?, ulLength: UInt, ulHeight: UInt, pulOutputLength: COpaquePointer?, pulOutputHeight: COpaquePointer?, phOutputBitmap: COpaquePointer?): Int</code></li><li><code>fun OnFileUpdated(pStg: COpaquePointer?): Int</code></li><li><code>IThumbnailExtractorImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IThumbnailExtractorImpl.face: ComFace</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.Dvd</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.Dvd</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-dvd:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.dvd.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="AACS_BINDING_NONCE"><code>class AACS_BINDING_NONCE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val BindingNonce: CPointer&lt;UByteVar&gt;</code></li><li><code>val MAC: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="AACS_CERTIFICATE"><code>class AACS_CERTIFICATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Nonce: CPointer&lt;UByteVar&gt;</code></li><li><code>val Certificate: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="AACS_CHALLENGE_KEY"><code>class AACS_CHALLENGE_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val EllipticCurvePoint: CPointer&lt;UByteVar&gt;</code></li><li><code>val Signature: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="AACS_MEDIA_ID"><code>class AACS_MEDIA_ID(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val MediaID: CPointer&lt;UByteVar&gt;</code></li><li><code>val MAC: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="AACS_READ_BINDING_NONCE"><code>class AACS_READ_BINDING_NONCE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var SessionId: UInt</code></li><li><code>var NumberOfSectors: UInt</code></li><li><code>var StartLba: ULong</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="AACS_SEND_CERTIFICATE"><code>class AACS_SEND_CERTIFICATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var SessionId: UInt</code></li><li><code>val Certificate: AACS_CERTIFICATE</code></li></ul></div>
+<div class="d" id="AACS_SEND_CHALLENGE_KEY"><code>class AACS_SEND_CHALLENGE_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var SessionId: UInt</code></li><li><code>val ChallengeKey: AACS_CHALLENGE_KEY</code></li></ul></div>
+<div class="d" id="AACS_SERIAL_NUMBER"><code>class AACS_SERIAL_NUMBER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val PrerecordedSerialNumber: CPointer&lt;UByteVar&gt;</code></li><li><code>val MAC: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="AACS_VOLUME_ID"><code>class AACS_VOLUME_ID(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val VolumeID: CPointer&lt;UByteVar&gt;</code></li><li><code>val MAC: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="BD_DISC_WRITE_PROTECT_PAC"><code>class BD_DISC_WRITE_PROTECT_PAC(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Header: BD_PAC_HEADER</code></li><li><code>var KnownPACEntireDiscFlags: UByte</code></li><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>var WriteProtectControlByte: UByte</code></li><li><code>val Reserved2: CPointer&lt;UByteVar&gt;</code></li><li><code>val WriteProtectPassword: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="BD_PAC_HEADER"><code>class BD_PAC_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val PACId: CPointer&lt;UByteVar&gt;</code></li><li><code>var PACFormatNumber: UByte</code></li><li><code>val PACUpdateCount: CPointer&lt;UByteVar&gt;</code></li><li><code>val UnknownPACRules: CPointer&lt;UByteVar&gt;</code></li><li><code>var UnkownPACEntireDiscFlag: UByte</code></li><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>var NumberOfSegments: UByte</code></li><li><code>val Segments: CPointer&lt;UByteVar&gt;</code></li><li><code>val Reserved2: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DISC_CONTROL_BLOCK_TYPE"><code>typealias DISC_CONTROL_BLOCK_TYPE = Int</code></div>
+<div class="d" id="DVD_ASF"><code>class DVD_ASF(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved0: CPointer&lt;UByteVar&gt;</code></li><li><code>var _bitfield: UByte</code></li></ul></div>
+<div class="d" id="DVD_BCA_DESCRIPTOR"><code>class DVD_BCA_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val BCAInformation: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_BD_SPARE_AREA_INFORMATION"><code>class DVD_BD_SPARE_AREA_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>val NumberOfFreeSpareBlocks: CPointer&lt;UByteVar&gt;</code></li><li><code>val NumberOfAllocatedSpareBlocks: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_COPYRIGHT_DESCRIPTOR"><code>class DVD_COPYRIGHT_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var CopyrightProtectionType: UByte</code></li><li><code>var RegionManagementInformation: UByte</code></li><li><code>var Reserved: UShort</code></li></ul></div>
+<div class="d" id="DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR"><code>class DVD_COPYRIGHT_MANAGEMENT_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>val Reserved0: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_COPY_PROTECT_KEY"><code>class DVD_COPY_PROTECT_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Parameters_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var KeyLength: UInt</code></li><li><code>var SessionId: UInt</code></li><li><code>var KeyType: Int</code></li><li><code>var KeyFlags: UInt</code></li><li><code>val Parameters: _Parameters_e__Union</code></li><li><code>val KeyData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DESCRIPTOR_HEADER"><code>class DVD_DESCRIPTOR_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Length: UShort</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DISC_CONTROL_BLOCK_HEADER"><code>class DVD_DISC_CONTROL_BLOCK_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _ProhibitedActions_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val ContentDescriptor: CPointer&lt;UByteVar&gt;</code></li><li><code>val ProhibitedActions: _ProhibitedActions_e__Union</code></li><li><code>val VendorId: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DISC_CONTROL_BLOCK_LIST"><code>class DVD_DISC_CONTROL_BLOCK_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val header: DVD_DISC_CONTROL_BLOCK_HEADER</code></li><li><code>var Reserved0: UByte</code></li><li><code>var ReadabldDCBs: UByte</code></li><li><code>var Reserved1: UByte</code></li><li><code>var WritableDCBs: UByte</code></li><li><code>val Dcbs: CPointer&lt;DVD_DISC_CONTROL_BLOCK_LIST_DCB&gt;</code></li></ul></div>
+<div class="d" id="DVD_DISC_CONTROL_BLOCK_LIST_DCB"><code>class DVD_DISC_CONTROL_BLOCK_LIST_DCB(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val DcbIdentifier: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DISC_CONTROL_BLOCK_SESSION"><code>class DVD_DISC_CONTROL_BLOCK_SESSION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val header: DVD_DISC_CONTROL_BLOCK_HEADER</code></li><li><code>val SessionNumber: CPointer&lt;UByteVar&gt;</code></li><li><code>val Reserved0: CPointer&lt;UByteVar&gt;</code></li><li><code>val DiscID: CPointer&lt;UByteVar&gt;</code></li><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>val SessionItem: CPointer&lt;DVD_DISC_CONTROL_BLOCK_SESSION_ITEM&gt;</code></li><li><code>val Reserved2: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DISC_CONTROL_BLOCK_SESSION_ITEM"><code>class DVD_DISC_CONTROL_BLOCK_SESSION_ITEM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val AsByte: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DISC_CONTROL_BLOCK_WRITE_INHIBIT"><code>class DVD_DISC_CONTROL_BLOCK_WRITE_INHIBIT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _WriteProtectActions_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val header: DVD_DISC_CONTROL_BLOCK_HEADER</code></li><li><code>val UpdateCount: CPointer&lt;UByteVar&gt;</code></li><li><code>val WriteProtectActions: _WriteProtectActions_e__Union</code></li><li><code>val Reserved0: CPointer&lt;UByteVar&gt;</code></li><li><code>val UpdatePassword: CPointer&lt;UByteVar&gt;</code></li><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DISK_KEY_DESCRIPTOR"><code>class DVD_DISK_KEY_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val DiskKeyData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DUAL_LAYER_JUMP_INTERVAL_SIZE"><code>class DVD_DUAL_LAYER_JUMP_INTERVAL_SIZE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>val JumpIntervalSize: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DUAL_LAYER_MANUAL_LAYER_JUMP"><code>class DVD_DUAL_LAYER_MANUAL_LAYER_JUMP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>val ManualJumpLayerAddress: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DUAL_LAYER_MIDDLE_ZONE_START_ADDRESS"><code>class DVD_DUAL_LAYER_MIDDLE_ZONE_START_ADDRESS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UByte</code></li><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>val ShiftedMiddleAreaStartAddress: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DUAL_LAYER_RECORDING_INFORMATION"><code>class DVD_DUAL_LAYER_RECORDING_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UByte</code></li><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>val Layer0Sectors: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_DUAL_LAYER_REMAPPING_INFORMATION"><code>class DVD_DUAL_LAYER_REMAPPING_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>val RemappingAddress: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_FULL_LAYER_DESCRIPTOR"><code>class DVD_FULL_LAYER_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val commonHeader: DVD_LAYER_DESCRIPTOR</code></li><li><code>val MediaSpecific: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_KEY_TYPE"><code>typealias DVD_KEY_TYPE = Int</code></div>
+<div class="d" id="DVD_LAYER_DESCRIPTOR"><code>class DVD_LAYER_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield1: UByte</code></li><li><code>var _bitfield2: UByte</code></li><li><code>var _bitfield3: UByte</code></li><li><code>var _bitfield4: UByte</code></li><li><code>var StartingDataSector: UInt</code></li><li><code>var EndDataSector: UInt</code></li><li><code>var EndLayerZeroSector: UInt</code></li><li><code>var _bitfield5: UByte</code></li></ul></div>
+<div class="d" id="DVD_LIST_OF_RECOGNIZED_FORMAT_LAYERS"><code>class DVD_LIST_OF_RECOGNIZED_FORMAT_LAYERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val TypeCodeOfFormatLayer: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_LIST_OF_RECOGNIZED_FORMAT_LAYERS_TYPE_CODE"><code>class DVD_LIST_OF_RECOGNIZED_FORMAT_LAYERS_TYPE_CODE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NumberOfRecognizedFormatLayers: UByte</code></li><li><code>var _bitfield: UByte</code></li></ul></div>
+<div class="d" id="DVD_MANUFACTURER_DESCRIPTOR"><code>class DVD_MANUFACTURER_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ManufacturingInformation: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_PRERECORDED_INFORMATION"><code>class DVD_PRERECORDED_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var FieldID_1: UByte</code></li><li><code>var DiscApplicationCode: UByte</code></li><li><code>var DiscPhysicalCode: UByte</code></li><li><code>val LastAddressOfDataRecordableArea: CPointer&lt;UByteVar&gt;</code></li><li><code>var _bitfield: UByte</code></li><li><code>var Reserved0: UByte</code></li><li><code>var FieldID_2: UByte</code></li><li><code>var OpcSuggestedCode: UByte</code></li><li><code>var WavelengthCode: UByte</code></li><li><code>val WriteStrategyCode: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved2: UByte</code></li><li><code>var FieldID_3: UByte</code></li><li><code>val ManufacturerId_3: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved3: UByte</code></li><li><code>var FieldID_4: UByte</code></li><li><code>val ManufacturerId_4: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved4: UByte</code></li><li><code>var FieldID_5: UByte</code></li><li><code>val ManufacturerId_5: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved5: UByte</code></li><li><code>val Reserved99: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_RAM_MEDIUM_STATUS"><code>class DVD_RAM_MEDIUM_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UByte</code></li><li><code>var DiscTypeIdentification: UByte</code></li><li><code>var Reserved2: UByte</code></li><li><code>var MediaSpecificWriteInhibitInformation: UByte</code></li></ul></div>
+<div class="d" id="DVD_RAM_RECORDING_TYPE"><code>class DVD_RAM_RECORDING_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UByte</code></li><li><code>val Reserved2: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_RAM_SPARE_AREA_INFORMATION"><code>class DVD_RAM_SPARE_AREA_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val FreePrimarySpareSectors: CPointer&lt;UByteVar&gt;</code></li><li><code>val FreeSupplementalSpareSectors: CPointer&lt;UByteVar&gt;</code></li><li><code>val AllocatedSupplementalSpareSectors: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_READ_STRUCTURE"><code>class DVD_READ_STRUCTURE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var BlockByteOffset: Long</code></li><li><code>var Format: Int</code></li><li><code>var SessionId: UInt</code></li><li><code>var LayerNumber: UByte</code></li></ul></div>
+<div class="d" id="DVD_RECORDING_MANAGEMENT_AREA_DATA"><code>class DVD_RECORDING_MANAGEMENT_AREA_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val LastRecordedRMASectorNumber: CPointer&lt;UByteVar&gt;</code></li><li><code>val RMDBytes: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_REGION"><code>class DVD_REGION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dvdmedia/ns-dvdmedia-dvd_region">Microsoft</a><ul><li><code>var CopySystem: UByte</code></li><li><code>var RegionData: UByte</code></li><li><code>var SystemRegion: UByte</code></li><li><code>var ResetCount: UByte</code></li></ul></div>
+<div class="d" id="DVD_RPC_KEY"><code>class DVD_RPC_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UByte</code></li><li><code>var RegionMask: UByte</code></li><li><code>var RpcScheme: UByte</code></li><li><code>var Reserved02: UByte</code></li></ul></div>
+<div class="d" id="DVD_SET_RPC_KEY"><code>class DVD_SET_RPC_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PreferredDriveRegionCode: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_STRUCTURE_FORMAT"><code>typealias DVD_STRUCTURE_FORMAT = Int</code></div>
+<div class="d" id="DVD_STRUCTURE_LIST_ENTRY"><code>class DVD_STRUCTURE_LIST_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var FormatCode: UByte</code></li><li><code>var _bitfield: UByte</code></li><li><code>val FormatLength: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_UNIQUE_DISC_IDENTIFIER"><code>class DVD_UNIQUE_DISC_IDENTIFIER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved0: CPointer&lt;UByteVar&gt;</code></li><li><code>val RandomNumber: CPointer&lt;UByteVar&gt;</code></li><li><code>val Year: CPointer&lt;UByteVar&gt;</code></li><li><code>val Month: CPointer&lt;UByteVar&gt;</code></li><li><code>val Day: CPointer&lt;UByteVar&gt;</code></li><li><code>val Hour: CPointer&lt;UByteVar&gt;</code></li><li><code>val Minute: CPointer&lt;UByteVar&gt;</code></li><li><code>val Second: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DVD_WRITE_PROTECTION_STATUS"><code>class DVD_WRITE_PROTECTION_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UByte</code></li><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="HD_DVD_R_MEDIUM_STATUS"><code>class HD_DVD_R_MEDIUM_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UByte</code></li><li><code>var NumberOfRemainingRMDsInRDZ: UByte</code></li><li><code>val NumberOfRemainingRMDsInCurrentRMZ: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="STORAGE_SET_READ_AHEAD"><code>class STORAGE_SET_READ_AHEAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var TriggerAddress: Long</code></li><li><code>var TargetAddress: Long</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IOCTL_DVD_BASE"><code>const val IOCTL_DVD_BASE: Int = 51</code></div>
+<div class="d" id="IOCTL_DVD_START_SESSION"><code>const val IOCTL_DVD_START_SESSION: UInt = 0x335000u</code></div>
+<div class="d" id="IOCTL_DVD_READ_KEY"><code>const val IOCTL_DVD_READ_KEY: UInt = 0x335004u</code></div>
+<div class="d" id="IOCTL_DVD_SEND_KEY"><code>const val IOCTL_DVD_SEND_KEY: UInt = 0x335008u</code></div>
+<div class="d" id="IOCTL_DVD_END_SESSION"><code>const val IOCTL_DVD_END_SESSION: UInt = 0x33500cu</code></div>
+<div class="d" id="IOCTL_DVD_SET_READ_AHEAD"><code>const val IOCTL_DVD_SET_READ_AHEAD: UInt = 0x335010u</code></div>
+<div class="d" id="IOCTL_DVD_GET_REGION"><code>const val IOCTL_DVD_GET_REGION: UInt = 0x335014u</code></div>
+<div class="d" id="IOCTL_DVD_SEND_KEY2"><code>const val IOCTL_DVD_SEND_KEY2: UInt = 0x33d018u</code></div>
+<div class="d" id="IOCTL_AACS_READ_MEDIA_KEY_BLOCK_SIZE"><code>const val IOCTL_AACS_READ_MEDIA_KEY_BLOCK_SIZE: UInt = 0x3350c0u</code></div>
+<div class="d" id="IOCTL_AACS_READ_MEDIA_KEY_BLOCK"><code>const val IOCTL_AACS_READ_MEDIA_KEY_BLOCK: UInt = 0x3350c4u</code></div>
+<div class="d" id="IOCTL_AACS_START_SESSION"><code>const val IOCTL_AACS_START_SESSION: UInt = 0x3350c8u</code></div>
+<div class="d" id="IOCTL_AACS_END_SESSION"><code>const val IOCTL_AACS_END_SESSION: UInt = 0x3350ccu</code></div>
+<div class="d" id="IOCTL_AACS_SEND_CERTIFICATE"><code>const val IOCTL_AACS_SEND_CERTIFICATE: UInt = 0x3350d0u</code></div>
+<div class="d" id="IOCTL_AACS_GET_CERTIFICATE"><code>const val IOCTL_AACS_GET_CERTIFICATE: UInt = 0x3350d4u</code></div>
+<div class="d" id="IOCTL_AACS_GET_CHALLENGE_KEY"><code>const val IOCTL_AACS_GET_CHALLENGE_KEY: UInt = 0x3350d8u</code></div>
+<div class="d" id="IOCTL_AACS_SEND_CHALLENGE_KEY"><code>const val IOCTL_AACS_SEND_CHALLENGE_KEY: UInt = 0x3350dcu</code></div>
+<div class="d" id="IOCTL_AACS_READ_VOLUME_ID"><code>const val IOCTL_AACS_READ_VOLUME_ID: UInt = 0x3350e0u</code></div>
+<div class="d" id="IOCTL_AACS_READ_SERIAL_NUMBER"><code>const val IOCTL_AACS_READ_SERIAL_NUMBER: UInt = 0x3350e4u</code></div>
+<div class="d" id="IOCTL_AACS_READ_MEDIA_ID"><code>const val IOCTL_AACS_READ_MEDIA_ID: UInt = 0x3350e8u</code></div>
+<div class="d" id="IOCTL_AACS_READ_BINDING_NONCE"><code>const val IOCTL_AACS_READ_BINDING_NONCE: UInt = 0x3350ecu</code></div>
+<div class="d" id="IOCTL_AACS_GENERATE_BINDING_NONCE"><code>const val IOCTL_AACS_GENERATE_BINDING_NONCE: UInt = 0x33d0f0u</code></div>
+<div class="d" id="IOCTL_DVD_READ_STRUCTURE"><code>const val IOCTL_DVD_READ_STRUCTURE: UInt = 0x335140u</code></div>
+<div class="d" id="IOCTL_STORAGE_SET_READ_AHEAD"><code>const val IOCTL_STORAGE_SET_READ_AHEAD: UInt = 0x2d4400u</code></div>
+<div class="d" id="DVD_CGMS_RESERVED_MASK"><code>const val DVD_CGMS_RESERVED_MASK: UInt = 0x78u</code></div>
+<div class="d" id="DVD_CGMS_COPY_PROTECT_MASK"><code>const val DVD_CGMS_COPY_PROTECT_MASK: UInt = 0x18u</code></div>
+<div class="d" id="DVD_CGMS_COPY_PERMITTED"><code>const val DVD_CGMS_COPY_PERMITTED: UInt = 0x0u</code></div>
+<div class="d" id="DVD_CGMS_COPY_ONCE"><code>const val DVD_CGMS_COPY_ONCE: UInt = 0x10u</code></div>
+<div class="d" id="DVD_CGMS_NO_COPY"><code>const val DVD_CGMS_NO_COPY: UInt = 0x18u</code></div>
+<div class="d" id="DVD_COPYRIGHT_MASK"><code>const val DVD_COPYRIGHT_MASK: UInt = 0x40u</code></div>
+<div class="d" id="DVD_NOT_COPYRIGHTED"><code>const val DVD_NOT_COPYRIGHTED: UInt = 0x0u</code></div>
+<div class="d" id="DVD_COPYRIGHTED"><code>const val DVD_COPYRIGHTED: UInt = 0x40u</code></div>
+<div class="d" id="DVD_SECTOR_PROTECT_MASK"><code>const val DVD_SECTOR_PROTECT_MASK: UInt = 0x20u</code></div>
+<div class="d" id="DVD_SECTOR_NOT_PROTECTED"><code>const val DVD_SECTOR_NOT_PROTECTED: UInt = 0x0u</code></div>
+<div class="d" id="DVD_SECTOR_PROTECTED"><code>const val DVD_SECTOR_PROTECTED: UInt = 0x20u</code></div>
+<div class="d" id="FormattingDiscControlBlock"><code>const val FormattingDiscControlBlock: Int = 1178878720</code></div>
+<div class="d" id="WriteInhibitDiscControlBlock"><code>const val WriteInhibitDiscControlBlock: Int = 1464091392</code></div>
+<div class="d" id="SessionInfoDiscControlBlock"><code>const val SessionInfoDiscControlBlock: Int = 1396982528</code></div>
+<div class="d" id="DiscControlBlockList"><code>const val DiscControlBlockList: Int = -1</code></div>
+<div class="d" id="DvdChallengeKey"><code>const val DvdChallengeKey: Int = 1</code></div>
+<div class="d" id="DvdBusKey1"><code>const val DvdBusKey1: Int = 2</code></div>
+<div class="d" id="DvdBusKey2"><code>const val DvdBusKey2: Int = 3</code></div>
+<div class="d" id="DvdTitleKey"><code>const val DvdTitleKey: Int = 4</code></div>
+<div class="d" id="DvdAsf"><code>const val DvdAsf: Int = 5</code></div>
+<div class="d" id="DvdSetRpcKey"><code>const val DvdSetRpcKey: Int = 6</code></div>
+<div class="d" id="DvdGetRpcKey"><code>const val DvdGetRpcKey: Int = 8</code></div>
+<div class="d" id="DvdDiskKey"><code>const val DvdDiskKey: Int = 128</code></div>
+<div class="d" id="DvdInvalidateAGID"><code>const val DvdInvalidateAGID: Int = 63</code></div>
+<div class="d" id="DvdPhysicalDescriptor"><code>const val DvdPhysicalDescriptor: Int = 0</code></div>
+<div class="d" id="DvdCopyrightDescriptor"><code>const val DvdCopyrightDescriptor: Int = 1</code></div>
+<div class="d" id="DvdDiskKeyDescriptor"><code>const val DvdDiskKeyDescriptor: Int = 2</code></div>
+<div class="d" id="DvdBCADescriptor"><code>const val DvdBCADescriptor: Int = 3</code></div>
+<div class="d" id="DvdManufacturerDescriptor"><code>const val DvdManufacturerDescriptor: Int = 4</code></div>
+<div class="d" id="DvdMaxDescriptor"><code>const val DvdMaxDescriptor: Int = 5</code></div>
+</main>
+</body>
+</html>

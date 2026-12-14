@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.Input.KeyboardAndMouse</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.Input.KeyboardAndMouse</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-input-keyboardandmouse:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-globalization:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-system-systeminformation:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-ui-windowsandmessaging:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.input.keyboardandmouse.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.globalization.LCIDToLocaleName
+import windows.win32.system.systemservices.LOCALE_NAME_MAX_LENGTH
+import windows.win32.ui.input.keyboardandmouse.GetKeyboardLayout
+import windows.win32.ui.input.keyboardandmouse.GetKeyboardLayoutList
+import windows.win32.ui.input.keyboardandmouse.GetKeyboardLayoutNameW
+import windows.win32.ui.windowsandmessaging.KL_NAMELENGTH
+
+fun main() {
+    val active = GetKeyboardLayout(0u).toLong()
+    println(&quot;this thread types ${languageOf(active)} with keyboard layout ${layoutName() ?: &quot;unknown&quot;}&quot;)
+    println(&quot;layouts loaded: ${loadedLayouts().joinToString { languageOf(it) }}&quot;)
+}
+
+fun layoutName(): String? = memScoped {
+    val name = allocArray&lt;UShortVar&gt;(KL_NAMELENGTH.toInt())
+    if (GetKeyboardLayoutNameW(name) == 0) null else name.toKString()
+}
+
+fun loadedLayouts(): List&lt;Long&gt; = memScoped {
+    val count = GetKeyboardLayoutList(0, null)
+    val layouts = allocArray&lt;COpaquePointerVar&gt;(count)
+    List(GetKeyboardLayoutList(count, layouts)) { layouts[it].toLong() }
+}
+
+fun languageOf(layout: Long): String = memScoped {
+    val language = (layout and 0xffff).toUInt()
+    val name = allocArray&lt;UShortVar&gt;(LOCALE_NAME_MAX_LENGTH.toInt())
+    if (LCIDToLocaleName(language, name, LOCALE_NAME_MAX_LENGTH.toInt(), 0u) == 0) &quot;language 0x${language.toString(16)}&quot; else name.toKString()
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="ACTIVATE_KEYBOARD_LAYOUT_FLAGS"><code>typealias ACTIVATE_KEYBOARD_LAYOUT_FLAGS = UInt</code></div>
+<div class="d" id="DEADKEY"><code>class DEADKEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwBoth: UInt</code></li><li><code>var wchComposed: UShort</code></li><li><code>var uFlags: UShort</code></li></ul></div>
+<div class="d" id="GET_MOUSE_MOVE_POINTS_EX_RESOLUTION"><code>typealias GET_MOUSE_MOVE_POINTS_EX_RESOLUTION = UInt</code></div>
+<div class="d" id="HARDWAREINPUT"><code>class HARDWAREINPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-hardwareinput">Microsoft</a><ul><li><code>var uMsg: UInt</code></li><li><code>var wParamL: UShort</code></li><li><code>var wParamH: UShort</code></li></ul></div>
+<div class="d" id="HKL"><code>typealias HKL = COpaquePointer?</code></div>
+<div class="d" id="HOT_KEY_MODIFIERS"><code>typealias HOT_KEY_MODIFIERS = UInt</code></div>
+<div class="d" id="INPUT"><code>class INPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-input">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var type: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="INPUT_TYPE"><code>typealias INPUT_TYPE = UInt</code></div>
+<div class="d" id="KBDNLSTABLES"><code>class KBDNLSTABLES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var OEMIdentifier: UShort</code></li><li><code>var LayoutInformation: UShort</code></li><li><code>var NumOfVkToF: UInt</code></li><li><code>var pVkToF: COpaquePointer?</code></li><li><code>var NumOfMouseVKey: Int</code></li><li><code>var pusMouseVKey: COpaquePointer?</code></li></ul></div>
+<div class="d" id="KBDTABLES"><code>class KBDTABLES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pCharModifiers: COpaquePointer?</code></li><li><code>var pVkToWcharTable: COpaquePointer?</code></li><li><code>var pDeadKey: COpaquePointer?</code></li><li><code>var pKeyNames: COpaquePointer?</code></li><li><code>var pKeyNamesExt: COpaquePointer?</code></li><li><code>var pKeyNamesDead: COpaquePointer?</code></li><li><code>var pusVSCtoVK: COpaquePointer?</code></li><li><code>var bMaxVSCtoVK: UByte</code></li><li><code>var pVSCtoVK_E0: COpaquePointer?</code></li><li><code>var pVSCtoVK_E1: COpaquePointer?</code></li><li><code>var fLocaleFlags: UInt</code></li><li><code>var nLgMax: UByte</code></li><li><code>var cbLgEntry: UByte</code></li><li><code>var pLigature: COpaquePointer?</code></li><li><code>var dwType: UInt</code></li><li><code>var dwSubType: UInt</code></li></ul></div>
+<div class="d" id="KBDTABLE_DESC"><code>class KBDTABLE_DESC(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val wszDllName: CPointer&lt;UShortVar&gt;</code></li><li><code>var dwType: UInt</code></li><li><code>var dwSubType: UInt</code></li></ul></div>
+<div class="d" id="KBDTABLE_MULTI"><code>class KBDTABLE_MULTI(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var nTables: UInt</code></li><li><code>val aKbdTables: CPointer&lt;KBDTABLE_DESC&gt;</code></li></ul></div>
+<div class="d" id="KBD_TYPE_INFO"><code>class KBD_TYPE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwVersion: UInt</code></li><li><code>var dwType: UInt</code></li><li><code>var dwSubType: UInt</code></li></ul></div>
+<div class="d" id="KEYBDINPUT"><code>class KEYBDINPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-keybdinput">Microsoft</a><ul><li><code>var wVk: UShort</code></li><li><code>var wScan: UShort</code></li><li><code>var dwFlags: UInt</code></li><li><code>var time: UInt</code></li><li><code>var dwExtraInfo: ULong</code></li></ul></div>
+<div class="d" id="KEYBD_EVENT_FLAGS"><code>typealias KEYBD_EVENT_FLAGS = UInt</code></div>
+<div class="d" id="LASTINPUTINFO"><code>class LASTINPUTINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-lastinputinfo">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>var dwTime: UInt</code></li></ul></div>
+<div class="d" id="LIGATURE1"><code>class LIGATURE1(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var ModificationNumber: UShort</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="LIGATURE2"><code>class LIGATURE2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var ModificationNumber: UShort</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="LIGATURE3"><code>class LIGATURE3(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var ModificationNumber: UShort</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="LIGATURE4"><code>class LIGATURE4(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var ModificationNumber: UShort</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="LIGATURE5"><code>class LIGATURE5(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var ModificationNumber: UShort</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="MAP_VIRTUAL_KEY_TYPE"><code>typealias MAP_VIRTUAL_KEY_TYPE = UInt</code></div>
+<div class="d" id="MODIFIERS"><code>class MODIFIERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pVkToBit: COpaquePointer?</code></li><li><code>var wMaxModBits: UShort</code></li><li><code>val ModNumber: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="MOUSEINPUT"><code>class MOUSEINPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-mouseinput">Microsoft</a><ul><li><code>var dx: Int</code></li><li><code>var dy: Int</code></li><li><code>var mouseData: UInt</code></li><li><code>var dwFlags: UInt</code></li><li><code>var time: UInt</code></li><li><code>var dwExtraInfo: ULong</code></li></ul></div>
+<div class="d" id="MOUSEMOVEPOINT"><code>class MOUSEMOVEPOINT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-mousemovepoint">Microsoft</a><ul><li><code>var x: Int</code></li><li><code>var y: Int</code></li><li><code>var time: UInt</code></li><li><code>var dwExtraInfo: ULong</code></li></ul></div>
+<div class="d" id="MOUSE_EVENT_FLAGS"><code>typealias MOUSE_EVENT_FLAGS = UInt</code></div>
+<div class="d" id="TRACKMOUSEEVENT"><code>class TRACKMOUSEEVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-trackmouseevent">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>var dwFlags: UInt</code></li><li><code>var hwndTrack: COpaquePointer?</code></li><li><code>var dwHoverTime: UInt</code></li></ul></div>
+<div class="d" id="TRACKMOUSEEVENT_FLAGS"><code>typealias TRACKMOUSEEVENT_FLAGS = UInt</code></div>
+<div class="d" id="VIRTUAL_KEY"><code>typealias VIRTUAL_KEY = UShort</code></div>
+<div class="d" id="VK_F"><code>class VK_F(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Vk: UByte</code></li><li><code>var NLSFEProcType: UByte</code></li><li><code>var NLSFEProcCurrent: UByte</code></li><li><code>var NLSFEProcSwitch: UByte</code></li><li><code>val NLSFEProc: CPointer&lt;VK_FPARAM&gt;</code></li><li><code>val NLSFEProcAlt: CPointer&lt;VK_FPARAM&gt;</code></li></ul></div>
+<div class="d" id="VK_FPARAM"><code>class VK_FPARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NLSFEProcIndex: UByte</code></li><li><code>var NLSFEProcParam: UInt</code></li></ul></div>
+<div class="d" id="VK_TO_BIT"><code>class VK_TO_BIT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Vk: UByte</code></li><li><code>var ModBits: UByte</code></li></ul></div>
+<div class="d" id="VK_TO_WCHARS1"><code>class VK_TO_WCHARS1(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var Attributes: UByte</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="VK_TO_WCHARS10"><code>class VK_TO_WCHARS10(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var Attributes: UByte</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="VK_TO_WCHARS2"><code>class VK_TO_WCHARS2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var Attributes: UByte</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="VK_TO_WCHARS3"><code>class VK_TO_WCHARS3(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var Attributes: UByte</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="VK_TO_WCHARS4"><code>class VK_TO_WCHARS4(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var Attributes: UByte</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="VK_TO_WCHARS5"><code>class VK_TO_WCHARS5(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var Attributes: UByte</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="VK_TO_WCHARS6"><code>class VK_TO_WCHARS6(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var Attributes: UByte</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="VK_TO_WCHARS7"><code>class VK_TO_WCHARS7(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var Attributes: UByte</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="VK_TO_WCHARS8"><code>class VK_TO_WCHARS8(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var Attributes: UByte</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="VK_TO_WCHARS9"><code>class VK_TO_WCHARS9(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VirtualKey: UByte</code></li><li><code>var Attributes: UByte</code></li><li><code>val wch: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="VK_TO_WCHAR_TABLE"><code>class VK_TO_WCHAR_TABLE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pVkToWchars: COpaquePointer?</code></li><li><code>var nModifications: UByte</code></li><li><code>var cbSize: UByte</code></li></ul></div>
+<div class="d" id="VK_VSC"><code>class VK_VSC(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Vk: UByte</code></li><li><code>var Vsc: UByte</code></li></ul></div>
+<div class="d" id="VSC_LPWSTR"><code>class VSC_LPWSTR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var vsc: UByte</code></li><li><code>var pwsz: COpaquePointer?</code></li></ul></div>
+<div class="d" id="VSC_VK"><code>class VSC_VK(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Vsc: UByte</code></li><li><code>var Vk: UShort</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="_TrackMouseEvent"><code>fun _TrackMouseEvent(lpEventTrack: CPointer&lt;*&gt;?): Int<br>fun _TrackMouseEvent(lpEventTrack: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commctrl/nf-commctrl-_trackmouseevent">Microsoft</a></div>
+<div class="d" id="LoadKeyboardLayoutA"><code>fun LoadKeyboardLayoutA(pwszKLID: CPointer&lt;*&gt;?, Flags: UInt): COpaquePointer?<br>fun LoadKeyboardLayoutA(pwszKLID: CValuesRef&lt;*&gt;?, Flags: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-loadkeyboardlayouta">Microsoft</a></div>
+<div class="d" id="LoadKeyboardLayoutW"><code>fun LoadKeyboardLayoutW(pwszKLID: CPointer&lt;*&gt;?, Flags: UInt): COpaquePointer?<br>fun LoadKeyboardLayoutW(pwszKLID: CValuesRef&lt;*&gt;?, Flags: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-loadkeyboardlayoutw">Microsoft</a></div>
+<div class="d" id="ActivateKeyboardLayout"><code>fun ActivateKeyboardLayout(hkl: CPointer&lt;*&gt;?, Flags: UInt): COpaquePointer?<br>fun ActivateKeyboardLayout(hkl: CValuesRef&lt;*&gt;?, Flags: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-activatekeyboardlayout">Microsoft</a></div>
+<div class="d" id="ToUnicodeEx"><code>fun ToUnicodeEx(wVirtKey: UInt, wScanCode: UInt, lpKeyState: CPointer&lt;*&gt;?, pwszBuff: CPointer&lt;*&gt;?, cchBuff: Int, wFlags: UInt, dwhkl: CPointer&lt;*&gt;?): Int<br>fun ToUnicodeEx(wVirtKey: UInt, wScanCode: UInt, lpKeyState: CValuesRef&lt;*&gt;?, pwszBuff: CValuesRef&lt;*&gt;?, cchBuff: Int, wFlags: UInt, dwhkl: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-tounicodeex">Microsoft</a></div>
+<div class="d" id="UnloadKeyboardLayout"><code>fun UnloadKeyboardLayout(hkl: CPointer&lt;*&gt;?): Int<br>fun UnloadKeyboardLayout(hkl: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-unloadkeyboardlayout">Microsoft</a></div>
+<div class="d" id="GetKeyboardLayoutNameA"><code>fun GetKeyboardLayoutNameA(pwszKLID: CPointer&lt;*&gt;?): Int<br>fun GetKeyboardLayoutNameA(pwszKLID: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkeyboardlayoutnamea">Microsoft</a></div>
+<div class="d" id="GetKeyboardLayoutNameW"><code>fun GetKeyboardLayoutNameW(pwszKLID: CPointer&lt;*&gt;?): Int<br>fun GetKeyboardLayoutNameW(pwszKLID: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkeyboardlayoutnamew">Microsoft</a></div>
+<div class="d" id="GetKeyboardLayoutList"><code>fun GetKeyboardLayoutList(nBuff: Int, lpList: CPointer&lt;*&gt;?): Int<br>fun GetKeyboardLayoutList(nBuff: Int, lpList: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkeyboardlayoutlist">Microsoft</a></div>
+<div class="d" id="GetKeyboardLayout"><code>fun GetKeyboardLayout(idThread: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkeyboardlayout">Microsoft</a></div>
+<div class="d" id="GetMouseMovePointsEx"><code>fun GetMouseMovePointsEx(cbSize: UInt, lppt: CPointer&lt;*&gt;?, lpptBuf: CPointer&lt;*&gt;?, nBufPoints: Int, resolution: UInt): Int<br>fun GetMouseMovePointsEx(cbSize: UInt, lppt: CValuesRef&lt;*&gt;?, lpptBuf: CValuesRef&lt;*&gt;?, nBufPoints: Int, resolution: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getmousemovepointsex">Microsoft</a></div>
+<div class="d" id="TrackMouseEvent"><code>fun TrackMouseEvent(lpEventTrack: CPointer&lt;*&gt;?): Int<br>fun TrackMouseEvent(lpEventTrack: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-trackmouseevent">Microsoft</a></div>
+<div class="d" id="RegisterHotKey"><code>fun RegisterHotKey(hWnd: CPointer&lt;*&gt;?, id: Int, fsModifiers: UInt, vk: UInt): Int<br>fun RegisterHotKey(hWnd: CValuesRef&lt;*&gt;?, id: Int, fsModifiers: UInt, vk: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerhotkey">Microsoft</a></div>
+<div class="d" id="UnregisterHotKey"><code>fun UnregisterHotKey(hWnd: CPointer&lt;*&gt;?, id: Int): Int<br>fun UnregisterHotKey(hWnd: CValuesRef&lt;*&gt;?, id: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-unregisterhotkey">Microsoft</a></div>
+<div class="d" id="SwapMouseButton"><code>fun SwapMouseButton(fSwap: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-swapmousebutton">Microsoft</a></div>
+<div class="d" id="GetDoubleClickTime"><code>fun GetDoubleClickTime(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdoubleclicktime">Microsoft</a></div>
+<div class="d" id="SetDoubleClickTime"><code>fun SetDoubleClickTime(param0: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setdoubleclicktime">Microsoft</a></div>
+<div class="d" id="SetFocus"><code>fun SetFocus(hWnd: CPointer&lt;*&gt;?): COpaquePointer?<br>fun SetFocus(hWnd: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setfocus">Microsoft</a></div>
+<div class="d" id="GetActiveWindow"><code>fun GetActiveWindow(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getactivewindow">Microsoft</a></div>
+<div class="d" id="GetFocus"><code>fun GetFocus(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getfocus">Microsoft</a></div>
+<div class="d" id="GetKBCodePage"><code>fun GetKBCodePage(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkbcodepage">Microsoft</a></div>
+<div class="d" id="GetKeyState"><code>fun GetKeyState(nVirtKey: Int): Short</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkeystate">Microsoft</a></div>
+<div class="d" id="GetAsyncKeyState"><code>fun GetAsyncKeyState(vKey: Int): Short</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getasynckeystate">Microsoft</a></div>
+<div class="d" id="GetKeyboardState"><code>fun GetKeyboardState(lpKeyState: CPointer&lt;*&gt;?): Int<br>fun GetKeyboardState(lpKeyState: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkeyboardstate">Microsoft</a></div>
+<div class="d" id="SetKeyboardState"><code>fun SetKeyboardState(lpKeyState: CPointer&lt;*&gt;?): Int<br>fun SetKeyboardState(lpKeyState: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setkeyboardstate">Microsoft</a></div>
+<div class="d" id="GetKeyNameTextA"><code>fun GetKeyNameTextA(lParam: Int, lpString: CPointer&lt;*&gt;?, cchSize: Int): Int<br>fun GetKeyNameTextA(lParam: Int, lpString: CValuesRef&lt;*&gt;?, cchSize: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkeynametexta">Microsoft</a></div>
+<div class="d" id="GetKeyNameTextW"><code>fun GetKeyNameTextW(lParam: Int, lpString: CPointer&lt;*&gt;?, cchSize: Int): Int<br>fun GetKeyNameTextW(lParam: Int, lpString: CValuesRef&lt;*&gt;?, cchSize: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkeynametextw">Microsoft</a></div>
+<div class="d" id="GetKeyboardType"><code>fun GetKeyboardType(nTypeFlag: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getkeyboardtype">Microsoft</a></div>
+<div class="d" id="ToAscii"><code>fun ToAscii(uVirtKey: UInt, uScanCode: UInt, lpKeyState: CPointer&lt;*&gt;?, lpChar: CPointer&lt;*&gt;?, uFlags: UInt): Int<br>fun ToAscii(uVirtKey: UInt, uScanCode: UInt, lpKeyState: CValuesRef&lt;*&gt;?, lpChar: CValuesRef&lt;*&gt;?, uFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-toascii">Microsoft</a></div>
+<div class="d" id="ToAsciiEx"><code>fun ToAsciiEx(uVirtKey: UInt, uScanCode: UInt, lpKeyState: CPointer&lt;*&gt;?, lpChar: CPointer&lt;*&gt;?, uFlags: UInt, dwhkl: CPointer&lt;*&gt;?): Int<br>fun ToAsciiEx(uVirtKey: UInt, uScanCode: UInt, lpKeyState: CValuesRef&lt;*&gt;?, lpChar: CValuesRef&lt;*&gt;?, uFlags: UInt, dwhkl: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-toasciiex">Microsoft</a></div>
+<div class="d" id="ToUnicode"><code>fun ToUnicode(wVirtKey: UInt, wScanCode: UInt, lpKeyState: CPointer&lt;*&gt;?, pwszBuff: CPointer&lt;*&gt;?, cchBuff: Int, wFlags: UInt): Int<br>fun ToUnicode(wVirtKey: UInt, wScanCode: UInt, lpKeyState: CValuesRef&lt;*&gt;?, pwszBuff: CValuesRef&lt;*&gt;?, cchBuff: Int, wFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-tounicode">Microsoft</a></div>
+<div class="d" id="OemKeyScan"><code>fun OemKeyScan(wOemChar: UShort): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-oemkeyscan">Microsoft</a></div>
+<div class="d" id="VkKeyScanA"><code>fun VkKeyScanA(ch: Byte): Short</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-vkkeyscana">Microsoft</a></div>
+<div class="d" id="VkKeyScanW"><code>fun VkKeyScanW(ch: UShort): Short</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-vkkeyscanw">Microsoft</a></div>
+<div class="d" id="VkKeyScanExA"><code>fun VkKeyScanExA(ch: Byte, dwhkl: CPointer&lt;*&gt;?): Short<br>fun VkKeyScanExA(ch: Byte, dwhkl: CValuesRef&lt;*&gt;?): Short</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-vkkeyscanexa">Microsoft</a></div>
+<div class="d" id="VkKeyScanExW"><code>fun VkKeyScanExW(ch: UShort, dwhkl: CPointer&lt;*&gt;?): Short<br>fun VkKeyScanExW(ch: UShort, dwhkl: CValuesRef&lt;*&gt;?): Short</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-vkkeyscanexw">Microsoft</a></div>
+<div class="d" id="keybd_event"><code>fun keybd_event(bVk: UByte, bScan: UByte, dwFlags: UInt, dwExtraInfo: ULong): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-keybd_event">Microsoft</a></div>
+<div class="d" id="mouse_event"><code>fun mouse_event(dwFlags: UInt, dx: Int, dy: Int, dwData: Int, dwExtraInfo: ULong): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-mouse_event">Microsoft</a></div>
+<div class="d" id="SendInput"><code>fun SendInput(cInputs: UInt, pInputs: CPointer&lt;*&gt;?, cbSize: Int): UInt<br>fun SendInput(cInputs: UInt, pInputs: CValuesRef&lt;*&gt;?, cbSize: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-sendinput">Microsoft</a></div>
+<div class="d" id="GetLastInputInfo"><code>fun GetLastInputInfo(plii: CPointer&lt;*&gt;?): Int<br>fun GetLastInputInfo(plii: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getlastinputinfo">Microsoft</a></div>
+<div class="d" id="MapVirtualKeyA"><code>fun MapVirtualKeyA(uCode: UInt, uMapType: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-mapvirtualkeya">Microsoft</a></div>
+<div class="d" id="MapVirtualKeyW"><code>fun MapVirtualKeyW(uCode: UInt, uMapType: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-mapvirtualkeyw">Microsoft</a></div>
+<div class="d" id="MapVirtualKeyExA"><code>fun MapVirtualKeyExA(uCode: UInt, uMapType: UInt, dwhkl: CPointer&lt;*&gt;?): UInt<br>fun MapVirtualKeyExA(uCode: UInt, uMapType: UInt, dwhkl: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-mapvirtualkeyexa">Microsoft</a></div>
+<div class="d" id="MapVirtualKeyExW"><code>fun MapVirtualKeyExW(uCode: UInt, uMapType: UInt, dwhkl: CPointer&lt;*&gt;?): UInt<br>fun MapVirtualKeyExW(uCode: UInt, uMapType: UInt, dwhkl: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-mapvirtualkeyexw">Microsoft</a></div>
+<div class="d" id="GetCapture"><code>fun GetCapture(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcapture">Microsoft</a></div>
+<div class="d" id="SetCapture"><code>fun SetCapture(hWnd: CPointer&lt;*&gt;?): COpaquePointer?<br>fun SetCapture(hWnd: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setcapture">Microsoft</a></div>
+<div class="d" id="ReleaseCapture"><code>fun ReleaseCapture(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-releasecapture">Microsoft</a></div>
+<div class="d" id="EnableWindow"><code>fun EnableWindow(hWnd: CPointer&lt;*&gt;?, bEnable: Int): Int<br>fun EnableWindow(hWnd: CValuesRef&lt;*&gt;?, bEnable: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enablewindow">Microsoft</a></div>
+<div class="d" id="IsWindowEnabled"><code>fun IsWindowEnabled(hWnd: CPointer&lt;*&gt;?): Int<br>fun IsWindowEnabled(hWnd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-iswindowenabled">Microsoft</a></div>
+<div class="d" id="DragDetect"><code>fun DragDetect(hwnd: CPointer&lt;*&gt;?, pt: CValue&lt;platform.windows.POINT&gt;): Int<br>fun DragDetect(hwnd: CValuesRef&lt;*&gt;?, pt: CValue&lt;platform.windows.POINT&gt;): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-dragdetect">Microsoft</a></div>
+<div class="d" id="SetActiveWindow"><code>fun SetActiveWindow(hWnd: CPointer&lt;*&gt;?): COpaquePointer?<br>fun SetActiveWindow(hWnd: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setactivewindow">Microsoft</a></div>
+<div class="d" id="BlockInput"><code>fun BlockInput(fBlockIt: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-blockinput">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="KLF_REORDER"><code>const val KLF_REORDER: UInt = 0x8u</code></div>
+<div class="d" id="KLF_RESET"><code>const val KLF_RESET: UInt = 0x40000000u</code></div>
+<div class="d" id="KLF_SETFORPROCESS"><code>const val KLF_SETFORPROCESS: UInt = 0x100u</code></div>
+<div class="d" id="KLF_SHIFTLOCK"><code>const val KLF_SHIFTLOCK: UInt = 0x10000u</code></div>
+<div class="d" id="KLF_ACTIVATE"><code>const val KLF_ACTIVATE: UInt = 0x1u</code></div>
+<div class="d" id="KLF_NOTELLSHELL"><code>const val KLF_NOTELLSHELL: UInt = 0x80u</code></div>
+<div class="d" id="KLF_REPLACELANG"><code>const val KLF_REPLACELANG: UInt = 0x10u</code></div>
+<div class="d" id="KLF_SUBSTITUTE_OK"><code>const val KLF_SUBSTITUTE_OK: UInt = 0x2u</code></div>
+<div class="d" id="EXTENDED_BIT"><code>const val EXTENDED_BIT: UInt = 0x1000000u</code></div>
+<div class="d" id="DONTCARE_BIT"><code>const val DONTCARE_BIT: UInt = 0x2000000u</code></div>
+<div class="d" id="FAKE_KEYSTROKE"><code>const val FAKE_KEYSTROKE: UInt = 0x2000000u</code></div>
+<div class="d" id="KBDBASE"><code>const val KBDBASE: UInt = 0x0u</code></div>
+<div class="d" id="KBDSHIFT"><code>const val KBDSHIFT: UInt = 0x1u</code></div>
+<div class="d" id="KBDCTRL"><code>const val KBDCTRL: UInt = 0x2u</code></div>
+<div class="d" id="KBDALT"><code>const val KBDALT: UInt = 0x4u</code></div>
+<div class="d" id="KBDKANA"><code>const val KBDKANA: UInt = 0x8u</code></div>
+<div class="d" id="KBDROYA"><code>const val KBDROYA: UInt = 0x10u</code></div>
+<div class="d" id="KBDLOYA"><code>const val KBDLOYA: UInt = 0x20u</code></div>
+<div class="d" id="KBDGRPSELTAP"><code>const val KBDGRPSELTAP: UInt = 0x80u</code></div>
+<div class="d" id="GRAVE"><code>const val GRAVE: UInt = 0x300u</code></div>
+<div class="d" id="ACUTE"><code>const val ACUTE: UInt = 0x301u</code></div>
+<div class="d" id="CIRCUMFLEX"><code>const val CIRCUMFLEX: UInt = 0x302u</code></div>
+<div class="d" id="TILDE"><code>const val TILDE: UInt = 0x303u</code></div>
+<div class="d" id="MACRON"><code>const val MACRON: UInt = 0x304u</code></div>
+<div class="d" id="OVERSCORE"><code>const val OVERSCORE: UInt = 0x305u</code></div>
+<div class="d" id="BREVE"><code>const val BREVE: UInt = 0x306u</code></div>
+<div class="d" id="DOT_ABOVE"><code>const val DOT_ABOVE: UInt = 0x307u</code></div>
+<div class="d" id="UMLAUT"><code>const val UMLAUT: UInt = 0x308u</code></div>
+<div class="d" id="DIARESIS"><code>const val DIARESIS: UInt = 0x308u</code></div>
+<div class="d" id="HOOK_ABOVE"><code>const val HOOK_ABOVE: UInt = 0x309u</code></div>
+<div class="d" id="RING"><code>const val RING: UInt = 0x30au</code></div>
+<div class="d" id="DOUBLE_ACUTE"><code>const val DOUBLE_ACUTE: UInt = 0x30bu</code></div>
+<div class="d" id="HACEK"><code>const val HACEK: UInt = 0x30cu</code></div>
+<div class="d" id="CEDILLA"><code>const val CEDILLA: UInt = 0x327u</code></div>
+<div class="d" id="OGONEK"><code>const val OGONEK: UInt = 0x328u</code></div>
+<div class="d" id="TONOS"><code>const val TONOS: UInt = 0x384u</code></div>
+<div class="d" id="DIARESIS_TONOS"><code>const val DIARESIS_TONOS: UInt = 0x385u</code></div>
+<div class="d" id="wszGRAVE"><code>const val wszGRAVE: String = &quot;̀&quot;</code></div>
+<div class="d" id="wszACUTE"><code>const val wszACUTE: String = &quot;́&quot;</code></div>
+<div class="d" id="wszCIRCUMFLEX"><code>const val wszCIRCUMFLEX: String = &quot;̂&quot;</code></div>
+<div class="d" id="wszTILDE"><code>const val wszTILDE: String = &quot;̃&quot;</code></div>
+<div class="d" id="wszMACRON"><code>const val wszMACRON: String = &quot;̄&quot;</code></div>
+<div class="d" id="wszOVERSCORE"><code>const val wszOVERSCORE: String = &quot;̅&quot;</code></div>
+<div class="d" id="wszBREVE"><code>const val wszBREVE: String = &quot;̆&quot;</code></div>
+<div class="d" id="wszDOT_ABOVE"><code>const val wszDOT_ABOVE: String = &quot;̇&quot;</code></div>
+<div class="d" id="wszUMLAUT"><code>const val wszUMLAUT: String = &quot;̈&quot;</code></div>
+<div class="d" id="wszHOOK_ABOVE"><code>const val wszHOOK_ABOVE: String = &quot;̉&quot;</code></div>
+<div class="d" id="wszRING"><code>const val wszRING: String = &quot;̊&quot;</code></div>
+<div class="d" id="wszDOUBLE_ACUTE"><code>const val wszDOUBLE_ACUTE: String = &quot;̋&quot;</code></div>
+<div class="d" id="wszHACEK"><code>const val wszHACEK: String = &quot;̌&quot;</code></div>
+<div class="d" id="wszCEDILLA"><code>const val wszCEDILLA: String = &quot;̧&quot;</code></div>
+<div class="d" id="wszOGONEK"><code>const val wszOGONEK: String = &quot;̨&quot;</code></div>
+<div class="d" id="wszTONOS"><code>const val wszTONOS: String = &quot;΄&quot;</code></div>
+<div class="d" id="wszDIARESIS_TONOS"><code>const val wszDIARESIS_TONOS: String = &quot;΅&quot;</code></div>
+<div class="d" id="SHFT_INVALID"><code>const val SHFT_INVALID: UInt = 0xfu</code></div>
+<div class="d" id="WCH_NONE"><code>const val WCH_NONE: UInt = 0xf000u</code></div>
+<div class="d" id="WCH_DEAD"><code>const val WCH_DEAD: UInt = 0xf001u</code></div>
+<div class="d" id="WCH_LGTR"><code>const val WCH_LGTR: UInt = 0xf002u</code></div>
+<div class="d" id="CAPLOK"><code>const val CAPLOK: UInt = 0x1u</code></div>
+<div class="d" id="SGCAPS"><code>const val SGCAPS: UInt = 0x2u</code></div>
+<div class="d" id="CAPLOKALTGR"><code>const val CAPLOKALTGR: UInt = 0x4u</code></div>
+<div class="d" id="KANALOK"><code>const val KANALOK: UInt = 0x8u</code></div>
+<div class="d" id="GRPSELTAP"><code>const val GRPSELTAP: UInt = 0x80u</code></div>
+<div class="d" id="DKF_DEAD"><code>const val DKF_DEAD: UInt = 0x1u</code></div>
+<div class="d" id="KBD_VERSION"><code>const val KBD_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="KLLF_ALTGR"><code>const val KLLF_ALTGR: UInt = 0x1u</code></div>
+<div class="d" id="KLLF_SHIFTLOCK"><code>const val KLLF_SHIFTLOCK: UInt = 0x2u</code></div>
+<div class="d" id="KLLF_LRM_RLM"><code>const val KLLF_LRM_RLM: UInt = 0x4u</code></div>
+<div class="d" id="KLLF_GLOBAL_ATTRS"><code>const val KLLF_GLOBAL_ATTRS: UInt = 0x2u</code></div>
+<div class="d" id="KBDTABLE_MULTI_MAX"><code>const val KBDTABLE_MULTI_MAX: UInt = 0x8u</code></div>
+<div class="d" id="KEYBOARD_TYPE_GENERIC_101"><code>const val KEYBOARD_TYPE_GENERIC_101: UInt = 0x4u</code></div>
+<div class="d" id="KEYBOARD_TYPE_JAPAN"><code>const val KEYBOARD_TYPE_JAPAN: UInt = 0x7u</code></div>
+<div class="d" id="KEYBOARD_TYPE_KOREA"><code>const val KEYBOARD_TYPE_KOREA: UInt = 0x8u</code></div>
+<div class="d" id="KEYBOARD_TYPE_UNKNOWN"><code>const val KEYBOARD_TYPE_UNKNOWN: UInt = 0x51u</code></div>
+<div class="d" id="NLSKBD_OEM_MICROSOFT"><code>const val NLSKBD_OEM_MICROSOFT: UInt = 0x0u</code></div>
+<div class="d" id="NLSKBD_OEM_AX"><code>const val NLSKBD_OEM_AX: UInt = 0x1u</code></div>
+<div class="d" id="NLSKBD_OEM_EPSON"><code>const val NLSKBD_OEM_EPSON: UInt = 0x4u</code></div>
+<div class="d" id="NLSKBD_OEM_FUJITSU"><code>const val NLSKBD_OEM_FUJITSU: UInt = 0x5u</code></div>
+<div class="d" id="NLSKBD_OEM_IBM"><code>const val NLSKBD_OEM_IBM: UInt = 0x7u</code></div>
+<div class="d" id="NLSKBD_OEM_MATSUSHITA"><code>const val NLSKBD_OEM_MATSUSHITA: UInt = 0xau</code></div>
+<div class="d" id="NLSKBD_OEM_NEC"><code>const val NLSKBD_OEM_NEC: UInt = 0xdu</code></div>
+<div class="d" id="NLSKBD_OEM_TOSHIBA"><code>const val NLSKBD_OEM_TOSHIBA: UInt = 0x12u</code></div>
+<div class="d" id="NLSKBD_OEM_DEC"><code>const val NLSKBD_OEM_DEC: UInt = 0x18u</code></div>
+<div class="d" id="MICROSOFT_KBD_101_TYPE"><code>const val MICROSOFT_KBD_101_TYPE: UInt = 0x0u</code></div>
+<div class="d" id="MICROSOFT_KBD_AX_TYPE"><code>const val MICROSOFT_KBD_AX_TYPE: UInt = 0x1u</code></div>
+<div class="d" id="MICROSOFT_KBD_106_TYPE"><code>const val MICROSOFT_KBD_106_TYPE: UInt = 0x2u</code></div>
+<div class="d" id="MICROSOFT_KBD_002_TYPE"><code>const val MICROSOFT_KBD_002_TYPE: UInt = 0x3u</code></div>
+<div class="d" id="MICROSOFT_KBD_001_TYPE"><code>const val MICROSOFT_KBD_001_TYPE: UInt = 0x4u</code></div>
+<div class="d" id="MICROSOFT_KBD_FUNC"><code>const val MICROSOFT_KBD_FUNC: UInt = 0xcu</code></div>
+<div class="d" id="AX_KBD_DESKTOP_TYPE"><code>const val AX_KBD_DESKTOP_TYPE: UInt = 0x1u</code></div>
+<div class="d" id="FMR_KBD_JIS_TYPE"><code>const val FMR_KBD_JIS_TYPE: UInt = 0x0u</code></div>
+<div class="d" id="FMR_KBD_OASYS_TYPE"><code>const val FMR_KBD_OASYS_TYPE: UInt = 0x1u</code></div>
+<div class="d" id="FMV_KBD_OASYS_TYPE"><code>const val FMV_KBD_OASYS_TYPE: UInt = 0x2u</code></div>
+<div class="d" id="NEC_KBD_NORMAL_TYPE"><code>const val NEC_KBD_NORMAL_TYPE: UInt = 0x1u</code></div>
+<div class="d" id="NEC_KBD_N_MODE_TYPE"><code>const val NEC_KBD_N_MODE_TYPE: UInt = 0x2u</code></div>
+<div class="d" id="NEC_KBD_H_MODE_TYPE"><code>const val NEC_KBD_H_MODE_TYPE: UInt = 0x3u</code></div>
+<div class="d" id="NEC_KBD_LAPTOP_TYPE"><code>const val NEC_KBD_LAPTOP_TYPE: UInt = 0x4u</code></div>
+<div class="d" id="NEC_KBD_106_TYPE"><code>const val NEC_KBD_106_TYPE: UInt = 0x5u</code></div>
+<div class="d" id="TOSHIBA_KBD_DESKTOP_TYPE"><code>const val TOSHIBA_KBD_DESKTOP_TYPE: UInt = 0xdu</code></div>
+<div class="d" id="TOSHIBA_KBD_LAPTOP_TYPE"><code>const val TOSHIBA_KBD_LAPTOP_TYPE: UInt = 0xfu</code></div>
+<div class="d" id="DEC_KBD_ANSI_LAYOUT_TYPE"><code>const val DEC_KBD_ANSI_LAYOUT_TYPE: UInt = 0x1u</code></div>
+<div class="d" id="DEC_KBD_JIS_LAYOUT_TYPE"><code>const val DEC_KBD_JIS_LAYOUT_TYPE: UInt = 0x2u</code></div>
+<div class="d" id="MICROSOFT_KBD_101A_TYPE"><code>const val MICROSOFT_KBD_101A_TYPE: UInt = 0x0u</code></div>
+<div class="d" id="MICROSOFT_KBD_101B_TYPE"><code>const val MICROSOFT_KBD_101B_TYPE: UInt = 0x4u</code></div>
+<div class="d" id="MICROSOFT_KBD_101C_TYPE"><code>const val MICROSOFT_KBD_101C_TYPE: UInt = 0x5u</code></div>
+<div class="d" id="MICROSOFT_KBD_103_TYPE"><code>const val MICROSOFT_KBD_103_TYPE: UInt = 0x6u</code></div>
+<div class="d" id="NLSKBD_INFO_SEND_IME_NOTIFICATION"><code>const val NLSKBD_INFO_SEND_IME_NOTIFICATION: UInt = 0x1u</code></div>
+<div class="d" id="NLSKBD_INFO_ACCESSIBILITY_KEYMAP"><code>const val NLSKBD_INFO_ACCESSIBILITY_KEYMAP: UInt = 0x2u</code></div>
+<div class="d" id="NLSKBD_INFO_EMURATE_101_KEYBOARD"><code>const val NLSKBD_INFO_EMURATE_101_KEYBOARD: UInt = 0x10u</code></div>
+<div class="d" id="NLSKBD_INFO_EMURATE_106_KEYBOARD"><code>const val NLSKBD_INFO_EMURATE_106_KEYBOARD: UInt = 0x20u</code></div>
+<div class="d" id="KBDNLS_TYPE_NULL"><code>const val KBDNLS_TYPE_NULL: UInt = 0x0u</code></div>
+<div class="d" id="KBDNLS_TYPE_NORMAL"><code>const val KBDNLS_TYPE_NORMAL: UInt = 0x1u</code></div>
+<div class="d" id="KBDNLS_TYPE_TOGGLE"><code>const val KBDNLS_TYPE_TOGGLE: UInt = 0x2u</code></div>
+<div class="d" id="KBDNLS_INDEX_NORMAL"><code>const val KBDNLS_INDEX_NORMAL: UInt = 0x1u</code></div>
+<div class="d" id="KBDNLS_INDEX_ALT"><code>const val KBDNLS_INDEX_ALT: UInt = 0x2u</code></div>
+<div class="d" id="KBDNLS_NULL"><code>const val KBDNLS_NULL: UInt = 0x0u</code></div>
+<div class="d" id="KBDNLS_NOEVENT"><code>const val KBDNLS_NOEVENT: UInt = 0x1u</code></div>
+<div class="d" id="KBDNLS_SEND_BASE_VK"><code>const val KBDNLS_SEND_BASE_VK: UInt = 0x2u</code></div>
+<div class="d" id="KBDNLS_SEND_PARAM_VK"><code>const val KBDNLS_SEND_PARAM_VK: UInt = 0x3u</code></div>
+<div class="d" id="KBDNLS_KANALOCK"><code>const val KBDNLS_KANALOCK: UInt = 0x4u</code></div>
+<div class="d" id="KBDNLS_ALPHANUM"><code>const val KBDNLS_ALPHANUM: UInt = 0x5u</code></div>
+<div class="d" id="KBDNLS_HIRAGANA"><code>const val KBDNLS_HIRAGANA: UInt = 0x6u</code></div>
+<div class="d" id="KBDNLS_KATAKANA"><code>const val KBDNLS_KATAKANA: UInt = 0x7u</code></div>
+<div class="d" id="KBDNLS_SBCSDBCS"><code>const val KBDNLS_SBCSDBCS: UInt = 0x8u</code></div>
+<div class="d" id="KBDNLS_ROMAN"><code>const val KBDNLS_ROMAN: UInt = 0x9u</code></div>
+<div class="d" id="KBDNLS_CODEINPUT"><code>const val KBDNLS_CODEINPUT: UInt = 0xau</code></div>
+<div class="d" id="KBDNLS_HELP_OR_END"><code>const val KBDNLS_HELP_OR_END: UInt = 0xbu</code></div>
+<div class="d" id="KBDNLS_HOME_OR_CLEAR"><code>const val KBDNLS_HOME_OR_CLEAR: UInt = 0xcu</code></div>
+<div class="d" id="KBDNLS_NUMPAD"><code>const val KBDNLS_NUMPAD: UInt = 0xdu</code></div>
+<div class="d" id="KBDNLS_KANAEVENT"><code>const val KBDNLS_KANAEVENT: UInt = 0xeu</code></div>
+<div class="d" id="KBDNLS_CONV_OR_NONCONV"><code>const val KBDNLS_CONV_OR_NONCONV: UInt = 0xfu</code></div>
+<div class="d" id="KBD_TYPE"><code>const val KBD_TYPE: UInt = 0x4u</code></div>
+<div class="d" id="SCANCODE_LSHIFT"><code>const val SCANCODE_LSHIFT: UInt = 0x2au</code></div>
+<div class="d" id="SCANCODE_RSHIFT"><code>const val SCANCODE_RSHIFT: UInt = 0x36u</code></div>
+<div class="d" id="SCANCODE_CTRL"><code>const val SCANCODE_CTRL: UInt = 0x1du</code></div>
+<div class="d" id="SCANCODE_ALT"><code>const val SCANCODE_ALT: UInt = 0x38u</code></div>
+<div class="d" id="SCANCODE_NUMPAD_FIRST"><code>const val SCANCODE_NUMPAD_FIRST: UInt = 0x47u</code></div>
+<div class="d" id="SCANCODE_NUMPAD_LAST"><code>const val SCANCODE_NUMPAD_LAST: UInt = 0x52u</code></div>
+<div class="d" id="SCANCODE_LWIN"><code>const val SCANCODE_LWIN: UInt = 0x5bu</code></div>
+<div class="d" id="SCANCODE_RWIN"><code>const val SCANCODE_RWIN: UInt = 0x5cu</code></div>
+<div class="d" id="SCANCODE_THAI_LAYOUT_TOGGLE"><code>const val SCANCODE_THAI_LAYOUT_TOGGLE: UInt = 0x29u</code></div>
+<div class="d" id="GMMP_USE_DISPLAY_POINTS"><code>const val GMMP_USE_DISPLAY_POINTS: UInt = 0x1u</code></div>
+<div class="d" id="GMMP_USE_HIGH_RESOLUTION_POINTS"><code>const val GMMP_USE_HIGH_RESOLUTION_POINTS: UInt = 0x2u</code></div>
+<div class="d" id="MOD_ALT"><code>const val MOD_ALT: UInt = 0x1u</code></div>
+<div class="d" id="MOD_CONTROL"><code>const val MOD_CONTROL: UInt = 0x2u</code></div>
+<div class="d" id="MOD_NOREPEAT"><code>const val MOD_NOREPEAT: UInt = 0x4000u</code></div>
+<div class="d" id="MOD_SHIFT"><code>const val MOD_SHIFT: UInt = 0x4u</code></div>
+<div class="d" id="MOD_WIN"><code>const val MOD_WIN: UInt = 0x8u</code></div>
+<div class="d" id="INPUT_MOUSE"><code>const val INPUT_MOUSE: UInt = 0x0u</code></div>
+<div class="d" id="INPUT_KEYBOARD"><code>const val INPUT_KEYBOARD: UInt = 0x1u</code></div>
+<div class="d" id="INPUT_HARDWARE"><code>const val INPUT_HARDWARE: UInt = 0x2u</code></div>
+<div class="d" id="KEYEVENTF_EXTENDEDKEY"><code>const val KEYEVENTF_EXTENDEDKEY: UInt = 0x1u</code></div>
+<div class="d" id="KEYEVENTF_KEYUP"><code>const val KEYEVENTF_KEYUP: UInt = 0x2u</code></div>
+<div class="d" id="KEYEVENTF_SCANCODE"><code>const val KEYEVENTF_SCANCODE: UInt = 0x8u</code></div>
+<div class="d" id="KEYEVENTF_UNICODE"><code>const val KEYEVENTF_UNICODE: UInt = 0x4u</code></div>
+<div class="d" id="MAPVK_VK_TO_VSC"><code>const val MAPVK_VK_TO_VSC: UInt = 0x0u</code></div>
+<div class="d" id="MAPVK_VSC_TO_VK"><code>const val MAPVK_VSC_TO_VK: UInt = 0x1u</code></div>
+<div class="d" id="MAPVK_VK_TO_CHAR"><code>const val MAPVK_VK_TO_CHAR: UInt = 0x2u</code></div>
+<div class="d" id="MAPVK_VSC_TO_VK_EX"><code>const val MAPVK_VSC_TO_VK_EX: UInt = 0x3u</code></div>
+<div class="d" id="MAPVK_VK_TO_VSC_EX"><code>const val MAPVK_VK_TO_VSC_EX: UInt = 0x4u</code></div>
+<div class="d" id="MOUSEEVENTF_ABSOLUTE"><code>const val MOUSEEVENTF_ABSOLUTE: UInt = 0x8000u</code></div>
+<div class="d" id="MOUSEEVENTF_LEFTDOWN"><code>const val MOUSEEVENTF_LEFTDOWN: UInt = 0x2u</code></div>
+<div class="d" id="MOUSEEVENTF_LEFTUP"><code>const val MOUSEEVENTF_LEFTUP: UInt = 0x4u</code></div>
+<div class="d" id="MOUSEEVENTF_MIDDLEDOWN"><code>const val MOUSEEVENTF_MIDDLEDOWN: UInt = 0x20u</code></div>
+<div class="d" id="MOUSEEVENTF_MIDDLEUP"><code>const val MOUSEEVENTF_MIDDLEUP: UInt = 0x40u</code></div>
+<div class="d" id="MOUSEEVENTF_MOVE"><code>const val MOUSEEVENTF_MOVE: UInt = 0x1u</code></div>
+<div class="d" id="MOUSEEVENTF_RIGHTDOWN"><code>const val MOUSEEVENTF_RIGHTDOWN: UInt = 0x8u</code></div>
+<div class="d" id="MOUSEEVENTF_RIGHTUP"><code>const val MOUSEEVENTF_RIGHTUP: UInt = 0x10u</code></div>
+<div class="d" id="MOUSEEVENTF_WHEEL"><code>const val MOUSEEVENTF_WHEEL: UInt = 0x800u</code></div>
+<div class="d" id="MOUSEEVENTF_XDOWN"><code>const val MOUSEEVENTF_XDOWN: UInt = 0x80u</code></div>
+<div class="d" id="MOUSEEVENTF_XUP"><code>const val MOUSEEVENTF_XUP: UInt = 0x100u</code></div>
+<div class="d" id="MOUSEEVENTF_HWHEEL"><code>const val MOUSEEVENTF_HWHEEL: UInt = 0x1000u</code></div>
+<div class="d" id="MOUSEEVENTF_MOVE_NOCOALESCE"><code>const val MOUSEEVENTF_MOVE_NOCOALESCE: UInt = 0x2000u</code></div>
+<div class="d" id="MOUSEEVENTF_VIRTUALDESK"><code>const val MOUSEEVENTF_VIRTUALDESK: UInt = 0x4000u</code></div>
+<div class="d" id="TME_CANCEL"><code>const val TME_CANCEL: UInt = 0x80000000u</code></div>
+<div class="d" id="TME_HOVER"><code>const val TME_HOVER: UInt = 0x1u</code></div>
+<div class="d" id="TME_LEAVE"><code>const val TME_LEAVE: UInt = 0x2u</code></div>
+<div class="d" id="TME_NONCLIENT"><code>const val TME_NONCLIENT: UInt = 0x10u</code></div>
+<div class="d" id="TME_QUERY"><code>const val TME_QUERY: UInt = 0x40000000u</code></div>
+<div class="d" id="VK_0"><code>const val VK_0: UShort = 48u</code></div>
+<div class="d" id="VK_1"><code>const val VK_1: UShort = 49u</code></div>
+<div class="d" id="VK_2"><code>const val VK_2: UShort = 50u</code></div>
+<div class="d" id="VK_3"><code>const val VK_3: UShort = 51u</code></div>
+<div class="d" id="VK_4"><code>const val VK_4: UShort = 52u</code></div>
+<div class="d" id="VK_5"><code>const val VK_5: UShort = 53u</code></div>
+<div class="d" id="VK_6"><code>const val VK_6: UShort = 54u</code></div>
+<div class="d" id="VK_7"><code>const val VK_7: UShort = 55u</code></div>
+<div class="d" id="VK_8"><code>const val VK_8: UShort = 56u</code></div>
+<div class="d" id="VK_9"><code>const val VK_9: UShort = 57u</code></div>
+<div class="d" id="VK_A"><code>const val VK_A: UShort = 65u</code></div>
+<div class="d" id="VK_B"><code>const val VK_B: UShort = 66u</code></div>
+<div class="d" id="VK_C"><code>const val VK_C: UShort = 67u</code></div>
+<div class="d" id="VK_D"><code>const val VK_D: UShort = 68u</code></div>
+<div class="d" id="VK_E"><code>const val VK_E: UShort = 69u</code></div>
+<div class="d" id="VK_F_"><code>const val VK_F_: UShort = 70u</code></div>
+<div class="d" id="VK_G"><code>const val VK_G: UShort = 71u</code></div>
+<div class="d" id="VK_H"><code>const val VK_H: UShort = 72u</code></div>
+<div class="d" id="VK_I"><code>const val VK_I: UShort = 73u</code></div>
+<div class="d" id="VK_J"><code>const val VK_J: UShort = 74u</code></div>
+<div class="d" id="VK_K"><code>const val VK_K: UShort = 75u</code></div>
+<div class="d" id="VK_L"><code>const val VK_L: UShort = 76u</code></div>
+<div class="d" id="VK_M"><code>const val VK_M: UShort = 77u</code></div>
+<div class="d" id="VK_N"><code>const val VK_N: UShort = 78u</code></div>
+<div class="d" id="VK_O"><code>const val VK_O: UShort = 79u</code></div>
+<div class="d" id="VK_P"><code>const val VK_P: UShort = 80u</code></div>
+<div class="d" id="VK_Q"><code>const val VK_Q: UShort = 81u</code></div>
+<div class="d" id="VK_R"><code>const val VK_R: UShort = 82u</code></div>
+<div class="d" id="VK_S"><code>const val VK_S: UShort = 83u</code></div>
+<div class="d" id="VK_T"><code>const val VK_T: UShort = 84u</code></div>
+<div class="d" id="VK_U"><code>const val VK_U: UShort = 85u</code></div>
+<div class="d" id="VK_V"><code>const val VK_V: UShort = 86u</code></div>
+<div class="d" id="VK_W"><code>const val VK_W: UShort = 87u</code></div>
+<div class="d" id="VK_X"><code>const val VK_X: UShort = 88u</code></div>
+<div class="d" id="VK_Y"><code>const val VK_Y: UShort = 89u</code></div>
+<div class="d" id="VK_Z"><code>const val VK_Z: UShort = 90u</code></div>
+<div class="d" id="VK_ABNT_C1"><code>const val VK_ABNT_C1: UShort = 193u</code></div>
+<div class="d" id="VK_ABNT_C2"><code>const val VK_ABNT_C2: UShort = 194u</code></div>
+<div class="d" id="VK_DBE_ALPHANUMERIC"><code>const val VK_DBE_ALPHANUMERIC: UShort = 240u</code></div>
+<div class="d" id="VK_DBE_CODEINPUT"><code>const val VK_DBE_CODEINPUT: UShort = 250u</code></div>
+<div class="d" id="VK_DBE_DBCSCHAR"><code>const val VK_DBE_DBCSCHAR: UShort = 244u</code></div>
+<div class="d" id="VK_DBE_DETERMINESTRING"><code>const val VK_DBE_DETERMINESTRING: UShort = 252u</code></div>
+<div class="d" id="VK_DBE_ENTERDLGCONVERSIONMODE"><code>const val VK_DBE_ENTERDLGCONVERSIONMODE: UShort = 253u</code></div>
+<div class="d" id="VK_DBE_ENTERIMECONFIGMODE"><code>const val VK_DBE_ENTERIMECONFIGMODE: UShort = 248u</code></div>
+<div class="d" id="VK_DBE_ENTERWORDREGISTERMODE"><code>const val VK_DBE_ENTERWORDREGISTERMODE: UShort = 247u</code></div>
+<div class="d" id="VK_DBE_FLUSHSTRING"><code>const val VK_DBE_FLUSHSTRING: UShort = 249u</code></div>
+<div class="d" id="VK_DBE_HIRAGANA"><code>const val VK_DBE_HIRAGANA: UShort = 242u</code></div>
+<div class="d" id="VK_DBE_KATAKANA"><code>const val VK_DBE_KATAKANA: UShort = 241u</code></div>
+<div class="d" id="VK_DBE_NOCODEINPUT"><code>const val VK_DBE_NOCODEINPUT: UShort = 251u</code></div>
+<div class="d" id="VK_DBE_NOROMAN"><code>const val VK_DBE_NOROMAN: UShort = 246u</code></div>
+<div class="d" id="VK_DBE_ROMAN"><code>const val VK_DBE_ROMAN: UShort = 245u</code></div>
+<div class="d" id="VK_DBE_SBCSCHAR"><code>const val VK_DBE_SBCSCHAR: UShort = 243u</code></div>
+<div class="d" id="VK__none_"><code>const val VK__none_: UShort = 255u</code></div>
+<div class="d" id="VK_LBUTTON"><code>const val VK_LBUTTON: UShort = 1u</code></div>
+<div class="d" id="VK_RBUTTON"><code>const val VK_RBUTTON: UShort = 2u</code></div>
+<div class="d" id="VK_CANCEL"><code>const val VK_CANCEL: UShort = 3u</code></div>
+<div class="d" id="VK_MBUTTON"><code>const val VK_MBUTTON: UShort = 4u</code></div>
+<div class="d" id="VK_XBUTTON1"><code>const val VK_XBUTTON1: UShort = 5u</code></div>
+<div class="d" id="VK_XBUTTON2"><code>const val VK_XBUTTON2: UShort = 6u</code></div>
+<div class="d" id="VK_BACK"><code>const val VK_BACK: UShort = 8u</code></div>
+<div class="d" id="VK_TAB"><code>const val VK_TAB: UShort = 9u</code></div>
+<div class="d" id="VK_CLEAR"><code>const val VK_CLEAR: UShort = 12u</code></div>
+<div class="d" id="VK_RETURN"><code>const val VK_RETURN: UShort = 13u</code></div>
+<div class="d" id="VK_SHIFT"><code>const val VK_SHIFT: UShort = 16u</code></div>
+<div class="d" id="VK_CONTROL"><code>const val VK_CONTROL: UShort = 17u</code></div>
+<div class="d" id="VK_MENU"><code>const val VK_MENU: UShort = 18u</code></div>
+<div class="d" id="VK_PAUSE"><code>const val VK_PAUSE: UShort = 19u</code></div>
+<div class="d" id="VK_CAPITAL"><code>const val VK_CAPITAL: UShort = 20u</code></div>
+<div class="d" id="VK_KANA"><code>const val VK_KANA: UShort = 21u</code></div>
+<div class="d" id="VK_HANGEUL"><code>const val VK_HANGEUL: UShort = 21u</code></div>
+<div class="d" id="VK_HANGUL"><code>const val VK_HANGUL: UShort = 21u</code></div>
+<div class="d" id="VK_IME_ON"><code>const val VK_IME_ON: UShort = 22u</code></div>
+<div class="d" id="VK_JUNJA"><code>const val VK_JUNJA: UShort = 23u</code></div>
+<div class="d" id="VK_FINAL"><code>const val VK_FINAL: UShort = 24u</code></div>
+<div class="d" id="VK_HANJA"><code>const val VK_HANJA: UShort = 25u</code></div>
+<div class="d" id="VK_KANJI"><code>const val VK_KANJI: UShort = 25u</code></div>
+<div class="d" id="VK_IME_OFF"><code>const val VK_IME_OFF: UShort = 26u</code></div>
+<div class="d" id="VK_ESCAPE"><code>const val VK_ESCAPE: UShort = 27u</code></div>
+<div class="d" id="VK_CONVERT"><code>const val VK_CONVERT: UShort = 28u</code></div>
+<div class="d" id="VK_NONCONVERT"><code>const val VK_NONCONVERT: UShort = 29u</code></div>
+<div class="d" id="VK_ACCEPT"><code>const val VK_ACCEPT: UShort = 30u</code></div>
+<div class="d" id="VK_MODECHANGE"><code>const val VK_MODECHANGE: UShort = 31u</code></div>
+<div class="d" id="VK_SPACE"><code>const val VK_SPACE: UShort = 32u</code></div>
+<div class="d" id="VK_PRIOR"><code>const val VK_PRIOR: UShort = 33u</code></div>
+<div class="d" id="VK_NEXT"><code>const val VK_NEXT: UShort = 34u</code></div>
+<div class="d" id="VK_END"><code>const val VK_END: UShort = 35u</code></div>
+<div class="d" id="VK_HOME"><code>const val VK_HOME: UShort = 36u</code></div>
+<div class="d" id="VK_LEFT"><code>const val VK_LEFT: UShort = 37u</code></div>
+<div class="d" id="VK_UP"><code>const val VK_UP: UShort = 38u</code></div>
+<div class="d" id="VK_RIGHT"><code>const val VK_RIGHT: UShort = 39u</code></div>
+<div class="d" id="VK_DOWN"><code>const val VK_DOWN: UShort = 40u</code></div>
+<div class="d" id="VK_SELECT"><code>const val VK_SELECT: UShort = 41u</code></div>
+<div class="d" id="VK_PRINT"><code>const val VK_PRINT: UShort = 42u</code></div>
+<div class="d" id="VK_EXECUTE"><code>const val VK_EXECUTE: UShort = 43u</code></div>
+<div class="d" id="VK_SNAPSHOT"><code>const val VK_SNAPSHOT: UShort = 44u</code></div>
+<div class="d" id="VK_INSERT"><code>const val VK_INSERT: UShort = 45u</code></div>
+<div class="d" id="VK_DELETE"><code>const val VK_DELETE: UShort = 46u</code></div>
+<div class="d" id="VK_HELP"><code>const val VK_HELP: UShort = 47u</code></div>
+<div class="d" id="VK_LWIN"><code>const val VK_LWIN: UShort = 91u</code></div>
+<div class="d" id="VK_RWIN"><code>const val VK_RWIN: UShort = 92u</code></div>
+<div class="d" id="VK_APPS"><code>const val VK_APPS: UShort = 93u</code></div>
+<div class="d" id="VK_SLEEP"><code>const val VK_SLEEP: UShort = 95u</code></div>
+<div class="d" id="VK_NUMPAD0"><code>const val VK_NUMPAD0: UShort = 96u</code></div>
+<div class="d" id="VK_NUMPAD1"><code>const val VK_NUMPAD1: UShort = 97u</code></div>
+<div class="d" id="VK_NUMPAD2"><code>const val VK_NUMPAD2: UShort = 98u</code></div>
+<div class="d" id="VK_NUMPAD3"><code>const val VK_NUMPAD3: UShort = 99u</code></div>
+<div class="d" id="VK_NUMPAD4"><code>const val VK_NUMPAD4: UShort = 100u</code></div>
+<div class="d" id="VK_NUMPAD5"><code>const val VK_NUMPAD5: UShort = 101u</code></div>
+<div class="d" id="VK_NUMPAD6"><code>const val VK_NUMPAD6: UShort = 102u</code></div>
+<div class="d" id="VK_NUMPAD7"><code>const val VK_NUMPAD7: UShort = 103u</code></div>
+<div class="d" id="VK_NUMPAD8"><code>const val VK_NUMPAD8: UShort = 104u</code></div>
+<div class="d" id="VK_NUMPAD9"><code>const val VK_NUMPAD9: UShort = 105u</code></div>
+<div class="d" id="VK_MULTIPLY"><code>const val VK_MULTIPLY: UShort = 106u</code></div>
+<div class="d" id="VK_ADD"><code>const val VK_ADD: UShort = 107u</code></div>
+<div class="d" id="VK_SEPARATOR"><code>const val VK_SEPARATOR: UShort = 108u</code></div>
+<div class="d" id="VK_SUBTRACT"><code>const val VK_SUBTRACT: UShort = 109u</code></div>
+<div class="d" id="VK_DECIMAL"><code>const val VK_DECIMAL: UShort = 110u</code></div>
+<div class="d" id="VK_DIVIDE"><code>const val VK_DIVIDE: UShort = 111u</code></div>
+<div class="d" id="VK_F1"><code>const val VK_F1: UShort = 112u</code></div>
+<div class="d" id="VK_F2"><code>const val VK_F2: UShort = 113u</code></div>
+<div class="d" id="VK_F3"><code>const val VK_F3: UShort = 114u</code></div>
+<div class="d" id="VK_F4"><code>const val VK_F4: UShort = 115u</code></div>
+<div class="d" id="VK_F5"><code>const val VK_F5: UShort = 116u</code></div>
+<div class="d" id="VK_F6"><code>const val VK_F6: UShort = 117u</code></div>
+<div class="d" id="VK_F7"><code>const val VK_F7: UShort = 118u</code></div>
+<div class="d" id="VK_F8"><code>const val VK_F8: UShort = 119u</code></div>
+<div class="d" id="VK_F9"><code>const val VK_F9: UShort = 120u</code></div>
+<div class="d" id="VK_F10"><code>const val VK_F10: UShort = 121u</code></div>
+<div class="d" id="VK_F11"><code>const val VK_F11: UShort = 122u</code></div>
+<div class="d" id="VK_F12"><code>const val VK_F12: UShort = 123u</code></div>
+<div class="d" id="VK_F13"><code>const val VK_F13: UShort = 124u</code></div>
+<div class="d" id="VK_F14"><code>const val VK_F14: UShort = 125u</code></div>
+<div class="d" id="VK_F15"><code>const val VK_F15: UShort = 126u</code></div>
+<div class="d" id="VK_F16"><code>const val VK_F16: UShort = 127u</code></div>
+<div class="d" id="VK_F17"><code>const val VK_F17: UShort = 128u</code></div>
+<div class="d" id="VK_F18"><code>const val VK_F18: UShort = 129u</code></div>
+<div class="d" id="VK_F19"><code>const val VK_F19: UShort = 130u</code></div>
+<div class="d" id="VK_F20"><code>const val VK_F20: UShort = 131u</code></div>
+<div class="d" id="VK_F21"><code>const val VK_F21: UShort = 132u</code></div>
+<div class="d" id="VK_F22"><code>const val VK_F22: UShort = 133u</code></div>
+<div class="d" id="VK_F23"><code>const val VK_F23: UShort = 134u</code></div>
+<div class="d" id="VK_F24"><code>const val VK_F24: UShort = 135u</code></div>
+<div class="d" id="VK_NAVIGATION_VIEW"><code>const val VK_NAVIGATION_VIEW: UShort = 136u</code></div>
+<div class="d" id="VK_NAVIGATION_MENU"><code>const val VK_NAVIGATION_MENU: UShort = 137u</code></div>
+<div class="d" id="VK_NAVIGATION_UP"><code>const val VK_NAVIGATION_UP: UShort = 138u</code></div>
+<div class="d" id="VK_NAVIGATION_DOWN"><code>const val VK_NAVIGATION_DOWN: UShort = 139u</code></div>
+<div class="d" id="VK_NAVIGATION_LEFT"><code>const val VK_NAVIGATION_LEFT: UShort = 140u</code></div>
+<div class="d" id="VK_NAVIGATION_RIGHT"><code>const val VK_NAVIGATION_RIGHT: UShort = 141u</code></div>
+<div class="d" id="VK_NAVIGATION_ACCEPT"><code>const val VK_NAVIGATION_ACCEPT: UShort = 142u</code></div>
+<div class="d" id="VK_NAVIGATION_CANCEL"><code>const val VK_NAVIGATION_CANCEL: UShort = 143u</code></div>
+<div class="d" id="VK_NUMLOCK"><code>const val VK_NUMLOCK: UShort = 144u</code></div>
+<div class="d" id="VK_SCROLL"><code>const val VK_SCROLL: UShort = 145u</code></div>
+<div class="d" id="VK_OEM_NEC_EQUAL"><code>const val VK_OEM_NEC_EQUAL: UShort = 146u</code></div>
+<div class="d" id="VK_OEM_FJ_JISHO"><code>const val VK_OEM_FJ_JISHO: UShort = 146u</code></div>
+<div class="d" id="VK_OEM_FJ_MASSHOU"><code>const val VK_OEM_FJ_MASSHOU: UShort = 147u</code></div>
+<div class="d" id="VK_OEM_FJ_TOUROKU"><code>const val VK_OEM_FJ_TOUROKU: UShort = 148u</code></div>
+<div class="d" id="VK_OEM_FJ_LOYA"><code>const val VK_OEM_FJ_LOYA: UShort = 149u</code></div>
+<div class="d" id="VK_OEM_FJ_ROYA"><code>const val VK_OEM_FJ_ROYA: UShort = 150u</code></div>
+<div class="d" id="VK_LSHIFT"><code>const val VK_LSHIFT: UShort = 160u</code></div>
+<div class="d" id="VK_RSHIFT"><code>const val VK_RSHIFT: UShort = 161u</code></div>
+<div class="d" id="VK_LCONTROL"><code>const val VK_LCONTROL: UShort = 162u</code></div>
+<div class="d" id="VK_RCONTROL"><code>const val VK_RCONTROL: UShort = 163u</code></div>
+<div class="d" id="VK_LMENU"><code>const val VK_LMENU: UShort = 164u</code></div>
+<div class="d" id="VK_RMENU"><code>const val VK_RMENU: UShort = 165u</code></div>
+<div class="d" id="VK_BROWSER_BACK"><code>const val VK_BROWSER_BACK: UShort = 166u</code></div>
+<div class="d" id="VK_BROWSER_FORWARD"><code>const val VK_BROWSER_FORWARD: UShort = 167u</code></div>
+<div class="d" id="VK_BROWSER_REFRESH"><code>const val VK_BROWSER_REFRESH: UShort = 168u</code></div>
+<div class="d" id="VK_BROWSER_STOP"><code>const val VK_BROWSER_STOP: UShort = 169u</code></div>
+<div class="d" id="VK_BROWSER_SEARCH"><code>const val VK_BROWSER_SEARCH: UShort = 170u</code></div>
+<div class="d" id="VK_BROWSER_FAVORITES"><code>const val VK_BROWSER_FAVORITES: UShort = 171u</code></div>
+<div class="d" id="VK_BROWSER_HOME"><code>const val VK_BROWSER_HOME: UShort = 172u</code></div>
+<div class="d" id="VK_VOLUME_MUTE"><code>const val VK_VOLUME_MUTE: UShort = 173u</code></div>
+<div class="d" id="VK_VOLUME_DOWN"><code>const val VK_VOLUME_DOWN: UShort = 174u</code></div>
+<div class="d" id="VK_VOLUME_UP"><code>const val VK_VOLUME_UP: UShort = 175u</code></div>
+<div class="d" id="VK_MEDIA_NEXT_TRACK"><code>const val VK_MEDIA_NEXT_TRACK: UShort = 176u</code></div>
+<div class="d" id="VK_MEDIA_PREV_TRACK"><code>const val VK_MEDIA_PREV_TRACK: UShort = 177u</code></div>
+<div class="d" id="VK_MEDIA_STOP"><code>const val VK_MEDIA_STOP: UShort = 178u</code></div>
+<div class="d" id="VK_MEDIA_PLAY_PAUSE"><code>const val VK_MEDIA_PLAY_PAUSE: UShort = 179u</code></div>
+<div class="d" id="VK_LAUNCH_MAIL"><code>const val VK_LAUNCH_MAIL: UShort = 180u</code></div>
+<div class="d" id="VK_LAUNCH_MEDIA_SELECT"><code>const val VK_LAUNCH_MEDIA_SELECT: UShort = 181u</code></div>
+<div class="d" id="VK_LAUNCH_APP1"><code>const val VK_LAUNCH_APP1: UShort = 182u</code></div>
+<div class="d" id="VK_LAUNCH_APP2"><code>const val VK_LAUNCH_APP2: UShort = 183u</code></div>
+<div class="d" id="VK_OEM_1"><code>const val VK_OEM_1: UShort = 186u</code></div>
+<div class="d" id="VK_OEM_PLUS"><code>const val VK_OEM_PLUS: UShort = 187u</code></div>
+<div class="d" id="VK_OEM_COMMA"><code>const val VK_OEM_COMMA: UShort = 188u</code></div>
+<div class="d" id="VK_OEM_MINUS"><code>const val VK_OEM_MINUS: UShort = 189u</code></div>
+<div class="d" id="VK_OEM_PERIOD"><code>const val VK_OEM_PERIOD: UShort = 190u</code></div>
+<div class="d" id="VK_OEM_2"><code>const val VK_OEM_2: UShort = 191u</code></div>
+<div class="d" id="VK_OEM_3"><code>const val VK_OEM_3: UShort = 192u</code></div>
+<div class="d" id="VK_GAMEPAD_A"><code>const val VK_GAMEPAD_A: UShort = 195u</code></div>
+<div class="d" id="VK_GAMEPAD_B"><code>const val VK_GAMEPAD_B: UShort = 196u</code></div>
+<div class="d" id="VK_GAMEPAD_X"><code>const val VK_GAMEPAD_X: UShort = 197u</code></div>
+<div class="d" id="VK_GAMEPAD_Y"><code>const val VK_GAMEPAD_Y: UShort = 198u</code></div>
+<div class="d" id="VK_GAMEPAD_RIGHT_SHOULDER"><code>const val VK_GAMEPAD_RIGHT_SHOULDER: UShort = 199u</code></div>
+<div class="d" id="VK_GAMEPAD_LEFT_SHOULDER"><code>const val VK_GAMEPAD_LEFT_SHOULDER: UShort = 200u</code></div>
+<div class="d" id="VK_GAMEPAD_LEFT_TRIGGER"><code>const val VK_GAMEPAD_LEFT_TRIGGER: UShort = 201u</code></div>
+<div class="d" id="VK_GAMEPAD_RIGHT_TRIGGER"><code>const val VK_GAMEPAD_RIGHT_TRIGGER: UShort = 202u</code></div>
+<div class="d" id="VK_GAMEPAD_DPAD_UP"><code>const val VK_GAMEPAD_DPAD_UP: UShort = 203u</code></div>
+<div class="d" id="VK_GAMEPAD_DPAD_DOWN"><code>const val VK_GAMEPAD_DPAD_DOWN: UShort = 204u</code></div>
+<div class="d" id="VK_GAMEPAD_DPAD_LEFT"><code>const val VK_GAMEPAD_DPAD_LEFT: UShort = 205u</code></div>
+<div class="d" id="VK_GAMEPAD_DPAD_RIGHT"><code>const val VK_GAMEPAD_DPAD_RIGHT: UShort = 206u</code></div>
+<div class="d" id="VK_GAMEPAD_MENU"><code>const val VK_GAMEPAD_MENU: UShort = 207u</code></div>
+<div class="d" id="VK_GAMEPAD_VIEW"><code>const val VK_GAMEPAD_VIEW: UShort = 208u</code></div>
+<div class="d" id="VK_GAMEPAD_LEFT_THUMBSTICK_BUTTON"><code>const val VK_GAMEPAD_LEFT_THUMBSTICK_BUTTON: UShort = 209u</code></div>
+<div class="d" id="VK_GAMEPAD_RIGHT_THUMBSTICK_BUTTON"><code>const val VK_GAMEPAD_RIGHT_THUMBSTICK_BUTTON: UShort = 210u</code></div>
+<div class="d" id="VK_GAMEPAD_LEFT_THUMBSTICK_UP"><code>const val VK_GAMEPAD_LEFT_THUMBSTICK_UP: UShort = 211u</code></div>
+<div class="d" id="VK_GAMEPAD_LEFT_THUMBSTICK_DOWN"><code>const val VK_GAMEPAD_LEFT_THUMBSTICK_DOWN: UShort = 212u</code></div>
+<div class="d" id="VK_GAMEPAD_LEFT_THUMBSTICK_RIGHT"><code>const val VK_GAMEPAD_LEFT_THUMBSTICK_RIGHT: UShort = 213u</code></div>
+<div class="d" id="VK_GAMEPAD_LEFT_THUMBSTICK_LEFT"><code>const val VK_GAMEPAD_LEFT_THUMBSTICK_LEFT: UShort = 214u</code></div>
+<div class="d" id="VK_GAMEPAD_RIGHT_THUMBSTICK_UP"><code>const val VK_GAMEPAD_RIGHT_THUMBSTICK_UP: UShort = 215u</code></div>
+<div class="d" id="VK_GAMEPAD_RIGHT_THUMBSTICK_DOWN"><code>const val VK_GAMEPAD_RIGHT_THUMBSTICK_DOWN: UShort = 216u</code></div>
+<div class="d" id="VK_GAMEPAD_RIGHT_THUMBSTICK_RIGHT"><code>const val VK_GAMEPAD_RIGHT_THUMBSTICK_RIGHT: UShort = 217u</code></div>
+<div class="d" id="VK_GAMEPAD_RIGHT_THUMBSTICK_LEFT"><code>const val VK_GAMEPAD_RIGHT_THUMBSTICK_LEFT: UShort = 218u</code></div>
+<div class="d" id="VK_OEM_4"><code>const val VK_OEM_4: UShort = 219u</code></div>
+<div class="d" id="VK_OEM_5"><code>const val VK_OEM_5: UShort = 220u</code></div>
+<div class="d" id="VK_OEM_6"><code>const val VK_OEM_6: UShort = 221u</code></div>
+<div class="d" id="VK_OEM_7"><code>const val VK_OEM_7: UShort = 222u</code></div>
+<div class="d" id="VK_OEM_8"><code>const val VK_OEM_8: UShort = 223u</code></div>
+<div class="d" id="VK_OEM_AX"><code>const val VK_OEM_AX: UShort = 225u</code></div>
+<div class="d" id="VK_OEM_102"><code>const val VK_OEM_102: UShort = 226u</code></div>
+<div class="d" id="VK_ICO_HELP"><code>const val VK_ICO_HELP: UShort = 227u</code></div>
+<div class="d" id="VK_ICO_00"><code>const val VK_ICO_00: UShort = 228u</code></div>
+<div class="d" id="VK_PROCESSKEY"><code>const val VK_PROCESSKEY: UShort = 229u</code></div>
+<div class="d" id="VK_ICO_CLEAR"><code>const val VK_ICO_CLEAR: UShort = 230u</code></div>
+<div class="d" id="VK_PACKET"><code>const val VK_PACKET: UShort = 231u</code></div>
+<div class="d" id="VK_OEM_RESET"><code>const val VK_OEM_RESET: UShort = 233u</code></div>
+<div class="d" id="VK_OEM_JUMP"><code>const val VK_OEM_JUMP: UShort = 234u</code></div>
+<div class="d" id="VK_OEM_PA1"><code>const val VK_OEM_PA1: UShort = 235u</code></div>
+<div class="d" id="VK_OEM_PA2"><code>const val VK_OEM_PA2: UShort = 236u</code></div>
+<div class="d" id="VK_OEM_PA3"><code>const val VK_OEM_PA3: UShort = 237u</code></div>
+<div class="d" id="VK_OEM_WSCTRL"><code>const val VK_OEM_WSCTRL: UShort = 238u</code></div>
+<div class="d" id="VK_OEM_CUSEL"><code>const val VK_OEM_CUSEL: UShort = 239u</code></div>
+<div class="d" id="VK_OEM_ATTN"><code>const val VK_OEM_ATTN: UShort = 240u</code></div>
+<div class="d" id="VK_OEM_FINISH"><code>const val VK_OEM_FINISH: UShort = 241u</code></div>
+<div class="d" id="VK_OEM_COPY"><code>const val VK_OEM_COPY: UShort = 242u</code></div>
+<div class="d" id="VK_OEM_AUTO"><code>const val VK_OEM_AUTO: UShort = 243u</code></div>
+<div class="d" id="VK_OEM_ENLW"><code>const val VK_OEM_ENLW: UShort = 244u</code></div>
+<div class="d" id="VK_OEM_BACKTAB"><code>const val VK_OEM_BACKTAB: UShort = 245u</code></div>
+<div class="d" id="VK_ATTN"><code>const val VK_ATTN: UShort = 246u</code></div>
+<div class="d" id="VK_CRSEL"><code>const val VK_CRSEL: UShort = 247u</code></div>
+<div class="d" id="VK_EXSEL"><code>const val VK_EXSEL: UShort = 248u</code></div>
+<div class="d" id="VK_EREOF"><code>const val VK_EREOF: UShort = 249u</code></div>
+<div class="d" id="VK_PLAY"><code>const val VK_PLAY: UShort = 250u</code></div>
+<div class="d" id="VK_ZOOM"><code>const val VK_ZOOM: UShort = 251u</code></div>
+<div class="d" id="VK_NONAME"><code>const val VK_NONAME: UShort = 252u</code></div>
+<div class="d" id="VK_PA1"><code>const val VK_PA1: UShort = 253u</code></div>
+<div class="d" id="VK_OEM_CLEAR"><code>const val VK_OEM_CLEAR: UShort = 254u</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Networking.WinHttp</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Networking.WinHttp</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networking-winhttp:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networking.winhttp.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="HTTP_VERSION_INFO"><code>class HTTP_VERSION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wininet/ns-wininet-http_version_info">Microsoft</a><ul><li><code>var dwMajorVersion: UInt</code></li><li><code>var dwMinorVersion: UInt</code></li></ul></div>
+<div class="d" id="IWinHttpRequest"><code>open class IWinHttpRequest(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/WinHttp/iwinhttprequest-interface">Microsoft</a><ul><li><code>fun SetProxy(ProxySetting: Int, ProxyServer: CValue&lt;windows.win32.system.variant.VARIANT&gt;, BypassList: CValue&lt;windows.win32.system.variant.VARIANT&gt;): Int</code></li><li><code>fun SetCredentials(UserName: CPointer&lt;*&gt;?, Password: CPointer&lt;*&gt;?, Flags: Int): Int</code></li><li><code>fun SetCredentials(UserName: CValuesRef&lt;*&gt;?, Password: CValuesRef&lt;*&gt;?, Flags: Int): Int</code></li><li><code>fun Open(Method: CPointer&lt;*&gt;?, Url: CPointer&lt;*&gt;?, Async: CValue&lt;windows.win32.system.variant.VARIANT&gt;): Int</code></li><li><code>fun Open(Method: CValuesRef&lt;*&gt;?, Url: CValuesRef&lt;*&gt;?, Async: CValue&lt;windows.win32.system.variant.VARIANT&gt;): Int</code></li><li><code>fun SetRequestHeader(Header: CPointer&lt;*&gt;?, Value: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetRequestHeader(Header: CValuesRef&lt;*&gt;?, Value: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetResponseHeader(Header: CPointer&lt;*&gt;?, Value: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetResponseHeader(Header: CValuesRef&lt;*&gt;?, Value: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetAllResponseHeaders(Headers: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetAllResponseHeaders(Headers: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Send(Body: CValue&lt;windows.win32.system.variant.VARIANT&gt;): Int</code></li><li><code>fun get_Status(Status: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_Status(Status: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_StatusText(Status: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_StatusText(Status: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_ResponseText(Body: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_ResponseText(Body: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_ResponseBody(Body: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_ResponseBody(Body: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_ResponseStream(Body: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_ResponseStream(Body: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_Option(Option: Int, Value: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_Option(Option: Int, Value: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun put_Option(Option: Int, Value: CValue&lt;windows.win32.system.variant.VARIANT&gt;): Int</code></li><li><code>fun WaitForResponse(Timeout: CValue&lt;windows.win32.system.variant.VARIANT&gt;, Succeeded: CPointer&lt;*&gt;?): Int</code></li><li><code>fun WaitForResponse(Timeout: CValue&lt;windows.win32.system.variant.VARIANT&gt;, Succeeded: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Abort(): Int</code></li><li><code>fun SetTimeouts(ResolveTimeout: Int, ConnectTimeout: Int, SendTimeout: Int, ReceiveTimeout: Int): Int</code></li><li><code>fun SetClientCertificate(ClientCertificate: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetClientCertificate(ClientCertificate: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetAutoLogonPolicy(AutoLogonPolicy: Int): Int</code></li><li><code>IWinHttpRequest.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWinHttpRequestImpl"><code>interface IWinHttpRequestImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun SetCredentials(UserName: COpaquePointer?, Password: COpaquePointer?, Flags: Int): Int</code></li><li><code>fun SetRequestHeader(Header: COpaquePointer?, Value: COpaquePointer?): Int</code></li><li><code>fun GetResponseHeader(Header: COpaquePointer?, Value: COpaquePointer?): Int</code></li><li><code>fun GetAllResponseHeaders(Headers: COpaquePointer?): Int</code></li><li><code>fun get_Status(Status: COpaquePointer?): Int</code></li><li><code>fun get_StatusText(Status: COpaquePointer?): Int</code></li><li><code>fun get_ResponseText(Body: COpaquePointer?): Int</code></li><li><code>fun get_ResponseBody(Body: COpaquePointer?): Int</code></li><li><code>fun get_ResponseStream(Body: COpaquePointer?): Int</code></li><li><code>fun get_Option(Option: Int, Value: COpaquePointer?): Int</code></li><li><code>fun Abort(): Int</code></li><li><code>fun SetTimeouts(ResolveTimeout: Int, ConnectTimeout: Int, SendTimeout: Int, ReceiveTimeout: Int): Int</code></li><li><code>fun SetClientCertificate(ClientCertificate: COpaquePointer?): Int</code></li><li><code>fun SetAutoLogonPolicy(AutoLogonPolicy: Int): Int</code></li><li><code>IWinHttpRequestImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWinHttpRequestImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWinHttpRequestEvents"><code>open class IWinHttpRequestEvents(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/WinHttp/iwinhttprequestevents-interface">Microsoft</a><ul><li><code>fun OnResponseStart(Status: Int, ContentType: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun OnResponseStart(Status: Int, ContentType: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun OnResponseDataAvailable(Data: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun OnResponseDataAvailable(Data: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun OnResponseFinished(): Unit</code></li><li><code>fun OnError(ErrorNumber: Int, ErrorDescription: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun OnError(ErrorNumber: Int, ErrorDescription: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>IWinHttpRequestEvents.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWinHttpRequestEventsImpl"><code>interface IWinHttpRequestEventsImpl</code><ul><li><code>IWinHttpRequestEventsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWinHttpRequestEventsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="URL_COMPONENTS"><code>class URL_COMPONENTS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-url_components">Microsoft</a><ul><li><code>var dwStructSize: UInt</code></li><li><code>var lpszScheme: COpaquePointer?</code></li><li><code>var dwSchemeLength: UInt</code></li><li><code>var nScheme: Int</code></li><li><code>var lpszHostName: COpaquePointer?</code></li><li><code>var dwHostNameLength: UInt</code></li><li><code>var nPort: UShort</code></li><li><code>var lpszUserName: COpaquePointer?</code></li><li><code>var dwUserNameLength: UInt</code></li><li><code>var lpszPassword: COpaquePointer?</code></li><li><code>var dwPasswordLength: UInt</code></li><li><code>var lpszUrlPath: COpaquePointer?</code></li><li><code>var dwUrlPathLength: UInt</code></li><li><code>var lpszExtraInfo: COpaquePointer?</code></li><li><code>var dwExtraInfoLength: UInt</code></li></ul></div>
+<div class="d" id="WINHTTP_ACCESS_TYPE"><code>typealias WINHTTP_ACCESS_TYPE = UInt</code></div>
+<div class="d" id="WINHTTP_ASYNC_RESULT"><code>class WINHTTP_ASYNC_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_async_result">Microsoft</a><ul><li><code>var dwResult: ULong</code></li><li><code>var dwError: UInt</code></li></ul></div>
+<div class="d" id="WINHTTP_AUTOPROXY_OPTIONS"><code>class WINHTTP_AUTOPROXY_OPTIONS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_autoproxy_options">Microsoft</a><ul><li><code>var dwFlags: UInt</code></li><li><code>var dwAutoDetectFlags: UInt</code></li><li><code>var lpszAutoConfigUrl: COpaquePointer?</code></li><li><code>var lpvReserved: COpaquePointer?</code></li><li><code>var dwReserved: UInt</code></li><li><code>var fAutoLogonIfChallenged: Int</code></li></ul></div>
+<div class="d" id="WINHTTP_CERTIFICATE_INFO"><code>class WINHTTP_CERTIFICATE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_certificate_info">Microsoft</a><ul><li><code>val ftExpiry: platform.windows.FILETIME</code></li><li><code>val ftStart: platform.windows.FILETIME</code></li><li><code>var lpszSubjectInfo: COpaquePointer?</code></li><li><code>var lpszIssuerInfo: COpaquePointer?</code></li><li><code>var lpszProtocolName: COpaquePointer?</code></li><li><code>var lpszSignatureAlgName: COpaquePointer?</code></li><li><code>var lpszEncryptionAlgName: COpaquePointer?</code></li><li><code>var dwKeySize: UInt</code></li></ul></div>
+<div class="d" id="WINHTTP_CONNECTION_GROUP"><code>class WINHTTP_CONNECTION_GROUP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_connection_group">Microsoft</a><ul><li><code>var cConnections: UInt</code></li><li><code>val guidGroup: GUID</code></li></ul></div>
+<div class="d" id="WINHTTP_CONNECTION_INFO"><code>class WINHTTP_CONNECTION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_connection_info">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>val LocalAddress: windows.win32.networking.winsock.SOCKADDR_STORAGE</code></li><li><code>val RemoteAddress: windows.win32.networking.winsock.SOCKADDR_STORAGE</code></li></ul></div>
+<div class="d" id="WINHTTP_CREDS"><code>class WINHTTP_CREDS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_creds">Microsoft</a><ul><li><code>var lpszUserName: COpaquePointer?</code></li><li><code>var lpszPassword: COpaquePointer?</code></li><li><code>var lpszRealm: COpaquePointer?</code></li><li><code>var dwAuthScheme: UInt</code></li><li><code>var lpszHostName: COpaquePointer?</code></li><li><code>var dwPort: UInt</code></li></ul></div>
+<div class="d" id="WINHTTP_CREDS_AUTHSCHEME"><code>typealias WINHTTP_CREDS_AUTHSCHEME = UInt</code></div>
+<div class="d" id="WINHTTP_CREDS_EX"><code>class WINHTTP_CREDS_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_creds_ex">Microsoft</a><ul><li><code>var lpszUserName: COpaquePointer?</code></li><li><code>var lpszPassword: COpaquePointer?</code></li><li><code>var lpszRealm: COpaquePointer?</code></li><li><code>var dwAuthScheme: UInt</code></li><li><code>var lpszHostName: COpaquePointer?</code></li><li><code>var dwPort: UInt</code></li><li><code>var lpszUrl: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINHTTP_CURRENT_USER_IE_PROXY_CONFIG"><code>class WINHTTP_CURRENT_USER_IE_PROXY_CONFIG(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_current_user_ie_proxy_config">Microsoft</a><ul><li><code>var fAutoDetect: Int</code></li><li><code>var lpszAutoConfigUrl: COpaquePointer?</code></li><li><code>var lpszProxy: COpaquePointer?</code></li><li><code>var lpszProxyBypass: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINHTTP_EXTENDED_HEADER"><code>class WINHTTP_EXTENDED_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_extended_header">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li></ul></div>
+<div class="d" id="WINHTTP_FAILED_CONNECTION_RETRIES"><code>class WINHTTP_FAILED_CONNECTION_RETRIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwMaxRetries: UInt</code></li><li><code>var dwAllowedRetryConditions: UInt</code></li></ul></div>
+<div class="d" id="WINHTTP_FAST_FORWARDING_STATE"><code>typealias WINHTTP_FAST_FORWARDING_STATE = Int</code></div>
+<div class="d" id="WINHTTP_FAST_FORWARDING_STATUS"><code>class WINHTTP_FAST_FORWARDING_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var TransferState: Int</code></li><li><code>var NtStatus: Int</code></li><li><code>var dwError: UInt</code></li><li><code>var ullBytesTransferred: ULong</code></li></ul></div>
+<div class="d" id="WINHTTP_HEADER_NAME"><code>class WINHTTP_HEADER_NAME(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_header_name">Microsoft</a><ul><li><code>var pwszName: COpaquePointer?</code></li><li><code>var pszName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINHTTP_HOST_CONNECTION_GROUP"><code>class WINHTTP_HOST_CONNECTION_GROUP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_host_connection_group">Microsoft</a><ul><li><code>var pwszHost: COpaquePointer?</code></li><li><code>var cConnectionGroups: UInt</code></li><li><code>var pConnectionGroups: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINHTTP_HTTP2_RECEIVE_WINDOW"><code>class WINHTTP_HTTP2_RECEIVE_WINDOW(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ulStreamWindow: UInt</code></li><li><code>var ulStreamWindowUpdateDelta: UInt</code></li></ul></div>
+<div class="d" id="WINHTTP_INTERNET_SCHEME"><code>typealias WINHTTP_INTERNET_SCHEME = Int</code></div>
+<div class="d" id="WINHTTP_MATCH_CONNECTION_GUID"><code>class WINHTTP_MATCH_CONNECTION_GUID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_match_connection_guid">Microsoft</a><ul><li><code>val ConnectionGuid: GUID</code></li><li><code>var ullFlags: ULong</code></li></ul></div>
+<div class="d" id="WINHTTP_OPEN_REQUEST_FLAGS"><code>typealias WINHTTP_OPEN_REQUEST_FLAGS = UInt</code></div>
+<div class="d" id="WINHTTP_PROTOCOL_ASYNC_RESULT"><code>class WINHTTP_PROTOCOL_ASYNC_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val AsyncResult: WINHTTP_ASYNC_RESULT</code></li><li><code>var Operation: Int</code></li></ul></div>
+<div class="d" id="WINHTTP_PROTOCOL_OPERATION"><code>typealias WINHTTP_PROTOCOL_OPERATION = Int</code></div>
+<div class="d" id="WINHTTP_PROXY_INFO"><code>class WINHTTP_PROXY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_proxy_info">Microsoft</a><ul><li><code>var dwAccessType: UInt</code></li><li><code>var lpszProxy: COpaquePointer?</code></li><li><code>var lpszProxyBypass: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINHTTP_PROXY_NETWORKING_KEY"><code>class WINHTTP_PROXY_NETWORKING_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val pbBuffer: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="WINHTTP_PROXY_RESULT"><code>class WINHTTP_PROXY_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_proxy_result">Microsoft</a><ul><li><code>var cEntries: UInt</code></li><li><code>var pEntries: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINHTTP_PROXY_RESULT_ENTRY"><code>class WINHTTP_PROXY_RESULT_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_proxy_result_entry">Microsoft</a><ul><li><code>var fProxy: Int</code></li><li><code>var fBypass: Int</code></li><li><code>var ProxyScheme: Int</code></li><li><code>var pwszProxy: COpaquePointer?</code></li><li><code>var ProxyPort: UShort</code></li></ul></div>
+<div class="d" id="WINHTTP_PROXY_RESULT_EX"><code>class WINHTTP_PROXY_RESULT_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cEntries: UInt</code></li><li><code>var pEntries: COpaquePointer?</code></li><li><code>var hProxyDetectionHandle: COpaquePointer?</code></li><li><code>var dwProxyInterfaceAffinity: UInt</code></li></ul></div>
+<div class="d" id="WINHTTP_PROXY_SETTINGS"><code>class WINHTTP_PROXY_SETTINGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwStructSize: UInt</code></li><li><code>var dwFlags: UInt</code></li><li><code>var dwCurrentSettingsVersion: UInt</code></li><li><code>var pwszConnectionName: COpaquePointer?</code></li><li><code>var pwszProxy: COpaquePointer?</code></li><li><code>var pwszProxyBypass: COpaquePointer?</code></li><li><code>var pwszAutoconfigUrl: COpaquePointer?</code></li><li><code>var pwszAutoconfigSecondaryUrl: COpaquePointer?</code></li><li><code>var dwAutoDiscoveryFlags: UInt</code></li><li><code>var pwszLastKnownGoodAutoConfigUrl: COpaquePointer?</code></li><li><code>var dwAutoconfigReloadDelayMins: UInt</code></li><li><code>val ftLastKnownDetectTime: platform.windows.FILETIME</code></li><li><code>var dwDetectedInterfaceIpCount: UInt</code></li><li><code>var pdwDetectedInterfaceIp: COpaquePointer?</code></li><li><code>var cNetworkKeys: UInt</code></li><li><code>var pNetworkKeys: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINHTTP_PROXY_SETTINGS_EX"><code>class WINHTTP_PROXY_SETTINGS_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_proxy_settings_ex">Microsoft</a><ul><li><code>var ullGenerationId: ULong</code></li><li><code>var ullFlags: ULong</code></li><li><code>var pcwszAutoconfigUrl: COpaquePointer?</code></li><li><code>var pcwszProxy: COpaquePointer?</code></li><li><code>var pcwszSecureProxy: COpaquePointer?</code></li><li><code>var cProxyBypasses: UInt</code></li><li><code>var rgpcwszProxyBypasses: COpaquePointer?</code></li><li><code>var dwInterfaceIndex: UInt</code></li><li><code>var pcwszConnectionName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINHTTP_PROXY_SETTINGS_PARAM"><code>class WINHTTP_PROXY_SETTINGS_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_proxy_settings_param">Microsoft</a><ul><li><code>var ullFlags: ULong</code></li><li><code>var pcwszConnectionName: COpaquePointer?</code></li><li><code>var pcwszProbeHost: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINHTTP_PROXY_SETTINGS_TYPE"><code>typealias WINHTTP_PROXY_SETTINGS_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ne-winhttp-winhttp_proxy_settings_type">Microsoft</a></div>
+<div class="d" id="WINHTTP_QUERY_CONNECTION_GROUP_RESULT"><code>class WINHTTP_QUERY_CONNECTION_GROUP_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_query_connection_group_result">Microsoft</a><ul><li><code>var cHosts: UInt</code></li><li><code>var pHostConnectionGroups: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINHTTP_REQUEST_STATS"><code>class WINHTTP_REQUEST_STATS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_request_stats">Microsoft</a><ul><li><code>var ullFlags: ULong</code></li><li><code>var ulIndex: UInt</code></li><li><code>var cStats: UInt</code></li><li><code>val rgullStats: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="WINHTTP_REQUEST_STAT_ENTRY"><code>typealias WINHTTP_REQUEST_STAT_ENTRY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ne-winhttp-winhttp_request_stat_entry">Microsoft</a></div>
+<div class="d" id="WINHTTP_REQUEST_TIMES"><code>class WINHTTP_REQUEST_TIMES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_request_times">Microsoft</a><ul><li><code>var cTimes: UInt</code></li><li><code>val rgullTimes: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="WINHTTP_REQUEST_TIME_ENTRY"><code>typealias WINHTTP_REQUEST_TIME_ENTRY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ne-winhttp-winhttp_request_time_entry">Microsoft</a></div>
+<div class="d" id="WINHTTP_RESOLVER_CACHE_CONFIG"><code>class WINHTTP_RESOLVER_CACHE_CONFIG(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ulMaxResolverCacheEntries: UInt</code></li><li><code>var ulMaxCacheEntryAge: UInt</code></li><li><code>var ulMinCacheEntryTtl: UInt</code></li><li><code>var SecureDnsSetting: Int</code></li><li><code>var ullConnResolutionWaitTime: ULong</code></li><li><code>var ullFlags: ULong</code></li></ul></div>
+<div class="d" id="WINHTTP_SECURE_DNS_SETTING"><code>typealias WINHTTP_SECURE_DNS_SETTING = Int</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_ASYNC_RESULT"><code>class WINHTTP_WEB_SOCKET_ASYNC_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_web_socket_async_result">Microsoft</a><ul><li><code>val AsyncResult: WINHTTP_ASYNC_RESULT</code></li><li><code>var Operation: Int</code></li></ul></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_BUFFER_TYPE"><code>typealias WINHTTP_WEB_SOCKET_BUFFER_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ne-winhttp-winhttp_web_socket_buffer_type">Microsoft</a></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_CLOSE_STATUS"><code>typealias WINHTTP_WEB_SOCKET_CLOSE_STATUS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ne-winhttp-winhttp_web_socket_close_status">Microsoft</a></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_OPERATION"><code>typealias WINHTTP_WEB_SOCKET_OPERATION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ne-winhttp-winhttp_web_socket_operation">Microsoft</a></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_STATUS"><code>class WINHTTP_WEB_SOCKET_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/ns-winhttp-winhttp_web_socket_status">Microsoft</a><ul><li><code>var dwBytesTransferred: UInt</code></li><li><code>var eBufferType: Int</code></li></ul></div>
+<div class="d" id="WIN_HTTP_CREATE_URL_FLAGS"><code>typealias WIN_HTTP_CREATE_URL_FLAGS = UInt</code></div>
+<div class="d" id="WinHttpRequestAutoLogonPolicy"><code>typealias WinHttpRequestAutoLogonPolicy = Int</code> <a href="https://learn.microsoft.com/windows/win32/WinHttp/winhttprequestautologonpolicy">Microsoft</a></div>
+<div class="d" id="WinHttpRequestOption"><code>typealias WinHttpRequestOption = Int</code> <a href="https://learn.microsoft.com/windows/win32/WinHttp/winhttprequestoption">Microsoft</a></div>
+<div class="d" id="WinHttpRequestSecureProtocols"><code>typealias WinHttpRequestSecureProtocols = Int</code></div>
+<div class="d" id="WinHttpRequestSslErrorFlags"><code>typealias WinHttpRequestSslErrorFlags = Int</code></div>
+<h2>Functions</h2>
+<div class="d" id="WinHttpSetStatusCallback"><code>fun WinHttpSetStatusCallback(hInternet: CPointer&lt;*&gt;?, lpfnInternetCallback: CPointer&lt;*&gt;?, dwNotificationFlags: UInt, dwReserved: ULong): COpaquePointer?<br>fun WinHttpSetStatusCallback(hInternet: CValuesRef&lt;*&gt;?, lpfnInternetCallback: CValuesRef&lt;*&gt;?, dwNotificationFlags: UInt, dwReserved: ULong): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsetstatuscallback">Microsoft</a></div>
+<div class="d" id="WinHttpTimeFromSystemTime"><code>fun WinHttpTimeFromSystemTime(pst: CPointer&lt;*&gt;?, pwszTime: CPointer&lt;*&gt;?): Int<br>fun WinHttpTimeFromSystemTime(pst: CValuesRef&lt;*&gt;?, pwszTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttptimefromsystemtime">Microsoft</a></div>
+<div class="d" id="WinHttpTimeToSystemTime"><code>fun WinHttpTimeToSystemTime(pwszTime: CPointer&lt;*&gt;?, pst: CPointer&lt;*&gt;?): Int<br>fun WinHttpTimeToSystemTime(pwszTime: CValuesRef&lt;*&gt;?, pst: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttptimetosystemtime">Microsoft</a></div>
+<div class="d" id="WinHttpCrackUrl"><code>fun WinHttpCrackUrl(pwszUrl: CPointer&lt;*&gt;?, dwUrlLength: UInt, dwFlags: UInt, lpUrlComponents: CPointer&lt;*&gt;?): Int<br>fun WinHttpCrackUrl(pwszUrl: CValuesRef&lt;*&gt;?, dwUrlLength: UInt, dwFlags: UInt, lpUrlComponents: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpcrackurl">Microsoft</a></div>
+<div class="d" id="WinHttpCreateUrl"><code>fun WinHttpCreateUrl(lpUrlComponents: CPointer&lt;*&gt;?, dwFlags: UInt, pwszUrl: CPointer&lt;*&gt;?, pdwUrlLength: CPointer&lt;*&gt;?): Int<br>fun WinHttpCreateUrl(lpUrlComponents: CValuesRef&lt;*&gt;?, dwFlags: UInt, pwszUrl: CValuesRef&lt;*&gt;?, pdwUrlLength: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpcreateurl">Microsoft</a></div>
+<div class="d" id="WinHttpCheckPlatform"><code>fun WinHttpCheckPlatform(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpcheckplatform">Microsoft</a></div>
+<div class="d" id="WinHttpGetDefaultProxyConfiguration"><code>fun WinHttpGetDefaultProxyConfiguration(pProxyInfo: CPointer&lt;*&gt;?): Int<br>fun WinHttpGetDefaultProxyConfiguration(pProxyInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpgetdefaultproxyconfiguration">Microsoft</a></div>
+<div class="d" id="WinHttpSetDefaultProxyConfiguration"><code>fun WinHttpSetDefaultProxyConfiguration(pProxyInfo: CPointer&lt;*&gt;?): Int<br>fun WinHttpSetDefaultProxyConfiguration(pProxyInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsetdefaultproxyconfiguration">Microsoft</a></div>
+<div class="d" id="WinHttpOpen"><code>fun WinHttpOpen(pszAgentW: CPointer&lt;*&gt;?, dwAccessType: UInt, pszProxyW: CPointer&lt;*&gt;?, pszProxyBypassW: CPointer&lt;*&gt;?, dwFlags: UInt): COpaquePointer?<br>fun WinHttpOpen(pszAgentW: CValuesRef&lt;*&gt;?, dwAccessType: UInt, pszProxyW: CValuesRef&lt;*&gt;?, pszProxyBypassW: CValuesRef&lt;*&gt;?, dwFlags: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpopen">Microsoft</a></div>
+<div class="d" id="WinHttpCloseHandle"><code>fun WinHttpCloseHandle(hInternet: CPointer&lt;*&gt;?): Int<br>fun WinHttpCloseHandle(hInternet: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpclosehandle">Microsoft</a></div>
+<div class="d" id="WinHttpConnect"><code>fun WinHttpConnect(hSession: CPointer&lt;*&gt;?, pswzServerName: CPointer&lt;*&gt;?, nServerPort: UShort, dwReserved: UInt): COpaquePointer?<br>fun WinHttpConnect(hSession: CValuesRef&lt;*&gt;?, pswzServerName: CValuesRef&lt;*&gt;?, nServerPort: UShort, dwReserved: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpconnect">Microsoft</a></div>
+<div class="d" id="WinHttpReadData"><code>fun WinHttpReadData(hRequest: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, dwNumberOfBytesToRead: UInt, lpdwNumberOfBytesRead: CPointer&lt;*&gt;?): Int<br>fun WinHttpReadData(hRequest: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, dwNumberOfBytesToRead: UInt, lpdwNumberOfBytesRead: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpreaddata">Microsoft</a></div>
+<div class="d" id="WinHttpReadDataEx"><code>fun WinHttpReadDataEx(hRequest: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, dwNumberOfBytesToRead: UInt, lpdwNumberOfBytesRead: CPointer&lt;*&gt;?, ullFlags: ULong, cbProperty: UInt, pvProperty: CPointer&lt;*&gt;?): UInt<br>fun WinHttpReadDataEx(hRequest: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, dwNumberOfBytesToRead: UInt, lpdwNumberOfBytesRead: CValuesRef&lt;*&gt;?, ullFlags: ULong, cbProperty: UInt, pvProperty: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpreaddataex">Microsoft</a></div>
+<div class="d" id="WinHttpWriteData"><code>fun WinHttpWriteData(hRequest: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, dwNumberOfBytesToWrite: UInt, lpdwNumberOfBytesWritten: CPointer&lt;*&gt;?): Int<br>fun WinHttpWriteData(hRequest: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, dwNumberOfBytesToWrite: UInt, lpdwNumberOfBytesWritten: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwritedata">Microsoft</a></div>
+<div class="d" id="WinHttpQueryDataAvailable"><code>fun WinHttpQueryDataAvailable(hRequest: CPointer&lt;*&gt;?, lpdwNumberOfBytesAvailable: CPointer&lt;*&gt;?): Int<br>fun WinHttpQueryDataAvailable(hRequest: CValuesRef&lt;*&gt;?, lpdwNumberOfBytesAvailable: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpquerydataavailable">Microsoft</a></div>
+<div class="d" id="WinHttpQueryOption"><code>fun WinHttpQueryOption(hInternet: CPointer&lt;*&gt;?, dwOption: UInt, lpBuffer: CPointer&lt;*&gt;?, lpdwBufferLength: CPointer&lt;*&gt;?): Int<br>fun WinHttpQueryOption(hInternet: CValuesRef&lt;*&gt;?, dwOption: UInt, lpBuffer: CValuesRef&lt;*&gt;?, lpdwBufferLength: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpqueryoption">Microsoft</a></div>
+<div class="d" id="WinHttpSetOption"><code>fun WinHttpSetOption(hInternet: CPointer&lt;*&gt;?, dwOption: UInt, lpBuffer: CPointer&lt;*&gt;?, dwBufferLength: UInt): Int<br>fun WinHttpSetOption(hInternet: CValuesRef&lt;*&gt;?, dwOption: UInt, lpBuffer: CValuesRef&lt;*&gt;?, dwBufferLength: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsetoption">Microsoft</a></div>
+<div class="d" id="WinHttpSetTimeouts"><code>fun WinHttpSetTimeouts(hInternet: CPointer&lt;*&gt;?, nResolveTimeout: Int, nConnectTimeout: Int, nSendTimeout: Int, nReceiveTimeout: Int): Int<br>fun WinHttpSetTimeouts(hInternet: CValuesRef&lt;*&gt;?, nResolveTimeout: Int, nConnectTimeout: Int, nSendTimeout: Int, nReceiveTimeout: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsettimeouts">Microsoft</a></div>
+<div class="d" id="WinHttpOpenRequest"><code>fun WinHttpOpenRequest(hConnect: CPointer&lt;*&gt;?, pwszVerb: CPointer&lt;*&gt;?, pwszObjectName: CPointer&lt;*&gt;?, pwszVersion: CPointer&lt;*&gt;?, pwszReferrer: CPointer&lt;*&gt;?, ppwszAcceptTypes: CPointer&lt;*&gt;?, dwFlags: UInt): COpaquePointer?<br>fun WinHttpOpenRequest(hConnect: CValuesRef&lt;*&gt;?, pwszVerb: CValuesRef&lt;*&gt;?, pwszObjectName: CValuesRef&lt;*&gt;?, pwszVersion: CValuesRef&lt;*&gt;?, pwszReferrer: CValuesRef&lt;*&gt;?, ppwszAcceptTypes: CValuesRef&lt;*&gt;?, dwFlags: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpopenrequest">Microsoft</a></div>
+<div class="d" id="WinHttpAddRequestHeaders"><code>fun WinHttpAddRequestHeaders(hRequest: CPointer&lt;*&gt;?, lpszHeaders: CPointer&lt;*&gt;?, dwHeadersLength: UInt, dwModifiers: UInt): Int<br>fun WinHttpAddRequestHeaders(hRequest: CValuesRef&lt;*&gt;?, lpszHeaders: CValuesRef&lt;*&gt;?, dwHeadersLength: UInt, dwModifiers: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpaddrequestheaders">Microsoft</a></div>
+<div class="d" id="WinHttpAddRequestHeadersEx"><code>fun WinHttpAddRequestHeadersEx(hRequest: CPointer&lt;*&gt;?, dwModifiers: UInt, ullFlags: ULong, ullExtra: ULong, cHeaders: UInt, pHeaders: CPointer&lt;*&gt;?): UInt<br>fun WinHttpAddRequestHeadersEx(hRequest: CValuesRef&lt;*&gt;?, dwModifiers: UInt, ullFlags: ULong, ullExtra: ULong, cHeaders: UInt, pHeaders: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpaddrequestheadersex">Microsoft</a></div>
+<div class="d" id="WinHttpSendRequest"><code>fun WinHttpSendRequest(hRequest: CPointer&lt;*&gt;?, lpszHeaders: CPointer&lt;*&gt;?, dwHeadersLength: UInt, lpOptional: CPointer&lt;*&gt;?, dwOptionalLength: UInt, dwTotalLength: UInt, dwContext: ULong): Int<br>fun WinHttpSendRequest(hRequest: CValuesRef&lt;*&gt;?, lpszHeaders: CValuesRef&lt;*&gt;?, dwHeadersLength: UInt, lpOptional: CValuesRef&lt;*&gt;?, dwOptionalLength: UInt, dwTotalLength: UInt, dwContext: ULong): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsendrequest">Microsoft</a></div>
+<div class="d" id="WinHttpSetCredentials"><code>fun WinHttpSetCredentials(hRequest: CPointer&lt;*&gt;?, AuthTargets: UInt, AuthScheme: UInt, pwszUserName: CPointer&lt;*&gt;?, pwszPassword: CPointer&lt;*&gt;?, pAuthParams: CPointer&lt;*&gt;?): Int<br>fun WinHttpSetCredentials(hRequest: CValuesRef&lt;*&gt;?, AuthTargets: UInt, AuthScheme: UInt, pwszUserName: CValuesRef&lt;*&gt;?, pwszPassword: CValuesRef&lt;*&gt;?, pAuthParams: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpsetcredentials">Microsoft</a></div>
+<div class="d" id="WinHttpQueryAuthSchemes"><code>fun WinHttpQueryAuthSchemes(hRequest: CPointer&lt;*&gt;?, lpdwSupportedSchemes: CPointer&lt;*&gt;?, lpdwFirstScheme: CPointer&lt;*&gt;?, pdwAuthTarget: CPointer&lt;*&gt;?): Int<br>fun WinHttpQueryAuthSchemes(hRequest: CValuesRef&lt;*&gt;?, lpdwSupportedSchemes: CValuesRef&lt;*&gt;?, lpdwFirstScheme: CValuesRef&lt;*&gt;?, pdwAuthTarget: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpqueryauthschemes">Microsoft</a></div>
+<div class="d" id="WinHttpReceiveResponse"><code>fun WinHttpReceiveResponse(hRequest: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?): Int<br>fun WinHttpReceiveResponse(hRequest: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpreceiveresponse">Microsoft</a></div>
+<div class="d" id="WinHttpQueryHeaders"><code>fun WinHttpQueryHeaders(hRequest: CPointer&lt;*&gt;?, dwInfoLevel: UInt, pwszName: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, lpdwBufferLength: CPointer&lt;*&gt;?, lpdwIndex: CPointer&lt;*&gt;?): Int<br>fun WinHttpQueryHeaders(hRequest: CValuesRef&lt;*&gt;?, dwInfoLevel: UInt, pwszName: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, lpdwBufferLength: CValuesRef&lt;*&gt;?, lpdwIndex: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpqueryheaders">Microsoft</a></div>
+<div class="d" id="WinHttpQueryHeadersEx"><code>fun WinHttpQueryHeadersEx(hRequest: CPointer&lt;*&gt;?, dwInfoLevel: UInt, ullFlags: ULong, uiCodePage: UInt, pdwIndex: CPointer&lt;*&gt;?, pHeaderName: CPointer&lt;*&gt;?, pBuffer: CPointer&lt;*&gt;?, pdwBufferLength: CPointer&lt;*&gt;?, ppHeaders: CPointer&lt;*&gt;?, pdwHeadersCount: CPointer&lt;*&gt;?): UInt<br>fun WinHttpQueryHeadersEx(hRequest: CValuesRef&lt;*&gt;?, dwInfoLevel: UInt, ullFlags: ULong, uiCodePage: UInt, pdwIndex: CValuesRef&lt;*&gt;?, pHeaderName: CValuesRef&lt;*&gt;?, pBuffer: CValuesRef&lt;*&gt;?, pdwBufferLength: CValuesRef&lt;*&gt;?, ppHeaders: CValuesRef&lt;*&gt;?, pdwHeadersCount: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpqueryheadersex">Microsoft</a></div>
+<div class="d" id="WinHttpQueryConnectionGroup"><code>fun WinHttpQueryConnectionGroup(hInternet: CPointer&lt;*&gt;?, pGuidConnection: CPointer&lt;*&gt;?, ullFlags: ULong, ppResult: CPointer&lt;*&gt;?): UInt<br>fun WinHttpQueryConnectionGroup(hInternet: CValuesRef&lt;*&gt;?, pGuidConnection: CValuesRef&lt;*&gt;?, ullFlags: ULong, ppResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpqueryconnectiongroup">Microsoft</a></div>
+<div class="d" id="WinHttpFreeQueryConnectionGroupResult"><code>fun WinHttpFreeQueryConnectionGroupResult(pResult: CPointer&lt;*&gt;?): Unit<br>fun WinHttpFreeQueryConnectionGroupResult(pResult: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpfreequeryconnectiongroupresult">Microsoft</a></div>
+<div class="d" id="WinHttpDetectAutoProxyConfigUrl"><code>fun WinHttpDetectAutoProxyConfigUrl(dwAutoDetectFlags: UInt, ppwstrAutoConfigUrl: CPointer&lt;*&gt;?): Int<br>fun WinHttpDetectAutoProxyConfigUrl(dwAutoDetectFlags: UInt, ppwstrAutoConfigUrl: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpdetectautoproxyconfigurl">Microsoft</a></div>
+<div class="d" id="WinHttpGetProxyForUrl"><code>fun WinHttpGetProxyForUrl(hSession: CPointer&lt;*&gt;?, lpcwszUrl: CPointer&lt;*&gt;?, pAutoProxyOptions: CPointer&lt;*&gt;?, pProxyInfo: CPointer&lt;*&gt;?): Int<br>fun WinHttpGetProxyForUrl(hSession: CValuesRef&lt;*&gt;?, lpcwszUrl: CValuesRef&lt;*&gt;?, pAutoProxyOptions: CValuesRef&lt;*&gt;?, pProxyInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpgetproxyforurl">Microsoft</a></div>
+<div class="d" id="WinHttpCreateProxyResolver"><code>fun WinHttpCreateProxyResolver(hSession: CPointer&lt;*&gt;?, phResolver: CPointer&lt;*&gt;?): UInt<br>fun WinHttpCreateProxyResolver(hSession: CValuesRef&lt;*&gt;?, phResolver: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpcreateproxyresolver">Microsoft</a></div>
+<div class="d" id="WinHttpGetProxyForUrlEx"><code>fun WinHttpGetProxyForUrlEx(hResolver: CPointer&lt;*&gt;?, pcwszUrl: CPointer&lt;*&gt;?, pAutoProxyOptions: CPointer&lt;*&gt;?, pContext: ULong): UInt<br>fun WinHttpGetProxyForUrlEx(hResolver: CValuesRef&lt;*&gt;?, pcwszUrl: CValuesRef&lt;*&gt;?, pAutoProxyOptions: CValuesRef&lt;*&gt;?, pContext: ULong): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpgetproxyforurlex">Microsoft</a></div>
+<div class="d" id="WinHttpGetProxyForUrlEx2"><code>fun WinHttpGetProxyForUrlEx2(hResolver: CPointer&lt;*&gt;?, pcwszUrl: CPointer&lt;*&gt;?, pAutoProxyOptions: CPointer&lt;*&gt;?, cbInterfaceSelectionContext: UInt, pInterfaceSelectionContext: CPointer&lt;*&gt;?, pContext: ULong): UInt<br>fun WinHttpGetProxyForUrlEx2(hResolver: CValuesRef&lt;*&gt;?, pcwszUrl: CValuesRef&lt;*&gt;?, pAutoProxyOptions: CValuesRef&lt;*&gt;?, cbInterfaceSelectionContext: UInt, pInterfaceSelectionContext: CValuesRef&lt;*&gt;?, pContext: ULong): UInt</code></div>
+<div class="d" id="WinHttpGetProxyResult"><code>fun WinHttpGetProxyResult(hResolver: CPointer&lt;*&gt;?, pProxyResult: CPointer&lt;*&gt;?): UInt<br>fun WinHttpGetProxyResult(hResolver: CValuesRef&lt;*&gt;?, pProxyResult: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpgetproxyresult">Microsoft</a></div>
+<div class="d" id="WinHttpGetProxyResultEx"><code>fun WinHttpGetProxyResultEx(hResolver: CPointer&lt;*&gt;?, pProxyResultEx: CPointer&lt;*&gt;?): UInt<br>fun WinHttpGetProxyResultEx(hResolver: CValuesRef&lt;*&gt;?, pProxyResultEx: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="WinHttpFreeProxyResult"><code>fun WinHttpFreeProxyResult(pProxyResult: CPointer&lt;*&gt;?): Unit<br>fun WinHttpFreeProxyResult(pProxyResult: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpfreeproxyresult">Microsoft</a></div>
+<div class="d" id="WinHttpFreeProxyResultEx"><code>fun WinHttpFreeProxyResultEx(pProxyResultEx: CPointer&lt;*&gt;?): Unit<br>fun WinHttpFreeProxyResultEx(pProxyResultEx: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="WinHttpResetAutoProxy"><code>fun WinHttpResetAutoProxy(hSession: CPointer&lt;*&gt;?, dwFlags: UInt): UInt<br>fun WinHttpResetAutoProxy(hSession: CValuesRef&lt;*&gt;?, dwFlags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpresetautoproxy">Microsoft</a></div>
+<div class="d" id="WinHttpGetIEProxyConfigForCurrentUser"><code>fun WinHttpGetIEProxyConfigForCurrentUser(pProxyConfig: CPointer&lt;*&gt;?): Int<br>fun WinHttpGetIEProxyConfigForCurrentUser(pProxyConfig: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpgetieproxyconfigforcurrentuser">Microsoft</a></div>
+<div class="d" id="WinHttpWriteProxySettings"><code>fun WinHttpWriteProxySettings(hSession: CPointer&lt;*&gt;?, fForceUpdate: Int, pWinHttpProxySettings: CPointer&lt;*&gt;?): UInt<br>fun WinHttpWriteProxySettings(hSession: CValuesRef&lt;*&gt;?, fForceUpdate: Int, pWinHttpProxySettings: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="WinHttpReadProxySettings"><code>fun WinHttpReadProxySettings(hSession: CPointer&lt;*&gt;?, pcwszConnectionName: CPointer&lt;*&gt;?, fFallBackToDefaultSettings: Int, fSetAutoDiscoverForDefaultSettings: Int, pdwSettingsVersion: CPointer&lt;*&gt;?, pfDefaultSettingsAreReturned: CPointer&lt;*&gt;?, pWinHttpProxySettings: CPointer&lt;*&gt;?): UInt<br>fun WinHttpReadProxySettings(hSession: CValuesRef&lt;*&gt;?, pcwszConnectionName: CValuesRef&lt;*&gt;?, fFallBackToDefaultSettings: Int, fSetAutoDiscoverForDefaultSettings: Int, pdwSettingsVersion: CValuesRef&lt;*&gt;?, pfDefaultSettingsAreReturned: CValuesRef&lt;*&gt;?, pWinHttpProxySettings: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="WinHttpFreeProxySettings"><code>fun WinHttpFreeProxySettings(pWinHttpProxySettings: CPointer&lt;*&gt;?): Unit<br>fun WinHttpFreeProxySettings(pWinHttpProxySettings: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="WinHttpGetProxySettingsVersion"><code>fun WinHttpGetProxySettingsVersion(hSession: CPointer&lt;*&gt;?, pdwProxySettingsVersion: CPointer&lt;*&gt;?): UInt<br>fun WinHttpGetProxySettingsVersion(hSession: CValuesRef&lt;*&gt;?, pdwProxySettingsVersion: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="WinHttpSetProxySettingsPerUser"><code>fun WinHttpSetProxySettingsPerUser(fProxySettingsPerUser: Int): UInt</code></div>
+<div class="d" id="WinHttpWebSocketCompleteUpgrade"><code>fun WinHttpWebSocketCompleteUpgrade(hRequest: CPointer&lt;*&gt;?, pContext: ULong): COpaquePointer?<br>fun WinHttpWebSocketCompleteUpgrade(hRequest: CValuesRef&lt;*&gt;?, pContext: ULong): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketcompleteupgrade">Microsoft</a></div>
+<div class="d" id="WinHttpWebSocketSend"><code>fun WinHttpWebSocketSend(hWebSocket: CPointer&lt;*&gt;?, eBufferType: Int, pvBuffer: CPointer&lt;*&gt;?, dwBufferLength: UInt): UInt<br>fun WinHttpWebSocketSend(hWebSocket: CValuesRef&lt;*&gt;?, eBufferType: Int, pvBuffer: CValuesRef&lt;*&gt;?, dwBufferLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketsend">Microsoft</a></div>
+<div class="d" id="WinHttpWebSocketReceive"><code>fun WinHttpWebSocketReceive(hWebSocket: CPointer&lt;*&gt;?, pvBuffer: CPointer&lt;*&gt;?, dwBufferLength: UInt, pdwBytesRead: CPointer&lt;*&gt;?, peBufferType: CPointer&lt;*&gt;?): UInt<br>fun WinHttpWebSocketReceive(hWebSocket: CValuesRef&lt;*&gt;?, pvBuffer: CValuesRef&lt;*&gt;?, dwBufferLength: UInt, pdwBytesRead: CValuesRef&lt;*&gt;?, peBufferType: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketreceive">Microsoft</a></div>
+<div class="d" id="WinHttpWebSocketShutdown"><code>fun WinHttpWebSocketShutdown(hWebSocket: CPointer&lt;*&gt;?, usStatus: UShort, pvReason: CPointer&lt;*&gt;?, dwReasonLength: UInt): UInt<br>fun WinHttpWebSocketShutdown(hWebSocket: CValuesRef&lt;*&gt;?, usStatus: UShort, pvReason: CValuesRef&lt;*&gt;?, dwReasonLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketshutdown">Microsoft</a></div>
+<div class="d" id="WinHttpWebSocketClose"><code>fun WinHttpWebSocketClose(hWebSocket: CPointer&lt;*&gt;?, usStatus: UShort, pvReason: CPointer&lt;*&gt;?, dwReasonLength: UInt): UInt<br>fun WinHttpWebSocketClose(hWebSocket: CValuesRef&lt;*&gt;?, usStatus: UShort, pvReason: CValuesRef&lt;*&gt;?, dwReasonLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketclose">Microsoft</a></div>
+<div class="d" id="WinHttpWebSocketQueryCloseStatus"><code>fun WinHttpWebSocketQueryCloseStatus(hWebSocket: CPointer&lt;*&gt;?, pusStatus: CPointer&lt;*&gt;?, pvReason: CPointer&lt;*&gt;?, dwReasonLength: UInt, pdwReasonLengthConsumed: CPointer&lt;*&gt;?): UInt<br>fun WinHttpWebSocketQueryCloseStatus(hWebSocket: CValuesRef&lt;*&gt;?, pusStatus: CValuesRef&lt;*&gt;?, pvReason: CValuesRef&lt;*&gt;?, dwReasonLength: UInt, pdwReasonLengthConsumed: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpwebsocketqueryclosestatus">Microsoft</a></div>
+<div class="d" id="WinHttpProtocolCompleteUpgrade"><code>fun WinHttpProtocolCompleteUpgrade(hRequest: CPointer&lt;*&gt;?, dwContext: ULong): COpaquePointer?<br>fun WinHttpProtocolCompleteUpgrade(hRequest: CValuesRef&lt;*&gt;?, dwContext: ULong): COpaquePointer?</code></div>
+<div class="d" id="WinHttpProtocolSend"><code>fun WinHttpProtocolSend(ProtocolHandle: CPointer&lt;*&gt;?, Flags: ULong, pvBuffer: CPointer&lt;*&gt;?, dwBufferLength: UInt): UInt<br>fun WinHttpProtocolSend(ProtocolHandle: CValuesRef&lt;*&gt;?, Flags: ULong, pvBuffer: CValuesRef&lt;*&gt;?, dwBufferLength: UInt): UInt</code></div>
+<div class="d" id="WinHttpProtocolReceive"><code>fun WinHttpProtocolReceive(ProtocolHandle: CPointer&lt;*&gt;?, Flags: ULong, pvBuffer: CPointer&lt;*&gt;?, dwBufferLength: UInt, pdwBytesRead: CPointer&lt;*&gt;?): UInt<br>fun WinHttpProtocolReceive(ProtocolHandle: CValuesRef&lt;*&gt;?, Flags: ULong, pvBuffer: CValuesRef&lt;*&gt;?, dwBufferLength: UInt, pdwBytesRead: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="WinHttpRegisterProxyChangeNotification"><code>fun WinHttpRegisterProxyChangeNotification(ullFlags: ULong, pfnCallback: CPointer&lt;*&gt;?, pvContext: CPointer&lt;*&gt;?, hRegistration: CPointer&lt;*&gt;?): UInt<br>fun WinHttpRegisterProxyChangeNotification(ullFlags: ULong, pfnCallback: CValuesRef&lt;*&gt;?, pvContext: CValuesRef&lt;*&gt;?, hRegistration: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpregisterproxychangenotification">Microsoft</a></div>
+<div class="d" id="WinHttpUnregisterProxyChangeNotification"><code>fun WinHttpUnregisterProxyChangeNotification(hRegistration: CPointer&lt;*&gt;?): UInt<br>fun WinHttpUnregisterProxyChangeNotification(hRegistration: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpunregisterproxychangenotification">Microsoft</a></div>
+<div class="d" id="WinHttpGetProxySettingsEx"><code>fun WinHttpGetProxySettingsEx(hResolver: CPointer&lt;*&gt;?, ProxySettingsType: Int, pProxySettingsParam: CPointer&lt;*&gt;?, pContext: ULong): UInt<br>fun WinHttpGetProxySettingsEx(hResolver: CValuesRef&lt;*&gt;?, ProxySettingsType: Int, pProxySettingsParam: CValuesRef&lt;*&gt;?, pContext: ULong): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpgetproxysettingsex">Microsoft</a></div>
+<div class="d" id="WinHttpGetProxySettingsResultEx"><code>fun WinHttpGetProxySettingsResultEx(hResolver: CPointer&lt;*&gt;?, pProxySettingsEx: CPointer&lt;*&gt;?): UInt<br>fun WinHttpGetProxySettingsResultEx(hResolver: CValuesRef&lt;*&gt;?, pProxySettingsEx: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpgetproxysettingsresultex">Microsoft</a></div>
+<div class="d" id="WinHttpFreeProxySettingsEx"><code>fun WinHttpFreeProxySettingsEx(ProxySettingsType: Int, pProxySettingsEx: CPointer&lt;*&gt;?): UInt<br>fun WinHttpFreeProxySettingsEx(ProxySettingsType: Int, pProxySettingsEx: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winhttp/nf-winhttp-winhttpfreeproxysettingsex">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="HTTPREQUEST_PROXYSETTING_DEFAULT"><code>const val HTTPREQUEST_PROXYSETTING_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="HTTPREQUEST_PROXYSETTING_PRECONFIG"><code>const val HTTPREQUEST_PROXYSETTING_PRECONFIG: UInt = 0x0u</code></div>
+<div class="d" id="HTTPREQUEST_PROXYSETTING_DIRECT"><code>const val HTTPREQUEST_PROXYSETTING_DIRECT: UInt = 0x1u</code></div>
+<div class="d" id="HTTPREQUEST_PROXYSETTING_PROXY"><code>const val HTTPREQUEST_PROXYSETTING_PROXY: UInt = 0x2u</code></div>
+<div class="d" id="HTTPREQUEST_SETCREDENTIALS_FOR_SERVER"><code>const val HTTPREQUEST_SETCREDENTIALS_FOR_SERVER: UInt = 0x0u</code></div>
+<div class="d" id="HTTPREQUEST_SETCREDENTIALS_FOR_PROXY"><code>const val HTTPREQUEST_SETCREDENTIALS_FOR_PROXY: UInt = 0x1u</code></div>
+<div class="d" id="INTERNET_DEFAULT_PORT"><code>const val INTERNET_DEFAULT_PORT: UShort = 0u</code></div>
+<div class="d" id="INTERNET_DEFAULT_HTTP_PORT"><code>const val INTERNET_DEFAULT_HTTP_PORT: UShort = 80u</code></div>
+<div class="d" id="INTERNET_DEFAULT_HTTPS_PORT"><code>const val INTERNET_DEFAULT_HTTPS_PORT: UShort = 443u</code></div>
+<div class="d" id="WINHTTP_FLAG_ASYNC"><code>const val WINHTTP_FLAG_ASYNC: UInt = 0x10000000u</code></div>
+<div class="d" id="WINHTTP_FLAG_SECURE_DEFAULTS"><code>const val WINHTTP_FLAG_SECURE_DEFAULTS: UInt = 0x30000000u</code></div>
+<div class="d" id="WINHTTP_FLAG_AUTOMATIC_CHUNKING"><code>const val WINHTTP_FLAG_AUTOMATIC_CHUNKING: UInt = 0x200u</code></div>
+<div class="d" id="SECURITY_FLAG_IGNORE_UNKNOWN_CA"><code>const val SECURITY_FLAG_IGNORE_UNKNOWN_CA: UInt = 0x100u</code></div>
+<div class="d" id="SECURITY_FLAG_IGNORE_CERT_WRONG_USAGE"><code>const val SECURITY_FLAG_IGNORE_CERT_WRONG_USAGE: UInt = 0x200u</code></div>
+<div class="d" id="SECURITY_FLAG_IGNORE_CERT_CN_INVALID"><code>const val SECURITY_FLAG_IGNORE_CERT_CN_INVALID: UInt = 0x1000u</code></div>
+<div class="d" id="SECURITY_FLAG_IGNORE_CERT_DATE_INVALID"><code>const val SECURITY_FLAG_IGNORE_CERT_DATE_INVALID: UInt = 0x2000u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_AUTO_DETECT"><code>const val WINHTTP_AUTOPROXY_AUTO_DETECT: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_CONFIG_URL"><code>const val WINHTTP_AUTOPROXY_CONFIG_URL: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_HOST_KEEPCASE"><code>const val WINHTTP_AUTOPROXY_HOST_KEEPCASE: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_HOST_LOWERCASE"><code>const val WINHTTP_AUTOPROXY_HOST_LOWERCASE: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_ALLOW_AUTOCONFIG"><code>const val WINHTTP_AUTOPROXY_ALLOW_AUTOCONFIG: UInt = 0x100u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_ALLOW_STATIC"><code>const val WINHTTP_AUTOPROXY_ALLOW_STATIC: UInt = 0x200u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_ALLOW_CM"><code>const val WINHTTP_AUTOPROXY_ALLOW_CM: UInt = 0x400u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_USE_INTERFACE_CONFIG"><code>const val WINHTTP_AUTOPROXY_USE_INTERFACE_CONFIG: UInt = 0x800u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_RUN_INPROCESS"><code>const val WINHTTP_AUTOPROXY_RUN_INPROCESS: UInt = 0x10000u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_RUN_OUTPROCESS_ONLY"><code>const val WINHTTP_AUTOPROXY_RUN_OUTPROCESS_ONLY: UInt = 0x20000u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_NO_DIRECTACCESS"><code>const val WINHTTP_AUTOPROXY_NO_DIRECTACCESS: UInt = 0x40000u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_NO_CACHE_CLIENT"><code>const val WINHTTP_AUTOPROXY_NO_CACHE_CLIENT: UInt = 0x80000u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_NO_CACHE_SVC"><code>const val WINHTTP_AUTOPROXY_NO_CACHE_SVC: UInt = 0x100000u</code></div>
+<div class="d" id="WINHTTP_AUTOPROXY_SORT_RESULTS"><code>const val WINHTTP_AUTOPROXY_SORT_RESULTS: UInt = 0x400000u</code></div>
+<div class="d" id="WINHTTP_AUTO_DETECT_TYPE_DHCP"><code>const val WINHTTP_AUTO_DETECT_TYPE_DHCP: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_AUTO_DETECT_TYPE_DNS_A"><code>const val WINHTTP_AUTO_DETECT_TYPE_DNS_A: UInt = 0x2u</code></div>
+<div class="d" id="NETWORKING_KEY_BUFSIZE"><code>const val NETWORKING_KEY_BUFSIZE: UInt = 0x80u</code></div>
+<div class="d" id="WINHTTP_PROXY_TYPE_DIRECT"><code>const val WINHTTP_PROXY_TYPE_DIRECT: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_PROXY_TYPE_PROXY"><code>const val WINHTTP_PROXY_TYPE_PROXY: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_PROXY_TYPE_AUTO_PROXY_URL"><code>const val WINHTTP_PROXY_TYPE_AUTO_PROXY_URL: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_PROXY_TYPE_AUTO_DETECT"><code>const val WINHTTP_PROXY_TYPE_AUTO_DETECT: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_REQUEST_STAT_FLAG_TCP_FAST_OPEN"><code>const val WINHTTP_REQUEST_STAT_FLAG_TCP_FAST_OPEN: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_REQUEST_STAT_FLAG_TLS_SESSION_RESUMPTION"><code>const val WINHTTP_REQUEST_STAT_FLAG_TLS_SESSION_RESUMPTION: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_REQUEST_STAT_FLAG_TLS_FALSE_START"><code>const val WINHTTP_REQUEST_STAT_FLAG_TLS_FALSE_START: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_REQUEST_STAT_FLAG_PROXY_TLS_SESSION_RESUMPTION"><code>const val WINHTTP_REQUEST_STAT_FLAG_PROXY_TLS_SESSION_RESUMPTION: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_REQUEST_STAT_FLAG_PROXY_TLS_FALSE_START"><code>const val WINHTTP_REQUEST_STAT_FLAG_PROXY_TLS_FALSE_START: UInt = 0x10u</code></div>
+<div class="d" id="WINHTTP_REQUEST_STAT_FLAG_FIRST_REQUEST"><code>const val WINHTTP_REQUEST_STAT_FLAG_FIRST_REQUEST: UInt = 0x20u</code></div>
+<div class="d" id="WINHTTP_MATCH_CONNECTION_GUID_FLAG_REQUIRE_MARKED_CONNECTION"><code>const val WINHTTP_MATCH_CONNECTION_GUID_FLAG_REQUIRE_MARKED_CONNECTION: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_MATCH_CONNECTION_GUID_FLAGS_MASK"><code>const val WINHTTP_MATCH_CONNECTION_GUID_FLAGS_MASK: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_RESOLVER_CACHE_CONFIG_FLAG_SOFT_LIMIT"><code>const val WINHTTP_RESOLVER_CACHE_CONFIG_FLAG_SOFT_LIMIT: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_RESOLVER_CACHE_CONFIG_FLAG_BYPASS_CACHE"><code>const val WINHTTP_RESOLVER_CACHE_CONFIG_FLAG_BYPASS_CACHE: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_RESOLVER_CACHE_CONFIG_FLAG_USE_DNS_TTL"><code>const val WINHTTP_RESOLVER_CACHE_CONFIG_FLAG_USE_DNS_TTL: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_RESOLVER_CACHE_CONFIG_FLAG_CONN_USE_TTL"><code>const val WINHTTP_RESOLVER_CACHE_CONFIG_FLAG_CONN_USE_TTL: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_TIME_FORMAT_BUFSIZE"><code>const val WINHTTP_TIME_FORMAT_BUFSIZE: UInt = 0x3eu</code></div>
+<div class="d" id="WINHTTP_OPTION_CALLBACK"><code>const val WINHTTP_OPTION_CALLBACK: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_OPTION_RESOLVE_TIMEOUT"><code>const val WINHTTP_OPTION_RESOLVE_TIMEOUT: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_OPTION_CONNECT_TIMEOUT"><code>const val WINHTTP_OPTION_CONNECT_TIMEOUT: UInt = 0x3u</code></div>
+<div class="d" id="WINHTTP_OPTION_CONNECT_RETRIES"><code>const val WINHTTP_OPTION_CONNECT_RETRIES: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_OPTION_SEND_TIMEOUT"><code>const val WINHTTP_OPTION_SEND_TIMEOUT: UInt = 0x5u</code></div>
+<div class="d" id="WINHTTP_OPTION_RECEIVE_TIMEOUT"><code>const val WINHTTP_OPTION_RECEIVE_TIMEOUT: UInt = 0x6u</code></div>
+<div class="d" id="WINHTTP_OPTION_RECEIVE_RESPONSE_TIMEOUT"><code>const val WINHTTP_OPTION_RECEIVE_RESPONSE_TIMEOUT: UInt = 0x7u</code></div>
+<div class="d" id="WINHTTP_OPTION_HANDLE_TYPE"><code>const val WINHTTP_OPTION_HANDLE_TYPE: UInt = 0x9u</code></div>
+<div class="d" id="WINHTTP_OPTION_READ_BUFFER_SIZE"><code>const val WINHTTP_OPTION_READ_BUFFER_SIZE: UInt = 0xcu</code></div>
+<div class="d" id="WINHTTP_OPTION_WRITE_BUFFER_SIZE"><code>const val WINHTTP_OPTION_WRITE_BUFFER_SIZE: UInt = 0xdu</code></div>
+<div class="d" id="WINHTTP_OPTION_PARENT_HANDLE"><code>const val WINHTTP_OPTION_PARENT_HANDLE: UInt = 0x15u</code></div>
+<div class="d" id="WINHTTP_OPTION_EXTENDED_ERROR"><code>const val WINHTTP_OPTION_EXTENDED_ERROR: UInt = 0x18u</code></div>
+<div class="d" id="WINHTTP_OPTION_SECURITY_FLAGS"><code>const val WINHTTP_OPTION_SECURITY_FLAGS: UInt = 0x1fu</code></div>
+<div class="d" id="WINHTTP_OPTION_SECURITY_CERTIFICATE_STRUCT"><code>const val WINHTTP_OPTION_SECURITY_CERTIFICATE_STRUCT: UInt = 0x20u</code></div>
+<div class="d" id="WINHTTP_OPTION_URL"><code>const val WINHTTP_OPTION_URL: UInt = 0x22u</code></div>
+<div class="d" id="WINHTTP_OPTION_SECURITY_KEY_BITNESS"><code>const val WINHTTP_OPTION_SECURITY_KEY_BITNESS: UInt = 0x24u</code></div>
+<div class="d" id="WINHTTP_OPTION_PROXY"><code>const val WINHTTP_OPTION_PROXY: UInt = 0x26u</code></div>
+<div class="d" id="WINHTTP_OPTION_PROXY_RESULT_ENTRY"><code>const val WINHTTP_OPTION_PROXY_RESULT_ENTRY: UInt = 0x27u</code></div>
+<div class="d" id="WINHTTP_OPTION_USER_AGENT"><code>const val WINHTTP_OPTION_USER_AGENT: UInt = 0x29u</code></div>
+<div class="d" id="WINHTTP_OPTION_CONTEXT_VALUE"><code>const val WINHTTP_OPTION_CONTEXT_VALUE: UInt = 0x2du</code></div>
+<div class="d" id="WINHTTP_OPTION_CLIENT_CERT_CONTEXT"><code>const val WINHTTP_OPTION_CLIENT_CERT_CONTEXT: UInt = 0x2fu</code></div>
+<div class="d" id="WINHTTP_OPTION_REQUEST_PRIORITY"><code>const val WINHTTP_OPTION_REQUEST_PRIORITY: UInt = 0x3au</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP_VERSION"><code>const val WINHTTP_OPTION_HTTP_VERSION: UInt = 0x3bu</code></div>
+<div class="d" id="WINHTTP_OPTION_DISABLE_FEATURE"><code>const val WINHTTP_OPTION_DISABLE_FEATURE: UInt = 0x3fu</code></div>
+<div class="d" id="WINHTTP_OPTION_CODEPAGE"><code>const val WINHTTP_OPTION_CODEPAGE: UInt = 0x44u</code></div>
+<div class="d" id="WINHTTP_OPTION_MAX_CONNS_PER_SERVER"><code>const val WINHTTP_OPTION_MAX_CONNS_PER_SERVER: UInt = 0x49u</code></div>
+<div class="d" id="WINHTTP_OPTION_MAX_CONNS_PER_1_0_SERVER"><code>const val WINHTTP_OPTION_MAX_CONNS_PER_1_0_SERVER: UInt = 0x4au</code></div>
+<div class="d" id="WINHTTP_OPTION_AUTOLOGON_POLICY"><code>const val WINHTTP_OPTION_AUTOLOGON_POLICY: UInt = 0x4du</code></div>
+<div class="d" id="WINHTTP_OPTION_SERVER_CERT_CONTEXT"><code>const val WINHTTP_OPTION_SERVER_CERT_CONTEXT: UInt = 0x4eu</code></div>
+<div class="d" id="WINHTTP_OPTION_ENABLE_FEATURE"><code>const val WINHTTP_OPTION_ENABLE_FEATURE: UInt = 0x4fu</code></div>
+<div class="d" id="WINHTTP_OPTION_WORKER_THREAD_COUNT"><code>const val WINHTTP_OPTION_WORKER_THREAD_COUNT: UInt = 0x50u</code></div>
+<div class="d" id="WINHTTP_OPTION_PASSPORT_COBRANDING_TEXT"><code>const val WINHTTP_OPTION_PASSPORT_COBRANDING_TEXT: UInt = 0x51u</code></div>
+<div class="d" id="WINHTTP_OPTION_PASSPORT_COBRANDING_URL"><code>const val WINHTTP_OPTION_PASSPORT_COBRANDING_URL: UInt = 0x52u</code></div>
+<div class="d" id="WINHTTP_OPTION_CONFIGURE_PASSPORT_AUTH"><code>const val WINHTTP_OPTION_CONFIGURE_PASSPORT_AUTH: UInt = 0x53u</code></div>
+<div class="d" id="WINHTTP_OPTION_SECURE_PROTOCOLS"><code>const val WINHTTP_OPTION_SECURE_PROTOCOLS: UInt = 0x54u</code></div>
+<div class="d" id="WINHTTP_OPTION_ENABLETRACING"><code>const val WINHTTP_OPTION_ENABLETRACING: UInt = 0x55u</code></div>
+<div class="d" id="WINHTTP_OPTION_PASSPORT_SIGN_OUT"><code>const val WINHTTP_OPTION_PASSPORT_SIGN_OUT: UInt = 0x56u</code></div>
+<div class="d" id="WINHTTP_OPTION_PASSPORT_RETURN_URL"><code>const val WINHTTP_OPTION_PASSPORT_RETURN_URL: UInt = 0x57u</code></div>
+<div class="d" id="WINHTTP_OPTION_REDIRECT_POLICY"><code>const val WINHTTP_OPTION_REDIRECT_POLICY: UInt = 0x58u</code></div>
+<div class="d" id="WINHTTP_OPTION_MAX_HTTP_AUTOMATIC_REDIRECTS"><code>const val WINHTTP_OPTION_MAX_HTTP_AUTOMATIC_REDIRECTS: UInt = 0x59u</code></div>
+<div class="d" id="WINHTTP_OPTION_MAX_HTTP_STATUS_CONTINUE"><code>const val WINHTTP_OPTION_MAX_HTTP_STATUS_CONTINUE: UInt = 0x5au</code></div>
+<div class="d" id="WINHTTP_OPTION_MAX_RESPONSE_HEADER_SIZE"><code>const val WINHTTP_OPTION_MAX_RESPONSE_HEADER_SIZE: UInt = 0x5bu</code></div>
+<div class="d" id="WINHTTP_OPTION_MAX_RESPONSE_DRAIN_SIZE"><code>const val WINHTTP_OPTION_MAX_RESPONSE_DRAIN_SIZE: UInt = 0x5cu</code></div>
+<div class="d" id="WINHTTP_OPTION_CONNECTION_INFO"><code>const val WINHTTP_OPTION_CONNECTION_INFO: UInt = 0x5du</code></div>
+<div class="d" id="WINHTTP_OPTION_CLIENT_CERT_ISSUER_LIST"><code>const val WINHTTP_OPTION_CLIENT_CERT_ISSUER_LIST: UInt = 0x5eu</code></div>
+<div class="d" id="WINHTTP_OPTION_SPN"><code>const val WINHTTP_OPTION_SPN: UInt = 0x60u</code></div>
+<div class="d" id="WINHTTP_OPTION_GLOBAL_PROXY_CREDS"><code>const val WINHTTP_OPTION_GLOBAL_PROXY_CREDS: UInt = 0x61u</code></div>
+<div class="d" id="WINHTTP_OPTION_GLOBAL_SERVER_CREDS"><code>const val WINHTTP_OPTION_GLOBAL_SERVER_CREDS: UInt = 0x62u</code></div>
+<div class="d" id="WINHTTP_OPTION_UNLOAD_NOTIFY_EVENT"><code>const val WINHTTP_OPTION_UNLOAD_NOTIFY_EVENT: UInt = 0x63u</code></div>
+<div class="d" id="WINHTTP_OPTION_REJECT_USERPWD_IN_URL"><code>const val WINHTTP_OPTION_REJECT_USERPWD_IN_URL: UInt = 0x64u</code></div>
+<div class="d" id="WINHTTP_OPTION_USE_GLOBAL_SERVER_CREDENTIALS"><code>const val WINHTTP_OPTION_USE_GLOBAL_SERVER_CREDENTIALS: UInt = 0x65u</code></div>
+<div class="d" id="WINHTTP_OPTION_RECEIVE_PROXY_CONNECT_RESPONSE"><code>const val WINHTTP_OPTION_RECEIVE_PROXY_CONNECT_RESPONSE: UInt = 0x67u</code></div>
+<div class="d" id="WINHTTP_OPTION_IS_PROXY_CONNECT_RESPONSE"><code>const val WINHTTP_OPTION_IS_PROXY_CONNECT_RESPONSE: UInt = 0x68u</code></div>
+<div class="d" id="WINHTTP_OPTION_NETWORK_INTERFACE_AFFINITY"><code>const val WINHTTP_OPTION_NETWORK_INTERFACE_AFFINITY: UInt = 0x69u</code></div>
+<div class="d" id="WINHTTP_OPTION_SERVER_SPN_USED"><code>const val WINHTTP_OPTION_SERVER_SPN_USED: UInt = 0x6au</code></div>
+<div class="d" id="WINHTTP_OPTION_PROXY_SPN_USED"><code>const val WINHTTP_OPTION_PROXY_SPN_USED: UInt = 0x6bu</code></div>
+<div class="d" id="WINHTTP_OPTION_SERVER_CBT"><code>const val WINHTTP_OPTION_SERVER_CBT: UInt = 0x6cu</code></div>
+<div class="d" id="WINHTTP_OPTION_UNSAFE_HEADER_PARSING"><code>const val WINHTTP_OPTION_UNSAFE_HEADER_PARSING: UInt = 0x6eu</code></div>
+<div class="d" id="WINHTTP_OPTION_ASSURED_NON_BLOCKING_CALLBACKS"><code>const val WINHTTP_OPTION_ASSURED_NON_BLOCKING_CALLBACKS: UInt = 0x6fu</code></div>
+<div class="d" id="WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET"><code>const val WINHTTP_OPTION_UPGRADE_TO_WEB_SOCKET: UInt = 0x72u</code></div>
+<div class="d" id="WINHTTP_OPTION_WEB_SOCKET_CLOSE_TIMEOUT"><code>const val WINHTTP_OPTION_WEB_SOCKET_CLOSE_TIMEOUT: UInt = 0x73u</code></div>
+<div class="d" id="WINHTTP_OPTION_WEB_SOCKET_KEEPALIVE_INTERVAL"><code>const val WINHTTP_OPTION_WEB_SOCKET_KEEPALIVE_INTERVAL: UInt = 0x74u</code></div>
+<div class="d" id="WINHTTP_OPTION_DECOMPRESSION"><code>const val WINHTTP_OPTION_DECOMPRESSION: UInt = 0x76u</code></div>
+<div class="d" id="WINHTTP_OPTION_WEB_SOCKET_RECEIVE_BUFFER_SIZE"><code>const val WINHTTP_OPTION_WEB_SOCKET_RECEIVE_BUFFER_SIZE: UInt = 0x7au</code></div>
+<div class="d" id="WINHTTP_OPTION_WEB_SOCKET_SEND_BUFFER_SIZE"><code>const val WINHTTP_OPTION_WEB_SOCKET_SEND_BUFFER_SIZE: UInt = 0x7bu</code></div>
+<div class="d" id="WINHTTP_OPTION_TCP_PRIORITY_HINT"><code>const val WINHTTP_OPTION_TCP_PRIORITY_HINT: UInt = 0x80u</code></div>
+<div class="d" id="WINHTTP_OPTION_CONNECTION_FILTER"><code>const val WINHTTP_OPTION_CONNECTION_FILTER: UInt = 0x83u</code></div>
+<div class="d" id="WINHTTP_OPTION_ENABLE_HTTP_PROTOCOL"><code>const val WINHTTP_OPTION_ENABLE_HTTP_PROTOCOL: UInt = 0x85u</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP_PROTOCOL_USED"><code>const val WINHTTP_OPTION_HTTP_PROTOCOL_USED: UInt = 0x86u</code></div>
+<div class="d" id="WINHTTP_OPTION_KDC_PROXY_SETTINGS"><code>const val WINHTTP_OPTION_KDC_PROXY_SETTINGS: UInt = 0x88u</code></div>
+<div class="d" id="WINHTTP_OPTION_PROXY_DISABLE_SERVICE_CALLS"><code>const val WINHTTP_OPTION_PROXY_DISABLE_SERVICE_CALLS: UInt = 0x89u</code></div>
+<div class="d" id="WINHTTP_OPTION_ENCODE_EXTRA"><code>const val WINHTTP_OPTION_ENCODE_EXTRA: UInt = 0x8au</code></div>
+<div class="d" id="WINHTTP_OPTION_DISABLE_STREAM_QUEUE"><code>const val WINHTTP_OPTION_DISABLE_STREAM_QUEUE: UInt = 0x8bu</code></div>
+<div class="d" id="WINHTTP_OPTION_IPV6_FAST_FALLBACK"><code>const val WINHTTP_OPTION_IPV6_FAST_FALLBACK: UInt = 0x8cu</code></div>
+<div class="d" id="WINHTTP_OPTION_CONNECTION_STATS_V0"><code>const val WINHTTP_OPTION_CONNECTION_STATS_V0: UInt = 0x8du</code></div>
+<div class="d" id="WINHTTP_OPTION_REQUEST_TIMES"><code>const val WINHTTP_OPTION_REQUEST_TIMES: UInt = 0x8eu</code></div>
+<div class="d" id="WINHTTP_OPTION_EXPIRE_CONNECTION"><code>const val WINHTTP_OPTION_EXPIRE_CONNECTION: UInt = 0x8fu</code></div>
+<div class="d" id="WINHTTP_OPTION_DISABLE_SECURE_PROTOCOL_FALLBACK"><code>const val WINHTTP_OPTION_DISABLE_SECURE_PROTOCOL_FALLBACK: UInt = 0x90u</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP_PROTOCOL_REQUIRED"><code>const val WINHTTP_OPTION_HTTP_PROTOCOL_REQUIRED: UInt = 0x91u</code></div>
+<div class="d" id="WINHTTP_OPTION_REQUEST_STATS"><code>const val WINHTTP_OPTION_REQUEST_STATS: UInt = 0x92u</code></div>
+<div class="d" id="WINHTTP_OPTION_SERVER_CERT_CHAIN_CONTEXT"><code>const val WINHTTP_OPTION_SERVER_CERT_CHAIN_CONTEXT: UInt = 0x93u</code></div>
+<div class="d" id="WINHTTP_OPTION_SERVER_CERT_CHAIN_BUILD_FLAGS"><code>const val WINHTTP_OPTION_SERVER_CERT_CHAIN_BUILD_FLAGS: UInt = 0x94u</code></div>
+<div class="d" id="WINHTTP_OPTION_CONNECTION_STATS_V1"><code>const val WINHTTP_OPTION_CONNECTION_STATS_V1: UInt = 0x96u</code></div>
+<div class="d" id="WINHTTP_OPTION_SECURITY_INFO"><code>const val WINHTTP_OPTION_SECURITY_INFO: UInt = 0x97u</code></div>
+<div class="d" id="WINHTTP_OPTION_TCP_KEEPALIVE"><code>const val WINHTTP_OPTION_TCP_KEEPALIVE: UInt = 0x98u</code></div>
+<div class="d" id="WINHTTP_OPTION_TCP_FAST_OPEN"><code>const val WINHTTP_OPTION_TCP_FAST_OPEN: UInt = 0x99u</code></div>
+<div class="d" id="WINHTTP_OPTION_TLS_FALSE_START"><code>const val WINHTTP_OPTION_TLS_FALSE_START: UInt = 0x9au</code></div>
+<div class="d" id="WINHTTP_OPTION_IGNORE_CERT_REVOCATION_OFFLINE"><code>const val WINHTTP_OPTION_IGNORE_CERT_REVOCATION_OFFLINE: UInt = 0x9bu</code></div>
+<div class="d" id="WINHTTP_OPTION_TLS_PROTOCOL_INSECURE_FALLBACK"><code>const val WINHTTP_OPTION_TLS_PROTOCOL_INSECURE_FALLBACK: UInt = 0x9eu</code></div>
+<div class="d" id="WINHTTP_OPTION_STREAM_ERROR_CODE"><code>const val WINHTTP_OPTION_STREAM_ERROR_CODE: UInt = 0x9fu</code></div>
+<div class="d" id="WINHTTP_OPTION_REQUIRE_STREAM_END"><code>const val WINHTTP_OPTION_REQUIRE_STREAM_END: UInt = 0xa0u</code></div>
+<div class="d" id="WINHTTP_OPTION_ENABLE_HTTP2_PLUS_CLIENT_CERT"><code>const val WINHTTP_OPTION_ENABLE_HTTP2_PLUS_CLIENT_CERT: UInt = 0xa1u</code></div>
+<div class="d" id="WINHTTP_OPTION_FAILED_CONNECTION_RETRIES"><code>const val WINHTTP_OPTION_FAILED_CONNECTION_RETRIES: UInt = 0xa2u</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP2_KEEPALIVE"><code>const val WINHTTP_OPTION_HTTP2_KEEPALIVE: UInt = 0xa4u</code></div>
+<div class="d" id="WINHTTP_OPTION_RESOLUTION_HOSTNAME"><code>const val WINHTTP_OPTION_RESOLUTION_HOSTNAME: UInt = 0xa5u</code></div>
+<div class="d" id="WINHTTP_OPTION_SET_TOKEN_BINDING"><code>const val WINHTTP_OPTION_SET_TOKEN_BINDING: UInt = 0xa6u</code></div>
+<div class="d" id="WINHTTP_OPTION_TOKEN_BINDING_PUBLIC_KEY"><code>const val WINHTTP_OPTION_TOKEN_BINDING_PUBLIC_KEY: UInt = 0xa7u</code></div>
+<div class="d" id="WINHTTP_OPTION_REFERER_TOKEN_BINDING_HOSTNAME"><code>const val WINHTTP_OPTION_REFERER_TOKEN_BINDING_HOSTNAME: UInt = 0xa8u</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP2_PLUS_TRANSFER_ENCODING"><code>const val WINHTTP_OPTION_HTTP2_PLUS_TRANSFER_ENCODING: UInt = 0xa9u</code></div>
+<div class="d" id="WINHTTP_OPTION_RESOLVER_CACHE_CONFIG"><code>const val WINHTTP_OPTION_RESOLVER_CACHE_CONFIG: UInt = 0xaau</code></div>
+<div class="d" id="WINHTTP_OPTION_DISABLE_CERT_CHAIN_BUILDING"><code>const val WINHTTP_OPTION_DISABLE_CERT_CHAIN_BUILDING: UInt = 0xabu</code></div>
+<div class="d" id="WINHTTP_OPTION_BACKGROUND_CONNECTIONS"><code>const val WINHTTP_OPTION_BACKGROUND_CONNECTIONS: UInt = 0xacu</code></div>
+<div class="d" id="WINHTTP_OPTION_FIRST_AVAILABLE_CONNECTION"><code>const val WINHTTP_OPTION_FIRST_AVAILABLE_CONNECTION: UInt = 0xadu</code></div>
+<div class="d" id="WINHTTP_OPTION_TCP_PRIORITY_STATUS"><code>const val WINHTTP_OPTION_TCP_PRIORITY_STATUS: UInt = 0xb1u</code></div>
+<div class="d" id="WINHTTP_OPTION_CONNECTION_GUID"><code>const val WINHTTP_OPTION_CONNECTION_GUID: UInt = 0xb2u</code></div>
+<div class="d" id="WINHTTP_OPTION_MATCH_CONNECTION_GUID"><code>const val WINHTTP_OPTION_MATCH_CONNECTION_GUID: UInt = 0xb3u</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP2_RECEIVE_WINDOW"><code>const val WINHTTP_OPTION_HTTP2_RECEIVE_WINDOW: UInt = 0xb7u</code></div>
+<div class="d" id="WINHTTP_OPTION_FEATURE_SUPPORTED"><code>const val WINHTTP_OPTION_FEATURE_SUPPORTED: UInt = 0xb8u</code></div>
+<div class="d" id="WINHTTP_OPTION_QUIC_STATS"><code>const val WINHTTP_OPTION_QUIC_STATS: UInt = 0xb9u</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP3_KEEPALIVE"><code>const val WINHTTP_OPTION_HTTP3_KEEPALIVE: UInt = 0xbcu</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP3_HANDSHAKE_TIMEOUT"><code>const val WINHTTP_OPTION_HTTP3_HANDSHAKE_TIMEOUT: UInt = 0xbdu</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP3_INITIAL_RTT"><code>const val WINHTTP_OPTION_HTTP3_INITIAL_RTT: UInt = 0xbeu</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP3_STREAM_ERROR_CODE"><code>const val WINHTTP_OPTION_HTTP3_STREAM_ERROR_CODE: UInt = 0xbfu</code></div>
+<div class="d" id="WINHTTP_OPTION_REQUEST_ANNOTATION"><code>const val WINHTTP_OPTION_REQUEST_ANNOTATION: UInt = 0xc0u</code></div>
+<div class="d" id="WINHTTP_OPTION_DISABLE_PROXY_AUTH_SCHEMES"><code>const val WINHTTP_OPTION_DISABLE_PROXY_AUTH_SCHEMES: UInt = 0xc1u</code></div>
+<div class="d" id="WINHTTP_OPTION_REVERT_IMPERSONATION_SERVER_CERT"><code>const val WINHTTP_OPTION_REVERT_IMPERSONATION_SERVER_CERT: UInt = 0xc2u</code></div>
+<div class="d" id="WINHTTP_OPTION_DISABLE_GLOBAL_POOLING"><code>const val WINHTTP_OPTION_DISABLE_GLOBAL_POOLING: UInt = 0xc3u</code></div>
+<div class="d" id="WINHTTP_OPTION_USE_SESSION_SCH_CRED"><code>const val WINHTTP_OPTION_USE_SESSION_SCH_CRED: UInt = 0xc4u</code></div>
+<div class="d" id="WINHTTP_OPTION_SERVER_CERT_CHAIN_BUILD_CACHE_ONLY"><code>const val WINHTTP_OPTION_SERVER_CERT_CHAIN_BUILD_CACHE_ONLY: UInt = 0xc7u</code></div>
+<div class="d" id="WINHTTP_OPTION_QUIC_STATS_V2"><code>const val WINHTTP_OPTION_QUIC_STATS_V2: UInt = 0xc8u</code></div>
+<div class="d" id="WINHTTP_OPTION_QUIC_STREAM_STATS"><code>const val WINHTTP_OPTION_QUIC_STREAM_STATS: UInt = 0xcau</code></div>
+<div class="d" id="WINHTTP_OPTION_USE_LOOKASIDE"><code>const val WINHTTP_OPTION_USE_LOOKASIDE: UInt = 0xcbu</code></div>
+<div class="d" id="WINHTTP_OPTION_ERROR_LOG_GUID"><code>const val WINHTTP_OPTION_ERROR_LOG_GUID: UInt = 0xccu</code></div>
+<div class="d" id="WINHTTP_OPTION_ENABLE_FAST_FORWARDING"><code>const val WINHTTP_OPTION_ENABLE_FAST_FORWARDING: UInt = 0xcdu</code></div>
+<div class="d" id="WINHTTP_OPTION_FAST_FORWARDING_RESPONSE_DATA"><code>const val WINHTTP_OPTION_FAST_FORWARDING_RESPONSE_DATA: UInt = 0xceu</code></div>
+<div class="d" id="WINHTTP_OPTION_UPGRADE_TO_PROTOCOL"><code>const val WINHTTP_OPTION_UPGRADE_TO_PROTOCOL: UInt = 0xcfu</code></div>
+<div class="d" id="WINHTTP_OPTION_CONNECTION_STATS_V2"><code>const val WINHTTP_OPTION_CONNECTION_STATS_V2: UInt = 0xd0u</code></div>
+<div class="d" id="WINHTTP_OPTION_FAST_FORWARDING_RESPONSE_STATUS"><code>const val WINHTTP_OPTION_FAST_FORWARDING_RESPONSE_STATUS: UInt = 0xd1u</code></div>
+<div class="d" id="WINHTTP_OPTION_DSCP_TAG"><code>const val WINHTTP_OPTION_DSCP_TAG: UInt = 0xd2u</code></div>
+<div class="d" id="WINHTTP_OPTION_HTTP11_DOWNGRADE_TTL"><code>const val WINHTTP_OPTION_HTTP11_DOWNGRADE_TTL: UInt = 0xd3u</code></div>
+<div class="d" id="WINHTTP_OPTION_SESSION_ERROR_LOG_GUID"><code>const val WINHTTP_OPTION_SESSION_ERROR_LOG_GUID: UInt = 0xd4u</code></div>
+<div class="d" id="WINHTTP_LAST_OPTION"><code>const val WINHTTP_LAST_OPTION: UInt = 0xd4u</code></div>
+<div class="d" id="WINHTTP_OPTION_USERNAME"><code>const val WINHTTP_OPTION_USERNAME: UInt = 0x1000u</code></div>
+<div class="d" id="WINHTTP_OPTION_PASSWORD"><code>const val WINHTTP_OPTION_PASSWORD: UInt = 0x1001u</code></div>
+<div class="d" id="WINHTTP_OPTION_PROXY_USERNAME"><code>const val WINHTTP_OPTION_PROXY_USERNAME: UInt = 0x1002u</code></div>
+<div class="d" id="WINHTTP_OPTION_PROXY_PASSWORD"><code>const val WINHTTP_OPTION_PROXY_PASSWORD: UInt = 0x1003u</code></div>
+<div class="d" id="WINHTTP_CONNS_PER_SERVER_UNLIMITED"><code>const val WINHTTP_CONNS_PER_SERVER_UNLIMITED: UInt = 0xffffffffu</code></div>
+<div class="d" id="WINHTTP_CONNECTION_RETRY_CONDITION_408"><code>const val WINHTTP_CONNECTION_RETRY_CONDITION_408: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_CONNECTION_RETRY_CONDITION_SSL_HANDSHAKE"><code>const val WINHTTP_CONNECTION_RETRY_CONDITION_SSL_HANDSHAKE: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_CONNECTION_RETRY_CONDITION_STALE_CONNECTION"><code>const val WINHTTP_CONNECTION_RETRY_CONDITION_STALE_CONNECTION: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_DECOMPRESSION_FLAG_GZIP"><code>const val WINHTTP_DECOMPRESSION_FLAG_GZIP: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_DECOMPRESSION_FLAG_DEFLATE"><code>const val WINHTTP_DECOMPRESSION_FLAG_DEFLATE: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_PROTOCOL_FLAG_HTTP2"><code>const val WINHTTP_PROTOCOL_FLAG_HTTP2: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_PROTOCOL_FLAG_HTTP3"><code>const val WINHTTP_PROTOCOL_FLAG_HTTP3: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_OPTION_REQUEST_ANNOTATION_MAX_LENGTH"><code>const val WINHTTP_OPTION_REQUEST_ANNOTATION_MAX_LENGTH: UInt = 0xfa00u</code></div>
+<div class="d" id="WINHTTP_AUTOLOGON_SECURITY_LEVEL_MEDIUM"><code>const val WINHTTP_AUTOLOGON_SECURITY_LEVEL_MEDIUM: UInt = 0x0u</code></div>
+<div class="d" id="WINHTTP_AUTOLOGON_SECURITY_LEVEL_LOW"><code>const val WINHTTP_AUTOLOGON_SECURITY_LEVEL_LOW: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_AUTOLOGON_SECURITY_LEVEL_HIGH"><code>const val WINHTTP_AUTOLOGON_SECURITY_LEVEL_HIGH: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_AUTOLOGON_SECURITY_LEVEL_PROXY_ONLY"><code>const val WINHTTP_AUTOLOGON_SECURITY_LEVEL_PROXY_ONLY: UInt = 0x3u</code></div>
+<div class="d" id="WINHTTP_AUTOLOGON_SECURITY_LEVEL_DEFAULT"><code>const val WINHTTP_AUTOLOGON_SECURITY_LEVEL_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="WINHTTP_AUTOLOGON_SECURITY_LEVEL_MAX"><code>const val WINHTTP_AUTOLOGON_SECURITY_LEVEL_MAX: UInt = 0x3u</code></div>
+<div class="d" id="WINHTTP_OPTION_REDIRECT_POLICY_NEVER"><code>const val WINHTTP_OPTION_REDIRECT_POLICY_NEVER: UInt = 0x0u</code></div>
+<div class="d" id="WINHTTP_OPTION_REDIRECT_POLICY_DISALLOW_HTTPS_TO_HTTP"><code>const val WINHTTP_OPTION_REDIRECT_POLICY_DISALLOW_HTTPS_TO_HTTP: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_OPTION_REDIRECT_POLICY_ALWAYS"><code>const val WINHTTP_OPTION_REDIRECT_POLICY_ALWAYS: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_OPTION_REDIRECT_POLICY_LAST"><code>const val WINHTTP_OPTION_REDIRECT_POLICY_LAST: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_OPTION_REDIRECT_POLICY_DEFAULT"><code>const val WINHTTP_OPTION_REDIRECT_POLICY_DEFAULT: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_DISABLE_PASSPORT_AUTH"><code>const val WINHTTP_DISABLE_PASSPORT_AUTH: UInt = 0x0u</code></div>
+<div class="d" id="WINHTTP_ENABLE_PASSPORT_AUTH"><code>const val WINHTTP_ENABLE_PASSPORT_AUTH: UInt = 0x10000000u</code></div>
+<div class="d" id="WINHTTP_DISABLE_PASSPORT_KEYRING"><code>const val WINHTTP_DISABLE_PASSPORT_KEYRING: UInt = 0x20000000u</code></div>
+<div class="d" id="WINHTTP_ENABLE_PASSPORT_KEYRING"><code>const val WINHTTP_ENABLE_PASSPORT_KEYRING: UInt = 0x40000000u</code></div>
+<div class="d" id="WINHTTP_PROXY_DISABLE_SCHEME_BASIC"><code>const val WINHTTP_PROXY_DISABLE_SCHEME_BASIC: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_PROXY_DISABLE_SCHEME_DIGEST"><code>const val WINHTTP_PROXY_DISABLE_SCHEME_DIGEST: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_PROXY_DISABLE_SCHEME_NTLM"><code>const val WINHTTP_PROXY_DISABLE_SCHEME_NTLM: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_PROXY_DISABLE_SCHEME_KERBEROS"><code>const val WINHTTP_PROXY_DISABLE_SCHEME_KERBEROS: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_PROXY_DISABLE_SCHEME_NEGOTIATE"><code>const val WINHTTP_PROXY_DISABLE_SCHEME_NEGOTIATE: UInt = 0x10u</code></div>
+<div class="d" id="WINHTTP_PROXY_DISABLE_AUTH_LOCAL_SERVICE"><code>const val WINHTTP_PROXY_DISABLE_AUTH_LOCAL_SERVICE: UInt = 0x100u</code></div>
+<div class="d" id="WINHTTP_SERVER_CERT_CHAIN_CACHE_ONLY_URL_RETRIEVAL"><code>const val WINHTTP_SERVER_CERT_CHAIN_CACHE_ONLY_URL_RETRIEVAL: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_SERVER_CERT_CHAIN_DISABLE_AIA"><code>const val WINHTTP_SERVER_CERT_CHAIN_DISABLE_AIA: UInt = 0x2000u</code></div>
+<div class="d" id="WINHTTP_SERVER_CERT_CHAIN_REVOCATION_CHECK_CACHE_ONLY"><code>const val WINHTTP_SERVER_CERT_CHAIN_REVOCATION_CHECK_CACHE_ONLY: UInt = 0x80000000u</code></div>
+<div class="d" id="WINHTTP_DISABLE_COOKIES"><code>const val WINHTTP_DISABLE_COOKIES: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_DISABLE_REDIRECTS"><code>const val WINHTTP_DISABLE_REDIRECTS: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_DISABLE_AUTHENTICATION"><code>const val WINHTTP_DISABLE_AUTHENTICATION: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_DISABLE_KEEP_ALIVE"><code>const val WINHTTP_DISABLE_KEEP_ALIVE: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_ENABLE_SSL_REVOCATION"><code>const val WINHTTP_ENABLE_SSL_REVOCATION: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_ENABLE_SSL_REVERT_IMPERSONATION"><code>const val WINHTTP_ENABLE_SSL_REVERT_IMPERSONATION: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_DISABLE_SPN_SERVER_PORT"><code>const val WINHTTP_DISABLE_SPN_SERVER_PORT: UInt = 0x0u</code></div>
+<div class="d" id="WINHTTP_ENABLE_SPN_SERVER_PORT"><code>const val WINHTTP_ENABLE_SPN_SERVER_PORT: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_OPTION_SPN_MASK"><code>const val WINHTTP_OPTION_SPN_MASK: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_HANDLE_TYPE_SESSION"><code>const val WINHTTP_HANDLE_TYPE_SESSION: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_HANDLE_TYPE_CONNECT"><code>const val WINHTTP_HANDLE_TYPE_CONNECT: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_HANDLE_TYPE_REQUEST"><code>const val WINHTTP_HANDLE_TYPE_REQUEST: UInt = 0x3u</code></div>
+<div class="d" id="WINHTTP_HANDLE_TYPE_PROXY_RESOLVER"><code>const val WINHTTP_HANDLE_TYPE_PROXY_RESOLVER: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_HANDLE_TYPE_WEBSOCKET"><code>const val WINHTTP_HANDLE_TYPE_WEBSOCKET: UInt = 0x5u</code></div>
+<div class="d" id="WINHTTP_HANDLE_TYPE_PROTOCOL"><code>const val WINHTTP_HANDLE_TYPE_PROTOCOL: UInt = 0x6u</code></div>
+<div class="d" id="WINHTTP_AUTH_SCHEME_PASSPORT"><code>const val WINHTTP_AUTH_SCHEME_PASSPORT: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_AUTH_SCHEME_DIGEST"><code>const val WINHTTP_AUTH_SCHEME_DIGEST: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_AUTH_TARGET_SERVER"><code>const val WINHTTP_AUTH_TARGET_SERVER: UInt = 0x0u</code></div>
+<div class="d" id="WINHTTP_AUTH_TARGET_PROXY"><code>const val WINHTTP_AUTH_TARGET_PROXY: UInt = 0x1u</code></div>
+<div class="d" id="SECURITY_FLAG_SECURE"><code>const val SECURITY_FLAG_SECURE: UInt = 0x1u</code></div>
+<div class="d" id="SECURITY_FLAG_STRENGTH_WEAK"><code>const val SECURITY_FLAG_STRENGTH_WEAK: UInt = 0x10000000u</code></div>
+<div class="d" id="SECURITY_FLAG_STRENGTH_MEDIUM"><code>const val SECURITY_FLAG_STRENGTH_MEDIUM: UInt = 0x40000000u</code></div>
+<div class="d" id="SECURITY_FLAG_STRENGTH_STRONG"><code>const val SECURITY_FLAG_STRENGTH_STRONG: UInt = 0x20000000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_FLAG_CERT_REV_FAILED"><code>const val WINHTTP_CALLBACK_STATUS_FLAG_CERT_REV_FAILED: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_FLAG_INVALID_CERT"><code>const val WINHTTP_CALLBACK_STATUS_FLAG_INVALID_CERT: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_FLAG_CERT_REVOKED"><code>const val WINHTTP_CALLBACK_STATUS_FLAG_CERT_REVOKED: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_FLAG_INVALID_CA"><code>const val WINHTTP_CALLBACK_STATUS_FLAG_INVALID_CA: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_FLAG_CERT_CN_INVALID"><code>const val WINHTTP_CALLBACK_STATUS_FLAG_CERT_CN_INVALID: UInt = 0x10u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_FLAG_CERT_DATE_INVALID"><code>const val WINHTTP_CALLBACK_STATUS_FLAG_CERT_DATE_INVALID: UInt = 0x20u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_FLAG_CERT_WRONG_USAGE"><code>const val WINHTTP_CALLBACK_STATUS_FLAG_CERT_WRONG_USAGE: UInt = 0x40u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_FLAG_SECURITY_CHANNEL_ERROR"><code>const val WINHTTP_CALLBACK_STATUS_FLAG_SECURITY_CHANNEL_ERROR: UInt = 0x80000000u</code></div>
+<div class="d" id="WINHTTP_FLAG_SECURE_PROTOCOL_SSL2"><code>const val WINHTTP_FLAG_SECURE_PROTOCOL_SSL2: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_FLAG_SECURE_PROTOCOL_SSL3"><code>const val WINHTTP_FLAG_SECURE_PROTOCOL_SSL3: UInt = 0x20u</code></div>
+<div class="d" id="WINHTTP_FLAG_SECURE_PROTOCOL_TLS1"><code>const val WINHTTP_FLAG_SECURE_PROTOCOL_TLS1: UInt = 0x80u</code></div>
+<div class="d" id="WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_1"><code>const val WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_1: UInt = 0x200u</code></div>
+<div class="d" id="WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2"><code>const val WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2: UInt = 0x800u</code></div>
+<div class="d" id="WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3"><code>const val WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3: UInt = 0x2000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_RESOLVING_NAME"><code>const val WINHTTP_CALLBACK_STATUS_RESOLVING_NAME: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_NAME_RESOLVED"><code>const val WINHTTP_CALLBACK_STATUS_NAME_RESOLVED: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_CONNECTING_TO_SERVER"><code>const val WINHTTP_CALLBACK_STATUS_CONNECTING_TO_SERVER: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_CONNECTED_TO_SERVER"><code>const val WINHTTP_CALLBACK_STATUS_CONNECTED_TO_SERVER: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_SENDING_REQUEST"><code>const val WINHTTP_CALLBACK_STATUS_SENDING_REQUEST: UInt = 0x10u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_REQUEST_SENT"><code>const val WINHTTP_CALLBACK_STATUS_REQUEST_SENT: UInt = 0x20u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_RECEIVING_RESPONSE"><code>const val WINHTTP_CALLBACK_STATUS_RECEIVING_RESPONSE: UInt = 0x40u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_RESPONSE_RECEIVED"><code>const val WINHTTP_CALLBACK_STATUS_RESPONSE_RECEIVED: UInt = 0x80u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_CLOSING_CONNECTION"><code>const val WINHTTP_CALLBACK_STATUS_CLOSING_CONNECTION: UInt = 0x100u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_CONNECTION_CLOSED"><code>const val WINHTTP_CALLBACK_STATUS_CONNECTION_CLOSED: UInt = 0x200u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_HANDLE_CREATED"><code>const val WINHTTP_CALLBACK_STATUS_HANDLE_CREATED: UInt = 0x400u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_HANDLE_CLOSING"><code>const val WINHTTP_CALLBACK_STATUS_HANDLE_CLOSING: UInt = 0x800u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_DETECTING_PROXY"><code>const val WINHTTP_CALLBACK_STATUS_DETECTING_PROXY: UInt = 0x1000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_REDIRECT"><code>const val WINHTTP_CALLBACK_STATUS_REDIRECT: UInt = 0x4000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_INTERMEDIATE_RESPONSE"><code>const val WINHTTP_CALLBACK_STATUS_INTERMEDIATE_RESPONSE: UInt = 0x8000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_SECURE_FAILURE"><code>const val WINHTTP_CALLBACK_STATUS_SECURE_FAILURE: UInt = 0x10000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_HEADERS_AVAILABLE"><code>const val WINHTTP_CALLBACK_STATUS_HEADERS_AVAILABLE: UInt = 0x20000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_DATA_AVAILABLE"><code>const val WINHTTP_CALLBACK_STATUS_DATA_AVAILABLE: UInt = 0x40000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_READ_COMPLETE"><code>const val WINHTTP_CALLBACK_STATUS_READ_COMPLETE: UInt = 0x80000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_WRITE_COMPLETE"><code>const val WINHTTP_CALLBACK_STATUS_WRITE_COMPLETE: UInt = 0x100000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_REQUEST_ERROR"><code>const val WINHTTP_CALLBACK_STATUS_REQUEST_ERROR: UInt = 0x200000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_SENDREQUEST_COMPLETE"><code>const val WINHTTP_CALLBACK_STATUS_SENDREQUEST_COMPLETE: UInt = 0x400000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_GETPROXYFORURL_COMPLETE"><code>const val WINHTTP_CALLBACK_STATUS_GETPROXYFORURL_COMPLETE: UInt = 0x1000000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_CLOSE_COMPLETE"><code>const val WINHTTP_CALLBACK_STATUS_CLOSE_COMPLETE: UInt = 0x2000000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_SHUTDOWN_COMPLETE"><code>const val WINHTTP_CALLBACK_STATUS_SHUTDOWN_COMPLETE: UInt = 0x4000000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_GETPROXYSETTINGS_COMPLETE"><code>const val WINHTTP_CALLBACK_STATUS_GETPROXYSETTINGS_COMPLETE: UInt = 0x8000000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_SETTINGS_WRITE_COMPLETE"><code>const val WINHTTP_CALLBACK_STATUS_SETTINGS_WRITE_COMPLETE: UInt = 0x10000000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_STATUS_SETTINGS_READ_COMPLETE"><code>const val WINHTTP_CALLBACK_STATUS_SETTINGS_READ_COMPLETE: UInt = 0x20000000u</code></div>
+<div class="d" id="API_RECEIVE_RESPONSE"><code>const val API_RECEIVE_RESPONSE: UInt = 0x1u</code></div>
+<div class="d" id="API_QUERY_DATA_AVAILABLE"><code>const val API_QUERY_DATA_AVAILABLE: UInt = 0x2u</code></div>
+<div class="d" id="API_READ_DATA"><code>const val API_READ_DATA: UInt = 0x3u</code></div>
+<div class="d" id="API_WRITE_DATA"><code>const val API_WRITE_DATA: UInt = 0x4u</code></div>
+<div class="d" id="API_SEND_REQUEST"><code>const val API_SEND_REQUEST: UInt = 0x5u</code></div>
+<div class="d" id="API_GET_PROXY_FOR_URL"><code>const val API_GET_PROXY_FOR_URL: UInt = 0x6u</code></div>
+<div class="d" id="API_GET_PROXY_SETTINGS"><code>const val API_GET_PROXY_SETTINGS: UInt = 0x7u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_DETECTING_PROXY"><code>const val WINHTTP_CALLBACK_FLAG_DETECTING_PROXY: UInt = 0x1000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_REDIRECT"><code>const val WINHTTP_CALLBACK_FLAG_REDIRECT: UInt = 0x4000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_INTERMEDIATE_RESPONSE"><code>const val WINHTTP_CALLBACK_FLAG_INTERMEDIATE_RESPONSE: UInt = 0x8000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_SECURE_FAILURE"><code>const val WINHTTP_CALLBACK_FLAG_SECURE_FAILURE: UInt = 0x10000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_SENDREQUEST_COMPLETE"><code>const val WINHTTP_CALLBACK_FLAG_SENDREQUEST_COMPLETE: UInt = 0x400000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_HEADERS_AVAILABLE"><code>const val WINHTTP_CALLBACK_FLAG_HEADERS_AVAILABLE: UInt = 0x20000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_DATA_AVAILABLE"><code>const val WINHTTP_CALLBACK_FLAG_DATA_AVAILABLE: UInt = 0x40000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_READ_COMPLETE"><code>const val WINHTTP_CALLBACK_FLAG_READ_COMPLETE: UInt = 0x80000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_WRITE_COMPLETE"><code>const val WINHTTP_CALLBACK_FLAG_WRITE_COMPLETE: UInt = 0x100000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_REQUEST_ERROR"><code>const val WINHTTP_CALLBACK_FLAG_REQUEST_ERROR: UInt = 0x200000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_GETPROXYFORURL_COMPLETE"><code>const val WINHTTP_CALLBACK_FLAG_GETPROXYFORURL_COMPLETE: UInt = 0x1000000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_GETPROXYSETTINGS_COMPLETE"><code>const val WINHTTP_CALLBACK_FLAG_GETPROXYSETTINGS_COMPLETE: UInt = 0x8000000u</code></div>
+<div class="d" id="WINHTTP_CALLBACK_FLAG_ALL_NOTIFICATIONS"><code>const val WINHTTP_CALLBACK_FLAG_ALL_NOTIFICATIONS: UInt = 0xffffffffu</code></div>
+<div class="d" id="WINHTTP_QUERY_MIME_VERSION"><code>const val WINHTTP_QUERY_MIME_VERSION: UInt = 0x0u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_TYPE"><code>const val WINHTTP_QUERY_CONTENT_TYPE: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_TRANSFER_ENCODING"><code>const val WINHTTP_QUERY_CONTENT_TRANSFER_ENCODING: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_ID"><code>const val WINHTTP_QUERY_CONTENT_ID: UInt = 0x3u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_DESCRIPTION"><code>const val WINHTTP_QUERY_CONTENT_DESCRIPTION: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_LENGTH"><code>const val WINHTTP_QUERY_CONTENT_LENGTH: UInt = 0x5u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_LANGUAGE"><code>const val WINHTTP_QUERY_CONTENT_LANGUAGE: UInt = 0x6u</code></div>
+<div class="d" id="WINHTTP_QUERY_ALLOW"><code>const val WINHTTP_QUERY_ALLOW: UInt = 0x7u</code></div>
+<div class="d" id="WINHTTP_QUERY_PUBLIC"><code>const val WINHTTP_QUERY_PUBLIC: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_QUERY_DATE"><code>const val WINHTTP_QUERY_DATE: UInt = 0x9u</code></div>
+<div class="d" id="WINHTTP_QUERY_EXPIRES"><code>const val WINHTTP_QUERY_EXPIRES: UInt = 0xau</code></div>
+<div class="d" id="WINHTTP_QUERY_LAST_MODIFIED"><code>const val WINHTTP_QUERY_LAST_MODIFIED: UInt = 0xbu</code></div>
+<div class="d" id="WINHTTP_QUERY_MESSAGE_ID"><code>const val WINHTTP_QUERY_MESSAGE_ID: UInt = 0xcu</code></div>
+<div class="d" id="WINHTTP_QUERY_URI"><code>const val WINHTTP_QUERY_URI: UInt = 0xdu</code></div>
+<div class="d" id="WINHTTP_QUERY_DERIVED_FROM"><code>const val WINHTTP_QUERY_DERIVED_FROM: UInt = 0xeu</code></div>
+<div class="d" id="WINHTTP_QUERY_COST"><code>const val WINHTTP_QUERY_COST: UInt = 0xfu</code></div>
+<div class="d" id="WINHTTP_QUERY_LINK"><code>const val WINHTTP_QUERY_LINK: UInt = 0x10u</code></div>
+<div class="d" id="WINHTTP_QUERY_PRAGMA"><code>const val WINHTTP_QUERY_PRAGMA: UInt = 0x11u</code></div>
+<div class="d" id="WINHTTP_QUERY_VERSION"><code>const val WINHTTP_QUERY_VERSION: UInt = 0x12u</code></div>
+<div class="d" id="WINHTTP_QUERY_STATUS_CODE"><code>const val WINHTTP_QUERY_STATUS_CODE: UInt = 0x13u</code></div>
+<div class="d" id="WINHTTP_QUERY_STATUS_TEXT"><code>const val WINHTTP_QUERY_STATUS_TEXT: UInt = 0x14u</code></div>
+<div class="d" id="WINHTTP_QUERY_RAW_HEADERS"><code>const val WINHTTP_QUERY_RAW_HEADERS: UInt = 0x15u</code></div>
+<div class="d" id="WINHTTP_QUERY_RAW_HEADERS_CRLF"><code>const val WINHTTP_QUERY_RAW_HEADERS_CRLF: UInt = 0x16u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONNECTION"><code>const val WINHTTP_QUERY_CONNECTION: UInt = 0x17u</code></div>
+<div class="d" id="WINHTTP_QUERY_ACCEPT"><code>const val WINHTTP_QUERY_ACCEPT: UInt = 0x18u</code></div>
+<div class="d" id="WINHTTP_QUERY_ACCEPT_CHARSET"><code>const val WINHTTP_QUERY_ACCEPT_CHARSET: UInt = 0x19u</code></div>
+<div class="d" id="WINHTTP_QUERY_ACCEPT_ENCODING"><code>const val WINHTTP_QUERY_ACCEPT_ENCODING: UInt = 0x1au</code></div>
+<div class="d" id="WINHTTP_QUERY_ACCEPT_LANGUAGE"><code>const val WINHTTP_QUERY_ACCEPT_LANGUAGE: UInt = 0x1bu</code></div>
+<div class="d" id="WINHTTP_QUERY_AUTHORIZATION"><code>const val WINHTTP_QUERY_AUTHORIZATION: UInt = 0x1cu</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_ENCODING"><code>const val WINHTTP_QUERY_CONTENT_ENCODING: UInt = 0x1du</code></div>
+<div class="d" id="WINHTTP_QUERY_FORWARDED"><code>const val WINHTTP_QUERY_FORWARDED: UInt = 0x1eu</code></div>
+<div class="d" id="WINHTTP_QUERY_FROM"><code>const val WINHTTP_QUERY_FROM: UInt = 0x1fu</code></div>
+<div class="d" id="WINHTTP_QUERY_IF_MODIFIED_SINCE"><code>const val WINHTTP_QUERY_IF_MODIFIED_SINCE: UInt = 0x20u</code></div>
+<div class="d" id="WINHTTP_QUERY_LOCATION"><code>const val WINHTTP_QUERY_LOCATION: UInt = 0x21u</code></div>
+<div class="d" id="WINHTTP_QUERY_ORIG_URI"><code>const val WINHTTP_QUERY_ORIG_URI: UInt = 0x22u</code></div>
+<div class="d" id="WINHTTP_QUERY_REFERER"><code>const val WINHTTP_QUERY_REFERER: UInt = 0x23u</code></div>
+<div class="d" id="WINHTTP_QUERY_RETRY_AFTER"><code>const val WINHTTP_QUERY_RETRY_AFTER: UInt = 0x24u</code></div>
+<div class="d" id="WINHTTP_QUERY_SERVER"><code>const val WINHTTP_QUERY_SERVER: UInt = 0x25u</code></div>
+<div class="d" id="WINHTTP_QUERY_TITLE"><code>const val WINHTTP_QUERY_TITLE: UInt = 0x26u</code></div>
+<div class="d" id="WINHTTP_QUERY_USER_AGENT"><code>const val WINHTTP_QUERY_USER_AGENT: UInt = 0x27u</code></div>
+<div class="d" id="WINHTTP_QUERY_WWW_AUTHENTICATE"><code>const val WINHTTP_QUERY_WWW_AUTHENTICATE: UInt = 0x28u</code></div>
+<div class="d" id="WINHTTP_QUERY_PROXY_AUTHENTICATE"><code>const val WINHTTP_QUERY_PROXY_AUTHENTICATE: UInt = 0x29u</code></div>
+<div class="d" id="WINHTTP_QUERY_ACCEPT_RANGES"><code>const val WINHTTP_QUERY_ACCEPT_RANGES: UInt = 0x2au</code></div>
+<div class="d" id="WINHTTP_QUERY_SET_COOKIE"><code>const val WINHTTP_QUERY_SET_COOKIE: UInt = 0x2bu</code></div>
+<div class="d" id="WINHTTP_QUERY_COOKIE"><code>const val WINHTTP_QUERY_COOKIE: UInt = 0x2cu</code></div>
+<div class="d" id="WINHTTP_QUERY_REQUEST_METHOD"><code>const val WINHTTP_QUERY_REQUEST_METHOD: UInt = 0x2du</code></div>
+<div class="d" id="WINHTTP_QUERY_REFRESH"><code>const val WINHTTP_QUERY_REFRESH: UInt = 0x2eu</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_DISPOSITION"><code>const val WINHTTP_QUERY_CONTENT_DISPOSITION: UInt = 0x2fu</code></div>
+<div class="d" id="WINHTTP_QUERY_AGE"><code>const val WINHTTP_QUERY_AGE: UInt = 0x30u</code></div>
+<div class="d" id="WINHTTP_QUERY_CACHE_CONTROL"><code>const val WINHTTP_QUERY_CACHE_CONTROL: UInt = 0x31u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_BASE"><code>const val WINHTTP_QUERY_CONTENT_BASE: UInt = 0x32u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_LOCATION"><code>const val WINHTTP_QUERY_CONTENT_LOCATION: UInt = 0x33u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_MD5"><code>const val WINHTTP_QUERY_CONTENT_MD5: UInt = 0x34u</code></div>
+<div class="d" id="WINHTTP_QUERY_CONTENT_RANGE"><code>const val WINHTTP_QUERY_CONTENT_RANGE: UInt = 0x35u</code></div>
+<div class="d" id="WINHTTP_QUERY_ETAG"><code>const val WINHTTP_QUERY_ETAG: UInt = 0x36u</code></div>
+<div class="d" id="WINHTTP_QUERY_HOST"><code>const val WINHTTP_QUERY_HOST: UInt = 0x37u</code></div>
+<div class="d" id="WINHTTP_QUERY_IF_MATCH"><code>const val WINHTTP_QUERY_IF_MATCH: UInt = 0x38u</code></div>
+<div class="d" id="WINHTTP_QUERY_IF_NONE_MATCH"><code>const val WINHTTP_QUERY_IF_NONE_MATCH: UInt = 0x39u</code></div>
+<div class="d" id="WINHTTP_QUERY_IF_RANGE"><code>const val WINHTTP_QUERY_IF_RANGE: UInt = 0x3au</code></div>
+<div class="d" id="WINHTTP_QUERY_IF_UNMODIFIED_SINCE"><code>const val WINHTTP_QUERY_IF_UNMODIFIED_SINCE: UInt = 0x3bu</code></div>
+<div class="d" id="WINHTTP_QUERY_MAX_FORWARDS"><code>const val WINHTTP_QUERY_MAX_FORWARDS: UInt = 0x3cu</code></div>
+<div class="d" id="WINHTTP_QUERY_PROXY_AUTHORIZATION"><code>const val WINHTTP_QUERY_PROXY_AUTHORIZATION: UInt = 0x3du</code></div>
+<div class="d" id="WINHTTP_QUERY_RANGE"><code>const val WINHTTP_QUERY_RANGE: UInt = 0x3eu</code></div>
+<div class="d" id="WINHTTP_QUERY_TRANSFER_ENCODING"><code>const val WINHTTP_QUERY_TRANSFER_ENCODING: UInt = 0x3fu</code></div>
+<div class="d" id="WINHTTP_QUERY_UPGRADE"><code>const val WINHTTP_QUERY_UPGRADE: UInt = 0x40u</code></div>
+<div class="d" id="WINHTTP_QUERY_VARY"><code>const val WINHTTP_QUERY_VARY: UInt = 0x41u</code></div>
+<div class="d" id="WINHTTP_QUERY_VIA"><code>const val WINHTTP_QUERY_VIA: UInt = 0x42u</code></div>
+<div class="d" id="WINHTTP_QUERY_WARNING"><code>const val WINHTTP_QUERY_WARNING: UInt = 0x43u</code></div>
+<div class="d" id="WINHTTP_QUERY_EXPECT"><code>const val WINHTTP_QUERY_EXPECT: UInt = 0x44u</code></div>
+<div class="d" id="WINHTTP_QUERY_PROXY_CONNECTION"><code>const val WINHTTP_QUERY_PROXY_CONNECTION: UInt = 0x45u</code></div>
+<div class="d" id="WINHTTP_QUERY_UNLESS_MODIFIED_SINCE"><code>const val WINHTTP_QUERY_UNLESS_MODIFIED_SINCE: UInt = 0x46u</code></div>
+<div class="d" id="WINHTTP_QUERY_PROXY_SUPPORT"><code>const val WINHTTP_QUERY_PROXY_SUPPORT: UInt = 0x4bu</code></div>
+<div class="d" id="WINHTTP_QUERY_AUTHENTICATION_INFO"><code>const val WINHTTP_QUERY_AUTHENTICATION_INFO: UInt = 0x4cu</code></div>
+<div class="d" id="WINHTTP_QUERY_PASSPORT_URLS"><code>const val WINHTTP_QUERY_PASSPORT_URLS: UInt = 0x4du</code></div>
+<div class="d" id="WINHTTP_QUERY_PASSPORT_CONFIG"><code>const val WINHTTP_QUERY_PASSPORT_CONFIG: UInt = 0x4eu</code></div>
+<div class="d" id="WINHTTP_QUERY_MAX"><code>const val WINHTTP_QUERY_MAX: UInt = 0x4eu</code></div>
+<div class="d" id="WINHTTP_QUERY_EX_ALL_HEADERS"><code>const val WINHTTP_QUERY_EX_ALL_HEADERS: UInt = 0x15u</code></div>
+<div class="d" id="WINHTTP_QUERY_CUSTOM"><code>const val WINHTTP_QUERY_CUSTOM: UInt = 0xffffu</code></div>
+<div class="d" id="WINHTTP_QUERY_FLAG_REQUEST_HEADERS"><code>const val WINHTTP_QUERY_FLAG_REQUEST_HEADERS: UInt = 0x80000000u</code></div>
+<div class="d" id="WINHTTP_QUERY_FLAG_SYSTEMTIME"><code>const val WINHTTP_QUERY_FLAG_SYSTEMTIME: UInt = 0x40000000u</code></div>
+<div class="d" id="WINHTTP_QUERY_FLAG_NUMBER"><code>const val WINHTTP_QUERY_FLAG_NUMBER: UInt = 0x20000000u</code></div>
+<div class="d" id="WINHTTP_QUERY_FLAG_NUMBER64"><code>const val WINHTTP_QUERY_FLAG_NUMBER64: UInt = 0x8000000u</code></div>
+<div class="d" id="WINHTTP_QUERY_FLAG_TRAILERS"><code>const val WINHTTP_QUERY_FLAG_TRAILERS: UInt = 0x2000000u</code></div>
+<div class="d" id="WINHTTP_QUERY_FLAG_WIRE_ENCODING"><code>const val WINHTTP_QUERY_FLAG_WIRE_ENCODING: UInt = 0x1000000u</code></div>
+<div class="d" id="HTTP_STATUS_CONTINUE"><code>const val HTTP_STATUS_CONTINUE: UInt = 0x64u</code></div>
+<div class="d" id="HTTP_STATUS_SWITCH_PROTOCOLS"><code>const val HTTP_STATUS_SWITCH_PROTOCOLS: UInt = 0x65u</code></div>
+<div class="d" id="HTTP_STATUS_OK"><code>const val HTTP_STATUS_OK: UInt = 0xc8u</code></div>
+<div class="d" id="HTTP_STATUS_CREATED"><code>const val HTTP_STATUS_CREATED: UInt = 0xc9u</code></div>
+<div class="d" id="HTTP_STATUS_ACCEPTED"><code>const val HTTP_STATUS_ACCEPTED: UInt = 0xcau</code></div>
+<div class="d" id="HTTP_STATUS_PARTIAL"><code>const val HTTP_STATUS_PARTIAL: UInt = 0xcbu</code></div>
+<div class="d" id="HTTP_STATUS_NO_CONTENT"><code>const val HTTP_STATUS_NO_CONTENT: UInt = 0xccu</code></div>
+<div class="d" id="HTTP_STATUS_RESET_CONTENT"><code>const val HTTP_STATUS_RESET_CONTENT: UInt = 0xcdu</code></div>
+<div class="d" id="HTTP_STATUS_PARTIAL_CONTENT"><code>const val HTTP_STATUS_PARTIAL_CONTENT: UInt = 0xceu</code></div>
+<div class="d" id="HTTP_STATUS_WEBDAV_MULTI_STATUS"><code>const val HTTP_STATUS_WEBDAV_MULTI_STATUS: UInt = 0xcfu</code></div>
+<div class="d" id="HTTP_STATUS_AMBIGUOUS"><code>const val HTTP_STATUS_AMBIGUOUS: UInt = 0x12cu</code></div>
+<div class="d" id="HTTP_STATUS_MOVED"><code>const val HTTP_STATUS_MOVED: UInt = 0x12du</code></div>
+<div class="d" id="HTTP_STATUS_REDIRECT"><code>const val HTTP_STATUS_REDIRECT: UInt = 0x12eu</code></div>
+<div class="d" id="HTTP_STATUS_REDIRECT_METHOD"><code>const val HTTP_STATUS_REDIRECT_METHOD: UInt = 0x12fu</code></div>
+<div class="d" id="HTTP_STATUS_NOT_MODIFIED"><code>const val HTTP_STATUS_NOT_MODIFIED: UInt = 0x130u</code></div>
+<div class="d" id="HTTP_STATUS_USE_PROXY"><code>const val HTTP_STATUS_USE_PROXY: UInt = 0x131u</code></div>
+<div class="d" id="HTTP_STATUS_REDIRECT_KEEP_VERB"><code>const val HTTP_STATUS_REDIRECT_KEEP_VERB: UInt = 0x133u</code></div>
+<div class="d" id="HTTP_STATUS_PERMANENT_REDIRECT"><code>const val HTTP_STATUS_PERMANENT_REDIRECT: UInt = 0x134u</code></div>
+<div class="d" id="HTTP_STATUS_BAD_REQUEST"><code>const val HTTP_STATUS_BAD_REQUEST: UInt = 0x190u</code></div>
+<div class="d" id="HTTP_STATUS_DENIED"><code>const val HTTP_STATUS_DENIED: UInt = 0x191u</code></div>
+<div class="d" id="HTTP_STATUS_PAYMENT_REQ"><code>const val HTTP_STATUS_PAYMENT_REQ: UInt = 0x192u</code></div>
+<div class="d" id="HTTP_STATUS_FORBIDDEN"><code>const val HTTP_STATUS_FORBIDDEN: UInt = 0x193u</code></div>
+<div class="d" id="HTTP_STATUS_NOT_FOUND"><code>const val HTTP_STATUS_NOT_FOUND: UInt = 0x194u</code></div>
+<div class="d" id="HTTP_STATUS_BAD_METHOD"><code>const val HTTP_STATUS_BAD_METHOD: UInt = 0x195u</code></div>
+<div class="d" id="HTTP_STATUS_NONE_ACCEPTABLE"><code>const val HTTP_STATUS_NONE_ACCEPTABLE: UInt = 0x196u</code></div>
+<div class="d" id="HTTP_STATUS_PROXY_AUTH_REQ"><code>const val HTTP_STATUS_PROXY_AUTH_REQ: UInt = 0x197u</code></div>
+<div class="d" id="HTTP_STATUS_REQUEST_TIMEOUT"><code>const val HTTP_STATUS_REQUEST_TIMEOUT: UInt = 0x198u</code></div>
+<div class="d" id="HTTP_STATUS_CONFLICT"><code>const val HTTP_STATUS_CONFLICT: UInt = 0x199u</code></div>
+<div class="d" id="HTTP_STATUS_GONE"><code>const val HTTP_STATUS_GONE: UInt = 0x19au</code></div>
+<div class="d" id="HTTP_STATUS_LENGTH_REQUIRED"><code>const val HTTP_STATUS_LENGTH_REQUIRED: UInt = 0x19bu</code></div>
+<div class="d" id="HTTP_STATUS_PRECOND_FAILED"><code>const val HTTP_STATUS_PRECOND_FAILED: UInt = 0x19cu</code></div>
+<div class="d" id="HTTP_STATUS_REQUEST_TOO_LARGE"><code>const val HTTP_STATUS_REQUEST_TOO_LARGE: UInt = 0x19du</code></div>
+<div class="d" id="HTTP_STATUS_URI_TOO_LONG"><code>const val HTTP_STATUS_URI_TOO_LONG: UInt = 0x19eu</code></div>
+<div class="d" id="HTTP_STATUS_UNSUPPORTED_MEDIA"><code>const val HTTP_STATUS_UNSUPPORTED_MEDIA: UInt = 0x19fu</code></div>
+<div class="d" id="HTTP_STATUS_RETRY_WITH"><code>const val HTTP_STATUS_RETRY_WITH: UInt = 0x1c1u</code></div>
+<div class="d" id="HTTP_STATUS_SERVER_ERROR"><code>const val HTTP_STATUS_SERVER_ERROR: UInt = 0x1f4u</code></div>
+<div class="d" id="HTTP_STATUS_NOT_SUPPORTED"><code>const val HTTP_STATUS_NOT_SUPPORTED: UInt = 0x1f5u</code></div>
+<div class="d" id="HTTP_STATUS_BAD_GATEWAY"><code>const val HTTP_STATUS_BAD_GATEWAY: UInt = 0x1f6u</code></div>
+<div class="d" id="HTTP_STATUS_SERVICE_UNAVAIL"><code>const val HTTP_STATUS_SERVICE_UNAVAIL: UInt = 0x1f7u</code></div>
+<div class="d" id="HTTP_STATUS_GATEWAY_TIMEOUT"><code>const val HTTP_STATUS_GATEWAY_TIMEOUT: UInt = 0x1f8u</code></div>
+<div class="d" id="HTTP_STATUS_VERSION_NOT_SUP"><code>const val HTTP_STATUS_VERSION_NOT_SUP: UInt = 0x1f9u</code></div>
+<div class="d" id="HTTP_STATUS_FIRST"><code>const val HTTP_STATUS_FIRST: UInt = 0x64u</code></div>
+<div class="d" id="HTTP_STATUS_LAST"><code>const val HTTP_STATUS_LAST: UInt = 0x1f9u</code></div>
+<div class="d" id="ICU_NO_ENCODE"><code>const val ICU_NO_ENCODE: UInt = 0x20000000u</code></div>
+<div class="d" id="ICU_NO_META"><code>const val ICU_NO_META: UInt = 0x8000000u</code></div>
+<div class="d" id="ICU_ENCODE_SPACES_ONLY"><code>const val ICU_ENCODE_SPACES_ONLY: UInt = 0x4000000u</code></div>
+<div class="d" id="ICU_BROWSER_MODE"><code>const val ICU_BROWSER_MODE: UInt = 0x2000000u</code></div>
+<div class="d" id="ICU_ENCODE_PERCENT"><code>const val ICU_ENCODE_PERCENT: UInt = 0x1000u</code></div>
+<div class="d" id="ICU_INCLUDE_DEFAULT_PORT"><code>const val ICU_INCLUDE_DEFAULT_PORT: UInt = 0x8000u</code></div>
+<div class="d" id="ICU_ESCAPE_AUTHORITY"><code>const val ICU_ESCAPE_AUTHORITY: UInt = 0x2000u</code></div>
+<div class="d" id="WINHTTP_ADDREQ_INDEX_MASK"><code>const val WINHTTP_ADDREQ_INDEX_MASK: UInt = 0xffffu</code></div>
+<div class="d" id="WINHTTP_ADDREQ_FLAGS_MASK"><code>const val WINHTTP_ADDREQ_FLAGS_MASK: UInt = 0xffff0000u</code></div>
+<div class="d" id="WINHTTP_ADDREQ_FLAG_ADD_IF_NEW"><code>const val WINHTTP_ADDREQ_FLAG_ADD_IF_NEW: UInt = 0x10000000u</code></div>
+<div class="d" id="WINHTTP_ADDREQ_FLAG_ADD"><code>const val WINHTTP_ADDREQ_FLAG_ADD: UInt = 0x20000000u</code></div>
+<div class="d" id="WINHTTP_ADDREQ_FLAG_COALESCE_WITH_COMMA"><code>const val WINHTTP_ADDREQ_FLAG_COALESCE_WITH_COMMA: UInt = 0x40000000u</code></div>
+<div class="d" id="WINHTTP_ADDREQ_FLAG_COALESCE_WITH_SEMICOLON"><code>const val WINHTTP_ADDREQ_FLAG_COALESCE_WITH_SEMICOLON: UInt = 0x1000000u</code></div>
+<div class="d" id="WINHTTP_ADDREQ_FLAG_COALESCE"><code>const val WINHTTP_ADDREQ_FLAG_COALESCE: UInt = 0x40000000u</code></div>
+<div class="d" id="WINHTTP_ADDREQ_FLAG_REPLACE"><code>const val WINHTTP_ADDREQ_FLAG_REPLACE: UInt = 0x80000000u</code></div>
+<div class="d" id="WINHTTP_EXTENDED_HEADER_FLAG_UNICODE"><code>const val WINHTTP_EXTENDED_HEADER_FLAG_UNICODE: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_IGNORE_REQUEST_TOTAL_LENGTH"><code>const val WINHTTP_IGNORE_REQUEST_TOTAL_LENGTH: UInt = 0x0u</code></div>
+<div class="d" id="WINHTTP_ERROR_BASE"><code>const val WINHTTP_ERROR_BASE: UInt = 0x2ee0u</code></div>
+<div class="d" id="ERROR_WINHTTP_OUT_OF_HANDLES"><code>const val ERROR_WINHTTP_OUT_OF_HANDLES: UInt = 0x2ee1u</code></div>
+<div class="d" id="ERROR_WINHTTP_TIMEOUT"><code>const val ERROR_WINHTTP_TIMEOUT: UInt = 0x2ee2u</code></div>
+<div class="d" id="ERROR_WINHTTP_INTERNAL_ERROR"><code>const val ERROR_WINHTTP_INTERNAL_ERROR: UInt = 0x2ee4u</code></div>
+<div class="d" id="ERROR_WINHTTP_INVALID_URL"><code>const val ERROR_WINHTTP_INVALID_URL: UInt = 0x2ee5u</code></div>
+<div class="d" id="ERROR_WINHTTP_UNRECOGNIZED_SCHEME"><code>const val ERROR_WINHTTP_UNRECOGNIZED_SCHEME: UInt = 0x2ee6u</code></div>
+<div class="d" id="ERROR_WINHTTP_NAME_NOT_RESOLVED"><code>const val ERROR_WINHTTP_NAME_NOT_RESOLVED: UInt = 0x2ee7u</code></div>
+<div class="d" id="ERROR_WINHTTP_INVALID_OPTION"><code>const val ERROR_WINHTTP_INVALID_OPTION: UInt = 0x2ee9u</code></div>
+<div class="d" id="ERROR_WINHTTP_OPTION_NOT_SETTABLE"><code>const val ERROR_WINHTTP_OPTION_NOT_SETTABLE: UInt = 0x2eebu</code></div>
+<div class="d" id="ERROR_WINHTTP_SHUTDOWN"><code>const val ERROR_WINHTTP_SHUTDOWN: UInt = 0x2eecu</code></div>
+<div class="d" id="ERROR_WINHTTP_LOGIN_FAILURE"><code>const val ERROR_WINHTTP_LOGIN_FAILURE: UInt = 0x2eefu</code></div>
+<div class="d" id="ERROR_WINHTTP_OPERATION_CANCELLED"><code>const val ERROR_WINHTTP_OPERATION_CANCELLED: UInt = 0x2ef1u</code></div>
+<div class="d" id="ERROR_WINHTTP_INCORRECT_HANDLE_TYPE"><code>const val ERROR_WINHTTP_INCORRECT_HANDLE_TYPE: UInt = 0x2ef2u</code></div>
+<div class="d" id="ERROR_WINHTTP_INCORRECT_HANDLE_STATE"><code>const val ERROR_WINHTTP_INCORRECT_HANDLE_STATE: UInt = 0x2ef3u</code></div>
+<div class="d" id="ERROR_WINHTTP_CANNOT_CONNECT"><code>const val ERROR_WINHTTP_CANNOT_CONNECT: UInt = 0x2efdu</code></div>
+<div class="d" id="ERROR_WINHTTP_CONNECTION_ERROR"><code>const val ERROR_WINHTTP_CONNECTION_ERROR: UInt = 0x2efeu</code></div>
+<div class="d" id="ERROR_WINHTTP_RESEND_REQUEST"><code>const val ERROR_WINHTTP_RESEND_REQUEST: UInt = 0x2f00u</code></div>
+<div class="d" id="ERROR_WINHTTP_CLIENT_AUTH_CERT_NEEDED"><code>const val ERROR_WINHTTP_CLIENT_AUTH_CERT_NEEDED: UInt = 0x2f0cu</code></div>
+<div class="d" id="ERROR_WINHTTP_CANNOT_CALL_BEFORE_OPEN"><code>const val ERROR_WINHTTP_CANNOT_CALL_BEFORE_OPEN: UInt = 0x2f44u</code></div>
+<div class="d" id="ERROR_WINHTTP_CANNOT_CALL_BEFORE_SEND"><code>const val ERROR_WINHTTP_CANNOT_CALL_BEFORE_SEND: UInt = 0x2f45u</code></div>
+<div class="d" id="ERROR_WINHTTP_CANNOT_CALL_AFTER_SEND"><code>const val ERROR_WINHTTP_CANNOT_CALL_AFTER_SEND: UInt = 0x2f46u</code></div>
+<div class="d" id="ERROR_WINHTTP_CANNOT_CALL_AFTER_OPEN"><code>const val ERROR_WINHTTP_CANNOT_CALL_AFTER_OPEN: UInt = 0x2f47u</code></div>
+<div class="d" id="ERROR_WINHTTP_HEADER_NOT_FOUND"><code>const val ERROR_WINHTTP_HEADER_NOT_FOUND: UInt = 0x2f76u</code></div>
+<div class="d" id="ERROR_WINHTTP_INVALID_SERVER_RESPONSE"><code>const val ERROR_WINHTTP_INVALID_SERVER_RESPONSE: UInt = 0x2f78u</code></div>
+<div class="d" id="ERROR_WINHTTP_INVALID_HEADER"><code>const val ERROR_WINHTTP_INVALID_HEADER: UInt = 0x2f79u</code></div>
+<div class="d" id="ERROR_WINHTTP_INVALID_QUERY_REQUEST"><code>const val ERROR_WINHTTP_INVALID_QUERY_REQUEST: UInt = 0x2f7au</code></div>
+<div class="d" id="ERROR_WINHTTP_HEADER_ALREADY_EXISTS"><code>const val ERROR_WINHTTP_HEADER_ALREADY_EXISTS: UInt = 0x2f7bu</code></div>
+<div class="d" id="ERROR_WINHTTP_REDIRECT_FAILED"><code>const val ERROR_WINHTTP_REDIRECT_FAILED: UInt = 0x2f7cu</code></div>
+<div class="d" id="ERROR_WINHTTP_AUTO_PROXY_SERVICE_ERROR"><code>const val ERROR_WINHTTP_AUTO_PROXY_SERVICE_ERROR: UInt = 0x2f92u</code></div>
+<div class="d" id="ERROR_WINHTTP_BAD_AUTO_PROXY_SCRIPT"><code>const val ERROR_WINHTTP_BAD_AUTO_PROXY_SCRIPT: UInt = 0x2f86u</code></div>
+<div class="d" id="ERROR_WINHTTP_UNABLE_TO_DOWNLOAD_SCRIPT"><code>const val ERROR_WINHTTP_UNABLE_TO_DOWNLOAD_SCRIPT: UInt = 0x2f87u</code></div>
+<div class="d" id="ERROR_WINHTTP_UNHANDLED_SCRIPT_TYPE"><code>const val ERROR_WINHTTP_UNHANDLED_SCRIPT_TYPE: UInt = 0x2f90u</code></div>
+<div class="d" id="ERROR_WINHTTP_SCRIPT_EXECUTION_ERROR"><code>const val ERROR_WINHTTP_SCRIPT_EXECUTION_ERROR: UInt = 0x2f91u</code></div>
+<div class="d" id="ERROR_WINHTTP_NOT_INITIALIZED"><code>const val ERROR_WINHTTP_NOT_INITIALIZED: UInt = 0x2f8cu</code></div>
+<div class="d" id="ERROR_WINHTTP_SECURE_FAILURE"><code>const val ERROR_WINHTTP_SECURE_FAILURE: UInt = 0x2f8fu</code></div>
+<div class="d" id="ERROR_WINHTTP_SECURE_CERT_DATE_INVALID"><code>const val ERROR_WINHTTP_SECURE_CERT_DATE_INVALID: UInt = 0x2f05u</code></div>
+<div class="d" id="ERROR_WINHTTP_SECURE_CERT_CN_INVALID"><code>const val ERROR_WINHTTP_SECURE_CERT_CN_INVALID: UInt = 0x2f06u</code></div>
+<div class="d" id="ERROR_WINHTTP_SECURE_INVALID_CA"><code>const val ERROR_WINHTTP_SECURE_INVALID_CA: UInt = 0x2f0du</code></div>
+<div class="d" id="ERROR_WINHTTP_SECURE_CERT_REV_FAILED"><code>const val ERROR_WINHTTP_SECURE_CERT_REV_FAILED: UInt = 0x2f19u</code></div>
+<div class="d" id="ERROR_WINHTTP_SECURE_CHANNEL_ERROR"><code>const val ERROR_WINHTTP_SECURE_CHANNEL_ERROR: UInt = 0x2f7du</code></div>
+<div class="d" id="ERROR_WINHTTP_SECURE_INVALID_CERT"><code>const val ERROR_WINHTTP_SECURE_INVALID_CERT: UInt = 0x2f89u</code></div>
+<div class="d" id="ERROR_WINHTTP_SECURE_CERT_REVOKED"><code>const val ERROR_WINHTTP_SECURE_CERT_REVOKED: UInt = 0x2f8au</code></div>
+<div class="d" id="ERROR_WINHTTP_SECURE_CERT_WRONG_USAGE"><code>const val ERROR_WINHTTP_SECURE_CERT_WRONG_USAGE: UInt = 0x2f93u</code></div>
+<div class="d" id="ERROR_WINHTTP_AUTODETECTION_FAILED"><code>const val ERROR_WINHTTP_AUTODETECTION_FAILED: UInt = 0x2f94u</code></div>
+<div class="d" id="ERROR_WINHTTP_HEADER_COUNT_EXCEEDED"><code>const val ERROR_WINHTTP_HEADER_COUNT_EXCEEDED: UInt = 0x2f95u</code></div>
+<div class="d" id="ERROR_WINHTTP_HEADER_SIZE_OVERFLOW"><code>const val ERROR_WINHTTP_HEADER_SIZE_OVERFLOW: UInt = 0x2f96u</code></div>
+<div class="d" id="ERROR_WINHTTP_CHUNKED_ENCODING_HEADER_SIZE_OVERFLOW"><code>const val ERROR_WINHTTP_CHUNKED_ENCODING_HEADER_SIZE_OVERFLOW: UInt = 0x2f97u</code></div>
+<div class="d" id="ERROR_WINHTTP_RESPONSE_DRAIN_OVERFLOW"><code>const val ERROR_WINHTTP_RESPONSE_DRAIN_OVERFLOW: UInt = 0x2f98u</code></div>
+<div class="d" id="ERROR_WINHTTP_CLIENT_CERT_NO_PRIVATE_KEY"><code>const val ERROR_WINHTTP_CLIENT_CERT_NO_PRIVATE_KEY: UInt = 0x2f99u</code></div>
+<div class="d" id="ERROR_WINHTTP_CLIENT_CERT_NO_ACCESS_PRIVATE_KEY"><code>const val ERROR_WINHTTP_CLIENT_CERT_NO_ACCESS_PRIVATE_KEY: UInt = 0x2f9au</code></div>
+<div class="d" id="ERROR_WINHTTP_CLIENT_AUTH_CERT_NEEDED_PROXY"><code>const val ERROR_WINHTTP_CLIENT_AUTH_CERT_NEEDED_PROXY: UInt = 0x2f9bu</code></div>
+<div class="d" id="ERROR_WINHTTP_SECURE_FAILURE_PROXY"><code>const val ERROR_WINHTTP_SECURE_FAILURE_PROXY: UInt = 0x2f9cu</code></div>
+<div class="d" id="ERROR_WINHTTP_RESERVED_189"><code>const val ERROR_WINHTTP_RESERVED_189: UInt = 0x2f9du</code></div>
+<div class="d" id="ERROR_WINHTTP_HTTP_PROTOCOL_MISMATCH"><code>const val ERROR_WINHTTP_HTTP_PROTOCOL_MISMATCH: UInt = 0x2f9eu</code></div>
+<div class="d" id="ERROR_WINHTTP_GLOBAL_CALLBACK_FAILED"><code>const val ERROR_WINHTTP_GLOBAL_CALLBACK_FAILED: UInt = 0x2f9fu</code></div>
+<div class="d" id="ERROR_WINHTTP_FEATURE_DISABLED"><code>const val ERROR_WINHTTP_FEATURE_DISABLED: UInt = 0x2fa0u</code></div>
+<div class="d" id="ERROR_WINHTTP_FAST_FORWARDING_NOT_SUPPORTED"><code>const val ERROR_WINHTTP_FAST_FORWARDING_NOT_SUPPORTED: UInt = 0x2fa1u</code></div>
+<div class="d" id="WINHTTP_ERROR_LAST"><code>const val WINHTTP_ERROR_LAST: UInt = 0x2fa1u</code></div>
+<div class="d" id="WINHTTP_RESET_STATE"><code>const val WINHTTP_RESET_STATE: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_RESET_SWPAD_CURRENT_NETWORK"><code>const val WINHTTP_RESET_SWPAD_CURRENT_NETWORK: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_RESET_SWPAD_ALL"><code>const val WINHTTP_RESET_SWPAD_ALL: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_RESET_SCRIPT_CACHE"><code>const val WINHTTP_RESET_SCRIPT_CACHE: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_RESET_ALL"><code>const val WINHTTP_RESET_ALL: UInt = 0xffffu</code></div>
+<div class="d" id="WINHTTP_RESET_NOTIFY_NETWORK_CHANGED"><code>const val WINHTTP_RESET_NOTIFY_NETWORK_CHANGED: UInt = 0x10000u</code></div>
+<div class="d" id="WINHTTP_RESET_OUT_OF_PROC"><code>const val WINHTTP_RESET_OUT_OF_PROC: UInt = 0x20000u</code></div>
+<div class="d" id="WINHTTP_RESET_DISCARD_RESOLVERS"><code>const val WINHTTP_RESET_DISCARD_RESOLVERS: UInt = 0x40000u</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH"><code>const val WINHTTP_WEB_SOCKET_MAX_CLOSE_REASON_LENGTH: UInt = 0x7bu</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_MIN_KEEPALIVE_VALUE"><code>const val WINHTTP_WEB_SOCKET_MIN_KEEPALIVE_VALUE: UInt = 0x3a98u</code></div>
+<div class="d" id="WINHTTP_PROXY_NOTIFY_CHANGE"><code>const val WINHTTP_PROXY_NOTIFY_CHANGE: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_FEATURE_DISABLE_STREAM_QUEUE"><code>const val WINHTTP_FEATURE_DISABLE_STREAM_QUEUE: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_FEATURE_IPV6_FAST_FALLBACK"><code>const val WINHTTP_FEATURE_IPV6_FAST_FALLBACK: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_FEATURE_CONNECTION_STATS_V0"><code>const val WINHTTP_FEATURE_CONNECTION_STATS_V0: UInt = 0x3u</code></div>
+<div class="d" id="WINHTTP_FEATURE_REQUEST_TIMES"><code>const val WINHTTP_FEATURE_REQUEST_TIMES: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_FEATURE_EXPIRE_CONNECTION"><code>const val WINHTTP_FEATURE_EXPIRE_CONNECTION: UInt = 0x5u</code></div>
+<div class="d" id="WINHTTP_FEATURE_DISABLE_SECURE_PROTOCOL_FALLBACK"><code>const val WINHTTP_FEATURE_DISABLE_SECURE_PROTOCOL_FALLBACK: UInt = 0x6u</code></div>
+<div class="d" id="WINHTTP_FEATURE_HTTP_PROTOCOL_REQUIRED"><code>const val WINHTTP_FEATURE_HTTP_PROTOCOL_REQUIRED: UInt = 0x7u</code></div>
+<div class="d" id="WINHTTP_FEATURE_REQUEST_STATS"><code>const val WINHTTP_FEATURE_REQUEST_STATS: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_FEATURE_SERVER_CERT_CHAIN_CONTEXT"><code>const val WINHTTP_FEATURE_SERVER_CERT_CHAIN_CONTEXT: UInt = 0x9u</code></div>
+<div class="d" id="WINHTTP_FEATURE_CONNECTION_STATS_V1"><code>const val WINHTTP_FEATURE_CONNECTION_STATS_V1: UInt = 0xcu</code></div>
+<div class="d" id="WINHTTP_FEATURE_SECURITY_INFO"><code>const val WINHTTP_FEATURE_SECURITY_INFO: UInt = 0xdu</code></div>
+<div class="d" id="WINHTTP_FEATURE_TCP_KEEPALIVE"><code>const val WINHTTP_FEATURE_TCP_KEEPALIVE: UInt = 0xeu</code></div>
+<div class="d" id="WINHTTP_FEATURE_TCP_FAST_OPEN"><code>const val WINHTTP_FEATURE_TCP_FAST_OPEN: UInt = 0xfu</code></div>
+<div class="d" id="WINHTTP_FEATURE_TLS_FALSE_START"><code>const val WINHTTP_FEATURE_TLS_FALSE_START: UInt = 0x10u</code></div>
+<div class="d" id="WINHTTP_FEATURE_IGNORE_CERT_REVOCATION_OFFLINE"><code>const val WINHTTP_FEATURE_IGNORE_CERT_REVOCATION_OFFLINE: UInt = 0x11u</code></div>
+<div class="d" id="WINHTTP_FEATURE_TLS_PROTOCOL_INSECURE_FALLBACK"><code>const val WINHTTP_FEATURE_TLS_PROTOCOL_INSECURE_FALLBACK: UInt = 0x14u</code></div>
+<div class="d" id="WINHTTP_FEATURE_STREAM_ERROR_CODE"><code>const val WINHTTP_FEATURE_STREAM_ERROR_CODE: UInt = 0x15u</code></div>
+<div class="d" id="WINHTTP_FEATURE_REQUIRE_STREAM_END"><code>const val WINHTTP_FEATURE_REQUIRE_STREAM_END: UInt = 0x16u</code></div>
+<div class="d" id="WINHTTP_FEATURE_ENABLE_HTTP2_PLUS_CLIENT_CERT"><code>const val WINHTTP_FEATURE_ENABLE_HTTP2_PLUS_CLIENT_CERT: UInt = 0x17u</code></div>
+<div class="d" id="WINHTTP_FEATURE_FAILED_CONNECTION_RETRIES"><code>const val WINHTTP_FEATURE_FAILED_CONNECTION_RETRIES: UInt = 0x18u</code></div>
+<div class="d" id="WINHTTP_FEATURE_HTTP2_KEEPALIVE"><code>const val WINHTTP_FEATURE_HTTP2_KEEPALIVE: UInt = 0x1au</code></div>
+<div class="d" id="WINHTTP_FEATURE_RESOLUTION_HOSTNAME"><code>const val WINHTTP_FEATURE_RESOLUTION_HOSTNAME: UInt = 0x1bu</code></div>
+<div class="d" id="WINHTTP_FEATURE_SET_TOKEN_BINDING"><code>const val WINHTTP_FEATURE_SET_TOKEN_BINDING: UInt = 0x1cu</code></div>
+<div class="d" id="WINHTTP_FEATURE_TOKEN_BINDING_PUBLIC_KEY"><code>const val WINHTTP_FEATURE_TOKEN_BINDING_PUBLIC_KEY: UInt = 0x1du</code></div>
+<div class="d" id="WINHTTP_FEATURE_REFERER_TOKEN_BINDING_HOSTNAME"><code>const val WINHTTP_FEATURE_REFERER_TOKEN_BINDING_HOSTNAME: UInt = 0x1eu</code></div>
+<div class="d" id="WINHTTP_FEATURE_HTTP2_PLUS_TRANSFER_ENCODING"><code>const val WINHTTP_FEATURE_HTTP2_PLUS_TRANSFER_ENCODING: UInt = 0x1fu</code></div>
+<div class="d" id="WINHTTP_FEATURE_RESOLVER_CACHE_CONFIG"><code>const val WINHTTP_FEATURE_RESOLVER_CACHE_CONFIG: UInt = 0x20u</code></div>
+<div class="d" id="WINHTTP_FEATURE_DISABLE_CERT_CHAIN_BUILDING"><code>const val WINHTTP_FEATURE_DISABLE_CERT_CHAIN_BUILDING: UInt = 0x21u</code></div>
+<div class="d" id="WINHTTP_FEATURE_BACKGROUND_CONNECTIONS"><code>const val WINHTTP_FEATURE_BACKGROUND_CONNECTIONS: UInt = 0x22u</code></div>
+<div class="d" id="WINHTTP_FEATURE_FIRST_AVAILABLE_CONNECTION"><code>const val WINHTTP_FEATURE_FIRST_AVAILABLE_CONNECTION: UInt = 0x23u</code></div>
+<div class="d" id="WINHTTP_FEATURE_TCP_PRIORITY_STATUS"><code>const val WINHTTP_FEATURE_TCP_PRIORITY_STATUS: UInt = 0x25u</code></div>
+<div class="d" id="WINHTTP_FEATURE_CONNECTION_GUID"><code>const val WINHTTP_FEATURE_CONNECTION_GUID: UInt = 0x26u</code></div>
+<div class="d" id="WINHTTP_FEATURE_MATCH_CONNECTION_GUID"><code>const val WINHTTP_FEATURE_MATCH_CONNECTION_GUID: UInt = 0x27u</code></div>
+<div class="d" id="WINHTTP_FEATURE_HTTP2_RECEIVE_WINDOW"><code>const val WINHTTP_FEATURE_HTTP2_RECEIVE_WINDOW: UInt = 0x2bu</code></div>
+<div class="d" id="WINHTTP_FEATURE_IS_FEATURE_SUPPORTED"><code>const val WINHTTP_FEATURE_IS_FEATURE_SUPPORTED: UInt = 0x2cu</code></div>
+<div class="d" id="WINHTTP_FEATURE_ADD_REQUEST_HEADERS_EX"><code>const val WINHTTP_FEATURE_ADD_REQUEST_HEADERS_EX: UInt = 0x2eu</code></div>
+<div class="d" id="WINHTTP_FEATURE_SET_PROXY_SETINGS_PER_USER"><code>const val WINHTTP_FEATURE_SET_PROXY_SETINGS_PER_USER: UInt = 0x2fu</code></div>
+<div class="d" id="WINHTTP_FEATURE_READ_DATA_EX"><code>const val WINHTTP_FEATURE_READ_DATA_EX: UInt = 0x30u</code></div>
+<div class="d" id="WINHTTP_FEATURE_QUERY_HEADERS_EX"><code>const val WINHTTP_FEATURE_QUERY_HEADERS_EX: UInt = 0x31u</code></div>
+<div class="d" id="WINHTTP_FEATURE_QUERY_CONNECTION_GROUP"><code>const val WINHTTP_FEATURE_QUERY_CONNECTION_GROUP: UInt = 0x32u</code></div>
+<div class="d" id="WINHTTP_FEATURE_FREE_QUERY_CONNECTION_GROUP_RESULT"><code>const val WINHTTP_FEATURE_FREE_QUERY_CONNECTION_GROUP_RESULT: UInt = 0x33u</code></div>
+<div class="d" id="WINHTTP_FEATURE_SECURITY_FLAG_IGNORE_ALL_CERT_ERRORS"><code>const val WINHTTP_FEATURE_SECURITY_FLAG_IGNORE_ALL_CERT_ERRORS: UInt = 0x34u</code></div>
+<div class="d" id="WINHTTP_FEATURE_FLAG_SECURE_DEFAULTS"><code>const val WINHTTP_FEATURE_FLAG_SECURE_DEFAULTS: UInt = 0x35u</code></div>
+<div class="d" id="WINHTTP_FEATURE_EXTENDED_HEADER_FLAG_UNICODE"><code>const val WINHTTP_FEATURE_EXTENDED_HEADER_FLAG_UNICODE: UInt = 0x36u</code></div>
+<div class="d" id="WINHTTP_FEATURE_QUERY_FLAG_TRAILERS"><code>const val WINHTTP_FEATURE_QUERY_FLAG_TRAILERS: UInt = 0x37u</code></div>
+<div class="d" id="WINHTTP_FEATURE_QUERY_FLAG_WIRE_ENCODING"><code>const val WINHTTP_FEATURE_QUERY_FLAG_WIRE_ENCODING: UInt = 0x38u</code></div>
+<div class="d" id="WINHTTP_FEATURE_RESOLVER_CACHE_CONFIG_FLAG_SOFT_LIMIT"><code>const val WINHTTP_FEATURE_RESOLVER_CACHE_CONFIG_FLAG_SOFT_LIMIT: UInt = 0x39u</code></div>
+<div class="d" id="WINHTTP_FEATURE_RESOLVER_CACHE_CONFIG_FLAG_BYPASS_CACHE"><code>const val WINHTTP_FEATURE_RESOLVER_CACHE_CONFIG_FLAG_BYPASS_CACHE: UInt = 0x3au</code></div>
+<div class="d" id="WINHTTP_FEATURE_FLAG_AUTOMATIC_CHUNKING"><code>const val WINHTTP_FEATURE_FLAG_AUTOMATIC_CHUNKING: UInt = 0x3bu</code></div>
+<div class="d" id="WINHTTP_FEATURE_QUERY_CONNECTION_GROUP_FLAG_INSECURE"><code>const val WINHTTP_FEATURE_QUERY_CONNECTION_GROUP_FLAG_INSECURE: UInt = 0x3cu</code></div>
+<div class="d" id="WINHTTP_FEATURE_MATCH_CONNECTION_GUID_FLAG_REQUIRE_MARKED_CONNECTION"><code>const val WINHTTP_FEATURE_MATCH_CONNECTION_GUID_FLAG_REQUIRE_MARKED_CONNECTION: UInt = 0x3du</code></div>
+<div class="d" id="WINHTTP_FEATURE_QUERY_EX_ALL_HEADERS"><code>const val WINHTTP_FEATURE_QUERY_EX_ALL_HEADERS: UInt = 0x3eu</code></div>
+<div class="d" id="WINHTTP_FEATURE_READ_DATA_EX_FLAG_FILL_BUFFER"><code>const val WINHTTP_FEATURE_READ_DATA_EX_FLAG_FILL_BUFFER: UInt = 0x3fu</code></div>
+<div class="d" id="WINHTTP_FEATURE_RESOLVER_CACHE_CONFIG_FLAG_USE_DNS_TTL"><code>const val WINHTTP_FEATURE_RESOLVER_CACHE_CONFIG_FLAG_USE_DNS_TTL: UInt = 0x40u</code></div>
+<div class="d" id="WINHTTP_FEATURE_RESOLVER_CACHE_CONFIG_FLAG_CONN_USE_TTL"><code>const val WINHTTP_FEATURE_RESOLVER_CACHE_CONFIG_FLAG_CONN_USE_TTL: UInt = 0x41u</code></div>
+<div class="d" id="WINHTTP_FEATURE_QUIC_STATS"><code>const val WINHTTP_FEATURE_QUIC_STATS: UInt = 0x42u</code></div>
+<div class="d" id="WINHTTP_FEATURE_HTTP3_KEEPALIVE"><code>const val WINHTTP_FEATURE_HTTP3_KEEPALIVE: UInt = 0x45u</code></div>
+<div class="d" id="WINHTTP_FEATURE_HTTP3_HANDSHAKE_TIMEOUT"><code>const val WINHTTP_FEATURE_HTTP3_HANDSHAKE_TIMEOUT: UInt = 0x46u</code></div>
+<div class="d" id="WINHTTP_FEATURE_HTTP3_INITIAL_RTT"><code>const val WINHTTP_FEATURE_HTTP3_INITIAL_RTT: UInt = 0x47u</code></div>
+<div class="d" id="WINHTTP_FEATURE_HTTP3_STREAM_ERROR_CODE"><code>const val WINHTTP_FEATURE_HTTP3_STREAM_ERROR_CODE: UInt = 0x48u</code></div>
+<div class="d" id="WINHTTP_FEATURE_REQUEST_ANNOTATION"><code>const val WINHTTP_FEATURE_REQUEST_ANNOTATION: UInt = 0x49u</code></div>
+<div class="d" id="WINHTTP_FEATURE_DISABLE_PROXY_AUTH_SCHEMES"><code>const val WINHTTP_FEATURE_DISABLE_PROXY_AUTH_SCHEMES: UInt = 0x4au</code></div>
+<div class="d" id="WINHTTP_FEATURE_REVERT_IMPERSONATION_SERVER_CERT"><code>const val WINHTTP_FEATURE_REVERT_IMPERSONATION_SERVER_CERT: UInt = 0x4bu</code></div>
+<div class="d" id="WINHTTP_FEATURE_DISABLE_GLOBAL_POOLING"><code>const val WINHTTP_FEATURE_DISABLE_GLOBAL_POOLING: UInt = 0x4cu</code></div>
+<div class="d" id="WINHTTP_FEATURE_GET_PROXY_SETTINGS_EX"><code>const val WINHTTP_FEATURE_GET_PROXY_SETTINGS_EX: UInt = 0x4du</code></div>
+<div class="d" id="WINHTTP_FEATURE_SESSION_SCH_CRED"><code>const val WINHTTP_FEATURE_SESSION_SCH_CRED: UInt = 0x4eu</code></div>
+<div class="d" id="WINHTTP_FEATURE_QUIC_STATS_V2"><code>const val WINHTTP_FEATURE_QUIC_STATS_V2: UInt = 0x4fu</code></div>
+<div class="d" id="WINHTTP_FEATURE_URL_INCLUDE_DEFAULT_PORT"><code>const val WINHTTP_FEATURE_URL_INCLUDE_DEFAULT_PORT: UInt = 0x50u</code></div>
+<div class="d" id="WINHTTP_FEATURE_QUIC_STREAM_STATS"><code>const val WINHTTP_FEATURE_QUIC_STREAM_STATS: UInt = 0x51u</code></div>
+<div class="d" id="WINHTTP_FEATURE_USE_LOOKASIDE"><code>const val WINHTTP_FEATURE_USE_LOOKASIDE: UInt = 0x52u</code></div>
+<div class="d" id="WINHTTP_FEATURE_ERROR_LOG_GUID"><code>const val WINHTTP_FEATURE_ERROR_LOG_GUID: UInt = 0x53u</code></div>
+<div class="d" id="WINHTTP_FEATURE_UPGRADE_TO_PROTOCOL"><code>const val WINHTTP_FEATURE_UPGRADE_TO_PROTOCOL: UInt = 0x58u</code></div>
+<div class="d" id="WINHTTP_FEATURE_CONNECTION_STATS_V2"><code>const val WINHTTP_FEATURE_CONNECTION_STATS_V2: UInt = 0x59u</code></div>
+<div class="d" id="WINHTTP_FEATURE_FAST_FORWARD_RESPONSE"><code>const val WINHTTP_FEATURE_FAST_FORWARD_RESPONSE: UInt = 0x5au</code></div>
+<div class="d" id="WINHTTP_FEATURE_DISABLE_AIA_FLAG"><code>const val WINHTTP_FEATURE_DISABLE_AIA_FLAG: UInt = 0x5bu</code></div>
+<div class="d" id="WINHTTP_FEATURE_DSCP_TAG"><code>const val WINHTTP_FEATURE_DSCP_TAG: UInt = 0x5cu</code></div>
+<div class="d" id="WINHTTP_FEATURE_HTTP11_DOWNGRADE_TTL"><code>const val WINHTTP_FEATURE_HTTP11_DOWNGRADE_TTL: UInt = 0x5du</code></div>
+<div class="d" id="WINHTTP_FEATURE_SESSION_ERROR_LOG_GUID"><code>const val WINHTTP_FEATURE_SESSION_ERROR_LOG_GUID: UInt = 0x5eu</code></div>
+<div class="d" id="WINHTTP_FEATURE_GET_PROXY_SETTINGS_EX_XBOX"><code>const val WINHTTP_FEATURE_GET_PROXY_SETTINGS_EX_XBOX: UInt = 0x5fu</code></div>
+<div class="d" id="WINHTTP_ACCESS_TYPE_NO_PROXY"><code>const val WINHTTP_ACCESS_TYPE_NO_PROXY: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_ACCESS_TYPE_DEFAULT_PROXY"><code>const val WINHTTP_ACCESS_TYPE_DEFAULT_PROXY: UInt = 0x0u</code></div>
+<div class="d" id="WINHTTP_ACCESS_TYPE_NAMED_PROXY"><code>const val WINHTTP_ACCESS_TYPE_NAMED_PROXY: UInt = 0x3u</code></div>
+<div class="d" id="WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY"><code>const val WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_AUTH_SCHEME_BASIC"><code>const val WINHTTP_AUTH_SCHEME_BASIC: UInt = 0x1u</code></div>
+<div class="d" id="WINHTTP_AUTH_SCHEME_NTLM"><code>const val WINHTTP_AUTH_SCHEME_NTLM: UInt = 0x2u</code></div>
+<div class="d" id="WINHTTP_AUTH_SCHEME_NEGOTIATE"><code>const val WINHTTP_AUTH_SCHEME_NEGOTIATE: UInt = 0x10u</code></div>
+<div class="d" id="WinHttpFastForwardingStateInProgress"><code>const val WinHttpFastForwardingStateInProgress: Int = 0</code></div>
+<div class="d" id="WinHttpFastForwardingStateSucceeded"><code>const val WinHttpFastForwardingStateSucceeded: Int = 1</code></div>
+<div class="d" id="WinHttpFastForwardingStateClientSideFailed"><code>const val WinHttpFastForwardingStateClientSideFailed: Int = 2</code></div>
+<div class="d" id="WinHttpFastForwardingStateServerSideFailed"><code>const val WinHttpFastForwardingStateServerSideFailed: Int = 3</code></div>
+<div class="d" id="WINHTTP_INTERNET_SCHEME_HTTP"><code>const val WINHTTP_INTERNET_SCHEME_HTTP: Int = 1</code></div>
+<div class="d" id="WINHTTP_INTERNET_SCHEME_HTTPS"><code>const val WINHTTP_INTERNET_SCHEME_HTTPS: Int = 2</code></div>
+<div class="d" id="WINHTTP_INTERNET_SCHEME_FTP"><code>const val WINHTTP_INTERNET_SCHEME_FTP: Int = 3</code></div>
+<div class="d" id="WINHTTP_INTERNET_SCHEME_SOCKS"><code>const val WINHTTP_INTERNET_SCHEME_SOCKS: Int = 4</code></div>
+<div class="d" id="WINHTTP_FLAG_BYPASS_PROXY_CACHE"><code>const val WINHTTP_FLAG_BYPASS_PROXY_CACHE: UInt = 0x100u</code></div>
+<div class="d" id="WINHTTP_FLAG_ESCAPE_DISABLE"><code>const val WINHTTP_FLAG_ESCAPE_DISABLE: UInt = 0x40u</code></div>
+<div class="d" id="WINHTTP_FLAG_ESCAPE_DISABLE_QUERY"><code>const val WINHTTP_FLAG_ESCAPE_DISABLE_QUERY: UInt = 0x80u</code></div>
+<div class="d" id="WINHTTP_FLAG_ESCAPE_PERCENT"><code>const val WINHTTP_FLAG_ESCAPE_PERCENT: UInt = 0x4u</code></div>
+<div class="d" id="WINHTTP_FLAG_NULL_CODEPAGE"><code>const val WINHTTP_FLAG_NULL_CODEPAGE: UInt = 0x8u</code></div>
+<div class="d" id="WINHTTP_FLAG_REFRESH"><code>const val WINHTTP_FLAG_REFRESH: UInt = 0x100u</code></div>
+<div class="d" id="WINHTTP_FLAG_SECURE"><code>const val WINHTTP_FLAG_SECURE: UInt = 0x800000u</code></div>
+<div class="d" id="WINHTTP_PROTOCOL_SEND_OPERATION"><code>const val WINHTTP_PROTOCOL_SEND_OPERATION: Int = 0</code></div>
+<div class="d" id="WINHTTP_PROTOCOL_RECEIVE_OPERATION"><code>const val WINHTTP_PROTOCOL_RECEIVE_OPERATION: Int = 1</code></div>
+<div class="d" id="WinHttpProxySettingsTypeUnknown"><code>const val WinHttpProxySettingsTypeUnknown: Int = 0</code></div>
+<div class="d" id="WinHttpProxySettingsTypeWsl"><code>const val WinHttpProxySettingsTypeWsl: Int = 1</code></div>
+<div class="d" id="WinHttpProxySettingsTypeWsa"><code>const val WinHttpProxySettingsTypeWsa: Int = 2</code></div>
+<div class="d" id="WinHttpProxySettingsTypeXBox"><code>const val WinHttpProxySettingsTypeXBox: Int = 3</code></div>
+<div class="d" id="WinHttpConnectFailureCount"><code>const val WinHttpConnectFailureCount: Int = 0</code></div>
+<div class="d" id="WinHttpProxyFailureCount"><code>const val WinHttpProxyFailureCount: Int = 1</code></div>
+<div class="d" id="WinHttpTlsHandshakeClientLeg1Size"><code>const val WinHttpTlsHandshakeClientLeg1Size: Int = 2</code></div>
+<div class="d" id="WinHttpTlsHandshakeServerLeg1Size"><code>const val WinHttpTlsHandshakeServerLeg1Size: Int = 3</code></div>
+<div class="d" id="WinHttpTlsHandshakeClientLeg2Size"><code>const val WinHttpTlsHandshakeClientLeg2Size: Int = 4</code></div>
+<div class="d" id="WinHttpTlsHandshakeServerLeg2Size"><code>const val WinHttpTlsHandshakeServerLeg2Size: Int = 5</code></div>
+<div class="d" id="WinHttpRequestHeadersSize"><code>const val WinHttpRequestHeadersSize: Int = 6</code></div>
+<div class="d" id="WinHttpRequestHeadersCompressedSize"><code>const val WinHttpRequestHeadersCompressedSize: Int = 7</code></div>
+<div class="d" id="WinHttpResponseHeadersSize"><code>const val WinHttpResponseHeadersSize: Int = 8</code></div>
+<div class="d" id="WinHttpResponseHeadersCompressedSize"><code>const val WinHttpResponseHeadersCompressedSize: Int = 9</code></div>
+<div class="d" id="WinHttpResponseBodySize"><code>const val WinHttpResponseBodySize: Int = 10</code></div>
+<div class="d" id="WinHttpResponseBodyCompressedSize"><code>const val WinHttpResponseBodyCompressedSize: Int = 11</code></div>
+<div class="d" id="WinHttpProxyTlsHandshakeClientLeg1Size"><code>const val WinHttpProxyTlsHandshakeClientLeg1Size: Int = 12</code></div>
+<div class="d" id="WinHttpProxyTlsHandshakeServerLeg1Size"><code>const val WinHttpProxyTlsHandshakeServerLeg1Size: Int = 13</code></div>
+<div class="d" id="WinHttpProxyTlsHandshakeClientLeg2Size"><code>const val WinHttpProxyTlsHandshakeClientLeg2Size: Int = 14</code></div>
+<div class="d" id="WinHttpProxyTlsHandshakeServerLeg2Size"><code>const val WinHttpProxyTlsHandshakeServerLeg2Size: Int = 15</code></div>
+<div class="d" id="WinHttpRequestStatLast"><code>const val WinHttpRequestStatLast: Int = 16</code></div>
+<div class="d" id="WinHttpRequestStatMax"><code>const val WinHttpRequestStatMax: Int = 32</code></div>
+<div class="d" id="WinHttpProxyDetectionStart"><code>const val WinHttpProxyDetectionStart: Int = 0</code></div>
+<div class="d" id="WinHttpProxyDetectionEnd"><code>const val WinHttpProxyDetectionEnd: Int = 1</code></div>
+<div class="d" id="WinHttpConnectionAcquireStart"><code>const val WinHttpConnectionAcquireStart: Int = 2</code></div>
+<div class="d" id="WinHttpConnectionAcquireWaitEnd"><code>const val WinHttpConnectionAcquireWaitEnd: Int = 3</code></div>
+<div class="d" id="WinHttpConnectionAcquireEnd"><code>const val WinHttpConnectionAcquireEnd: Int = 4</code></div>
+<div class="d" id="WinHttpNameResolutionStart"><code>const val WinHttpNameResolutionStart: Int = 5</code></div>
+<div class="d" id="WinHttpNameResolutionEnd"><code>const val WinHttpNameResolutionEnd: Int = 6</code></div>
+<div class="d" id="WinHttpConnectionEstablishmentStart"><code>const val WinHttpConnectionEstablishmentStart: Int = 7</code></div>
+<div class="d" id="WinHttpConnectionEstablishmentEnd"><code>const val WinHttpConnectionEstablishmentEnd: Int = 8</code></div>
+<div class="d" id="WinHttpTlsHandshakeClientLeg1Start"><code>const val WinHttpTlsHandshakeClientLeg1Start: Int = 9</code></div>
+<div class="d" id="WinHttpTlsHandshakeClientLeg1End"><code>const val WinHttpTlsHandshakeClientLeg1End: Int = 10</code></div>
+<div class="d" id="WinHttpTlsHandshakeClientLeg2Start"><code>const val WinHttpTlsHandshakeClientLeg2Start: Int = 11</code></div>
+<div class="d" id="WinHttpTlsHandshakeClientLeg2End"><code>const val WinHttpTlsHandshakeClientLeg2End: Int = 12</code></div>
+<div class="d" id="WinHttpTlsHandshakeClientLeg3Start"><code>const val WinHttpTlsHandshakeClientLeg3Start: Int = 13</code></div>
+<div class="d" id="WinHttpTlsHandshakeClientLeg3End"><code>const val WinHttpTlsHandshakeClientLeg3End: Int = 14</code></div>
+<div class="d" id="WinHttpStreamWaitStart"><code>const val WinHttpStreamWaitStart: Int = 15</code></div>
+<div class="d" id="WinHttpStreamWaitEnd"><code>const val WinHttpStreamWaitEnd: Int = 16</code></div>
+<div class="d" id="WinHttpSendRequestStart"><code>const val WinHttpSendRequestStart: Int = 17</code></div>
+<div class="d" id="WinHttpSendRequestHeadersCompressionStart"><code>const val WinHttpSendRequestHeadersCompressionStart: Int = 18</code></div>
+<div class="d" id="WinHttpSendRequestHeadersCompressionEnd"><code>const val WinHttpSendRequestHeadersCompressionEnd: Int = 19</code></div>
+<div class="d" id="WinHttpSendRequestHeadersEnd"><code>const val WinHttpSendRequestHeadersEnd: Int = 20</code></div>
+<div class="d" id="WinHttpSendRequestEnd"><code>const val WinHttpSendRequestEnd: Int = 21</code></div>
+<div class="d" id="WinHttpReceiveResponseStart"><code>const val WinHttpReceiveResponseStart: Int = 22</code></div>
+<div class="d" id="WinHttpReceiveResponseHeadersDecompressionStart"><code>const val WinHttpReceiveResponseHeadersDecompressionStart: Int = 23</code></div>
+<div class="d" id="WinHttpReceiveResponseHeadersDecompressionEnd"><code>const val WinHttpReceiveResponseHeadersDecompressionEnd: Int = 24</code></div>
+<div class="d" id="WinHttpReceiveResponseHeadersEnd"><code>const val WinHttpReceiveResponseHeadersEnd: Int = 25</code></div>
+<div class="d" id="WinHttpReceiveResponseBodyDecompressionDelta"><code>const val WinHttpReceiveResponseBodyDecompressionDelta: Int = 26</code></div>
+<div class="d" id="WinHttpReceiveResponseEnd"><code>const val WinHttpReceiveResponseEnd: Int = 27</code></div>
+<div class="d" id="WinHttpProxyTunnelStart"><code>const val WinHttpProxyTunnelStart: Int = 28</code></div>
+<div class="d" id="WinHttpProxyTunnelEnd"><code>const val WinHttpProxyTunnelEnd: Int = 29</code></div>
+<div class="d" id="WinHttpProxyTlsHandshakeClientLeg1Start"><code>const val WinHttpProxyTlsHandshakeClientLeg1Start: Int = 30</code></div>
+<div class="d" id="WinHttpProxyTlsHandshakeClientLeg1End"><code>const val WinHttpProxyTlsHandshakeClientLeg1End: Int = 31</code></div>
+<div class="d" id="WinHttpProxyTlsHandshakeClientLeg2Start"><code>const val WinHttpProxyTlsHandshakeClientLeg2Start: Int = 32</code></div>
+<div class="d" id="WinHttpProxyTlsHandshakeClientLeg2End"><code>const val WinHttpProxyTlsHandshakeClientLeg2End: Int = 33</code></div>
+<div class="d" id="WinHttpProxyTlsHandshakeClientLeg3Start"><code>const val WinHttpProxyTlsHandshakeClientLeg3Start: Int = 34</code></div>
+<div class="d" id="WinHttpProxyTlsHandshakeClientLeg3End"><code>const val WinHttpProxyTlsHandshakeClientLeg3End: Int = 35</code></div>
+<div class="d" id="WinHttpRequestTimeLast"><code>const val WinHttpRequestTimeLast: Int = 36</code></div>
+<div class="d" id="WinHttpRequestTimeMax"><code>const val WinHttpRequestTimeMax: Int = 64</code></div>
+<div class="d" id="WinHttpSecureDnsSettingDefault"><code>const val WinHttpSecureDnsSettingDefault: Int = 0</code></div>
+<div class="d" id="WinHttpSecureDnsSettingForcePlaintext"><code>const val WinHttpSecureDnsSettingForcePlaintext: Int = 1</code></div>
+<div class="d" id="WinHttpSecureDnsSettingRequireEncryption"><code>const val WinHttpSecureDnsSettingRequireEncryption: Int = 2</code></div>
+<div class="d" id="WinHttpSecureDnsSettingTryEncryptionWithFallback"><code>const val WinHttpSecureDnsSettingTryEncryptionWithFallback: Int = 3</code></div>
+<div class="d" id="WinHttpSecureDnsSettingMax"><code>const val WinHttpSecureDnsSettingMax: Int = 4</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE"><code>const val WINHTTP_WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE: Int = 0</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_BINARY_FRAGMENT_BUFFER_TYPE"><code>const val WINHTTP_WEB_SOCKET_BINARY_FRAGMENT_BUFFER_TYPE: Int = 1</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE"><code>const val WINHTTP_WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE: Int = 2</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_UTF8_FRAGMENT_BUFFER_TYPE"><code>const val WINHTTP_WEB_SOCKET_UTF8_FRAGMENT_BUFFER_TYPE: Int = 3</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE"><code>const val WINHTTP_WEB_SOCKET_CLOSE_BUFFER_TYPE: Int = 4</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_SUCCESS_CLOSE_STATUS: Int = 1000</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_ENDPOINT_TERMINATED_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_ENDPOINT_TERMINATED_CLOSE_STATUS: Int = 1001</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_PROTOCOL_ERROR_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_PROTOCOL_ERROR_CLOSE_STATUS: Int = 1002</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_INVALID_DATA_TYPE_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_INVALID_DATA_TYPE_CLOSE_STATUS: Int = 1003</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_EMPTY_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_EMPTY_CLOSE_STATUS: Int = 1005</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_ABORTED_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_ABORTED_CLOSE_STATUS: Int = 1006</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_INVALID_PAYLOAD_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_INVALID_PAYLOAD_CLOSE_STATUS: Int = 1007</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_POLICY_VIOLATION_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_POLICY_VIOLATION_CLOSE_STATUS: Int = 1008</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_MESSAGE_TOO_BIG_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_MESSAGE_TOO_BIG_CLOSE_STATUS: Int = 1009</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_UNSUPPORTED_EXTENSIONS_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_UNSUPPORTED_EXTENSIONS_CLOSE_STATUS: Int = 1010</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_SERVER_ERROR_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_SERVER_ERROR_CLOSE_STATUS: Int = 1011</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_SECURE_HANDSHAKE_ERROR_CLOSE_STATUS"><code>const val WINHTTP_WEB_SOCKET_SECURE_HANDSHAKE_ERROR_CLOSE_STATUS: Int = 1015</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_SEND_OPERATION"><code>const val WINHTTP_WEB_SOCKET_SEND_OPERATION: Int = 0</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_RECEIVE_OPERATION"><code>const val WINHTTP_WEB_SOCKET_RECEIVE_OPERATION: Int = 1</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_CLOSE_OPERATION"><code>const val WINHTTP_WEB_SOCKET_CLOSE_OPERATION: Int = 2</code></div>
+<div class="d" id="WINHTTP_WEB_SOCKET_SHUTDOWN_OPERATION"><code>const val WINHTTP_WEB_SOCKET_SHUTDOWN_OPERATION: Int = 3</code></div>
+<div class="d" id="ICU_ESCAPE"><code>const val ICU_ESCAPE: UInt = 0x80000000u</code></div>
+<div class="d" id="ICU_REJECT_USERPWD"><code>const val ICU_REJECT_USERPWD: UInt = 0x4000u</code></div>
+<div class="d" id="ICU_DECODE"><code>const val ICU_DECODE: UInt = 0x10000000u</code></div>
+<div class="d" id="WinHttpRequest"><code>val WinHttpRequest: CValue&lt;GUID&gt;</code> <a href="https://learn.microsoft.com/windows/win32/WinHttp/winhttprequest">Microsoft</a></div>
+<div class="d" id="AutoLogonPolicy_Always"><code>const val AutoLogonPolicy_Always: Int = 0</code></div>
+<div class="d" id="AutoLogonPolicy_OnlyIfBypassProxy"><code>const val AutoLogonPolicy_OnlyIfBypassProxy: Int = 1</code></div>
+<div class="d" id="AutoLogonPolicy_Never"><code>const val AutoLogonPolicy_Never: Int = 2</code></div>
+<div class="d" id="WinHttpRequestOption_UserAgentString"><code>const val WinHttpRequestOption_UserAgentString: Int = 0</code></div>
+<div class="d" id="WinHttpRequestOption_URL"><code>const val WinHttpRequestOption_URL: Int = 1</code></div>
+<div class="d" id="WinHttpRequestOption_URLCodePage"><code>const val WinHttpRequestOption_URLCodePage: Int = 2</code></div>
+<div class="d" id="WinHttpRequestOption_EscapePercentInURL"><code>const val WinHttpRequestOption_EscapePercentInURL: Int = 3</code></div>
+<div class="d" id="WinHttpRequestOption_SslErrorIgnoreFlags"><code>const val WinHttpRequestOption_SslErrorIgnoreFlags: Int = 4</code></div>
+<div class="d" id="WinHttpRequestOption_SelectCertificate"><code>const val WinHttpRequestOption_SelectCertificate: Int = 5</code></div>
+<div class="d" id="WinHttpRequestOption_EnableRedirects"><code>const val WinHttpRequestOption_EnableRedirects: Int = 6</code></div>
+<div class="d" id="WinHttpRequestOption_UrlEscapeDisable"><code>const val WinHttpRequestOption_UrlEscapeDisable: Int = 7</code></div>
+<div class="d" id="WinHttpRequestOption_UrlEscapeDisableQuery"><code>const val WinHttpRequestOption_UrlEscapeDisableQuery: Int = 8</code></div>
+<div class="d" id="WinHttpRequestOption_SecureProtocols"><code>const val WinHttpRequestOption_SecureProtocols: Int = 9</code></div>
+<div class="d" id="WinHttpRequestOption_EnableTracing"><code>const val WinHttpRequestOption_EnableTracing: Int = 10</code></div>
+<div class="d" id="WinHttpRequestOption_RevertImpersonationOverSsl"><code>const val WinHttpRequestOption_RevertImpersonationOverSsl: Int = 11</code></div>
+<div class="d" id="WinHttpRequestOption_EnableHttpsToHttpRedirects"><code>const val WinHttpRequestOption_EnableHttpsToHttpRedirects: Int = 12</code></div>
+<div class="d" id="WinHttpRequestOption_EnablePassportAuthentication"><code>const val WinHttpRequestOption_EnablePassportAuthentication: Int = 13</code></div>
+<div class="d" id="WinHttpRequestOption_MaxAutomaticRedirects"><code>const val WinHttpRequestOption_MaxAutomaticRedirects: Int = 14</code></div>
+<div class="d" id="WinHttpRequestOption_MaxResponseHeaderSize"><code>const val WinHttpRequestOption_MaxResponseHeaderSize: Int = 15</code></div>
+<div class="d" id="WinHttpRequestOption_MaxResponseDrainSize"><code>const val WinHttpRequestOption_MaxResponseDrainSize: Int = 16</code></div>
+<div class="d" id="WinHttpRequestOption_EnableHttp1_1"><code>const val WinHttpRequestOption_EnableHttp1_1: Int = 17</code></div>
+<div class="d" id="WinHttpRequestOption_EnableCertificateRevocationCheck"><code>const val WinHttpRequestOption_EnableCertificateRevocationCheck: Int = 18</code></div>
+<div class="d" id="WinHttpRequestOption_RejectUserpwd"><code>const val WinHttpRequestOption_RejectUserpwd: Int = 19</code></div>
+<div class="d" id="SecureProtocol_SSL2"><code>const val SecureProtocol_SSL2: Int = 8</code></div>
+<div class="d" id="SecureProtocol_SSL3"><code>const val SecureProtocol_SSL3: Int = 32</code></div>
+<div class="d" id="SecureProtocol_TLS1"><code>const val SecureProtocol_TLS1: Int = 128</code></div>
+<div class="d" id="SecureProtocol_TLS1_1"><code>const val SecureProtocol_TLS1_1: Int = 512</code></div>
+<div class="d" id="SecureProtocol_TLS1_2"><code>const val SecureProtocol_TLS1_2: Int = 2048</code></div>
+<div class="d" id="SecureProtocol_ALL"><code>const val SecureProtocol_ALL: Int = 168</code></div>
+<div class="d" id="SslErrorFlag_UnknownCA"><code>const val SslErrorFlag_UnknownCA: Int = 256</code></div>
+<div class="d" id="SslErrorFlag_CertWrongUsage"><code>const val SslErrorFlag_CertWrongUsage: Int = 512</code></div>
+<div class="d" id="SslErrorFlag_CertCNInvalid"><code>const val SslErrorFlag_CertCNInvalid: Int = 4096</code></div>
+<div class="d" id="SslErrorFlag_CertDateInvalid"><code>const val SslErrorFlag_CertDateInvalid: Int = 8192</code></div>
+<div class="d" id="SslErrorFlag_Ignore_All"><code>const val SslErrorFlag_Ignore_All: Int = 13056</code></div>
+</main>
+</body>
+</html>

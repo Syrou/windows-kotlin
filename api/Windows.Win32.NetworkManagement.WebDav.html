@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.NetworkManagement.WebDav</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.NetworkManagement.WebDav</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networkmanagement-webdav:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networkmanagement.webdav.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="AUTHNEXTSTEP"><code>typealias AUTHNEXTSTEP = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/ne-davclnt-authnextstep">Microsoft</a></div>
+<div class="d" id="DAV_CALLBACK_AUTH_BLOB"><code>class DAV_CALLBACK_AUTH_BLOB(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/ns-davclnt-dav_callback_auth_blob">Microsoft</a><ul><li><code>var pBuffer: COpaquePointer?</code></li><li><code>var ulSize: UInt</code></li><li><code>var ulType: UInt</code></li></ul></div>
+<div class="d" id="DAV_CALLBACK_AUTH_UNP"><code>class DAV_CALLBACK_AUTH_UNP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/ns-davclnt-dav_callback_auth_unp">Microsoft</a><ul><li><code>var pszUserName: COpaquePointer?</code></li><li><code>var ulUserNameLength: UInt</code></li><li><code>var pszPassword: COpaquePointer?</code></li><li><code>var ulPasswordLength: UInt</code></li></ul></div>
+<div class="d" id="DAV_CALLBACK_CRED"><code>class DAV_CALLBACK_CRED(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/ns-davclnt-dav_callback_cred">Microsoft</a><ul><li><code>val AuthBlob: DAV_CALLBACK_AUTH_BLOB</code></li><li><code>val UNPBlob: DAV_CALLBACK_AUTH_UNP</code></li><li><code>var bAuthBlobValid: Int</code></li><li><code>var bSave: Int</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="DavAddConnection"><code>fun DavAddConnection(ConnectionHandle: CPointer&lt;*&gt;?, RemoteName: CPointer&lt;*&gt;?, UserName: CPointer&lt;*&gt;?, Password: CPointer&lt;*&gt;?, ClientCert: CPointer&lt;*&gt;?, CertSize: UInt): UInt<br>fun DavAddConnection(ConnectionHandle: CValuesRef&lt;*&gt;?, RemoteName: CValuesRef&lt;*&gt;?, UserName: CValuesRef&lt;*&gt;?, Password: CValuesRef&lt;*&gt;?, ClientCert: CValuesRef&lt;*&gt;?, CertSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davaddconnection">Microsoft</a></div>
+<div class="d" id="DavDeleteConnection"><code>fun DavDeleteConnection(ConnectionHandle: CPointer&lt;*&gt;?): UInt<br>fun DavDeleteConnection(ConnectionHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davdeleteconnection">Microsoft</a></div>
+<div class="d" id="DavGetUNCFromHTTPPath"><code>fun DavGetUNCFromHTTPPath(Url: CPointer&lt;*&gt;?, UncPath: CPointer&lt;*&gt;?, lpSize: CPointer&lt;*&gt;?): UInt<br>fun DavGetUNCFromHTTPPath(Url: CValuesRef&lt;*&gt;?, UncPath: CValuesRef&lt;*&gt;?, lpSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davgetuncfromhttppath">Microsoft</a></div>
+<div class="d" id="DavGetHTTPFromUNCPath"><code>fun DavGetHTTPFromUNCPath(UncPath: CPointer&lt;*&gt;?, Url: CPointer&lt;*&gt;?, lpSize: CPointer&lt;*&gt;?): UInt<br>fun DavGetHTTPFromUNCPath(UncPath: CValuesRef&lt;*&gt;?, Url: CValuesRef&lt;*&gt;?, lpSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davgethttpfromuncpath">Microsoft</a></div>
+<div class="d" id="DavGetTheLockOwnerOfTheFile"><code>fun DavGetTheLockOwnerOfTheFile(FileName: CPointer&lt;*&gt;?, LockOwnerName: CPointer&lt;*&gt;?, LockOwnerNameLengthInBytes: CPointer&lt;*&gt;?): UInt<br>fun DavGetTheLockOwnerOfTheFile(FileName: CValuesRef&lt;*&gt;?, LockOwnerName: CValuesRef&lt;*&gt;?, LockOwnerNameLengthInBytes: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davgetthelockownerofthefile">Microsoft</a></div>
+<div class="d" id="DavGetExtendedError"><code>fun DavGetExtendedError(hFile: CPointer&lt;*&gt;?, ExtError: CPointer&lt;*&gt;?, ExtErrorString: CPointer&lt;*&gt;?, cChSize: CPointer&lt;*&gt;?): UInt<br>fun DavGetExtendedError(hFile: CValuesRef&lt;*&gt;?, ExtError: CValuesRef&lt;*&gt;?, ExtErrorString: CValuesRef&lt;*&gt;?, cChSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davgetextendederror">Microsoft</a></div>
+<div class="d" id="DavFlushFile"><code>fun DavFlushFile(hFile: CPointer&lt;*&gt;?): UInt<br>fun DavFlushFile(hFile: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davflushfile">Microsoft</a></div>
+<div class="d" id="DavInvalidateCache"><code>fun DavInvalidateCache(URLName: CPointer&lt;*&gt;?): UInt<br>fun DavInvalidateCache(URLName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davinvalidatecache">Microsoft</a></div>
+<div class="d" id="DavCancelConnectionsToServer"><code>fun DavCancelConnectionsToServer(lpName: CPointer&lt;*&gt;?, fForce: Int): UInt<br>fun DavCancelConnectionsToServer(lpName: CValuesRef&lt;*&gt;?, fForce: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davcancelconnectionstoserver">Microsoft</a></div>
+<div class="d" id="DavRegisterAuthCallback"><code>fun DavRegisterAuthCallback(CallBack: CPointer&lt;*&gt;?, Version: UInt): UInt<br>fun DavRegisterAuthCallback(CallBack: CValuesRef&lt;*&gt;?, Version: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davregisterauthcallback">Microsoft</a></div>
+<div class="d" id="DavUnregisterAuthCallback"><code>fun DavUnregisterAuthCallback(hCallback: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/davclnt/nf-davclnt-davunregisterauthcallback">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="DefaultBehavior"><code>const val DefaultBehavior: Int = 0</code></div>
+<div class="d" id="RetryRequest"><code>const val RetryRequest: Int = 1</code></div>
+<div class="d" id="CancelRequest"><code>const val CancelRequest: Int = 2</code></div>
+<div class="d" id="DAV_AUTHN_SCHEME_BASIC"><code>const val DAV_AUTHN_SCHEME_BASIC: UInt = 0x1u</code></div>
+<div class="d" id="DAV_AUTHN_SCHEME_NTLM"><code>const val DAV_AUTHN_SCHEME_NTLM: UInt = 0x2u</code></div>
+<div class="d" id="DAV_AUTHN_SCHEME_PASSPORT"><code>const val DAV_AUTHN_SCHEME_PASSPORT: UInt = 0x4u</code></div>
+<div class="d" id="DAV_AUTHN_SCHEME_DIGEST"><code>const val DAV_AUTHN_SCHEME_DIGEST: UInt = 0x8u</code></div>
+<div class="d" id="DAV_AUTHN_SCHEME_NEGOTIATE"><code>const val DAV_AUTHN_SCHEME_NEGOTIATE: UInt = 0x10u</code></div>
+<div class="d" id="DAV_AUTHN_SCHEME_CERT"><code>const val DAV_AUTHN_SCHEME_CERT: UInt = 0x10000u</code></div>
+<div class="d" id="DAV_AUTHN_SCHEME_FBA"><code>const val DAV_AUTHN_SCHEME_FBA: UInt = 0x100000u</code></div>
+</main>
+</body>
+</html>

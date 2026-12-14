@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Power</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Power</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-power:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.power.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.power">Microsoft's documentation of Windows.Devices.Power</a></p>
+<h2>Types</h2>
+<div class="d" id="Battery"><code>class Battery(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Power.Battery">Microsoft</a><ul><li><code>val deviceId: String</code></li><li><code>fun getReport(): windows.devices.power.BatteryReport?</code></li><li><code>fun onReportUpdated(handler: (windows.devices.power.Battery?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>Battery.IID: CValue&lt;GUID&gt;</code></li><li><code>Battery.aggregateBattery: windows.devices.power.Battery?</code></li><li><code>Battery.getDeviceSelector(): String</code></li></ul></div>
+<div class="d" id="IReference_Int32"><code>class IReference_Int32(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: Int</code></li><li><code>IReference_Int32.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="BatteryReport"><code>class BatteryReport(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Power.BatteryReport">Microsoft</a><ul><li><code>val chargeRateInMilliwatts: windows.devices.power.IReference_Int32?</code></li><li><code>val designCapacityInMilliwattHours: windows.devices.power.IReference_Int32?</code></li><li><code>val fullChargeCapacityInMilliwattHours: windows.devices.power.IReference_Int32?</code></li><li><code>val remainingCapacityInMilliwattHours: windows.devices.power.IReference_Int32?</code></li><li><code>val status: Int</code></li><li><code>BatteryReport.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PowerGridData"><code>class PowerGridData(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Power.PowerGridData">Microsoft</a><ul><li><code>val severity: Double</code></li><li><code>val isLowUserExperienceImpact: Boolean</code></li><li><code>PowerGridData.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_PowerGridData"><code>class IVectorView_PowerGridData(ptr: COpaquePointer) : ComVector&lt;windows.devices.power.PowerGridData?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.power.PowerGridData?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_PowerGridData.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PowerGridForecast"><code>class PowerGridForecast(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Power.PowerGridForecast">Microsoft</a><ul><li><code>val startTime: windows.foundation.DateTime</code></li><li><code>val blockDuration: windows.foundation.TimeSpan</code></li><li><code>val forecast: windows.devices.power.IVectorView_PowerGridData?</code></li><li><code>PowerGridForecast.IID: CValue&lt;GUID&gt;</code></li><li><code>PowerGridForecast.getForecast(): windows.devices.power.PowerGridForecast?</code></li><li><code>PowerGridForecast.onForecastUpdated(handler: (Inspectable?, Inspectable?) -&gt; Unit): AutoCloseable</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_Battery"><code>val IID_IAsyncOperation_Battery: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IReference_Int32"><code>val IID_IReference_Int32: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_PowerGridData"><code>val IID_IVectorView_PowerGridData: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

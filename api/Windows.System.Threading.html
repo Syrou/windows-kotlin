@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.System.Threading</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.System.Threading</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-system-threading:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.system.threading.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.system.threading">Microsoft's documentation of Windows.System.Threading</a></p>
+<h2>Types</h2>
+<div class="d" id="ThreadPool"><code>class ThreadPool(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Threading.ThreadPool">Microsoft</a></div>
+<div class="d" id="ThreadPoolTimer"><code>class ThreadPoolTimer(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Threading.ThreadPoolTimer">Microsoft</a><ul><li><code>val period: windows.foundation.TimeSpan</code></li><li><code>val delay: windows.foundation.TimeSpan</code></li><li><code>fun cancel(): Unit</code></li><li><code>ThreadPoolTimer.IID: CValue&lt;GUID&gt;</code></li><li><code>ThreadPoolTimer.createPeriodicTimer(handler0: (windows.system.threading.ThreadPoolTimer?) -&gt; Unit, period: windows.foundation.TimeSpan): windows.system.threading.ThreadPoolTimer?</code></li><li><code>ThreadPoolTimer.createTimer(handler0: (windows.system.threading.ThreadPoolTimer?) -&gt; Unit, delay: windows.foundation.TimeSpan): windows.system.threading.ThreadPoolTimer?</code></li><li><code>ThreadPoolTimer.createPeriodicTimer(handler0: (windows.system.threading.ThreadPoolTimer?) -&gt; Unit, period: windows.foundation.TimeSpan, destroyed: (windows.system.threading.ThreadPoolTimer?) -&gt; Unit): windows.system.threading.ThreadPoolTimer?</code></li><li><code>ThreadPoolTimer.createTimer(handler0: (windows.system.threading.ThreadPoolTimer?) -&gt; Unit, delay: windows.foundation.TimeSpan, destroyed: (windows.system.threading.ThreadPoolTimer?) -&gt; Unit): windows.system.threading.ThreadPoolTimer?</code></li></ul></div>
+<div class="d" id="WorkItemOptions"><code>object WorkItemOptions</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Threading.WorkItemOptions">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val TimeSliced: Int = 1</code></li></ul></div>
+<div class="d" id="WorkItemPriority"><code>object WorkItemPriority</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Threading.WorkItemPriority">Microsoft</a><ul><li><code>const val Low: Int = -1</code></li><li><code>const val Normal: Int = 0</code></li><li><code>const val High: Int = 1</code></li></ul></div>
+</main>
+</body>
+</html>

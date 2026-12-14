@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.Search.Core</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.Search.Core</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-search-core:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.search.core.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.search.core">Microsoft's documentation of Windows.ApplicationModel.Search.Core</a></p>
+<h2>Types</h2>
+<div class="d" id="RequestingFocusOnKeyboardInputEventArgs"><code>class RequestingFocusOnKeyboardInputEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Search.Core.RequestingFocusOnKeyboardInputEventArgs">Microsoft</a><ul><li><code>RequestingFocusOnKeyboardInputEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SearchSuggestion"><code>class SearchSuggestion(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Search.Core.SearchSuggestion">Microsoft</a><ul><li><code>val kind: Int</code></li><li><code>val text: String</code></li><li><code>val tag: String</code></li><li><code>val detailText: String</code></li><li><code>val image: windows.storage.streams.IRandomAccessStreamReference?</code></li><li><code>val imageAlternateText: String</code></li><li><code>SearchSuggestion.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SearchSuggestionKind"><code>object SearchSuggestionKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Search.Core.SearchSuggestionKind">Microsoft</a><ul><li><code>const val Query: Int = 0</code></li><li><code>const val Result: Int = 1</code></li><li><code>const val Separator: Int = 2</code></li></ul></div>
+<div class="d" id="IObservableVector_SearchSuggestion"><code>class IObservableVector_SearchSuggestion(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>fun onVectorChanged(handler: (windows.applicationmodel.search.core.IObservableVector_SearchSuggestion?, windows.foundation.collections.IVectorChangedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>IObservableVector_SearchSuggestion.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SearchSuggestionManager"><code>class SearchSuggestionManager(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Search.Core.SearchSuggestionManager">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var searchHistoryEnabled: Boolean</code></li><li><code>var searchHistoryContext: String</code></li><li><code>fun setLocalContentSuggestionSettings(settings: windows.applicationmodel.search.LocalContentSuggestionSettings?): Unit</code></li><li><code>fun setQuery(queryText: String): Unit</code></li><li><code>fun setQuery(queryText: String, language: String): Unit</code></li><li><code>fun setQuery(queryText: String, language: String, linguisticDetails: windows.applicationmodel.search.SearchQueryLinguisticDetails?): Unit</code></li><li><code>val suggestions: windows.applicationmodel.search.core.IObservableVector_SearchSuggestion?</code></li><li><code>fun addToHistory(queryText: String): Unit</code></li><li><code>fun addToHistory(queryText: String, language: String): Unit</code></li><li><code>fun clearHistory(): Unit</code></li><li><code>fun onSuggestionsRequested(handler: (windows.applicationmodel.search.core.SearchSuggestionManager?, windows.applicationmodel.search.core.SearchSuggestionsRequestedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onRequestingFocusOnKeyboardInput(handler: (windows.applicationmodel.search.core.SearchSuggestionManager?, windows.applicationmodel.search.core.RequestingFocusOnKeyboardInputEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>SearchSuggestionManager.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SearchSuggestionsRequestedEventArgs"><code>class SearchSuggestionsRequestedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Search.Core.SearchSuggestionsRequestedEventArgs">Microsoft</a><ul><li><code>val queryText: String</code></li><li><code>val language: String</code></li><li><code>val linguisticDetails: windows.applicationmodel.search.SearchQueryLinguisticDetails?</code></li><li><code>val request: windows.applicationmodel.search.SearchSuggestionsRequest?</code></li><li><code>SearchSuggestionsRequestedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IObservableVector_SearchSuggestion"><code>val IID_IObservableVector_SearchSuggestion: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

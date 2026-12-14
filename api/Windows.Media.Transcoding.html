@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Media.Transcoding</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Media.Transcoding</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-media-transcoding:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.media.transcoding.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.media.transcoding">Microsoft's documentation of Windows.Media.Transcoding</a></p>
+<h2>Types</h2>
+<div class="d" id="MediaTranscoder"><code>class MediaTranscoder(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Transcoding.MediaTranscoder">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var trimStartTime: windows.foundation.TimeSpan</code></li><li><code>var trimStopTime: windows.foundation.TimeSpan</code></li><li><code>var alwaysReencode: Boolean</code></li><li><code>var hardwareAccelerationEnabled: Boolean</code></li><li><code>fun addAudioEffect(activatableClassId: String): Unit</code></li><li><code>fun addAudioEffect(activatableClassId: String, effectRequired: Boolean, configuration: Inspectable?): Unit</code></li><li><code>fun addVideoEffect(activatableClassId: String): Unit</code></li><li><code>fun addVideoEffect(activatableClassId: String, effectRequired: Boolean, configuration: Inspectable?): Unit</code></li><li><code>fun clearEffects(): Unit</code></li><li><code>var videoProcessingAlgorithm: Int</code></li><li><code>MediaTranscoder.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="MediaVideoProcessingAlgorithm"><code>object MediaVideoProcessingAlgorithm</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Transcoding.MediaVideoProcessingAlgorithm">Microsoft</a><ul><li><code>const val Default: Int = 0</code></li><li><code>const val MrfCrf444: Int = 1</code></li></ul></div>
+<div class="d" id="PrepareTranscodeResult"><code>class PrepareTranscodeResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Transcoding.PrepareTranscodeResult">Microsoft</a><ul><li><code>val canTranscode: Boolean</code></li><li><code>val failureReason: Int</code></li><li><code>PrepareTranscodeResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="TranscodeFailureReason"><code>object TranscodeFailureReason</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Transcoding.TranscodeFailureReason">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val Unknown: Int = 1</code></li><li><code>const val InvalidProfile: Int = 2</code></li><li><code>const val CodecNotFound: Int = 3</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_PrepareTranscodeResult"><code>val IID_IAsyncOperation_PrepareTranscodeResult: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncActionWithProgress_Double"><code>val IID_IAsyncActionWithProgress_Double: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

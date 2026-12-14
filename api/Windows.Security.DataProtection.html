@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Security.DataProtection</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Security.DataProtection</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-security-dataprotection:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.security.dataprotection.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.security.dataprotection">Microsoft's documentation of Windows.Security.DataProtection</a></p>
+<h2>Types</h2>
+<div class="d" id="UserDataAvailability"><code>object UserDataAvailability</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.DataProtection.UserDataAvailability">Microsoft</a><ul><li><code>const val Always: Int = 0</code></li><li><code>const val AfterFirstUnlock: Int = 1</code></li><li><code>const val WhileUnlocked: Int = 2</code></li></ul></div>
+<div class="d" id="UserDataAvailabilityStateChangedEventArgs"><code>class UserDataAvailabilityStateChangedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.DataProtection.UserDataAvailabilityStateChangedEventArgs">Microsoft</a><ul><li><code>fun getDeferral(): windows.foundation.Deferral?</code></li><li><code>UserDataAvailabilityStateChangedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="UserDataBufferUnprotectResult"><code>class UserDataBufferUnprotectResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.DataProtection.UserDataBufferUnprotectResult">Microsoft</a><ul><li><code>val status: Int</code></li><li><code>val unprotectedBuffer: windows.storage.streams.IBuffer?</code></li><li><code>UserDataBufferUnprotectResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="UserDataBufferUnprotectStatus"><code>object UserDataBufferUnprotectStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.DataProtection.UserDataBufferUnprotectStatus">Microsoft</a><ul><li><code>const val Succeeded: Int = 0</code></li><li><code>const val Unavailable: Int = 1</code></li></ul></div>
+<div class="d" id="UserDataProtectionManager"><code>class UserDataProtectionManager(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.DataProtection.UserDataProtectionManager">Microsoft</a><ul><li><code>fun isContinuedDataAvailabilityExpected(availability: Int): Boolean</code></li><li><code>fun onDataAvailabilityStateChanged(handler: (windows.security.dataprotection.UserDataProtectionManager?, windows.security.dataprotection.UserDataAvailabilityStateChangedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>UserDataProtectionManager.IID: CValue&lt;GUID&gt;</code></li><li><code>UserDataProtectionManager.tryGetDefault(): windows.security.dataprotection.UserDataProtectionManager?</code></li><li><code>UserDataProtectionManager.tryGetForUser(user: windows.system.User?): windows.security.dataprotection.UserDataProtectionManager?</code></li></ul></div>
+<div class="d" id="UserDataStorageItemProtectionInfo"><code>class UserDataStorageItemProtectionInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.DataProtection.UserDataStorageItemProtectionInfo">Microsoft</a><ul><li><code>val availability: Int</code></li><li><code>UserDataStorageItemProtectionInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="UserDataStorageItemProtectionStatus"><code>object UserDataStorageItemProtectionStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.DataProtection.UserDataStorageItemProtectionStatus">Microsoft</a><ul><li><code>const val Succeeded: Int = 0</code></li><li><code>const val NotProtectable: Int = 1</code></li><li><code>const val DataUnavailable: Int = 2</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_UserDataStorageItemProtectionStatus"><code>val IID_IAsyncOperation_UserDataStorageItemProtectionStatus: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_UserDataStorageItemProtectionInfo"><code>val IID_IAsyncOperation_UserDataStorageItemProtectionInfo: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_IBuffer"><code>val IID_IAsyncOperation_IBuffer: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_UserDataBufferUnprotectResult"><code>val IID_IAsyncOperation_UserDataBufferUnprotectResult: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

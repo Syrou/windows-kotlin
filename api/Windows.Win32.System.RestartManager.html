@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.RestartManager</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.RestartManager</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-restartmanager:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.restartmanager.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="RM_APP_STATUS"><code>typealias RM_APP_STATUS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/ne-restartmanager-rm_app_status">Microsoft</a></div>
+<div class="d" id="RM_APP_TYPE"><code>typealias RM_APP_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/ne-restartmanager-rm_app_type">Microsoft</a></div>
+<div class="d" id="RM_FILTER_ACTION"><code>typealias RM_FILTER_ACTION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/ne-restartmanager-rm_filter_action">Microsoft</a></div>
+<div class="d" id="RM_FILTER_INFO"><code>class RM_FILTER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/ns-restartmanager-rm_filter_info">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var FilterAction: Int</code></li><li><code>var FilterTrigger: Int</code></li><li><code>var cbNextOffset: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="RM_FILTER_TRIGGER"><code>typealias RM_FILTER_TRIGGER = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/ne-restartmanager-rm_filter_trigger">Microsoft</a></div>
+<div class="d" id="RM_PROCESS_INFO"><code>class RM_PROCESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/ns-restartmanager-rm_process_info">Microsoft</a><ul><li><code>val Process: RM_UNIQUE_PROCESS</code></li><li><code>val strAppName: CPointer&lt;UShortVar&gt;</code></li><li><code>val strServiceShortName: CPointer&lt;UShortVar&gt;</code></li><li><code>var ApplicationType: Int</code></li><li><code>var AppStatus: UInt</code></li><li><code>var TSSessionId: UInt</code></li><li><code>var bRestartable: Int</code></li></ul></div>
+<div class="d" id="RM_REBOOT_REASON"><code>typealias RM_REBOOT_REASON = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/ne-restartmanager-rm_reboot_reason">Microsoft</a></div>
+<div class="d" id="RM_SHUTDOWN_TYPE"><code>typealias RM_SHUTDOWN_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/ne-restartmanager-rm_shutdown_type">Microsoft</a></div>
+<div class="d" id="RM_UNIQUE_PROCESS"><code>class RM_UNIQUE_PROCESS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/ns-restartmanager-rm_unique_process">Microsoft</a><ul><li><code>var dwProcessId: UInt</code></li><li><code>val ProcessStartTime: platform.windows.FILETIME</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="RmStartSession"><code>fun RmStartSession(pSessionHandle: CPointer&lt;*&gt;?, dwSessionFlags: UInt, strSessionKey: CPointer&lt;*&gt;?): UInt<br>fun RmStartSession(pSessionHandle: CValuesRef&lt;*&gt;?, dwSessionFlags: UInt, strSessionKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmstartsession">Microsoft</a></div>
+<div class="d" id="RmJoinSession"><code>fun RmJoinSession(pSessionHandle: CPointer&lt;*&gt;?, strSessionKey: CPointer&lt;*&gt;?): UInt<br>fun RmJoinSession(pSessionHandle: CValuesRef&lt;*&gt;?, strSessionKey: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmjoinsession">Microsoft</a></div>
+<div class="d" id="RmEndSession"><code>fun RmEndSession(dwSessionHandle: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmendsession">Microsoft</a></div>
+<div class="d" id="RmRegisterResources"><code>fun RmRegisterResources(dwSessionHandle: UInt, nFiles: UInt, rgsFileNames: CPointer&lt;*&gt;?, nApplications: UInt, rgApplications: CPointer&lt;*&gt;?, nServices: UInt, rgsServiceNames: CPointer&lt;*&gt;?): UInt<br>fun RmRegisterResources(dwSessionHandle: UInt, nFiles: UInt, rgsFileNames: CValuesRef&lt;*&gt;?, nApplications: UInt, rgApplications: CValuesRef&lt;*&gt;?, nServices: UInt, rgsServiceNames: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmregisterresources">Microsoft</a></div>
+<div class="d" id="RmGetList"><code>fun RmGetList(dwSessionHandle: UInt, pnProcInfoNeeded: CPointer&lt;*&gt;?, pnProcInfo: CPointer&lt;*&gt;?, rgAffectedApps: CPointer&lt;*&gt;?, lpdwRebootReasons: CPointer&lt;*&gt;?): UInt<br>fun RmGetList(dwSessionHandle: UInt, pnProcInfoNeeded: CValuesRef&lt;*&gt;?, pnProcInfo: CValuesRef&lt;*&gt;?, rgAffectedApps: CValuesRef&lt;*&gt;?, lpdwRebootReasons: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmgetlist">Microsoft</a></div>
+<div class="d" id="RmShutdown"><code>fun RmShutdown(dwSessionHandle: UInt, lActionFlags: UInt, fnStatus: CPointer&lt;*&gt;?): UInt<br>fun RmShutdown(dwSessionHandle: UInt, lActionFlags: UInt, fnStatus: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmshutdown">Microsoft</a></div>
+<div class="d" id="RmRestart"><code>fun RmRestart(dwSessionHandle: UInt, dwRestartFlags: UInt, fnStatus: CPointer&lt;*&gt;?): UInt<br>fun RmRestart(dwSessionHandle: UInt, dwRestartFlags: UInt, fnStatus: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmrestart">Microsoft</a></div>
+<div class="d" id="RmCancelCurrentTask"><code>fun RmCancelCurrentTask(dwSessionHandle: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmcancelcurrenttask">Microsoft</a></div>
+<div class="d" id="RmAddFilter"><code>fun RmAddFilter(dwSessionHandle: UInt, strModuleName: CPointer&lt;*&gt;?, pProcess: CPointer&lt;*&gt;?, strServiceShortName: CPointer&lt;*&gt;?, FilterAction: Int): UInt<br>fun RmAddFilter(dwSessionHandle: UInt, strModuleName: CValuesRef&lt;*&gt;?, pProcess: CValuesRef&lt;*&gt;?, strServiceShortName: CValuesRef&lt;*&gt;?, FilterAction: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmaddfilter">Microsoft</a></div>
+<div class="d" id="RmRemoveFilter"><code>fun RmRemoveFilter(dwSessionHandle: UInt, strModuleName: CPointer&lt;*&gt;?, pProcess: CPointer&lt;*&gt;?, strServiceShortName: CPointer&lt;*&gt;?): UInt<br>fun RmRemoveFilter(dwSessionHandle: UInt, strModuleName: CValuesRef&lt;*&gt;?, pProcess: CValuesRef&lt;*&gt;?, strServiceShortName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmremovefilter">Microsoft</a></div>
+<div class="d" id="RmGetFilterList"><code>fun RmGetFilterList(dwSessionHandle: UInt, pbFilterBuf: CPointer&lt;*&gt;?, cbFilterBuf: UInt, cbFilterBufNeeded: CPointer&lt;*&gt;?): UInt<br>fun RmGetFilterList(dwSessionHandle: UInt, pbFilterBuf: CValuesRef&lt;*&gt;?, cbFilterBuf: UInt, cbFilterBufNeeded: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/restartmanager/nf-restartmanager-rmgetfilterlist">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="CCH_RM_SESSION_KEY"><code>const val CCH_RM_SESSION_KEY: UInt = 0x20u</code></div>
+<div class="d" id="CCH_RM_MAX_APP_NAME"><code>const val CCH_RM_MAX_APP_NAME: UInt = 0xffu</code></div>
+<div class="d" id="CCH_RM_MAX_SVC_NAME"><code>const val CCH_RM_MAX_SVC_NAME: UInt = 0x3fu</code></div>
+<div class="d" id="RM_INVALID_TS_SESSION"><code>const val RM_INVALID_TS_SESSION: Int = -1</code></div>
+<div class="d" id="RM_INVALID_PROCESS"><code>const val RM_INVALID_PROCESS: Int = -1</code></div>
+<div class="d" id="RmStatusUnknown"><code>const val RmStatusUnknown: Int = 0</code></div>
+<div class="d" id="RmStatusRunning"><code>const val RmStatusRunning: Int = 1</code></div>
+<div class="d" id="RmStatusStopped"><code>const val RmStatusStopped: Int = 2</code></div>
+<div class="d" id="RmStatusStoppedOther"><code>const val RmStatusStoppedOther: Int = 4</code></div>
+<div class="d" id="RmStatusRestarted"><code>const val RmStatusRestarted: Int = 8</code></div>
+<div class="d" id="RmStatusErrorOnStop"><code>const val RmStatusErrorOnStop: Int = 16</code></div>
+<div class="d" id="RmStatusErrorOnRestart"><code>const val RmStatusErrorOnRestart: Int = 32</code></div>
+<div class="d" id="RmStatusShutdownMasked"><code>const val RmStatusShutdownMasked: Int = 64</code></div>
+<div class="d" id="RmStatusRestartMasked"><code>const val RmStatusRestartMasked: Int = 128</code></div>
+<div class="d" id="RmUnknownApp"><code>const val RmUnknownApp: Int = 0</code></div>
+<div class="d" id="RmMainWindow"><code>const val RmMainWindow: Int = 1</code></div>
+<div class="d" id="RmOtherWindow"><code>const val RmOtherWindow: Int = 2</code></div>
+<div class="d" id="RmService"><code>const val RmService: Int = 3</code></div>
+<div class="d" id="RmExplorer"><code>const val RmExplorer: Int = 4</code></div>
+<div class="d" id="RmConsole"><code>const val RmConsole: Int = 5</code></div>
+<div class="d" id="RmCritical"><code>const val RmCritical: Int = 1000</code></div>
+<div class="d" id="RmInvalidFilterAction"><code>const val RmInvalidFilterAction: Int = 0</code></div>
+<div class="d" id="RmNoRestart"><code>const val RmNoRestart: Int = 1</code></div>
+<div class="d" id="RmNoShutdown"><code>const val RmNoShutdown: Int = 2</code></div>
+<div class="d" id="RmFilterTriggerInvalid"><code>const val RmFilterTriggerInvalid: Int = 0</code></div>
+<div class="d" id="RmFilterTriggerFile"><code>const val RmFilterTriggerFile: Int = 1</code></div>
+<div class="d" id="RmFilterTriggerProcess"><code>const val RmFilterTriggerProcess: Int = 2</code></div>
+<div class="d" id="RmFilterTriggerService"><code>const val RmFilterTriggerService: Int = 3</code></div>
+<div class="d" id="RmRebootReasonNone"><code>const val RmRebootReasonNone: Int = 0</code></div>
+<div class="d" id="RmRebootReasonPermissionDenied"><code>const val RmRebootReasonPermissionDenied: Int = 1</code></div>
+<div class="d" id="RmRebootReasonSessionMismatch"><code>const val RmRebootReasonSessionMismatch: Int = 2</code></div>
+<div class="d" id="RmRebootReasonCriticalProcess"><code>const val RmRebootReasonCriticalProcess: Int = 4</code></div>
+<div class="d" id="RmRebootReasonCriticalService"><code>const val RmRebootReasonCriticalService: Int = 8</code></div>
+<div class="d" id="RmRebootReasonDetectedSelf"><code>const val RmRebootReasonDetectedSelf: Int = 16</code></div>
+<div class="d" id="RmForceShutdown"><code>const val RmForceShutdown: Int = 1</code></div>
+<div class="d" id="RmShutdownOnlyRegistered"><code>const val RmShutdownOnlyRegistered: Int = 16</code></div>
+</main>
+</body>
+</html>

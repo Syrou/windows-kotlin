@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Graphics.Dwm</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Graphics.Dwm</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-graphics-dwm:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.graphics.dwm.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.graphics.dwm.DwmGetColorizationColor
+
+fun main() {
+    println(frameColour() ?: &quot;the desktop has no accent colour to read&quot;)
+}
+
+fun frameColour(): String? = memScoped {
+    val color = alloc&lt;UIntVar&gt;()
+    val opaque = alloc&lt;IntVar&gt;()
+    if (DwmGetColorizationColor(color.ptr, opaque.ptr) &lt; 0) return null
+    val rgb = (color.value and 0xffffffu).toString(16).padStart(6, '0')
+    val alpha = (color.value shr 24).toInt() * 100 / 255
+    val blend = if (opaque.value != 0) &quot;opaque&quot; else &quot;translucent&quot;
+    &quot;window frames are #$rgb at $alpha% alpha, drawn $blend&quot;
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="DWMFLIP3DWINDOWPOLICY"><code>typealias DWMFLIP3DWINDOWPOLICY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwmflip3dwindowpolicy">Microsoft</a></div>
+<div class="d" id="DWMNCRENDERINGPOLICY"><code>typealias DWMNCRENDERINGPOLICY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwmncrenderingpolicy">Microsoft</a></div>
+<div class="d" id="DWMTRANSITION_OWNEDWINDOW_TARGET"><code>typealias DWMTRANSITION_OWNEDWINDOW_TARGET = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwmtransition_ownedwindow_target">Microsoft</a></div>
+<div class="d" id="DWMWINDOWATTRIBUTE"><code>typealias DWMWINDOWATTRIBUTE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute">Microsoft</a></div>
+<div class="d" id="DWM_BLURBEHIND"><code>class DWM_BLURBEHIND(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_blurbehind">Microsoft</a><ul><li><code>var dwFlags: UInt</code></li><li><code>var fEnable: Int</code></li><li><code>var hRgnBlur: COpaquePointer?</code></li><li><code>var fTransitionOnMaximized: Int</code></li></ul></div>
+<div class="d" id="DWM_PRESENT_PARAMETERS"><code>class DWM_PRESENT_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_present_parameters">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>var fQueue: Int</code></li><li><code>var cRefreshStart: ULong</code></li><li><code>var cBuffer: UInt</code></li><li><code>var fUseSourceRate: Int</code></li><li><code>val rateSource: UNSIGNED_RATIO</code></li><li><code>var cRefreshesPerFrame: UInt</code></li><li><code>var eSampling: Int</code></li></ul></div>
+<div class="d" id="DWM_SHOWCONTACT"><code>typealias DWM_SHOWCONTACT = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwm_showcontact">Microsoft</a></div>
+<div class="d" id="DWM_SOURCE_FRAME_SAMPLING"><code>typealias DWM_SOURCE_FRAME_SAMPLING = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwm_source_frame_sampling">Microsoft</a></div>
+<div class="d" id="DWM_SYSTEMBACKDROP_TYPE"><code>typealias DWM_SYSTEMBACKDROP_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwm_systembackdrop_type">Microsoft</a></div>
+<div class="d" id="DWM_TAB_WINDOW_REQUIREMENTS"><code>typealias DWM_TAB_WINDOW_REQUIREMENTS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwm_tab_window_requirements">Microsoft</a></div>
+<div class="d" id="DWM_THUMBNAIL_PROPERTIES"><code>class DWM_THUMBNAIL_PROPERTIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_thumbnail_properties">Microsoft</a><ul><li><code>var dwFlags: UInt</code></li><li><code>val rcDestination: platform.windows.RECT</code></li><li><code>val rcSource: platform.windows.RECT</code></li><li><code>var opacity: UByte</code></li><li><code>var fVisible: Int</code></li><li><code>var fSourceClientAreaOnly: Int</code></li></ul></div>
+<div class="d" id="DWM_TIMING_INFO"><code>class DWM_TIMING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_timing_info">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>val rateRefresh: UNSIGNED_RATIO</code></li><li><code>var qpcRefreshPeriod: ULong</code></li><li><code>val rateCompose: UNSIGNED_RATIO</code></li><li><code>var qpcVBlank: ULong</code></li><li><code>var cRefresh: ULong</code></li><li><code>var cDXRefresh: UInt</code></li><li><code>var qpcCompose: ULong</code></li><li><code>var cFrame: ULong</code></li><li><code>var cDXPresent: UInt</code></li><li><code>var cRefreshFrame: ULong</code></li><li><code>var cFrameSubmitted: ULong</code></li><li><code>var cDXPresentSubmitted: UInt</code></li><li><code>var cFrameConfirmed: ULong</code></li><li><code>var cDXPresentConfirmed: UInt</code></li><li><code>var cRefreshConfirmed: ULong</code></li><li><code>var cDXRefreshConfirmed: UInt</code></li><li><code>var cFramesLate: ULong</code></li><li><code>var cFramesOutstanding: UInt</code></li><li><code>var cFrameDisplayed: ULong</code></li><li><code>var qpcFrameDisplayed: ULong</code></li><li><code>var cRefreshFrameDisplayed: ULong</code></li><li><code>var cFrameComplete: ULong</code></li><li><code>var qpcFrameComplete: ULong</code></li><li><code>var cFramePending: ULong</code></li><li><code>var qpcFramePending: ULong</code></li><li><code>var cFramesDisplayed: ULong</code></li><li><code>var cFramesComplete: ULong</code></li><li><code>var cFramesPending: ULong</code></li><li><code>var cFramesAvailable: ULong</code></li><li><code>var cFramesDropped: ULong</code></li><li><code>var cFramesMissed: ULong</code></li><li><code>var cRefreshNextDisplayed: ULong</code></li><li><code>var cRefreshNextPresented: ULong</code></li><li><code>var cRefreshesDisplayed: ULong</code></li><li><code>var cRefreshesPresented: ULong</code></li><li><code>var cRefreshStarted: ULong</code></li><li><code>var cPixelsReceived: ULong</code></li><li><code>var cPixelsDrawn: ULong</code></li><li><code>var cBuffersEmpty: ULong</code></li></ul></div>
+<div class="d" id="DWM_WINDOW_CORNER_PREFERENCE"><code>typealias DWM_WINDOW_CORNER_PREFERENCE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwm_window_corner_preference">Microsoft</a></div>
+<div class="d" id="GESTURE_TYPE"><code>typealias GESTURE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-gesture_type">Microsoft</a></div>
+<div class="d" id="MilMatrix3x2D"><code>class MilMatrix3x2D(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mileffects/ns-mileffects-milmatrix3x2d">Microsoft</a><ul><li><code>var S_11: Double</code></li><li><code>var S_12: Double</code></li><li><code>var S_21: Double</code></li><li><code>var S_22: Double</code></li><li><code>var DX: Double</code></li><li><code>var DY: Double</code></li></ul></div>
+<div class="d" id="UNSIGNED_RATIO"><code>class UNSIGNED_RATIO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-unsigned_ratio">Microsoft</a><ul><li><code>var uiNumerator: UInt</code></li><li><code>var uiDenominator: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="DwmDefWindowProc"><code>fun DwmDefWindowProc(hWnd: CPointer&lt;*&gt;?, msg: UInt, wParam: ULong, lParam: Long, plResult: CPointer&lt;*&gt;?): Int<br>fun DwmDefWindowProc(hWnd: CValuesRef&lt;*&gt;?, msg: UInt, wParam: ULong, lParam: Long, plResult: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmdefwindowproc">Microsoft</a></div>
+<div class="d" id="DwmEnableBlurBehindWindow"><code>fun DwmEnableBlurBehindWindow(hWnd: CPointer&lt;*&gt;?, pBlurBehind: CPointer&lt;*&gt;?): Int<br>fun DwmEnableBlurBehindWindow(hWnd: CValuesRef&lt;*&gt;?, pBlurBehind: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenableblurbehindwindow">Microsoft</a></div>
+<div class="d" id="DwmEnableComposition"><code>fun DwmEnableComposition(uCompositionAction: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenablecomposition">Microsoft</a></div>
+<div class="d" id="DwmEnableMMCSS"><code>fun DwmEnableMMCSS(fEnableMMCSS: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenablemmcss">Microsoft</a></div>
+<div class="d" id="DwmExtendFrameIntoClientArea"><code>fun DwmExtendFrameIntoClientArea(hWnd: CPointer&lt;*&gt;?, pMarInset: CPointer&lt;*&gt;?): Int<br>fun DwmExtendFrameIntoClientArea(hWnd: CValuesRef&lt;*&gt;?, pMarInset: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmextendframeintoclientarea">Microsoft</a></div>
+<div class="d" id="DwmGetColorizationColor"><code>fun DwmGetColorizationColor(pcrColorization: CPointer&lt;*&gt;?, pfOpaqueBlend: CPointer&lt;*&gt;?): Int<br>fun DwmGetColorizationColor(pcrColorization: CValuesRef&lt;*&gt;?, pfOpaqueBlend: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetcolorizationcolor">Microsoft</a></div>
+<div class="d" id="DwmGetCompositionTimingInfo"><code>fun DwmGetCompositionTimingInfo(hwnd: CPointer&lt;*&gt;?, pTimingInfo: CPointer&lt;*&gt;?): Int<br>fun DwmGetCompositionTimingInfo(hwnd: CValuesRef&lt;*&gt;?, pTimingInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetcompositiontiminginfo">Microsoft</a></div>
+<div class="d" id="DwmGetWindowAttribute"><code>fun DwmGetWindowAttribute(hwnd: CPointer&lt;*&gt;?, dwAttribute: UInt, pvAttribute: CPointer&lt;*&gt;?, cbAttribute: UInt): Int<br>fun DwmGetWindowAttribute(hwnd: CValuesRef&lt;*&gt;?, dwAttribute: UInt, pvAttribute: CValuesRef&lt;*&gt;?, cbAttribute: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetwindowattribute">Microsoft</a></div>
+<div class="d" id="DwmIsCompositionEnabled"><code>fun DwmIsCompositionEnabled(pfEnabled: CPointer&lt;*&gt;?): Int<br>fun DwmIsCompositionEnabled(pfEnabled: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmiscompositionenabled">Microsoft</a></div>
+<div class="d" id="DwmModifyPreviousDxFrameDuration"><code>fun DwmModifyPreviousDxFrameDuration(hwnd: CPointer&lt;*&gt;?, cRefreshes: Int, fRelative: Int): Int<br>fun DwmModifyPreviousDxFrameDuration(hwnd: CValuesRef&lt;*&gt;?, cRefreshes: Int, fRelative: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmmodifypreviousdxframeduration">Microsoft</a></div>
+<div class="d" id="DwmQueryThumbnailSourceSize"><code>fun DwmQueryThumbnailSourceSize(hThumbnail: Long, pSize: CPointer&lt;*&gt;?): Int<br>fun DwmQueryThumbnailSourceSize(hThumbnail: Long, pSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmquerythumbnailsourcesize">Microsoft</a></div>
+<div class="d" id="DwmRegisterThumbnail"><code>fun DwmRegisterThumbnail(hwndDestination: CPointer&lt;*&gt;?, hwndSource: CPointer&lt;*&gt;?, phThumbnailId: CPointer&lt;*&gt;?): Int<br>fun DwmRegisterThumbnail(hwndDestination: CValuesRef&lt;*&gt;?, hwndSource: CValuesRef&lt;*&gt;?, phThumbnailId: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmregisterthumbnail">Microsoft</a></div>
+<div class="d" id="DwmSetDxFrameDuration"><code>fun DwmSetDxFrameDuration(hwnd: CPointer&lt;*&gt;?, cRefreshes: Int): Int<br>fun DwmSetDxFrameDuration(hwnd: CValuesRef&lt;*&gt;?, cRefreshes: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmsetdxframeduration">Microsoft</a></div>
+<div class="d" id="DwmSetPresentParameters"><code>fun DwmSetPresentParameters(hwnd: CPointer&lt;*&gt;?, pPresentParams: CPointer&lt;*&gt;?): Int<br>fun DwmSetPresentParameters(hwnd: CValuesRef&lt;*&gt;?, pPresentParams: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmsetpresentparameters">Microsoft</a></div>
+<div class="d" id="DwmSetWindowAttribute"><code>fun DwmSetWindowAttribute(hwnd: CPointer&lt;*&gt;?, dwAttribute: UInt, pvAttribute: CPointer&lt;*&gt;?, cbAttribute: UInt): Int<br>fun DwmSetWindowAttribute(hwnd: CValuesRef&lt;*&gt;?, dwAttribute: UInt, pvAttribute: CValuesRef&lt;*&gt;?, cbAttribute: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmsetwindowattribute">Microsoft</a></div>
+<div class="d" id="DwmUnregisterThumbnail"><code>fun DwmUnregisterThumbnail(hThumbnailId: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmunregisterthumbnail">Microsoft</a></div>
+<div class="d" id="DwmUpdateThumbnailProperties"><code>fun DwmUpdateThumbnailProperties(hThumbnailId: Long, ptnProperties: CPointer&lt;*&gt;?): Int<br>fun DwmUpdateThumbnailProperties(hThumbnailId: Long, ptnProperties: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmupdatethumbnailproperties">Microsoft</a></div>
+<div class="d" id="DwmSetIconicThumbnail"><code>fun DwmSetIconicThumbnail(hwnd: CPointer&lt;*&gt;?, hbmp: CPointer&lt;*&gt;?, dwSITFlags: UInt): Int<br>fun DwmSetIconicThumbnail(hwnd: CValuesRef&lt;*&gt;?, hbmp: CValuesRef&lt;*&gt;?, dwSITFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmseticonicthumbnail">Microsoft</a></div>
+<div class="d" id="DwmSetIconicLivePreviewBitmap"><code>fun DwmSetIconicLivePreviewBitmap(hwnd: CPointer&lt;*&gt;?, hbmp: CPointer&lt;*&gt;?, pptClient: CPointer&lt;*&gt;?, dwSITFlags: UInt): Int<br>fun DwmSetIconicLivePreviewBitmap(hwnd: CValuesRef&lt;*&gt;?, hbmp: CValuesRef&lt;*&gt;?, pptClient: CValuesRef&lt;*&gt;?, dwSITFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmseticoniclivepreviewbitmap">Microsoft</a></div>
+<div class="d" id="DwmInvalidateIconicBitmaps"><code>fun DwmInvalidateIconicBitmaps(hwnd: CPointer&lt;*&gt;?): Int<br>fun DwmInvalidateIconicBitmaps(hwnd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwminvalidateiconicbitmaps">Microsoft</a></div>
+<div class="d" id="DwmAttachMilContent"><code>fun DwmAttachMilContent(hwnd: CPointer&lt;*&gt;?): Int<br>fun DwmAttachMilContent(hwnd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmattachmilcontent">Microsoft</a></div>
+<div class="d" id="DwmDetachMilContent"><code>fun DwmDetachMilContent(hwnd: CPointer&lt;*&gt;?): Int<br>fun DwmDetachMilContent(hwnd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmdetachmilcontent">Microsoft</a></div>
+<div class="d" id="DwmFlush"><code>fun DwmFlush(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmflush">Microsoft</a></div>
+<div class="d" id="DwmGetGraphicsStreamTransformHint"><code>fun DwmGetGraphicsStreamTransformHint(uIndex: UInt, pTransform: CPointer&lt;*&gt;?): Int<br>fun DwmGetGraphicsStreamTransformHint(uIndex: UInt, pTransform: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetgraphicsstreamtransformhint">Microsoft</a></div>
+<div class="d" id="DwmGetGraphicsStreamClient"><code>fun DwmGetGraphicsStreamClient(uIndex: UInt, pClientUuid: CPointer&lt;*&gt;?): Int<br>fun DwmGetGraphicsStreamClient(uIndex: UInt, pClientUuid: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetgraphicsstreamclient">Microsoft</a></div>
+<div class="d" id="DwmGetTransportAttributes"><code>fun DwmGetTransportAttributes(pfIsRemoting: CPointer&lt;*&gt;?, pfIsConnected: CPointer&lt;*&gt;?, pDwGeneration: CPointer&lt;*&gt;?): Int<br>fun DwmGetTransportAttributes(pfIsRemoting: CValuesRef&lt;*&gt;?, pfIsConnected: CValuesRef&lt;*&gt;?, pDwGeneration: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgettransportattributes">Microsoft</a></div>
+<div class="d" id="DwmTransitionOwnedWindow"><code>fun DwmTransitionOwnedWindow(hwnd: CPointer&lt;*&gt;?, target: Int): Int<br>fun DwmTransitionOwnedWindow(hwnd: CValuesRef&lt;*&gt;?, target: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmtransitionownedwindow">Microsoft</a></div>
+<div class="d" id="DwmRenderGesture"><code>fun DwmRenderGesture(gt: Int, cContacts: UInt, pdwPointerID: CPointer&lt;*&gt;?, pPoints: CPointer&lt;*&gt;?): Int<br>fun DwmRenderGesture(gt: Int, cContacts: UInt, pdwPointerID: CValuesRef&lt;*&gt;?, pPoints: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmrendergesture">Microsoft</a></div>
+<div class="d" id="DwmTetherContact"><code>fun DwmTetherContact(dwPointerID: UInt, fEnable: Int, ptTether: CValue&lt;platform.windows.POINT&gt;): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmtethercontact">Microsoft</a></div>
+<div class="d" id="DwmShowContact"><code>fun DwmShowContact(dwPointerID: UInt, eShowContact: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmshowcontact">Microsoft</a></div>
+<div class="d" id="DwmGetUnmetTabRequirements"><code>fun DwmGetUnmetTabRequirements(appWindow: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): Int<br>fun DwmGetUnmetTabRequirements(appWindow: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetunmettabrequirements">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="DWM_BB_ENABLE"><code>const val DWM_BB_ENABLE: UInt = 0x1u</code></div>
+<div class="d" id="DWM_BB_BLURREGION"><code>const val DWM_BB_BLURREGION: UInt = 0x2u</code></div>
+<div class="d" id="DWM_BB_TRANSITIONONMAXIMIZED"><code>const val DWM_BB_TRANSITIONONMAXIMIZED: UInt = 0x4u</code></div>
+<div class="d" id="DWMWA_COLOR_DEFAULT"><code>const val DWMWA_COLOR_DEFAULT: UInt = 0xffffffffu</code></div>
+<div class="d" id="DWMWA_COLOR_NONE"><code>const val DWMWA_COLOR_NONE: UInt = 0xfffffffeu</code></div>
+<div class="d" id="DWM_CLOAKED_APP"><code>const val DWM_CLOAKED_APP: UInt = 0x1u</code></div>
+<div class="d" id="DWM_CLOAKED_SHELL"><code>const val DWM_CLOAKED_SHELL: UInt = 0x2u</code></div>
+<div class="d" id="DWM_CLOAKED_INHERITED"><code>const val DWM_CLOAKED_INHERITED: UInt = 0x4u</code></div>
+<div class="d" id="DWM_TNP_RECTDESTINATION"><code>const val DWM_TNP_RECTDESTINATION: UInt = 0x1u</code></div>
+<div class="d" id="DWM_TNP_RECTSOURCE"><code>const val DWM_TNP_RECTSOURCE: UInt = 0x2u</code></div>
+<div class="d" id="DWM_TNP_OPACITY"><code>const val DWM_TNP_OPACITY: UInt = 0x4u</code></div>
+<div class="d" id="DWM_TNP_VISIBLE"><code>const val DWM_TNP_VISIBLE: UInt = 0x8u</code></div>
+<div class="d" id="DWM_TNP_SOURCECLIENTAREAONLY"><code>const val DWM_TNP_SOURCECLIENTAREAONLY: UInt = 0x10u</code></div>
+<div class="d" id="DWM_FRAME_DURATION_DEFAULT"><code>const val DWM_FRAME_DURATION_DEFAULT: Int = -1</code></div>
+<div class="d" id="DWM_EC_DISABLECOMPOSITION"><code>const val DWM_EC_DISABLECOMPOSITION: UInt = 0x0u</code></div>
+<div class="d" id="DWM_EC_ENABLECOMPOSITION"><code>const val DWM_EC_ENABLECOMPOSITION: UInt = 0x1u</code></div>
+<div class="d" id="DWM_SIT_DISPLAYFRAME"><code>const val DWM_SIT_DISPLAYFRAME: UInt = 0x1u</code></div>
+<div class="d" id="c_DwmMaxQueuedBuffers"><code>const val c_DwmMaxQueuedBuffers: UInt = 0x8u</code></div>
+<div class="d" id="c_DwmMaxMonitors"><code>const val c_DwmMaxMonitors: UInt = 0x10u</code></div>
+<div class="d" id="c_DwmMaxAdapters"><code>const val c_DwmMaxAdapters: UInt = 0x10u</code></div>
+<div class="d" id="DWMFLIP3D_DEFAULT"><code>const val DWMFLIP3D_DEFAULT: Int = 0</code></div>
+<div class="d" id="DWMFLIP3D_EXCLUDEBELOW"><code>const val DWMFLIP3D_EXCLUDEBELOW: Int = 1</code></div>
+<div class="d" id="DWMFLIP3D_EXCLUDEABOVE"><code>const val DWMFLIP3D_EXCLUDEABOVE: Int = 2</code></div>
+<div class="d" id="DWMFLIP3D_LAST"><code>const val DWMFLIP3D_LAST: Int = 3</code></div>
+<div class="d" id="DWMNCRP_USEWINDOWSTYLE"><code>const val DWMNCRP_USEWINDOWSTYLE: Int = 0</code></div>
+<div class="d" id="DWMNCRP_DISABLED"><code>const val DWMNCRP_DISABLED: Int = 1</code></div>
+<div class="d" id="DWMNCRP_ENABLED"><code>const val DWMNCRP_ENABLED: Int = 2</code></div>
+<div class="d" id="DWMNCRP_LAST"><code>const val DWMNCRP_LAST: Int = 3</code></div>
+<div class="d" id="DWMTRANSITION_OWNEDWINDOW_NULL"><code>const val DWMTRANSITION_OWNEDWINDOW_NULL: Int = -1</code></div>
+<div class="d" id="DWMTRANSITION_OWNEDWINDOW_REPOSITION"><code>const val DWMTRANSITION_OWNEDWINDOW_REPOSITION: Int = 0</code></div>
+<div class="d" id="DWMWA_NCRENDERING_ENABLED"><code>const val DWMWA_NCRENDERING_ENABLED: Int = 1</code></div>
+<div class="d" id="DWMWA_NCRENDERING_POLICY"><code>const val DWMWA_NCRENDERING_POLICY: Int = 2</code></div>
+<div class="d" id="DWMWA_TRANSITIONS_FORCEDISABLED"><code>const val DWMWA_TRANSITIONS_FORCEDISABLED: Int = 3</code></div>
+<div class="d" id="DWMWA_ALLOW_NCPAINT"><code>const val DWMWA_ALLOW_NCPAINT: Int = 4</code></div>
+<div class="d" id="DWMWA_CAPTION_BUTTON_BOUNDS"><code>const val DWMWA_CAPTION_BUTTON_BOUNDS: Int = 5</code></div>
+<div class="d" id="DWMWA_NONCLIENT_RTL_LAYOUT"><code>const val DWMWA_NONCLIENT_RTL_LAYOUT: Int = 6</code></div>
+<div class="d" id="DWMWA_FORCE_ICONIC_REPRESENTATION"><code>const val DWMWA_FORCE_ICONIC_REPRESENTATION: Int = 7</code></div>
+<div class="d" id="DWMWA_FLIP3D_POLICY"><code>const val DWMWA_FLIP3D_POLICY: Int = 8</code></div>
+<div class="d" id="DWMWA_EXTENDED_FRAME_BOUNDS"><code>const val DWMWA_EXTENDED_FRAME_BOUNDS: Int = 9</code></div>
+<div class="d" id="DWMWA_HAS_ICONIC_BITMAP"><code>const val DWMWA_HAS_ICONIC_BITMAP: Int = 10</code></div>
+<div class="d" id="DWMWA_DISALLOW_PEEK"><code>const val DWMWA_DISALLOW_PEEK: Int = 11</code></div>
+<div class="d" id="DWMWA_EXCLUDED_FROM_PEEK"><code>const val DWMWA_EXCLUDED_FROM_PEEK: Int = 12</code></div>
+<div class="d" id="DWMWA_CLOAK"><code>const val DWMWA_CLOAK: Int = 13</code></div>
+<div class="d" id="DWMWA_CLOAKED"><code>const val DWMWA_CLOAKED: Int = 14</code></div>
+<div class="d" id="DWMWA_FREEZE_REPRESENTATION"><code>const val DWMWA_FREEZE_REPRESENTATION: Int = 15</code></div>
+<div class="d" id="DWMWA_PASSIVE_UPDATE_MODE"><code>const val DWMWA_PASSIVE_UPDATE_MODE: Int = 16</code></div>
+<div class="d" id="DWMWA_USE_HOSTBACKDROPBRUSH"><code>const val DWMWA_USE_HOSTBACKDROPBRUSH: Int = 17</code></div>
+<div class="d" id="DWMWA_USE_IMMERSIVE_DARK_MODE"><code>const val DWMWA_USE_IMMERSIVE_DARK_MODE: Int = 20</code></div>
+<div class="d" id="DWMWA_WINDOW_CORNER_PREFERENCE"><code>const val DWMWA_WINDOW_CORNER_PREFERENCE: Int = 33</code></div>
+<div class="d" id="DWMWA_BORDER_COLOR"><code>const val DWMWA_BORDER_COLOR: Int = 34</code></div>
+<div class="d" id="DWMWA_CAPTION_COLOR"><code>const val DWMWA_CAPTION_COLOR: Int = 35</code></div>
+<div class="d" id="DWMWA_TEXT_COLOR"><code>const val DWMWA_TEXT_COLOR: Int = 36</code></div>
+<div class="d" id="DWMWA_VISIBLE_FRAME_BORDER_THICKNESS"><code>const val DWMWA_VISIBLE_FRAME_BORDER_THICKNESS: Int = 37</code></div>
+<div class="d" id="DWMWA_SYSTEMBACKDROP_TYPE"><code>const val DWMWA_SYSTEMBACKDROP_TYPE: Int = 38</code></div>
+<div class="d" id="DWMWA_REDIRECTIONBITMAP_ALPHA"><code>const val DWMWA_REDIRECTIONBITMAP_ALPHA: Int = 39</code></div>
+<div class="d" id="DWMWA_BORDER_MARGINS"><code>const val DWMWA_BORDER_MARGINS: Int = 40</code></div>
+<div class="d" id="DWMWA_LAST"><code>const val DWMWA_LAST: Int = 41</code></div>
+<div class="d" id="DWMSC_DOWN"><code>const val DWMSC_DOWN: UInt = 0x1u</code></div>
+<div class="d" id="DWMSC_UP"><code>const val DWMSC_UP: UInt = 0x2u</code></div>
+<div class="d" id="DWMSC_DRAG"><code>const val DWMSC_DRAG: UInt = 0x4u</code></div>
+<div class="d" id="DWMSC_HOLD"><code>const val DWMSC_HOLD: UInt = 0x8u</code></div>
+<div class="d" id="DWMSC_PENBARREL"><code>const val DWMSC_PENBARREL: UInt = 0x10u</code></div>
+<div class="d" id="DWMSC_NONE"><code>const val DWMSC_NONE: UInt = 0x0u</code></div>
+<div class="d" id="DWMSC_ALL"><code>const val DWMSC_ALL: UInt = 0xffffffffu</code></div>
+<div class="d" id="DWM_SOURCE_FRAME_SAMPLING_POINT"><code>const val DWM_SOURCE_FRAME_SAMPLING_POINT: Int = 0</code></div>
+<div class="d" id="DWM_SOURCE_FRAME_SAMPLING_COVERAGE"><code>const val DWM_SOURCE_FRAME_SAMPLING_COVERAGE: Int = 1</code></div>
+<div class="d" id="DWM_SOURCE_FRAME_SAMPLING_LAST"><code>const val DWM_SOURCE_FRAME_SAMPLING_LAST: Int = 2</code></div>
+<div class="d" id="DWMSBT_AUTO"><code>const val DWMSBT_AUTO: Int = 0</code></div>
+<div class="d" id="DWMSBT_NONE"><code>const val DWMSBT_NONE: Int = 1</code></div>
+<div class="d" id="DWMSBT_MAINWINDOW"><code>const val DWMSBT_MAINWINDOW: Int = 2</code></div>
+<div class="d" id="DWMSBT_TRANSIENTWINDOW"><code>const val DWMSBT_TRANSIENTWINDOW: Int = 3</code></div>
+<div class="d" id="DWMSBT_TABBEDWINDOW"><code>const val DWMSBT_TABBEDWINDOW: Int = 4</code></div>
+<div class="d" id="DWMTWR_NONE"><code>const val DWMTWR_NONE: Int = 0</code></div>
+<div class="d" id="DWMTWR_IMPLEMENTED_BY_SYSTEM"><code>const val DWMTWR_IMPLEMENTED_BY_SYSTEM: Int = 1</code></div>
+<div class="d" id="DWMTWR_WINDOW_RELATIONSHIP"><code>const val DWMTWR_WINDOW_RELATIONSHIP: Int = 2</code></div>
+<div class="d" id="DWMTWR_WINDOW_STYLES"><code>const val DWMTWR_WINDOW_STYLES: Int = 4</code></div>
+<div class="d" id="DWMTWR_WINDOW_REGION"><code>const val DWMTWR_WINDOW_REGION: Int = 8</code></div>
+<div class="d" id="DWMTWR_WINDOW_DWM_ATTRIBUTES"><code>const val DWMTWR_WINDOW_DWM_ATTRIBUTES: Int = 16</code></div>
+<div class="d" id="DWMTWR_WINDOW_MARGINS"><code>const val DWMTWR_WINDOW_MARGINS: Int = 32</code></div>
+<div class="d" id="DWMTWR_TABBING_ENABLED"><code>const val DWMTWR_TABBING_ENABLED: Int = 64</code></div>
+<div class="d" id="DWMTWR_USER_POLICY"><code>const val DWMTWR_USER_POLICY: Int = 128</code></div>
+<div class="d" id="DWMTWR_GROUP_POLICY"><code>const val DWMTWR_GROUP_POLICY: Int = 256</code></div>
+<div class="d" id="DWMTWR_APP_COMPAT"><code>const val DWMTWR_APP_COMPAT: Int = 512</code></div>
+<div class="d" id="DWMWCP_DEFAULT"><code>const val DWMWCP_DEFAULT: Int = 0</code></div>
+<div class="d" id="DWMWCP_DONOTROUND"><code>const val DWMWCP_DONOTROUND: Int = 1</code></div>
+<div class="d" id="DWMWCP_ROUND"><code>const val DWMWCP_ROUND: Int = 2</code></div>
+<div class="d" id="DWMWCP_ROUNDSMALL"><code>const val DWMWCP_ROUNDSMALL: Int = 3</code></div>
+<div class="d" id="GT_PEN_TAP"><code>const val GT_PEN_TAP: Int = 0</code></div>
+<div class="d" id="GT_PEN_DOUBLETAP"><code>const val GT_PEN_DOUBLETAP: Int = 1</code></div>
+<div class="d" id="GT_PEN_RIGHTTAP"><code>const val GT_PEN_RIGHTTAP: Int = 2</code></div>
+<div class="d" id="GT_PEN_PRESSANDHOLD"><code>const val GT_PEN_PRESSANDHOLD: Int = 3</code></div>
+<div class="d" id="GT_PEN_PRESSANDHOLDABORT"><code>const val GT_PEN_PRESSANDHOLDABORT: Int = 4</code></div>
+<div class="d" id="GT_TOUCH_TAP"><code>const val GT_TOUCH_TAP: Int = 5</code></div>
+<div class="d" id="GT_TOUCH_DOUBLETAP"><code>const val GT_TOUCH_DOUBLETAP: Int = 6</code></div>
+<div class="d" id="GT_TOUCH_RIGHTTAP"><code>const val GT_TOUCH_RIGHTTAP: Int = 7</code></div>
+<div class="d" id="GT_TOUCH_PRESSANDHOLD"><code>const val GT_TOUCH_PRESSANDHOLD: Int = 8</code></div>
+<div class="d" id="GT_TOUCH_PRESSANDHOLDABORT"><code>const val GT_TOUCH_PRESSANDHOLDABORT: Int = 9</code></div>
+<div class="d" id="GT_TOUCH_PRESSANDTAP"><code>const val GT_TOUCH_PRESSANDTAP: Int = 10</code></div>
+</main>
+</body>
+</html>

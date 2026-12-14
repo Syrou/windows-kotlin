@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Graphics.OpenGL</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Graphics.OpenGL</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-graphics-opengl:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.graphics.opengl.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="EMRPIXELFORMAT"><code>class EMRPIXELFORMAT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-emrpixelformat">Microsoft</a><ul><li><code>val emr: windows.win32.graphics.gdi.EMR</code></li><li><code>val pfd: PIXELFORMATDESCRIPTOR</code></li></ul></div>
+<div class="d" id="GLUnurbs"><code>typealias GLUnurbs = Long</code></div>
+<div class="d" id="GLUquadric"><code>typealias GLUquadric = Long</code></div>
+<div class="d" id="GLUtesselator"><code>typealias GLUtesselator = Long</code></div>
+<div class="d" id="GLYPHMETRICSFLOAT"><code>class GLYPHMETRICSFLOAT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-glyphmetricsfloat">Microsoft</a><ul><li><code>var gmfBlackBoxX: Float</code></li><li><code>var gmfBlackBoxY: Float</code></li><li><code>val gmfptGlyphOrigin: POINTFLOAT</code></li><li><code>var gmfCellIncX: Float</code></li><li><code>var gmfCellIncY: Float</code></li></ul></div>
+<div class="d" id="HGLRC"><code>typealias HGLRC = COpaquePointer?</code></div>
+<div class="d" id="LAYERPLANEDESCRIPTOR"><code>class LAYERPLANEDESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-layerplanedescriptor">Microsoft</a><ul><li><code>var nSize: UShort</code></li><li><code>var nVersion: UShort</code></li><li><code>var dwFlags: UInt</code></li><li><code>var iPixelType: UByte</code></li><li><code>var cColorBits: UByte</code></li><li><code>var cRedBits: UByte</code></li><li><code>var cRedShift: UByte</code></li><li><code>var cGreenBits: UByte</code></li><li><code>var cGreenShift: UByte</code></li><li><code>var cBlueBits: UByte</code></li><li><code>var cBlueShift: UByte</code></li><li><code>var cAlphaBits: UByte</code></li><li><code>var cAlphaShift: UByte</code></li><li><code>var cAccumBits: UByte</code></li><li><code>var cAccumRedBits: UByte</code></li><li><code>var cAccumGreenBits: UByte</code></li><li><code>var cAccumBlueBits: UByte</code></li><li><code>var cAccumAlphaBits: UByte</code></li><li><code>var cDepthBits: UByte</code></li><li><code>var cStencilBits: UByte</code></li><li><code>var cAuxBuffers: UByte</code></li><li><code>var iLayerPlane: UByte</code></li><li><code>var bReserved: UByte</code></li><li><code>var crTransparent: UInt</code></li></ul></div>
+<div class="d" id="PFD_FLAGS"><code>typealias PFD_FLAGS = UInt</code></div>
+<div class="d" id="PFD_LAYER_TYPE"><code>typealias PFD_LAYER_TYPE = Byte</code></div>
+<div class="d" id="PFD_PIXEL_TYPE"><code>typealias PFD_PIXEL_TYPE = UByte</code></div>
+<div class="d" id="PIXELFORMATDESCRIPTOR"><code>class PIXELFORMATDESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-pixelformatdescriptor">Microsoft</a><ul><li><code>var nSize: UShort</code></li><li><code>var nVersion: UShort</code></li><li><code>var dwFlags: UInt</code></li><li><code>var iPixelType: UByte</code></li><li><code>var cColorBits: UByte</code></li><li><code>var cRedBits: UByte</code></li><li><code>var cRedShift: UByte</code></li><li><code>var cGreenBits: UByte</code></li><li><code>var cGreenShift: UByte</code></li><li><code>var cBlueBits: UByte</code></li><li><code>var cBlueShift: UByte</code></li><li><code>var cAlphaBits: UByte</code></li><li><code>var cAlphaShift: UByte</code></li><li><code>var cAccumBits: UByte</code></li><li><code>var cAccumRedBits: UByte</code></li><li><code>var cAccumGreenBits: UByte</code></li><li><code>var cAccumBlueBits: UByte</code></li><li><code>var cAccumAlphaBits: UByte</code></li><li><code>var cDepthBits: UByte</code></li><li><code>var cStencilBits: UByte</code></li><li><code>var cAuxBuffers: UByte</code></li><li><code>var iLayerType: UByte</code></li><li><code>var bReserved: UByte</code></li><li><code>var dwLayerMask: UInt</code></li><li><code>var dwVisibleMask: UInt</code></li><li><code>var dwDamageMask: UInt</code></li></ul></div>
+<div class="d" id="POINTFLOAT"><code>class POINTFLOAT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-pointfloat">Microsoft</a><ul><li><code>var x: Float</code></li><li><code>var y: Float</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="ChoosePixelFormat"><code>fun ChoosePixelFormat(hdc: CPointer&lt;*&gt;?, ppfd: CPointer&lt;*&gt;?): Int<br>fun ChoosePixelFormat(hdc: CValuesRef&lt;*&gt;?, ppfd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-choosepixelformat">Microsoft</a></div>
+<div class="d" id="DescribePixelFormat"><code>fun DescribePixelFormat(hdc: CPointer&lt;*&gt;?, iPixelFormat: Int, nBytes: UInt, ppfd: CPointer&lt;*&gt;?): Int<br>fun DescribePixelFormat(hdc: CValuesRef&lt;*&gt;?, iPixelFormat: Int, nBytes: UInt, ppfd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-describepixelformat">Microsoft</a></div>
+<div class="d" id="GetPixelFormat"><code>fun GetPixelFormat(hdc: CPointer&lt;*&gt;?): Int<br>fun GetPixelFormat(hdc: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getpixelformat">Microsoft</a></div>
+<div class="d" id="SetPixelFormat"><code>fun SetPixelFormat(hdc: CPointer&lt;*&gt;?, format: Int, ppfd: CPointer&lt;*&gt;?): Int<br>fun SetPixelFormat(hdc: CValuesRef&lt;*&gt;?, format: Int, ppfd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-setpixelformat">Microsoft</a></div>
+<div class="d" id="GetEnhMetaFilePixelFormat"><code>fun GetEnhMetaFilePixelFormat(hemf: CPointer&lt;*&gt;?, cbBuffer: UInt, ppfd: CPointer&lt;*&gt;?): UInt<br>fun GetEnhMetaFilePixelFormat(hemf: CValuesRef&lt;*&gt;?, cbBuffer: UInt, ppfd: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getenhmetafilepixelformat">Microsoft</a></div>
+<div class="d" id="wglCopyContext"><code>fun wglCopyContext(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: UInt): Int<br>fun wglCopyContext(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglcopycontext">Microsoft</a></div>
+<div class="d" id="wglCreateContext"><code>fun wglCreateContext(param0: CPointer&lt;*&gt;?): COpaquePointer?<br>fun wglCreateContext(param0: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglcreatecontext">Microsoft</a></div>
+<div class="d" id="wglCreateLayerContext"><code>fun wglCreateLayerContext(param0: CPointer&lt;*&gt;?, param1: Int): COpaquePointer?<br>fun wglCreateLayerContext(param0: CValuesRef&lt;*&gt;?, param1: Int): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglcreatelayercontext">Microsoft</a></div>
+<div class="d" id="wglDeleteContext"><code>fun wglDeleteContext(param0: CPointer&lt;*&gt;?): Int<br>fun wglDeleteContext(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wgldeletecontext">Microsoft</a></div>
+<div class="d" id="wglGetCurrentContext"><code>fun wglGetCurrentContext(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglgetcurrentcontext">Microsoft</a></div>
+<div class="d" id="wglGetCurrentDC"><code>fun wglGetCurrentDC(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglgetcurrentdc">Microsoft</a></div>
+<div class="d" id="wglGetProcAddress"><code>fun wglGetProcAddress(param0: CPointer&lt;*&gt;?): COpaquePointer?<br>fun wglGetProcAddress(param0: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglgetprocaddress">Microsoft</a></div>
+<div class="d" id="wglMakeCurrent"><code>fun wglMakeCurrent(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?): Int<br>fun wglMakeCurrent(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglmakecurrent">Microsoft</a></div>
+<div class="d" id="wglShareLists"><code>fun wglShareLists(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?): Int<br>fun wglShareLists(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglsharelists">Microsoft</a></div>
+<div class="d" id="wglUseFontBitmapsA"><code>fun wglUseFontBitmapsA(param0: CPointer&lt;*&gt;?, param1: UInt, param2: UInt, param3: UInt): Int<br>fun wglUseFontBitmapsA(param0: CValuesRef&lt;*&gt;?, param1: UInt, param2: UInt, param3: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglusefontbitmapsa">Microsoft</a></div>
+<div class="d" id="wglUseFontBitmapsW"><code>fun wglUseFontBitmapsW(param0: CPointer&lt;*&gt;?, param1: UInt, param2: UInt, param3: UInt): Int<br>fun wglUseFontBitmapsW(param0: CValuesRef&lt;*&gt;?, param1: UInt, param2: UInt, param3: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglusefontbitmapsw">Microsoft</a></div>
+<div class="d" id="SwapBuffers"><code>fun SwapBuffers(param0: CPointer&lt;*&gt;?): Int<br>fun SwapBuffers(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-swapbuffers">Microsoft</a></div>
+<div class="d" id="wglUseFontOutlinesA"><code>fun wglUseFontOutlinesA(param0: CPointer&lt;*&gt;?, param1: UInt, param2: UInt, param3: UInt, param4: Float, param5: Float, param6: Int, param7: CPointer&lt;*&gt;?): Int<br>fun wglUseFontOutlinesA(param0: CValuesRef&lt;*&gt;?, param1: UInt, param2: UInt, param3: UInt, param4: Float, param5: Float, param6: Int, param7: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglusefontoutlinesa">Microsoft</a></div>
+<div class="d" id="wglUseFontOutlinesW"><code>fun wglUseFontOutlinesW(param0: CPointer&lt;*&gt;?, param1: UInt, param2: UInt, param3: UInt, param4: Float, param5: Float, param6: Int, param7: CPointer&lt;*&gt;?): Int<br>fun wglUseFontOutlinesW(param0: CValuesRef&lt;*&gt;?, param1: UInt, param2: UInt, param3: UInt, param4: Float, param5: Float, param6: Int, param7: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglusefontoutlinesw">Microsoft</a></div>
+<div class="d" id="wglDescribeLayerPlane"><code>fun wglDescribeLayerPlane(param0: CPointer&lt;*&gt;?, param1: Int, param2: Int, param3: UInt, param4: CPointer&lt;*&gt;?): Int<br>fun wglDescribeLayerPlane(param0: CValuesRef&lt;*&gt;?, param1: Int, param2: Int, param3: UInt, param4: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wgldescribelayerplane">Microsoft</a></div>
+<div class="d" id="wglSetLayerPaletteEntries"><code>fun wglSetLayerPaletteEntries(param0: CPointer&lt;*&gt;?, param1: Int, param2: Int, param3: Int, param4: CPointer&lt;*&gt;?): Int<br>fun wglSetLayerPaletteEntries(param0: CValuesRef&lt;*&gt;?, param1: Int, param2: Int, param3: Int, param4: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglsetlayerpaletteentries">Microsoft</a></div>
+<div class="d" id="wglGetLayerPaletteEntries"><code>fun wglGetLayerPaletteEntries(param0: CPointer&lt;*&gt;?, param1: Int, param2: Int, param3: Int, param4: CPointer&lt;*&gt;?): Int<br>fun wglGetLayerPaletteEntries(param0: CValuesRef&lt;*&gt;?, param1: Int, param2: Int, param3: Int, param4: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglgetlayerpaletteentries">Microsoft</a></div>
+<div class="d" id="wglRealizeLayerPalette"><code>fun wglRealizeLayerPalette(param0: CPointer&lt;*&gt;?, param1: Int, param2: Int): Int<br>fun wglRealizeLayerPalette(param0: CValuesRef&lt;*&gt;?, param1: Int, param2: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglrealizelayerpalette">Microsoft</a></div>
+<div class="d" id="wglSwapLayerBuffers"><code>fun wglSwapLayerBuffers(param0: CPointer&lt;*&gt;?, param1: UInt): Int<br>fun wglSwapLayerBuffers(param0: CValuesRef&lt;*&gt;?, param1: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglswaplayerbuffers">Microsoft</a></div>
+<div class="d" id="glAccum"><code>fun glAccum(op0: UInt, value0: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glaccum">Microsoft</a></div>
+<div class="d" id="glAlphaFunc"><code>fun glAlphaFunc(func: UInt, ref: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glalphafunc">Microsoft</a></div>
+<div class="d" id="glAreTexturesResident"><code>fun glAreTexturesResident(n: Int, textures: CPointer&lt;*&gt;?, residences: CPointer&lt;*&gt;?): UByte<br>fun glAreTexturesResident(n: Int, textures: CValuesRef&lt;*&gt;?, residences: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glaretexturesresident">Microsoft</a></div>
+<div class="d" id="glArrayElement"><code>fun glArrayElement(i: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glarrayelement">Microsoft</a></div>
+<div class="d" id="glBegin"><code>fun glBegin(mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glbegin">Microsoft</a></div>
+<div class="d" id="glBindTexture"><code>fun glBindTexture(target: UInt, texture: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glbindtexture">Microsoft</a></div>
+<div class="d" id="glBitmap"><code>fun glBitmap(width: Int, height: Int, xorig: Float, yorig: Float, xmove: Float, ymove: Float, bitmap: CPointer&lt;*&gt;?): Unit<br>fun glBitmap(width: Int, height: Int, xorig: Float, yorig: Float, xmove: Float, ymove: Float, bitmap: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glbitmap">Microsoft</a></div>
+<div class="d" id="glBlendFunc"><code>fun glBlendFunc(sfactor: UInt, dfactor: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glblendfunc">Microsoft</a></div>
+<div class="d" id="glCallList"><code>fun glCallList(list: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcalllist">Microsoft</a></div>
+<div class="d" id="glCallLists"><code>fun glCallLists(n: Int, type: UInt, lists: CPointer&lt;*&gt;?): Unit<br>fun glCallLists(n: Int, type: UInt, lists: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcalllists">Microsoft</a></div>
+<div class="d" id="glClear"><code>fun glClear(mask: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glclear">Microsoft</a></div>
+<div class="d" id="glClearAccum"><code>fun glClearAccum(red: Float, green: Float, blue: Float, alpha: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glclearaccum">Microsoft</a></div>
+<div class="d" id="glClearColor"><code>fun glClearColor(red: Float, green: Float, blue: Float, alpha: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glclearcolor">Microsoft</a></div>
+<div class="d" id="glClearDepth"><code>fun glClearDepth(depth: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcleardepth">Microsoft</a></div>
+<div class="d" id="glClearIndex"><code>fun glClearIndex(c: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glclearindex">Microsoft</a></div>
+<div class="d" id="glClearStencil"><code>fun glClearStencil(s: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glclearstencil">Microsoft</a></div>
+<div class="d" id="glClipPlane"><code>fun glClipPlane(plane: UInt, equation: CPointer&lt;*&gt;?): Unit<br>fun glClipPlane(plane: UInt, equation: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glclipplane">Microsoft</a></div>
+<div class="d" id="glColor3b"><code>fun glColor3b(red: Byte, green: Byte, blue: Byte): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3b">Microsoft</a></div>
+<div class="d" id="glColor3bv"><code>fun glColor3bv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor3bv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3bv">Microsoft</a></div>
+<div class="d" id="glColor3d"><code>fun glColor3d(red: Double, green: Double, blue: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3d">Microsoft</a></div>
+<div class="d" id="glColor3dv"><code>fun glColor3dv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor3dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3dv">Microsoft</a></div>
+<div class="d" id="glColor3f"><code>fun glColor3f(red: Float, green: Float, blue: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3f">Microsoft</a></div>
+<div class="d" id="glColor3fv"><code>fun glColor3fv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor3fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3fv">Microsoft</a></div>
+<div class="d" id="glColor3i"><code>fun glColor3i(red: Int, green: Int, blue: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3i">Microsoft</a></div>
+<div class="d" id="glColor3iv"><code>fun glColor3iv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor3iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3iv">Microsoft</a></div>
+<div class="d" id="glColor3s"><code>fun glColor3s(red: Short, green: Short, blue: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3s">Microsoft</a></div>
+<div class="d" id="glColor3sv"><code>fun glColor3sv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor3sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3sv">Microsoft</a></div>
+<div class="d" id="glColor3ub"><code>fun glColor3ub(red: UByte, green: UByte, blue: UByte): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3ub">Microsoft</a></div>
+<div class="d" id="glColor3ubv"><code>fun glColor3ubv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor3ubv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3ubv">Microsoft</a></div>
+<div class="d" id="glColor3ui"><code>fun glColor3ui(red: UInt, green: UInt, blue: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3ui">Microsoft</a></div>
+<div class="d" id="glColor3uiv"><code>fun glColor3uiv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor3uiv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3uiv">Microsoft</a></div>
+<div class="d" id="glColor3us"><code>fun glColor3us(red: UShort, green: UShort, blue: UShort): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3us">Microsoft</a></div>
+<div class="d" id="glColor3usv"><code>fun glColor3usv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor3usv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor3usv">Microsoft</a></div>
+<div class="d" id="glColor4b"><code>fun glColor4b(red: Byte, green: Byte, blue: Byte, alpha: Byte): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4b">Microsoft</a></div>
+<div class="d" id="glColor4bv"><code>fun glColor4bv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor4bv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4bv">Microsoft</a></div>
+<div class="d" id="glColor4d"><code>fun glColor4d(red: Double, green: Double, blue: Double, alpha: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4d">Microsoft</a></div>
+<div class="d" id="glColor4dv"><code>fun glColor4dv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor4dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4dv">Microsoft</a></div>
+<div class="d" id="glColor4f"><code>fun glColor4f(red: Float, green: Float, blue: Float, alpha: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4f">Microsoft</a></div>
+<div class="d" id="glColor4fv"><code>fun glColor4fv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor4fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4fv">Microsoft</a></div>
+<div class="d" id="glColor4i"><code>fun glColor4i(red: Int, green: Int, blue: Int, alpha: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4i">Microsoft</a></div>
+<div class="d" id="glColor4iv"><code>fun glColor4iv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor4iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4iv">Microsoft</a></div>
+<div class="d" id="glColor4s"><code>fun glColor4s(red: Short, green: Short, blue: Short, alpha: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4s">Microsoft</a></div>
+<div class="d" id="glColor4sv"><code>fun glColor4sv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor4sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4sv">Microsoft</a></div>
+<div class="d" id="glColor4ub"><code>fun glColor4ub(red: UByte, green: UByte, blue: UByte, alpha: UByte): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4ub">Microsoft</a></div>
+<div class="d" id="glColor4ubv"><code>fun glColor4ubv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor4ubv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4ubv">Microsoft</a></div>
+<div class="d" id="glColor4ui"><code>fun glColor4ui(red: UInt, green: UInt, blue: UInt, alpha: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4ui">Microsoft</a></div>
+<div class="d" id="glColor4uiv"><code>fun glColor4uiv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor4uiv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4uiv">Microsoft</a></div>
+<div class="d" id="glColor4us"><code>fun glColor4us(red: UShort, green: UShort, blue: UShort, alpha: UShort): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4us">Microsoft</a></div>
+<div class="d" id="glColor4usv"><code>fun glColor4usv(v: CPointer&lt;*&gt;?): Unit<br>fun glColor4usv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolor4usv">Microsoft</a></div>
+<div class="d" id="glColorMask"><code>fun glColorMask(red: UByte, green: UByte, blue: UByte, alpha: UByte): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolormask">Microsoft</a></div>
+<div class="d" id="glColorMaterial"><code>fun glColorMaterial(face: UInt, mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolormaterial">Microsoft</a></div>
+<div class="d" id="glColorPointer"><code>fun glColorPointer(size: Int, type: UInt, stride: Int, pointer: CPointer&lt;*&gt;?): Unit<br>fun glColorPointer(size: Int, type: UInt, stride: Int, pointer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcolorpointer">Microsoft</a></div>
+<div class="d" id="glCopyPixels"><code>fun glCopyPixels(x: Int, y: Int, width: Int, height: Int, type: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcopypixels">Microsoft</a></div>
+<div class="d" id="glCopyTexImage1D"><code>fun glCopyTexImage1D(target: UInt, level: Int, internalFormat: UInt, x: Int, y: Int, width: Int, border: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcopyteximage1d">Microsoft</a></div>
+<div class="d" id="glCopyTexImage2D"><code>fun glCopyTexImage2D(target: UInt, level: Int, internalFormat: UInt, x: Int, y: Int, width: Int, height: Int, border: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcopyteximage2d">Microsoft</a></div>
+<div class="d" id="glCopyTexSubImage1D"><code>fun glCopyTexSubImage1D(target: UInt, level: Int, xoffset: Int, x: Int, y: Int, width: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcopytexsubimage1d">Microsoft</a></div>
+<div class="d" id="glCopyTexSubImage2D"><code>fun glCopyTexSubImage2D(target: UInt, level: Int, xoffset: Int, yoffset: Int, x: Int, y: Int, width: Int, height: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcopytexsubimage2d">Microsoft</a></div>
+<div class="d" id="glCullFace"><code>fun glCullFace(mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glcullface">Microsoft</a></div>
+<div class="d" id="glDeleteLists"><code>fun glDeleteLists(list: UInt, range: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldeletelists">Microsoft</a></div>
+<div class="d" id="glDeleteTextures"><code>fun glDeleteTextures(n: Int, textures: CPointer&lt;*&gt;?): Unit<br>fun glDeleteTextures(n: Int, textures: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldeletetextures">Microsoft</a></div>
+<div class="d" id="glDepthFunc"><code>fun glDepthFunc(func: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldepthfunc">Microsoft</a></div>
+<div class="d" id="glDepthMask"><code>fun glDepthMask(flag: UByte): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldepthmask">Microsoft</a></div>
+<div class="d" id="glDepthRange"><code>fun glDepthRange(zNear: Double, zFar: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldepthrange">Microsoft</a></div>
+<div class="d" id="glDisable"><code>fun glDisable(cap: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldisable">Microsoft</a></div>
+<div class="d" id="glDisableClientState"><code>fun glDisableClientState(array: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldisableclientstate">Microsoft</a></div>
+<div class="d" id="glDrawArrays"><code>fun glDrawArrays(mode: UInt, first: Int, count: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldrawarrays">Microsoft</a></div>
+<div class="d" id="glDrawBuffer"><code>fun glDrawBuffer(mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldrawbuffer">Microsoft</a></div>
+<div class="d" id="glDrawElements"><code>fun glDrawElements(mode: UInt, count: Int, type: UInt, indices: CPointer&lt;*&gt;?): Unit<br>fun glDrawElements(mode: UInt, count: Int, type: UInt, indices: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldrawelements">Microsoft</a></div>
+<div class="d" id="glDrawPixels"><code>fun glDrawPixels(width: Int, height: Int, format: UInt, type: UInt, pixels: CPointer&lt;*&gt;?): Unit<br>fun glDrawPixels(width: Int, height: Int, format: UInt, type: UInt, pixels: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gldrawpixels">Microsoft</a></div>
+<div class="d" id="glEdgeFlag"><code>fun glEdgeFlag(flag: UByte): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gledgeflag">Microsoft</a></div>
+<div class="d" id="glEdgeFlagPointer"><code>fun glEdgeFlagPointer(stride: Int, pointer: CPointer&lt;*&gt;?): Unit<br>fun glEdgeFlagPointer(stride: Int, pointer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gledgeflagpointer">Microsoft</a></div>
+<div class="d" id="glEdgeFlagv"><code>fun glEdgeFlagv(flag: CPointer&lt;*&gt;?): Unit<br>fun glEdgeFlagv(flag: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gledgeflagv">Microsoft</a></div>
+<div class="d" id="glEnable"><code>fun glEnable(cap: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glenable">Microsoft</a></div>
+<div class="d" id="glEnableClientState"><code>fun glEnableClientState(array: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glenableclientstate">Microsoft</a></div>
+<div class="d" id="glEnd"><code>fun glEnd(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glend">Microsoft</a></div>
+<div class="d" id="glEndList"><code>fun glEndList(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glendlist">Microsoft</a></div>
+<div class="d" id="glEvalCoord1d"><code>fun glEvalCoord1d(u: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord1d">Microsoft</a></div>
+<div class="d" id="glEvalCoord1dv"><code>fun glEvalCoord1dv(u: CPointer&lt;*&gt;?): Unit<br>fun glEvalCoord1dv(u: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord1dv">Microsoft</a></div>
+<div class="d" id="glEvalCoord1f"><code>fun glEvalCoord1f(u: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord1f">Microsoft</a></div>
+<div class="d" id="glEvalCoord1fv"><code>fun glEvalCoord1fv(u: CPointer&lt;*&gt;?): Unit<br>fun glEvalCoord1fv(u: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord1fv">Microsoft</a></div>
+<div class="d" id="glEvalCoord2d"><code>fun glEvalCoord2d(u: Double, v: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord2d">Microsoft</a></div>
+<div class="d" id="glEvalCoord2dv"><code>fun glEvalCoord2dv(u: CPointer&lt;*&gt;?): Unit<br>fun glEvalCoord2dv(u: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord2dv">Microsoft</a></div>
+<div class="d" id="glEvalCoord2f"><code>fun glEvalCoord2f(u: Float, v: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord2f">Microsoft</a></div>
+<div class="d" id="glEvalCoord2fv"><code>fun glEvalCoord2fv(u: CPointer&lt;*&gt;?): Unit<br>fun glEvalCoord2fv(u: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord2fv">Microsoft</a></div>
+<div class="d" id="glEvalMesh1"><code>fun glEvalMesh1(mode: UInt, i1: Int, i2: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalmesh1">Microsoft</a></div>
+<div class="d" id="glEvalMesh2"><code>fun glEvalMesh2(mode: UInt, i1: Int, i2: Int, j1: Int, j2: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalmesh2">Microsoft</a></div>
+<div class="d" id="glEvalPoint1"><code>fun glEvalPoint1(i: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalpoint1">Microsoft</a></div>
+<div class="d" id="glEvalPoint2"><code>fun glEvalPoint2(i: Int, j: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glevalpoint2">Microsoft</a></div>
+<div class="d" id="glFeedbackBuffer"><code>fun glFeedbackBuffer(size: Int, type: UInt, buffer: CPointer&lt;*&gt;?): Unit<br>fun glFeedbackBuffer(size: Int, type: UInt, buffer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glfeedbackbuffer">Microsoft</a></div>
+<div class="d" id="glFinish"><code>fun glFinish(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glfinish">Microsoft</a></div>
+<div class="d" id="glFlush"><code>fun glFlush(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glflush">Microsoft</a></div>
+<div class="d" id="glFogf"><code>fun glFogf(pname: UInt, param1: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glfogf">Microsoft</a></div>
+<div class="d" id="glFogfv"><code>fun glFogfv(pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glFogfv(pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glfogfv">Microsoft</a></div>
+<div class="d" id="glFogi"><code>fun glFogi(pname: UInt, param1: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glfogi">Microsoft</a></div>
+<div class="d" id="glFogiv"><code>fun glFogiv(pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glFogiv(pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glfogiv">Microsoft</a></div>
+<div class="d" id="glFrontFace"><code>fun glFrontFace(mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glfrontface">Microsoft</a></div>
+<div class="d" id="glFrustum"><code>fun glFrustum(left: Double, right: Double, bottom: Double, top: Double, zNear: Double, zFar: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glfrustum">Microsoft</a></div>
+<div class="d" id="glGenLists"><code>fun glGenLists(range: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgenlists">Microsoft</a></div>
+<div class="d" id="glGenTextures"><code>fun glGenTextures(n: Int, textures: CPointer&lt;*&gt;?): Unit<br>fun glGenTextures(n: Int, textures: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgentextures">Microsoft</a></div>
+<div class="d" id="glGetBooleanv"><code>fun glGetBooleanv(pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetBooleanv(pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetbooleanv">Microsoft</a></div>
+<div class="d" id="glGetClipPlane"><code>fun glGetClipPlane(plane: UInt, equation: CPointer&lt;*&gt;?): Unit<br>fun glGetClipPlane(plane: UInt, equation: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetclipplane">Microsoft</a></div>
+<div class="d" id="glGetDoublev"><code>fun glGetDoublev(pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetDoublev(pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetdoublev">Microsoft</a></div>
+<div class="d" id="glGetError"><code>fun glGetError(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgeterror">Microsoft</a></div>
+<div class="d" id="glGetFloatv"><code>fun glGetFloatv(pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetFloatv(pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetfloatv">Microsoft</a></div>
+<div class="d" id="glGetIntegerv"><code>fun glGetIntegerv(pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetIntegerv(pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetintegerv">Microsoft</a></div>
+<div class="d" id="glGetLightfv"><code>fun glGetLightfv(light: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetLightfv(light: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetlightfv">Microsoft</a></div>
+<div class="d" id="glGetLightiv"><code>fun glGetLightiv(light: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetLightiv(light: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetlightiv">Microsoft</a></div>
+<div class="d" id="glGetMapdv"><code>fun glGetMapdv(target: UInt, query: UInt, v: CPointer&lt;*&gt;?): Unit<br>fun glGetMapdv(target: UInt, query: UInt, v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetmapdv">Microsoft</a></div>
+<div class="d" id="glGetMapfv"><code>fun glGetMapfv(target: UInt, query: UInt, v: CPointer&lt;*&gt;?): Unit<br>fun glGetMapfv(target: UInt, query: UInt, v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetmapfv">Microsoft</a></div>
+<div class="d" id="glGetMapiv"><code>fun glGetMapiv(target: UInt, query: UInt, v: CPointer&lt;*&gt;?): Unit<br>fun glGetMapiv(target: UInt, query: UInt, v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetmapiv">Microsoft</a></div>
+<div class="d" id="glGetMaterialfv"><code>fun glGetMaterialfv(face: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetMaterialfv(face: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetmaterialfv">Microsoft</a></div>
+<div class="d" id="glGetMaterialiv"><code>fun glGetMaterialiv(face: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetMaterialiv(face: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetmaterialiv">Microsoft</a></div>
+<div class="d" id="glGetPixelMapfv"><code>fun glGetPixelMapfv(map: UInt, values: CPointer&lt;*&gt;?): Unit<br>fun glGetPixelMapfv(map: UInt, values: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetpixelmapfv">Microsoft</a></div>
+<div class="d" id="glGetPixelMapuiv"><code>fun glGetPixelMapuiv(map: UInt, values: CPointer&lt;*&gt;?): Unit<br>fun glGetPixelMapuiv(map: UInt, values: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetpixelmapuiv">Microsoft</a></div>
+<div class="d" id="glGetPixelMapusv"><code>fun glGetPixelMapusv(map: UInt, values: CPointer&lt;*&gt;?): Unit<br>fun glGetPixelMapusv(map: UInt, values: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetpixelmapusv">Microsoft</a></div>
+<div class="d" id="glGetPointerv"><code>fun glGetPointerv(pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetPointerv(pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetpointerv">Microsoft</a></div>
+<div class="d" id="glGetPolygonStipple"><code>fun glGetPolygonStipple(mask: CPointer&lt;*&gt;?): Unit<br>fun glGetPolygonStipple(mask: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetpolygonstipple">Microsoft</a></div>
+<div class="d" id="glGetString"><code>fun glGetString(name: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetstring">Microsoft</a></div>
+<div class="d" id="glGetTexEnvfv"><code>fun glGetTexEnvfv(target: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetTexEnvfv(target: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgettexenvfv">Microsoft</a></div>
+<div class="d" id="glGetTexEnviv"><code>fun glGetTexEnviv(target: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetTexEnviv(target: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgettexenviv">Microsoft</a></div>
+<div class="d" id="glGetTexGendv"><code>fun glGetTexGendv(coord: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetTexGendv(coord: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgettexgendv">Microsoft</a></div>
+<div class="d" id="glGetTexGenfv"><code>fun glGetTexGenfv(coord: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetTexGenfv(coord: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgettexgenfv">Microsoft</a></div>
+<div class="d" id="glGetTexGeniv"><code>fun glGetTexGeniv(coord: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetTexGeniv(coord: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgettexgeniv">Microsoft</a></div>
+<div class="d" id="glGetTexImage"><code>fun glGetTexImage(target: UInt, level: Int, format: UInt, type: UInt, pixels: CPointer&lt;*&gt;?): Unit<br>fun glGetTexImage(target: UInt, level: Int, format: UInt, type: UInt, pixels: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgetteximage">Microsoft</a></div>
+<div class="d" id="glGetTexLevelParameterfv"><code>fun glGetTexLevelParameterfv(target: UInt, level: Int, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetTexLevelParameterfv(target: UInt, level: Int, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgettexlevelparameterfv">Microsoft</a></div>
+<div class="d" id="glGetTexLevelParameteriv"><code>fun glGetTexLevelParameteriv(target: UInt, level: Int, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetTexLevelParameteriv(target: UInt, level: Int, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgettexlevelparameteriv">Microsoft</a></div>
+<div class="d" id="glGetTexParameterfv"><code>fun glGetTexParameterfv(target: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetTexParameterfv(target: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgettexparameterfv">Microsoft</a></div>
+<div class="d" id="glGetTexParameteriv"><code>fun glGetTexParameteriv(target: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glGetTexParameteriv(target: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glgettexparameteriv">Microsoft</a></div>
+<div class="d" id="glHint"><code>fun glHint(target: UInt, mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glhint">Microsoft</a></div>
+<div class="d" id="glIndexMask"><code>fun glIndexMask(mask: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glindexmask">Microsoft</a></div>
+<div class="d" id="glIndexPointer"><code>fun glIndexPointer(type: UInt, stride: Int, pointer: CPointer&lt;*&gt;?): Unit<br>fun glIndexPointer(type: UInt, stride: Int, pointer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glindexpointer">Microsoft</a></div>
+<div class="d" id="glIndexd"><code>fun glIndexd(c: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glindexd">Microsoft</a></div>
+<div class="d" id="glIndexdv"><code>fun glIndexdv(c: CPointer&lt;*&gt;?): Unit<br>fun glIndexdv(c: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glindexdv">Microsoft</a></div>
+<div class="d" id="glIndexf"><code>fun glIndexf(c: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glindexf">Microsoft</a></div>
+<div class="d" id="glIndexfv"><code>fun glIndexfv(c: CPointer&lt;*&gt;?): Unit<br>fun glIndexfv(c: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glindexfv">Microsoft</a></div>
+<div class="d" id="glIndexi"><code>fun glIndexi(c: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glindexi">Microsoft</a></div>
+<div class="d" id="glIndexiv"><code>fun glIndexiv(c: CPointer&lt;*&gt;?): Unit<br>fun glIndexiv(c: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glindexiv">Microsoft</a></div>
+<div class="d" id="glIndexs"><code>fun glIndexs(c: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glindexs">Microsoft</a></div>
+<div class="d" id="glIndexsv"><code>fun glIndexsv(c: CPointer&lt;*&gt;?): Unit<br>fun glIndexsv(c: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glindexsv">Microsoft</a></div>
+<div class="d" id="glIndexub"><code>fun glIndexub(c: UByte): Unit</code></div>
+<div class="d" id="glIndexubv"><code>fun glIndexubv(c: CPointer&lt;*&gt;?): Unit<br>fun glIndexubv(c: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="glInitNames"><code>fun glInitNames(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glinitnames">Microsoft</a></div>
+<div class="d" id="glInterleavedArrays"><code>fun glInterleavedArrays(format: UInt, stride: Int, pointer: CPointer&lt;*&gt;?): Unit<br>fun glInterleavedArrays(format: UInt, stride: Int, pointer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glinterleavedarrays">Microsoft</a></div>
+<div class="d" id="glIsEnabled"><code>fun glIsEnabled(cap: UInt): UByte</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glisenabled">Microsoft</a></div>
+<div class="d" id="glIsList"><code>fun glIsList(list: UInt): UByte</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glislist">Microsoft</a></div>
+<div class="d" id="glIsTexture"><code>fun glIsTexture(texture: UInt): UByte</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glistexture">Microsoft</a></div>
+<div class="d" id="glLightModelf"><code>fun glLightModelf(pname: UInt, param1: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllightmodelf">Microsoft</a></div>
+<div class="d" id="glLightModelfv"><code>fun glLightModelfv(pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glLightModelfv(pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllightmodelfv">Microsoft</a></div>
+<div class="d" id="glLightModeli"><code>fun glLightModeli(pname: UInt, param1: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllightmodeli">Microsoft</a></div>
+<div class="d" id="glLightModeliv"><code>fun glLightModeliv(pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glLightModeliv(pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllightmodeliv">Microsoft</a></div>
+<div class="d" id="glLightf"><code>fun glLightf(light: UInt, pname: UInt, param2: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllightf">Microsoft</a></div>
+<div class="d" id="glLightfv"><code>fun glLightfv(light: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glLightfv(light: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllightfv">Microsoft</a></div>
+<div class="d" id="glLighti"><code>fun glLighti(light: UInt, pname: UInt, param2: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllighti">Microsoft</a></div>
+<div class="d" id="glLightiv"><code>fun glLightiv(light: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glLightiv(light: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllightiv">Microsoft</a></div>
+<div class="d" id="glLineStipple"><code>fun glLineStipple(factor: Int, pattern: UShort): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllinestipple">Microsoft</a></div>
+<div class="d" id="glLineWidth"><code>fun glLineWidth(width: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllinewidth">Microsoft</a></div>
+<div class="d" id="glListBase"><code>fun glListBase(base: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllistbase">Microsoft</a></div>
+<div class="d" id="glLoadIdentity"><code>fun glLoadIdentity(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glloadidentity">Microsoft</a></div>
+<div class="d" id="glLoadMatrixd"><code>fun glLoadMatrixd(m: CPointer&lt;*&gt;?): Unit<br>fun glLoadMatrixd(m: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glloadmatrixd">Microsoft</a></div>
+<div class="d" id="glLoadMatrixf"><code>fun glLoadMatrixf(m: CPointer&lt;*&gt;?): Unit<br>fun glLoadMatrixf(m: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glloadmatrixf">Microsoft</a></div>
+<div class="d" id="glLoadName"><code>fun glLoadName(name: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glloadname">Microsoft</a></div>
+<div class="d" id="glLogicOp"><code>fun glLogicOp(opcode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gllogicop">Microsoft</a></div>
+<div class="d" id="glMap1d"><code>fun glMap1d(target: UInt, u1: Double, u2: Double, stride: Int, order: Int, points: CPointer&lt;*&gt;?): Unit<br>fun glMap1d(target: UInt, u1: Double, u2: Double, stride: Int, order: Int, points: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmap1d">Microsoft</a></div>
+<div class="d" id="glMap1f"><code>fun glMap1f(target: UInt, u1: Float, u2: Float, stride: Int, order: Int, points: CPointer&lt;*&gt;?): Unit<br>fun glMap1f(target: UInt, u1: Float, u2: Float, stride: Int, order: Int, points: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmap1f">Microsoft</a></div>
+<div class="d" id="glMap2d"><code>fun glMap2d(target: UInt, u1: Double, u2: Double, ustride: Int, uorder: Int, v1: Double, v2: Double, vstride: Int, vorder: Int, points: CPointer&lt;*&gt;?): Unit<br>fun glMap2d(target: UInt, u1: Double, u2: Double, ustride: Int, uorder: Int, v1: Double, v2: Double, vstride: Int, vorder: Int, points: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmap2d">Microsoft</a></div>
+<div class="d" id="glMap2f"><code>fun glMap2f(target: UInt, u1: Float, u2: Float, ustride: Int, uorder: Int, v1: Float, v2: Float, vstride: Int, vorder: Int, points: CPointer&lt;*&gt;?): Unit<br>fun glMap2f(target: UInt, u1: Float, u2: Float, ustride: Int, uorder: Int, v1: Float, v2: Float, vstride: Int, vorder: Int, points: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmap2f">Microsoft</a></div>
+<div class="d" id="glMapGrid1d"><code>fun glMapGrid1d(un: Int, u1: Double, u2: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmapgrid1d">Microsoft</a></div>
+<div class="d" id="glMapGrid1f"><code>fun glMapGrid1f(un: Int, u1: Float, u2: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmapgrid1f">Microsoft</a></div>
+<div class="d" id="glMapGrid2d"><code>fun glMapGrid2d(un: Int, u1: Double, u2: Double, vn: Int, v1: Double, v2: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmapgrid2d">Microsoft</a></div>
+<div class="d" id="glMapGrid2f"><code>fun glMapGrid2f(un: Int, u1: Float, u2: Float, vn: Int, v1: Float, v2: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmapgrid2f">Microsoft</a></div>
+<div class="d" id="glMaterialf"><code>fun glMaterialf(face: UInt, pname: UInt, param2: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmaterialf">Microsoft</a></div>
+<div class="d" id="glMaterialfv"><code>fun glMaterialfv(face: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glMaterialfv(face: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmaterialfv">Microsoft</a></div>
+<div class="d" id="glMateriali"><code>fun glMateriali(face: UInt, pname: UInt, param2: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmateriali">Microsoft</a></div>
+<div class="d" id="glMaterialiv"><code>fun glMaterialiv(face: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glMaterialiv(face: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmaterialiv">Microsoft</a></div>
+<div class="d" id="glMatrixMode"><code>fun glMatrixMode(mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmatrixmode">Microsoft</a></div>
+<div class="d" id="glMultMatrixd"><code>fun glMultMatrixd(m: CPointer&lt;*&gt;?): Unit<br>fun glMultMatrixd(m: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmultmatrixd">Microsoft</a></div>
+<div class="d" id="glMultMatrixf"><code>fun glMultMatrixf(m: CPointer&lt;*&gt;?): Unit<br>fun glMultMatrixf(m: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glmultmatrixf">Microsoft</a></div>
+<div class="d" id="glNewList"><code>fun glNewList(list: UInt, mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnewlist">Microsoft</a></div>
+<div class="d" id="glNormal3b"><code>fun glNormal3b(nx: Byte, ny: Byte, nz: Byte): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormal3b">Microsoft</a></div>
+<div class="d" id="glNormal3bv"><code>fun glNormal3bv(v: CPointer&lt;*&gt;?): Unit<br>fun glNormal3bv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormal3bv">Microsoft</a></div>
+<div class="d" id="glNormal3d"><code>fun glNormal3d(nx: Double, ny: Double, nz: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormal3d">Microsoft</a></div>
+<div class="d" id="glNormal3dv"><code>fun glNormal3dv(v: CPointer&lt;*&gt;?): Unit<br>fun glNormal3dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormal3dv">Microsoft</a></div>
+<div class="d" id="glNormal3f"><code>fun glNormal3f(nx: Float, ny: Float, nz: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormal3f">Microsoft</a></div>
+<div class="d" id="glNormal3fv"><code>fun glNormal3fv(v: CPointer&lt;*&gt;?): Unit<br>fun glNormal3fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormal3fv">Microsoft</a></div>
+<div class="d" id="glNormal3i"><code>fun glNormal3i(nx: Int, ny: Int, nz: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormal3i">Microsoft</a></div>
+<div class="d" id="glNormal3iv"><code>fun glNormal3iv(v: CPointer&lt;*&gt;?): Unit<br>fun glNormal3iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormal3iv">Microsoft</a></div>
+<div class="d" id="glNormal3s"><code>fun glNormal3s(nx: Short, ny: Short, nz: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormal3s">Microsoft</a></div>
+<div class="d" id="glNormal3sv"><code>fun glNormal3sv(v: CPointer&lt;*&gt;?): Unit<br>fun glNormal3sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormal3sv">Microsoft</a></div>
+<div class="d" id="glNormalPointer"><code>fun glNormalPointer(type: UInt, stride: Int, pointer: CPointer&lt;*&gt;?): Unit<br>fun glNormalPointer(type: UInt, stride: Int, pointer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glnormalpointer">Microsoft</a></div>
+<div class="d" id="glOrtho"><code>fun glOrtho(left: Double, right: Double, bottom: Double, top: Double, zNear: Double, zFar: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glortho">Microsoft</a></div>
+<div class="d" id="glPassThrough"><code>fun glPassThrough(token: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpassthrough">Microsoft</a></div>
+<div class="d" id="glPixelMapfv"><code>fun glPixelMapfv(map: UInt, mapsize: Int, values: CPointer&lt;*&gt;?): Unit<br>fun glPixelMapfv(map: UInt, mapsize: Int, values: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpixelmapfv">Microsoft</a></div>
+<div class="d" id="glPixelMapuiv"><code>fun glPixelMapuiv(map: UInt, mapsize: Int, values: CPointer&lt;*&gt;?): Unit<br>fun glPixelMapuiv(map: UInt, mapsize: Int, values: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpixelmapuiv">Microsoft</a></div>
+<div class="d" id="glPixelMapusv"><code>fun glPixelMapusv(map: UInt, mapsize: Int, values: CPointer&lt;*&gt;?): Unit<br>fun glPixelMapusv(map: UInt, mapsize: Int, values: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpixelmapusv">Microsoft</a></div>
+<div class="d" id="glPixelStoref"><code>fun glPixelStoref(pname: UInt, param1: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpixelstoref">Microsoft</a></div>
+<div class="d" id="glPixelStorei"><code>fun glPixelStorei(pname: UInt, param1: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpixelstorei">Microsoft</a></div>
+<div class="d" id="glPixelTransferf"><code>fun glPixelTransferf(pname: UInt, param1: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpixeltransferf">Microsoft</a></div>
+<div class="d" id="glPixelTransferi"><code>fun glPixelTransferi(pname: UInt, param1: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpixeltransferi">Microsoft</a></div>
+<div class="d" id="glPixelZoom"><code>fun glPixelZoom(xfactor: Float, yfactor: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpixelzoom">Microsoft</a></div>
+<div class="d" id="glPointSize"><code>fun glPointSize(size: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpointsize">Microsoft</a></div>
+<div class="d" id="glPolygonMode"><code>fun glPolygonMode(face: UInt, mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpolygonmode">Microsoft</a></div>
+<div class="d" id="glPolygonOffset"><code>fun glPolygonOffset(factor: Float, units: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpolygonoffset">Microsoft</a></div>
+<div class="d" id="glPolygonStipple"><code>fun glPolygonStipple(mask: CPointer&lt;*&gt;?): Unit<br>fun glPolygonStipple(mask: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpolygonstipple">Microsoft</a></div>
+<div class="d" id="glPopAttrib"><code>fun glPopAttrib(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpopattrib">Microsoft</a></div>
+<div class="d" id="glPopClientAttrib"><code>fun glPopClientAttrib(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpopclientattrib">Microsoft</a></div>
+<div class="d" id="glPopMatrix"><code>fun glPopMatrix(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpopmatrix">Microsoft</a></div>
+<div class="d" id="glPopName"><code>fun glPopName(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpopname">Microsoft</a></div>
+<div class="d" id="glPrioritizeTextures"><code>fun glPrioritizeTextures(n: Int, textures: CPointer&lt;*&gt;?, priorities: CPointer&lt;*&gt;?): Unit<br>fun glPrioritizeTextures(n: Int, textures: CValuesRef&lt;*&gt;?, priorities: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glprioritizetextures">Microsoft</a></div>
+<div class="d" id="glPushAttrib"><code>fun glPushAttrib(mask: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpushattrib">Microsoft</a></div>
+<div class="d" id="glPushClientAttrib"><code>fun glPushClientAttrib(mask: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpushclientattrib">Microsoft</a></div>
+<div class="d" id="glPushMatrix"><code>fun glPushMatrix(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpushmatrix">Microsoft</a></div>
+<div class="d" id="glPushName"><code>fun glPushName(name: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glpushname">Microsoft</a></div>
+<div class="d" id="glRasterPos2d"><code>fun glRasterPos2d(x: Double, y: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2d">Microsoft</a></div>
+<div class="d" id="glRasterPos2dv"><code>fun glRasterPos2dv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos2dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2dv">Microsoft</a></div>
+<div class="d" id="glRasterPos2f"><code>fun glRasterPos2f(x: Float, y: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2f">Microsoft</a></div>
+<div class="d" id="glRasterPos2fv"><code>fun glRasterPos2fv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos2fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2fv">Microsoft</a></div>
+<div class="d" id="glRasterPos2i"><code>fun glRasterPos2i(x: Int, y: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2i">Microsoft</a></div>
+<div class="d" id="glRasterPos2iv"><code>fun glRasterPos2iv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos2iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2iv">Microsoft</a></div>
+<div class="d" id="glRasterPos2s"><code>fun glRasterPos2s(x: Short, y: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2s">Microsoft</a></div>
+<div class="d" id="glRasterPos2sv"><code>fun glRasterPos2sv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos2sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2sv">Microsoft</a></div>
+<div class="d" id="glRasterPos3d"><code>fun glRasterPos3d(x: Double, y: Double, z: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3d">Microsoft</a></div>
+<div class="d" id="glRasterPos3dv"><code>fun glRasterPos3dv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos3dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3dv">Microsoft</a></div>
+<div class="d" id="glRasterPos3f"><code>fun glRasterPos3f(x: Float, y: Float, z: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3f">Microsoft</a></div>
+<div class="d" id="glRasterPos3fv"><code>fun glRasterPos3fv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos3fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3fv">Microsoft</a></div>
+<div class="d" id="glRasterPos3i"><code>fun glRasterPos3i(x: Int, y: Int, z: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3i">Microsoft</a></div>
+<div class="d" id="glRasterPos3iv"><code>fun glRasterPos3iv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos3iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3iv">Microsoft</a></div>
+<div class="d" id="glRasterPos3s"><code>fun glRasterPos3s(x: Short, y: Short, z: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3s">Microsoft</a></div>
+<div class="d" id="glRasterPos3sv"><code>fun glRasterPos3sv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos3sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3sv">Microsoft</a></div>
+<div class="d" id="glRasterPos4d"><code>fun glRasterPos4d(x: Double, y: Double, z: Double, w: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4d">Microsoft</a></div>
+<div class="d" id="glRasterPos4dv"><code>fun glRasterPos4dv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos4dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4dv">Microsoft</a></div>
+<div class="d" id="glRasterPos4f"><code>fun glRasterPos4f(x: Float, y: Float, z: Float, w: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4f">Microsoft</a></div>
+<div class="d" id="glRasterPos4fv"><code>fun glRasterPos4fv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos4fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4fv">Microsoft</a></div>
+<div class="d" id="glRasterPos4i"><code>fun glRasterPos4i(x: Int, y: Int, z: Int, w: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4i">Microsoft</a></div>
+<div class="d" id="glRasterPos4iv"><code>fun glRasterPos4iv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos4iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4iv">Microsoft</a></div>
+<div class="d" id="glRasterPos4s"><code>fun glRasterPos4s(x: Short, y: Short, z: Short, w: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4s">Microsoft</a></div>
+<div class="d" id="glRasterPos4sv"><code>fun glRasterPos4sv(v: CPointer&lt;*&gt;?): Unit<br>fun glRasterPos4sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4sv">Microsoft</a></div>
+<div class="d" id="glReadBuffer"><code>fun glReadBuffer(mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glreadbuffer">Microsoft</a></div>
+<div class="d" id="glReadPixels"><code>fun glReadPixels(x: Int, y: Int, width: Int, height: Int, format: UInt, type: UInt, pixels: CPointer&lt;*&gt;?): Unit<br>fun glReadPixels(x: Int, y: Int, width: Int, height: Int, format: UInt, type: UInt, pixels: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glreadpixels">Microsoft</a></div>
+<div class="d" id="glRectd"><code>fun glRectd(x1: Double, y1: Double, x2: Double, y2: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrectd">Microsoft</a></div>
+<div class="d" id="glRectdv"><code>fun glRectdv(v1: CPointer&lt;*&gt;?, v2: CPointer&lt;*&gt;?): Unit<br>fun glRectdv(v1: CValuesRef&lt;*&gt;?, v2: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrectdv">Microsoft</a></div>
+<div class="d" id="glRectf"><code>fun glRectf(x1: Float, y1: Float, x2: Float, y2: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrectf">Microsoft</a></div>
+<div class="d" id="glRectfv"><code>fun glRectfv(v1: CPointer&lt;*&gt;?, v2: CPointer&lt;*&gt;?): Unit<br>fun glRectfv(v1: CValuesRef&lt;*&gt;?, v2: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrectfv">Microsoft</a></div>
+<div class="d" id="glRecti"><code>fun glRecti(x1: Int, y1: Int, x2: Int, y2: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrecti">Microsoft</a></div>
+<div class="d" id="glRectiv"><code>fun glRectiv(v1: CPointer&lt;*&gt;?, v2: CPointer&lt;*&gt;?): Unit<br>fun glRectiv(v1: CValuesRef&lt;*&gt;?, v2: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrectiv">Microsoft</a></div>
+<div class="d" id="glRects"><code>fun glRects(x1: Short, y1: Short, x2: Short, y2: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrects">Microsoft</a></div>
+<div class="d" id="glRectsv"><code>fun glRectsv(v1: CPointer&lt;*&gt;?, v2: CPointer&lt;*&gt;?): Unit<br>fun glRectsv(v1: CValuesRef&lt;*&gt;?, v2: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrectsv">Microsoft</a></div>
+<div class="d" id="glRenderMode"><code>fun glRenderMode(mode: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrendermode">Microsoft</a></div>
+<div class="d" id="glRotated"><code>fun glRotated(angle: Double, x: Double, y: Double, z: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrotated">Microsoft</a></div>
+<div class="d" id="glRotatef"><code>fun glRotatef(angle: Float, x: Float, y: Float, z: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glrotatef">Microsoft</a></div>
+<div class="d" id="glScaled"><code>fun glScaled(x: Double, y: Double, z: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glscaled">Microsoft</a></div>
+<div class="d" id="glScalef"><code>fun glScalef(x: Float, y: Float, z: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glscalef">Microsoft</a></div>
+<div class="d" id="glScissor"><code>fun glScissor(x: Int, y: Int, width: Int, height: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glscissor">Microsoft</a></div>
+<div class="d" id="glSelectBuffer"><code>fun glSelectBuffer(size: Int, buffer: CPointer&lt;*&gt;?): Unit<br>fun glSelectBuffer(size: Int, buffer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glselectbuffer">Microsoft</a></div>
+<div class="d" id="glShadeModel"><code>fun glShadeModel(mode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glshademodel">Microsoft</a></div>
+<div class="d" id="glStencilFunc"><code>fun glStencilFunc(func: UInt, ref: Int, mask: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glstencilfunc">Microsoft</a></div>
+<div class="d" id="glStencilMask"><code>fun glStencilMask(mask: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glstencilmask">Microsoft</a></div>
+<div class="d" id="glStencilOp"><code>fun glStencilOp(fail: UInt, zfail: UInt, zpass: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glstencilop">Microsoft</a></div>
+<div class="d" id="glTexCoord1d"><code>fun glTexCoord1d(s: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1d">Microsoft</a></div>
+<div class="d" id="glTexCoord1dv"><code>fun glTexCoord1dv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord1dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1dv">Microsoft</a></div>
+<div class="d" id="glTexCoord1f"><code>fun glTexCoord1f(s: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1f">Microsoft</a></div>
+<div class="d" id="glTexCoord1fv"><code>fun glTexCoord1fv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord1fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1fv">Microsoft</a></div>
+<div class="d" id="glTexCoord1i"><code>fun glTexCoord1i(s: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1i">Microsoft</a></div>
+<div class="d" id="glTexCoord1iv"><code>fun glTexCoord1iv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord1iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1iv">Microsoft</a></div>
+<div class="d" id="glTexCoord1s"><code>fun glTexCoord1s(s: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1s">Microsoft</a></div>
+<div class="d" id="glTexCoord1sv"><code>fun glTexCoord1sv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord1sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1sv">Microsoft</a></div>
+<div class="d" id="glTexCoord2d"><code>fun glTexCoord2d(s: Double, t: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2d">Microsoft</a></div>
+<div class="d" id="glTexCoord2dv"><code>fun glTexCoord2dv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord2dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2dv">Microsoft</a></div>
+<div class="d" id="glTexCoord2f"><code>fun glTexCoord2f(s: Float, t: Float): Unit</code></div>
+<div class="d" id="glTexCoord2fv"><code>fun glTexCoord2fv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord2fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2fv">Microsoft</a></div>
+<div class="d" id="glTexCoord2i"><code>fun glTexCoord2i(s: Int, t: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2i">Microsoft</a></div>
+<div class="d" id="glTexCoord2iv"><code>fun glTexCoord2iv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord2iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2iv">Microsoft</a></div>
+<div class="d" id="glTexCoord2s"><code>fun glTexCoord2s(s: Short, t: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2s">Microsoft</a></div>
+<div class="d" id="glTexCoord2sv"><code>fun glTexCoord2sv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord2sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2sv">Microsoft</a></div>
+<div class="d" id="glTexCoord3d"><code>fun glTexCoord3d(s: Double, t: Double, r: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3d">Microsoft</a></div>
+<div class="d" id="glTexCoord3dv"><code>fun glTexCoord3dv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord3dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3dv">Microsoft</a></div>
+<div class="d" id="glTexCoord3f"><code>fun glTexCoord3f(s: Float, t: Float, r: Float): Unit</code></div>
+<div class="d" id="glTexCoord3fv"><code>fun glTexCoord3fv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord3fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3fv">Microsoft</a></div>
+<div class="d" id="glTexCoord3i"><code>fun glTexCoord3i(s: Int, t: Int, r: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3i">Microsoft</a></div>
+<div class="d" id="glTexCoord3iv"><code>fun glTexCoord3iv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord3iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3iv">Microsoft</a></div>
+<div class="d" id="glTexCoord3s"><code>fun glTexCoord3s(s: Short, t: Short, r: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3s">Microsoft</a></div>
+<div class="d" id="glTexCoord3sv"><code>fun glTexCoord3sv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord3sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3sv">Microsoft</a></div>
+<div class="d" id="glTexCoord4d"><code>fun glTexCoord4d(s: Double, t: Double, r: Double, q: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4d">Microsoft</a></div>
+<div class="d" id="glTexCoord4dv"><code>fun glTexCoord4dv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord4dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4dv">Microsoft</a></div>
+<div class="d" id="glTexCoord4f"><code>fun glTexCoord4f(s: Float, t: Float, r: Float, q: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4f">Microsoft</a></div>
+<div class="d" id="glTexCoord4fv"><code>fun glTexCoord4fv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord4fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4fv">Microsoft</a></div>
+<div class="d" id="glTexCoord4i"><code>fun glTexCoord4i(s: Int, t: Int, r: Int, q: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4i">Microsoft</a></div>
+<div class="d" id="glTexCoord4iv"><code>fun glTexCoord4iv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord4iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4iv">Microsoft</a></div>
+<div class="d" id="glTexCoord4s"><code>fun glTexCoord4s(s: Short, t: Short, r: Short, q: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4s">Microsoft</a></div>
+<div class="d" id="glTexCoord4sv"><code>fun glTexCoord4sv(v: CPointer&lt;*&gt;?): Unit<br>fun glTexCoord4sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4sv">Microsoft</a></div>
+<div class="d" id="glTexCoordPointer"><code>fun glTexCoordPointer(size: Int, type: UInt, stride: Int, pointer: CPointer&lt;*&gt;?): Unit<br>fun glTexCoordPointer(size: Int, type: UInt, stride: Int, pointer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexcoordpointer">Microsoft</a></div>
+<div class="d" id="glTexEnvf"><code>fun glTexEnvf(target: UInt, pname: UInt, param2: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexenvf">Microsoft</a></div>
+<div class="d" id="glTexEnvfv"><code>fun glTexEnvfv(target: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glTexEnvfv(target: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexenvfv">Microsoft</a></div>
+<div class="d" id="glTexEnvi"><code>fun glTexEnvi(target: UInt, pname: UInt, param2: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexenvi">Microsoft</a></div>
+<div class="d" id="glTexEnviv"><code>fun glTexEnviv(target: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glTexEnviv(target: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexenviv">Microsoft</a></div>
+<div class="d" id="glTexGend"><code>fun glTexGend(coord: UInt, pname: UInt, param2: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexgend">Microsoft</a></div>
+<div class="d" id="glTexGendv"><code>fun glTexGendv(coord: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glTexGendv(coord: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexgendv">Microsoft</a></div>
+<div class="d" id="glTexGenf"><code>fun glTexGenf(coord: UInt, pname: UInt, param2: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexgenf">Microsoft</a></div>
+<div class="d" id="glTexGenfv"><code>fun glTexGenfv(coord: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glTexGenfv(coord: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexgenfv">Microsoft</a></div>
+<div class="d" id="glTexGeni"><code>fun glTexGeni(coord: UInt, pname: UInt, param2: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexgeni">Microsoft</a></div>
+<div class="d" id="glTexGeniv"><code>fun glTexGeniv(coord: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glTexGeniv(coord: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexgeniv">Microsoft</a></div>
+<div class="d" id="glTexImage1D"><code>fun glTexImage1D(target: UInt, level: Int, internalformat: Int, width: Int, border: Int, format: UInt, type: UInt, pixels: CPointer&lt;*&gt;?): Unit<br>fun glTexImage1D(target: UInt, level: Int, internalformat: Int, width: Int, border: Int, format: UInt, type: UInt, pixels: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glteximage1d">Microsoft</a></div>
+<div class="d" id="glTexImage2D"><code>fun glTexImage2D(target: UInt, level: Int, internalformat: Int, width: Int, height: Int, border: Int, format: UInt, type: UInt, pixels: CPointer&lt;*&gt;?): Unit<br>fun glTexImage2D(target: UInt, level: Int, internalformat: Int, width: Int, height: Int, border: Int, format: UInt, type: UInt, pixels: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glteximage2d">Microsoft</a></div>
+<div class="d" id="glTexParameterf"><code>fun glTexParameterf(target: UInt, pname: UInt, param2: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexparameterf">Microsoft</a></div>
+<div class="d" id="glTexParameterfv"><code>fun glTexParameterfv(target: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glTexParameterfv(target: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexparameterfv">Microsoft</a></div>
+<div class="d" id="glTexParameteri"><code>fun glTexParameteri(target: UInt, pname: UInt, param2: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexparameteri">Microsoft</a></div>
+<div class="d" id="glTexParameteriv"><code>fun glTexParameteriv(target: UInt, pname: UInt, params: CPointer&lt;*&gt;?): Unit<br>fun glTexParameteriv(target: UInt, pname: UInt, params: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexparameteriv">Microsoft</a></div>
+<div class="d" id="glTexSubImage1D"><code>fun glTexSubImage1D(target: UInt, level: Int, xoffset: Int, width: Int, format: UInt, type: UInt, pixels: CPointer&lt;*&gt;?): Unit<br>fun glTexSubImage1D(target: UInt, level: Int, xoffset: Int, width: Int, format: UInt, type: UInt, pixels: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexsubimage1d">Microsoft</a></div>
+<div class="d" id="glTexSubImage2D"><code>fun glTexSubImage2D(target: UInt, level: Int, xoffset: Int, yoffset: Int, width: Int, height: Int, format: UInt, type: UInt, pixels: CPointer&lt;*&gt;?): Unit<br>fun glTexSubImage2D(target: UInt, level: Int, xoffset: Int, yoffset: Int, width: Int, height: Int, format: UInt, type: UInt, pixels: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltexsubimage2d">Microsoft</a></div>
+<div class="d" id="glTranslated"><code>fun glTranslated(x: Double, y: Double, z: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltranslated">Microsoft</a></div>
+<div class="d" id="glTranslatef"><code>fun glTranslatef(x: Float, y: Float, z: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gltranslatef">Microsoft</a></div>
+<div class="d" id="glVertex2d"><code>fun glVertex2d(x: Double, y: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex2d">Microsoft</a></div>
+<div class="d" id="glVertex2dv"><code>fun glVertex2dv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex2dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex2dv">Microsoft</a></div>
+<div class="d" id="glVertex2f"><code>fun glVertex2f(x: Float, y: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex2f">Microsoft</a></div>
+<div class="d" id="glVertex2fv"><code>fun glVertex2fv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex2fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex2fv">Microsoft</a></div>
+<div class="d" id="glVertex2i"><code>fun glVertex2i(x: Int, y: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex2i">Microsoft</a></div>
+<div class="d" id="glVertex2iv"><code>fun glVertex2iv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex2iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex2iv">Microsoft</a></div>
+<div class="d" id="glVertex2s"><code>fun glVertex2s(x: Short, y: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex2s">Microsoft</a></div>
+<div class="d" id="glVertex2sv"><code>fun glVertex2sv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex2sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex2sv">Microsoft</a></div>
+<div class="d" id="glVertex3d"><code>fun glVertex3d(x: Double, y: Double, z: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex3d">Microsoft</a></div>
+<div class="d" id="glVertex3dv"><code>fun glVertex3dv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex3dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex3dv">Microsoft</a></div>
+<div class="d" id="glVertex3f"><code>fun glVertex3f(x: Float, y: Float, z: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex3f">Microsoft</a></div>
+<div class="d" id="glVertex3fv"><code>fun glVertex3fv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex3fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex3fv">Microsoft</a></div>
+<div class="d" id="glVertex3i"><code>fun glVertex3i(x: Int, y: Int, z: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex3i">Microsoft</a></div>
+<div class="d" id="glVertex3iv"><code>fun glVertex3iv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex3iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex3iv">Microsoft</a></div>
+<div class="d" id="glVertex3s"><code>fun glVertex3s(x: Short, y: Short, z: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex3s">Microsoft</a></div>
+<div class="d" id="glVertex3sv"><code>fun glVertex3sv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex3sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex3sv">Microsoft</a></div>
+<div class="d" id="glVertex4d"><code>fun glVertex4d(x: Double, y: Double, z: Double, w: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex4d">Microsoft</a></div>
+<div class="d" id="glVertex4dv"><code>fun glVertex4dv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex4dv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex4dv">Microsoft</a></div>
+<div class="d" id="glVertex4f"><code>fun glVertex4f(x: Float, y: Float, z: Float, w: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex4f">Microsoft</a></div>
+<div class="d" id="glVertex4fv"><code>fun glVertex4fv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex4fv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex4fv">Microsoft</a></div>
+<div class="d" id="glVertex4i"><code>fun glVertex4i(x: Int, y: Int, z: Int, w: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex4i">Microsoft</a></div>
+<div class="d" id="glVertex4iv"><code>fun glVertex4iv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex4iv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex4iv">Microsoft</a></div>
+<div class="d" id="glVertex4s"><code>fun glVertex4s(x: Short, y: Short, z: Short, w: Short): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex4s">Microsoft</a></div>
+<div class="d" id="glVertex4sv"><code>fun glVertex4sv(v: CPointer&lt;*&gt;?): Unit<br>fun glVertex4sv(v: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertex4sv">Microsoft</a></div>
+<div class="d" id="glVertexPointer"><code>fun glVertexPointer(size: Int, type: UInt, stride: Int, pointer: CPointer&lt;*&gt;?): Unit<br>fun glVertexPointer(size: Int, type: UInt, stride: Int, pointer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glvertexpointer">Microsoft</a></div>
+<div class="d" id="glViewport"><code>fun glViewport(x: Int, y: Int, width: Int, height: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glviewport">Microsoft</a></div>
+<div class="d" id="gluErrorString"><code>fun gluErrorString(errCode: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluerrorstring">Microsoft</a></div>
+<div class="d" id="gluErrorUnicodeStringEXT"><code>fun gluErrorUnicodeStringEXT(errCode: UInt): COpaquePointer?</code></div>
+<div class="d" id="gluGetString"><code>fun gluGetString(name: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glugetstring">Microsoft</a></div>
+<div class="d" id="gluOrtho2D"><code>fun gluOrtho2D(left: Double, right: Double, bottom: Double, top: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluortho2d">Microsoft</a></div>
+<div class="d" id="gluPerspective"><code>fun gluPerspective(fovy: Double, aspect: Double, zNear: Double, zFar: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluperspective">Microsoft</a></div>
+<div class="d" id="gluPickMatrix"><code>fun gluPickMatrix(x: Double, y: Double, width: Double, height: Double, viewport: CPointer&lt;*&gt;?): Unit<br>fun gluPickMatrix(x: Double, y: Double, width: Double, height: Double, viewport: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glupickmatrix">Microsoft</a></div>
+<div class="d" id="gluLookAt"><code>fun gluLookAt(eyex: Double, eyey: Double, eyez: Double, centerx: Double, centery: Double, centerz: Double, upx: Double, upy: Double, upz: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glulookat">Microsoft</a></div>
+<div class="d" id="gluProject"><code>fun gluProject(objx: Double, objy: Double, objz: Double, modelMatrix: CPointer&lt;*&gt;?, projMatrix: CPointer&lt;*&gt;?, viewport: CPointer&lt;*&gt;?, winx: CPointer&lt;*&gt;?, winy: CPointer&lt;*&gt;?, winz: CPointer&lt;*&gt;?): Int<br>fun gluProject(objx: Double, objy: Double, objz: Double, modelMatrix: CValuesRef&lt;*&gt;?, projMatrix: CValuesRef&lt;*&gt;?, viewport: CValuesRef&lt;*&gt;?, winx: CValuesRef&lt;*&gt;?, winy: CValuesRef&lt;*&gt;?, winz: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluproject">Microsoft</a></div>
+<div class="d" id="gluUnProject"><code>fun gluUnProject(winx: Double, winy: Double, winz: Double, modelMatrix: CPointer&lt;*&gt;?, projMatrix: CPointer&lt;*&gt;?, viewport: CPointer&lt;*&gt;?, objx: CPointer&lt;*&gt;?, objy: CPointer&lt;*&gt;?, objz: CPointer&lt;*&gt;?): Int<br>fun gluUnProject(winx: Double, winy: Double, winz: Double, modelMatrix: CValuesRef&lt;*&gt;?, projMatrix: CValuesRef&lt;*&gt;?, viewport: CValuesRef&lt;*&gt;?, objx: CValuesRef&lt;*&gt;?, objy: CValuesRef&lt;*&gt;?, objz: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluunproject">Microsoft</a></div>
+<div class="d" id="gluScaleImage"><code>fun gluScaleImage(format: UInt, widthin: Int, heightin: Int, typein: UInt, datain: CPointer&lt;*&gt;?, widthout: Int, heightout: Int, typeout: UInt, dataout: CPointer&lt;*&gt;?): Int<br>fun gluScaleImage(format: UInt, widthin: Int, heightin: Int, typein: UInt, datain: CValuesRef&lt;*&gt;?, widthout: Int, heightout: Int, typeout: UInt, dataout: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluscaleimage">Microsoft</a></div>
+<div class="d" id="gluBuild1DMipmaps"><code>fun gluBuild1DMipmaps(target: UInt, components: Int, width: Int, format: UInt, type: UInt, data: CPointer&lt;*&gt;?): Int<br>fun gluBuild1DMipmaps(target: UInt, components: Int, width: Int, format: UInt, type: UInt, data: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glubuild1dmipmaps">Microsoft</a></div>
+<div class="d" id="gluBuild2DMipmaps"><code>fun gluBuild2DMipmaps(target: UInt, components: Int, width: Int, height: Int, format: UInt, type: UInt, data: CPointer&lt;*&gt;?): Int<br>fun gluBuild2DMipmaps(target: UInt, components: Int, width: Int, height: Int, format: UInt, type: UInt, data: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glubuild2dmipmaps">Microsoft</a></div>
+<div class="d" id="gluNewQuadric"><code>fun gluNewQuadric(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glunewquadric">Microsoft</a></div>
+<div class="d" id="gluDeleteQuadric"><code>fun gluDeleteQuadric(state: CPointer&lt;*&gt;?): Unit<br>fun gluDeleteQuadric(state: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gludeletequadric">Microsoft</a></div>
+<div class="d" id="gluQuadricNormals"><code>fun gluQuadricNormals(quadObject: CPointer&lt;*&gt;?, normals: UInt): Unit<br>fun gluQuadricNormals(quadObject: CValuesRef&lt;*&gt;?, normals: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluquadricnormals">Microsoft</a></div>
+<div class="d" id="gluQuadricTexture"><code>fun gluQuadricTexture(quadObject: CPointer&lt;*&gt;?, textureCoords: UByte): Unit<br>fun gluQuadricTexture(quadObject: CValuesRef&lt;*&gt;?, textureCoords: UByte): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluquadrictexture">Microsoft</a></div>
+<div class="d" id="gluQuadricOrientation"><code>fun gluQuadricOrientation(quadObject: CPointer&lt;*&gt;?, orientation: UInt): Unit<br>fun gluQuadricOrientation(quadObject: CValuesRef&lt;*&gt;?, orientation: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluquadricorientation">Microsoft</a></div>
+<div class="d" id="gluQuadricDrawStyle"><code>fun gluQuadricDrawStyle(quadObject: CPointer&lt;*&gt;?, drawStyle: UInt): Unit<br>fun gluQuadricDrawStyle(quadObject: CValuesRef&lt;*&gt;?, drawStyle: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluquadricdrawstyle">Microsoft</a></div>
+<div class="d" id="gluCylinder"><code>fun gluCylinder(qobj: CPointer&lt;*&gt;?, baseRadius: Double, topRadius: Double, height: Double, slices: Int, stacks: Int): Unit<br>fun gluCylinder(qobj: CValuesRef&lt;*&gt;?, baseRadius: Double, topRadius: Double, height: Double, slices: Int, stacks: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glucylinder">Microsoft</a></div>
+<div class="d" id="gluDisk"><code>fun gluDisk(qobj: CPointer&lt;*&gt;?, innerRadius: Double, outerRadius: Double, slices: Int, loops: Int): Unit<br>fun gluDisk(qobj: CValuesRef&lt;*&gt;?, innerRadius: Double, outerRadius: Double, slices: Int, loops: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gludisk">Microsoft</a></div>
+<div class="d" id="gluPartialDisk"><code>fun gluPartialDisk(qobj: CPointer&lt;*&gt;?, innerRadius: Double, outerRadius: Double, slices: Int, loops: Int, startAngle: Double, sweepAngle: Double): Unit<br>fun gluPartialDisk(qobj: CValuesRef&lt;*&gt;?, innerRadius: Double, outerRadius: Double, slices: Int, loops: Int, startAngle: Double, sweepAngle: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glupartialdisk">Microsoft</a></div>
+<div class="d" id="gluSphere"><code>fun gluSphere(qobj: CPointer&lt;*&gt;?, radius: Double, slices: Int, stacks: Int): Unit<br>fun gluSphere(qobj: CValuesRef&lt;*&gt;?, radius: Double, slices: Int, stacks: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glusphere">Microsoft</a></div>
+<div class="d" id="gluQuadricCallback"><code>fun gluQuadricCallback(qobj: CPointer&lt;*&gt;?, which: UInt, fn: Long): Unit<br>fun gluQuadricCallback(qobj: CValuesRef&lt;*&gt;?, which: UInt, fn: Long): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluquadric">Microsoft</a></div>
+<div class="d" id="gluNewTess"><code>fun gluNewTess(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glunewtess">Microsoft</a></div>
+<div class="d" id="gluDeleteTess"><code>fun gluDeleteTess(tess: CPointer&lt;*&gt;?): Unit<br>fun gluDeleteTess(tess: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gludeletetess">Microsoft</a></div>
+<div class="d" id="gluTessBeginPolygon"><code>fun gluTessBeginPolygon(tess: CPointer&lt;*&gt;?, polygon_data: CPointer&lt;*&gt;?): Unit<br>fun gluTessBeginPolygon(tess: CValuesRef&lt;*&gt;?, polygon_data: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glutessbeginpolygon">Microsoft</a></div>
+<div class="d" id="gluTessBeginContour"><code>fun gluTessBeginContour(tess: CPointer&lt;*&gt;?): Unit<br>fun gluTessBeginContour(tess: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glutessbegincontour">Microsoft</a></div>
+<div class="d" id="gluTessVertex"><code>fun gluTessVertex(tess: CPointer&lt;*&gt;?, coords: CPointer&lt;*&gt;?, data: CPointer&lt;*&gt;?): Unit<br>fun gluTessVertex(tess: CValuesRef&lt;*&gt;?, coords: CValuesRef&lt;*&gt;?, data: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glutessvertex">Microsoft</a></div>
+<div class="d" id="gluTessEndContour"><code>fun gluTessEndContour(tess: CPointer&lt;*&gt;?): Unit<br>fun gluTessEndContour(tess: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glutessendcontour">Microsoft</a></div>
+<div class="d" id="gluTessEndPolygon"><code>fun gluTessEndPolygon(tess: CPointer&lt;*&gt;?): Unit<br>fun gluTessEndPolygon(tess: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glutessendpolygon">Microsoft</a></div>
+<div class="d" id="gluTessProperty"><code>fun gluTessProperty(tess: CPointer&lt;*&gt;?, which: UInt, value0: Double): Unit<br>fun gluTessProperty(tess: CValuesRef&lt;*&gt;?, which: UInt, value0: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glutessproperty">Microsoft</a></div>
+<div class="d" id="gluTessNormal"><code>fun gluTessNormal(tess: CPointer&lt;*&gt;?, x: Double, y: Double, z: Double): Unit<br>fun gluTessNormal(tess: CValuesRef&lt;*&gt;?, x: Double, y: Double, z: Double): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glutessnormal">Microsoft</a></div>
+<div class="d" id="gluTessCallback"><code>fun gluTessCallback(tess: CPointer&lt;*&gt;?, which: UInt, fn: Long): Unit<br>fun gluTessCallback(tess: CValuesRef&lt;*&gt;?, which: UInt, fn: Long): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glutess">Microsoft</a></div>
+<div class="d" id="gluGetTessProperty"><code>fun gluGetTessProperty(tess: CPointer&lt;*&gt;?, which: UInt, value0: CPointer&lt;*&gt;?): Unit<br>fun gluGetTessProperty(tess: CValuesRef&lt;*&gt;?, which: UInt, value0: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glugettessproperty">Microsoft</a></div>
+<div class="d" id="gluNewNurbsRenderer"><code>fun gluNewNurbsRenderer(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glunewnurbsrenderer">Microsoft</a></div>
+<div class="d" id="gluDeleteNurbsRenderer"><code>fun gluDeleteNurbsRenderer(nobj: CPointer&lt;*&gt;?): Unit<br>fun gluDeleteNurbsRenderer(nobj: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gludeletenurbsrenderer">Microsoft</a></div>
+<div class="d" id="gluBeginSurface"><code>fun gluBeginSurface(nobj: CPointer&lt;*&gt;?): Unit<br>fun gluBeginSurface(nobj: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glubeginsurface">Microsoft</a></div>
+<div class="d" id="gluBeginCurve"><code>fun gluBeginCurve(nobj: CPointer&lt;*&gt;?): Unit<br>fun gluBeginCurve(nobj: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glubegincurve">Microsoft</a></div>
+<div class="d" id="gluEndCurve"><code>fun gluEndCurve(nobj: CPointer&lt;*&gt;?): Unit<br>fun gluEndCurve(nobj: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluendcurve">Microsoft</a></div>
+<div class="d" id="gluEndSurface"><code>fun gluEndSurface(nobj: CPointer&lt;*&gt;?): Unit<br>fun gluEndSurface(nobj: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluendsurface">Microsoft</a></div>
+<div class="d" id="gluBeginTrim"><code>fun gluBeginTrim(nobj: CPointer&lt;*&gt;?): Unit<br>fun gluBeginTrim(nobj: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glubegintrim">Microsoft</a></div>
+<div class="d" id="gluEndTrim"><code>fun gluEndTrim(nobj: CPointer&lt;*&gt;?): Unit<br>fun gluEndTrim(nobj: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluendtrim">Microsoft</a></div>
+<div class="d" id="gluPwlCurve"><code>fun gluPwlCurve(nobj: CPointer&lt;*&gt;?, count: Int, array: CPointer&lt;*&gt;?, stride: Int, type: UInt): Unit<br>fun gluPwlCurve(nobj: CValuesRef&lt;*&gt;?, count: Int, array: CValuesRef&lt;*&gt;?, stride: Int, type: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glupwlcurve">Microsoft</a></div>
+<div class="d" id="gluNurbsCurve"><code>fun gluNurbsCurve(nobj: CPointer&lt;*&gt;?, nknots: Int, knot: CPointer&lt;*&gt;?, stride: Int, ctlarray: CPointer&lt;*&gt;?, order: Int, type: UInt): Unit<br>fun gluNurbsCurve(nobj: CValuesRef&lt;*&gt;?, nknots: Int, knot: CValuesRef&lt;*&gt;?, stride: Int, ctlarray: CValuesRef&lt;*&gt;?, order: Int, type: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glunurbscurve">Microsoft</a></div>
+<div class="d" id="gluNurbsSurface"><code>fun gluNurbsSurface(nobj: CPointer&lt;*&gt;?, sknot_count: Int, sknot: CPointer&lt;*&gt;?, tknot_count: Int, tknot: CPointer&lt;*&gt;?, s_stride: Int, t_stride: Int, ctlarray: CPointer&lt;*&gt;?, sorder: Int, torder: Int, type: UInt): Unit<br>fun gluNurbsSurface(nobj: CValuesRef&lt;*&gt;?, sknot_count: Int, sknot: CValuesRef&lt;*&gt;?, tknot_count: Int, tknot: CValuesRef&lt;*&gt;?, s_stride: Int, t_stride: Int, ctlarray: CValuesRef&lt;*&gt;?, sorder: Int, torder: Int, type: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glunurbssurface">Microsoft</a></div>
+<div class="d" id="gluLoadSamplingMatrices"><code>fun gluLoadSamplingMatrices(nobj: CPointer&lt;*&gt;?, modelMatrix: CPointer&lt;*&gt;?, projMatrix: CPointer&lt;*&gt;?, viewport: CPointer&lt;*&gt;?): Unit<br>fun gluLoadSamplingMatrices(nobj: CValuesRef&lt;*&gt;?, modelMatrix: CValuesRef&lt;*&gt;?, projMatrix: CValuesRef&lt;*&gt;?, viewport: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluloadsamplingmatrices">Microsoft</a></div>
+<div class="d" id="gluNurbsProperty"><code>fun gluNurbsProperty(nobj: CPointer&lt;*&gt;?, property: UInt, value0: Float): Unit<br>fun gluNurbsProperty(nobj: CValuesRef&lt;*&gt;?, property: UInt, value0: Float): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glunurbsproperty">Microsoft</a></div>
+<div class="d" id="gluGetNurbsProperty"><code>fun gluGetNurbsProperty(nobj: CPointer&lt;*&gt;?, property: UInt, value0: CPointer&lt;*&gt;?): Unit<br>fun gluGetNurbsProperty(nobj: CValuesRef&lt;*&gt;?, property: UInt, value0: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glugetnurbsproperty">Microsoft</a></div>
+<div class="d" id="gluNurbsCallback"><code>fun gluNurbsCallback(nobj: CPointer&lt;*&gt;?, which: UInt, fn: Long): Unit<br>fun gluNurbsCallback(nobj: CValuesRef&lt;*&gt;?, which: UInt, fn: Long): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glunurbs">Microsoft</a></div>
+<div class="d" id="gluBeginPolygon"><code>fun gluBeginPolygon(tess: CPointer&lt;*&gt;?): Unit<br>fun gluBeginPolygon(tess: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glubeginpolygon">Microsoft</a></div>
+<div class="d" id="gluNextContour"><code>fun gluNextContour(tess: CPointer&lt;*&gt;?, type: UInt): Unit<br>fun gluNextContour(tess: CValuesRef&lt;*&gt;?, type: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/glunextcontour">Microsoft</a></div>
+<div class="d" id="gluEndPolygon"><code>fun gluEndPolygon(tess: CPointer&lt;*&gt;?): Unit<br>fun gluEndPolygon(tess: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/OpenGL/gluendpolygon">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="GL_VERSION_1_1"><code>const val GL_VERSION_1_1: UInt = 0x1u</code></div>
+<div class="d" id="GL_ACCUM"><code>const val GL_ACCUM: UInt = 0x100u</code></div>
+<div class="d" id="GL_LOAD"><code>const val GL_LOAD: UInt = 0x101u</code></div>
+<div class="d" id="GL_RETURN"><code>const val GL_RETURN: UInt = 0x102u</code></div>
+<div class="d" id="GL_MULT"><code>const val GL_MULT: UInt = 0x103u</code></div>
+<div class="d" id="GL_ADD"><code>const val GL_ADD: UInt = 0x104u</code></div>
+<div class="d" id="GL_NEVER"><code>const val GL_NEVER: UInt = 0x200u</code></div>
+<div class="d" id="GL_LESS"><code>const val GL_LESS: UInt = 0x201u</code></div>
+<div class="d" id="GL_EQUAL"><code>const val GL_EQUAL: UInt = 0x202u</code></div>
+<div class="d" id="GL_LEQUAL"><code>const val GL_LEQUAL: UInt = 0x203u</code></div>
+<div class="d" id="GL_GREATER"><code>const val GL_GREATER: UInt = 0x204u</code></div>
+<div class="d" id="GL_NOTEQUAL"><code>const val GL_NOTEQUAL: UInt = 0x205u</code></div>
+<div class="d" id="GL_GEQUAL"><code>const val GL_GEQUAL: UInt = 0x206u</code></div>
+<div class="d" id="GL_ALWAYS"><code>const val GL_ALWAYS: UInt = 0x207u</code></div>
+<div class="d" id="GL_CURRENT_BIT"><code>const val GL_CURRENT_BIT: UInt = 0x1u</code></div>
+<div class="d" id="GL_POINT_BIT"><code>const val GL_POINT_BIT: UInt = 0x2u</code></div>
+<div class="d" id="GL_LINE_BIT"><code>const val GL_LINE_BIT: UInt = 0x4u</code></div>
+<div class="d" id="GL_POLYGON_BIT"><code>const val GL_POLYGON_BIT: UInt = 0x8u</code></div>
+<div class="d" id="GL_POLYGON_STIPPLE_BIT"><code>const val GL_POLYGON_STIPPLE_BIT: UInt = 0x10u</code></div>
+<div class="d" id="GL_PIXEL_MODE_BIT"><code>const val GL_PIXEL_MODE_BIT: UInt = 0x20u</code></div>
+<div class="d" id="GL_LIGHTING_BIT"><code>const val GL_LIGHTING_BIT: UInt = 0x40u</code></div>
+<div class="d" id="GL_FOG_BIT"><code>const val GL_FOG_BIT: UInt = 0x80u</code></div>
+<div class="d" id="GL_DEPTH_BUFFER_BIT"><code>const val GL_DEPTH_BUFFER_BIT: UInt = 0x100u</code></div>
+<div class="d" id="GL_ACCUM_BUFFER_BIT"><code>const val GL_ACCUM_BUFFER_BIT: UInt = 0x200u</code></div>
+<div class="d" id="GL_STENCIL_BUFFER_BIT"><code>const val GL_STENCIL_BUFFER_BIT: UInt = 0x400u</code></div>
+<div class="d" id="GL_VIEWPORT_BIT"><code>const val GL_VIEWPORT_BIT: UInt = 0x800u</code></div>
+<div class="d" id="GL_TRANSFORM_BIT"><code>const val GL_TRANSFORM_BIT: UInt = 0x1000u</code></div>
+<div class="d" id="GL_ENABLE_BIT"><code>const val GL_ENABLE_BIT: UInt = 0x2000u</code></div>
+<div class="d" id="GL_COLOR_BUFFER_BIT"><code>const val GL_COLOR_BUFFER_BIT: UInt = 0x4000u</code></div>
+<div class="d" id="GL_HINT_BIT"><code>const val GL_HINT_BIT: UInt = 0x8000u</code></div>
+<div class="d" id="GL_EVAL_BIT"><code>const val GL_EVAL_BIT: UInt = 0x10000u</code></div>
+<div class="d" id="GL_LIST_BIT"><code>const val GL_LIST_BIT: UInt = 0x20000u</code></div>
+<div class="d" id="GL_TEXTURE_BIT"><code>const val GL_TEXTURE_BIT: UInt = 0x40000u</code></div>
+<div class="d" id="GL_SCISSOR_BIT"><code>const val GL_SCISSOR_BIT: UInt = 0x80000u</code></div>
+<div class="d" id="GL_ALL_ATTRIB_BITS"><code>const val GL_ALL_ATTRIB_BITS: UInt = 0xfffffu</code></div>
+<div class="d" id="GL_POINTS"><code>const val GL_POINTS: UInt = 0x0u</code></div>
+<div class="d" id="GL_LINES"><code>const val GL_LINES: UInt = 0x1u</code></div>
+<div class="d" id="GL_LINE_LOOP"><code>const val GL_LINE_LOOP: UInt = 0x2u</code></div>
+<div class="d" id="GL_LINE_STRIP"><code>const val GL_LINE_STRIP: UInt = 0x3u</code></div>
+<div class="d" id="GL_TRIANGLES"><code>const val GL_TRIANGLES: UInt = 0x4u</code></div>
+<div class="d" id="GL_TRIANGLE_STRIP"><code>const val GL_TRIANGLE_STRIP: UInt = 0x5u</code></div>
+<div class="d" id="GL_TRIANGLE_FAN"><code>const val GL_TRIANGLE_FAN: UInt = 0x6u</code></div>
+<div class="d" id="GL_QUADS"><code>const val GL_QUADS: UInt = 0x7u</code></div>
+<div class="d" id="GL_QUAD_STRIP"><code>const val GL_QUAD_STRIP: UInt = 0x8u</code></div>
+<div class="d" id="GL_POLYGON"><code>const val GL_POLYGON: UInt = 0x9u</code></div>
+<div class="d" id="GL_ZERO"><code>const val GL_ZERO: UInt = 0x0u</code></div>
+<div class="d" id="GL_ONE"><code>const val GL_ONE: UInt = 0x1u</code></div>
+<div class="d" id="GL_SRC_COLOR"><code>const val GL_SRC_COLOR: UInt = 0x300u</code></div>
+<div class="d" id="GL_ONE_MINUS_SRC_COLOR"><code>const val GL_ONE_MINUS_SRC_COLOR: UInt = 0x301u</code></div>
+<div class="d" id="GL_SRC_ALPHA"><code>const val GL_SRC_ALPHA: UInt = 0x302u</code></div>
+<div class="d" id="GL_ONE_MINUS_SRC_ALPHA"><code>const val GL_ONE_MINUS_SRC_ALPHA: UInt = 0x303u</code></div>
+<div class="d" id="GL_DST_ALPHA"><code>const val GL_DST_ALPHA: UInt = 0x304u</code></div>
+<div class="d" id="GL_ONE_MINUS_DST_ALPHA"><code>const val GL_ONE_MINUS_DST_ALPHA: UInt = 0x305u</code></div>
+<div class="d" id="GL_DST_COLOR"><code>const val GL_DST_COLOR: UInt = 0x306u</code></div>
+<div class="d" id="GL_ONE_MINUS_DST_COLOR"><code>const val GL_ONE_MINUS_DST_COLOR: UInt = 0x307u</code></div>
+<div class="d" id="GL_SRC_ALPHA_SATURATE"><code>const val GL_SRC_ALPHA_SATURATE: UInt = 0x308u</code></div>
+<div class="d" id="GL_TRUE"><code>const val GL_TRUE: UInt = 0x1u</code></div>
+<div class="d" id="GL_FALSE"><code>const val GL_FALSE: UInt = 0x0u</code></div>
+<div class="d" id="GL_CLIP_PLANE0"><code>const val GL_CLIP_PLANE0: UInt = 0x3000u</code></div>
+<div class="d" id="GL_CLIP_PLANE1"><code>const val GL_CLIP_PLANE1: UInt = 0x3001u</code></div>
+<div class="d" id="GL_CLIP_PLANE2"><code>const val GL_CLIP_PLANE2: UInt = 0x3002u</code></div>
+<div class="d" id="GL_CLIP_PLANE3"><code>const val GL_CLIP_PLANE3: UInt = 0x3003u</code></div>
+<div class="d" id="GL_CLIP_PLANE4"><code>const val GL_CLIP_PLANE4: UInt = 0x3004u</code></div>
+<div class="d" id="GL_CLIP_PLANE5"><code>const val GL_CLIP_PLANE5: UInt = 0x3005u</code></div>
+<div class="d" id="GL_BYTE"><code>const val GL_BYTE: UInt = 0x1400u</code></div>
+<div class="d" id="GL_UNSIGNED_BYTE"><code>const val GL_UNSIGNED_BYTE: UInt = 0x1401u</code></div>
+<div class="d" id="GL_SHORT"><code>const val GL_SHORT: UInt = 0x1402u</code></div>
+<div class="d" id="GL_UNSIGNED_SHORT"><code>const val GL_UNSIGNED_SHORT: UInt = 0x1403u</code></div>
+<div class="d" id="GL_INT"><code>const val GL_INT: UInt = 0x1404u</code></div>
+<div class="d" id="GL_UNSIGNED_INT"><code>const val GL_UNSIGNED_INT: UInt = 0x1405u</code></div>
+<div class="d" id="GL_FLOAT"><code>const val GL_FLOAT: UInt = 0x1406u</code></div>
+<div class="d" id="GL_2_BYTES"><code>const val GL_2_BYTES: UInt = 0x1407u</code></div>
+<div class="d" id="GL_3_BYTES"><code>const val GL_3_BYTES: UInt = 0x1408u</code></div>
+<div class="d" id="GL_4_BYTES"><code>const val GL_4_BYTES: UInt = 0x1409u</code></div>
+<div class="d" id="GL_DOUBLE"><code>const val GL_DOUBLE: UInt = 0x140au</code></div>
+<div class="d" id="GL_NONE"><code>const val GL_NONE: UInt = 0x0u</code></div>
+<div class="d" id="GL_FRONT_LEFT"><code>const val GL_FRONT_LEFT: UInt = 0x400u</code></div>
+<div class="d" id="GL_FRONT_RIGHT"><code>const val GL_FRONT_RIGHT: UInt = 0x401u</code></div>
+<div class="d" id="GL_BACK_LEFT"><code>const val GL_BACK_LEFT: UInt = 0x402u</code></div>
+<div class="d" id="GL_BACK_RIGHT"><code>const val GL_BACK_RIGHT: UInt = 0x403u</code></div>
+<div class="d" id="GL_FRONT"><code>const val GL_FRONT: UInt = 0x404u</code></div>
+<div class="d" id="GL_BACK"><code>const val GL_BACK: UInt = 0x405u</code></div>
+<div class="d" id="GL_LEFT"><code>const val GL_LEFT: UInt = 0x406u</code></div>
+<div class="d" id="GL_RIGHT"><code>const val GL_RIGHT: UInt = 0x407u</code></div>
+<div class="d" id="GL_FRONT_AND_BACK"><code>const val GL_FRONT_AND_BACK: UInt = 0x408u</code></div>
+<div class="d" id="GL_AUX0"><code>const val GL_AUX0: UInt = 0x409u</code></div>
+<div class="d" id="GL_AUX1"><code>const val GL_AUX1: UInt = 0x40au</code></div>
+<div class="d" id="GL_AUX2"><code>const val GL_AUX2: UInt = 0x40bu</code></div>
+<div class="d" id="GL_AUX3"><code>const val GL_AUX3: UInt = 0x40cu</code></div>
+<div class="d" id="GL_NO_ERROR"><code>const val GL_NO_ERROR: UInt = 0x0u</code></div>
+<div class="d" id="GL_INVALID_ENUM"><code>const val GL_INVALID_ENUM: UInt = 0x500u</code></div>
+<div class="d" id="GL_INVALID_VALUE"><code>const val GL_INVALID_VALUE: UInt = 0x501u</code></div>
+<div class="d" id="GL_INVALID_OPERATION"><code>const val GL_INVALID_OPERATION: UInt = 0x502u</code></div>
+<div class="d" id="GL_STACK_OVERFLOW"><code>const val GL_STACK_OVERFLOW: UInt = 0x503u</code></div>
+<div class="d" id="GL_STACK_UNDERFLOW"><code>const val GL_STACK_UNDERFLOW: UInt = 0x504u</code></div>
+<div class="d" id="GL_OUT_OF_MEMORY"><code>const val GL_OUT_OF_MEMORY: UInt = 0x505u</code></div>
+<div class="d" id="GL_2D"><code>const val GL_2D: UInt = 0x600u</code></div>
+<div class="d" id="GL_3D"><code>const val GL_3D: UInt = 0x601u</code></div>
+<div class="d" id="GL_3D_COLOR"><code>const val GL_3D_COLOR: UInt = 0x602u</code></div>
+<div class="d" id="GL_3D_COLOR_TEXTURE"><code>const val GL_3D_COLOR_TEXTURE: UInt = 0x603u</code></div>
+<div class="d" id="GL_4D_COLOR_TEXTURE"><code>const val GL_4D_COLOR_TEXTURE: UInt = 0x604u</code></div>
+<div class="d" id="GL_PASS_THROUGH_TOKEN"><code>const val GL_PASS_THROUGH_TOKEN: UInt = 0x700u</code></div>
+<div class="d" id="GL_POINT_TOKEN"><code>const val GL_POINT_TOKEN: UInt = 0x701u</code></div>
+<div class="d" id="GL_LINE_TOKEN"><code>const val GL_LINE_TOKEN: UInt = 0x702u</code></div>
+<div class="d" id="GL_POLYGON_TOKEN"><code>const val GL_POLYGON_TOKEN: UInt = 0x703u</code></div>
+<div class="d" id="GL_BITMAP_TOKEN"><code>const val GL_BITMAP_TOKEN: UInt = 0x704u</code></div>
+<div class="d" id="GL_DRAW_PIXEL_TOKEN"><code>const val GL_DRAW_PIXEL_TOKEN: UInt = 0x705u</code></div>
+<div class="d" id="GL_COPY_PIXEL_TOKEN"><code>const val GL_COPY_PIXEL_TOKEN: UInt = 0x706u</code></div>
+<div class="d" id="GL_LINE_RESET_TOKEN"><code>const val GL_LINE_RESET_TOKEN: UInt = 0x707u</code></div>
+<div class="d" id="GL_EXP"><code>const val GL_EXP: UInt = 0x800u</code></div>
+<div class="d" id="GL_EXP2"><code>const val GL_EXP2: UInt = 0x801u</code></div>
+<div class="d" id="GL_CW"><code>const val GL_CW: UInt = 0x900u</code></div>
+<div class="d" id="GL_CCW"><code>const val GL_CCW: UInt = 0x901u</code></div>
+<div class="d" id="GL_COEFF"><code>const val GL_COEFF: UInt = 0xa00u</code></div>
+<div class="d" id="GL_ORDER"><code>const val GL_ORDER: UInt = 0xa01u</code></div>
+<div class="d" id="GL_DOMAIN"><code>const val GL_DOMAIN: UInt = 0xa02u</code></div>
+<div class="d" id="GL_CURRENT_COLOR"><code>const val GL_CURRENT_COLOR: UInt = 0xb00u</code></div>
+<div class="d" id="GL_CURRENT_INDEX"><code>const val GL_CURRENT_INDEX: UInt = 0xb01u</code></div>
+<div class="d" id="GL_CURRENT_NORMAL"><code>const val GL_CURRENT_NORMAL: UInt = 0xb02u</code></div>
+<div class="d" id="GL_CURRENT_TEXTURE_COORDS"><code>const val GL_CURRENT_TEXTURE_COORDS: UInt = 0xb03u</code></div>
+<div class="d" id="GL_CURRENT_RASTER_COLOR"><code>const val GL_CURRENT_RASTER_COLOR: UInt = 0xb04u</code></div>
+<div class="d" id="GL_CURRENT_RASTER_INDEX"><code>const val GL_CURRENT_RASTER_INDEX: UInt = 0xb05u</code></div>
+<div class="d" id="GL_CURRENT_RASTER_TEXTURE_COORDS"><code>const val GL_CURRENT_RASTER_TEXTURE_COORDS: UInt = 0xb06u</code></div>
+<div class="d" id="GL_CURRENT_RASTER_POSITION"><code>const val GL_CURRENT_RASTER_POSITION: UInt = 0xb07u</code></div>
+<div class="d" id="GL_CURRENT_RASTER_POSITION_VALID"><code>const val GL_CURRENT_RASTER_POSITION_VALID: UInt = 0xb08u</code></div>
+<div class="d" id="GL_CURRENT_RASTER_DISTANCE"><code>const val GL_CURRENT_RASTER_DISTANCE: UInt = 0xb09u</code></div>
+<div class="d" id="GL_POINT_SMOOTH"><code>const val GL_POINT_SMOOTH: UInt = 0xb10u</code></div>
+<div class="d" id="GL_POINT_SIZE"><code>const val GL_POINT_SIZE: UInt = 0xb11u</code></div>
+<div class="d" id="GL_POINT_SIZE_RANGE"><code>const val GL_POINT_SIZE_RANGE: UInt = 0xb12u</code></div>
+<div class="d" id="GL_POINT_SIZE_GRANULARITY"><code>const val GL_POINT_SIZE_GRANULARITY: UInt = 0xb13u</code></div>
+<div class="d" id="GL_LINE_SMOOTH"><code>const val GL_LINE_SMOOTH: UInt = 0xb20u</code></div>
+<div class="d" id="GL_LINE_WIDTH"><code>const val GL_LINE_WIDTH: UInt = 0xb21u</code></div>
+<div class="d" id="GL_LINE_WIDTH_RANGE"><code>const val GL_LINE_WIDTH_RANGE: UInt = 0xb22u</code></div>
+<div class="d" id="GL_LINE_WIDTH_GRANULARITY"><code>const val GL_LINE_WIDTH_GRANULARITY: UInt = 0xb23u</code></div>
+<div class="d" id="GL_LINE_STIPPLE"><code>const val GL_LINE_STIPPLE: UInt = 0xb24u</code></div>
+<div class="d" id="GL_LINE_STIPPLE_PATTERN"><code>const val GL_LINE_STIPPLE_PATTERN: UInt = 0xb25u</code></div>
+<div class="d" id="GL_LINE_STIPPLE_REPEAT"><code>const val GL_LINE_STIPPLE_REPEAT: UInt = 0xb26u</code></div>
+<div class="d" id="GL_LIST_MODE"><code>const val GL_LIST_MODE: UInt = 0xb30u</code></div>
+<div class="d" id="GL_MAX_LIST_NESTING"><code>const val GL_MAX_LIST_NESTING: UInt = 0xb31u</code></div>
+<div class="d" id="GL_LIST_BASE"><code>const val GL_LIST_BASE: UInt = 0xb32u</code></div>
+<div class="d" id="GL_LIST_INDEX"><code>const val GL_LIST_INDEX: UInt = 0xb33u</code></div>
+<div class="d" id="GL_POLYGON_MODE"><code>const val GL_POLYGON_MODE: UInt = 0xb40u</code></div>
+<div class="d" id="GL_POLYGON_SMOOTH"><code>const val GL_POLYGON_SMOOTH: UInt = 0xb41u</code></div>
+<div class="d" id="GL_POLYGON_STIPPLE"><code>const val GL_POLYGON_STIPPLE: UInt = 0xb42u</code></div>
+<div class="d" id="GL_EDGE_FLAG"><code>const val GL_EDGE_FLAG: UInt = 0xb43u</code></div>
+<div class="d" id="GL_CULL_FACE"><code>const val GL_CULL_FACE: UInt = 0xb44u</code></div>
+<div class="d" id="GL_CULL_FACE_MODE"><code>const val GL_CULL_FACE_MODE: UInt = 0xb45u</code></div>
+<div class="d" id="GL_FRONT_FACE"><code>const val GL_FRONT_FACE: UInt = 0xb46u</code></div>
+<div class="d" id="GL_LIGHTING"><code>const val GL_LIGHTING: UInt = 0xb50u</code></div>
+<div class="d" id="GL_LIGHT_MODEL_LOCAL_VIEWER"><code>const val GL_LIGHT_MODEL_LOCAL_VIEWER: UInt = 0xb51u</code></div>
+<div class="d" id="GL_LIGHT_MODEL_TWO_SIDE"><code>const val GL_LIGHT_MODEL_TWO_SIDE: UInt = 0xb52u</code></div>
+<div class="d" id="GL_LIGHT_MODEL_AMBIENT"><code>const val GL_LIGHT_MODEL_AMBIENT: UInt = 0xb53u</code></div>
+<div class="d" id="GL_SHADE_MODEL"><code>const val GL_SHADE_MODEL: UInt = 0xb54u</code></div>
+<div class="d" id="GL_COLOR_MATERIAL_FACE"><code>const val GL_COLOR_MATERIAL_FACE: UInt = 0xb55u</code></div>
+<div class="d" id="GL_COLOR_MATERIAL_PARAMETER"><code>const val GL_COLOR_MATERIAL_PARAMETER: UInt = 0xb56u</code></div>
+<div class="d" id="GL_COLOR_MATERIAL"><code>const val GL_COLOR_MATERIAL: UInt = 0xb57u</code></div>
+<div class="d" id="GL_FOG"><code>const val GL_FOG: UInt = 0xb60u</code></div>
+<div class="d" id="GL_FOG_INDEX"><code>const val GL_FOG_INDEX: UInt = 0xb61u</code></div>
+<div class="d" id="GL_FOG_DENSITY"><code>const val GL_FOG_DENSITY: UInt = 0xb62u</code></div>
+<div class="d" id="GL_FOG_START"><code>const val GL_FOG_START: UInt = 0xb63u</code></div>
+<div class="d" id="GL_FOG_END"><code>const val GL_FOG_END: UInt = 0xb64u</code></div>
+<div class="d" id="GL_FOG_MODE"><code>const val GL_FOG_MODE: UInt = 0xb65u</code></div>
+<div class="d" id="GL_FOG_COLOR"><code>const val GL_FOG_COLOR: UInt = 0xb66u</code></div>
+<div class="d" id="GL_DEPTH_RANGE"><code>const val GL_DEPTH_RANGE: UInt = 0xb70u</code></div>
+<div class="d" id="GL_DEPTH_TEST"><code>const val GL_DEPTH_TEST: UInt = 0xb71u</code></div>
+<div class="d" id="GL_DEPTH_WRITEMASK"><code>const val GL_DEPTH_WRITEMASK: UInt = 0xb72u</code></div>
+<div class="d" id="GL_DEPTH_CLEAR_VALUE"><code>const val GL_DEPTH_CLEAR_VALUE: UInt = 0xb73u</code></div>
+<div class="d" id="GL_DEPTH_FUNC"><code>const val GL_DEPTH_FUNC: UInt = 0xb74u</code></div>
+<div class="d" id="GL_ACCUM_CLEAR_VALUE"><code>const val GL_ACCUM_CLEAR_VALUE: UInt = 0xb80u</code></div>
+<div class="d" id="GL_STENCIL_TEST"><code>const val GL_STENCIL_TEST: UInt = 0xb90u</code></div>
+<div class="d" id="GL_STENCIL_CLEAR_VALUE"><code>const val GL_STENCIL_CLEAR_VALUE: UInt = 0xb91u</code></div>
+<div class="d" id="GL_STENCIL_FUNC"><code>const val GL_STENCIL_FUNC: UInt = 0xb92u</code></div>
+<div class="d" id="GL_STENCIL_VALUE_MASK"><code>const val GL_STENCIL_VALUE_MASK: UInt = 0xb93u</code></div>
+<div class="d" id="GL_STENCIL_FAIL"><code>const val GL_STENCIL_FAIL: UInt = 0xb94u</code></div>
+<div class="d" id="GL_STENCIL_PASS_DEPTH_FAIL"><code>const val GL_STENCIL_PASS_DEPTH_FAIL: UInt = 0xb95u</code></div>
+<div class="d" id="GL_STENCIL_PASS_DEPTH_PASS"><code>const val GL_STENCIL_PASS_DEPTH_PASS: UInt = 0xb96u</code></div>
+<div class="d" id="GL_STENCIL_REF"><code>const val GL_STENCIL_REF: UInt = 0xb97u</code></div>
+<div class="d" id="GL_STENCIL_WRITEMASK"><code>const val GL_STENCIL_WRITEMASK: UInt = 0xb98u</code></div>
+<div class="d" id="GL_MATRIX_MODE"><code>const val GL_MATRIX_MODE: UInt = 0xba0u</code></div>
+<div class="d" id="GL_NORMALIZE"><code>const val GL_NORMALIZE: UInt = 0xba1u</code></div>
+<div class="d" id="GL_VIEWPORT"><code>const val GL_VIEWPORT: UInt = 0xba2u</code></div>
+<div class="d" id="GL_MODELVIEW_STACK_DEPTH"><code>const val GL_MODELVIEW_STACK_DEPTH: UInt = 0xba3u</code></div>
+<div class="d" id="GL_PROJECTION_STACK_DEPTH"><code>const val GL_PROJECTION_STACK_DEPTH: UInt = 0xba4u</code></div>
+<div class="d" id="GL_TEXTURE_STACK_DEPTH"><code>const val GL_TEXTURE_STACK_DEPTH: UInt = 0xba5u</code></div>
+<div class="d" id="GL_MODELVIEW_MATRIX"><code>const val GL_MODELVIEW_MATRIX: UInt = 0xba6u</code></div>
+<div class="d" id="GL_PROJECTION_MATRIX"><code>const val GL_PROJECTION_MATRIX: UInt = 0xba7u</code></div>
+<div class="d" id="GL_TEXTURE_MATRIX"><code>const val GL_TEXTURE_MATRIX: UInt = 0xba8u</code></div>
+<div class="d" id="GL_ATTRIB_STACK_DEPTH"><code>const val GL_ATTRIB_STACK_DEPTH: UInt = 0xbb0u</code></div>
+<div class="d" id="GL_CLIENT_ATTRIB_STACK_DEPTH"><code>const val GL_CLIENT_ATTRIB_STACK_DEPTH: UInt = 0xbb1u</code></div>
+<div class="d" id="GL_ALPHA_TEST"><code>const val GL_ALPHA_TEST: UInt = 0xbc0u</code></div>
+<div class="d" id="GL_ALPHA_TEST_FUNC"><code>const val GL_ALPHA_TEST_FUNC: UInt = 0xbc1u</code></div>
+<div class="d" id="GL_ALPHA_TEST_REF"><code>const val GL_ALPHA_TEST_REF: UInt = 0xbc2u</code></div>
+<div class="d" id="GL_DITHER"><code>const val GL_DITHER: UInt = 0xbd0u</code></div>
+<div class="d" id="GL_BLEND_DST"><code>const val GL_BLEND_DST: UInt = 0xbe0u</code></div>
+<div class="d" id="GL_BLEND_SRC"><code>const val GL_BLEND_SRC: UInt = 0xbe1u</code></div>
+<div class="d" id="GL_BLEND"><code>const val GL_BLEND: UInt = 0xbe2u</code></div>
+<div class="d" id="GL_LOGIC_OP_MODE"><code>const val GL_LOGIC_OP_MODE: UInt = 0xbf0u</code></div>
+<div class="d" id="GL_INDEX_LOGIC_OP"><code>const val GL_INDEX_LOGIC_OP: UInt = 0xbf1u</code></div>
+<div class="d" id="GL_COLOR_LOGIC_OP"><code>const val GL_COLOR_LOGIC_OP: UInt = 0xbf2u</code></div>
+<div class="d" id="GL_AUX_BUFFERS"><code>const val GL_AUX_BUFFERS: UInt = 0xc00u</code></div>
+<div class="d" id="GL_DRAW_BUFFER"><code>const val GL_DRAW_BUFFER: UInt = 0xc01u</code></div>
+<div class="d" id="GL_READ_BUFFER"><code>const val GL_READ_BUFFER: UInt = 0xc02u</code></div>
+<div class="d" id="GL_SCISSOR_BOX"><code>const val GL_SCISSOR_BOX: UInt = 0xc10u</code></div>
+<div class="d" id="GL_SCISSOR_TEST"><code>const val GL_SCISSOR_TEST: UInt = 0xc11u</code></div>
+<div class="d" id="GL_INDEX_CLEAR_VALUE"><code>const val GL_INDEX_CLEAR_VALUE: UInt = 0xc20u</code></div>
+<div class="d" id="GL_INDEX_WRITEMASK"><code>const val GL_INDEX_WRITEMASK: UInt = 0xc21u</code></div>
+<div class="d" id="GL_COLOR_CLEAR_VALUE"><code>const val GL_COLOR_CLEAR_VALUE: UInt = 0xc22u</code></div>
+<div class="d" id="GL_COLOR_WRITEMASK"><code>const val GL_COLOR_WRITEMASK: UInt = 0xc23u</code></div>
+<div class="d" id="GL_INDEX_MODE"><code>const val GL_INDEX_MODE: UInt = 0xc30u</code></div>
+<div class="d" id="GL_RGBA_MODE"><code>const val GL_RGBA_MODE: UInt = 0xc31u</code></div>
+<div class="d" id="GL_DOUBLEBUFFER"><code>const val GL_DOUBLEBUFFER: UInt = 0xc32u</code></div>
+<div class="d" id="GL_STEREO"><code>const val GL_STEREO: UInt = 0xc33u</code></div>
+<div class="d" id="GL_RENDER_MODE"><code>const val GL_RENDER_MODE: UInt = 0xc40u</code></div>
+<div class="d" id="GL_PERSPECTIVE_CORRECTION_HINT"><code>const val GL_PERSPECTIVE_CORRECTION_HINT: UInt = 0xc50u</code></div>
+<div class="d" id="GL_POINT_SMOOTH_HINT"><code>const val GL_POINT_SMOOTH_HINT: UInt = 0xc51u</code></div>
+<div class="d" id="GL_LINE_SMOOTH_HINT"><code>const val GL_LINE_SMOOTH_HINT: UInt = 0xc52u</code></div>
+<div class="d" id="GL_POLYGON_SMOOTH_HINT"><code>const val GL_POLYGON_SMOOTH_HINT: UInt = 0xc53u</code></div>
+<div class="d" id="GL_FOG_HINT"><code>const val GL_FOG_HINT: UInt = 0xc54u</code></div>
+<div class="d" id="GL_TEXTURE_GEN_S"><code>const val GL_TEXTURE_GEN_S: UInt = 0xc60u</code></div>
+<div class="d" id="GL_TEXTURE_GEN_T"><code>const val GL_TEXTURE_GEN_T: UInt = 0xc61u</code></div>
+<div class="d" id="GL_TEXTURE_GEN_R"><code>const val GL_TEXTURE_GEN_R: UInt = 0xc62u</code></div>
+<div class="d" id="GL_TEXTURE_GEN_Q"><code>const val GL_TEXTURE_GEN_Q: UInt = 0xc63u</code></div>
+<div class="d" id="GL_PIXEL_MAP_I_TO_I"><code>const val GL_PIXEL_MAP_I_TO_I: UInt = 0xc70u</code></div>
+<div class="d" id="GL_PIXEL_MAP_S_TO_S"><code>const val GL_PIXEL_MAP_S_TO_S: UInt = 0xc71u</code></div>
+<div class="d" id="GL_PIXEL_MAP_I_TO_R"><code>const val GL_PIXEL_MAP_I_TO_R: UInt = 0xc72u</code></div>
+<div class="d" id="GL_PIXEL_MAP_I_TO_G"><code>const val GL_PIXEL_MAP_I_TO_G: UInt = 0xc73u</code></div>
+<div class="d" id="GL_PIXEL_MAP_I_TO_B"><code>const val GL_PIXEL_MAP_I_TO_B: UInt = 0xc74u</code></div>
+<div class="d" id="GL_PIXEL_MAP_I_TO_A"><code>const val GL_PIXEL_MAP_I_TO_A: UInt = 0xc75u</code></div>
+<div class="d" id="GL_PIXEL_MAP_R_TO_R"><code>const val GL_PIXEL_MAP_R_TO_R: UInt = 0xc76u</code></div>
+<div class="d" id="GL_PIXEL_MAP_G_TO_G"><code>const val GL_PIXEL_MAP_G_TO_G: UInt = 0xc77u</code></div>
+<div class="d" id="GL_PIXEL_MAP_B_TO_B"><code>const val GL_PIXEL_MAP_B_TO_B: UInt = 0xc78u</code></div>
+<div class="d" id="GL_PIXEL_MAP_A_TO_A"><code>const val GL_PIXEL_MAP_A_TO_A: UInt = 0xc79u</code></div>
+<div class="d" id="GL_PIXEL_MAP_I_TO_I_SIZE"><code>const val GL_PIXEL_MAP_I_TO_I_SIZE: UInt = 0xcb0u</code></div>
+<div class="d" id="GL_PIXEL_MAP_S_TO_S_SIZE"><code>const val GL_PIXEL_MAP_S_TO_S_SIZE: UInt = 0xcb1u</code></div>
+<div class="d" id="GL_PIXEL_MAP_I_TO_R_SIZE"><code>const val GL_PIXEL_MAP_I_TO_R_SIZE: UInt = 0xcb2u</code></div>
+<div class="d" id="GL_PIXEL_MAP_I_TO_G_SIZE"><code>const val GL_PIXEL_MAP_I_TO_G_SIZE: UInt = 0xcb3u</code></div>
+<div class="d" id="GL_PIXEL_MAP_I_TO_B_SIZE"><code>const val GL_PIXEL_MAP_I_TO_B_SIZE: UInt = 0xcb4u</code></div>
+<div class="d" id="GL_PIXEL_MAP_I_TO_A_SIZE"><code>const val GL_PIXEL_MAP_I_TO_A_SIZE: UInt = 0xcb5u</code></div>
+<div class="d" id="GL_PIXEL_MAP_R_TO_R_SIZE"><code>const val GL_PIXEL_MAP_R_TO_R_SIZE: UInt = 0xcb6u</code></div>
+<div class="d" id="GL_PIXEL_MAP_G_TO_G_SIZE"><code>const val GL_PIXEL_MAP_G_TO_G_SIZE: UInt = 0xcb7u</code></div>
+<div class="d" id="GL_PIXEL_MAP_B_TO_B_SIZE"><code>const val GL_PIXEL_MAP_B_TO_B_SIZE: UInt = 0xcb8u</code></div>
+<div class="d" id="GL_PIXEL_MAP_A_TO_A_SIZE"><code>const val GL_PIXEL_MAP_A_TO_A_SIZE: UInt = 0xcb9u</code></div>
+<div class="d" id="GL_UNPACK_SWAP_BYTES"><code>const val GL_UNPACK_SWAP_BYTES: UInt = 0xcf0u</code></div>
+<div class="d" id="GL_UNPACK_LSB_FIRST"><code>const val GL_UNPACK_LSB_FIRST: UInt = 0xcf1u</code></div>
+<div class="d" id="GL_UNPACK_ROW_LENGTH"><code>const val GL_UNPACK_ROW_LENGTH: UInt = 0xcf2u</code></div>
+<div class="d" id="GL_UNPACK_SKIP_ROWS"><code>const val GL_UNPACK_SKIP_ROWS: UInt = 0xcf3u</code></div>
+<div class="d" id="GL_UNPACK_SKIP_PIXELS"><code>const val GL_UNPACK_SKIP_PIXELS: UInt = 0xcf4u</code></div>
+<div class="d" id="GL_UNPACK_ALIGNMENT"><code>const val GL_UNPACK_ALIGNMENT: UInt = 0xcf5u</code></div>
+<div class="d" id="GL_PACK_SWAP_BYTES"><code>const val GL_PACK_SWAP_BYTES: UInt = 0xd00u</code></div>
+<div class="d" id="GL_PACK_LSB_FIRST"><code>const val GL_PACK_LSB_FIRST: UInt = 0xd01u</code></div>
+<div class="d" id="GL_PACK_ROW_LENGTH"><code>const val GL_PACK_ROW_LENGTH: UInt = 0xd02u</code></div>
+<div class="d" id="GL_PACK_SKIP_ROWS"><code>const val GL_PACK_SKIP_ROWS: UInt = 0xd03u</code></div>
+<div class="d" id="GL_PACK_SKIP_PIXELS"><code>const val GL_PACK_SKIP_PIXELS: UInt = 0xd04u</code></div>
+<div class="d" id="GL_PACK_ALIGNMENT"><code>const val GL_PACK_ALIGNMENT: UInt = 0xd05u</code></div>
+<div class="d" id="GL_MAP_COLOR"><code>const val GL_MAP_COLOR: UInt = 0xd10u</code></div>
+<div class="d" id="GL_MAP_STENCIL"><code>const val GL_MAP_STENCIL: UInt = 0xd11u</code></div>
+<div class="d" id="GL_INDEX_SHIFT"><code>const val GL_INDEX_SHIFT: UInt = 0xd12u</code></div>
+<div class="d" id="GL_INDEX_OFFSET"><code>const val GL_INDEX_OFFSET: UInt = 0xd13u</code></div>
+<div class="d" id="GL_RED_SCALE"><code>const val GL_RED_SCALE: UInt = 0xd14u</code></div>
+<div class="d" id="GL_RED_BIAS"><code>const val GL_RED_BIAS: UInt = 0xd15u</code></div>
+<div class="d" id="GL_ZOOM_X"><code>const val GL_ZOOM_X: UInt = 0xd16u</code></div>
+<div class="d" id="GL_ZOOM_Y"><code>const val GL_ZOOM_Y: UInt = 0xd17u</code></div>
+<div class="d" id="GL_GREEN_SCALE"><code>const val GL_GREEN_SCALE: UInt = 0xd18u</code></div>
+<div class="d" id="GL_GREEN_BIAS"><code>const val GL_GREEN_BIAS: UInt = 0xd19u</code></div>
+<div class="d" id="GL_BLUE_SCALE"><code>const val GL_BLUE_SCALE: UInt = 0xd1au</code></div>
+<div class="d" id="GL_BLUE_BIAS"><code>const val GL_BLUE_BIAS: UInt = 0xd1bu</code></div>
+<div class="d" id="GL_ALPHA_SCALE"><code>const val GL_ALPHA_SCALE: UInt = 0xd1cu</code></div>
+<div class="d" id="GL_ALPHA_BIAS"><code>const val GL_ALPHA_BIAS: UInt = 0xd1du</code></div>
+<div class="d" id="GL_DEPTH_SCALE"><code>const val GL_DEPTH_SCALE: UInt = 0xd1eu</code></div>
+<div class="d" id="GL_DEPTH_BIAS"><code>const val GL_DEPTH_BIAS: UInt = 0xd1fu</code></div>
+<div class="d" id="GL_MAX_EVAL_ORDER"><code>const val GL_MAX_EVAL_ORDER: UInt = 0xd30u</code></div>
+<div class="d" id="GL_MAX_LIGHTS"><code>const val GL_MAX_LIGHTS: UInt = 0xd31u</code></div>
+<div class="d" id="GL_MAX_CLIP_PLANES"><code>const val GL_MAX_CLIP_PLANES: UInt = 0xd32u</code></div>
+<div class="d" id="GL_MAX_TEXTURE_SIZE"><code>const val GL_MAX_TEXTURE_SIZE: UInt = 0xd33u</code></div>
+<div class="d" id="GL_MAX_PIXEL_MAP_TABLE"><code>const val GL_MAX_PIXEL_MAP_TABLE: UInt = 0xd34u</code></div>
+<div class="d" id="GL_MAX_ATTRIB_STACK_DEPTH"><code>const val GL_MAX_ATTRIB_STACK_DEPTH: UInt = 0xd35u</code></div>
+<div class="d" id="GL_MAX_MODELVIEW_STACK_DEPTH"><code>const val GL_MAX_MODELVIEW_STACK_DEPTH: UInt = 0xd36u</code></div>
+<div class="d" id="GL_MAX_NAME_STACK_DEPTH"><code>const val GL_MAX_NAME_STACK_DEPTH: UInt = 0xd37u</code></div>
+<div class="d" id="GL_MAX_PROJECTION_STACK_DEPTH"><code>const val GL_MAX_PROJECTION_STACK_DEPTH: UInt = 0xd38u</code></div>
+<div class="d" id="GL_MAX_TEXTURE_STACK_DEPTH"><code>const val GL_MAX_TEXTURE_STACK_DEPTH: UInt = 0xd39u</code></div>
+<div class="d" id="GL_MAX_VIEWPORT_DIMS"><code>const val GL_MAX_VIEWPORT_DIMS: UInt = 0xd3au</code></div>
+<div class="d" id="GL_MAX_CLIENT_ATTRIB_STACK_DEPTH"><code>const val GL_MAX_CLIENT_ATTRIB_STACK_DEPTH: UInt = 0xd3bu</code></div>
+<div class="d" id="GL_SUBPIXEL_BITS"><code>const val GL_SUBPIXEL_BITS: UInt = 0xd50u</code></div>
+<div class="d" id="GL_INDEX_BITS"><code>const val GL_INDEX_BITS: UInt = 0xd51u</code></div>
+<div class="d" id="GL_RED_BITS"><code>const val GL_RED_BITS: UInt = 0xd52u</code></div>
+<div class="d" id="GL_GREEN_BITS"><code>const val GL_GREEN_BITS: UInt = 0xd53u</code></div>
+<div class="d" id="GL_BLUE_BITS"><code>const val GL_BLUE_BITS: UInt = 0xd54u</code></div>
+<div class="d" id="GL_ALPHA_BITS"><code>const val GL_ALPHA_BITS: UInt = 0xd55u</code></div>
+<div class="d" id="GL_DEPTH_BITS"><code>const val GL_DEPTH_BITS: UInt = 0xd56u</code></div>
+<div class="d" id="GL_STENCIL_BITS"><code>const val GL_STENCIL_BITS: UInt = 0xd57u</code></div>
+<div class="d" id="GL_ACCUM_RED_BITS"><code>const val GL_ACCUM_RED_BITS: UInt = 0xd58u</code></div>
+<div class="d" id="GL_ACCUM_GREEN_BITS"><code>const val GL_ACCUM_GREEN_BITS: UInt = 0xd59u</code></div>
+<div class="d" id="GL_ACCUM_BLUE_BITS"><code>const val GL_ACCUM_BLUE_BITS: UInt = 0xd5au</code></div>
+<div class="d" id="GL_ACCUM_ALPHA_BITS"><code>const val GL_ACCUM_ALPHA_BITS: UInt = 0xd5bu</code></div>
+<div class="d" id="GL_NAME_STACK_DEPTH"><code>const val GL_NAME_STACK_DEPTH: UInt = 0xd70u</code></div>
+<div class="d" id="GL_AUTO_NORMAL"><code>const val GL_AUTO_NORMAL: UInt = 0xd80u</code></div>
+<div class="d" id="GL_MAP1_COLOR_4"><code>const val GL_MAP1_COLOR_4: UInt = 0xd90u</code></div>
+<div class="d" id="GL_MAP1_INDEX"><code>const val GL_MAP1_INDEX: UInt = 0xd91u</code></div>
+<div class="d" id="GL_MAP1_NORMAL"><code>const val GL_MAP1_NORMAL: UInt = 0xd92u</code></div>
+<div class="d" id="GL_MAP1_TEXTURE_COORD_1"><code>const val GL_MAP1_TEXTURE_COORD_1: UInt = 0xd93u</code></div>
+<div class="d" id="GL_MAP1_TEXTURE_COORD_2"><code>const val GL_MAP1_TEXTURE_COORD_2: UInt = 0xd94u</code></div>
+<div class="d" id="GL_MAP1_TEXTURE_COORD_3"><code>const val GL_MAP1_TEXTURE_COORD_3: UInt = 0xd95u</code></div>
+<div class="d" id="GL_MAP1_TEXTURE_COORD_4"><code>const val GL_MAP1_TEXTURE_COORD_4: UInt = 0xd96u</code></div>
+<div class="d" id="GL_MAP1_VERTEX_3"><code>const val GL_MAP1_VERTEX_3: UInt = 0xd97u</code></div>
+<div class="d" id="GL_MAP1_VERTEX_4"><code>const val GL_MAP1_VERTEX_4: UInt = 0xd98u</code></div>
+<div class="d" id="GL_MAP2_COLOR_4"><code>const val GL_MAP2_COLOR_4: UInt = 0xdb0u</code></div>
+<div class="d" id="GL_MAP2_INDEX"><code>const val GL_MAP2_INDEX: UInt = 0xdb1u</code></div>
+<div class="d" id="GL_MAP2_NORMAL"><code>const val GL_MAP2_NORMAL: UInt = 0xdb2u</code></div>
+<div class="d" id="GL_MAP2_TEXTURE_COORD_1"><code>const val GL_MAP2_TEXTURE_COORD_1: UInt = 0xdb3u</code></div>
+<div class="d" id="GL_MAP2_TEXTURE_COORD_2"><code>const val GL_MAP2_TEXTURE_COORD_2: UInt = 0xdb4u</code></div>
+<div class="d" id="GL_MAP2_TEXTURE_COORD_3"><code>const val GL_MAP2_TEXTURE_COORD_3: UInt = 0xdb5u</code></div>
+<div class="d" id="GL_MAP2_TEXTURE_COORD_4"><code>const val GL_MAP2_TEXTURE_COORD_4: UInt = 0xdb6u</code></div>
+<div class="d" id="GL_MAP2_VERTEX_3"><code>const val GL_MAP2_VERTEX_3: UInt = 0xdb7u</code></div>
+<div class="d" id="GL_MAP2_VERTEX_4"><code>const val GL_MAP2_VERTEX_4: UInt = 0xdb8u</code></div>
+<div class="d" id="GL_MAP1_GRID_DOMAIN"><code>const val GL_MAP1_GRID_DOMAIN: UInt = 0xdd0u</code></div>
+<div class="d" id="GL_MAP1_GRID_SEGMENTS"><code>const val GL_MAP1_GRID_SEGMENTS: UInt = 0xdd1u</code></div>
+<div class="d" id="GL_MAP2_GRID_DOMAIN"><code>const val GL_MAP2_GRID_DOMAIN: UInt = 0xdd2u</code></div>
+<div class="d" id="GL_MAP2_GRID_SEGMENTS"><code>const val GL_MAP2_GRID_SEGMENTS: UInt = 0xdd3u</code></div>
+<div class="d" id="GL_TEXTURE_1D"><code>const val GL_TEXTURE_1D: UInt = 0xde0u</code></div>
+<div class="d" id="GL_TEXTURE_2D"><code>const val GL_TEXTURE_2D: UInt = 0xde1u</code></div>
+<div class="d" id="GL_FEEDBACK_BUFFER_POINTER"><code>const val GL_FEEDBACK_BUFFER_POINTER: UInt = 0xdf0u</code></div>
+<div class="d" id="GL_FEEDBACK_BUFFER_SIZE"><code>const val GL_FEEDBACK_BUFFER_SIZE: UInt = 0xdf1u</code></div>
+<div class="d" id="GL_FEEDBACK_BUFFER_TYPE"><code>const val GL_FEEDBACK_BUFFER_TYPE: UInt = 0xdf2u</code></div>
+<div class="d" id="GL_SELECTION_BUFFER_POINTER"><code>const val GL_SELECTION_BUFFER_POINTER: UInt = 0xdf3u</code></div>
+<div class="d" id="GL_SELECTION_BUFFER_SIZE"><code>const val GL_SELECTION_BUFFER_SIZE: UInt = 0xdf4u</code></div>
+<div class="d" id="GL_TEXTURE_WIDTH"><code>const val GL_TEXTURE_WIDTH: UInt = 0x1000u</code></div>
+<div class="d" id="GL_TEXTURE_HEIGHT"><code>const val GL_TEXTURE_HEIGHT: UInt = 0x1001u</code></div>
+<div class="d" id="GL_TEXTURE_INTERNAL_FORMAT"><code>const val GL_TEXTURE_INTERNAL_FORMAT: UInt = 0x1003u</code></div>
+<div class="d" id="GL_TEXTURE_BORDER_COLOR"><code>const val GL_TEXTURE_BORDER_COLOR: UInt = 0x1004u</code></div>
+<div class="d" id="GL_TEXTURE_BORDER"><code>const val GL_TEXTURE_BORDER: UInt = 0x1005u</code></div>
+<div class="d" id="GL_DONT_CARE"><code>const val GL_DONT_CARE: UInt = 0x1100u</code></div>
+<div class="d" id="GL_FASTEST"><code>const val GL_FASTEST: UInt = 0x1101u</code></div>
+<div class="d" id="GL_NICEST"><code>const val GL_NICEST: UInt = 0x1102u</code></div>
+<div class="d" id="GL_LIGHT0"><code>const val GL_LIGHT0: UInt = 0x4000u</code></div>
+<div class="d" id="GL_LIGHT1"><code>const val GL_LIGHT1: UInt = 0x4001u</code></div>
+<div class="d" id="GL_LIGHT2"><code>const val GL_LIGHT2: UInt = 0x4002u</code></div>
+<div class="d" id="GL_LIGHT3"><code>const val GL_LIGHT3: UInt = 0x4003u</code></div>
+<div class="d" id="GL_LIGHT4"><code>const val GL_LIGHT4: UInt = 0x4004u</code></div>
+<div class="d" id="GL_LIGHT5"><code>const val GL_LIGHT5: UInt = 0x4005u</code></div>
+<div class="d" id="GL_LIGHT6"><code>const val GL_LIGHT6: UInt = 0x4006u</code></div>
+<div class="d" id="GL_LIGHT7"><code>const val GL_LIGHT7: UInt = 0x4007u</code></div>
+<div class="d" id="GL_AMBIENT"><code>const val GL_AMBIENT: UInt = 0x1200u</code></div>
+<div class="d" id="GL_DIFFUSE"><code>const val GL_DIFFUSE: UInt = 0x1201u</code></div>
+<div class="d" id="GL_SPECULAR"><code>const val GL_SPECULAR: UInt = 0x1202u</code></div>
+<div class="d" id="GL_POSITION"><code>const val GL_POSITION: UInt = 0x1203u</code></div>
+<div class="d" id="GL_SPOT_DIRECTION"><code>const val GL_SPOT_DIRECTION: UInt = 0x1204u</code></div>
+<div class="d" id="GL_SPOT_EXPONENT"><code>const val GL_SPOT_EXPONENT: UInt = 0x1205u</code></div>
+<div class="d" id="GL_SPOT_CUTOFF"><code>const val GL_SPOT_CUTOFF: UInt = 0x1206u</code></div>
+<div class="d" id="GL_CONSTANT_ATTENUATION"><code>const val GL_CONSTANT_ATTENUATION: UInt = 0x1207u</code></div>
+<div class="d" id="GL_LINEAR_ATTENUATION"><code>const val GL_LINEAR_ATTENUATION: UInt = 0x1208u</code></div>
+<div class="d" id="GL_QUADRATIC_ATTENUATION"><code>const val GL_QUADRATIC_ATTENUATION: UInt = 0x1209u</code></div>
+<div class="d" id="GL_COMPILE"><code>const val GL_COMPILE: UInt = 0x1300u</code></div>
+<div class="d" id="GL_COMPILE_AND_EXECUTE"><code>const val GL_COMPILE_AND_EXECUTE: UInt = 0x1301u</code></div>
+<div class="d" id="GL_CLEAR"><code>const val GL_CLEAR: UInt = 0x1500u</code></div>
+<div class="d" id="GL_AND"><code>const val GL_AND: UInt = 0x1501u</code></div>
+<div class="d" id="GL_AND_REVERSE"><code>const val GL_AND_REVERSE: UInt = 0x1502u</code></div>
+<div class="d" id="GL_COPY"><code>const val GL_COPY: UInt = 0x1503u</code></div>
+<div class="d" id="GL_AND_INVERTED"><code>const val GL_AND_INVERTED: UInt = 0x1504u</code></div>
+<div class="d" id="GL_NOOP"><code>const val GL_NOOP: UInt = 0x1505u</code></div>
+<div class="d" id="GL_XOR"><code>const val GL_XOR: UInt = 0x1506u</code></div>
+<div class="d" id="GL_OR"><code>const val GL_OR: UInt = 0x1507u</code></div>
+<div class="d" id="GL_NOR"><code>const val GL_NOR: UInt = 0x1508u</code></div>
+<div class="d" id="GL_EQUIV"><code>const val GL_EQUIV: UInt = 0x1509u</code></div>
+<div class="d" id="GL_INVERT"><code>const val GL_INVERT: UInt = 0x150au</code></div>
+<div class="d" id="GL_OR_REVERSE"><code>const val GL_OR_REVERSE: UInt = 0x150bu</code></div>
+<div class="d" id="GL_COPY_INVERTED"><code>const val GL_COPY_INVERTED: UInt = 0x150cu</code></div>
+<div class="d" id="GL_OR_INVERTED"><code>const val GL_OR_INVERTED: UInt = 0x150du</code></div>
+<div class="d" id="GL_NAND"><code>const val GL_NAND: UInt = 0x150eu</code></div>
+<div class="d" id="GL_SET"><code>const val GL_SET: UInt = 0x150fu</code></div>
+<div class="d" id="GL_EMISSION"><code>const val GL_EMISSION: UInt = 0x1600u</code></div>
+<div class="d" id="GL_SHININESS"><code>const val GL_SHININESS: UInt = 0x1601u</code></div>
+<div class="d" id="GL_AMBIENT_AND_DIFFUSE"><code>const val GL_AMBIENT_AND_DIFFUSE: UInt = 0x1602u</code></div>
+<div class="d" id="GL_COLOR_INDEXES"><code>const val GL_COLOR_INDEXES: UInt = 0x1603u</code></div>
+<div class="d" id="GL_MODELVIEW"><code>const val GL_MODELVIEW: UInt = 0x1700u</code></div>
+<div class="d" id="GL_PROJECTION"><code>const val GL_PROJECTION: UInt = 0x1701u</code></div>
+<div class="d" id="GL_TEXTURE"><code>const val GL_TEXTURE: UInt = 0x1702u</code></div>
+<div class="d" id="GL_COLOR"><code>const val GL_COLOR: UInt = 0x1800u</code></div>
+<div class="d" id="GL_DEPTH"><code>const val GL_DEPTH: UInt = 0x1801u</code></div>
+<div class="d" id="GL_STENCIL"><code>const val GL_STENCIL: UInt = 0x1802u</code></div>
+<div class="d" id="GL_COLOR_INDEX"><code>const val GL_COLOR_INDEX: UInt = 0x1900u</code></div>
+<div class="d" id="GL_STENCIL_INDEX"><code>const val GL_STENCIL_INDEX: UInt = 0x1901u</code></div>
+<div class="d" id="GL_DEPTH_COMPONENT"><code>const val GL_DEPTH_COMPONENT: UInt = 0x1902u</code></div>
+<div class="d" id="GL_RED"><code>const val GL_RED: UInt = 0x1903u</code></div>
+<div class="d" id="GL_GREEN"><code>const val GL_GREEN: UInt = 0x1904u</code></div>
+<div class="d" id="GL_BLUE"><code>const val GL_BLUE: UInt = 0x1905u</code></div>
+<div class="d" id="GL_ALPHA"><code>const val GL_ALPHA: UInt = 0x1906u</code></div>
+<div class="d" id="GL_RGB"><code>const val GL_RGB: UInt = 0x1907u</code></div>
+<div class="d" id="GL_RGBA"><code>const val GL_RGBA: UInt = 0x1908u</code></div>
+<div class="d" id="GL_LUMINANCE"><code>const val GL_LUMINANCE: UInt = 0x1909u</code></div>
+<div class="d" id="GL_LUMINANCE_ALPHA"><code>const val GL_LUMINANCE_ALPHA: UInt = 0x190au</code></div>
+<div class="d" id="GL_BITMAP"><code>const val GL_BITMAP: UInt = 0x1a00u</code></div>
+<div class="d" id="GL_POINT"><code>const val GL_POINT: UInt = 0x1b00u</code></div>
+<div class="d" id="GL_LINE"><code>const val GL_LINE: UInt = 0x1b01u</code></div>
+<div class="d" id="GL_FILL"><code>const val GL_FILL: UInt = 0x1b02u</code></div>
+<div class="d" id="GL_RENDER"><code>const val GL_RENDER: UInt = 0x1c00u</code></div>
+<div class="d" id="GL_FEEDBACK"><code>const val GL_FEEDBACK: UInt = 0x1c01u</code></div>
+<div class="d" id="GL_SELECT"><code>const val GL_SELECT: UInt = 0x1c02u</code></div>
+<div class="d" id="GL_FLAT"><code>const val GL_FLAT: UInt = 0x1d00u</code></div>
+<div class="d" id="GL_SMOOTH"><code>const val GL_SMOOTH: UInt = 0x1d01u</code></div>
+<div class="d" id="GL_KEEP"><code>const val GL_KEEP: UInt = 0x1e00u</code></div>
+<div class="d" id="GL_REPLACE"><code>const val GL_REPLACE: UInt = 0x1e01u</code></div>
+<div class="d" id="GL_INCR"><code>const val GL_INCR: UInt = 0x1e02u</code></div>
+<div class="d" id="GL_DECR"><code>const val GL_DECR: UInt = 0x1e03u</code></div>
+<div class="d" id="GL_VENDOR"><code>const val GL_VENDOR: UInt = 0x1f00u</code></div>
+<div class="d" id="GL_RENDERER"><code>const val GL_RENDERER: UInt = 0x1f01u</code></div>
+<div class="d" id="GL_VERSION"><code>const val GL_VERSION: UInt = 0x1f02u</code></div>
+<div class="d" id="GL_EXTENSIONS"><code>const val GL_EXTENSIONS: UInt = 0x1f03u</code></div>
+<div class="d" id="GL_S"><code>const val GL_S: UInt = 0x2000u</code></div>
+<div class="d" id="GL_T"><code>const val GL_T: UInt = 0x2001u</code></div>
+<div class="d" id="GL_R"><code>const val GL_R: UInt = 0x2002u</code></div>
+<div class="d" id="GL_Q"><code>const val GL_Q: UInt = 0x2003u</code></div>
+<div class="d" id="GL_MODULATE"><code>const val GL_MODULATE: UInt = 0x2100u</code></div>
+<div class="d" id="GL_DECAL"><code>const val GL_DECAL: UInt = 0x2101u</code></div>
+<div class="d" id="GL_TEXTURE_ENV_MODE"><code>const val GL_TEXTURE_ENV_MODE: UInt = 0x2200u</code></div>
+<div class="d" id="GL_TEXTURE_ENV_COLOR"><code>const val GL_TEXTURE_ENV_COLOR: UInt = 0x2201u</code></div>
+<div class="d" id="GL_TEXTURE_ENV"><code>const val GL_TEXTURE_ENV: UInt = 0x2300u</code></div>
+<div class="d" id="GL_EYE_LINEAR"><code>const val GL_EYE_LINEAR: UInt = 0x2400u</code></div>
+<div class="d" id="GL_OBJECT_LINEAR"><code>const val GL_OBJECT_LINEAR: UInt = 0x2401u</code></div>
+<div class="d" id="GL_SPHERE_MAP"><code>const val GL_SPHERE_MAP: UInt = 0x2402u</code></div>
+<div class="d" id="GL_TEXTURE_GEN_MODE"><code>const val GL_TEXTURE_GEN_MODE: UInt = 0x2500u</code></div>
+<div class="d" id="GL_OBJECT_PLANE"><code>const val GL_OBJECT_PLANE: UInt = 0x2501u</code></div>
+<div class="d" id="GL_EYE_PLANE"><code>const val GL_EYE_PLANE: UInt = 0x2502u</code></div>
+<div class="d" id="GL_NEAREST"><code>const val GL_NEAREST: UInt = 0x2600u</code></div>
+<div class="d" id="GL_LINEAR"><code>const val GL_LINEAR: UInt = 0x2601u</code></div>
+<div class="d" id="GL_NEAREST_MIPMAP_NEAREST"><code>const val GL_NEAREST_MIPMAP_NEAREST: UInt = 0x2700u</code></div>
+<div class="d" id="GL_LINEAR_MIPMAP_NEAREST"><code>const val GL_LINEAR_MIPMAP_NEAREST: UInt = 0x2701u</code></div>
+<div class="d" id="GL_NEAREST_MIPMAP_LINEAR"><code>const val GL_NEAREST_MIPMAP_LINEAR: UInt = 0x2702u</code></div>
+<div class="d" id="GL_LINEAR_MIPMAP_LINEAR"><code>const val GL_LINEAR_MIPMAP_LINEAR: UInt = 0x2703u</code></div>
+<div class="d" id="GL_TEXTURE_MAG_FILTER"><code>const val GL_TEXTURE_MAG_FILTER: UInt = 0x2800u</code></div>
+<div class="d" id="GL_TEXTURE_MIN_FILTER"><code>const val GL_TEXTURE_MIN_FILTER: UInt = 0x2801u</code></div>
+<div class="d" id="GL_TEXTURE_WRAP_S"><code>const val GL_TEXTURE_WRAP_S: UInt = 0x2802u</code></div>
+<div class="d" id="GL_TEXTURE_WRAP_T"><code>const val GL_TEXTURE_WRAP_T: UInt = 0x2803u</code></div>
+<div class="d" id="GL_CLAMP"><code>const val GL_CLAMP: UInt = 0x2900u</code></div>
+<div class="d" id="GL_REPEAT"><code>const val GL_REPEAT: UInt = 0x2901u</code></div>
+<div class="d" id="GL_CLIENT_PIXEL_STORE_BIT"><code>const val GL_CLIENT_PIXEL_STORE_BIT: UInt = 0x1u</code></div>
+<div class="d" id="GL_CLIENT_VERTEX_ARRAY_BIT"><code>const val GL_CLIENT_VERTEX_ARRAY_BIT: UInt = 0x2u</code></div>
+<div class="d" id="GL_CLIENT_ALL_ATTRIB_BITS"><code>const val GL_CLIENT_ALL_ATTRIB_BITS: UInt = 0xffffffffu</code></div>
+<div class="d" id="GL_POLYGON_OFFSET_FACTOR"><code>const val GL_POLYGON_OFFSET_FACTOR: UInt = 0x8038u</code></div>
+<div class="d" id="GL_POLYGON_OFFSET_UNITS"><code>const val GL_POLYGON_OFFSET_UNITS: UInt = 0x2a00u</code></div>
+<div class="d" id="GL_POLYGON_OFFSET_POINT"><code>const val GL_POLYGON_OFFSET_POINT: UInt = 0x2a01u</code></div>
+<div class="d" id="GL_POLYGON_OFFSET_LINE"><code>const val GL_POLYGON_OFFSET_LINE: UInt = 0x2a02u</code></div>
+<div class="d" id="GL_POLYGON_OFFSET_FILL"><code>const val GL_POLYGON_OFFSET_FILL: UInt = 0x8037u</code></div>
+<div class="d" id="GL_ALPHA4"><code>const val GL_ALPHA4: UInt = 0x803bu</code></div>
+<div class="d" id="GL_ALPHA8"><code>const val GL_ALPHA8: UInt = 0x803cu</code></div>
+<div class="d" id="GL_ALPHA12"><code>const val GL_ALPHA12: UInt = 0x803du</code></div>
+<div class="d" id="GL_ALPHA16"><code>const val GL_ALPHA16: UInt = 0x803eu</code></div>
+<div class="d" id="GL_LUMINANCE4"><code>const val GL_LUMINANCE4: UInt = 0x803fu</code></div>
+<div class="d" id="GL_LUMINANCE8"><code>const val GL_LUMINANCE8: UInt = 0x8040u</code></div>
+<div class="d" id="GL_LUMINANCE12"><code>const val GL_LUMINANCE12: UInt = 0x8041u</code></div>
+<div class="d" id="GL_LUMINANCE16"><code>const val GL_LUMINANCE16: UInt = 0x8042u</code></div>
+<div class="d" id="GL_LUMINANCE4_ALPHA4"><code>const val GL_LUMINANCE4_ALPHA4: UInt = 0x8043u</code></div>
+<div class="d" id="GL_LUMINANCE6_ALPHA2"><code>const val GL_LUMINANCE6_ALPHA2: UInt = 0x8044u</code></div>
+<div class="d" id="GL_LUMINANCE8_ALPHA8"><code>const val GL_LUMINANCE8_ALPHA8: UInt = 0x8045u</code></div>
+<div class="d" id="GL_LUMINANCE12_ALPHA4"><code>const val GL_LUMINANCE12_ALPHA4: UInt = 0x8046u</code></div>
+<div class="d" id="GL_LUMINANCE12_ALPHA12"><code>const val GL_LUMINANCE12_ALPHA12: UInt = 0x8047u</code></div>
+<div class="d" id="GL_LUMINANCE16_ALPHA16"><code>const val GL_LUMINANCE16_ALPHA16: UInt = 0x8048u</code></div>
+<div class="d" id="GL_INTENSITY"><code>const val GL_INTENSITY: UInt = 0x8049u</code></div>
+<div class="d" id="GL_INTENSITY4"><code>const val GL_INTENSITY4: UInt = 0x804au</code></div>
+<div class="d" id="GL_INTENSITY8"><code>const val GL_INTENSITY8: UInt = 0x804bu</code></div>
+<div class="d" id="GL_INTENSITY12"><code>const val GL_INTENSITY12: UInt = 0x804cu</code></div>
+<div class="d" id="GL_INTENSITY16"><code>const val GL_INTENSITY16: UInt = 0x804du</code></div>
+<div class="d" id="GL_R3_G3_B2"><code>const val GL_R3_G3_B2: UInt = 0x2a10u</code></div>
+<div class="d" id="GL_RGB4"><code>const val GL_RGB4: UInt = 0x804fu</code></div>
+<div class="d" id="GL_RGB5"><code>const val GL_RGB5: UInt = 0x8050u</code></div>
+<div class="d" id="GL_RGB8"><code>const val GL_RGB8: UInt = 0x8051u</code></div>
+<div class="d" id="GL_RGB10"><code>const val GL_RGB10: UInt = 0x8052u</code></div>
+<div class="d" id="GL_RGB12"><code>const val GL_RGB12: UInt = 0x8053u</code></div>
+<div class="d" id="GL_RGB16"><code>const val GL_RGB16: UInt = 0x8054u</code></div>
+<div class="d" id="GL_RGBA2"><code>const val GL_RGBA2: UInt = 0x8055u</code></div>
+<div class="d" id="GL_RGBA4"><code>const val GL_RGBA4: UInt = 0x8056u</code></div>
+<div class="d" id="GL_RGB5_A1"><code>const val GL_RGB5_A1: UInt = 0x8057u</code></div>
+<div class="d" id="GL_RGBA8"><code>const val GL_RGBA8: UInt = 0x8058u</code></div>
+<div class="d" id="GL_RGB10_A2"><code>const val GL_RGB10_A2: UInt = 0x8059u</code></div>
+<div class="d" id="GL_RGBA12"><code>const val GL_RGBA12: UInt = 0x805au</code></div>
+<div class="d" id="GL_RGBA16"><code>const val GL_RGBA16: UInt = 0x805bu</code></div>
+<div class="d" id="GL_TEXTURE_RED_SIZE"><code>const val GL_TEXTURE_RED_SIZE: UInt = 0x805cu</code></div>
+<div class="d" id="GL_TEXTURE_GREEN_SIZE"><code>const val GL_TEXTURE_GREEN_SIZE: UInt = 0x805du</code></div>
+<div class="d" id="GL_TEXTURE_BLUE_SIZE"><code>const val GL_TEXTURE_BLUE_SIZE: UInt = 0x805eu</code></div>
+<div class="d" id="GL_TEXTURE_ALPHA_SIZE"><code>const val GL_TEXTURE_ALPHA_SIZE: UInt = 0x805fu</code></div>
+<div class="d" id="GL_TEXTURE_LUMINANCE_SIZE"><code>const val GL_TEXTURE_LUMINANCE_SIZE: UInt = 0x8060u</code></div>
+<div class="d" id="GL_TEXTURE_INTENSITY_SIZE"><code>const val GL_TEXTURE_INTENSITY_SIZE: UInt = 0x8061u</code></div>
+<div class="d" id="GL_PROXY_TEXTURE_1D"><code>const val GL_PROXY_TEXTURE_1D: UInt = 0x8063u</code></div>
+<div class="d" id="GL_PROXY_TEXTURE_2D"><code>const val GL_PROXY_TEXTURE_2D: UInt = 0x8064u</code></div>
+<div class="d" id="GL_TEXTURE_PRIORITY"><code>const val GL_TEXTURE_PRIORITY: UInt = 0x8066u</code></div>
+<div class="d" id="GL_TEXTURE_RESIDENT"><code>const val GL_TEXTURE_RESIDENT: UInt = 0x8067u</code></div>
+<div class="d" id="GL_TEXTURE_BINDING_1D"><code>const val GL_TEXTURE_BINDING_1D: UInt = 0x8068u</code></div>
+<div class="d" id="GL_TEXTURE_BINDING_2D"><code>const val GL_TEXTURE_BINDING_2D: UInt = 0x8069u</code></div>
+<div class="d" id="GL_VERTEX_ARRAY"><code>const val GL_VERTEX_ARRAY: UInt = 0x8074u</code></div>
+<div class="d" id="GL_NORMAL_ARRAY"><code>const val GL_NORMAL_ARRAY: UInt = 0x8075u</code></div>
+<div class="d" id="GL_COLOR_ARRAY"><code>const val GL_COLOR_ARRAY: UInt = 0x8076u</code></div>
+<div class="d" id="GL_INDEX_ARRAY"><code>const val GL_INDEX_ARRAY: UInt = 0x8077u</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY"><code>const val GL_TEXTURE_COORD_ARRAY: UInt = 0x8078u</code></div>
+<div class="d" id="GL_EDGE_FLAG_ARRAY"><code>const val GL_EDGE_FLAG_ARRAY: UInt = 0x8079u</code></div>
+<div class="d" id="GL_VERTEX_ARRAY_SIZE"><code>const val GL_VERTEX_ARRAY_SIZE: UInt = 0x807au</code></div>
+<div class="d" id="GL_VERTEX_ARRAY_TYPE"><code>const val GL_VERTEX_ARRAY_TYPE: UInt = 0x807bu</code></div>
+<div class="d" id="GL_VERTEX_ARRAY_STRIDE"><code>const val GL_VERTEX_ARRAY_STRIDE: UInt = 0x807cu</code></div>
+<div class="d" id="GL_NORMAL_ARRAY_TYPE"><code>const val GL_NORMAL_ARRAY_TYPE: UInt = 0x807eu</code></div>
+<div class="d" id="GL_NORMAL_ARRAY_STRIDE"><code>const val GL_NORMAL_ARRAY_STRIDE: UInt = 0x807fu</code></div>
+<div class="d" id="GL_COLOR_ARRAY_SIZE"><code>const val GL_COLOR_ARRAY_SIZE: UInt = 0x8081u</code></div>
+<div class="d" id="GL_COLOR_ARRAY_TYPE"><code>const val GL_COLOR_ARRAY_TYPE: UInt = 0x8082u</code></div>
+<div class="d" id="GL_COLOR_ARRAY_STRIDE"><code>const val GL_COLOR_ARRAY_STRIDE: UInt = 0x8083u</code></div>
+<div class="d" id="GL_INDEX_ARRAY_TYPE"><code>const val GL_INDEX_ARRAY_TYPE: UInt = 0x8085u</code></div>
+<div class="d" id="GL_INDEX_ARRAY_STRIDE"><code>const val GL_INDEX_ARRAY_STRIDE: UInt = 0x8086u</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY_SIZE"><code>const val GL_TEXTURE_COORD_ARRAY_SIZE: UInt = 0x8088u</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY_TYPE"><code>const val GL_TEXTURE_COORD_ARRAY_TYPE: UInt = 0x8089u</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY_STRIDE"><code>const val GL_TEXTURE_COORD_ARRAY_STRIDE: UInt = 0x808au</code></div>
+<div class="d" id="GL_EDGE_FLAG_ARRAY_STRIDE"><code>const val GL_EDGE_FLAG_ARRAY_STRIDE: UInt = 0x808cu</code></div>
+<div class="d" id="GL_VERTEX_ARRAY_POINTER"><code>const val GL_VERTEX_ARRAY_POINTER: UInt = 0x808eu</code></div>
+<div class="d" id="GL_NORMAL_ARRAY_POINTER"><code>const val GL_NORMAL_ARRAY_POINTER: UInt = 0x808fu</code></div>
+<div class="d" id="GL_COLOR_ARRAY_POINTER"><code>const val GL_COLOR_ARRAY_POINTER: UInt = 0x8090u</code></div>
+<div class="d" id="GL_INDEX_ARRAY_POINTER"><code>const val GL_INDEX_ARRAY_POINTER: UInt = 0x8091u</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY_POINTER"><code>const val GL_TEXTURE_COORD_ARRAY_POINTER: UInt = 0x8092u</code></div>
+<div class="d" id="GL_EDGE_FLAG_ARRAY_POINTER"><code>const val GL_EDGE_FLAG_ARRAY_POINTER: UInt = 0x8093u</code></div>
+<div class="d" id="GL_V2F"><code>const val GL_V2F: UInt = 0x2a20u</code></div>
+<div class="d" id="GL_V3F"><code>const val GL_V3F: UInt = 0x2a21u</code></div>
+<div class="d" id="GL_C4UB_V2F"><code>const val GL_C4UB_V2F: UInt = 0x2a22u</code></div>
+<div class="d" id="GL_C4UB_V3F"><code>const val GL_C4UB_V3F: UInt = 0x2a23u</code></div>
+<div class="d" id="GL_C3F_V3F"><code>const val GL_C3F_V3F: UInt = 0x2a24u</code></div>
+<div class="d" id="GL_N3F_V3F"><code>const val GL_N3F_V3F: UInt = 0x2a25u</code></div>
+<div class="d" id="GL_C4F_N3F_V3F"><code>const val GL_C4F_N3F_V3F: UInt = 0x2a26u</code></div>
+<div class="d" id="GL_T2F_V3F"><code>const val GL_T2F_V3F: UInt = 0x2a27u</code></div>
+<div class="d" id="GL_T4F_V4F"><code>const val GL_T4F_V4F: UInt = 0x2a28u</code></div>
+<div class="d" id="GL_T2F_C4UB_V3F"><code>const val GL_T2F_C4UB_V3F: UInt = 0x2a29u</code></div>
+<div class="d" id="GL_T2F_C3F_V3F"><code>const val GL_T2F_C3F_V3F: UInt = 0x2a2au</code></div>
+<div class="d" id="GL_T2F_N3F_V3F"><code>const val GL_T2F_N3F_V3F: UInt = 0x2a2bu</code></div>
+<div class="d" id="GL_T2F_C4F_N3F_V3F"><code>const val GL_T2F_C4F_N3F_V3F: UInt = 0x2a2cu</code></div>
+<div class="d" id="GL_T4F_C4F_N3F_V4F"><code>const val GL_T4F_C4F_N3F_V4F: UInt = 0x2a2du</code></div>
+<div class="d" id="GL_EXT_vertex_array"><code>const val GL_EXT_vertex_array: UInt = 0x1u</code></div>
+<div class="d" id="GL_EXT_bgra"><code>const val GL_EXT_bgra: UInt = 0x1u</code></div>
+<div class="d" id="GL_EXT_paletted_texture"><code>const val GL_EXT_paletted_texture: UInt = 0x1u</code></div>
+<div class="d" id="GL_WIN_swap_hint"><code>const val GL_WIN_swap_hint: UInt = 0x1u</code></div>
+<div class="d" id="GL_WIN_draw_range_elements"><code>const val GL_WIN_draw_range_elements: UInt = 0x1u</code></div>
+<div class="d" id="GL_VERTEX_ARRAY_EXT"><code>const val GL_VERTEX_ARRAY_EXT: UInt = 0x8074u</code></div>
+<div class="d" id="GL_NORMAL_ARRAY_EXT"><code>const val GL_NORMAL_ARRAY_EXT: UInt = 0x8075u</code></div>
+<div class="d" id="GL_COLOR_ARRAY_EXT"><code>const val GL_COLOR_ARRAY_EXT: UInt = 0x8076u</code></div>
+<div class="d" id="GL_INDEX_ARRAY_EXT"><code>const val GL_INDEX_ARRAY_EXT: UInt = 0x8077u</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY_EXT"><code>const val GL_TEXTURE_COORD_ARRAY_EXT: UInt = 0x8078u</code></div>
+<div class="d" id="GL_EDGE_FLAG_ARRAY_EXT"><code>const val GL_EDGE_FLAG_ARRAY_EXT: UInt = 0x8079u</code></div>
+<div class="d" id="GL_VERTEX_ARRAY_SIZE_EXT"><code>const val GL_VERTEX_ARRAY_SIZE_EXT: UInt = 0x807au</code></div>
+<div class="d" id="GL_VERTEX_ARRAY_TYPE_EXT"><code>const val GL_VERTEX_ARRAY_TYPE_EXT: UInt = 0x807bu</code></div>
+<div class="d" id="GL_VERTEX_ARRAY_STRIDE_EXT"><code>const val GL_VERTEX_ARRAY_STRIDE_EXT: UInt = 0x807cu</code></div>
+<div class="d" id="GL_VERTEX_ARRAY_COUNT_EXT"><code>const val GL_VERTEX_ARRAY_COUNT_EXT: UInt = 0x807du</code></div>
+<div class="d" id="GL_NORMAL_ARRAY_TYPE_EXT"><code>const val GL_NORMAL_ARRAY_TYPE_EXT: UInt = 0x807eu</code></div>
+<div class="d" id="GL_NORMAL_ARRAY_STRIDE_EXT"><code>const val GL_NORMAL_ARRAY_STRIDE_EXT: UInt = 0x807fu</code></div>
+<div class="d" id="GL_NORMAL_ARRAY_COUNT_EXT"><code>const val GL_NORMAL_ARRAY_COUNT_EXT: UInt = 0x8080u</code></div>
+<div class="d" id="GL_COLOR_ARRAY_SIZE_EXT"><code>const val GL_COLOR_ARRAY_SIZE_EXT: UInt = 0x8081u</code></div>
+<div class="d" id="GL_COLOR_ARRAY_TYPE_EXT"><code>const val GL_COLOR_ARRAY_TYPE_EXT: UInt = 0x8082u</code></div>
+<div class="d" id="GL_COLOR_ARRAY_STRIDE_EXT"><code>const val GL_COLOR_ARRAY_STRIDE_EXT: UInt = 0x8083u</code></div>
+<div class="d" id="GL_COLOR_ARRAY_COUNT_EXT"><code>const val GL_COLOR_ARRAY_COUNT_EXT: UInt = 0x8084u</code></div>
+<div class="d" id="GL_INDEX_ARRAY_TYPE_EXT"><code>const val GL_INDEX_ARRAY_TYPE_EXT: UInt = 0x8085u</code></div>
+<div class="d" id="GL_INDEX_ARRAY_STRIDE_EXT"><code>const val GL_INDEX_ARRAY_STRIDE_EXT: UInt = 0x8086u</code></div>
+<div class="d" id="GL_INDEX_ARRAY_COUNT_EXT"><code>const val GL_INDEX_ARRAY_COUNT_EXT: UInt = 0x8087u</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY_SIZE_EXT"><code>const val GL_TEXTURE_COORD_ARRAY_SIZE_EXT: UInt = 0x8088u</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY_TYPE_EXT"><code>const val GL_TEXTURE_COORD_ARRAY_TYPE_EXT: UInt = 0x8089u</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY_STRIDE_EXT"><code>const val GL_TEXTURE_COORD_ARRAY_STRIDE_EXT: UInt = 0x808au</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY_COUNT_EXT"><code>const val GL_TEXTURE_COORD_ARRAY_COUNT_EXT: UInt = 0x808bu</code></div>
+<div class="d" id="GL_EDGE_FLAG_ARRAY_STRIDE_EXT"><code>const val GL_EDGE_FLAG_ARRAY_STRIDE_EXT: UInt = 0x808cu</code></div>
+<div class="d" id="GL_EDGE_FLAG_ARRAY_COUNT_EXT"><code>const val GL_EDGE_FLAG_ARRAY_COUNT_EXT: UInt = 0x808du</code></div>
+<div class="d" id="GL_VERTEX_ARRAY_POINTER_EXT"><code>const val GL_VERTEX_ARRAY_POINTER_EXT: UInt = 0x808eu</code></div>
+<div class="d" id="GL_NORMAL_ARRAY_POINTER_EXT"><code>const val GL_NORMAL_ARRAY_POINTER_EXT: UInt = 0x808fu</code></div>
+<div class="d" id="GL_COLOR_ARRAY_POINTER_EXT"><code>const val GL_COLOR_ARRAY_POINTER_EXT: UInt = 0x8090u</code></div>
+<div class="d" id="GL_INDEX_ARRAY_POINTER_EXT"><code>const val GL_INDEX_ARRAY_POINTER_EXT: UInt = 0x8091u</code></div>
+<div class="d" id="GL_TEXTURE_COORD_ARRAY_POINTER_EXT"><code>const val GL_TEXTURE_COORD_ARRAY_POINTER_EXT: UInt = 0x8092u</code></div>
+<div class="d" id="GL_EDGE_FLAG_ARRAY_POINTER_EXT"><code>const val GL_EDGE_FLAG_ARRAY_POINTER_EXT: UInt = 0x8093u</code></div>
+<div class="d" id="GL_DOUBLE_EXT"><code>const val GL_DOUBLE_EXT: UInt = 0x140au</code></div>
+<div class="d" id="GL_BGR_EXT"><code>const val GL_BGR_EXT: UInt = 0x80e0u</code></div>
+<div class="d" id="GL_BGRA_EXT"><code>const val GL_BGRA_EXT: UInt = 0x80e1u</code></div>
+<div class="d" id="GL_COLOR_TABLE_FORMAT_EXT"><code>const val GL_COLOR_TABLE_FORMAT_EXT: UInt = 0x80d8u</code></div>
+<div class="d" id="GL_COLOR_TABLE_WIDTH_EXT"><code>const val GL_COLOR_TABLE_WIDTH_EXT: UInt = 0x80d9u</code></div>
+<div class="d" id="GL_COLOR_TABLE_RED_SIZE_EXT"><code>const val GL_COLOR_TABLE_RED_SIZE_EXT: UInt = 0x80dau</code></div>
+<div class="d" id="GL_COLOR_TABLE_GREEN_SIZE_EXT"><code>const val GL_COLOR_TABLE_GREEN_SIZE_EXT: UInt = 0x80dbu</code></div>
+<div class="d" id="GL_COLOR_TABLE_BLUE_SIZE_EXT"><code>const val GL_COLOR_TABLE_BLUE_SIZE_EXT: UInt = 0x80dcu</code></div>
+<div class="d" id="GL_COLOR_TABLE_ALPHA_SIZE_EXT"><code>const val GL_COLOR_TABLE_ALPHA_SIZE_EXT: UInt = 0x80ddu</code></div>
+<div class="d" id="GL_COLOR_TABLE_LUMINANCE_SIZE_EXT"><code>const val GL_COLOR_TABLE_LUMINANCE_SIZE_EXT: UInt = 0x80deu</code></div>
+<div class="d" id="GL_COLOR_TABLE_INTENSITY_SIZE_EXT"><code>const val GL_COLOR_TABLE_INTENSITY_SIZE_EXT: UInt = 0x80dfu</code></div>
+<div class="d" id="GL_COLOR_INDEX1_EXT"><code>const val GL_COLOR_INDEX1_EXT: UInt = 0x80e2u</code></div>
+<div class="d" id="GL_COLOR_INDEX2_EXT"><code>const val GL_COLOR_INDEX2_EXT: UInt = 0x80e3u</code></div>
+<div class="d" id="GL_COLOR_INDEX4_EXT"><code>const val GL_COLOR_INDEX4_EXT: UInt = 0x80e4u</code></div>
+<div class="d" id="GL_COLOR_INDEX8_EXT"><code>const val GL_COLOR_INDEX8_EXT: UInt = 0x80e5u</code></div>
+<div class="d" id="GL_COLOR_INDEX12_EXT"><code>const val GL_COLOR_INDEX12_EXT: UInt = 0x80e6u</code></div>
+<div class="d" id="GL_COLOR_INDEX16_EXT"><code>const val GL_COLOR_INDEX16_EXT: UInt = 0x80e7u</code></div>
+<div class="d" id="GL_MAX_ELEMENTS_VERTICES_WIN"><code>const val GL_MAX_ELEMENTS_VERTICES_WIN: UInt = 0x80e8u</code></div>
+<div class="d" id="GL_MAX_ELEMENTS_INDICES_WIN"><code>const val GL_MAX_ELEMENTS_INDICES_WIN: UInt = 0x80e9u</code></div>
+<div class="d" id="GL_PHONG_WIN"><code>const val GL_PHONG_WIN: UInt = 0x80eau</code></div>
+<div class="d" id="GL_PHONG_HINT_WIN"><code>const val GL_PHONG_HINT_WIN: UInt = 0x80ebu</code></div>
+<div class="d" id="GL_FOG_SPECULAR_TEXTURE_WIN"><code>const val GL_FOG_SPECULAR_TEXTURE_WIN: UInt = 0x80ecu</code></div>
+<div class="d" id="GL_LOGIC_OP"><code>const val GL_LOGIC_OP: UInt = 0xbf1u</code></div>
+<div class="d" id="GL_TEXTURE_COMPONENTS"><code>const val GL_TEXTURE_COMPONENTS: UInt = 0x1003u</code></div>
+<div class="d" id="GLU_VERSION_1_1"><code>const val GLU_VERSION_1_1: UInt = 0x1u</code></div>
+<div class="d" id="GLU_VERSION_1_2"><code>const val GLU_VERSION_1_2: UInt = 0x1u</code></div>
+<div class="d" id="GLU_INVALID_ENUM"><code>const val GLU_INVALID_ENUM: UInt = 0x18a24u</code></div>
+<div class="d" id="GLU_INVALID_VALUE"><code>const val GLU_INVALID_VALUE: UInt = 0x18a25u</code></div>
+<div class="d" id="GLU_OUT_OF_MEMORY"><code>const val GLU_OUT_OF_MEMORY: UInt = 0x18a26u</code></div>
+<div class="d" id="GLU_INCOMPATIBLE_GL_VERSION"><code>const val GLU_INCOMPATIBLE_GL_VERSION: UInt = 0x18a27u</code></div>
+<div class="d" id="GLU_VERSION"><code>const val GLU_VERSION: UInt = 0x189c0u</code></div>
+<div class="d" id="GLU_EXTENSIONS"><code>const val GLU_EXTENSIONS: UInt = 0x189c1u</code></div>
+<div class="d" id="GLU_TRUE"><code>const val GLU_TRUE: UInt = 0x1u</code></div>
+<div class="d" id="GLU_FALSE"><code>const val GLU_FALSE: UInt = 0x0u</code></div>
+<div class="d" id="GLU_SMOOTH"><code>const val GLU_SMOOTH: UInt = 0x186a0u</code></div>
+<div class="d" id="GLU_FLAT"><code>const val GLU_FLAT: UInt = 0x186a1u</code></div>
+<div class="d" id="GLU_NONE"><code>const val GLU_NONE: UInt = 0x186a2u</code></div>
+<div class="d" id="GLU_POINT"><code>const val GLU_POINT: UInt = 0x186aau</code></div>
+<div class="d" id="GLU_LINE"><code>const val GLU_LINE: UInt = 0x186abu</code></div>
+<div class="d" id="GLU_FILL"><code>const val GLU_FILL: UInt = 0x186acu</code></div>
+<div class="d" id="GLU_SILHOUETTE"><code>const val GLU_SILHOUETTE: UInt = 0x186adu</code></div>
+<div class="d" id="GLU_OUTSIDE"><code>const val GLU_OUTSIDE: UInt = 0x186b4u</code></div>
+<div class="d" id="GLU_INSIDE"><code>const val GLU_INSIDE: UInt = 0x186b5u</code></div>
+<div class="d" id="GLU_TESS_WINDING_RULE"><code>const val GLU_TESS_WINDING_RULE: UInt = 0x1872cu</code></div>
+<div class="d" id="GLU_TESS_BOUNDARY_ONLY"><code>const val GLU_TESS_BOUNDARY_ONLY: UInt = 0x1872du</code></div>
+<div class="d" id="GLU_TESS_TOLERANCE"><code>const val GLU_TESS_TOLERANCE: UInt = 0x1872eu</code></div>
+<div class="d" id="GLU_TESS_WINDING_ODD"><code>const val GLU_TESS_WINDING_ODD: UInt = 0x18722u</code></div>
+<div class="d" id="GLU_TESS_WINDING_NONZERO"><code>const val GLU_TESS_WINDING_NONZERO: UInt = 0x18723u</code></div>
+<div class="d" id="GLU_TESS_WINDING_POSITIVE"><code>const val GLU_TESS_WINDING_POSITIVE: UInt = 0x18724u</code></div>
+<div class="d" id="GLU_TESS_WINDING_NEGATIVE"><code>const val GLU_TESS_WINDING_NEGATIVE: UInt = 0x18725u</code></div>
+<div class="d" id="GLU_TESS_WINDING_ABS_GEQ_TWO"><code>const val GLU_TESS_WINDING_ABS_GEQ_TWO: UInt = 0x18726u</code></div>
+<div class="d" id="GLU_TESS_BEGIN"><code>const val GLU_TESS_BEGIN: UInt = 0x18704u</code></div>
+<div class="d" id="GLU_TESS_VERTEX"><code>const val GLU_TESS_VERTEX: UInt = 0x18705u</code></div>
+<div class="d" id="GLU_TESS_END"><code>const val GLU_TESS_END: UInt = 0x18706u</code></div>
+<div class="d" id="GLU_TESS_ERROR"><code>const val GLU_TESS_ERROR: UInt = 0x18707u</code></div>
+<div class="d" id="GLU_TESS_EDGE_FLAG"><code>const val GLU_TESS_EDGE_FLAG: UInt = 0x18708u</code></div>
+<div class="d" id="GLU_TESS_COMBINE"><code>const val GLU_TESS_COMBINE: UInt = 0x18709u</code></div>
+<div class="d" id="GLU_TESS_BEGIN_DATA"><code>const val GLU_TESS_BEGIN_DATA: UInt = 0x1870au</code></div>
+<div class="d" id="GLU_TESS_VERTEX_DATA"><code>const val GLU_TESS_VERTEX_DATA: UInt = 0x1870bu</code></div>
+<div class="d" id="GLU_TESS_END_DATA"><code>const val GLU_TESS_END_DATA: UInt = 0x1870cu</code></div>
+<div class="d" id="GLU_TESS_ERROR_DATA"><code>const val GLU_TESS_ERROR_DATA: UInt = 0x1870du</code></div>
+<div class="d" id="GLU_TESS_EDGE_FLAG_DATA"><code>const val GLU_TESS_EDGE_FLAG_DATA: UInt = 0x1870eu</code></div>
+<div class="d" id="GLU_TESS_COMBINE_DATA"><code>const val GLU_TESS_COMBINE_DATA: UInt = 0x1870fu</code></div>
+<div class="d" id="GLU_TESS_ERROR1"><code>const val GLU_TESS_ERROR1: UInt = 0x18737u</code></div>
+<div class="d" id="GLU_TESS_ERROR2"><code>const val GLU_TESS_ERROR2: UInt = 0x18738u</code></div>
+<div class="d" id="GLU_TESS_ERROR3"><code>const val GLU_TESS_ERROR3: UInt = 0x18739u</code></div>
+<div class="d" id="GLU_TESS_ERROR4"><code>const val GLU_TESS_ERROR4: UInt = 0x1873au</code></div>
+<div class="d" id="GLU_TESS_ERROR5"><code>const val GLU_TESS_ERROR5: UInt = 0x1873bu</code></div>
+<div class="d" id="GLU_TESS_ERROR6"><code>const val GLU_TESS_ERROR6: UInt = 0x1873cu</code></div>
+<div class="d" id="GLU_TESS_ERROR7"><code>const val GLU_TESS_ERROR7: UInt = 0x1873du</code></div>
+<div class="d" id="GLU_TESS_ERROR8"><code>const val GLU_TESS_ERROR8: UInt = 0x1873eu</code></div>
+<div class="d" id="GLU_TESS_MISSING_BEGIN_POLYGON"><code>const val GLU_TESS_MISSING_BEGIN_POLYGON: UInt = 0x18737u</code></div>
+<div class="d" id="GLU_TESS_MISSING_BEGIN_CONTOUR"><code>const val GLU_TESS_MISSING_BEGIN_CONTOUR: UInt = 0x18738u</code></div>
+<div class="d" id="GLU_TESS_MISSING_END_POLYGON"><code>const val GLU_TESS_MISSING_END_POLYGON: UInt = 0x18739u</code></div>
+<div class="d" id="GLU_TESS_MISSING_END_CONTOUR"><code>const val GLU_TESS_MISSING_END_CONTOUR: UInt = 0x1873au</code></div>
+<div class="d" id="GLU_TESS_COORD_TOO_LARGE"><code>const val GLU_TESS_COORD_TOO_LARGE: UInt = 0x1873bu</code></div>
+<div class="d" id="GLU_TESS_NEED_COMBINE_CALLBACK"><code>const val GLU_TESS_NEED_COMBINE_CALLBACK: UInt = 0x1873cu</code></div>
+<div class="d" id="GLU_AUTO_LOAD_MATRIX"><code>const val GLU_AUTO_LOAD_MATRIX: UInt = 0x18768u</code></div>
+<div class="d" id="GLU_CULLING"><code>const val GLU_CULLING: UInt = 0x18769u</code></div>
+<div class="d" id="GLU_SAMPLING_TOLERANCE"><code>const val GLU_SAMPLING_TOLERANCE: UInt = 0x1876bu</code></div>
+<div class="d" id="GLU_DISPLAY_MODE"><code>const val GLU_DISPLAY_MODE: UInt = 0x1876cu</code></div>
+<div class="d" id="GLU_PARAMETRIC_TOLERANCE"><code>const val GLU_PARAMETRIC_TOLERANCE: UInt = 0x1876au</code></div>
+<div class="d" id="GLU_SAMPLING_METHOD"><code>const val GLU_SAMPLING_METHOD: UInt = 0x1876du</code></div>
+<div class="d" id="GLU_U_STEP"><code>const val GLU_U_STEP: UInt = 0x1876eu</code></div>
+<div class="d" id="GLU_V_STEP"><code>const val GLU_V_STEP: UInt = 0x1876fu</code></div>
+<div class="d" id="GLU_PATH_LENGTH"><code>const val GLU_PATH_LENGTH: UInt = 0x18777u</code></div>
+<div class="d" id="GLU_PARAMETRIC_ERROR"><code>const val GLU_PARAMETRIC_ERROR: UInt = 0x18778u</code></div>
+<div class="d" id="GLU_DOMAIN_DISTANCE"><code>const val GLU_DOMAIN_DISTANCE: UInt = 0x18779u</code></div>
+<div class="d" id="GLU_MAP1_TRIM_2"><code>const val GLU_MAP1_TRIM_2: UInt = 0x18772u</code></div>
+<div class="d" id="GLU_MAP1_TRIM_3"><code>const val GLU_MAP1_TRIM_3: UInt = 0x18773u</code></div>
+<div class="d" id="GLU_OUTLINE_POLYGON"><code>const val GLU_OUTLINE_POLYGON: UInt = 0x18790u</code></div>
+<div class="d" id="GLU_OUTLINE_PATCH"><code>const val GLU_OUTLINE_PATCH: UInt = 0x18791u</code></div>
+<div class="d" id="GLU_NURBS_ERROR1"><code>const val GLU_NURBS_ERROR1: UInt = 0x1879bu</code></div>
+<div class="d" id="GLU_NURBS_ERROR2"><code>const val GLU_NURBS_ERROR2: UInt = 0x1879cu</code></div>
+<div class="d" id="GLU_NURBS_ERROR3"><code>const val GLU_NURBS_ERROR3: UInt = 0x1879du</code></div>
+<div class="d" id="GLU_NURBS_ERROR4"><code>const val GLU_NURBS_ERROR4: UInt = 0x1879eu</code></div>
+<div class="d" id="GLU_NURBS_ERROR5"><code>const val GLU_NURBS_ERROR5: UInt = 0x1879fu</code></div>
+<div class="d" id="GLU_NURBS_ERROR6"><code>const val GLU_NURBS_ERROR6: UInt = 0x187a0u</code></div>
+<div class="d" id="GLU_NURBS_ERROR7"><code>const val GLU_NURBS_ERROR7: UInt = 0x187a1u</code></div>
+<div class="d" id="GLU_NURBS_ERROR8"><code>const val GLU_NURBS_ERROR8: UInt = 0x187a2u</code></div>
+<div class="d" id="GLU_NURBS_ERROR9"><code>const val GLU_NURBS_ERROR9: UInt = 0x187a3u</code></div>
+<div class="d" id="GLU_NURBS_ERROR10"><code>const val GLU_NURBS_ERROR10: UInt = 0x187a4u</code></div>
+<div class="d" id="GLU_NURBS_ERROR11"><code>const val GLU_NURBS_ERROR11: UInt = 0x187a5u</code></div>
+<div class="d" id="GLU_NURBS_ERROR12"><code>const val GLU_NURBS_ERROR12: UInt = 0x187a6u</code></div>
+<div class="d" id="GLU_NURBS_ERROR13"><code>const val GLU_NURBS_ERROR13: UInt = 0x187a7u</code></div>
+<div class="d" id="GLU_NURBS_ERROR14"><code>const val GLU_NURBS_ERROR14: UInt = 0x187a8u</code></div>
+<div class="d" id="GLU_NURBS_ERROR15"><code>const val GLU_NURBS_ERROR15: UInt = 0x187a9u</code></div>
+<div class="d" id="GLU_NURBS_ERROR16"><code>const val GLU_NURBS_ERROR16: UInt = 0x187aau</code></div>
+<div class="d" id="GLU_NURBS_ERROR17"><code>const val GLU_NURBS_ERROR17: UInt = 0x187abu</code></div>
+<div class="d" id="GLU_NURBS_ERROR18"><code>const val GLU_NURBS_ERROR18: UInt = 0x187acu</code></div>
+<div class="d" id="GLU_NURBS_ERROR19"><code>const val GLU_NURBS_ERROR19: UInt = 0x187adu</code></div>
+<div class="d" id="GLU_NURBS_ERROR20"><code>const val GLU_NURBS_ERROR20: UInt = 0x187aeu</code></div>
+<div class="d" id="GLU_NURBS_ERROR21"><code>const val GLU_NURBS_ERROR21: UInt = 0x187afu</code></div>
+<div class="d" id="GLU_NURBS_ERROR22"><code>const val GLU_NURBS_ERROR22: UInt = 0x187b0u</code></div>
+<div class="d" id="GLU_NURBS_ERROR23"><code>const val GLU_NURBS_ERROR23: UInt = 0x187b1u</code></div>
+<div class="d" id="GLU_NURBS_ERROR24"><code>const val GLU_NURBS_ERROR24: UInt = 0x187b2u</code></div>
+<div class="d" id="GLU_NURBS_ERROR25"><code>const val GLU_NURBS_ERROR25: UInt = 0x187b3u</code></div>
+<div class="d" id="GLU_NURBS_ERROR26"><code>const val GLU_NURBS_ERROR26: UInt = 0x187b4u</code></div>
+<div class="d" id="GLU_NURBS_ERROR27"><code>const val GLU_NURBS_ERROR27: UInt = 0x187b5u</code></div>
+<div class="d" id="GLU_NURBS_ERROR28"><code>const val GLU_NURBS_ERROR28: UInt = 0x187b6u</code></div>
+<div class="d" id="GLU_NURBS_ERROR29"><code>const val GLU_NURBS_ERROR29: UInt = 0x187b7u</code></div>
+<div class="d" id="GLU_NURBS_ERROR30"><code>const val GLU_NURBS_ERROR30: UInt = 0x187b8u</code></div>
+<div class="d" id="GLU_NURBS_ERROR31"><code>const val GLU_NURBS_ERROR31: UInt = 0x187b9u</code></div>
+<div class="d" id="GLU_NURBS_ERROR32"><code>const val GLU_NURBS_ERROR32: UInt = 0x187bau</code></div>
+<div class="d" id="GLU_NURBS_ERROR33"><code>const val GLU_NURBS_ERROR33: UInt = 0x187bbu</code></div>
+<div class="d" id="GLU_NURBS_ERROR34"><code>const val GLU_NURBS_ERROR34: UInt = 0x187bcu</code></div>
+<div class="d" id="GLU_NURBS_ERROR35"><code>const val GLU_NURBS_ERROR35: UInt = 0x187bdu</code></div>
+<div class="d" id="GLU_NURBS_ERROR36"><code>const val GLU_NURBS_ERROR36: UInt = 0x187beu</code></div>
+<div class="d" id="GLU_NURBS_ERROR37"><code>const val GLU_NURBS_ERROR37: UInt = 0x187bfu</code></div>
+<div class="d" id="GLU_CW"><code>const val GLU_CW: UInt = 0x18718u</code></div>
+<div class="d" id="GLU_CCW"><code>const val GLU_CCW: UInt = 0x18719u</code></div>
+<div class="d" id="GLU_INTERIOR"><code>const val GLU_INTERIOR: UInt = 0x1871au</code></div>
+<div class="d" id="GLU_EXTERIOR"><code>const val GLU_EXTERIOR: UInt = 0x1871bu</code></div>
+<div class="d" id="GLU_UNKNOWN"><code>const val GLU_UNKNOWN: UInt = 0x1871cu</code></div>
+<div class="d" id="GLU_BEGIN"><code>const val GLU_BEGIN: UInt = 0x18704u</code></div>
+<div class="d" id="GLU_VERTEX"><code>const val GLU_VERTEX: UInt = 0x18705u</code></div>
+<div class="d" id="GLU_END"><code>const val GLU_END: UInt = 0x18706u</code></div>
+<div class="d" id="GLU_ERROR"><code>const val GLU_ERROR: UInt = 0x18707u</code></div>
+<div class="d" id="GLU_EDGE_FLAG"><code>const val GLU_EDGE_FLAG: UInt = 0x18708u</code></div>
+<div class="d" id="PFD_DOUBLEBUFFER"><code>const val PFD_DOUBLEBUFFER: UInt = 0x1u</code></div>
+<div class="d" id="PFD_STEREO"><code>const val PFD_STEREO: UInt = 0x2u</code></div>
+<div class="d" id="PFD_DRAW_TO_WINDOW"><code>const val PFD_DRAW_TO_WINDOW: UInt = 0x4u</code></div>
+<div class="d" id="PFD_DRAW_TO_BITMAP"><code>const val PFD_DRAW_TO_BITMAP: UInt = 0x8u</code></div>
+<div class="d" id="PFD_SUPPORT_GDI"><code>const val PFD_SUPPORT_GDI: UInt = 0x10u</code></div>
+<div class="d" id="PFD_SUPPORT_OPENGL"><code>const val PFD_SUPPORT_OPENGL: UInt = 0x20u</code></div>
+<div class="d" id="PFD_GENERIC_FORMAT"><code>const val PFD_GENERIC_FORMAT: UInt = 0x40u</code></div>
+<div class="d" id="PFD_NEED_PALETTE"><code>const val PFD_NEED_PALETTE: UInt = 0x80u</code></div>
+<div class="d" id="PFD_NEED_SYSTEM_PALETTE"><code>const val PFD_NEED_SYSTEM_PALETTE: UInt = 0x100u</code></div>
+<div class="d" id="PFD_SWAP_EXCHANGE"><code>const val PFD_SWAP_EXCHANGE: UInt = 0x200u</code></div>
+<div class="d" id="PFD_SWAP_COPY"><code>const val PFD_SWAP_COPY: UInt = 0x400u</code></div>
+<div class="d" id="PFD_SWAP_LAYER_BUFFERS"><code>const val PFD_SWAP_LAYER_BUFFERS: UInt = 0x800u</code></div>
+<div class="d" id="PFD_GENERIC_ACCELERATED"><code>const val PFD_GENERIC_ACCELERATED: UInt = 0x1000u</code></div>
+<div class="d" id="PFD_SUPPORT_DIRECTDRAW"><code>const val PFD_SUPPORT_DIRECTDRAW: UInt = 0x2000u</code></div>
+<div class="d" id="PFD_DIRECT3D_ACCELERATED"><code>const val PFD_DIRECT3D_ACCELERATED: UInt = 0x4000u</code></div>
+<div class="d" id="PFD_SUPPORT_COMPOSITION"><code>const val PFD_SUPPORT_COMPOSITION: UInt = 0x8000u</code></div>
+<div class="d" id="PFD_DEPTH_DONTCARE"><code>const val PFD_DEPTH_DONTCARE: UInt = 0x20000000u</code></div>
+<div class="d" id="PFD_DOUBLEBUFFER_DONTCARE"><code>const val PFD_DOUBLEBUFFER_DONTCARE: UInt = 0x40000000u</code></div>
+<div class="d" id="PFD_STEREO_DONTCARE"><code>const val PFD_STEREO_DONTCARE: UInt = 0x80000000u</code></div>
+<div class="d" id="PFD_UNDERLAY_PLANE"><code>const val PFD_UNDERLAY_PLANE: Byte = -1</code></div>
+<div class="d" id="PFD_MAIN_PLANE"><code>const val PFD_MAIN_PLANE: Byte = 0</code></div>
+<div class="d" id="PFD_OVERLAY_PLANE"><code>const val PFD_OVERLAY_PLANE: Byte = 1</code></div>
+<div class="d" id="PFD_TYPE_RGBA"><code>const val PFD_TYPE_RGBA: UByte = 0u</code></div>
+<div class="d" id="PFD_TYPE_COLORINDEX"><code>const val PFD_TYPE_COLORINDEX: UByte = 1u</code></div>
+</main>
+</body>
+</html>

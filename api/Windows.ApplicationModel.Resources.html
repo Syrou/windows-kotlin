@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.Resources</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.Resources</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-resources:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.resources.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.resources">Microsoft's documentation of Windows.ApplicationModel.Resources</a></p>
+<h2>Types</h2>
+<div class="d" id="ResourceLoader"><code>class ResourceLoader(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Resources.ResourceLoader">Microsoft</a><ul><li><code>constructor()</code></li><li><code>constructor(name: String)</code></li><li><code>fun getString(resource: String): String</code></li><li><code>fun getStringForUri(uri: windows.foundation.Uri?): String</code></li><li><code>ResourceLoader.IID: CValue&lt;GUID&gt;</code></li><li><code>ResourceLoader.getStringForReference(uri: windows.foundation.Uri?): String</code></li><li><code>ResourceLoader.getForCurrentView(): windows.applicationmodel.resources.ResourceLoader?</code></li><li><code>ResourceLoader.getForCurrentView(name: String): windows.applicationmodel.resources.ResourceLoader?</code></li><li><code>ResourceLoader.getForViewIndependentUse(): windows.applicationmodel.resources.ResourceLoader?</code></li><li><code>ResourceLoader.getForViewIndependentUse(name: String): windows.applicationmodel.resources.ResourceLoader?</code></li><li><code>ResourceLoader.getDefaultPriPath(packageFullName: String): String</code></li><li><code>ResourceLoader.getForUIContext(context: windows.ui.UIContext?): windows.applicationmodel.resources.ResourceLoader?</code></li></ul></div>
+</main>
+</body>
+</html>

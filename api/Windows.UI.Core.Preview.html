@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Core.Preview</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Core.Preview</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-core-preview:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.core.preview.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.core.preview">Microsoft's documentation of Windows.UI.Core.Preview</a></p>
+<h2>Types</h2>
+<div class="d" id="CoreAppWindowPreview"><code>class CoreAppWindowPreview(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Core.Preview.CoreAppWindowPreview">Microsoft</a><ul><li><code>CoreAppWindowPreview.IID: CValue&lt;GUID&gt;</code></li><li><code>CoreAppWindowPreview.getIdFromWindow(window: windows.ui.windowmanagement.AppWindow?): Int</code></li></ul></div>
+<div class="d" id="SystemNavigationCloseRequestedPreviewEventArgs"><code>class SystemNavigationCloseRequestedPreviewEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Core.Preview.SystemNavigationCloseRequestedPreviewEventArgs">Microsoft</a><ul><li><code>var handled: Boolean</code></li><li><code>fun getDeferral(): windows.foundation.Deferral?</code></li><li><code>SystemNavigationCloseRequestedPreviewEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SystemNavigationManagerPreview"><code>class SystemNavigationManagerPreview(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Core.Preview.SystemNavigationManagerPreview">Microsoft</a><ul><li><code>fun onCloseRequested(handler: (Inspectable?, windows.ui.core.preview.SystemNavigationCloseRequestedPreviewEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>SystemNavigationManagerPreview.IID: CValue&lt;GUID&gt;</code></li><li><code>SystemNavigationManagerPreview.getForCurrentView(): windows.ui.core.preview.SystemNavigationManagerPreview?</code></li></ul></div>
+</main>
+</body>
+</html>

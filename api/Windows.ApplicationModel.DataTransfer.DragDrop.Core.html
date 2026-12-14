@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.DataTransfer.DragDrop.Core</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.DataTransfer.DragDrop.Core</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-datatransfer-dragdrop-core:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.datatransfer.dragdrop.core.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.datatransfer.dragdrop.core">Microsoft's documentation of Windows.ApplicationModel.DataTransfer.DragDrop.Core</a></p>
+<h2>Types</h2>
+<div class="d" id="CoreDragDropManager"><code>class CoreDragDropManager(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.DataTransfer.DragDrop.Core.CoreDragDropManager">Microsoft</a><ul><li><code>fun onTargetRequested(handler: (windows.applicationmodel.datatransfer.dragdrop.core.CoreDragDropManager?, windows.applicationmodel.datatransfer.dragdrop.core.CoreDropOperationTargetRequestedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>var areConcurrentOperationsEnabled: Boolean</code></li><li><code>CoreDragDropManager.IID: CValue&lt;GUID&gt;</code></li><li><code>CoreDragDropManager.getForCurrentView(): windows.applicationmodel.datatransfer.dragdrop.core.CoreDragDropManager?</code></li></ul></div>
+<div class="d" id="CoreDragInfo"><code>class CoreDragInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.DataTransfer.DragDrop.Core.CoreDragInfo">Microsoft</a><ul><li><code>val data: windows.applicationmodel.datatransfer.DataPackageView?</code></li><li><code>val modifiers: UInt</code></li><li><code>val position: windows.foundation.Point</code></li><li><code>val allowedOperations: UInt</code></li><li><code>CoreDragInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="CoreDragOperation"><code>class CoreDragOperation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.DataTransfer.DragDrop.Core.CoreDragOperation">Microsoft</a><ul><li><code>constructor()</code></li><li><code>val data: windows.applicationmodel.datatransfer.DataPackage?</code></li><li><code>fun setPointerId(pointerId: UInt): Unit</code></li><li><code>fun setDragUIContentFromSoftwareBitmap(softwareBitmap: windows.graphics.imaging.SoftwareBitmap?): Unit</code></li><li><code>fun setDragUIContentFromSoftwareBitmap(softwareBitmap: windows.graphics.imaging.SoftwareBitmap?, anchorPoint: windows.foundation.Point): Unit</code></li><li><code>var dragUIContentMode: UInt</code></li><li><code>var allowedOperations: UInt</code></li><li><code>CoreDragOperation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="CoreDragUIContentMode"><code>object CoreDragUIContentMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.DataTransfer.DragDrop.Core.CoreDragUIContentMode">Microsoft</a><ul><li><code>const val Auto: Int = 0</code></li><li><code>const val Deferred: Int = 1</code></li></ul></div>
+<div class="d" id="CoreDragUIOverride"><code>class CoreDragUIOverride(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.DataTransfer.DragDrop.Core.CoreDragUIOverride">Microsoft</a><ul><li><code>fun setContentFromSoftwareBitmap(softwareBitmap: windows.graphics.imaging.SoftwareBitmap?): Unit</code></li><li><code>fun setContentFromSoftwareBitmap(softwareBitmap: windows.graphics.imaging.SoftwareBitmap?, anchorPoint: windows.foundation.Point): Unit</code></li><li><code>var isContentVisible: Boolean</code></li><li><code>var caption: String</code></li><li><code>var isCaptionVisible: Boolean</code></li><li><code>var isGlyphVisible: Boolean</code></li><li><code>fun clear(): Unit</code></li><li><code>CoreDragUIOverride.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="CoreDropOperationTargetRequestedEventArgs"><code>class CoreDropOperationTargetRequestedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.DataTransfer.DragDrop.Core.CoreDropOperationTargetRequestedEventArgs">Microsoft</a><ul><li><code>fun setTarget(target: Inspectable?): Unit</code></li><li><code>CoreDropOperationTargetRequestedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ICoreDropOperationTarget"><code>class ICoreDropOperationTarget(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.DataTransfer.DragDrop.Core.ICoreDropOperationTarget">Microsoft</a><ul><li><code>ICoreDropOperationTarget.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_DataPackageOperation"><code>val IID_IAsyncOperation_DataPackageOperation: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

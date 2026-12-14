@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Shell.Tasks</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Shell.Tasks</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-shell-tasks:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.shell.tasks.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.shell.tasks">Microsoft's documentation of Windows.UI.Shell.Tasks</a></p>
+<h2>Types</h2>
+<div class="d" id="AppTaskContent"><code>class AppTaskContent(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Shell.Tasks.AppTaskContent">Microsoft</a><ul><li><code>fun addButton(text: String, actionUri: windows.foundation.Uri?): Unit</code></li><li><code>fun setTextInput(placeholderText: String, actionUriTemplate: String): Unit</code></li><li><code>fun setQuestion(question: String): Unit</code></li><li><code>AppTaskContent.IID: CValue&lt;GUID&gt;</code></li><li><code>AppTaskContent.createPreviewThumbnail(imageUri: windows.foundation.Uri?, executingStep: String): windows.ui.shell.tasks.AppTaskContent?</code></li><li><code>AppTaskContent.createTextSummaryResult(text: String): windows.ui.shell.tasks.AppTaskContent?</code></li><li><code>AppTaskContent.maxButtons: UInt</code></li></ul></div>
+<div class="d" id="IReference_DateTime"><code>class IReference_DateTime(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: windows.foundation.DateTime</code></li><li><code>IReference_DateTime.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppTaskInfo"><code>class AppTaskInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Shell.Tasks.AppTaskInfo">Microsoft</a><ul><li><code>fun remove(): Unit</code></li><li><code>fun update(state: Int, content: windows.ui.shell.tasks.AppTaskContent?): Unit</code></li><li><code>fun updateState(state: Int): Unit</code></li><li><code>fun updateTitles(title: String, subtitle: String): Unit</code></li><li><code>fun getExecutingStep(): String</code></li><li><code>val title: String</code></li><li><code>val subtitle: String</code></li><li><code>val deepLink: windows.foundation.Uri?</code></li><li><code>val iconUri: windows.foundation.Uri?</code></li><li><code>val state: Int</code></li><li><code>val startTime: windows.foundation.DateTime</code></li><li><code>val endTime: windows.ui.shell.tasks.IReference_DateTime?</code></li><li><code>val id: String</code></li><li><code>val hiddenByUser: Boolean</code></li><li><code>fun updateDeepLink(deepLink: windows.foundation.Uri?): Unit</code></li><li><code>AppTaskInfo.IID: CValue&lt;GUID&gt;</code></li><li><code>AppTaskInfo.isSupported(): Boolean</code></li><li><code>AppTaskInfo.create(title: String, subtitle: String, deepLink: windows.foundation.Uri?, iconUri: windows.foundation.Uri?, content: windows.ui.shell.tasks.AppTaskContent?): windows.ui.shell.tasks.AppTaskInfo?</code></li></ul></div>
+<div class="d" id="AppTaskResultAsset"><code>class AppTaskResultAsset(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Shell.Tasks.AppTaskResultAsset">Microsoft</a><ul><li><code>constructor(name: String, context: String, iconUri: windows.foundation.Uri?, assetUri: windows.foundation.Uri?)</code></li><li><code>AppTaskResultAsset.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppTaskState"><code>object AppTaskState</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Shell.Tasks.AppTaskState">Microsoft</a><ul><li><code>const val Running: Int = 0</code></li><li><code>const val Completed: Int = 1</code></li><li><code>const val NeedsAttention: Int = 2</code></li><li><code>const val Paused: Int = 3</code></li><li><code>const val Error: Int = 4</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IReference_DateTime"><code>val IID_IReference_DateTime: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Restore</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Restore</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-restore:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.restore.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="RESTOREPOINTINFOA"><code>class RESTOREPOINTINFOA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/srrestoreptapi/ns-srrestoreptapi-restorepointinfoa">Microsoft</a><ul><li><code>var dwEventType: UInt</code></li><li><code>var dwRestorePtType: UInt</code></li><li><code>var llSequenceNumber: Long</code></li><li><code>val szDescription: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="RESTOREPOINTINFOEX"><code>class RESTOREPOINTINFOEX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ftCreation: platform.windows.FILETIME</code></li><li><code>var dwEventType: UInt</code></li><li><code>var dwRestorePtType: UInt</code></li><li><code>var dwRPNum: UInt</code></li><li><code>val szDescription: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="RESTOREPOINTINFOW"><code>class RESTOREPOINTINFOW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/srrestoreptapi/ns-srrestoreptapi-restorepointinfow">Microsoft</a><ul><li><code>var dwEventType: UInt</code></li><li><code>var dwRestorePtType: UInt</code></li><li><code>var llSequenceNumber: Long</code></li><li><code>val szDescription: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="RESTOREPOINTINFO_EVENT_TYPE"><code>typealias RESTOREPOINTINFO_EVENT_TYPE = UInt</code></div>
+<div class="d" id="RESTOREPOINTINFO_TYPE"><code>typealias RESTOREPOINTINFO_TYPE = UInt</code></div>
+<div class="d" id="STATEMGRSTATUS"><code>class STATEMGRSTATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/srrestoreptapi/ns-srrestoreptapi-statemgrstatus">Microsoft</a><ul><li><code>var nStatus: UInt</code></li><li><code>var llSequenceNumber: Long</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="SRSetRestorePointA"><code>fun SRSetRestorePointA(pRestorePtSpec: CPointer&lt;*&gt;?, pSMgrStatus: CPointer&lt;*&gt;?): Int<br>fun SRSetRestorePointA(pRestorePtSpec: CValuesRef&lt;*&gt;?, pSMgrStatus: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/srrestoreptapi/nf-srrestoreptapi-srsetrestorepointa">Microsoft</a></div>
+<div class="d" id="SRSetRestorePointW"><code>fun SRSetRestorePointW(pRestorePtSpec: CPointer&lt;*&gt;?, pSMgrStatus: CPointer&lt;*&gt;?): Int<br>fun SRSetRestorePointW(pRestorePtSpec: CValuesRef&lt;*&gt;?, pSMgrStatus: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/srrestoreptapi/nf-srrestoreptapi-srsetrestorepointw">Microsoft</a></div>
+<div class="d" id="SRRemoveRestorePoint"><code>fun SRRemoveRestorePoint(dwRPNum: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/srrestoreptapi/nf-srrestoreptapi-srremoverestorepoint">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="MIN_EVENT"><code>const val MIN_EVENT: UInt = 0x64u</code></div>
+<div class="d" id="BEGIN_NESTED_SYSTEM_CHANGE_NORP"><code>const val BEGIN_NESTED_SYSTEM_CHANGE_NORP: UInt = 0x68u</code></div>
+<div class="d" id="MAX_EVENT"><code>const val MAX_EVENT: UInt = 0x68u</code></div>
+<div class="d" id="MIN_RPT"><code>const val MIN_RPT: UInt = 0x0u</code></div>
+<div class="d" id="DESKTOP_SETTING"><code>const val DESKTOP_SETTING: UInt = 0x2u</code></div>
+<div class="d" id="ACCESSIBILITY_SETTING"><code>const val ACCESSIBILITY_SETTING: UInt = 0x3u</code></div>
+<div class="d" id="OE_SETTING"><code>const val OE_SETTING: UInt = 0x4u</code></div>
+<div class="d" id="APPLICATION_RUN"><code>const val APPLICATION_RUN: UInt = 0x5u</code></div>
+<div class="d" id="RESTORE"><code>const val RESTORE: UInt = 0x6u</code></div>
+<div class="d" id="CHECKPOINT"><code>const val CHECKPOINT: UInt = 0x7u</code></div>
+<div class="d" id="WINDOWS_SHUTDOWN"><code>const val WINDOWS_SHUTDOWN: UInt = 0x8u</code></div>
+<div class="d" id="WINDOWS_BOOT"><code>const val WINDOWS_BOOT: UInt = 0x9u</code></div>
+<div class="d" id="FIRSTRUN"><code>const val FIRSTRUN: UInt = 0xbu</code></div>
+<div class="d" id="BACKUP_RECOVERY"><code>const val BACKUP_RECOVERY: UInt = 0xeu</code></div>
+<div class="d" id="BACKUP"><code>const val BACKUP: UInt = 0xfu</code></div>
+<div class="d" id="MANUAL_CHECKPOINT"><code>const val MANUAL_CHECKPOINT: UInt = 0x10u</code></div>
+<div class="d" id="WINDOWS_UPDATE"><code>const val WINDOWS_UPDATE: UInt = 0x11u</code></div>
+<div class="d" id="CRITICAL_UPDATE"><code>const val CRITICAL_UPDATE: UInt = 0x12u</code></div>
+<div class="d" id="MAX_RPT"><code>const val MAX_RPT: UInt = 0x12u</code></div>
+<div class="d" id="MAX_DESC"><code>const val MAX_DESC: UInt = 0x40u</code></div>
+<div class="d" id="MAX_DESC_W"><code>const val MAX_DESC_W: UInt = 0x100u</code></div>
+<div class="d" id="BEGIN_NESTED_SYSTEM_CHANGE"><code>const val BEGIN_NESTED_SYSTEM_CHANGE: UInt = 0x66u</code></div>
+<div class="d" id="BEGIN_SYSTEM_CHANGE"><code>const val BEGIN_SYSTEM_CHANGE: UInt = 0x64u</code></div>
+<div class="d" id="END_NESTED_SYSTEM_CHANGE"><code>const val END_NESTED_SYSTEM_CHANGE: UInt = 0x67u</code></div>
+<div class="d" id="END_SYSTEM_CHANGE"><code>const val END_SYSTEM_CHANGE: UInt = 0x65u</code></div>
+<div class="d" id="APPLICATION_INSTALL"><code>const val APPLICATION_INSTALL: UInt = 0x0u</code></div>
+<div class="d" id="APPLICATION_UNINSTALL"><code>const val APPLICATION_UNINSTALL: UInt = 0x1u</code></div>
+<div class="d" id="DEVICE_DRIVER_INSTALL"><code>const val DEVICE_DRIVER_INSTALL: UInt = 0xau</code></div>
+<div class="d" id="MODIFY_SETTINGS"><code>const val MODIFY_SETTINGS: UInt = 0xcu</code></div>
+<div class="d" id="CANCELLED_OPERATION"><code>const val CANCELLED_OPERATION: UInt = 0xdu</code></div>
+</main>
+</body>
+</html>

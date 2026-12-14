@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Security.Authentication.Web</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Security.Authentication.Web</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-security-authentication-web:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.security.authentication.web.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.security.authentication.web">Microsoft's documentation of Windows.Security.Authentication.Web</a></p>
+<h2>Types</h2>
+<div class="d" id="TokenBindingKeyType"><code>object TokenBindingKeyType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.Authentication.Web.TokenBindingKeyType">Microsoft</a><ul><li><code>const val Rsa2048: Int = 0</code></li><li><code>const val EcdsaP256: Int = 1</code></li><li><code>const val AnyExisting: Int = 2</code></li></ul></div>
+<div class="d" id="WebAuthenticationBroker"><code>class WebAuthenticationBroker(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.Authentication.Web.WebAuthenticationBroker">Microsoft</a><ul><li><code>WebAuthenticationBroker.getCurrentApplicationCallbackUri(): windows.foundation.Uri?</code></li><li><code>WebAuthenticationBroker.authenticateAndContinue(requestUri: windows.foundation.Uri?): Unit</code></li><li><code>WebAuthenticationBroker.authenticateAndContinue(requestUri: windows.foundation.Uri?, callbackUri: windows.foundation.Uri?): Unit</code></li><li><code>WebAuthenticationBroker.authenticateAndContinue(requestUri: windows.foundation.Uri?, callbackUri: windows.foundation.Uri?, continuationData: windows.foundation.collections.ValueSet?, options: UInt): Unit</code></li></ul></div>
+<div class="d" id="WebAuthenticationOptions"><code>object WebAuthenticationOptions</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.Authentication.Web.WebAuthenticationOptions">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val SilentMode: Int = 1</code></li><li><code>const val UseTitle: Int = 2</code></li><li><code>const val UseHttpPost: Int = 4</code></li><li><code>const val UseCorporateNetwork: Int = 8</code></li></ul></div>
+<div class="d" id="WebAuthenticationResult"><code>class WebAuthenticationResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.Authentication.Web.WebAuthenticationResult">Microsoft</a><ul><li><code>val responseData: String</code></li><li><code>val responseStatus: Int</code></li><li><code>val responseErrorDetail: UInt</code></li><li><code>WebAuthenticationResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="WebAuthenticationStatus"><code>object WebAuthenticationStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.Authentication.Web.WebAuthenticationStatus">Microsoft</a><ul><li><code>const val Success: Int = 0</code></li><li><code>const val UserCancel: Int = 1</code></li><li><code>const val ErrorHttp: Int = 2</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_WebAuthenticationResult"><code>val IID_IAsyncOperation_WebAuthenticationResult: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

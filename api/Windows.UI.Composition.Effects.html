@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Composition.Effects</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Composition.Effects</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-composition-effects:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.composition.effects.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.composition.effects">Microsoft's documentation of Windows.UI.Composition.Effects</a></p>
+<h2>Types</h2>
+<div class="d" id="SceneLightingEffect"><code>class SceneLightingEffect(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Composition.Effects.SceneLightingEffect">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var ambientAmount: Float</code></li><li><code>var diffuseAmount: Float</code></li><li><code>var normalMapSource: windows.graphics.effects.IGraphicsEffectSource?</code></li><li><code>var specularAmount: Float</code></li><li><code>var specularShine: Float</code></li><li><code>var reflectanceModel: Int</code></li><li><code>var name: String</code></li><li><code>SceneLightingEffect.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SceneLightingEffectReflectanceModel"><code>object SceneLightingEffectReflectanceModel</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Composition.Effects.SceneLightingEffectReflectanceModel">Microsoft</a><ul><li><code>const val BlinnPhong: Int = 0</code></li><li><code>const val PhysicallyBasedBlinnPhong: Int = 1</code></li></ul></div>
+</main>
+</body>
+</html>

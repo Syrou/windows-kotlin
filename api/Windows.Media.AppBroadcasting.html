@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Media.AppBroadcasting</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Media.AppBroadcasting</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-media-appbroadcasting:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.media.appbroadcasting.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.media.appbroadcasting">Microsoft's documentation of Windows.Media.AppBroadcasting</a></p>
+<h2>Types</h2>
+<div class="d" id="AppBroadcastingMonitor"><code>class AppBroadcastingMonitor(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppBroadcasting.AppBroadcastingMonitor">Microsoft</a><ul><li><code>constructor()</code></li><li><code>val isCurrentAppBroadcasting: Boolean</code></li><li><code>fun onIsCurrentAppBroadcastingChanged(handler: (windows.media.appbroadcasting.AppBroadcastingMonitor?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>AppBroadcastingMonitor.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppBroadcastingStatus"><code>class AppBroadcastingStatus(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppBroadcasting.AppBroadcastingStatus">Microsoft</a><ul><li><code>val canStartBroadcast: Boolean</code></li><li><code>val details: windows.media.appbroadcasting.AppBroadcastingStatusDetails?</code></li><li><code>AppBroadcastingStatus.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppBroadcastingStatusDetails"><code>class AppBroadcastingStatusDetails(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppBroadcasting.AppBroadcastingStatusDetails">Microsoft</a><ul><li><code>val isAnyAppBroadcasting: Boolean</code></li><li><code>val isCaptureResourceUnavailable: Boolean</code></li><li><code>val isGameStreamInProgress: Boolean</code></li><li><code>val isGpuConstrained: Boolean</code></li><li><code>val isAppInactive: Boolean</code></li><li><code>val isBlockedForApp: Boolean</code></li><li><code>val isDisabledByUser: Boolean</code></li><li><code>val isDisabledBySystem: Boolean</code></li><li><code>AppBroadcastingStatusDetails.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppBroadcastingUI"><code>class AppBroadcastingUI(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppBroadcasting.AppBroadcastingUI">Microsoft</a><ul><li><code>fun getStatus(): windows.media.appbroadcasting.AppBroadcastingStatus?</code></li><li><code>fun showBroadcastUI(): Unit</code></li><li><code>AppBroadcastingUI.IID: CValue&lt;GUID&gt;</code></li><li><code>AppBroadcastingUI.getDefault(): windows.media.appbroadcasting.AppBroadcastingUI?</code></li><li><code>AppBroadcastingUI.getForUser(user: windows.system.User?): windows.media.appbroadcasting.AppBroadcastingUI?</code></li></ul></div>
+</main>
+</body>
+</html>

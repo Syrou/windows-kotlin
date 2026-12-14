@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.JobObjects</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.JobObjects</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-jobobjects:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.jobobjects.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="JOBOBJECTINFOCLASS"><code>typealias JOBOBJECTINFOCLASS = Int</code></div>
+<div class="d" id="JOBOBJECT_ASSOCIATE_COMPLETION_PORT"><code>class JOBOBJECT_ASSOCIATE_COMPLETION_PORT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_associate_completion_port">Microsoft</a><ul><li><code>var CompletionKey: COpaquePointer?</code></li><li><code>var CompletionPort: COpaquePointer?</code></li></ul></div>
+<div class="d" id="JOBOBJECT_BASIC_ACCOUNTING_INFORMATION"><code>class JOBOBJECT_BASIC_ACCOUNTING_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_basic_accounting_information">Microsoft</a><ul><li><code>var TotalUserTime: Long</code></li><li><code>var TotalKernelTime: Long</code></li><li><code>var ThisPeriodTotalUserTime: Long</code></li><li><code>var ThisPeriodTotalKernelTime: Long</code></li><li><code>var TotalPageFaultCount: UInt</code></li><li><code>var TotalProcesses: UInt</code></li><li><code>var ActiveProcesses: UInt</code></li><li><code>var TotalTerminatedProcesses: UInt</code></li></ul></div>
+<div class="d" id="JOBOBJECT_BASIC_AND_IO_ACCOUNTING_INFORMATION"><code>class JOBOBJECT_BASIC_AND_IO_ACCOUNTING_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_basic_and_io_accounting_information">Microsoft</a><ul><li><code>val BasicInfo: JOBOBJECT_BASIC_ACCOUNTING_INFORMATION</code></li><li><code>val IoInfo: windows.win32.system.threading.IO_COUNTERS</code></li></ul></div>
+<div class="d" id="JOBOBJECT_BASIC_LIMIT_INFORMATION"><code>class JOBOBJECT_BASIC_LIMIT_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information">Microsoft</a><ul><li><code>var PerProcessUserTimeLimit: Long</code></li><li><code>var PerJobUserTimeLimit: Long</code></li><li><code>var LimitFlags: UInt</code></li><li><code>var MinimumWorkingSetSize: ULong</code></li><li><code>var MaximumWorkingSetSize: ULong</code></li><li><code>var ActiveProcessLimit: UInt</code></li><li><code>var Affinity: ULong</code></li><li><code>var PriorityClass: UInt</code></li><li><code>var SchedulingClass: UInt</code></li></ul></div>
+<div class="d" id="JOBOBJECT_BASIC_PROCESS_ID_LIST"><code>class JOBOBJECT_BASIC_PROCESS_ID_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_basic_process_id_list">Microsoft</a><ul><li><code>var NumberOfAssignedProcesses: UInt</code></li><li><code>var NumberOfProcessIdsInList: UInt</code></li><li><code>val ProcessIdList: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="JOBOBJECT_BASIC_UI_RESTRICTIONS"><code>class JOBOBJECT_BASIC_UI_RESTRICTIONS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_basic_ui_restrictions">Microsoft</a><ul><li><code>var UIRestrictionsClass: UInt</code></li></ul></div>
+<div class="d" id="JOBOBJECT_CPU_RATE_CONTROL_INFORMATION"><code>class JOBOBJECT_CPU_RATE_CONTROL_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_cpu_rate_control_information">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var ControlFlags: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="JOBOBJECT_END_OF_JOB_TIME_INFORMATION"><code>class JOBOBJECT_END_OF_JOB_TIME_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_end_of_job_time_information">Microsoft</a><ul><li><code>var EndOfJobTimeAction: UInt</code></li></ul></div>
+<div class="d" id="JOBOBJECT_EXTENDED_LIMIT_INFORMATION"><code>class JOBOBJECT_EXTENDED_LIMIT_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information">Microsoft</a><ul><li><code>val BasicLimitInformation: JOBOBJECT_BASIC_LIMIT_INFORMATION</code></li><li><code>val IoInfo: windows.win32.system.threading.IO_COUNTERS</code></li><li><code>var ProcessMemoryLimit: ULong</code></li><li><code>var JobMemoryLimit: ULong</code></li><li><code>var PeakProcessMemoryUsed: ULong</code></li><li><code>var PeakJobMemoryUsed: ULong</code></li></ul></div>
+<div class="d" id="JOBOBJECT_IO_ATTRIBUTION_CONTROL_FLAGS"><code>typealias JOBOBJECT_IO_ATTRIBUTION_CONTROL_FLAGS = Int</code></div>
+<div class="d" id="JOBOBJECT_IO_ATTRIBUTION_INFORMATION"><code>class JOBOBJECT_IO_ATTRIBUTION_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ControlFlags: UInt</code></li><li><code>val ReadStats: JOBOBJECT_IO_ATTRIBUTION_STATS</code></li><li><code>val WriteStats: JOBOBJECT_IO_ATTRIBUTION_STATS</code></li></ul></div>
+<div class="d" id="JOBOBJECT_IO_ATTRIBUTION_STATS"><code>class JOBOBJECT_IO_ATTRIBUTION_STATS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var IoCount: ULong</code></li><li><code>var TotalNonOverlappedQueueTime: ULong</code></li><li><code>var TotalNonOverlappedServiceTime: ULong</code></li><li><code>var TotalSize: ULong</code></li></ul></div>
+<div class="d" id="JOBOBJECT_IO_RATE_CONTROL_INFORMATION"><code>class JOBOBJECT_IO_RATE_CONTROL_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi2/ns-jobapi2-jobobject_io_rate_control_information">Microsoft</a><ul><li><code>var MaxIops: Long</code></li><li><code>var MaxBandwidth: Long</code></li><li><code>var ReservationIops: Long</code></li><li><code>var VolumeName: COpaquePointer?</code></li><li><code>var BaseIoSize: UInt</code></li><li><code>var ControlFlags: UInt</code></li></ul></div>
+<div class="d" id="JOBOBJECT_IO_RATE_CONTROL_INFORMATION_NATIVE_V1"><code>class JOBOBJECT_IO_RATE_CONTROL_INFORMATION_NATIVE_V1(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var MaxIops: Long</code></li><li><code>var MaxBandwidth: Long</code></li><li><code>var ReservationIops: Long</code></li><li><code>var VolumeName: COpaquePointer?</code></li><li><code>var BaseIoSize: UInt</code></li><li><code>var ControlFlags: Int</code></li><li><code>var VolumeNameLength: UShort</code></li></ul></div>
+<div class="d" id="JOBOBJECT_IO_RATE_CONTROL_INFORMATION_NATIVE_V2"><code>class JOBOBJECT_IO_RATE_CONTROL_INFORMATION_NATIVE_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var MaxIops: Long</code></li><li><code>var MaxBandwidth: Long</code></li><li><code>var ReservationIops: Long</code></li><li><code>var VolumeName: COpaquePointer?</code></li><li><code>var BaseIoSize: UInt</code></li><li><code>var ControlFlags: Int</code></li><li><code>var VolumeNameLength: UShort</code></li><li><code>var CriticalReservationIops: Long</code></li><li><code>var ReservationBandwidth: Long</code></li><li><code>var CriticalReservationBandwidth: Long</code></li><li><code>var MaxTimePercent: Long</code></li><li><code>var ReservationTimePercent: Long</code></li><li><code>var CriticalReservationTimePercent: Long</code></li></ul></div>
+<div class="d" id="JOBOBJECT_IO_RATE_CONTROL_INFORMATION_NATIVE_V3"><code>class JOBOBJECT_IO_RATE_CONTROL_INFORMATION_NATIVE_V3(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var MaxIops: Long</code></li><li><code>var MaxBandwidth: Long</code></li><li><code>var ReservationIops: Long</code></li><li><code>var VolumeName: COpaquePointer?</code></li><li><code>var BaseIoSize: UInt</code></li><li><code>var ControlFlags: Int</code></li><li><code>var VolumeNameLength: UShort</code></li><li><code>var CriticalReservationIops: Long</code></li><li><code>var ReservationBandwidth: Long</code></li><li><code>var CriticalReservationBandwidth: Long</code></li><li><code>var MaxTimePercent: Long</code></li><li><code>var ReservationTimePercent: Long</code></li><li><code>var CriticalReservationTimePercent: Long</code></li><li><code>var SoftMaxIops: Long</code></li><li><code>var SoftMaxBandwidth: Long</code></li><li><code>var SoftMaxTimePercent: Long</code></li><li><code>var LimitExcessNotifyIops: Long</code></li><li><code>var LimitExcessNotifyBandwidth: Long</code></li><li><code>var LimitExcessNotifyTimePercent: Long</code></li></ul></div>
+<div class="d" id="JOBOBJECT_JOBSET_INFORMATION"><code>class JOBOBJECT_JOBSET_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var MemberLevel: UInt</code></li></ul></div>
+<div class="d" id="JOBOBJECT_LIMIT_VIOLATION_INFORMATION"><code>class JOBOBJECT_LIMIT_VIOLATION_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_limit_violation_information">Microsoft</a><ul><li><code>var LimitFlags: UInt</code></li><li><code>var ViolationLimitFlags: UInt</code></li><li><code>var IoReadBytes: ULong</code></li><li><code>var IoReadBytesLimit: ULong</code></li><li><code>var IoWriteBytes: ULong</code></li><li><code>var IoWriteBytesLimit: ULong</code></li><li><code>var PerJobUserTime: Long</code></li><li><code>var PerJobUserTimeLimit: Long</code></li><li><code>var JobMemory: ULong</code></li><li><code>var JobMemoryLimit: ULong</code></li><li><code>var RateControlTolerance: Int</code></li><li><code>var RateControlToleranceLimit: Int</code></li></ul></div>
+<div class="d" id="JOBOBJECT_LIMIT_VIOLATION_INFORMATION_2"><code>class JOBOBJECT_LIMIT_VIOLATION_INFORMATION_2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_limit_violation_information_2">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var LimitFlags: UInt</code></li><li><code>var ViolationLimitFlags: UInt</code></li><li><code>var IoReadBytes: ULong</code></li><li><code>var IoReadBytesLimit: ULong</code></li><li><code>var IoWriteBytes: ULong</code></li><li><code>var IoWriteBytesLimit: ULong</code></li><li><code>var PerJobUserTime: Long</code></li><li><code>var PerJobUserTimeLimit: Long</code></li><li><code>var JobMemory: ULong</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>val Anonymous3: _Anonymous3_e__Union</code></li><li><code>var JobLowMemoryLimit: ULong</code></li><li><code>var IoRateControlTolerance: Int</code></li><li><code>var IoRateControlToleranceLimit: Int</code></li><li><code>var NetRateControlTolerance: Int</code></li><li><code>var NetRateControlToleranceLimit: Int</code></li></ul></div>
+<div class="d" id="JOBOBJECT_NET_RATE_CONTROL_INFORMATION"><code>class JOBOBJECT_NET_RATE_CONTROL_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_net_rate_control_information">Microsoft</a><ul><li><code>var MaxBandwidth: ULong</code></li><li><code>var ControlFlags: Int</code></li><li><code>var DscpTag: UByte</code></li></ul></div>
+<div class="d" id="JOBOBJECT_NOTIFICATION_LIMIT_INFORMATION"><code>class JOBOBJECT_NOTIFICATION_LIMIT_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_notification_limit_information">Microsoft</a><ul><li><code>var IoReadBytesLimit: ULong</code></li><li><code>var IoWriteBytesLimit: ULong</code></li><li><code>var PerJobUserTimeLimit: Long</code></li><li><code>var JobMemoryLimit: ULong</code></li><li><code>var RateControlTolerance: Int</code></li><li><code>var RateControlToleranceInterval: Int</code></li><li><code>var LimitFlags: UInt</code></li></ul></div>
+<div class="d" id="JOBOBJECT_NOTIFICATION_LIMIT_INFORMATION_2"><code>class JOBOBJECT_NOTIFICATION_LIMIT_INFORMATION_2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_notification_limit_information_2">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var IoReadBytesLimit: ULong</code></li><li><code>var IoWriteBytesLimit: ULong</code></li><li><code>var PerJobUserTimeLimit: Long</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>val Anonymous3: _Anonymous3_e__Union</code></li><li><code>var LimitFlags: UInt</code></li><li><code>var IoRateControlTolerance: Int</code></li><li><code>var JobLowMemoryLimit: ULong</code></li><li><code>var IoRateControlToleranceInterval: Int</code></li><li><code>var NetRateControlTolerance: Int</code></li><li><code>var NetRateControlToleranceInterval: Int</code></li></ul></div>
+<div class="d" id="JOBOBJECT_RATE_CONTROL_TOLERANCE"><code>typealias JOBOBJECT_RATE_CONTROL_TOLERANCE = Int</code></div>
+<div class="d" id="JOBOBJECT_RATE_CONTROL_TOLERANCE_INTERVAL"><code>typealias JOBOBJECT_RATE_CONTROL_TOLERANCE_INTERVAL = Int</code></div>
+<div class="d" id="JOBOBJECT_SECURITY_LIMIT_INFORMATION"><code>class JOBOBJECT_SECURITY_LIMIT_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-jobobject_security_limit_information">Microsoft</a><ul><li><code>var SecurityLimitFlags: UInt</code></li><li><code>var JobToken: COpaquePointer?</code></li><li><code>var SidsToDisable: COpaquePointer?</code></li><li><code>var PrivilegesToDelete: COpaquePointer?</code></li><li><code>var RestrictedSids: COpaquePointer?</code></li></ul></div>
+<div class="d" id="JOB_OBJECT_CPU_RATE_CONTROL"><code>typealias JOB_OBJECT_CPU_RATE_CONTROL = UInt</code></div>
+<div class="d" id="JOB_OBJECT_IO_RATE_CONTROL_FLAGS"><code>typealias JOB_OBJECT_IO_RATE_CONTROL_FLAGS = Int</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT"><code>typealias JOB_OBJECT_LIMIT = UInt</code></div>
+<div class="d" id="JOB_OBJECT_NET_RATE_CONTROL_FLAGS"><code>typealias JOB_OBJECT_NET_RATE_CONTROL_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-job_object_net_rate_control_flags">Microsoft</a></div>
+<div class="d" id="JOB_OBJECT_SECURITY"><code>typealias JOB_OBJECT_SECURITY = UInt</code></div>
+<div class="d" id="JOB_OBJECT_TERMINATE_AT_END_ACTION"><code>typealias JOB_OBJECT_TERMINATE_AT_END_ACTION = UInt</code></div>
+<div class="d" id="JOB_OBJECT_UILIMIT"><code>typealias JOB_OBJECT_UILIMIT = UInt</code></div>
+<div class="d" id="JOB_SET_ARRAY"><code>class JOB_SET_ARRAY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var JobHandle: COpaquePointer?</code></li><li><code>var MemberLevel: UInt</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="IsProcessInJob"><code>fun IsProcessInJob(ProcessHandle: CPointer&lt;*&gt;?, JobHandle: CPointer&lt;*&gt;?, Result: CPointer&lt;*&gt;?): Int<br>fun IsProcessInJob(ProcessHandle: CValuesRef&lt;*&gt;?, JobHandle: CValuesRef&lt;*&gt;?, Result: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi/nf-jobapi-isprocessinjob">Microsoft</a></div>
+<div class="d" id="CreateJobObjectW"><code>fun CreateJobObjectW(lpJobAttributes: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateJobObjectW(lpJobAttributes: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-createjobobjectw">Microsoft</a></div>
+<div class="d" id="FreeMemoryJobObject"><code>fun FreeMemoryJobObject(Buffer: CPointer&lt;*&gt;?): Unit<br>fun FreeMemoryJobObject(Buffer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-freememoryjobobject">Microsoft</a></div>
+<div class="d" id="OpenJobObjectW"><code>fun OpenJobObjectW(dwDesiredAccess: UInt, bInheritHandle: Int, lpName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun OpenJobObjectW(dwDesiredAccess: UInt, bInheritHandle: Int, lpName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-openjobobjectw">Microsoft</a></div>
+<div class="d" id="AssignProcessToJobObject"><code>fun AssignProcessToJobObject(hJob: CPointer&lt;*&gt;?, hProcess: CPointer&lt;*&gt;?): Int<br>fun AssignProcessToJobObject(hJob: CValuesRef&lt;*&gt;?, hProcess: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject">Microsoft</a></div>
+<div class="d" id="TerminateJobObject"><code>fun TerminateJobObject(hJob: CPointer&lt;*&gt;?, uExitCode: UInt): Int<br>fun TerminateJobObject(hJob: CValuesRef&lt;*&gt;?, uExitCode: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject">Microsoft</a></div>
+<div class="d" id="SetInformationJobObject"><code>fun SetInformationJobObject(hJob: CPointer&lt;*&gt;?, JobObjectInformationClass: Int, lpJobObjectInformation: CPointer&lt;*&gt;?, cbJobObjectInformationLength: UInt): Int<br>fun SetInformationJobObject(hJob: CValuesRef&lt;*&gt;?, JobObjectInformationClass: Int, lpJobObjectInformation: CValuesRef&lt;*&gt;?, cbJobObjectInformationLength: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-setinformationjobobject">Microsoft</a></div>
+<div class="d" id="SetIoRateControlInformationJobObject"><code>fun SetIoRateControlInformationJobObject(hJob: CPointer&lt;*&gt;?, IoRateControlInfo: CPointer&lt;*&gt;?): UInt<br>fun SetIoRateControlInformationJobObject(hJob: CValuesRef&lt;*&gt;?, IoRateControlInfo: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-setioratecontrolinformationjobobject">Microsoft</a></div>
+<div class="d" id="QueryInformationJobObject"><code>fun QueryInformationJobObject(hJob: CPointer&lt;*&gt;?, JobObjectInformationClass: Int, lpJobObjectInformation: CPointer&lt;*&gt;?, cbJobObjectInformationLength: UInt, lpReturnLength: CPointer&lt;*&gt;?): Int<br>fun QueryInformationJobObject(hJob: CValuesRef&lt;*&gt;?, JobObjectInformationClass: Int, lpJobObjectInformation: CValuesRef&lt;*&gt;?, cbJobObjectInformationLength: UInt, lpReturnLength: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-queryinformationjobobject">Microsoft</a></div>
+<div class="d" id="QueryIoRateControlInformationJobObject"><code>fun QueryIoRateControlInformationJobObject(hJob: CPointer&lt;*&gt;?, VolumeName: CPointer&lt;*&gt;?, InfoBlocks: CPointer&lt;*&gt;?, InfoBlockCount: CPointer&lt;*&gt;?): UInt<br>fun QueryIoRateControlInformationJobObject(hJob: CValuesRef&lt;*&gt;?, VolumeName: CValuesRef&lt;*&gt;?, InfoBlocks: CValuesRef&lt;*&gt;?, InfoBlockCount: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-queryioratecontrolinformationjobobject">Microsoft</a></div>
+<div class="d" id="UserHandleGrantAccess"><code>fun UserHandleGrantAccess(hUserHandle: CPointer&lt;*&gt;?, hJob: CPointer&lt;*&gt;?, bGrant: Int): Int<br>fun UserHandleGrantAccess(hUserHandle: CValuesRef&lt;*&gt;?, hJob: CValuesRef&lt;*&gt;?, bGrant: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-userhandlegrantaccess">Microsoft</a></div>
+<div class="d" id="CreateJobObjectA"><code>fun CreateJobObjectA(lpJobAttributes: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateJobObjectA(lpJobAttributes: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createjobobjecta">Microsoft</a></div>
+<div class="d" id="OpenJobObjectA"><code>fun OpenJobObjectA(dwDesiredAccess: UInt, bInheritHandle: Int, lpName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun OpenJobObjectA(dwDesiredAccess: UInt, bInheritHandle: Int, lpName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-openjobobjecta">Microsoft</a></div>
+<div class="d" id="CreateJobSet"><code>fun CreateJobSet(NumJob: UInt, UserJobSet: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun CreateJobSet(NumJob: UInt, UserJobSet: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="JobObjectBasicAccountingInformation"><code>const val JobObjectBasicAccountingInformation: Int = 1</code></div>
+<div class="d" id="JobObjectBasicLimitInformation"><code>const val JobObjectBasicLimitInformation: Int = 2</code></div>
+<div class="d" id="JobObjectBasicProcessIdList"><code>const val JobObjectBasicProcessIdList: Int = 3</code></div>
+<div class="d" id="JobObjectBasicUIRestrictions"><code>const val JobObjectBasicUIRestrictions: Int = 4</code></div>
+<div class="d" id="JobObjectSecurityLimitInformation"><code>const val JobObjectSecurityLimitInformation: Int = 5</code></div>
+<div class="d" id="JobObjectEndOfJobTimeInformation"><code>const val JobObjectEndOfJobTimeInformation: Int = 6</code></div>
+<div class="d" id="JobObjectAssociateCompletionPortInformation"><code>const val JobObjectAssociateCompletionPortInformation: Int = 7</code></div>
+<div class="d" id="JobObjectBasicAndIoAccountingInformation"><code>const val JobObjectBasicAndIoAccountingInformation: Int = 8</code></div>
+<div class="d" id="JobObjectExtendedLimitInformation"><code>const val JobObjectExtendedLimitInformation: Int = 9</code></div>
+<div class="d" id="JobObjectJobSetInformation"><code>const val JobObjectJobSetInformation: Int = 10</code></div>
+<div class="d" id="JobObjectGroupInformation"><code>const val JobObjectGroupInformation: Int = 11</code></div>
+<div class="d" id="JobObjectNotificationLimitInformation"><code>const val JobObjectNotificationLimitInformation: Int = 12</code></div>
+<div class="d" id="JobObjectLimitViolationInformation"><code>const val JobObjectLimitViolationInformation: Int = 13</code></div>
+<div class="d" id="JobObjectGroupInformationEx"><code>const val JobObjectGroupInformationEx: Int = 14</code></div>
+<div class="d" id="JobObjectCpuRateControlInformation"><code>const val JobObjectCpuRateControlInformation: Int = 15</code></div>
+<div class="d" id="JobObjectCompletionFilter"><code>const val JobObjectCompletionFilter: Int = 16</code></div>
+<div class="d" id="JobObjectCompletionCounter"><code>const val JobObjectCompletionCounter: Int = 17</code></div>
+<div class="d" id="JobObjectReserved1Information"><code>const val JobObjectReserved1Information: Int = 18</code></div>
+<div class="d" id="JobObjectReserved2Information"><code>const val JobObjectReserved2Information: Int = 19</code></div>
+<div class="d" id="JobObjectReserved3Information"><code>const val JobObjectReserved3Information: Int = 20</code></div>
+<div class="d" id="JobObjectReserved4Information"><code>const val JobObjectReserved4Information: Int = 21</code></div>
+<div class="d" id="JobObjectReserved5Information"><code>const val JobObjectReserved5Information: Int = 22</code></div>
+<div class="d" id="JobObjectReserved6Information"><code>const val JobObjectReserved6Information: Int = 23</code></div>
+<div class="d" id="JobObjectReserved7Information"><code>const val JobObjectReserved7Information: Int = 24</code></div>
+<div class="d" id="JobObjectReserved8Information"><code>const val JobObjectReserved8Information: Int = 25</code></div>
+<div class="d" id="JobObjectReserved9Information"><code>const val JobObjectReserved9Information: Int = 26</code></div>
+<div class="d" id="JobObjectReserved10Information"><code>const val JobObjectReserved10Information: Int = 27</code></div>
+<div class="d" id="JobObjectReserved11Information"><code>const val JobObjectReserved11Information: Int = 28</code></div>
+<div class="d" id="JobObjectReserved12Information"><code>const val JobObjectReserved12Information: Int = 29</code></div>
+<div class="d" id="JobObjectReserved13Information"><code>const val JobObjectReserved13Information: Int = 30</code></div>
+<div class="d" id="JobObjectReserved14Information"><code>const val JobObjectReserved14Information: Int = 31</code></div>
+<div class="d" id="JobObjectNetRateControlInformation"><code>const val JobObjectNetRateControlInformation: Int = 32</code></div>
+<div class="d" id="JobObjectNotificationLimitInformation2"><code>const val JobObjectNotificationLimitInformation2: Int = 33</code></div>
+<div class="d" id="JobObjectLimitViolationInformation2"><code>const val JobObjectLimitViolationInformation2: Int = 34</code></div>
+<div class="d" id="JobObjectCreateSilo"><code>const val JobObjectCreateSilo: Int = 35</code></div>
+<div class="d" id="JobObjectSiloBasicInformation"><code>const val JobObjectSiloBasicInformation: Int = 36</code></div>
+<div class="d" id="JobObjectReserved15Information"><code>const val JobObjectReserved15Information: Int = 37</code></div>
+<div class="d" id="JobObjectReserved16Information"><code>const val JobObjectReserved16Information: Int = 38</code></div>
+<div class="d" id="JobObjectReserved17Information"><code>const val JobObjectReserved17Information: Int = 39</code></div>
+<div class="d" id="JobObjectReserved18Information"><code>const val JobObjectReserved18Information: Int = 40</code></div>
+<div class="d" id="JobObjectReserved19Information"><code>const val JobObjectReserved19Information: Int = 41</code></div>
+<div class="d" id="JobObjectReserved20Information"><code>const val JobObjectReserved20Information: Int = 42</code></div>
+<div class="d" id="JobObjectReserved21Information"><code>const val JobObjectReserved21Information: Int = 43</code></div>
+<div class="d" id="JobObjectReserved22Information"><code>const val JobObjectReserved22Information: Int = 44</code></div>
+<div class="d" id="JobObjectReserved23Information"><code>const val JobObjectReserved23Information: Int = 45</code></div>
+<div class="d" id="JobObjectReserved24Information"><code>const val JobObjectReserved24Information: Int = 46</code></div>
+<div class="d" id="JobObjectReserved25Information"><code>const val JobObjectReserved25Information: Int = 47</code></div>
+<div class="d" id="JobObjectReserved26Information"><code>const val JobObjectReserved26Information: Int = 48</code></div>
+<div class="d" id="JobObjectReserved27Information"><code>const val JobObjectReserved27Information: Int = 49</code></div>
+<div class="d" id="JobObjectReserved28Information"><code>const val JobObjectReserved28Information: Int = 50</code></div>
+<div class="d" id="JobObjectNetworkAccountingInformation"><code>const val JobObjectNetworkAccountingInformation: Int = 51</code></div>
+<div class="d" id="JobObjectCpuPartition"><code>const val JobObjectCpuPartition: Int = 52</code></div>
+<div class="d" id="MaxJobObjectInfoClass"><code>const val MaxJobObjectInfoClass: Int = 53</code></div>
+<div class="d" id="JOBOBJECT_IO_ATTRIBUTION_CONTROL_ENABLE"><code>const val JOBOBJECT_IO_ATTRIBUTION_CONTROL_ENABLE: Int = 1</code></div>
+<div class="d" id="JOBOBJECT_IO_ATTRIBUTION_CONTROL_DISABLE"><code>const val JOBOBJECT_IO_ATTRIBUTION_CONTROL_DISABLE: Int = 2</code></div>
+<div class="d" id="JOBOBJECT_IO_ATTRIBUTION_CONTROL_VALID_FLAGS"><code>const val JOBOBJECT_IO_ATTRIBUTION_CONTROL_VALID_FLAGS: Int = 3</code></div>
+<div class="d" id="ToleranceLow"><code>const val ToleranceLow: Int = 1</code></div>
+<div class="d" id="ToleranceMedium"><code>const val ToleranceMedium: Int = 2</code></div>
+<div class="d" id="ToleranceHigh"><code>const val ToleranceHigh: Int = 3</code></div>
+<div class="d" id="ToleranceIntervalShort"><code>const val ToleranceIntervalShort: Int = 1</code></div>
+<div class="d" id="ToleranceIntervalMedium"><code>const val ToleranceIntervalMedium: Int = 2</code></div>
+<div class="d" id="ToleranceIntervalLong"><code>const val ToleranceIntervalLong: Int = 3</code></div>
+<div class="d" id="JOB_OBJECT_CPU_RATE_CONTROL_ENABLE"><code>const val JOB_OBJECT_CPU_RATE_CONTROL_ENABLE: UInt = 0x1u</code></div>
+<div class="d" id="JOB_OBJECT_CPU_RATE_CONTROL_WEIGHT_BASED"><code>const val JOB_OBJECT_CPU_RATE_CONTROL_WEIGHT_BASED: UInt = 0x2u</code></div>
+<div class="d" id="JOB_OBJECT_CPU_RATE_CONTROL_HARD_CAP"><code>const val JOB_OBJECT_CPU_RATE_CONTROL_HARD_CAP: UInt = 0x4u</code></div>
+<div class="d" id="JOB_OBJECT_CPU_RATE_CONTROL_NOTIFY"><code>const val JOB_OBJECT_CPU_RATE_CONTROL_NOTIFY: UInt = 0x8u</code></div>
+<div class="d" id="JOB_OBJECT_CPU_RATE_CONTROL_MIN_MAX_RATE"><code>const val JOB_OBJECT_CPU_RATE_CONTROL_MIN_MAX_RATE: UInt = 0x10u</code></div>
+<div class="d" id="JOB_OBJECT_CPU_RATE_CONTROL_VALID_FLAGS"><code>const val JOB_OBJECT_CPU_RATE_CONTROL_VALID_FLAGS: UInt = 0x3fu</code></div>
+<div class="d" id="JOB_OBJECT_IO_RATE_CONTROL_ENABLE"><code>const val JOB_OBJECT_IO_RATE_CONTROL_ENABLE: Int = 1</code></div>
+<div class="d" id="JOB_OBJECT_IO_RATE_CONTROL_STANDALONE_VOLUME"><code>const val JOB_OBJECT_IO_RATE_CONTROL_STANDALONE_VOLUME: Int = 2</code></div>
+<div class="d" id="JOB_OBJECT_IO_RATE_CONTROL_FORCE_UNIT_ACCESS_ALL"><code>const val JOB_OBJECT_IO_RATE_CONTROL_FORCE_UNIT_ACCESS_ALL: Int = 4</code></div>
+<div class="d" id="JOB_OBJECT_IO_RATE_CONTROL_FORCE_UNIT_ACCESS_ON_SOFT_CAP"><code>const val JOB_OBJECT_IO_RATE_CONTROL_FORCE_UNIT_ACCESS_ON_SOFT_CAP: Int = 8</code></div>
+<div class="d" id="JOB_OBJECT_IO_RATE_CONTROL_VALID_FLAGS"><code>const val JOB_OBJECT_IO_RATE_CONTROL_VALID_FLAGS: Int = 15</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_WORKINGSET"><code>const val JOB_OBJECT_LIMIT_WORKINGSET: UInt = 0x1u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_PROCESS_TIME"><code>const val JOB_OBJECT_LIMIT_PROCESS_TIME: UInt = 0x2u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_JOB_TIME"><code>const val JOB_OBJECT_LIMIT_JOB_TIME: UInt = 0x4u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_ACTIVE_PROCESS"><code>const val JOB_OBJECT_LIMIT_ACTIVE_PROCESS: UInt = 0x8u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_AFFINITY"><code>const val JOB_OBJECT_LIMIT_AFFINITY: UInt = 0x10u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_PRIORITY_CLASS"><code>const val JOB_OBJECT_LIMIT_PRIORITY_CLASS: UInt = 0x20u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_PRESERVE_JOB_TIME"><code>const val JOB_OBJECT_LIMIT_PRESERVE_JOB_TIME: UInt = 0x40u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_SCHEDULING_CLASS"><code>const val JOB_OBJECT_LIMIT_SCHEDULING_CLASS: UInt = 0x80u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_PROCESS_MEMORY"><code>const val JOB_OBJECT_LIMIT_PROCESS_MEMORY: UInt = 0x100u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_JOB_MEMORY"><code>const val JOB_OBJECT_LIMIT_JOB_MEMORY: UInt = 0x200u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_JOB_MEMORY_HIGH"><code>const val JOB_OBJECT_LIMIT_JOB_MEMORY_HIGH: UInt = 0x200u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_DIE_ON_UNHANDLED_EXCEPTION"><code>const val JOB_OBJECT_LIMIT_DIE_ON_UNHANDLED_EXCEPTION: UInt = 0x400u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_BREAKAWAY_OK"><code>const val JOB_OBJECT_LIMIT_BREAKAWAY_OK: UInt = 0x800u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK"><code>const val JOB_OBJECT_LIMIT_SILENT_BREAKAWAY_OK: UInt = 0x1000u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE"><code>const val JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE: UInt = 0x2000u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_SUBSET_AFFINITY"><code>const val JOB_OBJECT_LIMIT_SUBSET_AFFINITY: UInt = 0x4000u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_JOB_MEMORY_LOW"><code>const val JOB_OBJECT_LIMIT_JOB_MEMORY_LOW: UInt = 0x8000u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_JOB_READ_BYTES"><code>const val JOB_OBJECT_LIMIT_JOB_READ_BYTES: UInt = 0x10000u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_JOB_WRITE_BYTES"><code>const val JOB_OBJECT_LIMIT_JOB_WRITE_BYTES: UInt = 0x20000u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_RATE_CONTROL"><code>const val JOB_OBJECT_LIMIT_RATE_CONTROL: UInt = 0x40000u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_CPU_RATE_CONTROL"><code>const val JOB_OBJECT_LIMIT_CPU_RATE_CONTROL: UInt = 0x40000u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_IO_RATE_CONTROL"><code>const val JOB_OBJECT_LIMIT_IO_RATE_CONTROL: UInt = 0x80000u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_NET_RATE_CONTROL"><code>const val JOB_OBJECT_LIMIT_NET_RATE_CONTROL: UInt = 0x100000u</code></div>
+<div class="d" id="JOB_OBJECT_LIMIT_VALID_FLAGS"><code>const val JOB_OBJECT_LIMIT_VALID_FLAGS: UInt = 0x7ffffu</code></div>
+<div class="d" id="JOB_OBJECT_BASIC_LIMIT_VALID_FLAGS"><code>const val JOB_OBJECT_BASIC_LIMIT_VALID_FLAGS: UInt = 0xffu</code></div>
+<div class="d" id="JOB_OBJECT_EXTENDED_LIMIT_VALID_FLAGS"><code>const val JOB_OBJECT_EXTENDED_LIMIT_VALID_FLAGS: UInt = 0x7fffu</code></div>
+<div class="d" id="JOB_OBJECT_NOTIFICATION_LIMIT_VALID_FLAGS"><code>const val JOB_OBJECT_NOTIFICATION_LIMIT_VALID_FLAGS: UInt = 0x1f8204u</code></div>
+<div class="d" id="JOB_OBJECT_NET_RATE_CONTROL_ENABLE"><code>const val JOB_OBJECT_NET_RATE_CONTROL_ENABLE: Int = 1</code></div>
+<div class="d" id="JOB_OBJECT_NET_RATE_CONTROL_MAX_BANDWIDTH"><code>const val JOB_OBJECT_NET_RATE_CONTROL_MAX_BANDWIDTH: Int = 2</code></div>
+<div class="d" id="JOB_OBJECT_NET_RATE_CONTROL_DSCP_TAG"><code>const val JOB_OBJECT_NET_RATE_CONTROL_DSCP_TAG: Int = 4</code></div>
+<div class="d" id="JOB_OBJECT_NET_RATE_CONTROL_VALID_FLAGS"><code>const val JOB_OBJECT_NET_RATE_CONTROL_VALID_FLAGS: Int = 7</code></div>
+<div class="d" id="JOB_OBJECT_SECURITY_NO_ADMIN"><code>const val JOB_OBJECT_SECURITY_NO_ADMIN: UInt = 0x1u</code></div>
+<div class="d" id="JOB_OBJECT_SECURITY_RESTRICTED_TOKEN"><code>const val JOB_OBJECT_SECURITY_RESTRICTED_TOKEN: UInt = 0x2u</code></div>
+<div class="d" id="JOB_OBJECT_SECURITY_ONLY_TOKEN"><code>const val JOB_OBJECT_SECURITY_ONLY_TOKEN: UInt = 0x4u</code></div>
+<div class="d" id="JOB_OBJECT_SECURITY_FILTER_TOKENS"><code>const val JOB_OBJECT_SECURITY_FILTER_TOKENS: UInt = 0x8u</code></div>
+<div class="d" id="JOB_OBJECT_SECURITY_VALID_FLAGS"><code>const val JOB_OBJECT_SECURITY_VALID_FLAGS: UInt = 0xfu</code></div>
+<div class="d" id="JOB_OBJECT_TERMINATE_AT_END_OF_JOB"><code>const val JOB_OBJECT_TERMINATE_AT_END_OF_JOB: UInt = 0x0u</code></div>
+<div class="d" id="JOB_OBJECT_POST_AT_END_OF_JOB"><code>const val JOB_OBJECT_POST_AT_END_OF_JOB: UInt = 0x1u</code></div>
+<div class="d" id="JOB_OBJECT_UILIMIT_NONE"><code>const val JOB_OBJECT_UILIMIT_NONE: UInt = 0x0u</code></div>
+<div class="d" id="JOB_OBJECT_UILIMIT_HANDLES"><code>const val JOB_OBJECT_UILIMIT_HANDLES: UInt = 0x1u</code></div>
+<div class="d" id="JOB_OBJECT_UILIMIT_READCLIPBOARD"><code>const val JOB_OBJECT_UILIMIT_READCLIPBOARD: UInt = 0x2u</code></div>
+<div class="d" id="JOB_OBJECT_UILIMIT_WRITECLIPBOARD"><code>const val JOB_OBJECT_UILIMIT_WRITECLIPBOARD: UInt = 0x4u</code></div>
+<div class="d" id="JOB_OBJECT_UILIMIT_SYSTEMPARAMETERS"><code>const val JOB_OBJECT_UILIMIT_SYSTEMPARAMETERS: UInt = 0x8u</code></div>
+<div class="d" id="JOB_OBJECT_UILIMIT_DISPLAYSETTINGS"><code>const val JOB_OBJECT_UILIMIT_DISPLAYSETTINGS: UInt = 0x10u</code></div>
+<div class="d" id="JOB_OBJECT_UILIMIT_GLOBALATOMS"><code>const val JOB_OBJECT_UILIMIT_GLOBALATOMS: UInt = 0x20u</code></div>
+<div class="d" id="JOB_OBJECT_UILIMIT_DESKTOP"><code>const val JOB_OBJECT_UILIMIT_DESKTOP: UInt = 0x40u</code></div>
+<div class="d" id="JOB_OBJECT_UILIMIT_EXITWINDOWS"><code>const val JOB_OBJECT_UILIMIT_EXITWINDOWS: UInt = 0x80u</code></div>
+</main>
+</body>
+</html>

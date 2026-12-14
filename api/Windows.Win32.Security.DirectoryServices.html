@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Security.DirectoryServices</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Security.DirectoryServices</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-security-directoryservices:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.security.directoryservices.*</code></pre>
+<h2>Functions</h2>
+<div class="d" id="DSCreateISecurityInfoObject"><code>fun DSCreateISecurityInfoObject(pwszObjectPath: CPointer&lt;*&gt;?, pwszObjectClass: CPointer&lt;*&gt;?, dwFlags: UInt, ppSI: CPointer&lt;*&gt;?, pfnReadSD: CPointer&lt;*&gt;?, pfnWriteSD: CPointer&lt;*&gt;?, lpContext: Long): Int<br>fun DSCreateISecurityInfoObject(pwszObjectPath: CValuesRef&lt;*&gt;?, pwszObjectClass: CValuesRef&lt;*&gt;?, dwFlags: UInt, ppSI: CValuesRef&lt;*&gt;?, pfnReadSD: CValuesRef&lt;*&gt;?, pfnWriteSD: CValuesRef&lt;*&gt;?, lpContext: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dssec/nf-dssec-dscreateisecurityinfoobject">Microsoft</a></div>
+<div class="d" id="DSCreateISecurityInfoObjectEx"><code>fun DSCreateISecurityInfoObjectEx(pwszObjectPath: CPointer&lt;*&gt;?, pwszObjectClass: CPointer&lt;*&gt;?, pwszServer: CPointer&lt;*&gt;?, pwszUserName: CPointer&lt;*&gt;?, pwszPassword: CPointer&lt;*&gt;?, dwFlags: UInt, ppSI: CPointer&lt;*&gt;?, pfnReadSD: CPointer&lt;*&gt;?, pfnWriteSD: CPointer&lt;*&gt;?, lpContext: Long): Int<br>fun DSCreateISecurityInfoObjectEx(pwszObjectPath: CValuesRef&lt;*&gt;?, pwszObjectClass: CValuesRef&lt;*&gt;?, pwszServer: CValuesRef&lt;*&gt;?, pwszUserName: CValuesRef&lt;*&gt;?, pwszPassword: CValuesRef&lt;*&gt;?, dwFlags: UInt, ppSI: CValuesRef&lt;*&gt;?, pfnReadSD: CValuesRef&lt;*&gt;?, pfnWriteSD: CValuesRef&lt;*&gt;?, lpContext: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dssec/nf-dssec-dscreateisecurityinfoobjectex">Microsoft</a></div>
+<div class="d" id="DSCreateSecurityPage"><code>fun DSCreateSecurityPage(pwszObjectPath: CPointer&lt;*&gt;?, pwszObjectClass: CPointer&lt;*&gt;?, dwFlags: UInt, phPage: CPointer&lt;*&gt;?, pfnReadSD: CPointer&lt;*&gt;?, pfnWriteSD: CPointer&lt;*&gt;?, lpContext: Long): Int<br>fun DSCreateSecurityPage(pwszObjectPath: CValuesRef&lt;*&gt;?, pwszObjectClass: CValuesRef&lt;*&gt;?, dwFlags: UInt, phPage: CValuesRef&lt;*&gt;?, pfnReadSD: CValuesRef&lt;*&gt;?, pfnWriteSD: CValuesRef&lt;*&gt;?, lpContext: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dssec/nf-dssec-dscreatesecuritypage">Microsoft</a></div>
+<div class="d" id="DSEditSecurity"><code>fun DSEditSecurity(hwndOwner: CPointer&lt;*&gt;?, pwszObjectPath: CPointer&lt;*&gt;?, pwszObjectClass: CPointer&lt;*&gt;?, dwFlags: UInt, pwszCaption: CPointer&lt;*&gt;?, pfnReadSD: CPointer&lt;*&gt;?, pfnWriteSD: CPointer&lt;*&gt;?, lpContext: Long): Int<br>fun DSEditSecurity(hwndOwner: CValuesRef&lt;*&gt;?, pwszObjectPath: CValuesRef&lt;*&gt;?, pwszObjectClass: CValuesRef&lt;*&gt;?, dwFlags: UInt, pwszCaption: CValuesRef&lt;*&gt;?, pfnReadSD: CValuesRef&lt;*&gt;?, pfnWriteSD: CValuesRef&lt;*&gt;?, lpContext: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dssec/nf-dssec-dseditsecurity">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="DSSI_READ_ONLY"><code>const val DSSI_READ_ONLY: UInt = 0x1u</code></div>
+<div class="d" id="DSSI_NO_ACCESS_CHECK"><code>const val DSSI_NO_ACCESS_CHECK: UInt = 0x2u</code></div>
+<div class="d" id="DSSI_NO_EDIT_SACL"><code>const val DSSI_NO_EDIT_SACL: UInt = 0x4u</code></div>
+<div class="d" id="DSSI_NO_EDIT_OWNER"><code>const val DSSI_NO_EDIT_OWNER: UInt = 0x8u</code></div>
+<div class="d" id="DSSI_IS_ROOT"><code>const val DSSI_IS_ROOT: UInt = 0x10u</code></div>
+<div class="d" id="DSSI_NO_FILTER"><code>const val DSSI_NO_FILTER: UInt = 0x20u</code></div>
+<div class="d" id="DSSI_NO_READONLY_MESSAGE"><code>const val DSSI_NO_READONLY_MESSAGE: UInt = 0x40u</code></div>
+</main>
+</body>
+</html>

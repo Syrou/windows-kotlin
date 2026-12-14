@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.I2c.Provider</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.I2c.Provider</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-i2c-provider:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.i2c.provider.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.i2c.provider">Microsoft's documentation of Windows.Devices.I2c.Provider</a></p>
+<h2>Types</h2>
+<div class="d" id="II2cControllerProvider"><code>class II2cControllerProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.Provider.II2cControllerProvider">Microsoft</a><ul><li><code>fun getDeviceProvider(settings: windows.devices.i2c.provider.ProviderI2cConnectionSettings?): windows.devices.i2c.provider.II2cDeviceProvider?</code></li><li><code>II2cControllerProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="II2cDeviceProvider"><code>class II2cDeviceProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.Provider.II2cDeviceProvider">Microsoft</a><ul><li><code>val deviceId: String</code></li><li><code>II2cDeviceProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_II2cControllerProvider"><code>class IVectorView_II2cControllerProvider(ptr: COpaquePointer) : ComVector&lt;windows.devices.i2c.provider.II2cControllerProvider?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.i2c.provider.II2cControllerProvider?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_II2cControllerProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="II2cProvider"><code>class II2cProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.Provider.II2cProvider">Microsoft</a><ul><li><code>II2cProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ProviderI2cBusSpeed"><code>object ProviderI2cBusSpeed</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.Provider.ProviderI2cBusSpeed">Microsoft</a><ul><li><code>const val StandardMode: Int = 0</code></li><li><code>const val FastMode: Int = 1</code></li></ul></div>
+<div class="d" id="ProviderI2cConnectionSettings"><code>class ProviderI2cConnectionSettings(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.Provider.ProviderI2cConnectionSettings">Microsoft</a><ul><li><code>var slaveAddress: Int</code></li><li><code>var busSpeed: Int</code></li><li><code>var sharingMode: Int</code></li><li><code>ProviderI2cConnectionSettings.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ProviderI2cSharingMode"><code>object ProviderI2cSharingMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.Provider.ProviderI2cSharingMode">Microsoft</a><ul><li><code>const val Exclusive: Int = 0</code></li><li><code>const val Shared: Int = 1</code></li></ul></div>
+<div class="d" id="ProviderI2cTransferResult"><code>data class ProviderI2cTransferResult(val status: Int, val bytesTransferred: UInt)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.Provider.ProviderI2cTransferResult">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>ProviderI2cTransferResult.read(memory: COpaquePointer): ProviderI2cTransferResult</code></li></ul></div>
+<div class="d" id="ProviderI2cTransferStatus"><code>object ProviderI2cTransferStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.Provider.ProviderI2cTransferStatus">Microsoft</a><ul><li><code>const val FullTransfer: Int = 0</code></li><li><code>const val PartialTransfer: Int = 1</code></li><li><code>const val SlaveAddressNotAcknowledged: Int = 2</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_IVectorView_II2cControllerProvider"><code>val IID_IAsyncOperation_IVectorView_II2cControllerProvider: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Networking</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Networking</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.networking.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.networking">Microsoft's documentation of Windows.Networking</a></p>
+<h2>Types</h2>
+<div class="d" id="DomainNameType"><code>object DomainNameType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.DomainNameType">Microsoft</a><ul><li><code>const val Suffix: Int = 0</code></li><li><code>const val FullyQualified: Int = 1</code></li></ul></div>
+<div class="d" id="EndpointPair"><code>class EndpointPair(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.EndpointPair">Microsoft</a><ul><li><code>constructor(localHostName: windows.networking.HostName?, localServiceName: String, remoteHostName: windows.networking.HostName?, remoteServiceName: String)</code></li><li><code>var localHostName: windows.networking.HostName?</code></li><li><code>var localServiceName: String</code></li><li><code>var remoteHostName: windows.networking.HostName?</code></li><li><code>var remoteServiceName: String</code></li><li><code>EndpointPair.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="HostName"><code>class HostName(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.HostName">Microsoft</a><ul><li><code>constructor(hostName: String)</code></li><li><code>val iPInformation: windows.networking.connectivity.IPInformation?</code></li><li><code>val rawName: String</code></li><li><code>val displayName: String</code></li><li><code>val canonicalName: String</code></li><li><code>val type: Int</code></li><li><code>fun isEqual(hostName: windows.networking.HostName?): Boolean</code></li><li><code>override fun toString(): String</code></li><li><code>HostName.IID: CValue&lt;GUID&gt;</code></li><li><code>HostName.compare(value1: String, value2: String): Int</code></li></ul></div>
+<div class="d" id="HostNameSortOptions"><code>object HostNameSortOptions</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.HostNameSortOptions">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val OptimizeForLongConnections: Int = 2</code></li></ul></div>
+<div class="d" id="HostNameType"><code>object HostNameType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.HostNameType">Microsoft</a><ul><li><code>const val DomainName: Int = 0</code></li><li><code>const val Ipv4: Int = 1</code></li><li><code>const val Ipv6: Int = 2</code></li><li><code>const val Bluetooth: Int = 3</code></li></ul></div>
+</main>
+</body>
+</html>

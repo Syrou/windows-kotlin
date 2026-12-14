@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Storage.IndexServer</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Storage.IndexServer</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-storage-indexserver:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.storage.indexserver.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CHUNKSTATE"><code>typealias CHUNKSTATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/filter/ne-filter-chunkstate">Microsoft</a></div>
+<div class="d" id="CHUNK_BREAKTYPE"><code>typealias CHUNK_BREAKTYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/filter/ne-filter-chunk_breaktype">Microsoft</a></div>
+<div class="d" id="CI_STATE"><code>class CI_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/ntquery/ns-ntquery-ci_state">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var cWordList: UInt</code></li><li><code>var cPersistentIndex: UInt</code></li><li><code>var cQueries: UInt</code></li><li><code>var cDocuments: UInt</code></li><li><code>var cFreshTest: UInt</code></li><li><code>var dwMergeProgress: UInt</code></li><li><code>var eState: UInt</code></li><li><code>var cFilteredDocuments: UInt</code></li><li><code>var cTotalDocuments: UInt</code></li><li><code>var cPendingScans: UInt</code></li><li><code>var dwIndexSize: UInt</code></li><li><code>var cUniqueKeys: UInt</code></li><li><code>var cSecQDocuments: UInt</code></li><li><code>var dwPropCacheSize: UInt</code></li></ul></div>
+<div class="d" id="DBID"><code>class DBID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/oledbguid/ns-oledbguid-dbid">Microsoft</a><ul><li><code>class _uGuid_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _uName_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val uGuid: _uGuid_e__Union</code></li><li><code>var eKind: UInt</code></li><li><code>val uName: _uName_e__Union</code></li></ul></div>
+<div class="d" id="DBKINDENUM"><code>typealias DBKINDENUM = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/oledbguid/ne-oledbguid-dbkindenum">Microsoft</a></div>
+<div class="d" id="FILTERREGION"><code>class FILTERREGION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/filter/ns-filter-filterregion">Microsoft</a><ul><li><code>var idChunk: UInt</code></li><li><code>var cwcStart: UInt</code></li><li><code>var cwcExtent: UInt</code></li></ul></div>
+<div class="d" id="FULLPROPSPEC"><code>class FULLPROPSPEC(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/filter/ns-filter-fullpropspec">Microsoft</a><ul><li><code>val guidPropSet: GUID</code></li><li><code>val psProperty: windows.win32.system.com.structuredstorage.PROPSPEC</code></li></ul></div>
+<div class="d" id="IFILTER_FLAGS"><code>typealias IFILTER_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/filter/ne-filter-ifilter_flags">Microsoft</a></div>
+<div class="d" id="IFILTER_INIT"><code>typealias IFILTER_INIT = Int</code></div>
+<div class="d" id="IFilter"><code>open class IFilter(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/filter/nn-filter-ifilter">Microsoft</a><ul><li><code>fun Init(grfFlags: UInt, cAttributes: UInt, aAttributes: CPointer&lt;*&gt;?, pFlags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Init(grfFlags: UInt, cAttributes: UInt, aAttributes: CValuesRef&lt;*&gt;?, pFlags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetChunk(pStat: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetChunk(pStat: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetText(pcwcBuffer: CPointer&lt;*&gt;?, awcBuffer: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetText(pcwcBuffer: CValuesRef&lt;*&gt;?, awcBuffer: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetValue(ppPropValue: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetValue(ppPropValue: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun BindRegion(origPos: CValue&lt;FILTERREGION&gt;, riid: CPointer&lt;*&gt;?, ppunk: CPointer&lt;*&gt;?): Int</code></li><li><code>fun BindRegion(origPos: CValue&lt;FILTERREGION&gt;, riid: CValuesRef&lt;*&gt;?, ppunk: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFilter.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFilterImpl"><code>interface IFilterImpl</code><ul><li><code>fun Init(grfFlags: UInt, cAttributes: UInt, aAttributes: COpaquePointer?, pFlags: COpaquePointer?): Int</code></li><li><code>fun GetChunk(pStat: COpaquePointer?): Int</code></li><li><code>fun GetText(pcwcBuffer: COpaquePointer?, awcBuffer: COpaquePointer?): Int</code></li><li><code>fun GetValue(ppPropValue: COpaquePointer?): Int</code></li><li><code>IFilterImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFilterImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IMAGE_INFO"><code>class IMAGE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Width: UInt</code></li><li><code>var Height: UInt</code></li><li><code>var Format: Int</code></li></ul></div>
+<div class="d" id="IMAGE_PIXELFORMAT"><code>typealias IMAGE_PIXELFORMAT = Int</code></div>
+<div class="d" id="IPhraseSink"><code>open class IPhraseSink(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/indexsrv/nn-indexsrv-iphrasesink">Microsoft</a><ul><li><code>fun PutSmallPhrase(pwcNoun: CPointer&lt;*&gt;?, cwcNoun: UInt, pwcModifier: CPointer&lt;*&gt;?, cwcModifier: UInt, ulAttachmentType: UInt): Int</code></li><li><code>fun PutSmallPhrase(pwcNoun: CValuesRef&lt;*&gt;?, cwcNoun: UInt, pwcModifier: CValuesRef&lt;*&gt;?, cwcModifier: UInt, ulAttachmentType: UInt): Int</code></li><li><code>fun PutPhrase(pwcPhrase: CPointer&lt;*&gt;?, cwcPhrase: UInt): Int</code></li><li><code>fun PutPhrase(pwcPhrase: CValuesRef&lt;*&gt;?, cwcPhrase: UInt): Int</code></li><li><code>IPhraseSink.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IPhraseSinkImpl"><code>interface IPhraseSinkImpl</code><ul><li><code>fun PutSmallPhrase(pwcNoun: COpaquePointer?, cwcNoun: UInt, pwcModifier: COpaquePointer?, cwcModifier: UInt, ulAttachmentType: UInt): Int</code></li><li><code>fun PutPhrase(pwcPhrase: COpaquePointer?, cwcPhrase: UInt): Int</code></li><li><code>IPhraseSinkImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IPhraseSinkImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IPixelFilter"><code>open class IPixelFilter(ptr: COpaquePointer) : IFilter(ptr)</code><ul><li><code>fun GetImageInfo(imageInfo: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetImageInfo(imageInfo: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetPixelsForImage(scalingFactor: Float, sourceRect: CPointer&lt;*&gt;?, pixelBufferSize: UInt, pixelBuffer: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetPixelsForImage(scalingFactor: Float, sourceRect: CValuesRef&lt;*&gt;?, pixelBufferSize: UInt, pixelBuffer: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IPixelFilter.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IPixelFilterImpl"><code>interface IPixelFilterImpl : IFilterImpl</code><ul><li><code>fun GetImageInfo(imageInfo: COpaquePointer?): Int</code></li><li><code>fun GetPixelsForImage(scalingFactor: Float, sourceRect: COpaquePointer?, pixelBufferSize: UInt, pixelBuffer: COpaquePointer?): Int</code></li><li><code>IPixelFilterImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IPixelFilterImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="STAT_CHUNK"><code>class STAT_CHUNK(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/filter/ns-filter-stat_chunk">Microsoft</a><ul><li><code>var idChunk: UInt</code></li><li><code>var breakType: Int</code></li><li><code>var flags: Int</code></li><li><code>var locale: UInt</code></li><li><code>val attribute: FULLPROPSPEC</code></li><li><code>var idChunkSource: UInt</code></li><li><code>var cwcStartSource: UInt</code></li><li><code>var cwcLenSource: UInt</code></li></ul></div>
+<div class="d" id="WORDREP_BREAK_TYPE"><code>typealias WORDREP_BREAK_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/indexsrv/ne-indexsrv-wordrep_break_type">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="LoadIFilter"><code>fun LoadIFilter(pwcsPath: CPointer&lt;*&gt;?, pUnkOuter: CPointer&lt;*&gt;?, ppIUnk: CPointer&lt;*&gt;?): Int<br>fun LoadIFilter(pwcsPath: CValuesRef&lt;*&gt;?, pUnkOuter: CValuesRef&lt;*&gt;?, ppIUnk: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-loadifilter">Microsoft</a></div>
+<div class="d" id="LoadIFilterEx"><code>fun LoadIFilterEx(pwcsPath: CPointer&lt;*&gt;?, dwFlags: UInt, riid: CPointer&lt;*&gt;?, ppIUnk: CPointer&lt;*&gt;?): Int<br>fun LoadIFilterEx(pwcsPath: CValuesRef&lt;*&gt;?, dwFlags: UInt, riid: CValuesRef&lt;*&gt;?, ppIUnk: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="BindIFilterFromStorage"><code>fun BindIFilterFromStorage(pStg: CPointer&lt;*&gt;?, pUnkOuter: CPointer&lt;*&gt;?, ppIUnk: CPointer&lt;*&gt;?): Int<br>fun BindIFilterFromStorage(pStg: CValuesRef&lt;*&gt;?, pUnkOuter: CValuesRef&lt;*&gt;?, ppIUnk: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-bindifilterfromstorage">Microsoft</a></div>
+<div class="d" id="BindIFilterFromStream"><code>fun BindIFilterFromStream(pStm: CPointer&lt;*&gt;?, pUnkOuter: CPointer&lt;*&gt;?, ppIUnk: CPointer&lt;*&gt;?): Int<br>fun BindIFilterFromStream(pStm: CValuesRef&lt;*&gt;?, pUnkOuter: CValuesRef&lt;*&gt;?, ppIUnk: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ntquery/nf-ntquery-bindifilterfromstream">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="CI_VERSION_WDS30"><code>const val CI_VERSION_WDS30: UInt = 0x102u</code></div>
+<div class="d" id="CI_VERSION_WDS40"><code>const val CI_VERSION_WDS40: UInt = 0x109u</code></div>
+<div class="d" id="CI_VERSION_WIN70"><code>const val CI_VERSION_WIN70: UInt = 0x700u</code></div>
+<div class="d" id="CI_VERSION_CORRID"><code>const val CI_VERSION_CORRID: UInt = 0x800u</code></div>
+<div class="d" id="CI_VERSION_QUERY_METADATA"><code>const val CI_VERSION_QUERY_METADATA: UInt = 0x900u</code></div>
+<div class="d" id="CINULLCATALOG"><code>const val CINULLCATALOG: String = &quot;::_noindex_::&quot;</code></div>
+<div class="d" id="CIADMIN"><code>const val CIADMIN: String = &quot;::_nodocstore_::&quot;</code></div>
+<div class="d" id="LIFF_LOAD_DEFINED_FILTER"><code>const val LIFF_LOAD_DEFINED_FILTER: UInt = 0x1u</code></div>
+<div class="d" id="LIFF_IMPLEMENT_TEXT_FILTER_FALLBACK_POLICY"><code>const val LIFF_IMPLEMENT_TEXT_FILTER_FALLBACK_POLICY: UInt = 0x2u</code></div>
+<div class="d" id="LIFF_FORCE_TEXT_FILTER_FALLBACK"><code>const val LIFF_FORCE_TEXT_FILTER_FALLBACK: UInt = 0x3u</code></div>
+<div class="d" id="CLSID_INDEX_SERVER_DSO"><code>val CLSID_INDEX_SERVER_DSO: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PSGUID_FILENAME"><code>val PSGUID_FILENAME: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PID_FILENAME"><code>const val PID_FILENAME: UInt = 0x64u</code></div>
+<div class="d" id="DBPROPSET_FSCIFRMWRK_EXT"><code>val DBPROPSET_FSCIFRMWRK_EXT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DBPROP_CI_CATALOG_NAME"><code>const val DBPROP_CI_CATALOG_NAME: UInt = 0x2u</code></div>
+<div class="d" id="DBPROP_CI_INCLUDE_SCOPES"><code>const val DBPROP_CI_INCLUDE_SCOPES: UInt = 0x3u</code></div>
+<div class="d" id="DBPROP_CI_DEPTHS"><code>const val DBPROP_CI_DEPTHS: UInt = 0x4u</code></div>
+<div class="d" id="DBPROP_CI_SCOPE_FLAGS"><code>const val DBPROP_CI_SCOPE_FLAGS: UInt = 0x4u</code></div>
+<div class="d" id="DBPROP_CI_EXCLUDE_SCOPES"><code>const val DBPROP_CI_EXCLUDE_SCOPES: UInt = 0x5u</code></div>
+<div class="d" id="DBPROP_CI_SECURITY_ID"><code>const val DBPROP_CI_SECURITY_ID: UInt = 0x6u</code></div>
+<div class="d" id="DBPROP_CI_QUERY_TYPE"><code>const val DBPROP_CI_QUERY_TYPE: UInt = 0x7u</code></div>
+<div class="d" id="DBPROP_CI_PROVIDER"><code>const val DBPROP_CI_PROVIDER: UInt = 0x8u</code></div>
+<div class="d" id="CI_PROVIDER_MSSEARCH"><code>const val CI_PROVIDER_MSSEARCH: UInt = 0x1u</code></div>
+<div class="d" id="CI_PROVIDER_INDEXING_SERVICE"><code>const val CI_PROVIDER_INDEXING_SERVICE: UInt = 0x2u</code></div>
+<div class="d" id="CI_PROVIDER_ALL"><code>const val CI_PROVIDER_ALL: UInt = 0xffffffffu</code></div>
+<div class="d" id="DBPROPSET_SESS_QUERYEXT"><code>val DBPROPSET_SESS_QUERYEXT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DBPROP_DEFAULT_EQUALS_BEHAVIOR"><code>const val DBPROP_DEFAULT_EQUALS_BEHAVIOR: UInt = 0x2u</code></div>
+<div class="d" id="DBPROPSET_QUERYEXT"><code>val DBPROPSET_QUERYEXT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DBPROP_USECONTENTINDEX"><code>const val DBPROP_USECONTENTINDEX: UInt = 0x2u</code></div>
+<div class="d" id="DBPROP_DEFERNONINDEXEDTRIMMING"><code>const val DBPROP_DEFERNONINDEXEDTRIMMING: UInt = 0x3u</code></div>
+<div class="d" id="DBPROP_USEEXTENDEDDBTYPES"><code>const val DBPROP_USEEXTENDEDDBTYPES: UInt = 0x4u</code></div>
+<div class="d" id="DBPROP_IGNORENOISEONLYCLAUSES"><code>const val DBPROP_IGNORENOISEONLYCLAUSES: UInt = 0x5u</code></div>
+<div class="d" id="DBPROP_GENERICOPTIONS_STRING"><code>const val DBPROP_GENERICOPTIONS_STRING: UInt = 0x6u</code></div>
+<div class="d" id="DBPROP_FIRSTROWS"><code>const val DBPROP_FIRSTROWS: UInt = 0x7u</code></div>
+<div class="d" id="DBPROP_DEFERCATALOGVERIFICATION"><code>const val DBPROP_DEFERCATALOGVERIFICATION: UInt = 0x8u</code></div>
+<div class="d" id="DBPROP_CATALOGLISTID"><code>const val DBPROP_CATALOGLISTID: UInt = 0x9u</code></div>
+<div class="d" id="DBPROP_GENERATEPARSETREE"><code>const val DBPROP_GENERATEPARSETREE: UInt = 0xau</code></div>
+<div class="d" id="DBPROP_APPLICATION_NAME"><code>const val DBPROP_APPLICATION_NAME: UInt = 0xbu</code></div>
+<div class="d" id="DBPROP_FREETEXTANYTERM"><code>const val DBPROP_FREETEXTANYTERM: UInt = 0xcu</code></div>
+<div class="d" id="DBPROP_FREETEXTUSESTEMMING"><code>const val DBPROP_FREETEXTUSESTEMMING: UInt = 0xdu</code></div>
+<div class="d" id="DBPROP_IGNORESBRI"><code>const val DBPROP_IGNORESBRI: UInt = 0xeu</code></div>
+<div class="d" id="DBPROP_DONOTCOMPUTEEXPENSIVEPROPS"><code>const val DBPROP_DONOTCOMPUTEEXPENSIVEPROPS: UInt = 0xfu</code></div>
+<div class="d" id="DBPROP_ENABLEROWSETEVENTS"><code>const val DBPROP_ENABLEROWSETEVENTS: UInt = 0x10u</code></div>
+<div class="d" id="DBPROP_SESSION_ID"><code>const val DBPROP_SESSION_ID: UInt = 0x11u</code></div>
+<div class="d" id="DBPROP_QUERY_ID"><code>const val DBPROP_QUERY_ID: UInt = 0x12u</code></div>
+<div class="d" id="DBPROPSET_CIFRMWRKCORE_EXT"><code>val DBPROPSET_CIFRMWRKCORE_EXT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DBPROP_MACHINE"><code>const val DBPROP_MACHINE: UInt = 0x2u</code></div>
+<div class="d" id="DBPROP_CLIENT_CLSID"><code>const val DBPROP_CLIENT_CLSID: UInt = 0x3u</code></div>
+<div class="d" id="DBPROPSET_MSIDXS_ROWSETEXT"><code>val DBPROPSET_MSIDXS_ROWSETEXT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="MSIDXSPROP_ROWSETQUERYSTATUS"><code>const val MSIDXSPROP_ROWSETQUERYSTATUS: UInt = 0x2u</code></div>
+<div class="d" id="MSIDXSPROP_COMMAND_LOCALE_STRING"><code>const val MSIDXSPROP_COMMAND_LOCALE_STRING: UInt = 0x3u</code></div>
+<div class="d" id="MSIDXSPROP_QUERY_RESTRICTION"><code>const val MSIDXSPROP_QUERY_RESTRICTION: UInt = 0x4u</code></div>
+<div class="d" id="MSIDXSPROP_PARSE_TREE"><code>const val MSIDXSPROP_PARSE_TREE: UInt = 0x5u</code></div>
+<div class="d" id="MSIDXSPROP_MAX_RANK"><code>const val MSIDXSPROP_MAX_RANK: UInt = 0x6u</code></div>
+<div class="d" id="MSIDXSPROP_RESULTS_FOUND"><code>const val MSIDXSPROP_RESULTS_FOUND: UInt = 0x7u</code></div>
+<div class="d" id="MSIDXSPROP_WHEREID"><code>const val MSIDXSPROP_WHEREID: UInt = 0x8u</code></div>
+<div class="d" id="MSIDXSPROP_SERVER_VERSION"><code>const val MSIDXSPROP_SERVER_VERSION: UInt = 0x9u</code></div>
+<div class="d" id="MSIDXSPROP_SERVER_WINVER_MAJOR"><code>const val MSIDXSPROP_SERVER_WINVER_MAJOR: UInt = 0xau</code></div>
+<div class="d" id="MSIDXSPROP_SERVER_WINVER_MINOR"><code>const val MSIDXSPROP_SERVER_WINVER_MINOR: UInt = 0xbu</code></div>
+<div class="d" id="MSIDXSPROP_SERVER_NLSVERSION"><code>const val MSIDXSPROP_SERVER_NLSVERSION: UInt = 0xcu</code></div>
+<div class="d" id="MSIDXSPROP_SERVER_NLSVER_DEFINED"><code>const val MSIDXSPROP_SERVER_NLSVER_DEFINED: UInt = 0xdu</code></div>
+<div class="d" id="MSIDXSPROP_SAME_SORTORDER_USED"><code>const val MSIDXSPROP_SAME_SORTORDER_USED: UInt = 0xeu</code></div>
+<div class="d" id="STAT_BUSY"><code>const val STAT_BUSY: UInt = 0x0u</code></div>
+<div class="d" id="STAT_ERROR"><code>const val STAT_ERROR: UInt = 0x1u</code></div>
+<div class="d" id="STAT_DONE"><code>const val STAT_DONE: UInt = 0x2u</code></div>
+<div class="d" id="STAT_REFRESH"><code>const val STAT_REFRESH: UInt = 0x3u</code></div>
+<div class="d" id="STAT_PARTIAL_SCOPE"><code>const val STAT_PARTIAL_SCOPE: UInt = 0x8u</code></div>
+<div class="d" id="STAT_NOISE_WORDS"><code>const val STAT_NOISE_WORDS: UInt = 0x10u</code></div>
+<div class="d" id="STAT_CONTENT_OUT_OF_DATE"><code>const val STAT_CONTENT_OUT_OF_DATE: UInt = 0x20u</code></div>
+<div class="d" id="STAT_REFRESH_INCOMPLETE"><code>const val STAT_REFRESH_INCOMPLETE: UInt = 0x40u</code></div>
+<div class="d" id="STAT_CONTENT_QUERY_INCOMPLETE"><code>const val STAT_CONTENT_QUERY_INCOMPLETE: UInt = 0x80u</code></div>
+<div class="d" id="STAT_TIME_LIMIT_EXCEEDED"><code>const val STAT_TIME_LIMIT_EXCEEDED: UInt = 0x100u</code></div>
+<div class="d" id="STAT_SHARING_VIOLATION"><code>const val STAT_SHARING_VIOLATION: UInt = 0x200u</code></div>
+<div class="d" id="STAT_MISSING_RELDOC"><code>const val STAT_MISSING_RELDOC: UInt = 0x400u</code></div>
+<div class="d" id="STAT_MISSING_PROP_IN_RELDOC"><code>const val STAT_MISSING_PROP_IN_RELDOC: UInt = 0x800u</code></div>
+<div class="d" id="STAT_RELDOC_ACCESS_DENIED"><code>const val STAT_RELDOC_ACCESS_DENIED: UInt = 0x1000u</code></div>
+<div class="d" id="STAT_COALESCE_COMP_ALL_NOISE"><code>const val STAT_COALESCE_COMP_ALL_NOISE: UInt = 0x2000u</code></div>
+<div class="d" id="QUERY_SHALLOW"><code>const val QUERY_SHALLOW: UInt = 0x0u</code></div>
+<div class="d" id="QUERY_DEEP"><code>const val QUERY_DEEP: UInt = 0x1u</code></div>
+<div class="d" id="QUERY_PHYSICAL_PATH"><code>const val QUERY_PHYSICAL_PATH: UInt = 0x0u</code></div>
+<div class="d" id="QUERY_VIRTUAL_PATH"><code>const val QUERY_VIRTUAL_PATH: UInt = 0x2u</code></div>
+<div class="d" id="PROPID_QUERY_WORKID"><code>const val PROPID_QUERY_WORKID: UInt = 0x5u</code></div>
+<div class="d" id="PROPID_QUERY_UNFILTERED"><code>const val PROPID_QUERY_UNFILTERED: UInt = 0x7u</code></div>
+<div class="d" id="PROPID_QUERY_VIRTUALPATH"><code>const val PROPID_QUERY_VIRTUALPATH: UInt = 0x9u</code></div>
+<div class="d" id="PROPID_QUERY_LASTSEENTIME"><code>const val PROPID_QUERY_LASTSEENTIME: UInt = 0xau</code></div>
+<div class="d" id="CICAT_STOPPED"><code>const val CICAT_STOPPED: UInt = 0x1u</code></div>
+<div class="d" id="CICAT_READONLY"><code>const val CICAT_READONLY: UInt = 0x2u</code></div>
+<div class="d" id="CICAT_WRITABLE"><code>const val CICAT_WRITABLE: UInt = 0x4u</code></div>
+<div class="d" id="CICAT_NO_QUERY"><code>const val CICAT_NO_QUERY: UInt = 0x8u</code></div>
+<div class="d" id="CICAT_GET_STATE"><code>const val CICAT_GET_STATE: UInt = 0x10u</code></div>
+<div class="d" id="CICAT_ALL_OPENED"><code>const val CICAT_ALL_OPENED: UInt = 0x20u</code></div>
+<div class="d" id="CI_STATE_SHADOW_MERGE"><code>const val CI_STATE_SHADOW_MERGE: UInt = 0x1u</code></div>
+<div class="d" id="CI_STATE_MASTER_MERGE"><code>const val CI_STATE_MASTER_MERGE: UInt = 0x2u</code></div>
+<div class="d" id="CI_STATE_CONTENT_SCAN_REQUIRED"><code>const val CI_STATE_CONTENT_SCAN_REQUIRED: UInt = 0x4u</code></div>
+<div class="d" id="CI_STATE_ANNEALING_MERGE"><code>const val CI_STATE_ANNEALING_MERGE: UInt = 0x8u</code></div>
+<div class="d" id="CI_STATE_SCANNING"><code>const val CI_STATE_SCANNING: UInt = 0x10u</code></div>
+<div class="d" id="CI_STATE_RECOVERING"><code>const val CI_STATE_RECOVERING: UInt = 0x20u</code></div>
+<div class="d" id="CI_STATE_INDEX_MIGRATION_MERGE"><code>const val CI_STATE_INDEX_MIGRATION_MERGE: UInt = 0x40u</code></div>
+<div class="d" id="CI_STATE_LOW_MEMORY"><code>const val CI_STATE_LOW_MEMORY: UInt = 0x80u</code></div>
+<div class="d" id="CI_STATE_HIGH_IO"><code>const val CI_STATE_HIGH_IO: UInt = 0x100u</code></div>
+<div class="d" id="CI_STATE_MASTER_MERGE_PAUSED"><code>const val CI_STATE_MASTER_MERGE_PAUSED: UInt = 0x200u</code></div>
+<div class="d" id="CI_STATE_READ_ONLY"><code>const val CI_STATE_READ_ONLY: UInt = 0x400u</code></div>
+<div class="d" id="CI_STATE_BATTERY_POWER"><code>const val CI_STATE_BATTERY_POWER: UInt = 0x800u</code></div>
+<div class="d" id="CI_STATE_USER_ACTIVE"><code>const val CI_STATE_USER_ACTIVE: UInt = 0x1000u</code></div>
+<div class="d" id="CI_STATE_STARTING"><code>const val CI_STATE_STARTING: UInt = 0x2000u</code></div>
+<div class="d" id="CI_STATE_READING_USNS"><code>const val CI_STATE_READING_USNS: UInt = 0x4000u</code></div>
+<div class="d" id="CI_STATE_DELETION_MERGE"><code>const val CI_STATE_DELETION_MERGE: UInt = 0x8000u</code></div>
+<div class="d" id="CI_STATE_LOW_DISK"><code>const val CI_STATE_LOW_DISK: UInt = 0x10000u</code></div>
+<div class="d" id="CI_STATE_HIGH_CPU"><code>const val CI_STATE_HIGH_CPU: UInt = 0x20000u</code></div>
+<div class="d" id="CI_STATE_BATTERY_POLICY"><code>const val CI_STATE_BATTERY_POLICY: UInt = 0x40000u</code></div>
+<div class="d" id="GENERATE_METHOD_EXACT"><code>const val GENERATE_METHOD_EXACT: UInt = 0x0u</code></div>
+<div class="d" id="GENERATE_METHOD_PREFIX"><code>const val GENERATE_METHOD_PREFIX: UInt = 0x1u</code></div>
+<div class="d" id="GENERATE_METHOD_INFLECT"><code>const val GENERATE_METHOD_INFLECT: UInt = 0x2u</code></div>
+<div class="d" id="SCOPE_FLAG_MASK"><code>const val SCOPE_FLAG_MASK: UInt = 0xffu</code></div>
+<div class="d" id="SCOPE_FLAG_INCLUDE"><code>const val SCOPE_FLAG_INCLUDE: UInt = 0x1u</code></div>
+<div class="d" id="SCOPE_FLAG_DEEP"><code>const val SCOPE_FLAG_DEEP: UInt = 0x2u</code></div>
+<div class="d" id="SCOPE_TYPE_MASK"><code>const val SCOPE_TYPE_MASK: UInt = 0xffffff00u</code></div>
+<div class="d" id="SCOPE_TYPE_WINPATH"><code>const val SCOPE_TYPE_WINPATH: UInt = 0x100u</code></div>
+<div class="d" id="SCOPE_TYPE_VPATH"><code>const val SCOPE_TYPE_VPATH: UInt = 0x200u</code></div>
+<div class="d" id="PROPID_QUERY_RANKVECTOR"><code>const val PROPID_QUERY_RANKVECTOR: UInt = 0x2u</code></div>
+<div class="d" id="PROPID_QUERY_RANK"><code>const val PROPID_QUERY_RANK: UInt = 0x3u</code></div>
+<div class="d" id="PROPID_QUERY_HITCOUNT"><code>const val PROPID_QUERY_HITCOUNT: UInt = 0x4u</code></div>
+<div class="d" id="PROPID_QUERY_ALL"><code>const val PROPID_QUERY_ALL: UInt = 0x6u</code></div>
+<div class="d" id="PROPID_STG_CONTENTS"><code>const val PROPID_STG_CONTENTS: UInt = 0x13u</code></div>
+<div class="d" id="VECTOR_RANK_MIN"><code>const val VECTOR_RANK_MIN: UInt = 0x0u</code></div>
+<div class="d" id="VECTOR_RANK_MAX"><code>const val VECTOR_RANK_MAX: UInt = 0x1u</code></div>
+<div class="d" id="VECTOR_RANK_INNER"><code>const val VECTOR_RANK_INNER: UInt = 0x2u</code></div>
+<div class="d" id="VECTOR_RANK_DICE"><code>const val VECTOR_RANK_DICE: UInt = 0x3u</code></div>
+<div class="d" id="VECTOR_RANK_JACCARD"><code>const val VECTOR_RANK_JACCARD: UInt = 0x4u</code></div>
+<div class="d" id="DBSETFUNC_NONE"><code>const val DBSETFUNC_NONE: UInt = 0x0u</code></div>
+<div class="d" id="DBSETFUNC_ALL"><code>const val DBSETFUNC_ALL: UInt = 0x1u</code></div>
+<div class="d" id="DBSETFUNC_DISTINCT"><code>const val DBSETFUNC_DISTINCT: UInt = 0x2u</code></div>
+<div class="d" id="PROXIMITY_UNIT_WORD"><code>const val PROXIMITY_UNIT_WORD: UInt = 0x0u</code></div>
+<div class="d" id="PROXIMITY_UNIT_SENTENCE"><code>const val PROXIMITY_UNIT_SENTENCE: UInt = 0x1u</code></div>
+<div class="d" id="PROXIMITY_UNIT_PARAGRAPH"><code>const val PROXIMITY_UNIT_PARAGRAPH: UInt = 0x2u</code></div>
+<div class="d" id="PROXIMITY_UNIT_CHAPTER"><code>const val PROXIMITY_UNIT_CHAPTER: UInt = 0x3u</code></div>
+<div class="d" id="NOT_AN_ERROR"><code>const val NOT_AN_ERROR: Int = 524288</code></div>
+<div class="d" id="FILTER_E_END_OF_CHUNKS"><code>const val FILTER_E_END_OF_CHUNKS: Int = -2147215616</code></div>
+<div class="d" id="FILTER_E_NO_MORE_TEXT"><code>const val FILTER_E_NO_MORE_TEXT: Int = -2147215615</code></div>
+<div class="d" id="FILTER_E_NO_MORE_VALUES"><code>const val FILTER_E_NO_MORE_VALUES: Int = -2147215614</code></div>
+<div class="d" id="FILTER_E_ACCESS"><code>const val FILTER_E_ACCESS: Int = -2147215613</code></div>
+<div class="d" id="FILTER_W_MONIKER_CLIPPED"><code>const val FILTER_W_MONIKER_CLIPPED: Int = 268036</code></div>
+<div class="d" id="FILTER_E_NO_TEXT"><code>const val FILTER_E_NO_TEXT: Int = -2147215611</code></div>
+<div class="d" id="FILTER_E_NO_VALUES"><code>const val FILTER_E_NO_VALUES: Int = -2147215610</code></div>
+<div class="d" id="FILTER_E_EMBEDDING_UNAVAILABLE"><code>const val FILTER_E_EMBEDDING_UNAVAILABLE: Int = -2147215609</code></div>
+<div class="d" id="FILTER_E_LINK_UNAVAILABLE"><code>const val FILTER_E_LINK_UNAVAILABLE: Int = -2147215608</code></div>
+<div class="d" id="FILTER_S_LAST_TEXT"><code>const val FILTER_S_LAST_TEXT: Int = 268041</code></div>
+<div class="d" id="FILTER_S_LAST_VALUES"><code>const val FILTER_S_LAST_VALUES: Int = 268042</code></div>
+<div class="d" id="FILTER_E_PASSWORD"><code>const val FILTER_E_PASSWORD: Int = -2147215605</code></div>
+<div class="d" id="FILTER_E_UNKNOWNFORMAT"><code>const val FILTER_E_UNKNOWNFORMAT: Int = -2147215604</code></div>
+<div class="d" id="CHUNK_TEXT"><code>const val CHUNK_TEXT: Int = 1</code></div>
+<div class="d" id="CHUNK_VALUE"><code>const val CHUNK_VALUE: Int = 2</code></div>
+<div class="d" id="CHUNK_FILTER_OWNED_VALUE"><code>const val CHUNK_FILTER_OWNED_VALUE: Int = 4</code></div>
+<div class="d" id="CHUNK_IMAGE"><code>const val CHUNK_IMAGE: Int = 8</code></div>
+<div class="d" id="CHUNK_NO_BREAK"><code>const val CHUNK_NO_BREAK: Int = 0</code></div>
+<div class="d" id="CHUNK_EOW"><code>const val CHUNK_EOW: Int = 1</code></div>
+<div class="d" id="CHUNK_EOS"><code>const val CHUNK_EOS: Int = 2</code></div>
+<div class="d" id="CHUNK_EOP"><code>const val CHUNK_EOP: Int = 3</code></div>
+<div class="d" id="CHUNK_EOC"><code>const val CHUNK_EOC: Int = 4</code></div>
+<div class="d" id="DBKIND_GUID_NAME"><code>const val DBKIND_GUID_NAME: Int = 0</code></div>
+<div class="d" id="DBKIND_GUID_PROPID"><code>const val DBKIND_GUID_PROPID: Int = 1</code></div>
+<div class="d" id="DBKIND_NAME"><code>const val DBKIND_NAME: Int = 2</code></div>
+<div class="d" id="DBKIND_PGUID_NAME"><code>const val DBKIND_PGUID_NAME: Int = 3</code></div>
+<div class="d" id="DBKIND_PGUID_PROPID"><code>const val DBKIND_PGUID_PROPID: Int = 4</code></div>
+<div class="d" id="DBKIND_PROPID"><code>const val DBKIND_PROPID: Int = 5</code></div>
+<div class="d" id="DBKIND_GUID"><code>const val DBKIND_GUID: Int = 6</code></div>
+<div class="d" id="IFILTER_FLAGS_OLE_PROPERTIES"><code>const val IFILTER_FLAGS_OLE_PROPERTIES: Int = 1</code></div>
+<div class="d" id="IFILTER_INIT_CANON_PARAGRAPHS"><code>const val IFILTER_INIT_CANON_PARAGRAPHS: Int = 1</code></div>
+<div class="d" id="IFILTER_INIT_HARD_LINE_BREAKS"><code>const val IFILTER_INIT_HARD_LINE_BREAKS: Int = 2</code></div>
+<div class="d" id="IFILTER_INIT_CANON_HYPHENS"><code>const val IFILTER_INIT_CANON_HYPHENS: Int = 4</code></div>
+<div class="d" id="IFILTER_INIT_CANON_SPACES"><code>const val IFILTER_INIT_CANON_SPACES: Int = 8</code></div>
+<div class="d" id="IFILTER_INIT_APPLY_INDEX_ATTRIBUTES"><code>const val IFILTER_INIT_APPLY_INDEX_ATTRIBUTES: Int = 16</code></div>
+<div class="d" id="IFILTER_INIT_APPLY_OTHER_ATTRIBUTES"><code>const val IFILTER_INIT_APPLY_OTHER_ATTRIBUTES: Int = 32</code></div>
+<div class="d" id="IFILTER_INIT_APPLY_CRAWL_ATTRIBUTES"><code>const val IFILTER_INIT_APPLY_CRAWL_ATTRIBUTES: Int = 256</code></div>
+<div class="d" id="IFILTER_INIT_INDEXING_ONLY"><code>const val IFILTER_INIT_INDEXING_ONLY: Int = 64</code></div>
+<div class="d" id="IFILTER_INIT_SEARCH_LINKS"><code>const val IFILTER_INIT_SEARCH_LINKS: Int = 128</code></div>
+<div class="d" id="IFILTER_INIT_FILTER_OWNED_VALUE_OK"><code>const val IFILTER_INIT_FILTER_OWNED_VALUE_OK: Int = 512</code></div>
+<div class="d" id="IFILTER_INIT_FILTER_AGGRESSIVE_BREAK"><code>const val IFILTER_INIT_FILTER_AGGRESSIVE_BREAK: Int = 1024</code></div>
+<div class="d" id="IFILTER_INIT_DISABLE_EMBEDDED"><code>const val IFILTER_INIT_DISABLE_EMBEDDED: Int = 2048</code></div>
+<div class="d" id="IFILTER_INIT_EMIT_FORMATTING"><code>const val IFILTER_INIT_EMIT_FORMATTING: Int = 4096</code></div>
+<div class="d" id="FILTER_PIXELFORMAT_BGRA8"><code>const val FILTER_PIXELFORMAT_BGRA8: Int = 0</code></div>
+<div class="d" id="FILTER_PIXELFORMAT_PBGRA8"><code>const val FILTER_PIXELFORMAT_PBGRA8: Int = 1</code></div>
+<div class="d" id="FILTER_PIXELFORMAT_BGR8"><code>const val FILTER_PIXELFORMAT_BGR8: Int = 2</code></div>
+<div class="d" id="WORDREP_BREAK_EOW"><code>const val WORDREP_BREAK_EOW: Int = 0</code></div>
+<div class="d" id="WORDREP_BREAK_EOS"><code>const val WORDREP_BREAK_EOS: Int = 1</code></div>
+<div class="d" id="WORDREP_BREAK_EOP"><code>const val WORDREP_BREAK_EOP: Int = 2</code></div>
+<div class="d" id="WORDREP_BREAK_EOC"><code>const val WORDREP_BREAK_EOC: Int = 3</code></div>
+</main>
+</body>
+</html>

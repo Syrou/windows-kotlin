@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Networking.PushNotifications</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Networking.PushNotifications</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-networking-pushnotifications:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.networking.pushnotifications.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.networking.pushnotifications">Microsoft's documentation of Windows.Networking.PushNotifications</a></p>
+<h2>Types</h2>
+<div class="d" id="PushNotificationChannel"><code>class PushNotificationChannel(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.PushNotifications.PushNotificationChannel">Microsoft</a><ul><li><code>val uri: String</code></li><li><code>val expirationTime: windows.foundation.DateTime</code></li><li><code>fun close(): Unit</code></li><li><code>fun onPushNotificationReceived(handler: (windows.networking.pushnotifications.PushNotificationChannel?, windows.networking.pushnotifications.PushNotificationReceivedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>PushNotificationChannel.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PushNotificationChannelManager"><code>class PushNotificationChannelManager(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.PushNotifications.PushNotificationChannelManager">Microsoft</a><ul><li><code>PushNotificationChannelManager.getDefault(): windows.networking.pushnotifications.PushNotificationChannelManagerForUser?</code></li><li><code>PushNotificationChannelManager.getForUser(user: windows.system.User?): windows.networking.pushnotifications.PushNotificationChannelManagerForUser?</code></li><li><code>PushNotificationChannelManager.onChannelsRevoked(handler: (Inspectable?, windows.networking.pushnotifications.PushNotificationChannelsRevokedEventArgs?) -&gt; Unit): AutoCloseable</code></li></ul></div>
+<div class="d" id="PushNotificationChannelManagerForUser"><code>class PushNotificationChannelManagerForUser(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.PushNotifications.PushNotificationChannelManagerForUser">Microsoft</a><ul><li><code>val user: windows.system.User?</code></li><li><code>PushNotificationChannelManagerForUser.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PushNotificationChannelsRevokedEventArgs"><code>class PushNotificationChannelsRevokedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.PushNotifications.PushNotificationChannelsRevokedEventArgs">Microsoft</a><ul><li><code>PushNotificationChannelsRevokedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PushNotificationReceivedEventArgs"><code>class PushNotificationReceivedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.PushNotifications.PushNotificationReceivedEventArgs">Microsoft</a><ul><li><code>var cancel: Boolean</code></li><li><code>val notificationType: Int</code></li><li><code>val toastNotification: windows.ui.notifications.ToastNotification?</code></li><li><code>val tileNotification: windows.ui.notifications.TileNotification?</code></li><li><code>val badgeNotification: windows.ui.notifications.BadgeNotification?</code></li><li><code>val rawNotification: windows.networking.pushnotifications.RawNotification?</code></li><li><code>PushNotificationReceivedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PushNotificationType"><code>object PushNotificationType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.PushNotifications.PushNotificationType">Microsoft</a><ul><li><code>const val Toast: Int = 0</code></li><li><code>const val Tile: Int = 1</code></li><li><code>const val Badge: Int = 2</code></li><li><code>const val Raw: Int = 3</code></li><li><code>const val TileFlyout: Int = 4</code></li></ul></div>
+<div class="d" id="IMapView_String_String"><code>class IMapView_String_String(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>fun lookup(key: String): String</code></li><li><code>val size: UInt</code></li><li><code>operator fun contains(key: String): Boolean</code></li><li><code>IMapView_String_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="RawNotification"><code>class RawNotification(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.PushNotifications.RawNotification">Microsoft</a><ul><li><code>val content: String</code></li><li><code>val headers: windows.networking.pushnotifications.IMapView_String_String?</code></li><li><code>val channelId: String</code></li><li><code>val contentBytes: windows.storage.streams.IBuffer?</code></li><li><code>RawNotification.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_PushNotificationChannel"><code>val IID_IAsyncOperation_PushNotificationChannel: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IMapView_String_String"><code>val IID_IMapView_String_String: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

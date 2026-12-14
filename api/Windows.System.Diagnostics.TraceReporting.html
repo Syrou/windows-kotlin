@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.System.Diagnostics.TraceReporting</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.System.Diagnostics.TraceReporting</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-system-diagnostics-tracereporting:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.system.diagnostics.tracereporting.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.system.diagnostics.tracereporting">Microsoft's documentation of Windows.System.Diagnostics.TraceReporting</a></p>
+<h2>Types</h2>
+<div class="d" id="PlatformDiagnosticActionState"><code>object PlatformDiagnosticActionState</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.TraceReporting.PlatformDiagnosticActionState">Microsoft</a><ul><li><code>const val Success: Int = 0</code></li><li><code>const val FreeNetworkNotAvailable: Int = 1</code></li><li><code>const val ACPowerNotAvailable: Int = 2</code></li></ul></div>
+<div class="d" id="IVectorView_Guid"><code>class IVectorView_Guid(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val size: UInt</code></li><li><code>IVectorView_Guid.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_PlatformDiagnosticTraceInfo"><code>class IVectorView_PlatformDiagnosticTraceInfo(ptr: COpaquePointer) : ComVector&lt;windows.system.diagnostics.tracereporting.PlatformDiagnosticTraceInfo?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.system.diagnostics.tracereporting.PlatformDiagnosticTraceInfo?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_PlatformDiagnosticTraceInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PlatformDiagnosticActions"><code>class PlatformDiagnosticActions(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.TraceReporting.PlatformDiagnosticActions">Microsoft</a><ul><li><code>PlatformDiagnosticActions.downloadLatestSettingsForNamespace(partner: String, feature: String, isScenarioNamespace: Boolean, downloadOverCostedNetwork: Boolean, downloadOverBattery: Boolean): Int</code></li><li><code>PlatformDiagnosticActions.getActiveScenarioList(): windows.system.diagnostics.tracereporting.IVectorView_Guid?</code></li><li><code>PlatformDiagnosticActions.forceUpload(latency: UInt, uploadOverCostedNetwork: Boolean, uploadOverBattery: Boolean): Int</code></li><li><code>PlatformDiagnosticActions.getActiveTraceRuntime(slotType: Int): windows.system.diagnostics.tracereporting.PlatformDiagnosticTraceRuntimeInfo?</code></li><li><code>PlatformDiagnosticActions.getKnownTraceList(slotType: Int): windows.system.diagnostics.tracereporting.IVectorView_PlatformDiagnosticTraceInfo?</code></li></ul></div>
+<div class="d" id="PlatformDiagnosticEscalationType"><code>object PlatformDiagnosticEscalationType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.TraceReporting.PlatformDiagnosticEscalationType">Microsoft</a><ul><li><code>const val OnCompletion: Int = 0</code></li><li><code>const val OnFailure: Int = 1</code></li></ul></div>
+<div class="d" id="PlatformDiagnosticEventBufferLatencies"><code>object PlatformDiagnosticEventBufferLatencies</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.TraceReporting.PlatformDiagnosticEventBufferLatencies">Microsoft</a><ul><li><code>const val Normal: Int = 1</code></li><li><code>const val CostDeferred: Int = 2</code></li><li><code>const val Realtime: Int = 4</code></li></ul></div>
+<div class="d" id="PlatformDiagnosticTraceInfo"><code>class PlatformDiagnosticTraceInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.TraceReporting.PlatformDiagnosticTraceInfo">Microsoft</a><ul><li><code>val profileHash: ULong</code></li><li><code>val isExclusive: Boolean</code></li><li><code>val isAutoLogger: Boolean</code></li><li><code>val maxTraceDurationFileTime: Long</code></li><li><code>val priority: Int</code></li><li><code>PlatformDiagnosticTraceInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PlatformDiagnosticTracePriority"><code>object PlatformDiagnosticTracePriority</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.TraceReporting.PlatformDiagnosticTracePriority">Microsoft</a><ul><li><code>const val Normal: Int = 0</code></li><li><code>const val UserElevated: Int = 1</code></li></ul></div>
+<div class="d" id="PlatformDiagnosticTraceRuntimeInfo"><code>class PlatformDiagnosticTraceRuntimeInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.TraceReporting.PlatformDiagnosticTraceRuntimeInfo">Microsoft</a><ul><li><code>val runtimeFileTime: Long</code></li><li><code>val etwRuntimeFileTime: Long</code></li><li><code>PlatformDiagnosticTraceRuntimeInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PlatformDiagnosticTraceSlotState"><code>object PlatformDiagnosticTraceSlotState</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.TraceReporting.PlatformDiagnosticTraceSlotState">Microsoft</a><ul><li><code>const val NotRunning: Int = 0</code></li><li><code>const val Running: Int = 1</code></li><li><code>const val Throttled: Int = 2</code></li></ul></div>
+<div class="d" id="PlatformDiagnosticTraceSlotType"><code>object PlatformDiagnosticTraceSlotType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.TraceReporting.PlatformDiagnosticTraceSlotType">Microsoft</a><ul><li><code>const val Alternative: Int = 0</code></li><li><code>const val AlwaysOn: Int = 1</code></li><li><code>const val Mini: Int = 2</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_Guid"><code>val IID_IVectorView_Guid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_PlatformDiagnosticTraceInfo"><code>val IID_IVectorView_PlatformDiagnosticTraceInfo: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

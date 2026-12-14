@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.NetworkManagement.NetBios</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.NetworkManagement.NetBios</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networkmanagement-netbios:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networkmanagement.netbios.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="ACTION_HEADER"><code>class ACTION_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-action_header">Microsoft</a><ul><li><code>var transport_id: UInt</code></li><li><code>var action_code: UShort</code></li><li><code>var reserved: UShort</code></li></ul></div>
+<div class="d" id="ADAPTER_STATUS"><code>class ADAPTER_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-adapter_status">Microsoft</a><ul><li><code>val adapter_address: CPointer&lt;UByteVar&gt;</code></li><li><code>var rev_major: UByte</code></li><li><code>var reserved0: UByte</code></li><li><code>var adapter_type: UByte</code></li><li><code>var rev_minor: UByte</code></li><li><code>var duration: UShort</code></li><li><code>var frmr_recv: UShort</code></li><li><code>var frmr_xmit: UShort</code></li><li><code>var iframe_recv_err: UShort</code></li><li><code>var xmit_aborts: UShort</code></li><li><code>var xmit_success: UInt</code></li><li><code>var recv_success: UInt</code></li><li><code>var iframe_xmit_err: UShort</code></li><li><code>var recv_buff_unavail: UShort</code></li><li><code>var t1_timeouts: UShort</code></li><li><code>var ti_timeouts: UShort</code></li><li><code>var reserved1: UInt</code></li><li><code>var free_ncbs: UShort</code></li><li><code>var max_cfg_ncbs: UShort</code></li><li><code>var max_ncbs: UShort</code></li><li><code>var xmit_buf_unavail: UShort</code></li><li><code>var max_dgram_size: UShort</code></li><li><code>var pending_sess: UShort</code></li><li><code>var max_cfg_sess: UShort</code></li><li><code>var max_sess: UShort</code></li><li><code>var max_sess_pkt_size: UShort</code></li><li><code>var name_count: UShort</code></li></ul></div>
+<div class="d" id="FIND_NAME_BUFFER"><code>class FIND_NAME_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-find_name_buffer">Microsoft</a><ul><li><code>var length: UByte</code></li><li><code>var access_control: UByte</code></li><li><code>var frame_control: UByte</code></li><li><code>val destination_addr: CPointer&lt;UByteVar&gt;</code></li><li><code>val source_addr: CPointer&lt;UByteVar&gt;</code></li><li><code>val routing_info: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="FIND_NAME_HEADER"><code>class FIND_NAME_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-find_name_header">Microsoft</a><ul><li><code>var node_count: UShort</code></li><li><code>var reserved: UByte</code></li><li><code>var unique_group: UByte</code></li></ul></div>
+<div class="d" id="LANA_ENUM"><code>class LANA_ENUM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-lana_enum">Microsoft</a><ul><li><code>var length: UByte</code></li><li><code>val lana: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="NAME_BUFFER"><code>class NAME_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-name_buffer">Microsoft</a><ul><li><code>val name: CPointer&lt;UByteVar&gt;</code></li><li><code>var name_num: UByte</code></li><li><code>var name_flags: UByte</code></li></ul></div>
+<div class="d" id="NCB"><code>class NCB(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-ncb">Microsoft</a><ul><li><code>var ncb_command: UByte</code></li><li><code>var ncb_retcode: UByte</code></li><li><code>var ncb_lsn: UByte</code></li><li><code>var ncb_num: UByte</code></li><li><code>var ncb_buffer: COpaquePointer?</code></li><li><code>var ncb_length: UShort</code></li><li><code>val ncb_callname: CPointer&lt;UByteVar&gt;</code></li><li><code>val ncb_name: CPointer&lt;UByteVar&gt;</code></li><li><code>var ncb_rto: UByte</code></li><li><code>var ncb_sto: UByte</code></li><li><code>var ncb_post: Long</code></li><li><code>var ncb_lana_num: UByte</code></li><li><code>var ncb_cmd_cplt: UByte</code></li><li><code>val ncb_reserve: CPointer&lt;UByteVar&gt;</code></li><li><code>var ncb_event: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SESSION_BUFFER"><code>class SESSION_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-session_buffer">Microsoft</a><ul><li><code>var lsn: UByte</code></li><li><code>var state: UByte</code></li><li><code>val local_name: CPointer&lt;UByteVar&gt;</code></li><li><code>val remote_name: CPointer&lt;UByteVar&gt;</code></li><li><code>var rcvs_outstanding: UByte</code></li><li><code>var sends_outstanding: UByte</code></li></ul></div>
+<div class="d" id="SESSION_HEADER"><code>class SESSION_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/nb30/ns-nb30-session_header">Microsoft</a><ul><li><code>var sess_name: UByte</code></li><li><code>var num_sess: UByte</code></li><li><code>var rcv_dg_outstanding: UByte</code></li><li><code>var rcv_any_outstanding: UByte</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="Netbios"><code>fun Netbios(pncb: CPointer&lt;*&gt;?): UByte<br>fun Netbios(pncb: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/nb30/nf-nb30-netbios">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="NCBNAMSZ"><code>const val NCBNAMSZ: UInt = 0x10u</code></div>
+<div class="d" id="MAX_LANA"><code>const val MAX_LANA: UInt = 0xfeu</code></div>
+<div class="d" id="NAME_FLAGS_MASK"><code>const val NAME_FLAGS_MASK: UInt = 0x87u</code></div>
+<div class="d" id="GROUP_NAME"><code>const val GROUP_NAME: UInt = 0x80u</code></div>
+<div class="d" id="UNIQUE_NAME"><code>const val UNIQUE_NAME: UInt = 0x0u</code></div>
+<div class="d" id="REGISTERING"><code>const val REGISTERING: UInt = 0x0u</code></div>
+<div class="d" id="REGISTERED"><code>const val REGISTERED: UInt = 0x4u</code></div>
+<div class="d" id="DEREGISTERED"><code>const val DEREGISTERED: UInt = 0x5u</code></div>
+<div class="d" id="DUPLICATE"><code>const val DUPLICATE: UInt = 0x6u</code></div>
+<div class="d" id="DUPLICATE_DEREG"><code>const val DUPLICATE_DEREG: UInt = 0x7u</code></div>
+<div class="d" id="LISTEN_OUTSTANDING"><code>const val LISTEN_OUTSTANDING: UInt = 0x1u</code></div>
+<div class="d" id="CALL_PENDING"><code>const val CALL_PENDING: UInt = 0x2u</code></div>
+<div class="d" id="SESSION_ESTABLISHED"><code>const val SESSION_ESTABLISHED: UInt = 0x3u</code></div>
+<div class="d" id="HANGUP_PENDING"><code>const val HANGUP_PENDING: UInt = 0x4u</code></div>
+<div class="d" id="HANGUP_COMPLETE"><code>const val HANGUP_COMPLETE: UInt = 0x5u</code></div>
+<div class="d" id="SESSION_ABORTED"><code>const val SESSION_ABORTED: UInt = 0x6u</code></div>
+<div class="d" id="ALL_TRANSPORTS"><code>const val ALL_TRANSPORTS: String = &quot;M\u0000\u0000\u0000&quot;</code></div>
+<div class="d" id="MS_NBF"><code>const val MS_NBF: String = &quot;MNBF&quot;</code></div>
+<div class="d" id="NCBCALL"><code>const val NCBCALL: UInt = 0x10u</code></div>
+<div class="d" id="NCBLISTEN"><code>const val NCBLISTEN: UInt = 0x11u</code></div>
+<div class="d" id="NCBHANGUP"><code>const val NCBHANGUP: UInt = 0x12u</code></div>
+<div class="d" id="NCBSEND"><code>const val NCBSEND: UInt = 0x14u</code></div>
+<div class="d" id="NCBRECV"><code>const val NCBRECV: UInt = 0x15u</code></div>
+<div class="d" id="NCBRECVANY"><code>const val NCBRECVANY: UInt = 0x16u</code></div>
+<div class="d" id="NCBCHAINSEND"><code>const val NCBCHAINSEND: UInt = 0x17u</code></div>
+<div class="d" id="NCBDGSEND"><code>const val NCBDGSEND: UInt = 0x20u</code></div>
+<div class="d" id="NCBDGRECV"><code>const val NCBDGRECV: UInt = 0x21u</code></div>
+<div class="d" id="NCBDGSENDBC"><code>const val NCBDGSENDBC: UInt = 0x22u</code></div>
+<div class="d" id="NCBDGRECVBC"><code>const val NCBDGRECVBC: UInt = 0x23u</code></div>
+<div class="d" id="NCBADDNAME"><code>const val NCBADDNAME: UInt = 0x30u</code></div>
+<div class="d" id="NCBDELNAME"><code>const val NCBDELNAME: UInt = 0x31u</code></div>
+<div class="d" id="NCBRESET"><code>const val NCBRESET: UInt = 0x32u</code></div>
+<div class="d" id="NCBASTAT"><code>const val NCBASTAT: UInt = 0x33u</code></div>
+<div class="d" id="NCBSSTAT"><code>const val NCBSSTAT: UInt = 0x34u</code></div>
+<div class="d" id="NCBCANCEL"><code>const val NCBCANCEL: UInt = 0x35u</code></div>
+<div class="d" id="NCBADDGRNAME"><code>const val NCBADDGRNAME: UInt = 0x36u</code></div>
+<div class="d" id="NCBENUM"><code>const val NCBENUM: UInt = 0x37u</code></div>
+<div class="d" id="NCBUNLINK"><code>const val NCBUNLINK: UInt = 0x70u</code></div>
+<div class="d" id="NCBSENDNA"><code>const val NCBSENDNA: UInt = 0x71u</code></div>
+<div class="d" id="NCBCHAINSENDNA"><code>const val NCBCHAINSENDNA: UInt = 0x72u</code></div>
+<div class="d" id="NCBLANSTALERT"><code>const val NCBLANSTALERT: UInt = 0x73u</code></div>
+<div class="d" id="NCBACTION"><code>const val NCBACTION: UInt = 0x77u</code></div>
+<div class="d" id="NCBFINDNAME"><code>const val NCBFINDNAME: UInt = 0x78u</code></div>
+<div class="d" id="NCBTRACE"><code>const val NCBTRACE: UInt = 0x79u</code></div>
+<div class="d" id="ASYNCH"><code>const val ASYNCH: UInt = 0x80u</code></div>
+<div class="d" id="NRC_GOODRET"><code>const val NRC_GOODRET: UInt = 0x0u</code></div>
+<div class="d" id="NRC_BUFLEN"><code>const val NRC_BUFLEN: UInt = 0x1u</code></div>
+<div class="d" id="NRC_ILLCMD"><code>const val NRC_ILLCMD: UInt = 0x3u</code></div>
+<div class="d" id="NRC_CMDTMO"><code>const val NRC_CMDTMO: UInt = 0x5u</code></div>
+<div class="d" id="NRC_INCOMP"><code>const val NRC_INCOMP: UInt = 0x6u</code></div>
+<div class="d" id="NRC_BADDR"><code>const val NRC_BADDR: UInt = 0x7u</code></div>
+<div class="d" id="NRC_SNUMOUT"><code>const val NRC_SNUMOUT: UInt = 0x8u</code></div>
+<div class="d" id="NRC_NORES"><code>const val NRC_NORES: UInt = 0x9u</code></div>
+<div class="d" id="NRC_SCLOSED"><code>const val NRC_SCLOSED: UInt = 0xau</code></div>
+<div class="d" id="NRC_CMDCAN"><code>const val NRC_CMDCAN: UInt = 0xbu</code></div>
+<div class="d" id="NRC_DUPNAME"><code>const val NRC_DUPNAME: UInt = 0xdu</code></div>
+<div class="d" id="NRC_NAMTFUL"><code>const val NRC_NAMTFUL: UInt = 0xeu</code></div>
+<div class="d" id="NRC_ACTSES"><code>const val NRC_ACTSES: UInt = 0xfu</code></div>
+<div class="d" id="NRC_LOCTFUL"><code>const val NRC_LOCTFUL: UInt = 0x11u</code></div>
+<div class="d" id="NRC_REMTFUL"><code>const val NRC_REMTFUL: UInt = 0x12u</code></div>
+<div class="d" id="NRC_ILLNN"><code>const val NRC_ILLNN: UInt = 0x13u</code></div>
+<div class="d" id="NRC_NOCALL"><code>const val NRC_NOCALL: UInt = 0x14u</code></div>
+<div class="d" id="NRC_NOWILD"><code>const val NRC_NOWILD: UInt = 0x15u</code></div>
+<div class="d" id="NRC_INUSE"><code>const val NRC_INUSE: UInt = 0x16u</code></div>
+<div class="d" id="NRC_NAMERR"><code>const val NRC_NAMERR: UInt = 0x17u</code></div>
+<div class="d" id="NRC_SABORT"><code>const val NRC_SABORT: UInt = 0x18u</code></div>
+<div class="d" id="NRC_NAMCONF"><code>const val NRC_NAMCONF: UInt = 0x19u</code></div>
+<div class="d" id="NRC_IFBUSY"><code>const val NRC_IFBUSY: UInt = 0x21u</code></div>
+<div class="d" id="NRC_TOOMANY"><code>const val NRC_TOOMANY: UInt = 0x22u</code></div>
+<div class="d" id="NRC_BRIDGE"><code>const val NRC_BRIDGE: UInt = 0x23u</code></div>
+<div class="d" id="NRC_CANOCCR"><code>const val NRC_CANOCCR: UInt = 0x24u</code></div>
+<div class="d" id="NRC_CANCEL"><code>const val NRC_CANCEL: UInt = 0x26u</code></div>
+<div class="d" id="NRC_DUPENV"><code>const val NRC_DUPENV: UInt = 0x30u</code></div>
+<div class="d" id="NRC_ENVNOTDEF"><code>const val NRC_ENVNOTDEF: UInt = 0x34u</code></div>
+<div class="d" id="NRC_OSRESNOTAV"><code>const val NRC_OSRESNOTAV: UInt = 0x35u</code></div>
+<div class="d" id="NRC_MAXAPPS"><code>const val NRC_MAXAPPS: UInt = 0x36u</code></div>
+<div class="d" id="NRC_NOSAPS"><code>const val NRC_NOSAPS: UInt = 0x37u</code></div>
+<div class="d" id="NRC_NORESOURCES"><code>const val NRC_NORESOURCES: UInt = 0x38u</code></div>
+<div class="d" id="NRC_INVADDRESS"><code>const val NRC_INVADDRESS: UInt = 0x39u</code></div>
+<div class="d" id="NRC_INVDDID"><code>const val NRC_INVDDID: UInt = 0x3bu</code></div>
+<div class="d" id="NRC_LOCKFAIL"><code>const val NRC_LOCKFAIL: UInt = 0x3cu</code></div>
+<div class="d" id="NRC_OPENERR"><code>const val NRC_OPENERR: UInt = 0x3fu</code></div>
+<div class="d" id="NRC_SYSTEM"><code>const val NRC_SYSTEM: UInt = 0x40u</code></div>
+<div class="d" id="NRC_PENDING"><code>const val NRC_PENDING: UInt = 0xffu</code></div>
+</main>
+</body>
+</html>

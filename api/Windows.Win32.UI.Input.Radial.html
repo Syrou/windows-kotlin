@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.Input.Radial</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.Input.Radial</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-input-radial:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.input.radial.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IRadialControllerConfigurationInterop"><code>open class IRadialControllerConfigurationInterop(ptr: COpaquePointer) : windows.win32.system.winrt.IInspectable(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/radialcontrollerinterop/nn-radialcontrollerinterop-iradialcontrollerconfigurationinterop">Microsoft</a><ul><li><code>fun GetForWindow(hwnd: CPointer&lt;*&gt;?, riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetForWindow(hwnd: CValuesRef&lt;*&gt;?, riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IRadialControllerConfigurationInterop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IRadialControllerConfigurationInteropImpl"><code>interface IRadialControllerConfigurationInteropImpl : windows.win32.system.winrt.IInspectableImpl</code><ul><li><code>fun GetForWindow(hwnd: COpaquePointer?, riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>IRadialControllerConfigurationInteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IRadialControllerConfigurationInteropImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IRadialControllerIndependentInputSourceInterop"><code>open class IRadialControllerIndependentInputSourceInterop(ptr: COpaquePointer) : windows.win32.system.winrt.IInspectable(ptr)</code><ul><li><code>fun CreateForWindow(hwnd: CPointer&lt;*&gt;?, riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateForWindow(hwnd: CValuesRef&lt;*&gt;?, riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IRadialControllerIndependentInputSourceInterop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IRadialControllerIndependentInputSourceInteropImpl"><code>interface IRadialControllerIndependentInputSourceInteropImpl : windows.win32.system.winrt.IInspectableImpl</code><ul><li><code>fun CreateForWindow(hwnd: COpaquePointer?, riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>IRadialControllerIndependentInputSourceInteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IRadialControllerIndependentInputSourceInteropImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IRadialControllerInterop"><code>open class IRadialControllerInterop(ptr: COpaquePointer) : windows.win32.system.winrt.IInspectable(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/radialcontrollerinterop/nn-radialcontrollerinterop-iradialcontrollerinterop">Microsoft</a><ul><li><code>fun CreateForWindow(hwnd: CPointer&lt;*&gt;?, riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateForWindow(hwnd: CValuesRef&lt;*&gt;?, riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IRadialControllerInterop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IRadialControllerInteropImpl"><code>interface IRadialControllerInteropImpl : windows.win32.system.winrt.IInspectableImpl</code><ul><li><code>fun CreateForWindow(hwnd: COpaquePointer?, riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>IRadialControllerInteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IRadialControllerInteropImpl.face: ComFace</code></li></ul></div>
+</main>
+</body>
+</html>

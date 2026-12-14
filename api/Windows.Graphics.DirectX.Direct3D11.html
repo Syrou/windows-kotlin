@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Graphics.DirectX.Direct3D11</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Graphics.DirectX.Direct3D11</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-graphics-directx-direct3d11:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.graphics.directx.direct3d11.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.graphics.directx.direct3d11">Microsoft's documentation of Windows.Graphics.DirectX.Direct3D11</a></p>
+<h2>Types</h2>
+<div class="d" id="Direct3DBindings"><code>object Direct3DBindings</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.DirectX.Direct3D11.Direct3DBindings">Microsoft</a><ul><li><code>const val VertexBuffer: Int = 1</code></li><li><code>const val IndexBuffer: Int = 2</code></li><li><code>const val ConstantBuffer: Int = 4</code></li><li><code>const val ShaderResource: Int = 8</code></li><li><code>const val StreamOutput: Int = 16</code></li><li><code>const val RenderTarget: Int = 32</code></li><li><code>const val DepthStencil: Int = 64</code></li><li><code>const val UnorderedAccess: Int = 128</code></li><li><code>const val Decoder: Int = 512</code></li><li><code>const val VideoEncoder: Int = 1024</code></li></ul></div>
+<div class="d" id="Direct3DMultisampleDescription"><code>data class Direct3DMultisampleDescription(val count: Int, val quality: Int)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.DirectX.Direct3D11.Direct3DMultisampleDescription">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>Direct3DMultisampleDescription.read(memory: COpaquePointer): Direct3DMultisampleDescription</code></li></ul></div>
+<div class="d" id="Direct3DSurfaceDescription"><code>data class Direct3DSurfaceDescription(val width: Int, val height: Int, val format: Int, val multisampleDescription: windows.graphics.directx.direct3d11.Direct3DMultisampleDescription)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.DirectX.Direct3D11.Direct3DSurfaceDescription">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>Direct3DSurfaceDescription.read(memory: COpaquePointer): Direct3DSurfaceDescription</code></li></ul></div>
+<div class="d" id="Direct3DUsage"><code>object Direct3DUsage</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.DirectX.Direct3D11.Direct3DUsage">Microsoft</a><ul><li><code>const val Default: Int = 0</code></li><li><code>const val Immutable: Int = 1</code></li><li><code>const val Dynamic: Int = 2</code></li><li><code>const val Staging: Int = 3</code></li></ul></div>
+<div class="d" id="IDirect3DDevice"><code>class IDirect3DDevice(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.DirectX.Direct3D11.IDirect3DDevice">Microsoft</a><ul><li><code>fun trim(): Unit</code></li><li><code>IDirect3DDevice.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDirect3DSurface"><code>class IDirect3DSurface(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.DirectX.Direct3D11.IDirect3DSurface">Microsoft</a><ul><li><code>val description: windows.graphics.directx.direct3d11.Direct3DSurfaceDescription</code></li><li><code>IDirect3DSurface.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+</main>
+</body>
+</html>

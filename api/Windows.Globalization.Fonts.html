@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Globalization.Fonts</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Globalization.Fonts</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-globalization-fonts:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.globalization.fonts.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.globalization.fonts">Microsoft's documentation of Windows.Globalization.Fonts</a></p>
+<h2>Types</h2>
+<div class="d" id="LanguageFont"><code>class LanguageFont(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Globalization.Fonts.LanguageFont">Microsoft</a><ul><li><code>val fontFamily: String</code></li><li><code>val fontWeight: windows.ui.text.FontWeight</code></li><li><code>val fontStretch: Int</code></li><li><code>val fontStyle: Int</code></li><li><code>val scaleFactor: Double</code></li><li><code>LanguageFont.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LanguageFontGroup"><code>class LanguageFontGroup(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Globalization.Fonts.LanguageFontGroup">Microsoft</a><ul><li><code>constructor(languageTag: String)</code></li><li><code>val uITextFont: windows.globalization.fonts.LanguageFont?</code></li><li><code>val uIHeadingFont: windows.globalization.fonts.LanguageFont?</code></li><li><code>val uITitleFont: windows.globalization.fonts.LanguageFont?</code></li><li><code>val uICaptionFont: windows.globalization.fonts.LanguageFont?</code></li><li><code>val uINotificationHeadingFont: windows.globalization.fonts.LanguageFont?</code></li><li><code>val traditionalDocumentFont: windows.globalization.fonts.LanguageFont?</code></li><li><code>val modernDocumentFont: windows.globalization.fonts.LanguageFont?</code></li><li><code>val documentHeadingFont: windows.globalization.fonts.LanguageFont?</code></li><li><code>val fixedWidthTextFont: windows.globalization.fonts.LanguageFont?</code></li><li><code>val documentAlternate1Font: windows.globalization.fonts.LanguageFont?</code></li><li><code>val documentAlternate2Font: windows.globalization.fonts.LanguageFont?</code></li><li><code>LanguageFontGroup.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+</main>
+</body>
+</html>

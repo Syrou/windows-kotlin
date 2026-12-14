@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Memory.NonVolatile</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Memory.NonVolatile</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-memory-nonvolatile:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.memory.nonvolatile.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="NV_MEMORY_RANGE"><code>class NV_MEMORY_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var BaseAddress: COpaquePointer?</code></li><li><code>var Length: ULong</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="RtlGetNonVolatileToken"><code>fun RtlGetNonVolatileToken(NvBuffer: CPointer&lt;*&gt;?, Size: ULong, NvToken: CPointer&lt;*&gt;?): UInt<br>fun RtlGetNonVolatileToken(NvBuffer: CValuesRef&lt;*&gt;?, Size: ULong, NvToken: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="RtlFreeNonVolatileToken"><code>fun RtlFreeNonVolatileToken(NvToken: CPointer&lt;*&gt;?): UInt<br>fun RtlFreeNonVolatileToken(NvToken: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="RtlFlushNonVolatileMemory"><code>fun RtlFlushNonVolatileMemory(NvToken: CPointer&lt;*&gt;?, NvBuffer: CPointer&lt;*&gt;?, Size: ULong, Flags: UInt): UInt<br>fun RtlFlushNonVolatileMemory(NvToken: CValuesRef&lt;*&gt;?, NvBuffer: CValuesRef&lt;*&gt;?, Size: ULong, Flags: UInt): UInt</code></div>
+<div class="d" id="RtlDrainNonVolatileFlush"><code>fun RtlDrainNonVolatileFlush(NvToken: CPointer&lt;*&gt;?): UInt<br>fun RtlDrainNonVolatileFlush(NvToken: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="RtlWriteNonVolatileMemory"><code>fun RtlWriteNonVolatileMemory(NvToken: CPointer&lt;*&gt;?, NvDestination: CPointer&lt;*&gt;?, Source: CPointer&lt;*&gt;?, Size: ULong, Flags: UInt): UInt<br>fun RtlWriteNonVolatileMemory(NvToken: CValuesRef&lt;*&gt;?, NvDestination: CValuesRef&lt;*&gt;?, Source: CValuesRef&lt;*&gt;?, Size: ULong, Flags: UInt): UInt</code></div>
+<div class="d" id="RtlFillNonVolatileMemory"><code>fun RtlFillNonVolatileMemory(NvToken: CPointer&lt;*&gt;?, NvDestination: CPointer&lt;*&gt;?, Size: ULong, Value: UByte, Flags: UInt): UInt<br>fun RtlFillNonVolatileMemory(NvToken: CValuesRef&lt;*&gt;?, NvDestination: CValuesRef&lt;*&gt;?, Size: ULong, Value: UByte, Flags: UInt): UInt</code></div>
+<div class="d" id="RtlFlushNonVolatileMemoryRanges"><code>fun RtlFlushNonVolatileMemoryRanges(NvToken: CPointer&lt;*&gt;?, NvRanges: CPointer&lt;*&gt;?, NumRanges: ULong, Flags: UInt): UInt<br>fun RtlFlushNonVolatileMemoryRanges(NvToken: CValuesRef&lt;*&gt;?, NvRanges: CValuesRef&lt;*&gt;?, NumRanges: ULong, Flags: UInt): UInt</code></div>
+</main>
+</body>
+</html>

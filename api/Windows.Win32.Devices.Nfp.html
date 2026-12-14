@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.Nfp</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.Nfp</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-nfp:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.nfp.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="SUBSCRIBED_MESSAGE"><code>class SUBSCRIBED_MESSAGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbPayloadHint: UInt</code></li><li><code>val payload: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="GUID_DEVINTERFACE_NFP"><code>val GUID_DEVINTERFACE_NFP: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DEVPKEY_NFP_Capabilities"><code>val DEVPKEY_NFP_Capabilities: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="IOCTL_NFP_GET_NEXT_SUBSCRIBED_MESSAGE"><code>const val IOCTL_NFP_GET_NEXT_SUBSCRIBED_MESSAGE: UInt = 0x510040u</code></div>
+<div class="d" id="IOCTL_NFP_SET_PAYLOAD"><code>const val IOCTL_NFP_SET_PAYLOAD: UInt = 0x510044u</code></div>
+<div class="d" id="IOCTL_NFP_GET_NEXT_TRANSMITTED_MESSAGE"><code>const val IOCTL_NFP_GET_NEXT_TRANSMITTED_MESSAGE: UInt = 0x510048u</code></div>
+<div class="d" id="IOCTL_NFP_DISABLE"><code>const val IOCTL_NFP_DISABLE: UInt = 0x51004cu</code></div>
+<div class="d" id="IOCTL_NFP_ENABLE"><code>const val IOCTL_NFP_ENABLE: UInt = 0x510050u</code></div>
+<div class="d" id="IOCTL_NFP_GET_MAX_MESSAGE_BYTES"><code>const val IOCTL_NFP_GET_MAX_MESSAGE_BYTES: UInt = 0x510080u</code></div>
+<div class="d" id="IOCTL_NFP_GET_KILO_BYTES_PER_SECOND"><code>const val IOCTL_NFP_GET_KILO_BYTES_PER_SECOND: UInt = 0x510084u</code></div>
+</main>
+</body>
+</html>

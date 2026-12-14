@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.UserAccessLogging</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.UserAccessLogging</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-useraccesslogging:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.useraccesslogging.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="UAL_DATA_BLOB"><code>class UAL_DATA_BLOB(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/ual/ns-ual-ual_data_blob">Microsoft</a><ul><li><code>var Size: UInt</code></li><li><code>val RoleGuid: GUID</code></li><li><code>val TenantId: GUID</code></li><li><code>val Address: windows.win32.networking.winsock.SOCKADDR_STORAGE</code></li><li><code>val UserName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="UalStart"><code>fun UalStart(Data: CPointer&lt;*&gt;?): Int<br>fun UalStart(Data: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ual/nf-ual-ualstart">Microsoft</a></div>
+<div class="d" id="UalStop"><code>fun UalStop(Data: CPointer&lt;*&gt;?): Int<br>fun UalStop(Data: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ual/nf-ual-ualstop">Microsoft</a></div>
+<div class="d" id="UalInstrument"><code>fun UalInstrument(Data: CPointer&lt;*&gt;?): Int<br>fun UalInstrument(Data: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ual/nf-ual-ualinstrument">Microsoft</a></div>
+<div class="d" id="UalRegisterProduct"><code>fun UalRegisterProduct(wszProductName: CPointer&lt;*&gt;?, wszRoleName: CPointer&lt;*&gt;?, wszGuid: CPointer&lt;*&gt;?): Int<br>fun UalRegisterProduct(wszProductName: CValuesRef&lt;*&gt;?, wszRoleName: CValuesRef&lt;*&gt;?, wszGuid: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/ual/nf-ual-ualregisterproduct">Microsoft</a></div>
+</main>
+</body>
+</html>

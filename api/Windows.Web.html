@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Web</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Web</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-web:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.web.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.web">Microsoft's documentation of Windows.Web</a></p>
+<h2>Types</h2>
+<div class="d" id="IUriToStreamResolver"><code>class IUriToStreamResolver(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Web.IUriToStreamResolver">Microsoft</a><ul><li><code>IUriToStreamResolver.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="WebError"><code>class WebError(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Web.WebError">Microsoft</a><ul><li><code>WebError.getStatus(hresult: Int): Int</code></li></ul></div>
+<div class="d" id="WebErrorStatus"><code>object WebErrorStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Web.WebErrorStatus">Microsoft</a><ul><li><code>const val Unknown: Int = 0</code></li><li><code>const val CertificateCommonNameIsIncorrect: Int = 1</code></li><li><code>const val CertificateExpired: Int = 2</code></li><li><code>const val CertificateContainsErrors: Int = 3</code></li><li><code>const val CertificateRevoked: Int = 4</code></li><li><code>const val CertificateIsInvalid: Int = 5</code></li><li><code>const val ServerUnreachable: Int = 6</code></li><li><code>const val Timeout: Int = 7</code></li><li><code>const val ErrorHttpInvalidServerResponse: Int = 8</code></li><li><code>const val ConnectionAborted: Int = 9</code></li><li><code>const val ConnectionReset: Int = 10</code></li><li><code>const val Disconnected: Int = 11</code></li><li><code>const val HttpToHttpsOnRedirection: Int = 12</code></li><li><code>const val HttpsToHttpOnRedirection: Int = 13</code></li><li><code>const val CannotConnect: Int = 14</code></li><li><code>const val HostNameNotResolved: Int = 15</code></li><li><code>const val OperationCanceled: Int = 16</code></li><li><code>const val RedirectFailed: Int = 17</code></li><li><code>const val UnexpectedStatusCode: Int = 18</code></li><li><code>const val UnexpectedRedirection: Int = 19</code></li><li><code>const val UnexpectedClientError: Int = 20</code></li><li><code>const val UnexpectedServerError: Int = 21</code></li><li><code>const val InsufficientRangeSupport: Int = 22</code></li><li><code>const val MissingContentLengthSupport: Int = 23</code></li><li><code>const val MultipleChoices: Int = 300</code></li><li><code>const val MovedPermanently: Int = 301</code></li><li><code>const val Found: Int = 302</code></li><li><code>const val SeeOther: Int = 303</code></li><li><code>const val NotModified: Int = 304</code></li><li><code>const val UseProxy: Int = 305</code></li><li><code>const val TemporaryRedirect: Int = 307</code></li><li><code>const val BadRequest: Int = 400</code></li><li><code>const val Unauthorized: Int = 401</code></li><li><code>const val PaymentRequired: Int = 402</code></li><li><code>const val Forbidden: Int = 403</code></li><li><code>const val NotFound: Int = 404</code></li><li><code>const val MethodNotAllowed: Int = 405</code></li><li><code>const val NotAcceptable: Int = 406</code></li><li><code>const val ProxyAuthenticationRequired: Int = 407</code></li><li><code>const val RequestTimeout: Int = 408</code></li><li><code>const val Conflict: Int = 409</code></li><li><code>const val Gone: Int = 410</code></li><li><code>const val LengthRequired: Int = 411</code></li><li><code>const val PreconditionFailed: Int = 412</code></li><li><code>const val RequestEntityTooLarge: Int = 413</code></li><li><code>const val RequestUriTooLong: Int = 414</code></li><li><code>const val UnsupportedMediaType: Int = 415</code></li><li><code>const val RequestedRangeNotSatisfiable: Int = 416</code></li><li><code>const val ExpectationFailed: Int = 417</code></li><li><code>const val InternalServerError: Int = 500</code></li><li><code>const val NotImplemented: Int = 501</code></li><li><code>const val BadGateway: Int = 502</code></li><li><code>const val ServiceUnavailable: Int = 503</code></li><li><code>const val GatewayTimeout: Int = 504</code></li><li><code>const val HttpVersionNotSupported: Int = 505</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_IInputStream"><code>val IID_IAsyncOperation_IInputStream: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

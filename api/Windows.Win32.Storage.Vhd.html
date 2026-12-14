@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Storage.Vhd</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Storage.Vhd</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-storage-vhd:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.storage.vhd.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="APPLY_SNAPSHOT_VHDSET_FLAG"><code>typealias APPLY_SNAPSHOT_VHDSET_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-apply_snapshot_vhdset_flag">Microsoft</a></div>
+<div class="d" id="APPLY_SNAPSHOT_VHDSET_PARAMETERS"><code>class APPLY_SNAPSHOT_VHDSET_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-apply_snapshot_vhdset_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="APPLY_SNAPSHOT_VHDSET_VERSION"><code>typealias APPLY_SNAPSHOT_VHDSET_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-apply_snapshot_vhdset_version">Microsoft</a></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG"><code>typealias ATTACH_VIRTUAL_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-attach_virtual_disk_flag">Microsoft</a></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_PARAMETERS"><code>class ATTACH_VIRTUAL_DISK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-attach_virtual_disk_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_VERSION"><code>typealias ATTACH_VIRTUAL_DISK_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-attach_virtual_disk_version">Microsoft</a></div>
+<div class="d" id="COMPACT_VIRTUAL_DISK_FLAG"><code>typealias COMPACT_VIRTUAL_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-compact_virtual_disk_flag">Microsoft</a></div>
+<div class="d" id="COMPACT_VIRTUAL_DISK_PARAMETERS"><code>class COMPACT_VIRTUAL_DISK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-compact_virtual_disk_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="COMPACT_VIRTUAL_DISK_VERSION"><code>typealias COMPACT_VIRTUAL_DISK_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-compact_virtual_disk_version">Microsoft</a></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG"><code>typealias CREATE_VIRTUAL_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-create_virtual_disk_flag">Microsoft</a></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_PARAMETERS"><code>class CREATE_VIRTUAL_DISK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-create_virtual_disk_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_VERSION"><code>typealias CREATE_VIRTUAL_DISK_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-create_virtual_disk_version">Microsoft</a></div>
+<div class="d" id="DELETE_SNAPSHOT_VHDSET_FLAG"><code>typealias DELETE_SNAPSHOT_VHDSET_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-delete_snapshot_vhdset_flag">Microsoft</a></div>
+<div class="d" id="DELETE_SNAPSHOT_VHDSET_PARAMETERS"><code>class DELETE_SNAPSHOT_VHDSET_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-delete_snapshot_vhdset_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="DELETE_SNAPSHOT_VHDSET_VERSION"><code>typealias DELETE_SNAPSHOT_VHDSET_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-delete_snapshot_vhdset_version">Microsoft</a></div>
+<div class="d" id="DEPENDENT_DISK_FLAG"><code>typealias DEPENDENT_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-dependent_disk_flag">Microsoft</a></div>
+<div class="d" id="DETACH_VIRTUAL_DISK_FLAG"><code>typealias DETACH_VIRTUAL_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-detach_virtual_disk_flag">Microsoft</a></div>
+<div class="d" id="EXPAND_VIRTUAL_DISK_FLAG"><code>typealias EXPAND_VIRTUAL_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-expand_virtual_disk_flag">Microsoft</a></div>
+<div class="d" id="EXPAND_VIRTUAL_DISK_PARAMETERS"><code>class EXPAND_VIRTUAL_DISK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-expand_virtual_disk_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="EXPAND_VIRTUAL_DISK_VERSION"><code>typealias EXPAND_VIRTUAL_DISK_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-expand_virtual_disk_version">Microsoft</a></div>
+<div class="d" id="FORK_VIRTUAL_DISK_FLAG"><code>typealias FORK_VIRTUAL_DISK_FLAG = Int</code></div>
+<div class="d" id="FORK_VIRTUAL_DISK_PARAMETERS"><code>class FORK_VIRTUAL_DISK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="FORK_VIRTUAL_DISK_VERSION"><code>typealias FORK_VIRTUAL_DISK_VERSION = Int</code></div>
+<div class="d" id="GET_STORAGE_DEPENDENCY_FLAG"><code>typealias GET_STORAGE_DEPENDENCY_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-get_storage_dependency_flag">Microsoft</a></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO"><code>class GET_VIRTUAL_DISK_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-get_virtual_disk_info">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_VERSION"><code>typealias GET_VIRTUAL_DISK_INFO_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-get_virtual_disk_info_version">Microsoft</a></div>
+<div class="d" id="MERGE_VIRTUAL_DISK_FLAG"><code>typealias MERGE_VIRTUAL_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-merge_virtual_disk_flag">Microsoft</a></div>
+<div class="d" id="MERGE_VIRTUAL_DISK_PARAMETERS"><code>class MERGE_VIRTUAL_DISK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-merge_virtual_disk_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="MERGE_VIRTUAL_DISK_VERSION"><code>typealias MERGE_VIRTUAL_DISK_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-merge_virtual_disk_version">Microsoft</a></div>
+<div class="d" id="MIRROR_VIRTUAL_DISK_FLAG"><code>typealias MIRROR_VIRTUAL_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-mirror_virtual_disk_flag">Microsoft</a></div>
+<div class="d" id="MIRROR_VIRTUAL_DISK_PARAMETERS"><code>class MIRROR_VIRTUAL_DISK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-mirror_virtual_disk_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="MIRROR_VIRTUAL_DISK_VERSION"><code>typealias MIRROR_VIRTUAL_DISK_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-mirror_virtual_disk_version">Microsoft</a></div>
+<div class="d" id="MODIFY_VHDSET_FLAG"><code>typealias MODIFY_VHDSET_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-modify_vhdset_flag">Microsoft</a></div>
+<div class="d" id="MODIFY_VHDSET_PARAMETERS"><code>class MODIFY_VHDSET_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-modify_vhdset_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="MODIFY_VHDSET_VERSION"><code>typealias MODIFY_VHDSET_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-modify_vhdset_version">Microsoft</a></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG"><code>typealias OPEN_VIRTUAL_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-open_virtual_disk_flag">Microsoft</a></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_PARAMETERS"><code>class OPEN_VIRTUAL_DISK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-open_virtual_disk_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_VERSION"><code>typealias OPEN_VIRTUAL_DISK_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-open_virtual_disk_version">Microsoft</a></div>
+<div class="d" id="QUERY_CHANGES_VIRTUAL_DISK_FLAG"><code>typealias QUERY_CHANGES_VIRTUAL_DISK_FLAG = Int</code></div>
+<div class="d" id="QUERY_CHANGES_VIRTUAL_DISK_RANGE"><code>class QUERY_CHANGES_VIRTUAL_DISK_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-query_changes_virtual_disk_range">Microsoft</a><ul><li><code>var ByteOffset: ULong</code></li><li><code>var ByteLength: ULong</code></li><li><code>var Reserved: ULong</code></li></ul></div>
+<div class="d" id="RAW_SCSI_VIRTUAL_DISK_FLAG"><code>typealias RAW_SCSI_VIRTUAL_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-raw_scsi_virtual_disk_flag">Microsoft</a></div>
+<div class="d" id="RAW_SCSI_VIRTUAL_DISK_PARAMETERS"><code>class RAW_SCSI_VIRTUAL_DISK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-raw_scsi_virtual_disk_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="RAW_SCSI_VIRTUAL_DISK_RESPONSE"><code>class RAW_SCSI_VIRTUAL_DISK_RESPONSE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-raw_scsi_virtual_disk_response">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="RAW_SCSI_VIRTUAL_DISK_VERSION"><code>typealias RAW_SCSI_VIRTUAL_DISK_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-raw_scsi_virtual_disk_version">Microsoft</a></div>
+<div class="d" id="RESIZE_VIRTUAL_DISK_FLAG"><code>typealias RESIZE_VIRTUAL_DISK_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-resize_virtual_disk_flag">Microsoft</a></div>
+<div class="d" id="RESIZE_VIRTUAL_DISK_PARAMETERS"><code>class RESIZE_VIRTUAL_DISK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-resize_virtual_disk_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="RESIZE_VIRTUAL_DISK_VERSION"><code>typealias RESIZE_VIRTUAL_DISK_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-resize_virtual_disk_version">Microsoft</a></div>
+<div class="d" id="SET_VIRTUAL_DISK_INFO"><code>class SET_VIRTUAL_DISK_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-set_virtual_disk_info">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="SET_VIRTUAL_DISK_INFO_VERSION"><code>typealias SET_VIRTUAL_DISK_INFO_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-set_virtual_disk_info_version">Microsoft</a></div>
+<div class="d" id="STORAGE_DEPENDENCY_INFO"><code>class STORAGE_DEPENDENCY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-storage_dependency_info">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>var NumberEntries: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="STORAGE_DEPENDENCY_INFO_TYPE_1"><code>class STORAGE_DEPENDENCY_INFO_TYPE_1(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-storage_dependency_info_type_1">Microsoft</a><ul><li><code>var DependencyTypeFlags: Int</code></li><li><code>var ProviderSpecificFlags: UInt</code></li><li><code>val VirtualStorageType: VIRTUAL_STORAGE_TYPE</code></li></ul></div>
+<div class="d" id="STORAGE_DEPENDENCY_INFO_TYPE_2"><code>class STORAGE_DEPENDENCY_INFO_TYPE_2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-storage_dependency_info_type_2">Microsoft</a><ul><li><code>var DependencyTypeFlags: Int</code></li><li><code>var ProviderSpecificFlags: UInt</code></li><li><code>val VirtualStorageType: VIRTUAL_STORAGE_TYPE</code></li><li><code>var AncestorLevel: UInt</code></li><li><code>var DependencyDeviceName: COpaquePointer?</code></li><li><code>var HostVolumeName: COpaquePointer?</code></li><li><code>var DependentVolumeName: COpaquePointer?</code></li><li><code>var DependentVolumeRelativePath: COpaquePointer?</code></li></ul></div>
+<div class="d" id="STORAGE_DEPENDENCY_INFO_VERSION"><code>typealias STORAGE_DEPENDENCY_INFO_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-storage_dependency_info_version">Microsoft</a></div>
+<div class="d" id="TAKE_SNAPSHOT_VHDSET_FLAG"><code>typealias TAKE_SNAPSHOT_VHDSET_FLAG = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-take_snapshot_vhdset_flag">Microsoft</a></div>
+<div class="d" id="TAKE_SNAPSHOT_VHDSET_PARAMETERS"><code>class TAKE_SNAPSHOT_VHDSET_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-take_snapshot_vhdset_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="TAKE_SNAPSHOT_VHDSET_VERSION"><code>typealias TAKE_SNAPSHOT_VHDSET_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-take_snapshot_vhdset_version">Microsoft</a></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_MASK"><code>typealias VIRTUAL_DISK_ACCESS_MASK = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ne-virtdisk-virtual_disk_access_mask~r1">Microsoft</a></div>
+<div class="d" id="VIRTUAL_DISK_PROGRESS"><code>class VIRTUAL_DISK_PROGRESS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-virtual_disk_progress">Microsoft</a><ul><li><code>var OperationStatus: UInt</code></li><li><code>var CurrentValue: ULong</code></li><li><code>var CompletionValue: ULong</code></li></ul></div>
+<div class="d" id="VIRTUAL_STORAGE_TYPE"><code>class VIRTUAL_STORAGE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-virtual_storage_type">Microsoft</a><ul><li><code>var DeviceId: UInt</code></li><li><code>val VendorId: GUID</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="OpenVirtualDisk"><code>fun OpenVirtualDisk(VirtualStorageType: CPointer&lt;*&gt;?, Path: CPointer&lt;*&gt;?, VirtualDiskAccessMask: Int, Flags: Int, Parameters: CPointer&lt;*&gt;?, Handle: CPointer&lt;*&gt;?): UInt<br>fun OpenVirtualDisk(VirtualStorageType: CValuesRef&lt;*&gt;?, Path: CValuesRef&lt;*&gt;?, VirtualDiskAccessMask: Int, Flags: Int, Parameters: CValuesRef&lt;*&gt;?, Handle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-openvirtualdisk">Microsoft</a></div>
+<div class="d" id="CreateVirtualDisk"><code>fun CreateVirtualDisk(VirtualStorageType: CPointer&lt;*&gt;?, Path: CPointer&lt;*&gt;?, VirtualDiskAccessMask: Int, SecurityDescriptor: CPointer&lt;*&gt;?, Flags: Int, ProviderSpecificFlags: UInt, Parameters: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?, Handle: CPointer&lt;*&gt;?): UInt<br>fun CreateVirtualDisk(VirtualStorageType: CValuesRef&lt;*&gt;?, Path: CValuesRef&lt;*&gt;?, VirtualDiskAccessMask: Int, SecurityDescriptor: CValuesRef&lt;*&gt;?, Flags: Int, ProviderSpecificFlags: UInt, Parameters: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?, Handle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-createvirtualdisk">Microsoft</a></div>
+<div class="d" id="AttachVirtualDisk"><code>fun AttachVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?, SecurityDescriptor: CPointer&lt;*&gt;?, Flags: Int, ProviderSpecificFlags: UInt, Parameters: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun AttachVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?, SecurityDescriptor: CValuesRef&lt;*&gt;?, Flags: Int, ProviderSpecificFlags: UInt, Parameters: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-attachvirtualdisk">Microsoft</a></div>
+<div class="d" id="DetachVirtualDisk"><code>fun DetachVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?, Flags: Int, ProviderSpecificFlags: UInt): UInt<br>fun DetachVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Flags: Int, ProviderSpecificFlags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-detachvirtualdisk">Microsoft</a></div>
+<div class="d" id="GetVirtualDiskPhysicalPath"><code>fun GetVirtualDiskPhysicalPath(VirtualDiskHandle: CPointer&lt;*&gt;?, DiskPathSizeInBytes: CPointer&lt;*&gt;?, DiskPath: CPointer&lt;*&gt;?): UInt<br>fun GetVirtualDiskPhysicalPath(VirtualDiskHandle: CValuesRef&lt;*&gt;?, DiskPathSizeInBytes: CValuesRef&lt;*&gt;?, DiskPath: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskphysicalpath">Microsoft</a></div>
+<div class="d" id="GetAllAttachedVirtualDiskPhysicalPaths"><code>fun GetAllAttachedVirtualDiskPhysicalPaths(PathsBufferSizeInBytes: CPointer&lt;*&gt;?, PathsBuffer: CPointer&lt;*&gt;?): UInt<br>fun GetAllAttachedVirtualDiskPhysicalPaths(PathsBufferSizeInBytes: CValuesRef&lt;*&gt;?, PathsBuffer: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="GetStorageDependencyInformation"><code>fun GetStorageDependencyInformation(ObjectHandle: CPointer&lt;*&gt;?, Flags: Int, StorageDependencyInfoSize: UInt, StorageDependencyInfo: CPointer&lt;*&gt;?, SizeUsed: CPointer&lt;*&gt;?): UInt<br>fun GetStorageDependencyInformation(ObjectHandle: CValuesRef&lt;*&gt;?, Flags: Int, StorageDependencyInfoSize: UInt, StorageDependencyInfo: CValuesRef&lt;*&gt;?, SizeUsed: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getstoragedependencyinformation">Microsoft</a></div>
+<div class="d" id="GetVirtualDiskInformation"><code>fun GetVirtualDiskInformation(VirtualDiskHandle: CPointer&lt;*&gt;?, VirtualDiskInfoSize: CPointer&lt;*&gt;?, VirtualDiskInfo: CPointer&lt;*&gt;?, SizeUsed: CPointer&lt;*&gt;?): UInt<br>fun GetVirtualDiskInformation(VirtualDiskHandle: CValuesRef&lt;*&gt;?, VirtualDiskInfoSize: CValuesRef&lt;*&gt;?, VirtualDiskInfo: CValuesRef&lt;*&gt;?, SizeUsed: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskinformation">Microsoft</a></div>
+<div class="d" id="SetVirtualDiskInformation"><code>fun SetVirtualDiskInformation(VirtualDiskHandle: CPointer&lt;*&gt;?, VirtualDiskInfo: CPointer&lt;*&gt;?): UInt<br>fun SetVirtualDiskInformation(VirtualDiskHandle: CValuesRef&lt;*&gt;?, VirtualDiskInfo: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-setvirtualdiskinformation">Microsoft</a></div>
+<div class="d" id="EnumerateVirtualDiskMetadata"><code>fun EnumerateVirtualDiskMetadata(VirtualDiskHandle: CPointer&lt;*&gt;?, NumberOfItems: CPointer&lt;*&gt;?, Items: CPointer&lt;*&gt;?): UInt<br>fun EnumerateVirtualDiskMetadata(VirtualDiskHandle: CValuesRef&lt;*&gt;?, NumberOfItems: CValuesRef&lt;*&gt;?, Items: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-enumeratevirtualdiskmetadata">Microsoft</a></div>
+<div class="d" id="GetVirtualDiskMetadata"><code>fun GetVirtualDiskMetadata(VirtualDiskHandle: CPointer&lt;*&gt;?, Item: CPointer&lt;*&gt;?, MetaDataSize: CPointer&lt;*&gt;?, MetaData: CPointer&lt;*&gt;?): UInt<br>fun GetVirtualDiskMetadata(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Item: CValuesRef&lt;*&gt;?, MetaDataSize: CValuesRef&lt;*&gt;?, MetaData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskmetadata">Microsoft</a></div>
+<div class="d" id="SetVirtualDiskMetadata"><code>fun SetVirtualDiskMetadata(VirtualDiskHandle: CPointer&lt;*&gt;?, Item: CPointer&lt;*&gt;?, MetaDataSize: UInt, MetaData: CPointer&lt;*&gt;?): UInt<br>fun SetVirtualDiskMetadata(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Item: CValuesRef&lt;*&gt;?, MetaDataSize: UInt, MetaData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-setvirtualdiskmetadata">Microsoft</a></div>
+<div class="d" id="DeleteVirtualDiskMetadata"><code>fun DeleteVirtualDiskMetadata(VirtualDiskHandle: CPointer&lt;*&gt;?, Item: CPointer&lt;*&gt;?): UInt<br>fun DeleteVirtualDiskMetadata(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Item: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-deletevirtualdiskmetadata">Microsoft</a></div>
+<div class="d" id="GetVirtualDiskOperationProgress"><code>fun GetVirtualDiskOperationProgress(VirtualDiskHandle: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?, Progress: CPointer&lt;*&gt;?): UInt<br>fun GetVirtualDiskOperationProgress(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?, Progress: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskoperationprogress">Microsoft</a></div>
+<div class="d" id="CompactVirtualDisk"><code>fun CompactVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?, Flags: Int, Parameters: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun CompactVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Flags: Int, Parameters: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-compactvirtualdisk">Microsoft</a></div>
+<div class="d" id="MergeVirtualDisk"><code>fun MergeVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?, Flags: Int, Parameters: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun MergeVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Flags: Int, Parameters: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-mergevirtualdisk">Microsoft</a></div>
+<div class="d" id="ExpandVirtualDisk"><code>fun ExpandVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?, Flags: Int, Parameters: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun ExpandVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Flags: Int, Parameters: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-expandvirtualdisk">Microsoft</a></div>
+<div class="d" id="ResizeVirtualDisk"><code>fun ResizeVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?, Flags: Int, Parameters: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun ResizeVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Flags: Int, Parameters: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-resizevirtualdisk">Microsoft</a></div>
+<div class="d" id="MirrorVirtualDisk"><code>fun MirrorVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?, Flags: Int, Parameters: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun MirrorVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Flags: Int, Parameters: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-mirrorvirtualdisk">Microsoft</a></div>
+<div class="d" id="BreakMirrorVirtualDisk"><code>fun BreakMirrorVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?): UInt<br>fun BreakMirrorVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-breakmirrorvirtualdisk">Microsoft</a></div>
+<div class="d" id="AddVirtualDiskParent"><code>fun AddVirtualDiskParent(VirtualDiskHandle: CPointer&lt;*&gt;?, ParentPath: CPointer&lt;*&gt;?): UInt<br>fun AddVirtualDiskParent(VirtualDiskHandle: CValuesRef&lt;*&gt;?, ParentPath: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-addvirtualdiskparent">Microsoft</a></div>
+<div class="d" id="QueryChangesVirtualDisk"><code>fun QueryChangesVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?, ChangeTrackingId: CPointer&lt;*&gt;?, ByteOffset: ULong, ByteLength: ULong, Flags: Int, Ranges: CPointer&lt;*&gt;?, RangeCount: CPointer&lt;*&gt;?, ProcessedLength: CPointer&lt;*&gt;?): UInt<br>fun QueryChangesVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?, ChangeTrackingId: CValuesRef&lt;*&gt;?, ByteOffset: ULong, ByteLength: ULong, Flags: Int, Ranges: CValuesRef&lt;*&gt;?, RangeCount: CValuesRef&lt;*&gt;?, ProcessedLength: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-querychangesvirtualdisk">Microsoft</a></div>
+<div class="d" id="TakeSnapshotVhdSet"><code>fun TakeSnapshotVhdSet(VirtualDiskHandle: CPointer&lt;*&gt;?, Parameters: CPointer&lt;*&gt;?, Flags: Int): UInt<br>fun TakeSnapshotVhdSet(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Parameters: CValuesRef&lt;*&gt;?, Flags: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-takesnapshotvhdset">Microsoft</a></div>
+<div class="d" id="DeleteSnapshotVhdSet"><code>fun DeleteSnapshotVhdSet(VirtualDiskHandle: CPointer&lt;*&gt;?, Parameters: CPointer&lt;*&gt;?, Flags: Int): UInt<br>fun DeleteSnapshotVhdSet(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Parameters: CValuesRef&lt;*&gt;?, Flags: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-deletesnapshotvhdset">Microsoft</a></div>
+<div class="d" id="ModifyVhdSet"><code>fun ModifyVhdSet(VirtualDiskHandle: CPointer&lt;*&gt;?, Parameters: CPointer&lt;*&gt;?, Flags: Int): UInt<br>fun ModifyVhdSet(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Parameters: CValuesRef&lt;*&gt;?, Flags: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-modifyvhdset">Microsoft</a></div>
+<div class="d" id="ApplySnapshotVhdSet"><code>fun ApplySnapshotVhdSet(VirtualDiskHandle: CPointer&lt;*&gt;?, Parameters: CPointer&lt;*&gt;?, Flags: Int): UInt<br>fun ApplySnapshotVhdSet(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Parameters: CValuesRef&lt;*&gt;?, Flags: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-applysnapshotvhdset">Microsoft</a></div>
+<div class="d" id="RawSCSIVirtualDisk"><code>fun RawSCSIVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?, Parameters: CPointer&lt;*&gt;?, Flags: Int, Response: CPointer&lt;*&gt;?): UInt<br>fun RawSCSIVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Parameters: CValuesRef&lt;*&gt;?, Flags: Int, Response: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/virtdisk/nf-virtdisk-rawscsivirtualdisk">Microsoft</a></div>
+<div class="d" id="ForkVirtualDisk"><code>fun ForkVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?, Flags: Int, Parameters: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): UInt<br>fun ForkVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?, Flags: Int, Parameters: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="CompleteForkVirtualDisk"><code>fun CompleteForkVirtualDisk(VirtualDiskHandle: CPointer&lt;*&gt;?): UInt<br>fun CompleteForkVirtualDisk(VirtualDiskHandle: CValuesRef&lt;*&gt;?): UInt</code></div>
+<h2>Constants</h2>
+<div class="d" id="APPLY_SNAPSHOT_VHDSET_FLAG_NONE"><code>const val APPLY_SNAPSHOT_VHDSET_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="APPLY_SNAPSHOT_VHDSET_FLAG_WRITEABLE"><code>const val APPLY_SNAPSHOT_VHDSET_FLAG_WRITEABLE: Int = 1</code></div>
+<div class="d" id="APPLY_SNAPSHOT_VHDSET_VERSION_UNSPECIFIED"><code>const val APPLY_SNAPSHOT_VHDSET_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="APPLY_SNAPSHOT_VHDSET_VERSION_1"><code>const val APPLY_SNAPSHOT_VHDSET_VERSION_1: Int = 1</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_NONE"><code>const val ATTACH_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_READ_ONLY"><code>const val ATTACH_VIRTUAL_DISK_FLAG_READ_ONLY: Int = 1</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_NO_DRIVE_LETTER"><code>const val ATTACH_VIRTUAL_DISK_FLAG_NO_DRIVE_LETTER: Int = 2</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_PERMANENT_LIFETIME"><code>const val ATTACH_VIRTUAL_DISK_FLAG_PERMANENT_LIFETIME: Int = 4</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_NO_LOCAL_HOST"><code>const val ATTACH_VIRTUAL_DISK_FLAG_NO_LOCAL_HOST: Int = 8</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_NO_SECURITY_DESCRIPTOR"><code>const val ATTACH_VIRTUAL_DISK_FLAG_NO_SECURITY_DESCRIPTOR: Int = 16</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_BYPASS_DEFAULT_ENCRYPTION_POLICY"><code>const val ATTACH_VIRTUAL_DISK_FLAG_BYPASS_DEFAULT_ENCRYPTION_POLICY: Int = 32</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_NON_PNP"><code>const val ATTACH_VIRTUAL_DISK_FLAG_NON_PNP: Int = 64</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_RESTRICTED_RANGE"><code>const val ATTACH_VIRTUAL_DISK_FLAG_RESTRICTED_RANGE: Int = 128</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_SINGLE_PARTITION"><code>const val ATTACH_VIRTUAL_DISK_FLAG_SINGLE_PARTITION: Int = 256</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_REGISTER_VOLUME"><code>const val ATTACH_VIRTUAL_DISK_FLAG_REGISTER_VOLUME: Int = 512</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_FLAG_AT_BOOT"><code>const val ATTACH_VIRTUAL_DISK_FLAG_AT_BOOT: Int = 1024</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_VERSION_UNSPECIFIED"><code>const val ATTACH_VIRTUAL_DISK_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_VERSION_1"><code>const val ATTACH_VIRTUAL_DISK_VERSION_1: Int = 1</code></div>
+<div class="d" id="ATTACH_VIRTUAL_DISK_VERSION_2"><code>const val ATTACH_VIRTUAL_DISK_VERSION_2: Int = 2</code></div>
+<div class="d" id="VIRTUAL_STORAGE_TYPE_VENDOR_UNKNOWN"><code>val VIRTUAL_STORAGE_TYPE_VENDOR_UNKNOWN: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="VIRTUAL_STORAGE_TYPE_VENDOR_MICROSOFT"><code>val VIRTUAL_STORAGE_TYPE_VENDOR_MICROSOFT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="VIRTUAL_STORAGE_TYPE_DEVICE_UNKNOWN"><code>const val VIRTUAL_STORAGE_TYPE_DEVICE_UNKNOWN: UInt = 0x0u</code></div>
+<div class="d" id="VIRTUAL_STORAGE_TYPE_DEVICE_ISO"><code>const val VIRTUAL_STORAGE_TYPE_DEVICE_ISO: UInt = 0x1u</code></div>
+<div class="d" id="VIRTUAL_STORAGE_TYPE_DEVICE_VHD"><code>const val VIRTUAL_STORAGE_TYPE_DEVICE_VHD: UInt = 0x2u</code></div>
+<div class="d" id="VIRTUAL_STORAGE_TYPE_DEVICE_VHDX"><code>const val VIRTUAL_STORAGE_TYPE_DEVICE_VHDX: UInt = 0x3u</code></div>
+<div class="d" id="VIRTUAL_STORAGE_TYPE_DEVICE_VHDSET"><code>const val VIRTUAL_STORAGE_TYPE_DEVICE_VHDSET: UInt = 0x4u</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_RW_DEPTH_DEFAULT"><code>const val OPEN_VIRTUAL_DISK_RW_DEPTH_DEFAULT: UInt = 0x1u</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_PARAMETERS_DEFAULT_BLOCK_SIZE"><code>const val CREATE_VIRTUAL_DISK_PARAMETERS_DEFAULT_BLOCK_SIZE: UInt = 0x0u</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_PARAMETERS_DEFAULT_SECTOR_SIZE"><code>const val CREATE_VIRTUAL_DISK_PARAMETERS_DEFAULT_SECTOR_SIZE: UInt = 0x0u</code></div>
+<div class="d" id="VIRTUAL_DISK_MAXIMUM_CHANGE_TRACKING_ID_LENGTH"><code>const val VIRTUAL_DISK_MAXIMUM_CHANGE_TRACKING_ID_LENGTH: UInt = 0x100u</code></div>
+<div class="d" id="MERGE_VIRTUAL_DISK_DEFAULT_MERGE_DEPTH"><code>const val MERGE_VIRTUAL_DISK_DEFAULT_MERGE_DEPTH: UInt = 0x1u</code></div>
+<div class="d" id="COMPACT_VIRTUAL_DISK_FLAG_NONE"><code>const val COMPACT_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="COMPACT_VIRTUAL_DISK_FLAG_NO_ZERO_SCAN"><code>const val COMPACT_VIRTUAL_DISK_FLAG_NO_ZERO_SCAN: Int = 1</code></div>
+<div class="d" id="COMPACT_VIRTUAL_DISK_FLAG_NO_BLOCK_MOVES"><code>const val COMPACT_VIRTUAL_DISK_FLAG_NO_BLOCK_MOVES: Int = 2</code></div>
+<div class="d" id="COMPACT_VIRTUAL_DISK_VERSION_UNSPECIFIED"><code>const val COMPACT_VIRTUAL_DISK_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="COMPACT_VIRTUAL_DISK_VERSION_1"><code>const val COMPACT_VIRTUAL_DISK_VERSION_1: Int = 1</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_NONE"><code>const val CREATE_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_FULL_PHYSICAL_ALLOCATION"><code>const val CREATE_VIRTUAL_DISK_FLAG_FULL_PHYSICAL_ALLOCATION: Int = 1</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_PREVENT_WRITES_TO_SOURCE_DISK"><code>const val CREATE_VIRTUAL_DISK_FLAG_PREVENT_WRITES_TO_SOURCE_DISK: Int = 2</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_DO_NOT_COPY_METADATA_FROM_PARENT"><code>const val CREATE_VIRTUAL_DISK_FLAG_DO_NOT_COPY_METADATA_FROM_PARENT: Int = 4</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_CREATE_BACKING_STORAGE"><code>const val CREATE_VIRTUAL_DISK_FLAG_CREATE_BACKING_STORAGE: Int = 8</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_USE_CHANGE_TRACKING_SOURCE_LIMIT"><code>const val CREATE_VIRTUAL_DISK_FLAG_USE_CHANGE_TRACKING_SOURCE_LIMIT: Int = 16</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_PRESERVE_PARENT_CHANGE_TRACKING_STATE"><code>const val CREATE_VIRTUAL_DISK_FLAG_PRESERVE_PARENT_CHANGE_TRACKING_STATE: Int = 32</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_VHD_SET_USE_ORIGINAL_BACKING_STORAGE"><code>const val CREATE_VIRTUAL_DISK_FLAG_VHD_SET_USE_ORIGINAL_BACKING_STORAGE: Int = 64</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_SPARSE_FILE"><code>const val CREATE_VIRTUAL_DISK_FLAG_SPARSE_FILE: Int = 128</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_PMEM_COMPATIBLE"><code>const val CREATE_VIRTUAL_DISK_FLAG_PMEM_COMPATIBLE: Int = 256</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_SUPPORT_COMPRESSED_VOLUMES"><code>const val CREATE_VIRTUAL_DISK_FLAG_SUPPORT_COMPRESSED_VOLUMES: Int = 512</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_FLAG_SUPPORT_SPARSE_FILES_ANY_FS"><code>const val CREATE_VIRTUAL_DISK_FLAG_SUPPORT_SPARSE_FILES_ANY_FS: Int = 1024</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_VERSION_UNSPECIFIED"><code>const val CREATE_VIRTUAL_DISK_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_VERSION_1"><code>const val CREATE_VIRTUAL_DISK_VERSION_1: Int = 1</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_VERSION_2"><code>const val CREATE_VIRTUAL_DISK_VERSION_2: Int = 2</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_VERSION_3"><code>const val CREATE_VIRTUAL_DISK_VERSION_3: Int = 3</code></div>
+<div class="d" id="CREATE_VIRTUAL_DISK_VERSION_4"><code>const val CREATE_VIRTUAL_DISK_VERSION_4: Int = 4</code></div>
+<div class="d" id="DELETE_SNAPSHOT_VHDSET_FLAG_NONE"><code>const val DELETE_SNAPSHOT_VHDSET_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="DELETE_SNAPSHOT_VHDSET_FLAG_PERSIST_RCT"><code>const val DELETE_SNAPSHOT_VHDSET_FLAG_PERSIST_RCT: Int = 1</code></div>
+<div class="d" id="DELETE_SNAPSHOT_VHDSET_VERSION_UNSPECIFIED"><code>const val DELETE_SNAPSHOT_VHDSET_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="DELETE_SNAPSHOT_VHDSET_VERSION_1"><code>const val DELETE_SNAPSHOT_VHDSET_VERSION_1: Int = 1</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_NONE"><code>const val DEPENDENT_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_MULT_BACKING_FILES"><code>const val DEPENDENT_DISK_FLAG_MULT_BACKING_FILES: Int = 1</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_FULLY_ALLOCATED"><code>const val DEPENDENT_DISK_FLAG_FULLY_ALLOCATED: Int = 2</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_READ_ONLY"><code>const val DEPENDENT_DISK_FLAG_READ_ONLY: Int = 4</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_REMOTE"><code>const val DEPENDENT_DISK_FLAG_REMOTE: Int = 8</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_SYSTEM_VOLUME"><code>const val DEPENDENT_DISK_FLAG_SYSTEM_VOLUME: Int = 16</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_SYSTEM_VOLUME_PARENT"><code>const val DEPENDENT_DISK_FLAG_SYSTEM_VOLUME_PARENT: Int = 32</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_REMOVABLE"><code>const val DEPENDENT_DISK_FLAG_REMOVABLE: Int = 64</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_NO_DRIVE_LETTER"><code>const val DEPENDENT_DISK_FLAG_NO_DRIVE_LETTER: Int = 128</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_PARENT"><code>const val DEPENDENT_DISK_FLAG_PARENT: Int = 256</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_NO_HOST_DISK"><code>const val DEPENDENT_DISK_FLAG_NO_HOST_DISK: Int = 512</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_PERMANENT_LIFETIME"><code>const val DEPENDENT_DISK_FLAG_PERMANENT_LIFETIME: Int = 1024</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_SUPPORT_COMPRESSED_VOLUMES"><code>const val DEPENDENT_DISK_FLAG_SUPPORT_COMPRESSED_VOLUMES: Int = 2048</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_ALWAYS_ALLOW_SPARSE"><code>const val DEPENDENT_DISK_FLAG_ALWAYS_ALLOW_SPARSE: Int = 4096</code></div>
+<div class="d" id="DEPENDENT_DISK_FLAG_SUPPORT_ENCRYPTED_FILES"><code>const val DEPENDENT_DISK_FLAG_SUPPORT_ENCRYPTED_FILES: Int = 8192</code></div>
+<div class="d" id="DETACH_VIRTUAL_DISK_FLAG_NONE"><code>const val DETACH_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="EXPAND_VIRTUAL_DISK_FLAG_NONE"><code>const val EXPAND_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="EXPAND_VIRTUAL_DISK_FLAG_NOTIFY_CHANGE"><code>const val EXPAND_VIRTUAL_DISK_FLAG_NOTIFY_CHANGE: Int = 1</code></div>
+<div class="d" id="EXPAND_VIRTUAL_DISK_VERSION_UNSPECIFIED"><code>const val EXPAND_VIRTUAL_DISK_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="EXPAND_VIRTUAL_DISK_VERSION_1"><code>const val EXPAND_VIRTUAL_DISK_VERSION_1: Int = 1</code></div>
+<div class="d" id="FORK_VIRTUAL_DISK_FLAG_NONE"><code>const val FORK_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="FORK_VIRTUAL_DISK_FLAG_EXISTING_FILE"><code>const val FORK_VIRTUAL_DISK_FLAG_EXISTING_FILE: Int = 1</code></div>
+<div class="d" id="FORK_VIRTUAL_DISK_VERSION_UNSPECIFIED"><code>const val FORK_VIRTUAL_DISK_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="FORK_VIRTUAL_DISK_VERSION_1"><code>const val FORK_VIRTUAL_DISK_VERSION_1: Int = 1</code></div>
+<div class="d" id="GET_STORAGE_DEPENDENCY_FLAG_NONE"><code>const val GET_STORAGE_DEPENDENCY_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="GET_STORAGE_DEPENDENCY_FLAG_HOST_VOLUMES"><code>const val GET_STORAGE_DEPENDENCY_FLAG_HOST_VOLUMES: Int = 1</code></div>
+<div class="d" id="GET_STORAGE_DEPENDENCY_FLAG_DISK_HANDLE"><code>const val GET_STORAGE_DEPENDENCY_FLAG_DISK_HANDLE: Int = 2</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_UNSPECIFIED"><code>const val GET_VIRTUAL_DISK_INFO_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_SIZE"><code>const val GET_VIRTUAL_DISK_INFO_SIZE: Int = 1</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_IDENTIFIER"><code>const val GET_VIRTUAL_DISK_INFO_IDENTIFIER: Int = 2</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_PARENT_LOCATION"><code>const val GET_VIRTUAL_DISK_INFO_PARENT_LOCATION: Int = 3</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_PARENT_IDENTIFIER"><code>const val GET_VIRTUAL_DISK_INFO_PARENT_IDENTIFIER: Int = 4</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_PARENT_TIMESTAMP"><code>const val GET_VIRTUAL_DISK_INFO_PARENT_TIMESTAMP: Int = 5</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_VIRTUAL_STORAGE_TYPE"><code>const val GET_VIRTUAL_DISK_INFO_VIRTUAL_STORAGE_TYPE: Int = 6</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_PROVIDER_SUBTYPE"><code>const val GET_VIRTUAL_DISK_INFO_PROVIDER_SUBTYPE: Int = 7</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_IS_4K_ALIGNED"><code>const val GET_VIRTUAL_DISK_INFO_IS_4K_ALIGNED: Int = 8</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_PHYSICAL_DISK"><code>const val GET_VIRTUAL_DISK_INFO_PHYSICAL_DISK: Int = 9</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_VHD_PHYSICAL_SECTOR_SIZE"><code>const val GET_VIRTUAL_DISK_INFO_VHD_PHYSICAL_SECTOR_SIZE: Int = 10</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_SMALLEST_SAFE_VIRTUAL_SIZE"><code>const val GET_VIRTUAL_DISK_INFO_SMALLEST_SAFE_VIRTUAL_SIZE: Int = 11</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_FRAGMENTATION"><code>const val GET_VIRTUAL_DISK_INFO_FRAGMENTATION: Int = 12</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_IS_LOADED"><code>const val GET_VIRTUAL_DISK_INFO_IS_LOADED: Int = 13</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_VIRTUAL_DISK_ID"><code>const val GET_VIRTUAL_DISK_INFO_VIRTUAL_DISK_ID: Int = 14</code></div>
+<div class="d" id="GET_VIRTUAL_DISK_INFO_CHANGE_TRACKING_STATE"><code>const val GET_VIRTUAL_DISK_INFO_CHANGE_TRACKING_STATE: Int = 15</code></div>
+<div class="d" id="MERGE_VIRTUAL_DISK_FLAG_NONE"><code>const val MERGE_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="MERGE_VIRTUAL_DISK_VERSION_UNSPECIFIED"><code>const val MERGE_VIRTUAL_DISK_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="MERGE_VIRTUAL_DISK_VERSION_1"><code>const val MERGE_VIRTUAL_DISK_VERSION_1: Int = 1</code></div>
+<div class="d" id="MERGE_VIRTUAL_DISK_VERSION_2"><code>const val MERGE_VIRTUAL_DISK_VERSION_2: Int = 2</code></div>
+<div class="d" id="MIRROR_VIRTUAL_DISK_FLAG_NONE"><code>const val MIRROR_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="MIRROR_VIRTUAL_DISK_FLAG_EXISTING_FILE"><code>const val MIRROR_VIRTUAL_DISK_FLAG_EXISTING_FILE: Int = 1</code></div>
+<div class="d" id="MIRROR_VIRTUAL_DISK_FLAG_SKIP_MIRROR_ACTIVATION"><code>const val MIRROR_VIRTUAL_DISK_FLAG_SKIP_MIRROR_ACTIVATION: Int = 2</code></div>
+<div class="d" id="MIRROR_VIRTUAL_DISK_FLAG_ENABLE_SMB_COMPRESSION"><code>const val MIRROR_VIRTUAL_DISK_FLAG_ENABLE_SMB_COMPRESSION: Int = 4</code></div>
+<div class="d" id="MIRROR_VIRTUAL_DISK_FLAG_IS_LIVE_MIGRATION"><code>const val MIRROR_VIRTUAL_DISK_FLAG_IS_LIVE_MIGRATION: Int = 8</code></div>
+<div class="d" id="MIRROR_VIRTUAL_DISK_VERSION_UNSPECIFIED"><code>const val MIRROR_VIRTUAL_DISK_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="MIRROR_VIRTUAL_DISK_VERSION_1"><code>const val MIRROR_VIRTUAL_DISK_VERSION_1: Int = 1</code></div>
+<div class="d" id="MODIFY_VHDSET_FLAG_NONE"><code>const val MODIFY_VHDSET_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="MODIFY_VHDSET_FLAG_WRITEABLE_SNAPSHOT"><code>const val MODIFY_VHDSET_FLAG_WRITEABLE_SNAPSHOT: Int = 1</code></div>
+<div class="d" id="MODIFY_VHDSET_UNSPECIFIED"><code>const val MODIFY_VHDSET_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="MODIFY_VHDSET_SNAPSHOT_PATH"><code>const val MODIFY_VHDSET_SNAPSHOT_PATH: Int = 1</code></div>
+<div class="d" id="MODIFY_VHDSET_REMOVE_SNAPSHOT"><code>const val MODIFY_VHDSET_REMOVE_SNAPSHOT: Int = 2</code></div>
+<div class="d" id="MODIFY_VHDSET_DEFAULT_SNAPSHOT_PATH"><code>const val MODIFY_VHDSET_DEFAULT_SNAPSHOT_PATH: Int = 3</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_NONE"><code>const val OPEN_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_NO_PARENTS"><code>const val OPEN_VIRTUAL_DISK_FLAG_NO_PARENTS: Int = 1</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_BLANK_FILE"><code>const val OPEN_VIRTUAL_DISK_FLAG_BLANK_FILE: Int = 2</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_BOOT_DRIVE"><code>const val OPEN_VIRTUAL_DISK_FLAG_BOOT_DRIVE: Int = 4</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_CACHED_IO"><code>const val OPEN_VIRTUAL_DISK_FLAG_CACHED_IO: Int = 8</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_CUSTOM_DIFF_CHAIN"><code>const val OPEN_VIRTUAL_DISK_FLAG_CUSTOM_DIFF_CHAIN: Int = 16</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_PARENT_CACHED_IO"><code>const val OPEN_VIRTUAL_DISK_FLAG_PARENT_CACHED_IO: Int = 32</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_VHDSET_FILE_ONLY"><code>const val OPEN_VIRTUAL_DISK_FLAG_VHDSET_FILE_ONLY: Int = 64</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_IGNORE_RELATIVE_PARENT_LOCATOR"><code>const val OPEN_VIRTUAL_DISK_FLAG_IGNORE_RELATIVE_PARENT_LOCATOR: Int = 128</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_NO_WRITE_HARDENING"><code>const val OPEN_VIRTUAL_DISK_FLAG_NO_WRITE_HARDENING: Int = 256</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_SUPPORT_COMPRESSED_VOLUMES"><code>const val OPEN_VIRTUAL_DISK_FLAG_SUPPORT_COMPRESSED_VOLUMES: Int = 512</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_SUPPORT_SPARSE_FILES_ANY_FS"><code>const val OPEN_VIRTUAL_DISK_FLAG_SUPPORT_SPARSE_FILES_ANY_FS: Int = 1024</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_FLAG_SUPPORT_ENCRYPTED_FILES"><code>const val OPEN_VIRTUAL_DISK_FLAG_SUPPORT_ENCRYPTED_FILES: Int = 2048</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_VERSION_UNSPECIFIED"><code>const val OPEN_VIRTUAL_DISK_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_VERSION_1"><code>const val OPEN_VIRTUAL_DISK_VERSION_1: Int = 1</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_VERSION_2"><code>const val OPEN_VIRTUAL_DISK_VERSION_2: Int = 2</code></div>
+<div class="d" id="OPEN_VIRTUAL_DISK_VERSION_3"><code>const val OPEN_VIRTUAL_DISK_VERSION_3: Int = 3</code></div>
+<div class="d" id="QUERY_CHANGES_VIRTUAL_DISK_FLAG_NONE"><code>const val QUERY_CHANGES_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="RAW_SCSI_VIRTUAL_DISK_FLAG_NONE"><code>const val RAW_SCSI_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="RAW_SCSI_VIRTUAL_DISK_VERSION_UNSPECIFIED"><code>const val RAW_SCSI_VIRTUAL_DISK_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="RAW_SCSI_VIRTUAL_DISK_VERSION_1"><code>const val RAW_SCSI_VIRTUAL_DISK_VERSION_1: Int = 1</code></div>
+<div class="d" id="RESIZE_VIRTUAL_DISK_FLAG_NONE"><code>const val RESIZE_VIRTUAL_DISK_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="RESIZE_VIRTUAL_DISK_FLAG_ALLOW_UNSAFE_VIRTUAL_SIZE"><code>const val RESIZE_VIRTUAL_DISK_FLAG_ALLOW_UNSAFE_VIRTUAL_SIZE: Int = 1</code></div>
+<div class="d" id="RESIZE_VIRTUAL_DISK_FLAG_RESIZE_TO_SMALLEST_SAFE_VIRTUAL_SIZE"><code>const val RESIZE_VIRTUAL_DISK_FLAG_RESIZE_TO_SMALLEST_SAFE_VIRTUAL_SIZE: Int = 2</code></div>
+<div class="d" id="RESIZE_VIRTUAL_DISK_VERSION_UNSPECIFIED"><code>const val RESIZE_VIRTUAL_DISK_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="RESIZE_VIRTUAL_DISK_VERSION_1"><code>const val RESIZE_VIRTUAL_DISK_VERSION_1: Int = 1</code></div>
+<div class="d" id="SET_VIRTUAL_DISK_INFO_UNSPECIFIED"><code>const val SET_VIRTUAL_DISK_INFO_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="SET_VIRTUAL_DISK_INFO_PARENT_PATH"><code>const val SET_VIRTUAL_DISK_INFO_PARENT_PATH: Int = 1</code></div>
+<div class="d" id="SET_VIRTUAL_DISK_INFO_IDENTIFIER"><code>const val SET_VIRTUAL_DISK_INFO_IDENTIFIER: Int = 2</code></div>
+<div class="d" id="SET_VIRTUAL_DISK_INFO_PARENT_PATH_WITH_DEPTH"><code>const val SET_VIRTUAL_DISK_INFO_PARENT_PATH_WITH_DEPTH: Int = 3</code></div>
+<div class="d" id="SET_VIRTUAL_DISK_INFO_PHYSICAL_SECTOR_SIZE"><code>const val SET_VIRTUAL_DISK_INFO_PHYSICAL_SECTOR_SIZE: Int = 4</code></div>
+<div class="d" id="SET_VIRTUAL_DISK_INFO_VIRTUAL_DISK_ID"><code>const val SET_VIRTUAL_DISK_INFO_VIRTUAL_DISK_ID: Int = 5</code></div>
+<div class="d" id="SET_VIRTUAL_DISK_INFO_CHANGE_TRACKING_STATE"><code>const val SET_VIRTUAL_DISK_INFO_CHANGE_TRACKING_STATE: Int = 6</code></div>
+<div class="d" id="SET_VIRTUAL_DISK_INFO_PARENT_LOCATOR"><code>const val SET_VIRTUAL_DISK_INFO_PARENT_LOCATOR: Int = 7</code></div>
+<div class="d" id="STORAGE_DEPENDENCY_INFO_VERSION_UNSPECIFIED"><code>const val STORAGE_DEPENDENCY_INFO_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="STORAGE_DEPENDENCY_INFO_VERSION_1"><code>const val STORAGE_DEPENDENCY_INFO_VERSION_1: Int = 1</code></div>
+<div class="d" id="STORAGE_DEPENDENCY_INFO_VERSION_2"><code>const val STORAGE_DEPENDENCY_INFO_VERSION_2: Int = 2</code></div>
+<div class="d" id="TAKE_SNAPSHOT_VHDSET_FLAG_NONE"><code>const val TAKE_SNAPSHOT_VHDSET_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="TAKE_SNAPSHOT_VHDSET_FLAG_WRITEABLE"><code>const val TAKE_SNAPSHOT_VHDSET_FLAG_WRITEABLE: Int = 1</code></div>
+<div class="d" id="TAKE_SNAPSHOT_VHDSET_VERSION_UNSPECIFIED"><code>const val TAKE_SNAPSHOT_VHDSET_VERSION_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="TAKE_SNAPSHOT_VHDSET_VERSION_1"><code>const val TAKE_SNAPSHOT_VHDSET_VERSION_1: Int = 1</code></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_NONE"><code>const val VIRTUAL_DISK_ACCESS_NONE: Int = 0</code></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_ATTACH_RO"><code>const val VIRTUAL_DISK_ACCESS_ATTACH_RO: Int = 65536</code></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_ATTACH_RW"><code>const val VIRTUAL_DISK_ACCESS_ATTACH_RW: Int = 131072</code></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_DETACH"><code>const val VIRTUAL_DISK_ACCESS_DETACH: Int = 262144</code></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_GET_INFO"><code>const val VIRTUAL_DISK_ACCESS_GET_INFO: Int = 524288</code></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_CREATE"><code>const val VIRTUAL_DISK_ACCESS_CREATE: Int = 1048576</code></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_METAOPS"><code>const val VIRTUAL_DISK_ACCESS_METAOPS: Int = 2097152</code></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_READ"><code>const val VIRTUAL_DISK_ACCESS_READ: Int = 851968</code></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_ALL"><code>const val VIRTUAL_DISK_ACCESS_ALL: Int = 4128768</code></div>
+<div class="d" id="VIRTUAL_DISK_ACCESS_WRITABLE"><code>const val VIRTUAL_DISK_ACCESS_WRITABLE: Int = 3276800</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Kernel</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Kernel</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-kernel:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.kernel.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="COMPARTMENT_ID"><code>typealias COMPARTMENT_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-compartment_id">Microsoft</a></div>
+<div class="d" id="CSTRING"><code>class CSTRING(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Length: UShort</code></li><li><code>var MaximumLength: UShort</code></li><li><code>var Buffer: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EVENT_TYPE"><code>typealias EVENT_TYPE = Int</code></div>
+<div class="d" id="EXCEPTION_DISPOSITION"><code>typealias EXCEPTION_DISPOSITION = Int</code></div>
+<div class="d" id="EXCEPTION_REGISTRATION_RECORD"><code>class EXCEPTION_REGISTRATION_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Next: COpaquePointer?</code></li><li><code>var Handler: COpaquePointer?</code></li></ul></div>
+<div class="d" id="FLOATING_SAVE_AREA"><code>class FLOATING_SAVE_AREA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ControlWord: UInt</code></li><li><code>var StatusWord: UInt</code></li><li><code>var TagWord: UInt</code></li><li><code>var ErrorOffset: UInt</code></li><li><code>var ErrorSelector: UInt</code></li><li><code>var DataOffset: UInt</code></li><li><code>var DataSelector: UInt</code></li><li><code>val RegisterArea: CPointer&lt;UByteVar&gt;</code></li><li><code>var Cr0NpxState: UInt</code></li></ul></div>
+<div class="d" id="LIST_ENTRY"><code>class LIST_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-list_entry">Microsoft</a><ul><li><code>var Flink: COpaquePointer?</code></li><li><code>var Blink: COpaquePointer?</code></li></ul></div>
+<div class="d" id="LIST_ENTRY32"><code>class LIST_ENTRY32(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Flink: UInt</code></li><li><code>var Blink: UInt</code></li></ul></div>
+<div class="d" id="LIST_ENTRY64"><code>class LIST_ENTRY64(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Flink: ULong</code></li><li><code>var Blink: ULong</code></li></ul></div>
+<div class="d" id="NT_PRODUCT_TYPE"><code>typealias NT_PRODUCT_TYPE = Int</code></div>
+<div class="d" id="NT_TIB"><code>class NT_TIB(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var ExceptionList: COpaquePointer?</code></li><li><code>var StackBase: COpaquePointer?</code></li><li><code>var StackLimit: COpaquePointer?</code></li><li><code>var SubSystemTib: COpaquePointer?</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var ArbitraryUserPointer: COpaquePointer?</code></li><li><code>var Self: COpaquePointer?</code></li></ul></div>
+<div class="d" id="OBJECTID"><code>class OBJECTID(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Lineage: GUID</code></li><li><code>var Uniquifier: UInt</code></li></ul></div>
+<div class="d" id="PROCESSOR_NUMBER"><code>class PROCESSOR_NUMBER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-processor_number">Microsoft</a><ul><li><code>var Group: UShort</code></li><li><code>var Number: UByte</code></li><li><code>var Reserved: UByte</code></li></ul></div>
+<div class="d" id="QUAD"><code>class QUAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="RTL_BALANCED_NODE"><code>class RTL_BALANCED_NODE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li></ul></div>
+<div class="d" id="SINGLE_LIST_ENTRY"><code>class SINGLE_LIST_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-single_list_entry">Microsoft</a><ul><li><code>var Next: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SINGLE_LIST_ENTRY32"><code>class SINGLE_LIST_ENTRY32(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Next: UInt</code></li></ul></div>
+<div class="d" id="SLIST_ENTRY"><code>class SLIST_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-slist_entry">Microsoft</a><ul><li><code>var Next: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SLIST_HEADER"><code>class SLIST_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _HeaderX64_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val HeaderX64: _HeaderX64_e__Struct</code></li></ul></div>
+<div class="d" id="STRING"><code>class STRING(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-string">Microsoft</a><ul><li><code>var Length: UShort</code></li><li><code>var MaximumLength: UShort</code></li><li><code>var Buffer: COpaquePointer?</code></li></ul></div>
+<div class="d" id="STRING32"><code>class STRING32(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Length: UShort</code></li><li><code>var MaximumLength: UShort</code></li><li><code>var Buffer: UInt</code></li></ul></div>
+<div class="d" id="STRING64"><code>class STRING64(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Length: UShort</code></li><li><code>var MaximumLength: UShort</code></li><li><code>var Buffer: ULong</code></li></ul></div>
+<div class="d" id="SUITE_TYPE"><code>typealias SUITE_TYPE = Int</code></div>
+<div class="d" id="TIMER_TYPE"><code>typealias TIMER_TYPE = Int</code></div>
+<div class="d" id="WAIT_TYPE"><code>typealias WAIT_TYPE = Int</code></div>
+<div class="d" id="WNF_STATE_NAME"><code>class WNF_STATE_NAME(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Data: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="RtlInitializeSListHead"><code>fun RtlInitializeSListHead(ListHead: CPointer&lt;*&gt;?): Unit<br>fun RtlInitializeSListHead(ListHead: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinitializeslisthead">Microsoft</a></div>
+<div class="d" id="RtlFirstEntrySList"><code>fun RtlFirstEntrySList(ListHead: CPointer&lt;*&gt;?): COpaquePointer?<br>fun RtlFirstEntrySList(ListHead: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlfirstentryslist">Microsoft</a></div>
+<div class="d" id="RtlInterlockedPopEntrySList"><code>fun RtlInterlockedPopEntrySList(ListHead: CPointer&lt;*&gt;?): COpaquePointer?<br>fun RtlInterlockedPopEntrySList(ListHead: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedpopentryslist">Microsoft</a></div>
+<div class="d" id="RtlInterlockedPushEntrySList"><code>fun RtlInterlockedPushEntrySList(ListHead: CPointer&lt;*&gt;?, ListEntry: CPointer&lt;*&gt;?): COpaquePointer?<br>fun RtlInterlockedPushEntrySList(ListHead: CValuesRef&lt;*&gt;?, ListEntry: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedpushentryslist">Microsoft</a></div>
+<div class="d" id="RtlInterlockedPushListSListEx"><code>fun RtlInterlockedPushListSListEx(ListHead: CPointer&lt;*&gt;?, List: CPointer&lt;*&gt;?, ListEnd: CPointer&lt;*&gt;?, Count: UInt): COpaquePointer?<br>fun RtlInterlockedPushListSListEx(ListHead: CValuesRef&lt;*&gt;?, List: CValuesRef&lt;*&gt;?, ListEnd: CValuesRef&lt;*&gt;?, Count: UInt): COpaquePointer?</code></div>
+<div class="d" id="RtlInterlockedFlushSList"><code>fun RtlInterlockedFlushSList(ListHead: CPointer&lt;*&gt;?): COpaquePointer?<br>fun RtlInterlockedFlushSList(ListHead: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedflushslist">Microsoft</a></div>
+<div class="d" id="RtlQueryDepthSList"><code>fun RtlQueryDepthSList(ListHead: CPointer&lt;*&gt;?): UShort<br>fun RtlQueryDepthSList(ListHead: CValuesRef&lt;*&gt;?): UShort</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlquerydepthslist">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="OBJ_HANDLE_TAGBITS"><code>const val OBJ_HANDLE_TAGBITS: Int = 3</code></div>
+<div class="d" id="RTL_BALANCED_NODE_RESERVED_PARENT_MASK"><code>const val RTL_BALANCED_NODE_RESERVED_PARENT_MASK: UInt = 0x3u</code></div>
+<div class="d" id="NULL64"><code>const val NULL64: UInt = 0x0u</code></div>
+<div class="d" id="MAXUCHAR"><code>const val MAXUCHAR: UInt = 0xffu</code></div>
+<div class="d" id="MAXUSHORT"><code>const val MAXUSHORT: UInt = 0xffffu</code></div>
+<div class="d" id="MAXULONG"><code>const val MAXULONG: UInt = 0xffffffffu</code></div>
+<div class="d" id="UNSPECIFIED_COMPARTMENT_ID"><code>const val UNSPECIFIED_COMPARTMENT_ID: Int = 0</code></div>
+<div class="d" id="DEFAULT_COMPARTMENT_ID"><code>const val DEFAULT_COMPARTMENT_ID: Int = 1</code></div>
+<div class="d" id="NotificationEvent"><code>const val NotificationEvent: Int = 0</code></div>
+<div class="d" id="SynchronizationEvent"><code>const val SynchronizationEvent: Int = 1</code></div>
+<div class="d" id="ExceptionContinueExecution"><code>const val ExceptionContinueExecution: Int = 0</code></div>
+<div class="d" id="ExceptionContinueSearch"><code>const val ExceptionContinueSearch: Int = 1</code></div>
+<div class="d" id="ExceptionNestedException"><code>const val ExceptionNestedException: Int = 2</code></div>
+<div class="d" id="ExceptionCollidedUnwind"><code>const val ExceptionCollidedUnwind: Int = 3</code></div>
+<div class="d" id="NtProductWinNt"><code>const val NtProductWinNt: Int = 1</code></div>
+<div class="d" id="NtProductLanManNt"><code>const val NtProductLanManNt: Int = 2</code></div>
+<div class="d" id="NtProductServer"><code>const val NtProductServer: Int = 3</code></div>
+<div class="d" id="SmallBusiness"><code>const val SmallBusiness: Int = 0</code></div>
+<div class="d" id="Enterprise"><code>const val Enterprise: Int = 1</code></div>
+<div class="d" id="BackOffice"><code>const val BackOffice: Int = 2</code></div>
+<div class="d" id="CommunicationServer"><code>const val CommunicationServer: Int = 3</code></div>
+<div class="d" id="TerminalServer"><code>const val TerminalServer: Int = 4</code></div>
+<div class="d" id="SmallBusinessRestricted"><code>const val SmallBusinessRestricted: Int = 5</code></div>
+<div class="d" id="EmbeddedNT"><code>const val EmbeddedNT: Int = 6</code></div>
+<div class="d" id="DataCenter"><code>const val DataCenter: Int = 7</code></div>
+<div class="d" id="SingleUserTS"><code>const val SingleUserTS: Int = 8</code></div>
+<div class="d" id="Personal"><code>const val Personal: Int = 9</code></div>
+<div class="d" id="Blade"><code>const val Blade: Int = 10</code></div>
+<div class="d" id="EmbeddedRestricted"><code>const val EmbeddedRestricted: Int = 11</code></div>
+<div class="d" id="SecurityAppliance"><code>const val SecurityAppliance: Int = 12</code></div>
+<div class="d" id="StorageServer"><code>const val StorageServer: Int = 13</code></div>
+<div class="d" id="ComputeServer"><code>const val ComputeServer: Int = 14</code></div>
+<div class="d" id="WHServer"><code>const val WHServer: Int = 15</code></div>
+<div class="d" id="PhoneNT"><code>const val PhoneNT: Int = 16</code></div>
+<div class="d" id="MultiUserTS"><code>const val MultiUserTS: Int = 17</code></div>
+<div class="d" id="MaxSuiteType"><code>const val MaxSuiteType: Int = 18</code></div>
+<div class="d" id="NotificationTimer"><code>const val NotificationTimer: Int = 0</code></div>
+<div class="d" id="SynchronizationTimer"><code>const val SynchronizationTimer: Int = 1</code></div>
+<div class="d" id="WaitAll"><code>const val WaitAll: Int = 0</code></div>
+<div class="d" id="WaitAny"><code>const val WaitAny: Int = 1</code></div>
+<div class="d" id="WaitNotification"><code>const val WaitNotification: Int = 2</code></div>
+<div class="d" id="WaitDequeue"><code>const val WaitDequeue: Int = 3</code></div>
+<div class="d" id="WaitDpc"><code>const val WaitDpc: Int = 4</code></div>
+</main>
+</body>
+</html>

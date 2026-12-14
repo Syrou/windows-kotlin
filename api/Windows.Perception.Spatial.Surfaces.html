@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Perception.Spatial.Surfaces</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Perception.Spatial.Surfaces</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-perception-spatial-surfaces:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.perception.spatial.surfaces.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.perception.spatial.surfaces">Microsoft's documentation of Windows.Perception.Spatial.Surfaces</a></p>
+<h2>Types</h2>
+<div class="d" id="IReference_SpatialBoundingOrientedBox"><code>class IReference_SpatialBoundingOrientedBox(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: windows.perception.spatial.SpatialBoundingOrientedBox</code></li><li><code>IReference_SpatialBoundingOrientedBox.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpatialSurfaceInfo"><code>class SpatialSurfaceInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.Spatial.Surfaces.SpatialSurfaceInfo">Microsoft</a><ul><li><code>val updateTime: windows.foundation.DateTime</code></li><li><code>fun tryGetBounds(coordinateSystem: windows.perception.spatial.SpatialCoordinateSystem?): windows.perception.spatial.surfaces.IReference_SpatialBoundingOrientedBox?</code></li><li><code>SpatialSurfaceInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpatialSurfaceMesh"><code>class SpatialSurfaceMesh(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.Spatial.Surfaces.SpatialSurfaceMesh">Microsoft</a><ul><li><code>val surfaceInfo: windows.perception.spatial.surfaces.SpatialSurfaceInfo?</code></li><li><code>val coordinateSystem: windows.perception.spatial.SpatialCoordinateSystem?</code></li><li><code>val triangleIndices: windows.perception.spatial.surfaces.SpatialSurfaceMeshBuffer?</code></li><li><code>val vertexPositions: windows.perception.spatial.surfaces.SpatialSurfaceMeshBuffer?</code></li><li><code>val vertexPositionScale: windows.foundation.numerics.Vector3</code></li><li><code>val vertexNormals: windows.perception.spatial.surfaces.SpatialSurfaceMeshBuffer?</code></li><li><code>SpatialSurfaceMesh.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpatialSurfaceMeshBuffer"><code>class SpatialSurfaceMeshBuffer(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.Spatial.Surfaces.SpatialSurfaceMeshBuffer">Microsoft</a><ul><li><code>val format: Int</code></li><li><code>val stride: UInt</code></li><li><code>val elementCount: UInt</code></li><li><code>val data: windows.storage.streams.IBuffer?</code></li><li><code>SpatialSurfaceMeshBuffer.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_DirectXPixelFormat"><code>class IVectorView_DirectXPixelFormat(ptr: COpaquePointer) : ComVector&lt;Int&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): Int</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_DirectXPixelFormat.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpatialSurfaceMeshOptions"><code>class SpatialSurfaceMeshOptions(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.Spatial.Surfaces.SpatialSurfaceMeshOptions">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var vertexPositionFormat: Int</code></li><li><code>var triangleIndexFormat: Int</code></li><li><code>var vertexNormalFormat: Int</code></li><li><code>var includeVertexNormals: Boolean</code></li><li><code>SpatialSurfaceMeshOptions.IID: CValue&lt;GUID&gt;</code></li><li><code>SpatialSurfaceMeshOptions.supportedVertexPositionFormats: windows.perception.spatial.surfaces.IVectorView_DirectXPixelFormat?</code></li><li><code>SpatialSurfaceMeshOptions.supportedTriangleIndexFormats: windows.perception.spatial.surfaces.IVectorView_DirectXPixelFormat?</code></li><li><code>SpatialSurfaceMeshOptions.supportedVertexNormalFormats: windows.perception.spatial.surfaces.IVectorView_DirectXPixelFormat?</code></li></ul></div>
+<div class="d" id="IMapView_Guid_SpatialSurfaceInfo"><code>class IMapView_Guid_SpatialSurfaceInfo(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val size: UInt</code></li><li><code>IMapView_Guid_SpatialSurfaceInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterator_SpatialBoundingVolume"><code>class IIterator_SpatialBoundingVolume(ptr: COpaquePointer) : ComIterator&lt;windows.perception.spatial.SpatialBoundingVolume?&gt;(ptr)</code><ul><li><code>override val current: windows.perception.spatial.SpatialBoundingVolume?</code></li><li><code>override val hasCurrent: Boolean</code></li><li><code>override fun moveNext(): Boolean</code></li><li><code>IIterator_SpatialBoundingVolume.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterable_SpatialBoundingVolume"><code>class IIterable_SpatialBoundingVolume(ptr: COpaquePointer) : ComIterable&lt;windows.perception.spatial.SpatialBoundingVolume?&gt;(ptr)</code><ul><li><code>override fun first(): windows.perception.spatial.surfaces.IIterator_SpatialBoundingVolume?</code></li><li><code>IIterable_SpatialBoundingVolume.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpatialSurfaceObserver"><code>class SpatialSurfaceObserver(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Perception.Spatial.Surfaces.SpatialSurfaceObserver">Microsoft</a><ul><li><code>constructor()</code></li><li><code>fun getObservedSurfaces(): windows.perception.spatial.surfaces.IMapView_Guid_SpatialSurfaceInfo?</code></li><li><code>fun setBoundingVolume(bounds: windows.perception.spatial.SpatialBoundingVolume?): Unit</code></li><li><code>fun setBoundingVolumes(bounds: Inspectable?): Unit</code></li><li><code>fun onObservedSurfacesChanged(handler: (windows.perception.spatial.surfaces.SpatialSurfaceObserver?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>SpatialSurfaceObserver.IID: CValue&lt;GUID&gt;</code></li><li><code>SpatialSurfaceObserver.isSupported(): Boolean</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IReference_SpatialBoundingOrientedBox"><code>val IID_IReference_SpatialBoundingOrientedBox: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_SpatialSurfaceMesh"><code>val IID_IAsyncOperation_SpatialSurfaceMesh: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_DirectXPixelFormat"><code>val IID_IVectorView_DirectXPixelFormat: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IMapView_Guid_SpatialSurfaceInfo"><code>val IID_IMapView_Guid_SpatialSurfaceInfo: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterable_SpatialBoundingVolume"><code>val IID_IIterable_SpatialBoundingVolume: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterator_SpatialBoundingVolume"><code>val IID_IIterator_SpatialBoundingVolume: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_SpatialPerceptionAccessStatus"><code>val IID_IAsyncOperation_SpatialPerceptionAccessStatus: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

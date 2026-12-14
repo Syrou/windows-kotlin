@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Diagnostics.ToolHelp</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Diagnostics.ToolHelp</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-diagnostics-toolhelp:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.diagnostics.toolhelp.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CREATE_TOOLHELP_SNAPSHOT_FLAGS"><code>typealias CREATE_TOOLHELP_SNAPSHOT_FLAGS = UInt</code></div>
+<div class="d" id="HEAPENTRY32"><code>class HEAPENTRY32(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-heapentry32">Microsoft</a><ul><li><code>var dwSize: ULong</code></li><li><code>var hHandle: COpaquePointer?</code></li><li><code>var dwAddress: ULong</code></li><li><code>var dwBlockSize: ULong</code></li><li><code>var dwFlags: UInt</code></li><li><code>var dwLockCount: UInt</code></li><li><code>var dwResvd: UInt</code></li><li><code>var th32ProcessID: UInt</code></li><li><code>var th32HeapID: ULong</code></li></ul></div>
+<div class="d" id="HEAPENTRY32_FLAGS"><code>typealias HEAPENTRY32_FLAGS = UInt</code></div>
+<div class="d" id="HEAPLIST32"><code>class HEAPLIST32(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-heaplist32">Microsoft</a><ul><li><code>var dwSize: ULong</code></li><li><code>var th32ProcessID: UInt</code></li><li><code>var th32HeapID: ULong</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="MODULEENTRY32"><code>class MODULEENTRY32(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-moduleentry32">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var th32ModuleID: UInt</code></li><li><code>var th32ProcessID: UInt</code></li><li><code>var GlblcntUsage: UInt</code></li><li><code>var ProccntUsage: UInt</code></li><li><code>var modBaseAddr: COpaquePointer?</code></li><li><code>var modBaseSize: UInt</code></li><li><code>var hModule: COpaquePointer?</code></li><li><code>val szModule: CPointer&lt;ByteVar&gt;</code></li><li><code>val szExePath: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="MODULEENTRY32W"><code>class MODULEENTRY32W(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-moduleentry32w">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var th32ModuleID: UInt</code></li><li><code>var th32ProcessID: UInt</code></li><li><code>var GlblcntUsage: UInt</code></li><li><code>var ProccntUsage: UInt</code></li><li><code>var modBaseAddr: COpaquePointer?</code></li><li><code>var modBaseSize: UInt</code></li><li><code>var hModule: COpaquePointer?</code></li><li><code>val szModule: CPointer&lt;UShortVar&gt;</code></li><li><code>val szExePath: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="PROCESSENTRY32"><code>class PROCESSENTRY32(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var cntUsage: UInt</code></li><li><code>var th32ProcessID: UInt</code></li><li><code>var th32DefaultHeapID: ULong</code></li><li><code>var th32ModuleID: UInt</code></li><li><code>var cntThreads: UInt</code></li><li><code>var th32ParentProcessID: UInt</code></li><li><code>var pcPriClassBase: Int</code></li><li><code>var dwFlags: UInt</code></li><li><code>val szExeFile: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="PROCESSENTRY32W"><code>class PROCESSENTRY32W(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32w">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var cntUsage: UInt</code></li><li><code>var th32ProcessID: UInt</code></li><li><code>var th32DefaultHeapID: ULong</code></li><li><code>var th32ModuleID: UInt</code></li><li><code>var cntThreads: UInt</code></li><li><code>var th32ParentProcessID: UInt</code></li><li><code>var pcPriClassBase: Int</code></li><li><code>var dwFlags: UInt</code></li><li><code>val szExeFile: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="THREADENTRY32"><code>class THREADENTRY32(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-threadentry32">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var cntUsage: UInt</code></li><li><code>var th32ThreadID: UInt</code></li><li><code>var th32OwnerProcessID: UInt</code></li><li><code>var tpBasePri: Int</code></li><li><code>var tpDeltaPri: Int</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="CreateToolhelp32Snapshot"><code>fun CreateToolhelp32Snapshot(dwFlags: UInt, th32ProcessID: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot">Microsoft</a></div>
+<div class="d" id="Heap32ListFirst"><code>fun Heap32ListFirst(hSnapshot: CPointer&lt;*&gt;?, lphl: CPointer&lt;*&gt;?): Int<br>fun Heap32ListFirst(hSnapshot: CValuesRef&lt;*&gt;?, lphl: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listfirst">Microsoft</a></div>
+<div class="d" id="Heap32ListNext"><code>fun Heap32ListNext(hSnapshot: CPointer&lt;*&gt;?, lphl: CPointer&lt;*&gt;?): Int<br>fun Heap32ListNext(hSnapshot: CValuesRef&lt;*&gt;?, lphl: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listnext">Microsoft</a></div>
+<div class="d" id="Heap32First"><code>fun Heap32First(lphe: CPointer&lt;*&gt;?, th32ProcessID: UInt, th32HeapID: ULong): Int<br>fun Heap32First(lphe: CValuesRef&lt;*&gt;?, th32ProcessID: UInt, th32HeapID: ULong): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32first">Microsoft</a></div>
+<div class="d" id="Heap32Next"><code>fun Heap32Next(lphe: CPointer&lt;*&gt;?): Int<br>fun Heap32Next(lphe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32next">Microsoft</a></div>
+<div class="d" id="Toolhelp32ReadProcessMemory"><code>fun Toolhelp32ReadProcessMemory(th32ProcessID: UInt, lpBaseAddress: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, cbRead: ULong, lpNumberOfBytesRead: CPointer&lt;*&gt;?): Int<br>fun Toolhelp32ReadProcessMemory(th32ProcessID: UInt, lpBaseAddress: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, cbRead: ULong, lpNumberOfBytesRead: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-toolhelp32readprocessmemory">Microsoft</a></div>
+<div class="d" id="Process32FirstW"><code>fun Process32FirstW(hSnapshot: CPointer&lt;*&gt;?, lppe: CPointer&lt;*&gt;?): Int<br>fun Process32FirstW(hSnapshot: CValuesRef&lt;*&gt;?, lppe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32firstw">Microsoft</a></div>
+<div class="d" id="Process32NextW"><code>fun Process32NextW(hSnapshot: CPointer&lt;*&gt;?, lppe: CPointer&lt;*&gt;?): Int<br>fun Process32NextW(hSnapshot: CValuesRef&lt;*&gt;?, lppe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw">Microsoft</a></div>
+<div class="d" id="Process32First"><code>fun Process32First(hSnapshot: CPointer&lt;*&gt;?, lppe: CPointer&lt;*&gt;?): Int<br>fun Process32First(hSnapshot: CValuesRef&lt;*&gt;?, lppe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32first">Microsoft</a></div>
+<div class="d" id="Process32Next"><code>fun Process32Next(hSnapshot: CPointer&lt;*&gt;?, lppe: CPointer&lt;*&gt;?): Int<br>fun Process32Next(hSnapshot: CValuesRef&lt;*&gt;?, lppe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32next">Microsoft</a></div>
+<div class="d" id="Thread32First"><code>fun Thread32First(hSnapshot: CPointer&lt;*&gt;?, lpte: CPointer&lt;*&gt;?): Int<br>fun Thread32First(hSnapshot: CValuesRef&lt;*&gt;?, lpte: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first">Microsoft</a></div>
+<div class="d" id="Thread32Next"><code>fun Thread32Next(hSnapshot: CPointer&lt;*&gt;?, lpte: CPointer&lt;*&gt;?): Int<br>fun Thread32Next(hSnapshot: CValuesRef&lt;*&gt;?, lpte: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32next">Microsoft</a></div>
+<div class="d" id="Module32FirstW"><code>fun Module32FirstW(hSnapshot: CPointer&lt;*&gt;?, lpme: CPointer&lt;*&gt;?): Int<br>fun Module32FirstW(hSnapshot: CValuesRef&lt;*&gt;?, lpme: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32firstw">Microsoft</a></div>
+<div class="d" id="Module32NextW"><code>fun Module32NextW(hSnapshot: CPointer&lt;*&gt;?, lpme: CPointer&lt;*&gt;?): Int<br>fun Module32NextW(hSnapshot: CValuesRef&lt;*&gt;?, lpme: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32nextw">Microsoft</a></div>
+<div class="d" id="Module32First"><code>fun Module32First(hSnapshot: CPointer&lt;*&gt;?, lpme: CPointer&lt;*&gt;?): Int<br>fun Module32First(hSnapshot: CValuesRef&lt;*&gt;?, lpme: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32first">Microsoft</a></div>
+<div class="d" id="Module32Next"><code>fun Module32Next(hSnapshot: CPointer&lt;*&gt;?, lpme: CPointer&lt;*&gt;?): Int<br>fun Module32Next(hSnapshot: CValuesRef&lt;*&gt;?, lpme: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32next">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="MAX_MODULE_NAME32"><code>const val MAX_MODULE_NAME32: UInt = 0xffu</code></div>
+<div class="d" id="HF32_DEFAULT"><code>const val HF32_DEFAULT: UInt = 0x1u</code></div>
+<div class="d" id="HF32_SHARED"><code>const val HF32_SHARED: UInt = 0x2u</code></div>
+<div class="d" id="TH32CS_INHERIT"><code>const val TH32CS_INHERIT: UInt = 0x80000000u</code></div>
+<div class="d" id="TH32CS_SNAPALL"><code>const val TH32CS_SNAPALL: UInt = 0xfu</code></div>
+<div class="d" id="TH32CS_SNAPHEAPLIST"><code>const val TH32CS_SNAPHEAPLIST: UInt = 0x1u</code></div>
+<div class="d" id="TH32CS_SNAPMODULE"><code>const val TH32CS_SNAPMODULE: UInt = 0x8u</code></div>
+<div class="d" id="TH32CS_SNAPMODULE32"><code>const val TH32CS_SNAPMODULE32: UInt = 0x10u</code></div>
+<div class="d" id="TH32CS_SNAPPROCESS"><code>const val TH32CS_SNAPPROCESS: UInt = 0x2u</code></div>
+<div class="d" id="TH32CS_SNAPTHREAD"><code>const val TH32CS_SNAPTHREAD: UInt = 0x4u</code></div>
+<div class="d" id="LF32_FIXED"><code>const val LF32_FIXED: UInt = 0x1u</code></div>
+<div class="d" id="LF32_FREE"><code>const val LF32_FREE: UInt = 0x2u</code></div>
+<div class="d" id="LF32_MOVEABLE"><code>const val LF32_MOVEABLE: UInt = 0x4u</code></div>
+</main>
+</body>
+</html>

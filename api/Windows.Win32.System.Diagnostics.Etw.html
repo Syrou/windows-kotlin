@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Diagnostics.Etw</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Diagnostics.Etw</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-diagnostics-etw:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.diagnostics.etw.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CLASSIC_EVENT_ID"><code>class CLASSIC_EVENT_ID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-classic_event_id">Microsoft</a><ul><li><code>val EventGuid: GUID</code></li><li><code>var Type: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CONTROLTRACE_HANDLE"><code>class CONTROLTRACE_HANDLE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Value: ULong</code></li></ul></div>
+<div class="d" id="DECODING_SOURCE"><code>typealias DECODING_SOURCE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ne-tdh-decoding_source">Microsoft</a></div>
+<div class="d" id="ENABLECALLBACK_ENABLED_STATE"><code>typealias ENABLECALLBACK_ENABLED_STATE = UInt</code></div>
+<div class="d" id="ENABLE_TRACE_PARAMETERS"><code>class ENABLE_TRACE_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-enable_trace_parameters">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var EnableProperty: UInt</code></li><li><code>var ControlFlags: UInt</code></li><li><code>val SourceId: GUID</code></li><li><code>var EnableFilterDesc: COpaquePointer?</code></li><li><code>var FilterDescCount: UInt</code></li></ul></div>
+<div class="d" id="ENABLE_TRACE_PARAMETERS_V1"><code>class ENABLE_TRACE_PARAMETERS_V1(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-enable_trace_parameters_v1">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var EnableProperty: UInt</code></li><li><code>var ControlFlags: UInt</code></li><li><code>val SourceId: GUID</code></li><li><code>var EnableFilterDesc: COpaquePointer?</code></li></ul></div>
+<div class="d" id="ETW_BUFFER_CALLBACK_INFORMATION"><code>class ETW_BUFFER_CALLBACK_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-etw_buffer_callback_information">Microsoft</a><ul><li><code>val TraceHandle: PROCESSTRACE_HANDLE</code></li><li><code>var LogfileHeader: COpaquePointer?</code></li><li><code>var BuffersRead: UInt</code></li></ul></div>
+<div class="d" id="ETW_BUFFER_CONTEXT"><code>class ETW_BUFFER_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-etw_buffer_context">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var LoggerId: UShort</code></li></ul></div>
+<div class="d" id="ETW_BUFFER_HEADER"><code>class ETW_BUFFER_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-etw_buffer_header">Microsoft</a><ul><li><code>val Reserved1: CPointer&lt;UIntVar&gt;</code></li><li><code>var TimeStamp: Long</code></li><li><code>val Reserved2: CPointer&lt;UIntVar&gt;</code></li><li><code>val ClientContext: ETW_BUFFER_CONTEXT</code></li><li><code>var Reserved3: UInt</code></li><li><code>var FilledBytes: UInt</code></li><li><code>val Reserved4: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="ETW_COMPRESSION_RESUMPTION_MODE"><code>typealias ETW_COMPRESSION_RESUMPTION_MODE = Int</code></div>
+<div class="d" id="ETW_CONTEXT_REGISTER_TYPES"><code>typealias ETW_CONTEXT_REGISTER_TYPES = Int</code></div>
+<div class="d" id="ETW_OPEN_TRACE_OPTIONS"><code>class ETW_OPEN_TRACE_OPTIONS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-etw_open_trace_options">Microsoft</a><ul><li><code>var ProcessTraceModes: Int</code></li><li><code>var EventCallback: COpaquePointer?</code></li><li><code>var EventCallbackContext: COpaquePointer?</code></li><li><code>var BufferCallback: COpaquePointer?</code></li><li><code>var BufferCallbackContext: COpaquePointer?</code></li></ul></div>
+<div class="d" id="ETW_PMC_COUNTER_OWNER"><code>class ETW_PMC_COUNTER_OWNER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var OwnerType: Int</code></li><li><code>var ProfileSource: UInt</code></li><li><code>var OwnerTag: UInt</code></li></ul></div>
+<div class="d" id="ETW_PMC_COUNTER_OWNERSHIP_STATUS"><code>class ETW_PMC_COUNTER_OWNERSHIP_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ProcessorNumber: UInt</code></li><li><code>var NumberOfCounters: UInt</code></li><li><code>val CounterOwners: CPointer&lt;ETW_PMC_COUNTER_OWNER&gt;</code></li></ul></div>
+<div class="d" id="ETW_PMC_COUNTER_OWNER_TYPE"><code>typealias ETW_PMC_COUNTER_OWNER_TYPE = Int</code></div>
+<div class="d" id="ETW_PMC_SESSION_INFO"><code>class ETW_PMC_SESSION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NextEntryOffset: UInt</code></li><li><code>var LoggerId: UShort</code></li><li><code>var Reserved: UShort</code></li><li><code>var ProfileSourceCount: UInt</code></li><li><code>var HookIdCount: UInt</code></li></ul></div>
+<div class="d" id="ETW_PROCESS_HANDLE_INFO_TYPE"><code>typealias ETW_PROCESS_HANDLE_INFO_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ne-evntrace-etw_process_handle_info_type">Microsoft</a></div>
+<div class="d" id="ETW_PROCESS_TRACE_MODES"><code>typealias ETW_PROCESS_TRACE_MODES = Int</code></div>
+<div class="d" id="ETW_PROVIDER_TRAIT_TYPE"><code>typealias ETW_PROVIDER_TRAIT_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ne-evntcons-etw_provider_trait_type">Microsoft</a></div>
+<div class="d" id="ETW_TRACE_PARTITION_INFORMATION"><code>class ETW_TRACE_PARTITION_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-etw_trace_partition_information">Microsoft</a><ul><li><code>val PartitionId: GUID</code></li><li><code>val ParentId: GUID</code></li><li><code>var QpcOffsetFromRoot: Long</code></li><li><code>var PartitionType: UInt</code></li></ul></div>
+<div class="d" id="ETW_TRACE_PARTITION_INFORMATION_V2"><code>class ETW_TRACE_PARTITION_INFORMATION_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var QpcOffsetFromRoot: Long</code></li><li><code>var PartitionType: UInt</code></li><li><code>var PartitionId: COpaquePointer?</code></li><li><code>var ParentId: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EVENTSECURITYOPERATION"><code>typealias EVENTSECURITYOPERATION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ne-evntcons-eventsecurityoperation">Microsoft</a></div>
+<div class="d" id="EVENT_DATA_DESCRIPTOR"><code>class EVENT_DATA_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_data_descriptor">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Ptr: ULong</code></li><li><code>var Size: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="EVENT_DESCRIPTOR"><code>class EVENT_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_descriptor">Microsoft</a><ul><li><code>var Id: UShort</code></li><li><code>var Version: UByte</code></li><li><code>var Channel: UByte</code></li><li><code>var Level: UByte</code></li><li><code>var Opcode: UByte</code></li><li><code>var Task: UShort</code></li><li><code>var Keyword: ULong</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_EVENT_KEY"><code>class EVENT_EXTENDED_ITEM_EVENT_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_event_key">Microsoft</a><ul><li><code>var Key: ULong</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_INSTANCE"><code>class EVENT_EXTENDED_ITEM_INSTANCE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_instance">Microsoft</a><ul><li><code>var InstanceId: UInt</code></li><li><code>var ParentInstanceId: UInt</code></li><li><code>val ParentGuid: GUID</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_PEBS_INDEX"><code>class EVENT_EXTENDED_ITEM_PEBS_INDEX(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_pebs_index">Microsoft</a><ul><li><code>var PebsIndex: ULong</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_PMC_COUNTERS"><code>class EVENT_EXTENDED_ITEM_PMC_COUNTERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_pmc_counters">Microsoft</a><ul><li><code>val Counter: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_PROCESS_START_KEY"><code>class EVENT_EXTENDED_ITEM_PROCESS_START_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_process_start_key">Microsoft</a><ul><li><code>var ProcessStartKey: ULong</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_RELATED_ACTIVITYID"><code>class EVENT_EXTENDED_ITEM_RELATED_ACTIVITYID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_related_activityid">Microsoft</a><ul><li><code>val RelatedActivityId: GUID</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_STACK_KEY32"><code>class EVENT_EXTENDED_ITEM_STACK_KEY32(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_stack_key32">Microsoft</a><ul><li><code>var MatchId: ULong</code></li><li><code>var StackKey: UInt</code></li><li><code>var Padding: UInt</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_STACK_KEY64"><code>class EVENT_EXTENDED_ITEM_STACK_KEY64(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_stack_key64">Microsoft</a><ul><li><code>var MatchId: ULong</code></li><li><code>var StackKey: ULong</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_STACK_TRACE32"><code>class EVENT_EXTENDED_ITEM_STACK_TRACE32(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_stack_trace32">Microsoft</a><ul><li><code>var MatchId: ULong</code></li><li><code>val Address: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_STACK_TRACE64"><code>class EVENT_EXTENDED_ITEM_STACK_TRACE64(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_stack_trace64">Microsoft</a><ul><li><code>var MatchId: ULong</code></li><li><code>val Address: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="EVENT_EXTENDED_ITEM_TS_ID"><code>class EVENT_EXTENDED_ITEM_TS_ID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_extended_item_ts_id">Microsoft</a><ul><li><code>var SessionId: UInt</code></li></ul></div>
+<div class="d" id="EVENT_FIELD_TYPE"><code>typealias EVENT_FIELD_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ne-tdh-event_field_type">Microsoft</a></div>
+<div class="d" id="EVENT_FILTER_DESCRIPTOR"><code>class EVENT_FILTER_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_filter_descriptor">Microsoft</a><ul><li><code>var Ptr: ULong</code></li><li><code>var Size: UInt</code></li><li><code>var Type: UInt</code></li></ul></div>
+<div class="d" id="EVENT_FILTER_EVENT_ID"><code>class EVENT_FILTER_EVENT_ID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_filter_event_id">Microsoft</a><ul><li><code>var FilterIn: UByte</code></li><li><code>var Reserved: UByte</code></li><li><code>var Count: UShort</code></li><li><code>val Events: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="EVENT_FILTER_EVENT_NAME"><code>class EVENT_FILTER_EVENT_NAME(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_filter_event_name">Microsoft</a><ul><li><code>var MatchAnyKeyword: ULong</code></li><li><code>var MatchAllKeyword: ULong</code></li><li><code>var Level: UByte</code></li><li><code>var FilterIn: UByte</code></li><li><code>var NameCount: UShort</code></li><li><code>val Names: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="EVENT_FILTER_HEADER"><code>class EVENT_FILTER_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_filter_header">Microsoft</a><ul><li><code>var Id: UShort</code></li><li><code>var Version: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>var InstanceId: ULong</code></li><li><code>var Size: UInt</code></li><li><code>var NextOffset: UInt</code></li></ul></div>
+<div class="d" id="EVENT_FILTER_LEVEL_KW"><code>class EVENT_FILTER_LEVEL_KW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_filter_level_kw">Microsoft</a><ul><li><code>var MatchAnyKeyword: ULong</code></li><li><code>var MatchAllKeyword: ULong</code></li><li><code>var Level: UByte</code></li><li><code>var FilterIn: UByte</code></li></ul></div>
+<div class="d" id="EVENT_HEADER"><code>class EVENT_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_header">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Size: UShort</code></li><li><code>var HeaderType: UShort</code></li><li><code>var Flags: UShort</code></li><li><code>var EventProperty: UShort</code></li><li><code>var ThreadId: UInt</code></li><li><code>var ProcessId: UInt</code></li><li><code>var TimeStamp: Long</code></li><li><code>val ProviderId: GUID</code></li><li><code>val EventDescriptor: EVENT_DESCRIPTOR</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>val ActivityId: GUID</code></li></ul></div>
+<div class="d" id="EVENT_HEADER_EXTENDED_DATA_ITEM"><code>class EVENT_HEADER_EXTENDED_DATA_ITEM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_header_extended_data_item">Microsoft</a><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Reserved1: UShort</code></li><li><code>var ExtType: UShort</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var DataSize: UShort</code></li><li><code>var DataPtr: ULong</code></li></ul></div>
+<div class="d" id="EVENT_INFO_CLASS"><code>typealias EVENT_INFO_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/ne-evntprov-event_info_class">Microsoft</a></div>
+<div class="d" id="EVENT_INSTANCE_HEADER"><code>class EVENT_INSTANCE_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_instance_header">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Size: UShort</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>var ThreadId: UInt</code></li><li><code>var ProcessId: UInt</code></li><li><code>var TimeStamp: Long</code></li><li><code>var RegHandle: ULong</code></li><li><code>var InstanceId: UInt</code></li><li><code>var ParentInstanceId: UInt</code></li><li><code>val Anonymous3: _Anonymous3_e__Union</code></li><li><code>var ParentRegHandle: ULong</code></li></ul></div>
+<div class="d" id="EVENT_INSTANCE_INFO"><code>class EVENT_INSTANCE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_instance_info">Microsoft</a><ul><li><code>var RegHandle: COpaquePointer?</code></li><li><code>var InstanceId: UInt</code></li></ul></div>
+<div class="d" id="EVENT_MAP_ENTRY"><code>class EVENT_MAP_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-event_map_entry">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var OutputOffset: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="EVENT_MAP_INFO"><code>class EVENT_MAP_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-event_map_info">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var NameOffset: UInt</code></li><li><code>var Flag: Int</code></li><li><code>var EntryCount: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>val MapEntryArray: CPointer&lt;EVENT_MAP_ENTRY&gt;</code></li></ul></div>
+<div class="d" id="EVENT_PROPERTY_INFO"><code>class EVENT_PROPERTY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-event_property_info">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous4_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Flags: Int</code></li><li><code>var NameOffset: UInt</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>val Anonymous3: _Anonymous3_e__Union</code></li><li><code>val Anonymous4: _Anonymous4_e__Union</code></li></ul></div>
+<div class="d" id="EVENT_RECORD"><code>class EVENT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_record">Microsoft</a><ul><li><code>val EventHeader: EVENT_HEADER</code></li><li><code>val BufferContext: ETW_BUFFER_CONTEXT</code></li><li><code>var ExtendedDataCount: UShort</code></li><li><code>var UserDataLength: UShort</code></li><li><code>var ExtendedData: COpaquePointer?</code></li><li><code>var UserData: COpaquePointer?</code></li><li><code>var UserContext: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EVENT_TRACE"><code>class EVENT_TRACE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_trace">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Header: EVENT_TRACE_HEADER</code></li><li><code>var InstanceId: UInt</code></li><li><code>var ParentInstanceId: UInt</code></li><li><code>val ParentGuid: GUID</code></li><li><code>var MofData: COpaquePointer?</code></li><li><code>var MofLength: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="EVENT_TRACE_CONTROL"><code>typealias EVENT_TRACE_CONTROL = UInt</code></div>
+<div class="d" id="EVENT_TRACE_FLAG"><code>typealias EVENT_TRACE_FLAG = UInt</code></div>
+<div class="d" id="EVENT_TRACE_HEADER"><code>class EVENT_TRACE_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_trace_header">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous4_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Size: UShort</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>var ThreadId: UInt</code></li><li><code>var ProcessId: UInt</code></li><li><code>var TimeStamp: Long</code></li><li><code>val Anonymous3: _Anonymous3_e__Union</code></li><li><code>val Anonymous4: _Anonymous4_e__Union</code></li></ul></div>
+<div class="d" id="EVENT_TRACE_LOGFILEA"><code>class EVENT_TRACE_LOGFILEA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_trace_logfilea">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var LogFileName: COpaquePointer?</code></li><li><code>var LoggerName: COpaquePointer?</code></li><li><code>var CurrentTime: Long</code></li><li><code>var BuffersRead: UInt</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val CurrentEvent: EVENT_TRACE</code></li><li><code>val LogfileHeader: TRACE_LOGFILE_HEADER</code></li><li><code>var BufferCallback: COpaquePointer?</code></li><li><code>var BufferSize: UInt</code></li><li><code>var Filled: UInt</code></li><li><code>var EventsLost: UInt</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>var IsKernelTrace: UInt</code></li><li><code>var Context: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EVENT_TRACE_LOGFILEW"><code>class EVENT_TRACE_LOGFILEW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_trace_logfilew">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var LogFileName: COpaquePointer?</code></li><li><code>var LoggerName: COpaquePointer?</code></li><li><code>var CurrentTime: Long</code></li><li><code>var BuffersRead: UInt</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val CurrentEvent: EVENT_TRACE</code></li><li><code>val LogfileHeader: TRACE_LOGFILE_HEADER</code></li><li><code>var BufferCallback: COpaquePointer?</code></li><li><code>var BufferSize: UInt</code></li><li><code>var Filled: UInt</code></li><li><code>var EventsLost: UInt</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>var IsKernelTrace: UInt</code></li><li><code>var Context: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EVENT_TRACE_PROPERTIES"><code>class EVENT_TRACE_PROPERTIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_trace_properties">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Wnode: WNODE_HEADER</code></li><li><code>var BufferSize: UInt</code></li><li><code>var MinimumBuffers: UInt</code></li><li><code>var MaximumBuffers: UInt</code></li><li><code>var MaximumFileSize: UInt</code></li><li><code>var LogFileMode: UInt</code></li><li><code>var FlushTimer: UInt</code></li><li><code>var EnableFlags: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var NumberOfBuffers: UInt</code></li><li><code>var FreeBuffers: UInt</code></li><li><code>var EventsLost: UInt</code></li><li><code>var BuffersWritten: UInt</code></li><li><code>var LogBuffersLost: UInt</code></li><li><code>var RealTimeBuffersLost: UInt</code></li><li><code>var LoggerThreadId: COpaquePointer?</code></li><li><code>var LogFileNameOffset: UInt</code></li><li><code>var LoggerNameOffset: UInt</code></li></ul></div>
+<div class="d" id="EVENT_TRACE_PROPERTIES_V2"><code>class EVENT_TRACE_PROPERTIES_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-event_trace_properties_v2">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Wnode: WNODE_HEADER</code></li><li><code>var BufferSize: UInt</code></li><li><code>var MinimumBuffers: UInt</code></li><li><code>var MaximumBuffers: UInt</code></li><li><code>var MaximumFileSize: UInt</code></li><li><code>var LogFileMode: UInt</code></li><li><code>var FlushTimer: UInt</code></li><li><code>var EnableFlags: UInt</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>var NumberOfBuffers: UInt</code></li><li><code>var FreeBuffers: UInt</code></li><li><code>var EventsLost: UInt</code></li><li><code>var BuffersWritten: UInt</code></li><li><code>var LogBuffersLost: UInt</code></li><li><code>var RealTimeBuffersLost: UInt</code></li><li><code>var LoggerThreadId: COpaquePointer?</code></li><li><code>var LogFileNameOffset: UInt</code></li><li><code>var LoggerNameOffset: UInt</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>var FilterDescCount: UInt</code></li><li><code>var FilterDesc: COpaquePointer?</code></li><li><code>val Anonymous3: _Anonymous3_e__Union</code></li></ul></div>
+<div class="d" id="ITraceEvent"><code>open class ITraceEvent(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/relogger/nn-relogger-itraceevent">Microsoft</a><ul><li><code>fun Clone(NewEvent: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Clone(NewEvent: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetUserContext(UserContext: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetUserContext(UserContext: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetEventRecord(EventRecord: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetEventRecord(EventRecord: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetPayload(Payload: CPointer&lt;*&gt;?, PayloadSize: UInt): Int</code></li><li><code>fun SetPayload(Payload: CValuesRef&lt;*&gt;?, PayloadSize: UInt): Int</code></li><li><code>fun SetEventDescriptor(EventDescriptor: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetEventDescriptor(EventDescriptor: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetProcessId(ProcessId: UInt): Int</code></li><li><code>fun SetProcessorIndex(ProcessorIndex: UInt): Int</code></li><li><code>fun SetThreadId(ThreadId: UInt): Int</code></li><li><code>fun SetThreadTimes(KernelTime: UInt, UserTime: UInt): Int</code></li><li><code>fun SetActivityId(ActivityId: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetActivityId(ActivityId: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetTimeStamp(TimeStamp: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetTimeStamp(TimeStamp: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetProviderId(ProviderId: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetProviderId(ProviderId: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ITraceEvent.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ITraceEventImpl"><code>interface ITraceEventImpl</code><ul><li><code>fun Clone(NewEvent: COpaquePointer?): Int</code></li><li><code>fun GetUserContext(UserContext: COpaquePointer?): Int</code></li><li><code>fun GetEventRecord(EventRecord: COpaquePointer?): Int</code></li><li><code>fun SetPayload(Payload: COpaquePointer?, PayloadSize: UInt): Int</code></li><li><code>fun SetEventDescriptor(EventDescriptor: COpaquePointer?): Int</code></li><li><code>fun SetProcessId(ProcessId: UInt): Int</code></li><li><code>fun SetProcessorIndex(ProcessorIndex: UInt): Int</code></li><li><code>fun SetThreadId(ThreadId: UInt): Int</code></li><li><code>fun SetThreadTimes(KernelTime: UInt, UserTime: UInt): Int</code></li><li><code>fun SetActivityId(ActivityId: COpaquePointer?): Int</code></li><li><code>fun SetTimeStamp(TimeStamp: COpaquePointer?): Int</code></li><li><code>fun SetProviderId(ProviderId: COpaquePointer?): Int</code></li><li><code>ITraceEventImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ITraceEventImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ITraceEventCallback"><code>open class ITraceEventCallback(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/relogger/nn-relogger-itraceeventcallback">Microsoft</a><ul><li><code>fun OnBeginProcessTrace(HeaderEvent: CPointer&lt;*&gt;?, Relogger: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OnBeginProcessTrace(HeaderEvent: CValuesRef&lt;*&gt;?, Relogger: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun OnFinalizeProcessTrace(Relogger: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OnFinalizeProcessTrace(Relogger: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun OnEvent(Event: CPointer&lt;*&gt;?, Relogger: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OnEvent(Event: CValuesRef&lt;*&gt;?, Relogger: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ITraceEventCallback.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ITraceEventCallbackImpl"><code>interface ITraceEventCallbackImpl</code><ul><li><code>fun OnBeginProcessTrace(HeaderEvent: COpaquePointer?, Relogger: COpaquePointer?): Int</code></li><li><code>fun OnFinalizeProcessTrace(Relogger: COpaquePointer?): Int</code></li><li><code>fun OnEvent(Event: COpaquePointer?, Relogger: COpaquePointer?): Int</code></li><li><code>ITraceEventCallbackImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ITraceEventCallbackImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ITraceRelogger"><code>open class ITraceRelogger(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/relogger/nn-relogger-itracerelogger">Microsoft</a><ul><li><code>fun AddLogfileTraceStream(LogfileName: CPointer&lt;*&gt;?, UserContext: CPointer&lt;*&gt;?, TraceStreamId: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AddLogfileTraceStream(LogfileName: CValuesRef&lt;*&gt;?, UserContext: CValuesRef&lt;*&gt;?, TraceStreamId: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun AddRealtimeTraceStream(LoggerName: CPointer&lt;*&gt;?, UserContext: CPointer&lt;*&gt;?, TraceStreamId: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AddRealtimeTraceStream(LoggerName: CValuesRef&lt;*&gt;?, UserContext: CValuesRef&lt;*&gt;?, TraceStreamId: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RegisterCallback(Callback: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RegisterCallback(Callback: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Inject(Event: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Inject(Event: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CreateEventInstance(TraceStreamId: ULong, Flags: UInt, Event: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateEventInstance(TraceStreamId: ULong, Flags: UInt, Event: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ProcessTrace(): Int</code></li><li><code>fun SetOutputFilename(LogfileName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetOutputFilename(LogfileName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetCompressionMode(CompressionMode: UByte): Int</code></li><li><code>fun Cancel(): Int</code></li><li><code>ITraceRelogger.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ITraceReloggerImpl"><code>interface ITraceReloggerImpl</code><ul><li><code>fun AddLogfileTraceStream(LogfileName: COpaquePointer?, UserContext: COpaquePointer?, TraceStreamId: COpaquePointer?): Int</code></li><li><code>fun AddRealtimeTraceStream(LoggerName: COpaquePointer?, UserContext: COpaquePointer?, TraceStreamId: COpaquePointer?): Int</code></li><li><code>fun RegisterCallback(Callback: COpaquePointer?): Int</code></li><li><code>fun Inject(Event: COpaquePointer?): Int</code></li><li><code>fun CreateEventInstance(TraceStreamId: ULong, Flags: UInt, Event: COpaquePointer?): Int</code></li><li><code>fun ProcessTrace(): Int</code></li><li><code>fun SetOutputFilename(LogfileName: COpaquePointer?): Int</code></li><li><code>fun SetCompressionMode(CompressionMode: UByte): Int</code></li><li><code>fun Cancel(): Int</code></li><li><code>ITraceReloggerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ITraceReloggerImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="MAP_FLAGS"><code>typealias MAP_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ne-tdh-map_flags">Microsoft</a></div>
+<div class="d" id="MAP_VALUETYPE"><code>typealias MAP_VALUETYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ne-tdh-map_valuetype">Microsoft</a></div>
+<div class="d" id="MOF_FIELD"><code>class MOF_FIELD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-mof_field">Microsoft</a><ul><li><code>var DataPtr: ULong</code></li><li><code>var Length: UInt</code></li><li><code>var DataType: UInt</code></li></ul></div>
+<div class="d" id="OFFSETINSTANCEDATAANDLENGTH"><code>class OFFSETINSTANCEDATAANDLENGTH(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var OffsetInstanceData: UInt</code></li><li><code>var LengthInstanceData: UInt</code></li></ul></div>
+<div class="d" id="PAYLOAD_FILTER_PREDICATE"><code>class PAYLOAD_FILTER_PREDICATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-payload_filter_predicate">Microsoft</a><ul><li><code>var FieldName: COpaquePointer?</code></li><li><code>var CompareOp: UShort</code></li><li><code>var Value: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PAYLOAD_OPERATOR"><code>typealias PAYLOAD_OPERATOR = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ne-tdh-payload_operator">Microsoft</a></div>
+<div class="d" id="PROCESSTRACE_HANDLE"><code>class PROCESSTRACE_HANDLE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Value: ULong</code></li></ul></div>
+<div class="d" id="PROFILE_SOURCE_INFO"><code>class PROFILE_SOURCE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NextEntryOffset: UInt</code></li><li><code>var Source: UInt</code></li><li><code>var MinInterval: UInt</code></li><li><code>var MaxInterval: UInt</code></li><li><code>var Reserved: ULong</code></li><li><code>val Description: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="PROPERTY_DATA_DESCRIPTOR"><code>class PROPERTY_DATA_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-property_data_descriptor">Microsoft</a><ul><li><code>var PropertyName: ULong</code></li><li><code>var ArrayIndex: UInt</code></li><li><code>var Reserved: UInt</code></li></ul></div>
+<div class="d" id="PROPERTY_FLAGS"><code>typealias PROPERTY_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ne-tdh-property_flags">Microsoft</a></div>
+<div class="d" id="PROVIDER_ENUMERATION_INFO"><code>class PROVIDER_ENUMERATION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-provider_enumeration_info">Microsoft</a><ul><li><code>var NumberOfProviders: UInt</code></li><li><code>var Reserved: UInt</code></li><li><code>val TraceProviderInfoArray: CPointer&lt;TRACE_PROVIDER_INFO&gt;</code></li></ul></div>
+<div class="d" id="PROVIDER_EVENT_INFO"><code>class PROVIDER_EVENT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-provider_event_info">Microsoft</a><ul><li><code>var NumberOfEvents: UInt</code></li><li><code>var Reserved: UInt</code></li><li><code>val EventDescriptorsArray: CPointer&lt;EVENT_DESCRIPTOR&gt;</code></li></ul></div>
+<div class="d" id="PROVIDER_FIELD_INFO"><code>class PROVIDER_FIELD_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-provider_field_info">Microsoft</a><ul><li><code>var NameOffset: UInt</code></li><li><code>var DescriptionOffset: UInt</code></li><li><code>var Value: ULong</code></li></ul></div>
+<div class="d" id="PROVIDER_FIELD_INFOARRAY"><code>class PROVIDER_FIELD_INFOARRAY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-provider_field_infoarray">Microsoft</a><ul><li><code>var NumberOfElements: UInt</code></li><li><code>var FieldType: Int</code></li><li><code>val FieldInfoArray: CPointer&lt;PROVIDER_FIELD_INFO&gt;</code></li></ul></div>
+<div class="d" id="PROVIDER_FILTER_INFO"><code>class PROVIDER_FILTER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-provider_filter_info">Microsoft</a><ul><li><code>var Id: UByte</code></li><li><code>var Version: UByte</code></li><li><code>var MessageOffset: UInt</code></li><li><code>var Reserved: UInt</code></li><li><code>var PropertyCount: UInt</code></li><li><code>val EventPropertyInfoArray: CPointer&lt;EVENT_PROPERTY_INFO&gt;</code></li></ul></div>
+<div class="d" id="REGHANDLE"><code>typealias REGHANDLE = Long</code></div>
+<div class="d" id="RELOGSTREAM_HANDLE"><code>class RELOGSTREAM_HANDLE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Value: ULong</code></li></ul></div>
+<div class="d" id="TDH_CONTEXT"><code>class TDH_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-tdh_context">Microsoft</a><ul><li><code>var ParameterValue: ULong</code></li><li><code>var ParameterType: Int</code></li><li><code>var ParameterSize: UInt</code></li></ul></div>
+<div class="d" id="TDH_CONTEXT_TYPE"><code>typealias TDH_CONTEXT_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ne-tdh-tdh_context_type">Microsoft</a></div>
+<div class="d" id="TDH_HANDLE"><code>typealias TDH_HANDLE = Long</code></div>
+<div class="d" id="TEMPLATE_FLAGS"><code>typealias TEMPLATE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ne-tdh-template_flags">Microsoft</a></div>
+<div class="d" id="TRACE_CONTEXT_REGISTER_INFO"><code>class TRACE_CONTEXT_REGISTER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RegisterTypes: Int</code></li><li><code>var Reserved: UInt</code></li></ul></div>
+<div class="d" id="TRACE_ENABLE_INFO"><code>class TRACE_ENABLE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-trace_enable_info">Microsoft</a><ul><li><code>var IsEnabled: UInt</code></li><li><code>var Level: UByte</code></li><li><code>var Reserved1: UByte</code></li><li><code>var LoggerId: UShort</code></li><li><code>var EnableProperty: UInt</code></li><li><code>var Reserved2: UInt</code></li><li><code>var MatchAnyKeyword: ULong</code></li><li><code>var MatchAllKeyword: ULong</code></li></ul></div>
+<div class="d" id="TRACE_EVENT_INFO"><code>class TRACE_EVENT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-trace_event_info">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous3_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val ProviderGuid: GUID</code></li><li><code>val EventGuid: GUID</code></li><li><code>val EventDescriptor: EVENT_DESCRIPTOR</code></li><li><code>var DecodingSource: Int</code></li><li><code>var ProviderNameOffset: UInt</code></li><li><code>var LevelNameOffset: UInt</code></li><li><code>var ChannelNameOffset: UInt</code></li><li><code>var KeywordsNameOffset: UInt</code></li><li><code>var TaskNameOffset: UInt</code></li><li><code>var OpcodeNameOffset: UInt</code></li><li><code>var EventMessageOffset: UInt</code></li><li><code>var ProviderMessageOffset: UInt</code></li><li><code>var BinaryXMLOffset: UInt</code></li><li><code>var BinaryXMLSize: UInt</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>var PropertyCount: UInt</code></li><li><code>var TopLevelPropertyCount: UInt</code></li><li><code>val Anonymous3: _Anonymous3_e__Union</code></li><li><code>val EventPropertyInfoArray: CPointer&lt;EVENT_PROPERTY_INFO&gt;</code></li></ul></div>
+<div class="d" id="TRACE_GUID_INFO"><code>class TRACE_GUID_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-trace_guid_info">Microsoft</a><ul><li><code>var InstanceCount: UInt</code></li><li><code>var Reserved: UInt</code></li></ul></div>
+<div class="d" id="TRACE_GUID_PROPERTIES"><code>class TRACE_GUID_PROPERTIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-trace_guid_properties">Microsoft</a><ul><li><code>val Guid: GUID</code></li><li><code>var GuidType: UInt</code></li><li><code>var LoggerId: UInt</code></li><li><code>var EnableLevel: UInt</code></li><li><code>var EnableFlags: UInt</code></li><li><code>var IsEnable: UByte</code></li></ul></div>
+<div class="d" id="TRACE_GUID_REGISTRATION"><code>class TRACE_GUID_REGISTRATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-trace_guid_registration">Microsoft</a><ul><li><code>var Guid: COpaquePointer?</code></li><li><code>var RegHandle: COpaquePointer?</code></li></ul></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION"><code>typealias TRACE_LBR_CONFIGURATION = Int</code></div>
+<div class="d" id="TRACE_LOGFILE_HEADER"><code>class TRACE_LOGFILE_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-trace_logfile_header">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var BufferSize: UInt</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>var ProviderVersion: UInt</code></li><li><code>var NumberOfProcessors: UInt</code></li><li><code>var EndTime: Long</code></li><li><code>var TimerResolution: UInt</code></li><li><code>var MaximumFileSize: UInt</code></li><li><code>var LogFileMode: UInt</code></li><li><code>var BuffersWritten: UInt</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>var LoggerName: COpaquePointer?</code></li><li><code>var LogFileName: COpaquePointer?</code></li><li><code>val TimeZone: windows.win32.system.time.TIME_ZONE_INFORMATION</code></li><li><code>var BootTime: Long</code></li><li><code>var PerfFreq: Long</code></li><li><code>var StartTime: Long</code></li><li><code>var ReservedFlags: UInt</code></li><li><code>var BuffersLost: UInt</code></li></ul></div>
+<div class="d" id="TRACE_LOGFILE_HEADER32"><code>class TRACE_LOGFILE_HEADER32(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var BufferSize: UInt</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>var ProviderVersion: UInt</code></li><li><code>var NumberOfProcessors: UInt</code></li><li><code>var EndTime: Long</code></li><li><code>var TimerResolution: UInt</code></li><li><code>var MaximumFileSize: UInt</code></li><li><code>var LogFileMode: UInt</code></li><li><code>var BuffersWritten: UInt</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>var LoggerName: UInt</code></li><li><code>var LogFileName: UInt</code></li><li><code>val TimeZone: windows.win32.system.time.TIME_ZONE_INFORMATION</code></li><li><code>var BootTime: Long</code></li><li><code>var PerfFreq: Long</code></li><li><code>var StartTime: Long</code></li><li><code>var ReservedFlags: UInt</code></li><li><code>var BuffersLost: UInt</code></li></ul></div>
+<div class="d" id="TRACE_LOGFILE_HEADER64"><code>class TRACE_LOGFILE_HEADER64(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var BufferSize: UInt</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>var ProviderVersion: UInt</code></li><li><code>var NumberOfProcessors: UInt</code></li><li><code>var EndTime: Long</code></li><li><code>var TimerResolution: UInt</code></li><li><code>var MaximumFileSize: UInt</code></li><li><code>var LogFileMode: UInt</code></li><li><code>var BuffersWritten: UInt</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>var LoggerName: ULong</code></li><li><code>var LogFileName: ULong</code></li><li><code>val TimeZone: windows.win32.system.time.TIME_ZONE_INFORMATION</code></li><li><code>var BootTime: Long</code></li><li><code>var PerfFreq: Long</code></li><li><code>var StartTime: Long</code></li><li><code>var ReservedFlags: UInt</code></li><li><code>var BuffersLost: UInt</code></li></ul></div>
+<div class="d" id="TRACE_MESSAGE_FLAGS"><code>typealias TRACE_MESSAGE_FLAGS = UInt</code></div>
+<div class="d" id="TRACE_PERIODIC_CAPTURE_STATE_INFO"><code>class TRACE_PERIODIC_CAPTURE_STATE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-trace_periodic_capture_state_info">Microsoft</a><ul><li><code>var CaptureStateFrequencyInSeconds: UInt</code></li><li><code>var ProviderCount: UShort</code></li><li><code>var Reserved: UShort</code></li></ul></div>
+<div class="d" id="TRACE_PROFILE_INTERVAL"><code>class TRACE_PROFILE_INTERVAL(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Source: UInt</code></li><li><code>var Interval: UInt</code></li></ul></div>
+<div class="d" id="TRACE_PROVIDER_INFO"><code>class TRACE_PROVIDER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/ns-tdh-trace_provider_info">Microsoft</a><ul><li><code>val ProviderGuid: GUID</code></li><li><code>var SchemaSource: UInt</code></li><li><code>var ProviderNameOffset: UInt</code></li></ul></div>
+<div class="d" id="TRACE_PROVIDER_INSTANCE_INFO"><code>class TRACE_PROVIDER_INSTANCE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-trace_provider_instance_info">Microsoft</a><ul><li><code>var NextOffset: UInt</code></li><li><code>var EnableCount: UInt</code></li><li><code>var Pid: UInt</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<div class="d" id="TRACE_QUERY_INFO_CLASS"><code>typealias TRACE_QUERY_INFO_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ne-evntrace-trace_query_info_class">Microsoft</a></div>
+<div class="d" id="TRACE_STACK_CACHING_INFO"><code>class TRACE_STACK_CACHING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Enabled: UByte</code></li><li><code>var CacheSize: UInt</code></li><li><code>var BucketCount: UInt</code></li></ul></div>
+<div class="d" id="TRACE_VERSION_INFO"><code>class TRACE_VERSION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-trace_version_info">Microsoft</a><ul><li><code>var EtwTraceProcessingVersion: UInt</code></li><li><code>var Reserved: UInt</code></li></ul></div>
+<div class="d" id="WMIDPREQUESTCODE"><code>typealias WMIDPREQUESTCODE = Int</code></div>
+<div class="d" id="WMIREGGUIDW"><code>class WMIREGGUIDW(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Guid: GUID</code></li><li><code>var Flags: UInt</code></li><li><code>var InstanceCount: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WMIREGINFOW"><code>class WMIREGINFOW(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var BufferSize: UInt</code></li><li><code>var NextWmiRegInfo: UInt</code></li><li><code>var RegistryPath: UInt</code></li><li><code>var MofResourceName: UInt</code></li><li><code>var GuidCount: UInt</code></li><li><code>val WmiRegGuid: CPointer&lt;WMIREGGUIDW&gt;</code></li></ul></div>
+<div class="d" id="WNODE_ALL_DATA"><code>class WNODE_ALL_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val WnodeHeader: WNODE_HEADER</code></li><li><code>var DataBlockOffset: UInt</code></li><li><code>var InstanceCount: UInt</code></li><li><code>var OffsetInstanceNameOffsets: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WNODE_EVENT_ITEM"><code>class WNODE_EVENT_ITEM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val WnodeHeader: WNODE_HEADER</code></li></ul></div>
+<div class="d" id="WNODE_EVENT_REFERENCE"><code>class WNODE_EVENT_REFERENCE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val WnodeHeader: WNODE_HEADER</code></li><li><code>val TargetGuid: GUID</code></li><li><code>var TargetDataBlockSize: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WNODE_HEADER"><code>class WNODE_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/ETW/wnode-header">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var BufferSize: UInt</code></li><li><code>var ProviderId: UInt</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li><li><code>val Guid: GUID</code></li><li><code>var ClientContext: UInt</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<div class="d" id="WNODE_METHOD_ITEM"><code>class WNODE_METHOD_ITEM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val WnodeHeader: WNODE_HEADER</code></li><li><code>var OffsetInstanceName: UInt</code></li><li><code>var InstanceIndex: UInt</code></li><li><code>var MethodId: UInt</code></li><li><code>var DataBlockOffset: UInt</code></li><li><code>var SizeDataBlock: UInt</code></li><li><code>val VariableData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="WNODE_SINGLE_INSTANCE"><code>class WNODE_SINGLE_INSTANCE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val WnodeHeader: WNODE_HEADER</code></li><li><code>var OffsetInstanceName: UInt</code></li><li><code>var InstanceIndex: UInt</code></li><li><code>var DataBlockOffset: UInt</code></li><li><code>var SizeDataBlock: UInt</code></li><li><code>val VariableData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="WNODE_SINGLE_ITEM"><code>class WNODE_SINGLE_ITEM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val WnodeHeader: WNODE_HEADER</code></li><li><code>var OffsetInstanceName: UInt</code></li><li><code>var InstanceIndex: UInt</code></li><li><code>var ItemId: UInt</code></li><li><code>var DataBlockOffset: UInt</code></li><li><code>var SizeDataItem: UInt</code></li><li><code>val VariableData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="WNODE_TOO_SMALL"><code>class WNODE_TOO_SMALL(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val WnodeHeader: WNODE_HEADER</code></li><li><code>var SizeNeeded: UInt</code></li></ul></div>
+<div class="d" id="_TDH_IN_TYPE"><code>typealias _TDH_IN_TYPE = Int</code></div>
+<div class="d" id="_TDH_OUT_TYPE"><code>typealias _TDH_OUT_TYPE = Int</code></div>
+<h2>Functions</h2>
+<div class="d" id="StartTraceW"><code>fun StartTraceW(TraceId: CPointer&lt;*&gt;?, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?): UInt<br>fun StartTraceW(TraceId: CValuesRef&lt;*&gt;?, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-starttracew">Microsoft</a></div>
+<div class="d" id="StartTraceA"><code>fun StartTraceA(TraceId: CPointer&lt;*&gt;?, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?): UInt<br>fun StartTraceA(TraceId: CValuesRef&lt;*&gt;?, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-starttracea">Microsoft</a></div>
+<div class="d" id="StopTraceW"><code>fun StopTraceW(TraceId: ULong, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?): UInt<br>fun StopTraceW(TraceId: ULong, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-stoptracew">Microsoft</a></div>
+<div class="d" id="StopTraceA"><code>fun StopTraceA(TraceId: ULong, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?): UInt<br>fun StopTraceA(TraceId: ULong, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-stoptracea">Microsoft</a></div>
+<div class="d" id="QueryTraceW"><code>fun QueryTraceW(TraceId: ULong, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?): UInt<br>fun QueryTraceW(TraceId: ULong, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-querytracew">Microsoft</a></div>
+<div class="d" id="QueryTraceA"><code>fun QueryTraceA(TraceId: ULong, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?): UInt<br>fun QueryTraceA(TraceId: ULong, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-querytracea">Microsoft</a></div>
+<div class="d" id="UpdateTraceW"><code>fun UpdateTraceW(TraceId: ULong, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?): UInt<br>fun UpdateTraceW(TraceId: ULong, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-updatetracew">Microsoft</a></div>
+<div class="d" id="UpdateTraceA"><code>fun UpdateTraceA(TraceId: ULong, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?): UInt<br>fun UpdateTraceA(TraceId: ULong, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-updatetracea">Microsoft</a></div>
+<div class="d" id="FlushTraceW"><code>fun FlushTraceW(TraceId: ULong, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?): UInt<br>fun FlushTraceW(TraceId: ULong, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-flushtracew">Microsoft</a></div>
+<div class="d" id="FlushTraceA"><code>fun FlushTraceA(TraceId: ULong, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?): UInt<br>fun FlushTraceA(TraceId: ULong, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-flushtracea">Microsoft</a></div>
+<div class="d" id="ControlTraceW"><code>fun ControlTraceW(TraceId: ULong, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?, ControlCode: UInt): UInt<br>fun ControlTraceW(TraceId: ULong, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?, ControlCode: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-controltracew">Microsoft</a></div>
+<div class="d" id="ControlTraceA"><code>fun ControlTraceA(TraceId: ULong, InstanceName: CPointer&lt;*&gt;?, Properties: CPointer&lt;*&gt;?, ControlCode: UInt): UInt<br>fun ControlTraceA(TraceId: ULong, InstanceName: CValuesRef&lt;*&gt;?, Properties: CValuesRef&lt;*&gt;?, ControlCode: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-controltracea">Microsoft</a></div>
+<div class="d" id="QueryAllTracesW"><code>fun QueryAllTracesW(PropertyArray: CPointer&lt;*&gt;?, PropertyArrayCount: UInt, LoggerCount: CPointer&lt;*&gt;?): UInt<br>fun QueryAllTracesW(PropertyArray: CValuesRef&lt;*&gt;?, PropertyArrayCount: UInt, LoggerCount: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-queryalltracesw">Microsoft</a></div>
+<div class="d" id="QueryAllTracesA"><code>fun QueryAllTracesA(PropertyArray: CPointer&lt;*&gt;?, PropertyArrayCount: UInt, LoggerCount: CPointer&lt;*&gt;?): UInt<br>fun QueryAllTracesA(PropertyArray: CValuesRef&lt;*&gt;?, PropertyArrayCount: UInt, LoggerCount: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-queryalltracesa">Microsoft</a></div>
+<div class="d" id="EnableTrace"><code>fun EnableTrace(Enable: UInt, EnableFlag: UInt, EnableLevel: UInt, ControlGuid: CPointer&lt;*&gt;?, TraceId: ULong): UInt<br>fun EnableTrace(Enable: UInt, EnableFlag: UInt, EnableLevel: UInt, ControlGuid: CValuesRef&lt;*&gt;?, TraceId: ULong): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletrace">Microsoft</a></div>
+<div class="d" id="EnableTraceEx"><code>fun EnableTraceEx(ProviderId: CPointer&lt;*&gt;?, SourceId: CPointer&lt;*&gt;?, TraceId: ULong, IsEnabled: UInt, Level: UByte, MatchAnyKeyword: ULong, MatchAllKeyword: ULong, EnableProperty: UInt, EnableFilterDesc: CPointer&lt;*&gt;?): UInt<br>fun EnableTraceEx(ProviderId: CValuesRef&lt;*&gt;?, SourceId: CValuesRef&lt;*&gt;?, TraceId: ULong, IsEnabled: UInt, Level: UByte, MatchAnyKeyword: ULong, MatchAllKeyword: ULong, EnableProperty: UInt, EnableFilterDesc: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletraceex">Microsoft</a></div>
+<div class="d" id="EnableTraceEx2"><code>fun EnableTraceEx2(TraceId: ULong, ProviderId: CPointer&lt;*&gt;?, ControlCode: UInt, Level: UByte, MatchAnyKeyword: ULong, MatchAllKeyword: ULong, Timeout: UInt, EnableParameters: CPointer&lt;*&gt;?): UInt<br>fun EnableTraceEx2(TraceId: ULong, ProviderId: CValuesRef&lt;*&gt;?, ControlCode: UInt, Level: UByte, MatchAnyKeyword: ULong, MatchAllKeyword: ULong, Timeout: UInt, EnableParameters: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enabletraceex2">Microsoft</a></div>
+<div class="d" id="EnumerateTraceGuidsEx"><code>fun EnumerateTraceGuidsEx(TraceQueryInfoClass: Int, InBuffer: CPointer&lt;*&gt;?, InBufferSize: UInt, OutBuffer: CPointer&lt;*&gt;?, OutBufferSize: UInt, ReturnLength: CPointer&lt;*&gt;?): UInt<br>fun EnumerateTraceGuidsEx(TraceQueryInfoClass: Int, InBuffer: CValuesRef&lt;*&gt;?, InBufferSize: UInt, OutBuffer: CValuesRef&lt;*&gt;?, OutBufferSize: UInt, ReturnLength: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enumeratetraceguidsex">Microsoft</a></div>
+<div class="d" id="TraceSetInformation"><code>fun TraceSetInformation(TraceId: ULong, InformationClass: Int, TraceInformation: CPointer&lt;*&gt;?, InformationLength: UInt): UInt<br>fun TraceSetInformation(TraceId: ULong, InformationClass: Int, TraceInformation: CValuesRef&lt;*&gt;?, InformationLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-tracesetinformation">Microsoft</a></div>
+<div class="d" id="TraceQueryInformation"><code>fun TraceQueryInformation(TraceId: ULong, InformationClass: Int, TraceInformation: CPointer&lt;*&gt;?, InformationLength: UInt, ReturnLength: CPointer&lt;*&gt;?): UInt<br>fun TraceQueryInformation(TraceId: ULong, InformationClass: Int, TraceInformation: CValuesRef&lt;*&gt;?, InformationLength: UInt, ReturnLength: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-tracequeryinformation">Microsoft</a></div>
+<div class="d" id="TraceConfigureLastBranchRecord"><code>fun TraceConfigureLastBranchRecord(TraceId: ULong, LbrConfiguration: Int, Events: CPointer&lt;*&gt;?, EventCount: UInt): UInt<br>fun TraceConfigureLastBranchRecord(TraceId: ULong, LbrConfiguration: Int, Events: CValuesRef&lt;*&gt;?, EventCount: UInt): UInt</code></div>
+<div class="d" id="CreateTraceInstanceId"><code>fun CreateTraceInstanceId(RegHandle: CPointer&lt;*&gt;?, InstInfo: CPointer&lt;*&gt;?): UInt<br>fun CreateTraceInstanceId(RegHandle: CValuesRef&lt;*&gt;?, InstInfo: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-createtraceinstanceid">Microsoft</a></div>
+<div class="d" id="TraceEvent"><code>fun TraceEvent(TraceHandle: ULong, EventTrace: CPointer&lt;*&gt;?): UInt<br>fun TraceEvent(TraceHandle: ULong, EventTrace: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-traceevent">Microsoft</a></div>
+<div class="d" id="TraceEventInstance"><code>fun TraceEventInstance(TraceHandle: ULong, EventTrace: CPointer&lt;*&gt;?, InstInfo: CPointer&lt;*&gt;?, ParentInstInfo: CPointer&lt;*&gt;?): UInt<br>fun TraceEventInstance(TraceHandle: ULong, EventTrace: CValuesRef&lt;*&gt;?, InstInfo: CValuesRef&lt;*&gt;?, ParentInstInfo: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-traceeventinstance">Microsoft</a></div>
+<div class="d" id="RegisterTraceGuidsW"><code>fun RegisterTraceGuidsW(RequestAddress: CPointer&lt;*&gt;?, RequestContext: CPointer&lt;*&gt;?, ControlGuid: CPointer&lt;*&gt;?, GuidCount: UInt, TraceGuidReg: CPointer&lt;*&gt;?, MofImagePath: CPointer&lt;*&gt;?, MofResourceName: CPointer&lt;*&gt;?, RegistrationHandle: CPointer&lt;*&gt;?): UInt<br>fun RegisterTraceGuidsW(RequestAddress: CValuesRef&lt;*&gt;?, RequestContext: CValuesRef&lt;*&gt;?, ControlGuid: CValuesRef&lt;*&gt;?, GuidCount: UInt, TraceGuidReg: CValuesRef&lt;*&gt;?, MofImagePath: CValuesRef&lt;*&gt;?, MofResourceName: CValuesRef&lt;*&gt;?, RegistrationHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-registertraceguidsw">Microsoft</a></div>
+<div class="d" id="RegisterTraceGuidsA"><code>fun RegisterTraceGuidsA(RequestAddress: CPointer&lt;*&gt;?, RequestContext: CPointer&lt;*&gt;?, ControlGuid: CPointer&lt;*&gt;?, GuidCount: UInt, TraceGuidReg: CPointer&lt;*&gt;?, MofImagePath: CPointer&lt;*&gt;?, MofResourceName: CPointer&lt;*&gt;?, RegistrationHandle: CPointer&lt;*&gt;?): UInt<br>fun RegisterTraceGuidsA(RequestAddress: CValuesRef&lt;*&gt;?, RequestContext: CValuesRef&lt;*&gt;?, ControlGuid: CValuesRef&lt;*&gt;?, GuidCount: UInt, TraceGuidReg: CValuesRef&lt;*&gt;?, MofImagePath: CValuesRef&lt;*&gt;?, MofResourceName: CValuesRef&lt;*&gt;?, RegistrationHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-registertraceguidsa">Microsoft</a></div>
+<div class="d" id="EnumerateTraceGuids"><code>fun EnumerateTraceGuids(GuidPropertiesArray: CPointer&lt;*&gt;?, PropertyArrayCount: UInt, GuidCount: CPointer&lt;*&gt;?): UInt<br>fun EnumerateTraceGuids(GuidPropertiesArray: CValuesRef&lt;*&gt;?, PropertyArrayCount: UInt, GuidCount: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-enumeratetraceguids">Microsoft</a></div>
+<div class="d" id="UnregisterTraceGuids"><code>fun UnregisterTraceGuids(RegistrationHandle: ULong): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-unregistertraceguids">Microsoft</a></div>
+<div class="d" id="GetTraceLoggerHandle"><code>fun GetTraceLoggerHandle(Buffer: CPointer&lt;*&gt;?): ULong<br>fun GetTraceLoggerHandle(Buffer: CValuesRef&lt;*&gt;?): ULong</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-gettraceloggerhandle">Microsoft</a></div>
+<div class="d" id="GetTraceEnableLevel"><code>fun GetTraceEnableLevel(TraceHandle: ULong): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-gettraceenablelevel">Microsoft</a></div>
+<div class="d" id="GetTraceEnableFlags"><code>fun GetTraceEnableFlags(TraceHandle: ULong): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-gettraceenableflags">Microsoft</a></div>
+<div class="d" id="ProcessTrace"><code>fun ProcessTrace(HandleArray: CPointer&lt;*&gt;?, HandleCount: UInt, StartTime: CPointer&lt;*&gt;?, EndTime: CPointer&lt;*&gt;?): UInt<br>fun ProcessTrace(HandleArray: CValuesRef&lt;*&gt;?, HandleCount: UInt, StartTime: CValuesRef&lt;*&gt;?, EndTime: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-processtrace">Microsoft</a></div>
+<div class="d" id="CloseTrace"><code>fun CloseTrace(TraceHandle: CValue&lt;PROCESSTRACE_HANDLE&gt;): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-closetrace">Microsoft</a></div>
+<div class="d" id="ProcessTraceBufferIncrementReference"><code>fun ProcessTraceBufferIncrementReference(TraceHandle: CValue&lt;PROCESSTRACE_HANDLE&gt;, Buffer: CPointer&lt;*&gt;?): UInt<br>fun ProcessTraceBufferIncrementReference(TraceHandle: CValue&lt;PROCESSTRACE_HANDLE&gt;, Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-processtracebufferincrementreference">Microsoft</a></div>
+<div class="d" id="ProcessTraceBufferDecrementReference"><code>fun ProcessTraceBufferDecrementReference(Buffer: CPointer&lt;*&gt;?): UInt<br>fun ProcessTraceBufferDecrementReference(Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-processtracebufferdecrementreference">Microsoft</a></div>
+<div class="d" id="ProcessTraceAddBufferToBufferStream"><code>fun ProcessTraceAddBufferToBufferStream(TraceHandle: CValue&lt;PROCESSTRACE_HANDLE&gt;, Buffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun ProcessTraceAddBufferToBufferStream(TraceHandle: CValue&lt;PROCESSTRACE_HANDLE&gt;, Buffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-processtraceaddbuffertobufferstream">Microsoft</a></div>
+<div class="d" id="QueryTraceProcessingHandle"><code>fun QueryTraceProcessingHandle(ProcessingHandle: CValue&lt;PROCESSTRACE_HANDLE&gt;, InformationClass: Int, InBuffer: CPointer&lt;*&gt;?, InBufferSize: UInt, OutBuffer: CPointer&lt;*&gt;?, OutBufferSize: UInt, ReturnLength: CPointer&lt;*&gt;?): UInt<br>fun QueryTraceProcessingHandle(ProcessingHandle: CValue&lt;PROCESSTRACE_HANDLE&gt;, InformationClass: Int, InBuffer: CValuesRef&lt;*&gt;?, InBufferSize: UInt, OutBuffer: CValuesRef&lt;*&gt;?, OutBufferSize: UInt, ReturnLength: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-querytraceprocessinghandle">Microsoft</a></div>
+<div class="d" id="SetTraceCallback"><code>fun SetTraceCallback(pGuid: CPointer&lt;*&gt;?, EventCallback: CPointer&lt;*&gt;?): UInt<br>fun SetTraceCallback(pGuid: CValuesRef&lt;*&gt;?, EventCallback: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-settracecallback">Microsoft</a></div>
+<div class="d" id="RemoveTraceCallback"><code>fun RemoveTraceCallback(pGuid: CPointer&lt;*&gt;?): UInt<br>fun RemoveTraceCallback(pGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-removetracecallback">Microsoft</a></div>
+<div class="d" id="TraceMessage"><code>fun TraceMessage(LoggerHandle: ULong, MessageFlags: UInt, MessageGuid: CPointer&lt;*&gt;?, MessageNumber: UShort): UInt<br>fun TraceMessage(LoggerHandle: ULong, MessageFlags: UInt, MessageGuid: CValuesRef&lt;*&gt;?, MessageNumber: UShort): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-tracemessage">Microsoft</a></div>
+<div class="d" id="TraceMessageVa"><code>fun TraceMessageVa(LoggerHandle: ULong, MessageFlags: UInt, MessageGuid: CPointer&lt;*&gt;?, MessageNumber: UShort, MessageArgList: CPointer&lt;*&gt;?): UInt<br>fun TraceMessageVa(LoggerHandle: ULong, MessageFlags: UInt, MessageGuid: CValuesRef&lt;*&gt;?, MessageNumber: UShort, MessageArgList: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntrace/nf-evntrace-tracemessageva">Microsoft</a></div>
+<div class="d" id="EventRegister"><code>fun EventRegister(ProviderId: CPointer&lt;*&gt;?, EnableCallback: CPointer&lt;*&gt;?, CallbackContext: CPointer&lt;*&gt;?, RegHandle: CPointer&lt;*&gt;?): UInt<br>fun EventRegister(ProviderId: CValuesRef&lt;*&gt;?, EnableCallback: CValuesRef&lt;*&gt;?, CallbackContext: CValuesRef&lt;*&gt;?, RegHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventregister">Microsoft</a></div>
+<div class="d" id="EventUnregister"><code>fun EventUnregister(RegHandle: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventunregister">Microsoft</a></div>
+<div class="d" id="EventSetInformation"><code>fun EventSetInformation(RegHandle: Long, InformationClass: Int, EventInformation: CPointer&lt;*&gt;?, InformationLength: UInt): UInt<br>fun EventSetInformation(RegHandle: Long, InformationClass: Int, EventInformation: CValuesRef&lt;*&gt;?, InformationLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventsetinformation">Microsoft</a></div>
+<div class="d" id="EventEnabled"><code>fun EventEnabled(RegHandle: Long, EventDescriptor: CPointer&lt;*&gt;?): UByte<br>fun EventEnabled(RegHandle: Long, EventDescriptor: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventenabled">Microsoft</a></div>
+<div class="d" id="EventProviderEnabled"><code>fun EventProviderEnabled(RegHandle: Long, Level: UByte, Keyword: ULong): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventproviderenabled">Microsoft</a></div>
+<div class="d" id="EventWrite"><code>fun EventWrite(RegHandle: Long, EventDescriptor: CPointer&lt;*&gt;?, UserDataCount: UInt, UserData: CPointer&lt;*&gt;?): UInt<br>fun EventWrite(RegHandle: Long, EventDescriptor: CValuesRef&lt;*&gt;?, UserDataCount: UInt, UserData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwrite">Microsoft</a></div>
+<div class="d" id="EventWriteTransfer"><code>fun EventWriteTransfer(RegHandle: Long, EventDescriptor: CPointer&lt;*&gt;?, ActivityId: CPointer&lt;*&gt;?, RelatedActivityId: CPointer&lt;*&gt;?, UserDataCount: UInt, UserData: CPointer&lt;*&gt;?): UInt<br>fun EventWriteTransfer(RegHandle: Long, EventDescriptor: CValuesRef&lt;*&gt;?, ActivityId: CValuesRef&lt;*&gt;?, RelatedActivityId: CValuesRef&lt;*&gt;?, UserDataCount: UInt, UserData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwritetransfer">Microsoft</a></div>
+<div class="d" id="EventWriteEx"><code>fun EventWriteEx(RegHandle: Long, EventDescriptor: CPointer&lt;*&gt;?, Filter: ULong, Flags: UInt, ActivityId: CPointer&lt;*&gt;?, RelatedActivityId: CPointer&lt;*&gt;?, UserDataCount: UInt, UserData: CPointer&lt;*&gt;?): UInt<br>fun EventWriteEx(RegHandle: Long, EventDescriptor: CValuesRef&lt;*&gt;?, Filter: ULong, Flags: UInt, ActivityId: CValuesRef&lt;*&gt;?, RelatedActivityId: CValuesRef&lt;*&gt;?, UserDataCount: UInt, UserData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwriteex">Microsoft</a></div>
+<div class="d" id="EventWriteString"><code>fun EventWriteString(RegHandle: Long, Level: UByte, Keyword: ULong, String: CPointer&lt;*&gt;?): UInt<br>fun EventWriteString(RegHandle: Long, Level: UByte, Keyword: ULong, String: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventwritestring">Microsoft</a></div>
+<div class="d" id="EventActivityIdControl"><code>fun EventActivityIdControl(ControlCode: UInt, ActivityId: CPointer&lt;*&gt;?): UInt<br>fun EventActivityIdControl(ControlCode: UInt, ActivityId: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntprov/nf-evntprov-eventactivityidcontrol">Microsoft</a></div>
+<div class="d" id="EventAccessControl"><code>fun EventAccessControl(Guid: CPointer&lt;*&gt;?, Operation: UInt, Sid: CPointer&lt;*&gt;?, Rights: UInt, AllowOrDeny: UByte): UInt<br>fun EventAccessControl(Guid: CValuesRef&lt;*&gt;?, Operation: UInt, Sid: CValuesRef&lt;*&gt;?, Rights: UInt, AllowOrDeny: UByte): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccesscontrol">Microsoft</a></div>
+<div class="d" id="EventAccessQuery"><code>fun EventAccessQuery(Guid: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun EventAccessQuery(Guid: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccessquery">Microsoft</a></div>
+<div class="d" id="EventAccessRemove"><code>fun EventAccessRemove(Guid: CPointer&lt;*&gt;?): UInt<br>fun EventAccessRemove(Guid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/evntcons/nf-evntcons-eventaccessremove">Microsoft</a></div>
+<div class="d" id="TdhCreatePayloadFilter"><code>fun TdhCreatePayloadFilter(ProviderGuid: CPointer&lt;*&gt;?, EventDescriptor: CPointer&lt;*&gt;?, EventMatchANY: UByte, PayloadPredicateCount: UInt, PayloadPredicates: CPointer&lt;*&gt;?, PayloadFilter: CPointer&lt;*&gt;?): UInt<br>fun TdhCreatePayloadFilter(ProviderGuid: CValuesRef&lt;*&gt;?, EventDescriptor: CValuesRef&lt;*&gt;?, EventMatchANY: UByte, PayloadPredicateCount: UInt, PayloadPredicates: CValuesRef&lt;*&gt;?, PayloadFilter: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhcreatepayloadfilter">Microsoft</a></div>
+<div class="d" id="TdhDeletePayloadFilter"><code>fun TdhDeletePayloadFilter(PayloadFilter: CPointer&lt;*&gt;?): UInt<br>fun TdhDeletePayloadFilter(PayloadFilter: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhdeletepayloadfilter">Microsoft</a></div>
+<div class="d" id="TdhAggregatePayloadFilters"><code>fun TdhAggregatePayloadFilters(PayloadFilterCount: UInt, PayloadFilterPtrs: CPointer&lt;*&gt;?, EventMatchALLFlags: CPointer&lt;*&gt;?, EventFilterDescriptor: CPointer&lt;*&gt;?): UInt<br>fun TdhAggregatePayloadFilters(PayloadFilterCount: UInt, PayloadFilterPtrs: CValuesRef&lt;*&gt;?, EventMatchALLFlags: CValuesRef&lt;*&gt;?, EventFilterDescriptor: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhaggregatepayloadfilters">Microsoft</a></div>
+<div class="d" id="TdhCleanupPayloadEventFilterDescriptor"><code>fun TdhCleanupPayloadEventFilterDescriptor(EventFilterDescriptor: CPointer&lt;*&gt;?): UInt<br>fun TdhCleanupPayloadEventFilterDescriptor(EventFilterDescriptor: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhcleanuppayloadeventfilterdescriptor">Microsoft</a></div>
+<div class="d" id="TdhGetEventInformation"><code>fun TdhGetEventInformation(Event: CPointer&lt;*&gt;?, TdhContextCount: UInt, TdhContext: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun TdhGetEventInformation(Event: CValuesRef&lt;*&gt;?, TdhContextCount: UInt, TdhContext: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhgeteventinformation">Microsoft</a></div>
+<div class="d" id="TdhGetEventMapInformation"><code>fun TdhGetEventMapInformation(pEvent: CPointer&lt;*&gt;?, pMapName: CPointer&lt;*&gt;?, pBuffer: CPointer&lt;*&gt;?, pBufferSize: CPointer&lt;*&gt;?): UInt<br>fun TdhGetEventMapInformation(pEvent: CValuesRef&lt;*&gt;?, pMapName: CValuesRef&lt;*&gt;?, pBuffer: CValuesRef&lt;*&gt;?, pBufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhgeteventmapinformation">Microsoft</a></div>
+<div class="d" id="TdhGetPropertySize"><code>fun TdhGetPropertySize(pEvent: CPointer&lt;*&gt;?, TdhContextCount: UInt, pTdhContext: CPointer&lt;*&gt;?, PropertyDataCount: UInt, pPropertyData: CPointer&lt;*&gt;?, pPropertySize: CPointer&lt;*&gt;?): UInt<br>fun TdhGetPropertySize(pEvent: CValuesRef&lt;*&gt;?, TdhContextCount: UInt, pTdhContext: CValuesRef&lt;*&gt;?, PropertyDataCount: UInt, pPropertyData: CValuesRef&lt;*&gt;?, pPropertySize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhgetpropertysize">Microsoft</a></div>
+<div class="d" id="TdhGetProperty"><code>fun TdhGetProperty(pEvent: CPointer&lt;*&gt;?, TdhContextCount: UInt, pTdhContext: CPointer&lt;*&gt;?, PropertyDataCount: UInt, pPropertyData: CPointer&lt;*&gt;?, BufferSize: UInt, pBuffer: CPointer&lt;*&gt;?): UInt<br>fun TdhGetProperty(pEvent: CValuesRef&lt;*&gt;?, TdhContextCount: UInt, pTdhContext: CValuesRef&lt;*&gt;?, PropertyDataCount: UInt, pPropertyData: CValuesRef&lt;*&gt;?, BufferSize: UInt, pBuffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhgetproperty">Microsoft</a></div>
+<div class="d" id="TdhEnumerateProviders"><code>fun TdhEnumerateProviders(pBuffer: CPointer&lt;*&gt;?, pBufferSize: CPointer&lt;*&gt;?): UInt<br>fun TdhEnumerateProviders(pBuffer: CValuesRef&lt;*&gt;?, pBufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhenumerateproviders">Microsoft</a></div>
+<div class="d" id="TdhEnumerateProvidersForDecodingSource"><code>fun TdhEnumerateProvidersForDecodingSource(filter: Int, buffer: CPointer&lt;*&gt;?, bufferSize: UInt, bufferRequired: CPointer&lt;*&gt;?): UInt<br>fun TdhEnumerateProvidersForDecodingSource(filter: Int, buffer: CValuesRef&lt;*&gt;?, bufferSize: UInt, bufferRequired: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhenumerateprovidersfordecodingsource">Microsoft</a></div>
+<div class="d" id="TdhQueryProviderFieldInformation"><code>fun TdhQueryProviderFieldInformation(pGuid: CPointer&lt;*&gt;?, EventFieldValue: ULong, EventFieldType: Int, pBuffer: CPointer&lt;*&gt;?, pBufferSize: CPointer&lt;*&gt;?): UInt<br>fun TdhQueryProviderFieldInformation(pGuid: CValuesRef&lt;*&gt;?, EventFieldValue: ULong, EventFieldType: Int, pBuffer: CValuesRef&lt;*&gt;?, pBufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhqueryproviderfieldinformation">Microsoft</a></div>
+<div class="d" id="TdhEnumerateProviderFieldInformation"><code>fun TdhEnumerateProviderFieldInformation(pGuid: CPointer&lt;*&gt;?, EventFieldType: Int, pBuffer: CPointer&lt;*&gt;?, pBufferSize: CPointer&lt;*&gt;?): UInt<br>fun TdhEnumerateProviderFieldInformation(pGuid: CValuesRef&lt;*&gt;?, EventFieldType: Int, pBuffer: CValuesRef&lt;*&gt;?, pBufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhenumerateproviderfieldinformation">Microsoft</a></div>
+<div class="d" id="TdhEnumerateProviderFilters"><code>fun TdhEnumerateProviderFilters(Guid: CPointer&lt;*&gt;?, TdhContextCount: UInt, TdhContext: CPointer&lt;*&gt;?, FilterCount: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun TdhEnumerateProviderFilters(Guid: CValuesRef&lt;*&gt;?, TdhContextCount: UInt, TdhContext: CValuesRef&lt;*&gt;?, FilterCount: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhenumerateproviderfilters">Microsoft</a></div>
+<div class="d" id="TdhLoadManifest"><code>fun TdhLoadManifest(Manifest: CPointer&lt;*&gt;?): UInt<br>fun TdhLoadManifest(Manifest: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhloadmanifest">Microsoft</a></div>
+<div class="d" id="TdhLoadManifestFromMemory"><code>fun TdhLoadManifestFromMemory(pData: CPointer&lt;*&gt;?, cbData: UInt): UInt<br>fun TdhLoadManifestFromMemory(pData: CValuesRef&lt;*&gt;?, cbData: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhloadmanifestfrommemory">Microsoft</a></div>
+<div class="d" id="TdhUnloadManifest"><code>fun TdhUnloadManifest(Manifest: CPointer&lt;*&gt;?): UInt<br>fun TdhUnloadManifest(Manifest: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhunloadmanifest">Microsoft</a></div>
+<div class="d" id="TdhUnloadManifestFromMemory"><code>fun TdhUnloadManifestFromMemory(pData: CPointer&lt;*&gt;?, cbData: UInt): UInt<br>fun TdhUnloadManifestFromMemory(pData: CValuesRef&lt;*&gt;?, cbData: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhunloadmanifestfrommemory">Microsoft</a></div>
+<div class="d" id="TdhFormatProperty"><code>fun TdhFormatProperty(EventInfo: CPointer&lt;*&gt;?, MapInfo: CPointer&lt;*&gt;?, PointerSize: UInt, PropertyInType: UShort, PropertyOutType: UShort, PropertyLength: UShort, UserDataLength: UShort, UserData: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, UserDataConsumed: CPointer&lt;*&gt;?): UInt<br>fun TdhFormatProperty(EventInfo: CValuesRef&lt;*&gt;?, MapInfo: CValuesRef&lt;*&gt;?, PointerSize: UInt, PropertyInType: UShort, PropertyOutType: UShort, PropertyLength: UShort, UserDataLength: UShort, UserData: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, UserDataConsumed: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhformatproperty">Microsoft</a></div>
+<div class="d" id="TdhOpenDecodingHandle"><code>fun TdhOpenDecodingHandle(Handle: CPointer&lt;*&gt;?): UInt<br>fun TdhOpenDecodingHandle(Handle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhopendecodinghandle">Microsoft</a></div>
+<div class="d" id="TdhSetDecodingParameter"><code>fun TdhSetDecodingParameter(Handle: Long, TdhContext: CPointer&lt;*&gt;?): UInt<br>fun TdhSetDecodingParameter(Handle: Long, TdhContext: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhsetdecodingparameter">Microsoft</a></div>
+<div class="d" id="TdhGetDecodingParameter"><code>fun TdhGetDecodingParameter(Handle: Long, TdhContext: CPointer&lt;*&gt;?): UInt<br>fun TdhGetDecodingParameter(Handle: Long, TdhContext: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhgetdecodingparameter">Microsoft</a></div>
+<div class="d" id="TdhGetWppProperty"><code>fun TdhGetWppProperty(Handle: Long, EventRecord: CPointer&lt;*&gt;?, PropertyName: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?): UInt<br>fun TdhGetWppProperty(Handle: Long, EventRecord: CValuesRef&lt;*&gt;?, PropertyName: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhgetwppproperty">Microsoft</a></div>
+<div class="d" id="TdhGetWppMessage"><code>fun TdhGetWppMessage(Handle: Long, EventRecord: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?): UInt<br>fun TdhGetWppMessage(Handle: Long, EventRecord: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhgetwppmessage">Microsoft</a></div>
+<div class="d" id="TdhCloseDecodingHandle"><code>fun TdhCloseDecodingHandle(Handle: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhclosedecodinghandle">Microsoft</a></div>
+<div class="d" id="TdhLoadManifestFromBinary"><code>fun TdhLoadManifestFromBinary(BinaryPath: CPointer&lt;*&gt;?): UInt<br>fun TdhLoadManifestFromBinary(BinaryPath: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhloadmanifestfrombinary">Microsoft</a></div>
+<div class="d" id="TdhEnumerateManifestProviderEvents"><code>fun TdhEnumerateManifestProviderEvents(ProviderGuid: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun TdhEnumerateManifestProviderEvents(ProviderGuid: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhenumeratemanifestproviderevents">Microsoft</a></div>
+<div class="d" id="TdhGetManifestEventInformation"><code>fun TdhGetManifestEventInformation(ProviderGuid: CPointer&lt;*&gt;?, EventDescriptor: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun TdhGetManifestEventInformation(ProviderGuid: CValuesRef&lt;*&gt;?, EventDescriptor: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/tdh/nf-tdh-tdhgetmanifesteventinformation">Microsoft</a></div>
+<div class="d" id="CveEventWrite"><code>fun CveEventWrite(CveId: CPointer&lt;*&gt;?, AdditionalDetails: CPointer&lt;*&gt;?): Int<br>fun CveEventWrite(CveId: CValuesRef&lt;*&gt;?, AdditionalDetails: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-cveeventwrite">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="ALPCGuid"><code>val ALPCGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DiskIoGuid"><code>val DiskIoGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="EventTraceConfigGuid"><code>val EventTraceConfigGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="FileIoGuid"><code>val FileIoGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="ImageLoadGuid"><code>val ImageLoadGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PageFaultGuid"><code>val PageFaultGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PerfInfoGuid"><code>val PerfInfoGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="ProcessGuid"><code>val ProcessGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="RegistryGuid"><code>val RegistryGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SplitIoGuid"><code>val SplitIoGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="TcpIpGuid"><code>val TcpIpGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="ThreadGuid"><code>val ThreadGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="UdpIpGuid"><code>val UdpIpGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WNODE_FLAG_ALL_DATA"><code>const val WNODE_FLAG_ALL_DATA: UInt = 0x1u</code></div>
+<div class="d" id="WNODE_FLAG_SINGLE_INSTANCE"><code>const val WNODE_FLAG_SINGLE_INSTANCE: UInt = 0x2u</code></div>
+<div class="d" id="WNODE_FLAG_SINGLE_ITEM"><code>const val WNODE_FLAG_SINGLE_ITEM: UInt = 0x4u</code></div>
+<div class="d" id="WNODE_FLAG_EVENT_ITEM"><code>const val WNODE_FLAG_EVENT_ITEM: UInt = 0x8u</code></div>
+<div class="d" id="WNODE_FLAG_FIXED_INSTANCE_SIZE"><code>const val WNODE_FLAG_FIXED_INSTANCE_SIZE: UInt = 0x10u</code></div>
+<div class="d" id="WNODE_FLAG_TOO_SMALL"><code>const val WNODE_FLAG_TOO_SMALL: UInt = 0x20u</code></div>
+<div class="d" id="WNODE_FLAG_INSTANCES_SAME"><code>const val WNODE_FLAG_INSTANCES_SAME: UInt = 0x40u</code></div>
+<div class="d" id="WNODE_FLAG_STATIC_INSTANCE_NAMES"><code>const val WNODE_FLAG_STATIC_INSTANCE_NAMES: UInt = 0x80u</code></div>
+<div class="d" id="WNODE_FLAG_INTERNAL"><code>const val WNODE_FLAG_INTERNAL: UInt = 0x100u</code></div>
+<div class="d" id="WNODE_FLAG_USE_TIMESTAMP"><code>const val WNODE_FLAG_USE_TIMESTAMP: UInt = 0x200u</code></div>
+<div class="d" id="WNODE_FLAG_PERSIST_EVENT"><code>const val WNODE_FLAG_PERSIST_EVENT: UInt = 0x400u</code></div>
+<div class="d" id="WNODE_FLAG_EVENT_REFERENCE"><code>const val WNODE_FLAG_EVENT_REFERENCE: UInt = 0x2000u</code></div>
+<div class="d" id="WNODE_FLAG_ANSI_INSTANCENAMES"><code>const val WNODE_FLAG_ANSI_INSTANCENAMES: UInt = 0x4000u</code></div>
+<div class="d" id="WNODE_FLAG_METHOD_ITEM"><code>const val WNODE_FLAG_METHOD_ITEM: UInt = 0x8000u</code></div>
+<div class="d" id="WNODE_FLAG_PDO_INSTANCE_NAMES"><code>const val WNODE_FLAG_PDO_INSTANCE_NAMES: UInt = 0x10000u</code></div>
+<div class="d" id="WNODE_FLAG_TRACED_GUID"><code>const val WNODE_FLAG_TRACED_GUID: UInt = 0x20000u</code></div>
+<div class="d" id="WNODE_FLAG_LOG_WNODE"><code>const val WNODE_FLAG_LOG_WNODE: UInt = 0x40000u</code></div>
+<div class="d" id="WNODE_FLAG_USE_GUID_PTR"><code>const val WNODE_FLAG_USE_GUID_PTR: UInt = 0x80000u</code></div>
+<div class="d" id="WNODE_FLAG_USE_MOF_PTR"><code>const val WNODE_FLAG_USE_MOF_PTR: UInt = 0x100000u</code></div>
+<div class="d" id="WNODE_FLAG_NO_HEADER"><code>const val WNODE_FLAG_NO_HEADER: UInt = 0x200000u</code></div>
+<div class="d" id="WNODE_FLAG_SEND_DATA_BLOCK"><code>const val WNODE_FLAG_SEND_DATA_BLOCK: UInt = 0x400000u</code></div>
+<div class="d" id="WNODE_FLAG_VERSIONED_PROPERTIES"><code>const val WNODE_FLAG_VERSIONED_PROPERTIES: UInt = 0x800000u</code></div>
+<div class="d" id="WNODE_FLAG_SEVERITY_MASK"><code>const val WNODE_FLAG_SEVERITY_MASK: UInt = 0xff000000u</code></div>
+<div class="d" id="WMIREG_FLAG_EXPENSIVE"><code>const val WMIREG_FLAG_EXPENSIVE: UInt = 0x1u</code></div>
+<div class="d" id="WMIREG_FLAG_INSTANCE_LIST"><code>const val WMIREG_FLAG_INSTANCE_LIST: UInt = 0x4u</code></div>
+<div class="d" id="WMIREG_FLAG_INSTANCE_BASENAME"><code>const val WMIREG_FLAG_INSTANCE_BASENAME: UInt = 0x8u</code></div>
+<div class="d" id="WMIREG_FLAG_INSTANCE_PDO"><code>const val WMIREG_FLAG_INSTANCE_PDO: UInt = 0x20u</code></div>
+<div class="d" id="WMIREG_FLAG_REMOVE_GUID"><code>const val WMIREG_FLAG_REMOVE_GUID: UInt = 0x10000u</code></div>
+<div class="d" id="WMIREG_FLAG_RESERVED1"><code>const val WMIREG_FLAG_RESERVED1: UInt = 0x20000u</code></div>
+<div class="d" id="WMIREG_FLAG_RESERVED2"><code>const val WMIREG_FLAG_RESERVED2: UInt = 0x40000u</code></div>
+<div class="d" id="WMIREG_FLAG_TRACED_GUID"><code>const val WMIREG_FLAG_TRACED_GUID: UInt = 0x80000u</code></div>
+<div class="d" id="WMIREG_FLAG_TRACE_CONTROL_GUID"><code>const val WMIREG_FLAG_TRACE_CONTROL_GUID: UInt = 0x1000u</code></div>
+<div class="d" id="WMIREG_FLAG_EVENT_ONLY_GUID"><code>const val WMIREG_FLAG_EVENT_ONLY_GUID: UInt = 0x40u</code></div>
+<div class="d" id="WMI_GUIDTYPE_TRACECONTROL"><code>const val WMI_GUIDTYPE_TRACECONTROL: UInt = 0x0u</code></div>
+<div class="d" id="WMI_GUIDTYPE_TRACE"><code>const val WMI_GUIDTYPE_TRACE: UInt = 0x1u</code></div>
+<div class="d" id="WMI_GUIDTYPE_DATA"><code>const val WMI_GUIDTYPE_DATA: UInt = 0x2u</code></div>
+<div class="d" id="WMI_GUIDTYPE_EVENT"><code>const val WMI_GUIDTYPE_EVENT: UInt = 0x3u</code></div>
+<div class="d" id="WMIGUID_QUERY"><code>const val WMIGUID_QUERY: UInt = 0x1u</code></div>
+<div class="d" id="WMIGUID_SET"><code>const val WMIGUID_SET: UInt = 0x2u</code></div>
+<div class="d" id="WMIGUID_NOTIFICATION"><code>const val WMIGUID_NOTIFICATION: UInt = 0x4u</code></div>
+<div class="d" id="WMIGUID_READ_DESCRIPTION"><code>const val WMIGUID_READ_DESCRIPTION: UInt = 0x8u</code></div>
+<div class="d" id="WMIGUID_EXECUTE"><code>const val WMIGUID_EXECUTE: UInt = 0x10u</code></div>
+<div class="d" id="TRACELOG_CREATE_REALTIME"><code>const val TRACELOG_CREATE_REALTIME: UInt = 0x20u</code></div>
+<div class="d" id="TRACELOG_CREATE_ONDISK"><code>const val TRACELOG_CREATE_ONDISK: UInt = 0x40u</code></div>
+<div class="d" id="TRACELOG_GUID_ENABLE"><code>const val TRACELOG_GUID_ENABLE: UInt = 0x80u</code></div>
+<div class="d" id="TRACELOG_ACCESS_KERNEL_LOGGER"><code>const val TRACELOG_ACCESS_KERNEL_LOGGER: UInt = 0x100u</code></div>
+<div class="d" id="TRACELOG_LOG_EVENT"><code>const val TRACELOG_LOG_EVENT: UInt = 0x200u</code></div>
+<div class="d" id="TRACELOG_CREATE_INPROC"><code>const val TRACELOG_CREATE_INPROC: UInt = 0x200u</code></div>
+<div class="d" id="TRACELOG_ACCESS_REALTIME"><code>const val TRACELOG_ACCESS_REALTIME: UInt = 0x400u</code></div>
+<div class="d" id="TRACELOG_REGISTER_GUIDS"><code>const val TRACELOG_REGISTER_GUIDS: UInt = 0x800u</code></div>
+<div class="d" id="TRACELOG_JOIN_GROUP"><code>const val TRACELOG_JOIN_GROUP: UInt = 0x1000u</code></div>
+<div class="d" id="WMI_GLOBAL_LOGGER_ID"><code>const val WMI_GLOBAL_LOGGER_ID: UInt = 0x1u</code></div>
+<div class="d" id="MAX_PAYLOAD_PREDICATES"><code>const val MAX_PAYLOAD_PREDICATES: UInt = 0x8u</code></div>
+<div class="d" id="EventTraceGuid"><code>val EventTraceGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemTraceControlGuid"><code>val SystemTraceControlGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DefaultTraceSecurityGuid"><code>val DefaultTraceSecurityGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PrivateLoggerNotificationGuid"><code>val PrivateLoggerNotificationGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemIoFilterProviderGuid"><code>val SystemIoFilterProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemObjectProviderGuid"><code>val SystemObjectProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemPowerProviderGuid"><code>val SystemPowerProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemHypervisorProviderGuid"><code>val SystemHypervisorProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemLockProviderGuid"><code>val SystemLockProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemConfigProviderGuid"><code>val SystemConfigProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemCpuProviderGuid"><code>val SystemCpuProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemSchedulerProviderGuid"><code>val SystemSchedulerProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemProfileProviderGuid"><code>val SystemProfileProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemIoProviderGuid"><code>val SystemIoProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemMemoryProviderGuid"><code>val SystemMemoryProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemRegistryProviderGuid"><code>val SystemRegistryProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemProcessProviderGuid"><code>val SystemProcessProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemAlpcProviderGuid"><code>val SystemAlpcProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemSyscallProviderGuid"><code>val SystemSyscallProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemInterruptProviderGuid"><code>val SystemInterruptProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SystemTimerProviderGuid"><code>val SystemTimerProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="LastBranchRecordProviderGuid"><code>val LastBranchRecordProviderGuid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="KERNEL_LOGGER_NAMEW"><code>const val KERNEL_LOGGER_NAMEW: String = &quot;NT Kernel Logger&quot;</code></div>
+<div class="d" id="GLOBAL_LOGGER_NAMEW"><code>const val GLOBAL_LOGGER_NAMEW: String = &quot;GlobalLogger&quot;</code></div>
+<div class="d" id="EVENT_LOGGER_NAMEW"><code>const val EVENT_LOGGER_NAMEW: String = &quot;EventLog&quot;</code></div>
+<div class="d" id="DIAG_LOGGER_NAMEW"><code>const val DIAG_LOGGER_NAMEW: String = &quot;DiagLog&quot;</code></div>
+<div class="d" id="KERNEL_LOGGER_NAMEA"><code>const val KERNEL_LOGGER_NAMEA: String = &quot;NT Kernel Logger&quot;</code></div>
+<div class="d" id="GLOBAL_LOGGER_NAMEA"><code>const val GLOBAL_LOGGER_NAMEA: String = &quot;GlobalLogger&quot;</code></div>
+<div class="d" id="EVENT_LOGGER_NAMEA"><code>const val EVENT_LOGGER_NAMEA: String = &quot;EventLog&quot;</code></div>
+<div class="d" id="DIAG_LOGGER_NAMEA"><code>const val DIAG_LOGGER_NAMEA: String = &quot;DiagLog&quot;</code></div>
+<div class="d" id="MAX_MOF_FIELDS"><code>const val MAX_MOF_FIELDS: UInt = 0x10u</code></div>
+<div class="d" id="SYSTEM_EVENT_TYPE"><code>const val SYSTEM_EVENT_TYPE: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_INFO"><code>const val EVENT_TRACE_TYPE_INFO: UInt = 0x0u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_START"><code>const val EVENT_TRACE_TYPE_START: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_END"><code>const val EVENT_TRACE_TYPE_END: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_STOP"><code>const val EVENT_TRACE_TYPE_STOP: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_DC_START"><code>const val EVENT_TRACE_TYPE_DC_START: UInt = 0x3u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_DC_END"><code>const val EVENT_TRACE_TYPE_DC_END: UInt = 0x4u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_EXTENSION"><code>const val EVENT_TRACE_TYPE_EXTENSION: UInt = 0x5u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REPLY"><code>const val EVENT_TRACE_TYPE_REPLY: UInt = 0x6u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_DEQUEUE"><code>const val EVENT_TRACE_TYPE_DEQUEUE: UInt = 0x7u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_RESUME"><code>const val EVENT_TRACE_TYPE_RESUME: UInt = 0x7u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CHECKPOINT"><code>const val EVENT_TRACE_TYPE_CHECKPOINT: UInt = 0x8u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_SUSPEND"><code>const val EVENT_TRACE_TYPE_SUSPEND: UInt = 0x8u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_WINEVT_SEND"><code>const val EVENT_TRACE_TYPE_WINEVT_SEND: UInt = 0x9u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_WINEVT_RECEIVE"><code>const val EVENT_TRACE_TYPE_WINEVT_RECEIVE: UInt = 0xf0u</code></div>
+<div class="d" id="TRACE_LEVEL_NONE"><code>const val TRACE_LEVEL_NONE: UInt = 0x0u</code></div>
+<div class="d" id="TRACE_LEVEL_CRITICAL"><code>const val TRACE_LEVEL_CRITICAL: UInt = 0x1u</code></div>
+<div class="d" id="TRACE_LEVEL_FATAL"><code>const val TRACE_LEVEL_FATAL: UInt = 0x1u</code></div>
+<div class="d" id="TRACE_LEVEL_ERROR"><code>const val TRACE_LEVEL_ERROR: UInt = 0x2u</code></div>
+<div class="d" id="TRACE_LEVEL_WARNING"><code>const val TRACE_LEVEL_WARNING: UInt = 0x3u</code></div>
+<div class="d" id="TRACE_LEVEL_INFORMATION"><code>const val TRACE_LEVEL_INFORMATION: UInt = 0x4u</code></div>
+<div class="d" id="TRACE_LEVEL_VERBOSE"><code>const val TRACE_LEVEL_VERBOSE: UInt = 0x5u</code></div>
+<div class="d" id="TRACE_LEVEL_RESERVED6"><code>const val TRACE_LEVEL_RESERVED6: UInt = 0x6u</code></div>
+<div class="d" id="TRACE_LEVEL_RESERVED7"><code>const val TRACE_LEVEL_RESERVED7: UInt = 0x7u</code></div>
+<div class="d" id="TRACE_LEVEL_RESERVED8"><code>const val TRACE_LEVEL_RESERVED8: UInt = 0x8u</code></div>
+<div class="d" id="TRACE_LEVEL_RESERVED9"><code>const val TRACE_LEVEL_RESERVED9: UInt = 0x9u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_LOAD"><code>const val EVENT_TRACE_TYPE_LOAD: UInt = 0xau</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_TERMINATE"><code>const val EVENT_TRACE_TYPE_TERMINATE: UInt = 0xbu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_IO_READ"><code>const val EVENT_TRACE_TYPE_IO_READ: UInt = 0xau</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_IO_WRITE"><code>const val EVENT_TRACE_TYPE_IO_WRITE: UInt = 0xbu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_IO_READ_INIT"><code>const val EVENT_TRACE_TYPE_IO_READ_INIT: UInt = 0xcu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_IO_WRITE_INIT"><code>const val EVENT_TRACE_TYPE_IO_WRITE_INIT: UInt = 0xdu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_IO_FLUSH"><code>const val EVENT_TRACE_TYPE_IO_FLUSH: UInt = 0xeu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_IO_FLUSH_INIT"><code>const val EVENT_TRACE_TYPE_IO_FLUSH_INIT: UInt = 0xfu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_IO_REDIRECTED_INIT"><code>const val EVENT_TRACE_TYPE_IO_REDIRECTED_INIT: UInt = 0x10u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_MM_TF"><code>const val EVENT_TRACE_TYPE_MM_TF: UInt = 0xau</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_MM_DZF"><code>const val EVENT_TRACE_TYPE_MM_DZF: UInt = 0xbu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_MM_COW"><code>const val EVENT_TRACE_TYPE_MM_COW: UInt = 0xcu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_MM_GPF"><code>const val EVENT_TRACE_TYPE_MM_GPF: UInt = 0xdu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_MM_HPF"><code>const val EVENT_TRACE_TYPE_MM_HPF: UInt = 0xeu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_MM_AV"><code>const val EVENT_TRACE_TYPE_MM_AV: UInt = 0xfu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_SEND"><code>const val EVENT_TRACE_TYPE_SEND: UInt = 0xau</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_RECEIVE"><code>const val EVENT_TRACE_TYPE_RECEIVE: UInt = 0xbu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONNECT"><code>const val EVENT_TRACE_TYPE_CONNECT: UInt = 0xcu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_DISCONNECT"><code>const val EVENT_TRACE_TYPE_DISCONNECT: UInt = 0xdu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_RETRANSMIT"><code>const val EVENT_TRACE_TYPE_RETRANSMIT: UInt = 0xeu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_ACCEPT"><code>const val EVENT_TRACE_TYPE_ACCEPT: UInt = 0xfu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_RECONNECT"><code>const val EVENT_TRACE_TYPE_RECONNECT: UInt = 0x10u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONNFAIL"><code>const val EVENT_TRACE_TYPE_CONNFAIL: UInt = 0x11u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_COPY_TCP"><code>const val EVENT_TRACE_TYPE_COPY_TCP: UInt = 0x12u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_COPY_ARP"><code>const val EVENT_TRACE_TYPE_COPY_ARP: UInt = 0x13u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_ACKFULL"><code>const val EVENT_TRACE_TYPE_ACKFULL: UInt = 0x14u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_ACKPART"><code>const val EVENT_TRACE_TYPE_ACKPART: UInt = 0x15u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_ACKDUP"><code>const val EVENT_TRACE_TYPE_ACKDUP: UInt = 0x16u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_GUIDMAP"><code>const val EVENT_TRACE_TYPE_GUIDMAP: UInt = 0xau</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG"><code>const val EVENT_TRACE_TYPE_CONFIG: UInt = 0xbu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_SIDINFO"><code>const val EVENT_TRACE_TYPE_SIDINFO: UInt = 0xcu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_SECURITY"><code>const val EVENT_TRACE_TYPE_SECURITY: UInt = 0xdu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_DBGID_RSDS"><code>const val EVENT_TRACE_TYPE_DBGID_RSDS: UInt = 0x40u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGCREATE"><code>const val EVENT_TRACE_TYPE_REGCREATE: UInt = 0xau</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGOPEN"><code>const val EVENT_TRACE_TYPE_REGOPEN: UInt = 0xbu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGDELETE"><code>const val EVENT_TRACE_TYPE_REGDELETE: UInt = 0xcu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGQUERY"><code>const val EVENT_TRACE_TYPE_REGQUERY: UInt = 0xdu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGSETVALUE"><code>const val EVENT_TRACE_TYPE_REGSETVALUE: UInt = 0xeu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGDELETEVALUE"><code>const val EVENT_TRACE_TYPE_REGDELETEVALUE: UInt = 0xfu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGQUERYVALUE"><code>const val EVENT_TRACE_TYPE_REGQUERYVALUE: UInt = 0x10u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGENUMERATEKEY"><code>const val EVENT_TRACE_TYPE_REGENUMERATEKEY: UInt = 0x11u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGENUMERATEVALUEKEY"><code>const val EVENT_TRACE_TYPE_REGENUMERATEVALUEKEY: UInt = 0x12u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGQUERYMULTIPLEVALUE"><code>const val EVENT_TRACE_TYPE_REGQUERYMULTIPLEVALUE: UInt = 0x13u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGSETINFORMATION"><code>const val EVENT_TRACE_TYPE_REGSETINFORMATION: UInt = 0x14u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGFLUSH"><code>const val EVENT_TRACE_TYPE_REGFLUSH: UInt = 0x15u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGKCBCREATE"><code>const val EVENT_TRACE_TYPE_REGKCBCREATE: UInt = 0x16u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGKCBDELETE"><code>const val EVENT_TRACE_TYPE_REGKCBDELETE: UInt = 0x17u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGKCBRUNDOWNBEGIN"><code>const val EVENT_TRACE_TYPE_REGKCBRUNDOWNBEGIN: UInt = 0x18u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGKCBRUNDOWNEND"><code>const val EVENT_TRACE_TYPE_REGKCBRUNDOWNEND: UInt = 0x19u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGVIRTUALIZE"><code>const val EVENT_TRACE_TYPE_REGVIRTUALIZE: UInt = 0x1au</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGCLOSE"><code>const val EVENT_TRACE_TYPE_REGCLOSE: UInt = 0x1bu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGSETSECURITY"><code>const val EVENT_TRACE_TYPE_REGSETSECURITY: UInt = 0x1cu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGQUERYSECURITY"><code>const val EVENT_TRACE_TYPE_REGQUERYSECURITY: UInt = 0x1du</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGCOMMIT"><code>const val EVENT_TRACE_TYPE_REGCOMMIT: UInt = 0x1eu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGPREPARE"><code>const val EVENT_TRACE_TYPE_REGPREPARE: UInt = 0x1fu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGROLLBACK"><code>const val EVENT_TRACE_TYPE_REGROLLBACK: UInt = 0x20u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_REGMOUNTHIVE"><code>const val EVENT_TRACE_TYPE_REGMOUNTHIVE: UInt = 0x21u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_CPU"><code>const val EVENT_TRACE_TYPE_CONFIG_CPU: UInt = 0xau</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_PHYSICALDISK"><code>const val EVENT_TRACE_TYPE_CONFIG_PHYSICALDISK: UInt = 0xbu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_LOGICALDISK"><code>const val EVENT_TRACE_TYPE_CONFIG_LOGICALDISK: UInt = 0xcu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_NIC"><code>const val EVENT_TRACE_TYPE_CONFIG_NIC: UInt = 0xdu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_VIDEO"><code>const val EVENT_TRACE_TYPE_CONFIG_VIDEO: UInt = 0xeu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_SERVICES"><code>const val EVENT_TRACE_TYPE_CONFIG_SERVICES: UInt = 0xfu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_POWER"><code>const val EVENT_TRACE_TYPE_CONFIG_POWER: UInt = 0x10u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_NETINFO"><code>const val EVENT_TRACE_TYPE_CONFIG_NETINFO: UInt = 0x11u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_OPTICALMEDIA"><code>const val EVENT_TRACE_TYPE_CONFIG_OPTICALMEDIA: UInt = 0x12u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_PHYSICALDISK_EX"><code>const val EVENT_TRACE_TYPE_CONFIG_PHYSICALDISK_EX: UInt = 0x13u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_IRQ"><code>const val EVENT_TRACE_TYPE_CONFIG_IRQ: UInt = 0x15u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_PNP"><code>const val EVENT_TRACE_TYPE_CONFIG_PNP: UInt = 0x16u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_IDECHANNEL"><code>const val EVENT_TRACE_TYPE_CONFIG_IDECHANNEL: UInt = 0x17u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_NUMANODE"><code>const val EVENT_TRACE_TYPE_CONFIG_NUMANODE: UInt = 0x18u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_PLATFORM"><code>const val EVENT_TRACE_TYPE_CONFIG_PLATFORM: UInt = 0x19u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_PROCESSORGROUP"><code>const val EVENT_TRACE_TYPE_CONFIG_PROCESSORGROUP: UInt = 0x1au</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_PROCESSORNUMBER"><code>const val EVENT_TRACE_TYPE_CONFIG_PROCESSORNUMBER: UInt = 0x1bu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_DPI"><code>const val EVENT_TRACE_TYPE_CONFIG_DPI: UInt = 0x1cu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_CI_INFO"><code>const val EVENT_TRACE_TYPE_CONFIG_CI_INFO: UInt = 0x1du</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_MACHINEID"><code>const val EVENT_TRACE_TYPE_CONFIG_MACHINEID: UInt = 0x1eu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_DEFRAG"><code>const val EVENT_TRACE_TYPE_CONFIG_DEFRAG: UInt = 0x1fu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_MOBILEPLATFORM"><code>const val EVENT_TRACE_TYPE_CONFIG_MOBILEPLATFORM: UInt = 0x20u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_DEVICEFAMILY"><code>const val EVENT_TRACE_TYPE_CONFIG_DEVICEFAMILY: UInt = 0x21u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_FLIGHTID"><code>const val EVENT_TRACE_TYPE_CONFIG_FLIGHTID: UInt = 0x22u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_PROCESSOR"><code>const val EVENT_TRACE_TYPE_CONFIG_PROCESSOR: UInt = 0x23u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_VIRTUALIZATION"><code>const val EVENT_TRACE_TYPE_CONFIG_VIRTUALIZATION: UInt = 0x24u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_CONFIG_BOOT"><code>const val EVENT_TRACE_TYPE_CONFIG_BOOT: UInt = 0x25u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_OPTICAL_IO_READ"><code>const val EVENT_TRACE_TYPE_OPTICAL_IO_READ: UInt = 0x37u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_OPTICAL_IO_WRITE"><code>const val EVENT_TRACE_TYPE_OPTICAL_IO_WRITE: UInt = 0x38u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_OPTICAL_IO_FLUSH"><code>const val EVENT_TRACE_TYPE_OPTICAL_IO_FLUSH: UInt = 0x39u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_OPTICAL_IO_READ_INIT"><code>const val EVENT_TRACE_TYPE_OPTICAL_IO_READ_INIT: UInt = 0x3au</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_OPTICAL_IO_WRITE_INIT"><code>const val EVENT_TRACE_TYPE_OPTICAL_IO_WRITE_INIT: UInt = 0x3bu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_OPTICAL_IO_FLUSH_INIT"><code>const val EVENT_TRACE_TYPE_OPTICAL_IO_FLUSH_INIT: UInt = 0x3cu</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_FLT_PREOP_INIT"><code>const val EVENT_TRACE_TYPE_FLT_PREOP_INIT: UInt = 0x60u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_FLT_POSTOP_INIT"><code>const val EVENT_TRACE_TYPE_FLT_POSTOP_INIT: UInt = 0x61u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_FLT_PREOP_COMPLETION"><code>const val EVENT_TRACE_TYPE_FLT_PREOP_COMPLETION: UInt = 0x62u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_FLT_POSTOP_COMPLETION"><code>const val EVENT_TRACE_TYPE_FLT_POSTOP_COMPLETION: UInt = 0x63u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_FLT_PREOP_FAILURE"><code>const val EVENT_TRACE_TYPE_FLT_PREOP_FAILURE: UInt = 0x64u</code></div>
+<div class="d" id="EVENT_TRACE_TYPE_FLT_POSTOP_FAILURE"><code>const val EVENT_TRACE_TYPE_FLT_POSTOP_FAILURE: UInt = 0x65u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_DEBUG_EVENTS"><code>const val EVENT_TRACE_FLAG_DEBUG_EVENTS: UInt = 0x400000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_EXTENSION"><code>const val EVENT_TRACE_FLAG_EXTENSION: UInt = 0x80000000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_FORWARD_WMI"><code>const val EVENT_TRACE_FLAG_FORWARD_WMI: UInt = 0x40000000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_ENABLE_RESERVE"><code>const val EVENT_TRACE_FLAG_ENABLE_RESERVE: UInt = 0x20000000u</code></div>
+<div class="d" id="EVENT_TRACE_FILE_MODE_NONE"><code>const val EVENT_TRACE_FILE_MODE_NONE: UInt = 0x0u</code></div>
+<div class="d" id="EVENT_TRACE_FILE_MODE_SEQUENTIAL"><code>const val EVENT_TRACE_FILE_MODE_SEQUENTIAL: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_TRACE_FILE_MODE_CIRCULAR"><code>const val EVENT_TRACE_FILE_MODE_CIRCULAR: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_TRACE_FILE_MODE_APPEND"><code>const val EVENT_TRACE_FILE_MODE_APPEND: UInt = 0x4u</code></div>
+<div class="d" id="EVENT_TRACE_REAL_TIME_MODE"><code>const val EVENT_TRACE_REAL_TIME_MODE: UInt = 0x100u</code></div>
+<div class="d" id="EVENT_TRACE_DELAY_OPEN_FILE_MODE"><code>const val EVENT_TRACE_DELAY_OPEN_FILE_MODE: UInt = 0x200u</code></div>
+<div class="d" id="EVENT_TRACE_BUFFERING_MODE"><code>const val EVENT_TRACE_BUFFERING_MODE: UInt = 0x400u</code></div>
+<div class="d" id="EVENT_TRACE_PRIVATE_LOGGER_MODE"><code>const val EVENT_TRACE_PRIVATE_LOGGER_MODE: UInt = 0x800u</code></div>
+<div class="d" id="EVENT_TRACE_ADD_HEADER_MODE"><code>const val EVENT_TRACE_ADD_HEADER_MODE: UInt = 0x1000u</code></div>
+<div class="d" id="EVENT_TRACE_USE_GLOBAL_SEQUENCE"><code>const val EVENT_TRACE_USE_GLOBAL_SEQUENCE: UInt = 0x4000u</code></div>
+<div class="d" id="EVENT_TRACE_USE_LOCAL_SEQUENCE"><code>const val EVENT_TRACE_USE_LOCAL_SEQUENCE: UInt = 0x8000u</code></div>
+<div class="d" id="EVENT_TRACE_RELOG_MODE"><code>const val EVENT_TRACE_RELOG_MODE: UInt = 0x10000u</code></div>
+<div class="d" id="EVENT_TRACE_USE_PAGED_MEMORY"><code>const val EVENT_TRACE_USE_PAGED_MEMORY: UInt = 0x1000000u</code></div>
+<div class="d" id="EVENT_TRACE_FILE_MODE_NEWFILE"><code>const val EVENT_TRACE_FILE_MODE_NEWFILE: UInt = 0x8u</code></div>
+<div class="d" id="EVENT_TRACE_FILE_MODE_PREALLOCATE"><code>const val EVENT_TRACE_FILE_MODE_PREALLOCATE: UInt = 0x20u</code></div>
+<div class="d" id="EVENT_TRACE_NONSTOPPABLE_MODE"><code>const val EVENT_TRACE_NONSTOPPABLE_MODE: UInt = 0x40u</code></div>
+<div class="d" id="EVENT_TRACE_SECURE_MODE"><code>const val EVENT_TRACE_SECURE_MODE: UInt = 0x80u</code></div>
+<div class="d" id="EVENT_TRACE_USE_KBYTES_FOR_SIZE"><code>const val EVENT_TRACE_USE_KBYTES_FOR_SIZE: UInt = 0x2000u</code></div>
+<div class="d" id="EVENT_TRACE_PRIVATE_IN_PROC"><code>const val EVENT_TRACE_PRIVATE_IN_PROC: UInt = 0x20000u</code></div>
+<div class="d" id="EVENT_TRACE_MODE_RESERVED"><code>const val EVENT_TRACE_MODE_RESERVED: UInt = 0x100000u</code></div>
+<div class="d" id="EVENT_TRACE_NO_PER_PROCESSOR_BUFFERING"><code>const val EVENT_TRACE_NO_PER_PROCESSOR_BUFFERING: UInt = 0x10000000u</code></div>
+<div class="d" id="EVENT_TRACE_SYSTEM_LOGGER_MODE"><code>const val EVENT_TRACE_SYSTEM_LOGGER_MODE: UInt = 0x2000000u</code></div>
+<div class="d" id="EVENT_TRACE_ADDTO_TRIAGE_DUMP"><code>const val EVENT_TRACE_ADDTO_TRIAGE_DUMP: UInt = 0x80000000u</code></div>
+<div class="d" id="EVENT_TRACE_STOP_ON_HYBRID_SHUTDOWN"><code>const val EVENT_TRACE_STOP_ON_HYBRID_SHUTDOWN: UInt = 0x400000u</code></div>
+<div class="d" id="EVENT_TRACE_PERSIST_ON_HYBRID_SHUTDOWN"><code>const val EVENT_TRACE_PERSIST_ON_HYBRID_SHUTDOWN: UInt = 0x800000u</code></div>
+<div class="d" id="EVENT_TRACE_INDEPENDENT_SESSION_MODE"><code>const val EVENT_TRACE_INDEPENDENT_SESSION_MODE: UInt = 0x8000000u</code></div>
+<div class="d" id="EVENT_TRACE_COMPRESSED_MODE"><code>const val EVENT_TRACE_COMPRESSED_MODE: UInt = 0x4000000u</code></div>
+<div class="d" id="EVENT_TRACE_CONTROL_INCREMENT_FILE"><code>const val EVENT_TRACE_CONTROL_INCREMENT_FILE: UInt = 0x4u</code></div>
+<div class="d" id="EVENT_TRACE_CONTROL_CONVERT_TO_REALTIME"><code>const val EVENT_TRACE_CONTROL_CONVERT_TO_REALTIME: UInt = 0x5u</code></div>
+<div class="d" id="TRACE_MESSAGE_PERFORMANCE_TIMESTAMP"><code>const val TRACE_MESSAGE_PERFORMANCE_TIMESTAMP: UInt = 0x10u</code></div>
+<div class="d" id="TRACE_MESSAGE_POINTER32"><code>const val TRACE_MESSAGE_POINTER32: UInt = 0x40u</code></div>
+<div class="d" id="TRACE_MESSAGE_POINTER64"><code>const val TRACE_MESSAGE_POINTER64: UInt = 0x80u</code></div>
+<div class="d" id="TRACE_MESSAGE_FLAG_MASK"><code>const val TRACE_MESSAGE_FLAG_MASK: UInt = 0xffffu</code></div>
+<div class="d" id="EVENT_TRACE_USE_PROCTIME"><code>const val EVENT_TRACE_USE_PROCTIME: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_TRACE_USE_NOCPUTIME"><code>const val EVENT_TRACE_USE_NOCPUTIME: UInt = 0x2u</code></div>
+<div class="d" id="TRACE_HEADER_FLAG_USE_TIMESTAMP"><code>const val TRACE_HEADER_FLAG_USE_TIMESTAMP: UInt = 0x200u</code></div>
+<div class="d" id="TRACE_HEADER_FLAG_TRACED_GUID"><code>const val TRACE_HEADER_FLAG_TRACED_GUID: UInt = 0x20000u</code></div>
+<div class="d" id="TRACE_HEADER_FLAG_LOG_WNODE"><code>const val TRACE_HEADER_FLAG_LOG_WNODE: UInt = 0x40000u</code></div>
+<div class="d" id="TRACE_HEADER_FLAG_USE_GUID_PTR"><code>const val TRACE_HEADER_FLAG_USE_GUID_PTR: UInt = 0x80000u</code></div>
+<div class="d" id="TRACE_HEADER_FLAG_USE_MOF_PTR"><code>const val TRACE_HEADER_FLAG_USE_MOF_PTR: UInt = 0x100000u</code></div>
+<div class="d" id="SYSTEM_ALPC_KW_GENERAL"><code>const val SYSTEM_ALPC_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_CONFIG_KW_SYSTEM"><code>const val SYSTEM_CONFIG_KW_SYSTEM: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_CONFIG_KW_GRAPHICS"><code>const val SYSTEM_CONFIG_KW_GRAPHICS: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_CONFIG_KW_STORAGE"><code>const val SYSTEM_CONFIG_KW_STORAGE: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_CONFIG_KW_NETWORK"><code>const val SYSTEM_CONFIG_KW_NETWORK: ULong = 0x8uL</code></div>
+<div class="d" id="SYSTEM_CONFIG_KW_SERVICES"><code>const val SYSTEM_CONFIG_KW_SERVICES: ULong = 0x10uL</code></div>
+<div class="d" id="SYSTEM_CONFIG_KW_PNP"><code>const val SYSTEM_CONFIG_KW_PNP: ULong = 0x20uL</code></div>
+<div class="d" id="SYSTEM_CONFIG_KW_OPTICAL"><code>const val SYSTEM_CONFIG_KW_OPTICAL: ULong = 0x40uL</code></div>
+<div class="d" id="SYSTEM_CPU_KW_CONFIG"><code>const val SYSTEM_CPU_KW_CONFIG: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_CPU_KW_CACHE_FLUSH"><code>const val SYSTEM_CPU_KW_CACHE_FLUSH: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_CPU_KW_SPEC_CONTROL"><code>const val SYSTEM_CPU_KW_SPEC_CONTROL: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_CPU_KW_DOMAIN_CHANGE"><code>const val SYSTEM_CPU_KW_DOMAIN_CHANGE: ULong = 0x8uL</code></div>
+<div class="d" id="SYSTEM_HYPERVISOR_KW_PROFILE"><code>const val SYSTEM_HYPERVISOR_KW_PROFILE: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_HYPERVISOR_KW_CALLOUTS"><code>const val SYSTEM_HYPERVISOR_KW_CALLOUTS: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_HYPERVISOR_KW_VTL_CHANGE"><code>const val SYSTEM_HYPERVISOR_KW_VTL_CHANGE: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_INTERRUPT_KW_GENERAL"><code>const val SYSTEM_INTERRUPT_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_INTERRUPT_KW_CLOCK_INTERRUPT"><code>const val SYSTEM_INTERRUPT_KW_CLOCK_INTERRUPT: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_INTERRUPT_KW_DPC"><code>const val SYSTEM_INTERRUPT_KW_DPC: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_INTERRUPT_KW_DPC_QUEUE"><code>const val SYSTEM_INTERRUPT_KW_DPC_QUEUE: ULong = 0x8uL</code></div>
+<div class="d" id="SYSTEM_INTERRUPT_KW_WDF_DPC"><code>const val SYSTEM_INTERRUPT_KW_WDF_DPC: ULong = 0x10uL</code></div>
+<div class="d" id="SYSTEM_INTERRUPT_KW_WDF_INTERRUPT"><code>const val SYSTEM_INTERRUPT_KW_WDF_INTERRUPT: ULong = 0x20uL</code></div>
+<div class="d" id="SYSTEM_INTERRUPT_KW_IPI"><code>const val SYSTEM_INTERRUPT_KW_IPI: ULong = 0x40uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_DISK"><code>const val SYSTEM_IO_KW_DISK: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_DISK_INIT"><code>const val SYSTEM_IO_KW_DISK_INIT: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_FILENAME"><code>const val SYSTEM_IO_KW_FILENAME: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_SPLIT"><code>const val SYSTEM_IO_KW_SPLIT: ULong = 0x8uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_FILE"><code>const val SYSTEM_IO_KW_FILE: ULong = 0x10uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_OPTICAL"><code>const val SYSTEM_IO_KW_OPTICAL: ULong = 0x20uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_OPTICAL_INIT"><code>const val SYSTEM_IO_KW_OPTICAL_INIT: ULong = 0x40uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_DRIVERS"><code>const val SYSTEM_IO_KW_DRIVERS: ULong = 0x80uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_CC"><code>const val SYSTEM_IO_KW_CC: ULong = 0x100uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_NETWORK"><code>const val SYSTEM_IO_KW_NETWORK: ULong = 0x200uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_FILE_INIT"><code>const val SYSTEM_IO_KW_FILE_INIT: ULong = 0x400uL</code></div>
+<div class="d" id="SYSTEM_IO_KW_TIMER"><code>const val SYSTEM_IO_KW_TIMER: ULong = 0x800uL</code></div>
+<div class="d" id="SYSTEM_IOFILTER_KW_GENERAL"><code>const val SYSTEM_IOFILTER_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_IOFILTER_KW_INIT"><code>const val SYSTEM_IOFILTER_KW_INIT: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_IOFILTER_KW_FASTIO"><code>const val SYSTEM_IOFILTER_KW_FASTIO: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_IOFILTER_KW_FAILURE"><code>const val SYSTEM_IOFILTER_KW_FAILURE: ULong = 0x8uL</code></div>
+<div class="d" id="SYSTEM_LOCK_KW_SPINLOCK"><code>const val SYSTEM_LOCK_KW_SPINLOCK: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_LOCK_KW_SPINLOCK_COUNTERS"><code>const val SYSTEM_LOCK_KW_SPINLOCK_COUNTERS: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_LOCK_KW_SYNC_OBJECTS"><code>const val SYSTEM_LOCK_KW_SYNC_OBJECTS: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_GENERAL"><code>const val SYSTEM_MEMORY_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_HARD_FAULTS"><code>const val SYSTEM_MEMORY_KW_HARD_FAULTS: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_ALL_FAULTS"><code>const val SYSTEM_MEMORY_KW_ALL_FAULTS: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_POOL"><code>const val SYSTEM_MEMORY_KW_POOL: ULong = 0x8uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_MEMINFO"><code>const val SYSTEM_MEMORY_KW_MEMINFO: ULong = 0x10uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_PFSECTION"><code>const val SYSTEM_MEMORY_KW_PFSECTION: ULong = 0x20uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_MEMINFO_WS"><code>const val SYSTEM_MEMORY_KW_MEMINFO_WS: ULong = 0x40uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_HEAP"><code>const val SYSTEM_MEMORY_KW_HEAP: ULong = 0x80uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_WS"><code>const val SYSTEM_MEMORY_KW_WS: ULong = 0x100uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_CONTMEM_GEN"><code>const val SYSTEM_MEMORY_KW_CONTMEM_GEN: ULong = 0x200uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_VIRTUAL_ALLOC"><code>const val SYSTEM_MEMORY_KW_VIRTUAL_ALLOC: ULong = 0x400uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_FOOTPRINT"><code>const val SYSTEM_MEMORY_KW_FOOTPRINT: ULong = 0x800uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_SESSION"><code>const val SYSTEM_MEMORY_KW_SESSION: ULong = 0x1000uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_REFSET"><code>const val SYSTEM_MEMORY_KW_REFSET: ULong = 0x2000uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_VAMAP"><code>const val SYSTEM_MEMORY_KW_VAMAP: ULong = 0x4000uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_KW_NONTRADEABLE"><code>const val SYSTEM_MEMORY_KW_NONTRADEABLE: ULong = 0x8000uL</code></div>
+<div class="d" id="SYSTEM_OBJECT_KW_GENERAL"><code>const val SYSTEM_OBJECT_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_OBJECT_KW_HANDLE"><code>const val SYSTEM_OBJECT_KW_HANDLE: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_POWER_KW_GENERAL"><code>const val SYSTEM_POWER_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_POWER_KW_HIBER_RUNDOWN"><code>const val SYSTEM_POWER_KW_HIBER_RUNDOWN: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_POWER_KW_PROCESSOR_IDLE"><code>const val SYSTEM_POWER_KW_PROCESSOR_IDLE: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_POWER_KW_IDLE_SELECTION"><code>const val SYSTEM_POWER_KW_IDLE_SELECTION: ULong = 0x8uL</code></div>
+<div class="d" id="SYSTEM_POWER_KW_PPM_EXIT_LATENCY"><code>const val SYSTEM_POWER_KW_PPM_EXIT_LATENCY: ULong = 0x10uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_GENERAL"><code>const val SYSTEM_PROCESS_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_INSWAP"><code>const val SYSTEM_PROCESS_KW_INSWAP: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_FREEZE"><code>const val SYSTEM_PROCESS_KW_FREEZE: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_PERF_COUNTER"><code>const val SYSTEM_PROCESS_KW_PERF_COUNTER: ULong = 0x8uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_WAKE_COUNTER"><code>const val SYSTEM_PROCESS_KW_WAKE_COUNTER: ULong = 0x10uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_WAKE_DROP"><code>const val SYSTEM_PROCESS_KW_WAKE_DROP: ULong = 0x20uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_WAKE_EVENT"><code>const val SYSTEM_PROCESS_KW_WAKE_EVENT: ULong = 0x40uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_DEBUG_EVENTS"><code>const val SYSTEM_PROCESS_KW_DEBUG_EVENTS: ULong = 0x80uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_DBGPRINT"><code>const val SYSTEM_PROCESS_KW_DBGPRINT: ULong = 0x100uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_JOB"><code>const val SYSTEM_PROCESS_KW_JOB: ULong = 0x200uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_WORKER_THREAD"><code>const val SYSTEM_PROCESS_KW_WORKER_THREAD: ULong = 0x400uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_THREAD"><code>const val SYSTEM_PROCESS_KW_THREAD: ULong = 0x800uL</code></div>
+<div class="d" id="SYSTEM_PROCESS_KW_LOADER"><code>const val SYSTEM_PROCESS_KW_LOADER: ULong = 0x1000uL</code></div>
+<div class="d" id="SYSTEM_PROFILE_KW_GENERAL"><code>const val SYSTEM_PROFILE_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_PROFILE_KW_PMC_PROFILE"><code>const val SYSTEM_PROFILE_KW_PMC_PROFILE: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_REGISTRY_KW_GENERAL"><code>const val SYSTEM_REGISTRY_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_REGISTRY_KW_HIVE"><code>const val SYSTEM_REGISTRY_KW_HIVE: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_REGISTRY_KW_NOTIFICATION"><code>const val SYSTEM_REGISTRY_KW_NOTIFICATION: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_XSCHEDULER"><code>const val SYSTEM_SCHEDULER_KW_XSCHEDULER: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_DISPATCHER"><code>const val SYSTEM_SCHEDULER_KW_DISPATCHER: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_KERNEL_QUEUE"><code>const val SYSTEM_SCHEDULER_KW_KERNEL_QUEUE: ULong = 0x4uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_SHOULD_YIELD"><code>const val SYSTEM_SCHEDULER_KW_SHOULD_YIELD: ULong = 0x8uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_ANTI_STARVATION"><code>const val SYSTEM_SCHEDULER_KW_ANTI_STARVATION: ULong = 0x10uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_LOAD_BALANCER"><code>const val SYSTEM_SCHEDULER_KW_LOAD_BALANCER: ULong = 0x20uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_AFFINITY"><code>const val SYSTEM_SCHEDULER_KW_AFFINITY: ULong = 0x40uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_PRIORITY"><code>const val SYSTEM_SCHEDULER_KW_PRIORITY: ULong = 0x80uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_IDEAL_PROCESSOR"><code>const val SYSTEM_SCHEDULER_KW_IDEAL_PROCESSOR: ULong = 0x100uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_CONTEXT_SWITCH"><code>const val SYSTEM_SCHEDULER_KW_CONTEXT_SWITCH: ULong = 0x200uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_COMPACT_CSWITCH"><code>const val SYSTEM_SCHEDULER_KW_COMPACT_CSWITCH: ULong = 0x400uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_SCHEDULE_THREAD"><code>const val SYSTEM_SCHEDULER_KW_SCHEDULE_THREAD: ULong = 0x800uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_READY_QUEUE"><code>const val SYSTEM_SCHEDULER_KW_READY_QUEUE: ULong = 0x1000uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_CPU_PARTITION"><code>const val SYSTEM_SCHEDULER_KW_CPU_PARTITION: ULong = 0x2000uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_THREAD_FEEDBACK_READ"><code>const val SYSTEM_SCHEDULER_KW_THREAD_FEEDBACK_READ: ULong = 0x4000uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_WORKLOAD_CLASS_UPDATE"><code>const val SYSTEM_SCHEDULER_KW_WORKLOAD_CLASS_UPDATE: ULong = 0x8000uL</code></div>
+<div class="d" id="SYSTEM_SCHEDULER_KW_AUTOBOOST"><code>const val SYSTEM_SCHEDULER_KW_AUTOBOOST: ULong = 0x10000uL</code></div>
+<div class="d" id="SYSTEM_SYSCALL_KW_GENERAL"><code>const val SYSTEM_SYSCALL_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_TIMER_KW_GENERAL"><code>const val SYSTEM_TIMER_KW_GENERAL: ULong = 0x1uL</code></div>
+<div class="d" id="SYSTEM_TIMER_KW_CLOCK_TIMER"><code>const val SYSTEM_TIMER_KW_CLOCK_TIMER: ULong = 0x2uL</code></div>
+<div class="d" id="SYSTEM_MEMORY_POOL_FILTER_ID"><code>const val SYSTEM_MEMORY_POOL_FILTER_ID: UInt = 0x1u</code></div>
+<div class="d" id="_typedef_TRACELOGGER_HANDLE"><code>const val _typedef_TRACELOGGER_HANDLE: UInt = 0x1u</code></div>
+<div class="d" id="ETW_NULL_TYPE_VALUE"><code>const val ETW_NULL_TYPE_VALUE: UInt = 0x0u</code></div>
+<div class="d" id="ETW_OBJECT_TYPE_VALUE"><code>const val ETW_OBJECT_TYPE_VALUE: UInt = 0x1u</code></div>
+<div class="d" id="ETW_STRING_TYPE_VALUE"><code>const val ETW_STRING_TYPE_VALUE: UInt = 0x2u</code></div>
+<div class="d" id="ETW_SBYTE_TYPE_VALUE"><code>const val ETW_SBYTE_TYPE_VALUE: UInt = 0x3u</code></div>
+<div class="d" id="ETW_BYTE_TYPE_VALUE"><code>const val ETW_BYTE_TYPE_VALUE: UInt = 0x4u</code></div>
+<div class="d" id="ETW_INT16_TYPE_VALUE"><code>const val ETW_INT16_TYPE_VALUE: UInt = 0x5u</code></div>
+<div class="d" id="ETW_UINT16_TYPE_VALUE"><code>const val ETW_UINT16_TYPE_VALUE: UInt = 0x6u</code></div>
+<div class="d" id="ETW_INT32_TYPE_VALUE"><code>const val ETW_INT32_TYPE_VALUE: UInt = 0x7u</code></div>
+<div class="d" id="ETW_UINT32_TYPE_VALUE"><code>const val ETW_UINT32_TYPE_VALUE: UInt = 0x8u</code></div>
+<div class="d" id="ETW_INT64_TYPE_VALUE"><code>const val ETW_INT64_TYPE_VALUE: UInt = 0x9u</code></div>
+<div class="d" id="ETW_UINT64_TYPE_VALUE"><code>const val ETW_UINT64_TYPE_VALUE: UInt = 0xau</code></div>
+<div class="d" id="ETW_CHAR_TYPE_VALUE"><code>const val ETW_CHAR_TYPE_VALUE: UInt = 0xbu</code></div>
+<div class="d" id="ETW_SINGLE_TYPE_VALUE"><code>const val ETW_SINGLE_TYPE_VALUE: UInt = 0xcu</code></div>
+<div class="d" id="ETW_DOUBLE_TYPE_VALUE"><code>const val ETW_DOUBLE_TYPE_VALUE: UInt = 0xdu</code></div>
+<div class="d" id="ETW_BOOLEAN_TYPE_VALUE"><code>const val ETW_BOOLEAN_TYPE_VALUE: UInt = 0xeu</code></div>
+<div class="d" id="ETW_DECIMAL_TYPE_VALUE"><code>const val ETW_DECIMAL_TYPE_VALUE: UInt = 0xfu</code></div>
+<div class="d" id="ETW_GUID_TYPE_VALUE"><code>const val ETW_GUID_TYPE_VALUE: UInt = 0x65u</code></div>
+<div class="d" id="ETW_ASCIICHAR_TYPE_VALUE"><code>const val ETW_ASCIICHAR_TYPE_VALUE: UInt = 0x66u</code></div>
+<div class="d" id="ETW_ASCIISTRING_TYPE_VALUE"><code>const val ETW_ASCIISTRING_TYPE_VALUE: UInt = 0x67u</code></div>
+<div class="d" id="ETW_COUNTED_STRING_TYPE_VALUE"><code>const val ETW_COUNTED_STRING_TYPE_VALUE: UInt = 0x68u</code></div>
+<div class="d" id="ETW_POINTER_TYPE_VALUE"><code>const val ETW_POINTER_TYPE_VALUE: UInt = 0x69u</code></div>
+<div class="d" id="ETW_SIZET_TYPE_VALUE"><code>const val ETW_SIZET_TYPE_VALUE: UInt = 0x6au</code></div>
+<div class="d" id="ETW_HIDDEN_TYPE_VALUE"><code>const val ETW_HIDDEN_TYPE_VALUE: UInt = 0x6bu</code></div>
+<div class="d" id="ETW_BOOL_TYPE_VALUE"><code>const val ETW_BOOL_TYPE_VALUE: UInt = 0x6cu</code></div>
+<div class="d" id="ETW_COUNTED_ANSISTRING_TYPE_VALUE"><code>const val ETW_COUNTED_ANSISTRING_TYPE_VALUE: UInt = 0x6du</code></div>
+<div class="d" id="ETW_REVERSED_COUNTED_STRING_TYPE_VALUE"><code>const val ETW_REVERSED_COUNTED_STRING_TYPE_VALUE: UInt = 0x6eu</code></div>
+<div class="d" id="ETW_REVERSED_COUNTED_ANSISTRING_TYPE_VALUE"><code>const val ETW_REVERSED_COUNTED_ANSISTRING_TYPE_VALUE: UInt = 0x6fu</code></div>
+<div class="d" id="ETW_NON_NULL_TERMINATED_STRING_TYPE_VALUE"><code>const val ETW_NON_NULL_TERMINATED_STRING_TYPE_VALUE: UInt = 0x70u</code></div>
+<div class="d" id="ETW_REDUCED_ANSISTRING_TYPE_VALUE"><code>const val ETW_REDUCED_ANSISTRING_TYPE_VALUE: UInt = 0x71u</code></div>
+<div class="d" id="ETW_REDUCED_STRING_TYPE_VALUE"><code>const val ETW_REDUCED_STRING_TYPE_VALUE: UInt = 0x72u</code></div>
+<div class="d" id="ETW_SID_TYPE_VALUE"><code>const val ETW_SID_TYPE_VALUE: UInt = 0x73u</code></div>
+<div class="d" id="ETW_VARIANT_TYPE_VALUE"><code>const val ETW_VARIANT_TYPE_VALUE: UInt = 0x74u</code></div>
+<div class="d" id="ETW_PTVECTOR_TYPE_VALUE"><code>const val ETW_PTVECTOR_TYPE_VALUE: UInt = 0x75u</code></div>
+<div class="d" id="ETW_WMITIME_TYPE_VALUE"><code>const val ETW_WMITIME_TYPE_VALUE: UInt = 0x76u</code></div>
+<div class="d" id="ETW_DATETIME_TYPE_VALUE"><code>const val ETW_DATETIME_TYPE_VALUE: UInt = 0x77u</code></div>
+<div class="d" id="ETW_REFRENCE_TYPE_VALUE"><code>const val ETW_REFRENCE_TYPE_VALUE: UInt = 0x78u</code></div>
+<div class="d" id="TRACE_PROVIDER_FLAG_LEGACY"><code>const val TRACE_PROVIDER_FLAG_LEGACY: UInt = 0x1u</code></div>
+<div class="d" id="TRACE_PROVIDER_FLAG_PRE_ENABLE"><code>const val TRACE_PROVIDER_FLAG_PRE_ENABLE: UInt = 0x2u</code></div>
+<div class="d" id="TRACE_LBR_EVENT_OPCODE"><code>const val TRACE_LBR_EVENT_OPCODE: UInt = 0x20u</code></div>
+<div class="d" id="TRACE_LBR_MAXIMUM_EVENTS"><code>const val TRACE_LBR_MAXIMUM_EVENTS: UInt = 0x4u</code></div>
+<div class="d" id="KERNEL_LOGGER_NAME"><code>const val KERNEL_LOGGER_NAME: String = &quot;NT Kernel Logger&quot;</code></div>
+<div class="d" id="GLOBAL_LOGGER_NAME"><code>const val GLOBAL_LOGGER_NAME: String = &quot;GlobalLogger&quot;</code></div>
+<div class="d" id="EVENT_LOGGER_NAME"><code>const val EVENT_LOGGER_NAME: String = &quot;EventLog&quot;</code></div>
+<div class="d" id="ENABLE_TRACE_PARAMETERS_VERSION"><code>const val ENABLE_TRACE_PARAMETERS_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="ENABLE_TRACE_PARAMETERS_VERSION_2"><code>const val ENABLE_TRACE_PARAMETERS_VERSION_2: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_MIN_LEVEL"><code>const val EVENT_MIN_LEVEL: UInt = 0x0u</code></div>
+<div class="d" id="EVENT_MAX_LEVEL"><code>const val EVENT_MAX_LEVEL: UInt = 0xffu</code></div>
+<div class="d" id="EVENT_ACTIVITY_CTRL_GET_ID"><code>const val EVENT_ACTIVITY_CTRL_GET_ID: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_ACTIVITY_CTRL_SET_ID"><code>const val EVENT_ACTIVITY_CTRL_SET_ID: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_ACTIVITY_CTRL_CREATE_ID"><code>const val EVENT_ACTIVITY_CTRL_CREATE_ID: UInt = 0x3u</code></div>
+<div class="d" id="EVENT_ACTIVITY_CTRL_GET_SET_ID"><code>const val EVENT_ACTIVITY_CTRL_GET_SET_ID: UInt = 0x4u</code></div>
+<div class="d" id="EVENT_ACTIVITY_CTRL_CREATE_SET_ID"><code>const val EVENT_ACTIVITY_CTRL_CREATE_SET_ID: UInt = 0x5u</code></div>
+<div class="d" id="MAX_EVENT_DATA_DESCRIPTORS"><code>const val MAX_EVENT_DATA_DESCRIPTORS: UInt = 0x80u</code></div>
+<div class="d" id="MAX_EVENT_FILTER_DATA_SIZE"><code>const val MAX_EVENT_FILTER_DATA_SIZE: UInt = 0x400u</code></div>
+<div class="d" id="MAX_EVENT_FILTER_PAYLOAD_SIZE"><code>const val MAX_EVENT_FILTER_PAYLOAD_SIZE: UInt = 0x1000u</code></div>
+<div class="d" id="MAX_EVENT_FILTER_EVENT_NAME_SIZE"><code>const val MAX_EVENT_FILTER_EVENT_NAME_SIZE: UInt = 0x1000u</code></div>
+<div class="d" id="MAX_EVENT_FILTERS_COUNT"><code>const val MAX_EVENT_FILTERS_COUNT: UInt = 0xdu</code></div>
+<div class="d" id="MAX_EVENT_FILTER_PID_COUNT"><code>const val MAX_EVENT_FILTER_PID_COUNT: UInt = 0x8u</code></div>
+<div class="d" id="MAX_EVENT_FILTER_EVENT_ID_COUNT"><code>const val MAX_EVENT_FILTER_EVENT_ID_COUNT: UInt = 0x40u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_NONE"><code>const val EVENT_FILTER_TYPE_NONE: UInt = 0x0u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_SCHEMATIZED"><code>const val EVENT_FILTER_TYPE_SCHEMATIZED: UInt = 0x80000000u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_SYSTEM_FLAGS"><code>const val EVENT_FILTER_TYPE_SYSTEM_FLAGS: UInt = 0x80000001u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_TRACEHANDLE"><code>const val EVENT_FILTER_TYPE_TRACEHANDLE: UInt = 0x80000002u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_PID"><code>const val EVENT_FILTER_TYPE_PID: UInt = 0x80000004u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_EXECUTABLE_NAME"><code>const val EVENT_FILTER_TYPE_EXECUTABLE_NAME: UInt = 0x80000008u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_PACKAGE_ID"><code>const val EVENT_FILTER_TYPE_PACKAGE_ID: UInt = 0x80000010u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_PACKAGE_APP_ID"><code>const val EVENT_FILTER_TYPE_PACKAGE_APP_ID: UInt = 0x80000020u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_PAYLOAD"><code>const val EVENT_FILTER_TYPE_PAYLOAD: UInt = 0x80000100u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_EVENT_ID"><code>const val EVENT_FILTER_TYPE_EVENT_ID: UInt = 0x80000200u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_EVENT_NAME"><code>const val EVENT_FILTER_TYPE_EVENT_NAME: UInt = 0x80000400u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_STACKWALK"><code>const val EVENT_FILTER_TYPE_STACKWALK: UInt = 0x80001000u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_STACKWALK_NAME"><code>const val EVENT_FILTER_TYPE_STACKWALK_NAME: UInt = 0x80002000u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_STACKWALK_LEVEL_KW"><code>const val EVENT_FILTER_TYPE_STACKWALK_LEVEL_KW: UInt = 0x80004000u</code></div>
+<div class="d" id="EVENT_FILTER_TYPE_CONTAINER"><code>const val EVENT_FILTER_TYPE_CONTAINER: UInt = 0x80008000u</code></div>
+<div class="d" id="EVENT_DATA_DESCRIPTOR_TYPE_NONE"><code>const val EVENT_DATA_DESCRIPTOR_TYPE_NONE: UInt = 0x0u</code></div>
+<div class="d" id="EVENT_DATA_DESCRIPTOR_TYPE_EVENT_METADATA"><code>const val EVENT_DATA_DESCRIPTOR_TYPE_EVENT_METADATA: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_DATA_DESCRIPTOR_TYPE_PROVIDER_METADATA"><code>const val EVENT_DATA_DESCRIPTOR_TYPE_PROVIDER_METADATA: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_DATA_DESCRIPTOR_TYPE_TIMESTAMP_OVERRIDE"><code>const val EVENT_DATA_DESCRIPTOR_TYPE_TIMESTAMP_OVERRIDE: UInt = 0x3u</code></div>
+<div class="d" id="EVENT_DATA_DESCRIPTOR_TYPE_RESERVED1"><code>const val EVENT_DATA_DESCRIPTOR_TYPE_RESERVED1: UInt = 0x4u</code></div>
+<div class="d" id="EVENT_WRITE_FLAG_NO_FAULTING"><code>const val EVENT_WRITE_FLAG_NO_FAULTING: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_WRITE_FLAG_INPRIVATE"><code>const val EVENT_WRITE_FLAG_INPRIVATE: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_RELATED_ACTIVITYID"><code>const val EVENT_HEADER_EXT_TYPE_RELATED_ACTIVITYID: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_SID"><code>const val EVENT_HEADER_EXT_TYPE_SID: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_TS_ID"><code>const val EVENT_HEADER_EXT_TYPE_TS_ID: UInt = 0x3u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_INSTANCE_INFO"><code>const val EVENT_HEADER_EXT_TYPE_INSTANCE_INFO: UInt = 0x4u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_STACK_TRACE32"><code>const val EVENT_HEADER_EXT_TYPE_STACK_TRACE32: UInt = 0x5u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_STACK_TRACE64"><code>const val EVENT_HEADER_EXT_TYPE_STACK_TRACE64: UInt = 0x6u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_PEBS_INDEX"><code>const val EVENT_HEADER_EXT_TYPE_PEBS_INDEX: UInt = 0x7u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_PMC_COUNTERS"><code>const val EVENT_HEADER_EXT_TYPE_PMC_COUNTERS: UInt = 0x8u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_PSM_KEY"><code>const val EVENT_HEADER_EXT_TYPE_PSM_KEY: UInt = 0x9u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_EVENT_KEY"><code>const val EVENT_HEADER_EXT_TYPE_EVENT_KEY: UInt = 0xau</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_EVENT_SCHEMA_TL"><code>const val EVENT_HEADER_EXT_TYPE_EVENT_SCHEMA_TL: UInt = 0xbu</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_PROV_TRAITS"><code>const val EVENT_HEADER_EXT_TYPE_PROV_TRAITS: UInt = 0xcu</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_PROCESS_START_KEY"><code>const val EVENT_HEADER_EXT_TYPE_PROCESS_START_KEY: UInt = 0xdu</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_CONTROL_GUID"><code>const val EVENT_HEADER_EXT_TYPE_CONTROL_GUID: UInt = 0xeu</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_QPC_DELTA"><code>const val EVENT_HEADER_EXT_TYPE_QPC_DELTA: UInt = 0xfu</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_CONTAINER_ID"><code>const val EVENT_HEADER_EXT_TYPE_CONTAINER_ID: UInt = 0x10u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_STACK_KEY32"><code>const val EVENT_HEADER_EXT_TYPE_STACK_KEY32: UInt = 0x11u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_STACK_KEY64"><code>const val EVENT_HEADER_EXT_TYPE_STACK_KEY64: UInt = 0x12u</code></div>
+<div class="d" id="EVENT_HEADER_EXT_TYPE_MAX"><code>const val EVENT_HEADER_EXT_TYPE_MAX: UInt = 0x13u</code></div>
+<div class="d" id="EVENT_HEADER_PROPERTY_XML"><code>const val EVENT_HEADER_PROPERTY_XML: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_HEADER_PROPERTY_FORWARDED_XML"><code>const val EVENT_HEADER_PROPERTY_FORWARDED_XML: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_HEADER_PROPERTY_LEGACY_EVENTLOG"><code>const val EVENT_HEADER_PROPERTY_LEGACY_EVENTLOG: UInt = 0x4u</code></div>
+<div class="d" id="EVENT_HEADER_PROPERTY_RELOGGABLE"><code>const val EVENT_HEADER_PROPERTY_RELOGGABLE: UInt = 0x8u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_EXTENDED_INFO"><code>const val EVENT_HEADER_FLAG_EXTENDED_INFO: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_PRIVATE_SESSION"><code>const val EVENT_HEADER_FLAG_PRIVATE_SESSION: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_STRING_ONLY"><code>const val EVENT_HEADER_FLAG_STRING_ONLY: UInt = 0x4u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_TRACE_MESSAGE"><code>const val EVENT_HEADER_FLAG_TRACE_MESSAGE: UInt = 0x8u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_NO_CPUTIME"><code>const val EVENT_HEADER_FLAG_NO_CPUTIME: UInt = 0x10u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_32_BIT_HEADER"><code>const val EVENT_HEADER_FLAG_32_BIT_HEADER: UInt = 0x20u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_64_BIT_HEADER"><code>const val EVENT_HEADER_FLAG_64_BIT_HEADER: UInt = 0x40u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_DECODE_GUID"><code>const val EVENT_HEADER_FLAG_DECODE_GUID: UInt = 0x80u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_CLASSIC_HEADER"><code>const val EVENT_HEADER_FLAG_CLASSIC_HEADER: UInt = 0x100u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_PROCESSOR_INDEX"><code>const val EVENT_HEADER_FLAG_PROCESSOR_INDEX: UInt = 0x200u</code></div>
+<div class="d" id="EVENT_HEADER_FLAG_RESERVED1"><code>const val EVENT_HEADER_FLAG_RESERVED1: UInt = 0x400u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_SID"><code>const val EVENT_ENABLE_PROPERTY_SID: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_TS_ID"><code>const val EVENT_ENABLE_PROPERTY_TS_ID: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_STACK_TRACE"><code>const val EVENT_ENABLE_PROPERTY_STACK_TRACE: UInt = 0x4u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_PSM_KEY"><code>const val EVENT_ENABLE_PROPERTY_PSM_KEY: UInt = 0x8u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_IGNORE_KEYWORD_0"><code>const val EVENT_ENABLE_PROPERTY_IGNORE_KEYWORD_0: UInt = 0x10u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_PROVIDER_GROUP"><code>const val EVENT_ENABLE_PROPERTY_PROVIDER_GROUP: UInt = 0x20u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_ENABLE_KEYWORD_0"><code>const val EVENT_ENABLE_PROPERTY_ENABLE_KEYWORD_0: UInt = 0x40u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_PROCESS_START_KEY"><code>const val EVENT_ENABLE_PROPERTY_PROCESS_START_KEY: UInt = 0x80u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_EVENT_KEY"><code>const val EVENT_ENABLE_PROPERTY_EVENT_KEY: UInt = 0x100u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_EXCLUDE_INPRIVATE"><code>const val EVENT_ENABLE_PROPERTY_EXCLUDE_INPRIVATE: UInt = 0x200u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_ENABLE_SILOS"><code>const val EVENT_ENABLE_PROPERTY_ENABLE_SILOS: UInt = 0x400u</code></div>
+<div class="d" id="EVENT_ENABLE_PROPERTY_SOURCE_CONTAINER_TRACKING"><code>const val EVENT_ENABLE_PROPERTY_SOURCE_CONTAINER_TRACKING: UInt = 0x800u</code></div>
+<div class="d" id="PROCESS_TRACE_MODE_REAL_TIME"><code>const val PROCESS_TRACE_MODE_REAL_TIME: UInt = 0x100u</code></div>
+<div class="d" id="PROCESS_TRACE_MODE_RAW_TIMESTAMP"><code>const val PROCESS_TRACE_MODE_RAW_TIMESTAMP: UInt = 0x1000u</code></div>
+<div class="d" id="PROCESS_TRACE_MODE_EVENT_RECORD"><code>const val PROCESS_TRACE_MODE_EVENT_RECORD: UInt = 0x10000000u</code></div>
+<div class="d" id="CLSID_TraceRelogger"><code>val CLSID_TraceRelogger: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CTraceRelogger"><code>val CTraceRelogger: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DecodingSourceXMLFile"><code>const val DecodingSourceXMLFile: Int = 0</code></div>
+<div class="d" id="DecodingSourceWbem"><code>const val DecodingSourceWbem: Int = 1</code></div>
+<div class="d" id="DecodingSourceWPP"><code>const val DecodingSourceWPP: Int = 2</code></div>
+<div class="d" id="DecodingSourceTlg"><code>const val DecodingSourceTlg: Int = 3</code></div>
+<div class="d" id="DecodingSourceMax"><code>const val DecodingSourceMax: Int = 4</code></div>
+<div class="d" id="EVENT_CONTROL_CODE_DISABLE_PROVIDER"><code>const val EVENT_CONTROL_CODE_DISABLE_PROVIDER: UInt = 0x0u</code></div>
+<div class="d" id="EVENT_CONTROL_CODE_ENABLE_PROVIDER"><code>const val EVENT_CONTROL_CODE_ENABLE_PROVIDER: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_CONTROL_CODE_CAPTURE_STATE"><code>const val EVENT_CONTROL_CODE_CAPTURE_STATE: UInt = 0x2u</code></div>
+<div class="d" id="EtwCompressionModeRestart"><code>const val EtwCompressionModeRestart: Int = 0</code></div>
+<div class="d" id="EtwCompressionModeNoDisable"><code>const val EtwCompressionModeNoDisable: Int = 1</code></div>
+<div class="d" id="EtwCompressionModeNoRestart"><code>const val EtwCompressionModeNoRestart: Int = 2</code></div>
+<div class="d" id="EtwContextRegisterTypeNone"><code>const val EtwContextRegisterTypeNone: Int = 0</code></div>
+<div class="d" id="EtwContextRegisterTypeControl"><code>const val EtwContextRegisterTypeControl: Int = 1</code></div>
+<div class="d" id="EtwContextRegisterTypeInteger"><code>const val EtwContextRegisterTypeInteger: Int = 2</code></div>
+<div class="d" id="EtwPmcOwnerFree"><code>const val EtwPmcOwnerFree: Int = 0</code></div>
+<div class="d" id="EtwPmcOwnerUntagged"><code>const val EtwPmcOwnerUntagged: Int = 1</code></div>
+<div class="d" id="EtwPmcOwnerTagged"><code>const val EtwPmcOwnerTagged: Int = 2</code></div>
+<div class="d" id="EtwPmcOwnerTaggedWithSource"><code>const val EtwPmcOwnerTaggedWithSource: Int = 3</code></div>
+<div class="d" id="EtwQueryPartitionInformation"><code>const val EtwQueryPartitionInformation: Int = 1</code></div>
+<div class="d" id="EtwQueryPartitionInformationV2"><code>const val EtwQueryPartitionInformationV2: Int = 2</code></div>
+<div class="d" id="EtwQueryLastDroppedTimes"><code>const val EtwQueryLastDroppedTimes: Int = 3</code></div>
+<div class="d" id="EtwQueryLogFileHeader"><code>const val EtwQueryLogFileHeader: Int = 4</code></div>
+<div class="d" id="EtwQueryProcessHandleInfoMax"><code>const val EtwQueryProcessHandleInfoMax: Int = 5</code></div>
+<div class="d" id="ETW_PROCESS_TRACE_MODE_NONE"><code>const val ETW_PROCESS_TRACE_MODE_NONE: Int = 0</code></div>
+<div class="d" id="ETW_PROCESS_TRACE_MODE_RAW_TIMESTAMP"><code>const val ETW_PROCESS_TRACE_MODE_RAW_TIMESTAMP: Int = 1</code></div>
+<div class="d" id="EtwProviderTraitTypeGroup"><code>const val EtwProviderTraitTypeGroup: Int = 1</code></div>
+<div class="d" id="EtwProviderTraitDecodeGuid"><code>const val EtwProviderTraitDecodeGuid: Int = 2</code></div>
+<div class="d" id="EtwProviderTraitTypeMax"><code>const val EtwProviderTraitTypeMax: Int = 3</code></div>
+<div class="d" id="EventSecuritySetDACL"><code>const val EventSecuritySetDACL: Int = 0</code></div>
+<div class="d" id="EventSecuritySetSACL"><code>const val EventSecuritySetSACL: Int = 1</code></div>
+<div class="d" id="EventSecurityAddDACL"><code>const val EventSecurityAddDACL: Int = 2</code></div>
+<div class="d" id="EventSecurityAddSACL"><code>const val EventSecurityAddSACL: Int = 3</code></div>
+<div class="d" id="EventSecurityMax"><code>const val EventSecurityMax: Int = 4</code></div>
+<div class="d" id="EventKeywordInformation"><code>const val EventKeywordInformation: Int = 0</code></div>
+<div class="d" id="EventLevelInformation"><code>const val EventLevelInformation: Int = 1</code></div>
+<div class="d" id="EventChannelInformation"><code>const val EventChannelInformation: Int = 2</code></div>
+<div class="d" id="EventTaskInformation"><code>const val EventTaskInformation: Int = 3</code></div>
+<div class="d" id="EventOpcodeInformation"><code>const val EventOpcodeInformation: Int = 4</code></div>
+<div class="d" id="EventInformationMax"><code>const val EventInformationMax: Int = 5</code></div>
+<div class="d" id="EventProviderBinaryTrackInfo"><code>const val EventProviderBinaryTrackInfo: Int = 0</code></div>
+<div class="d" id="EventProviderSetReserved1"><code>const val EventProviderSetReserved1: Int = 1</code></div>
+<div class="d" id="EventProviderSetTraits"><code>const val EventProviderSetTraits: Int = 2</code></div>
+<div class="d" id="EventProviderUseDescriptorType"><code>const val EventProviderUseDescriptorType: Int = 3</code></div>
+<div class="d" id="EventProviderSetReserved2"><code>const val EventProviderSetReserved2: Int = 4</code></div>
+<div class="d" id="MaxEventInfo"><code>const val MaxEventInfo: Int = 5</code></div>
+<div class="d" id="EVENT_TRACE_CONTROL_FLUSH"><code>const val EVENT_TRACE_CONTROL_FLUSH: UInt = 0x3u</code></div>
+<div class="d" id="EVENT_TRACE_CONTROL_QUERY"><code>const val EVENT_TRACE_CONTROL_QUERY: UInt = 0x0u</code></div>
+<div class="d" id="EVENT_TRACE_CONTROL_STOP"><code>const val EVENT_TRACE_CONTROL_STOP: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_TRACE_CONTROL_UPDATE"><code>const val EVENT_TRACE_CONTROL_UPDATE: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_ALPC"><code>const val EVENT_TRACE_FLAG_ALPC: UInt = 0x100000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_CSWITCH"><code>const val EVENT_TRACE_FLAG_CSWITCH: UInt = 0x10u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_DBGPRINT"><code>const val EVENT_TRACE_FLAG_DBGPRINT: UInt = 0x40000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_DISK_FILE_IO"><code>const val EVENT_TRACE_FLAG_DISK_FILE_IO: UInt = 0x200u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_DISK_IO"><code>const val EVENT_TRACE_FLAG_DISK_IO: UInt = 0x100u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_DISK_IO_INIT"><code>const val EVENT_TRACE_FLAG_DISK_IO_INIT: UInt = 0x400u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_DISPATCHER"><code>const val EVENT_TRACE_FLAG_DISPATCHER: UInt = 0x800u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_DPC"><code>const val EVENT_TRACE_FLAG_DPC: UInt = 0x20u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_DRIVER"><code>const val EVENT_TRACE_FLAG_DRIVER: UInt = 0x800000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_FILE_IO"><code>const val EVENT_TRACE_FLAG_FILE_IO: UInt = 0x2000000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_FILE_IO_INIT"><code>const val EVENT_TRACE_FLAG_FILE_IO_INIT: UInt = 0x4000000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_IMAGE_LOAD"><code>const val EVENT_TRACE_FLAG_IMAGE_LOAD: UInt = 0x4u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_INTERRUPT"><code>const val EVENT_TRACE_FLAG_INTERRUPT: UInt = 0x40u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_JOB"><code>const val EVENT_TRACE_FLAG_JOB: UInt = 0x80000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_MEMORY_HARD_FAULTS"><code>const val EVENT_TRACE_FLAG_MEMORY_HARD_FAULTS: UInt = 0x2000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_MEMORY_PAGE_FAULTS"><code>const val EVENT_TRACE_FLAG_MEMORY_PAGE_FAULTS: UInt = 0x1000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_NETWORK_TCPIP"><code>const val EVENT_TRACE_FLAG_NETWORK_TCPIP: UInt = 0x10000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_NO_SYSCONFIG"><code>const val EVENT_TRACE_FLAG_NO_SYSCONFIG: UInt = 0x10000000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_PROCESS"><code>const val EVENT_TRACE_FLAG_PROCESS: UInt = 0x1u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_PROCESS_COUNTERS"><code>const val EVENT_TRACE_FLAG_PROCESS_COUNTERS: UInt = 0x8u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_PROFILE"><code>const val EVENT_TRACE_FLAG_PROFILE: UInt = 0x1000000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_REGISTRY"><code>const val EVENT_TRACE_FLAG_REGISTRY: UInt = 0x20000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_SPLIT_IO"><code>const val EVENT_TRACE_FLAG_SPLIT_IO: UInt = 0x200000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_SYSTEMCALL"><code>const val EVENT_TRACE_FLAG_SYSTEMCALL: UInt = 0x80u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_THREAD"><code>const val EVENT_TRACE_FLAG_THREAD: UInt = 0x2u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_VAMAP"><code>const val EVENT_TRACE_FLAG_VAMAP: UInt = 0x8000u</code></div>
+<div class="d" id="EVENT_TRACE_FLAG_VIRTUAL_ALLOC"><code>const val EVENT_TRACE_FLAG_VIRTUAL_ALLOC: UInt = 0x4000u</code></div>
+<div class="d" id="EVENTMAP_INFO_FLAG_MANIFEST_VALUEMAP"><code>const val EVENTMAP_INFO_FLAG_MANIFEST_VALUEMAP: Int = 1</code></div>
+<div class="d" id="EVENTMAP_INFO_FLAG_MANIFEST_BITMAP"><code>const val EVENTMAP_INFO_FLAG_MANIFEST_BITMAP: Int = 2</code></div>
+<div class="d" id="EVENTMAP_INFO_FLAG_MANIFEST_PATTERNMAP"><code>const val EVENTMAP_INFO_FLAG_MANIFEST_PATTERNMAP: Int = 4</code></div>
+<div class="d" id="EVENTMAP_INFO_FLAG_WBEM_VALUEMAP"><code>const val EVENTMAP_INFO_FLAG_WBEM_VALUEMAP: Int = 8</code></div>
+<div class="d" id="EVENTMAP_INFO_FLAG_WBEM_BITMAP"><code>const val EVENTMAP_INFO_FLAG_WBEM_BITMAP: Int = 16</code></div>
+<div class="d" id="EVENTMAP_INFO_FLAG_WBEM_FLAG"><code>const val EVENTMAP_INFO_FLAG_WBEM_FLAG: Int = 32</code></div>
+<div class="d" id="EVENTMAP_INFO_FLAG_WBEM_NO_MAP"><code>const val EVENTMAP_INFO_FLAG_WBEM_NO_MAP: Int = 64</code></div>
+<div class="d" id="EVENTMAP_ENTRY_VALUETYPE_ULONG"><code>const val EVENTMAP_ENTRY_VALUETYPE_ULONG: Int = 0</code></div>
+<div class="d" id="EVENTMAP_ENTRY_VALUETYPE_STRING"><code>const val EVENTMAP_ENTRY_VALUETYPE_STRING: Int = 1</code></div>
+<div class="d" id="PAYLOADFIELD_EQ"><code>const val PAYLOADFIELD_EQ: Int = 0</code></div>
+<div class="d" id="PAYLOADFIELD_NE"><code>const val PAYLOADFIELD_NE: Int = 1</code></div>
+<div class="d" id="PAYLOADFIELD_LE"><code>const val PAYLOADFIELD_LE: Int = 2</code></div>
+<div class="d" id="PAYLOADFIELD_GT"><code>const val PAYLOADFIELD_GT: Int = 3</code></div>
+<div class="d" id="PAYLOADFIELD_LT"><code>const val PAYLOADFIELD_LT: Int = 4</code></div>
+<div class="d" id="PAYLOADFIELD_GE"><code>const val PAYLOADFIELD_GE: Int = 5</code></div>
+<div class="d" id="PAYLOADFIELD_BETWEEN"><code>const val PAYLOADFIELD_BETWEEN: Int = 6</code></div>
+<div class="d" id="PAYLOADFIELD_NOTBETWEEN"><code>const val PAYLOADFIELD_NOTBETWEEN: Int = 7</code></div>
+<div class="d" id="PAYLOADFIELD_MODULO"><code>const val PAYLOADFIELD_MODULO: Int = 8</code></div>
+<div class="d" id="PAYLOADFIELD_CONTAINS"><code>const val PAYLOADFIELD_CONTAINS: Int = 20</code></div>
+<div class="d" id="PAYLOADFIELD_DOESNTCONTAIN"><code>const val PAYLOADFIELD_DOESNTCONTAIN: Int = 21</code></div>
+<div class="d" id="PAYLOADFIELD_IS"><code>const val PAYLOADFIELD_IS: Int = 30</code></div>
+<div class="d" id="PAYLOADFIELD_ISNOT"><code>const val PAYLOADFIELD_ISNOT: Int = 31</code></div>
+<div class="d" id="PAYLOADFIELD_INVALID"><code>const val PAYLOADFIELD_INVALID: Int = 32</code></div>
+<div class="d" id="PropertyStruct"><code>const val PropertyStruct: Int = 1</code></div>
+<div class="d" id="PropertyParamLength"><code>const val PropertyParamLength: Int = 2</code></div>
+<div class="d" id="PropertyParamCount"><code>const val PropertyParamCount: Int = 4</code></div>
+<div class="d" id="PropertyWBEMXmlFragment"><code>const val PropertyWBEMXmlFragment: Int = 8</code></div>
+<div class="d" id="PropertyParamFixedLength"><code>const val PropertyParamFixedLength: Int = 16</code></div>
+<div class="d" id="PropertyParamFixedCount"><code>const val PropertyParamFixedCount: Int = 32</code></div>
+<div class="d" id="PropertyHasTags"><code>const val PropertyHasTags: Int = 64</code></div>
+<div class="d" id="PropertyHasCustomSchema"><code>const val PropertyHasCustomSchema: Int = 128</code></div>
+<div class="d" id="TDH_CONTEXT_WPP_TMFFILE"><code>const val TDH_CONTEXT_WPP_TMFFILE: Int = 0</code></div>
+<div class="d" id="TDH_CONTEXT_WPP_TMFSEARCHPATH"><code>const val TDH_CONTEXT_WPP_TMFSEARCHPATH: Int = 1</code></div>
+<div class="d" id="TDH_CONTEXT_WPP_GMT"><code>const val TDH_CONTEXT_WPP_GMT: Int = 2</code></div>
+<div class="d" id="TDH_CONTEXT_POINTERSIZE"><code>const val TDH_CONTEXT_POINTERSIZE: Int = 3</code></div>
+<div class="d" id="TDH_CONTEXT_PDB_PATH"><code>const val TDH_CONTEXT_PDB_PATH: Int = 4</code></div>
+<div class="d" id="TDH_CONTEXT_MAXIMUM"><code>const val TDH_CONTEXT_MAXIMUM: Int = 5</code></div>
+<div class="d" id="TEMPLATE_EVENT_DATA"><code>const val TEMPLATE_EVENT_DATA: Int = 1</code></div>
+<div class="d" id="TEMPLATE_USER_DATA"><code>const val TEMPLATE_USER_DATA: Int = 2</code></div>
+<div class="d" id="TEMPLATE_CONTROL_GUID"><code>const val TEMPLATE_CONTROL_GUID: Int = 4</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_NONE"><code>const val TRACE_LBR_CONFIGURATION_NONE: Int = 0</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_EXCLUDE_KERNEL"><code>const val TRACE_LBR_CONFIGURATION_EXCLUDE_KERNEL: Int = 1</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_EXCLUDE_USER"><code>const val TRACE_LBR_CONFIGURATION_EXCLUDE_USER: Int = 2</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_EXCLUDE_JCC"><code>const val TRACE_LBR_CONFIGURATION_EXCLUDE_JCC: Int = 4</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_EXCLUDE_NEAR_REL_CALL"><code>const val TRACE_LBR_CONFIGURATION_EXCLUDE_NEAR_REL_CALL: Int = 8</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_EXCLUDE_NEAR_IND_CALL"><code>const val TRACE_LBR_CONFIGURATION_EXCLUDE_NEAR_IND_CALL: Int = 16</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_EXCLUDE_NEAR_RET"><code>const val TRACE_LBR_CONFIGURATION_EXCLUDE_NEAR_RET: Int = 32</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_EXCLUDE_NEAR_IND_JMP"><code>const val TRACE_LBR_CONFIGURATION_EXCLUDE_NEAR_IND_JMP: Int = 64</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_EXCLUDE_NEAR_REL_JMP"><code>const val TRACE_LBR_CONFIGURATION_EXCLUDE_NEAR_REL_JMP: Int = 128</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_EXCLUDE_FAR_BRANCH"><code>const val TRACE_LBR_CONFIGURATION_EXCLUDE_FAR_BRANCH: Int = 256</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_CALLSTACK_ENABLE"><code>const val TRACE_LBR_CONFIGURATION_CALLSTACK_ENABLE: Int = 512</code></div>
+<div class="d" id="TRACE_LBR_CONFIGURATION_SAMPLED"><code>const val TRACE_LBR_CONFIGURATION_SAMPLED: Int = 1024</code></div>
+<div class="d" id="TRACE_MESSAGE_COMPONENTID"><code>const val TRACE_MESSAGE_COMPONENTID: UInt = 0x4u</code></div>
+<div class="d" id="TRACE_MESSAGE_GUID"><code>const val TRACE_MESSAGE_GUID: UInt = 0x2u</code></div>
+<div class="d" id="TRACE_MESSAGE_SEQUENCE"><code>const val TRACE_MESSAGE_SEQUENCE: UInt = 0x1u</code></div>
+<div class="d" id="TRACE_MESSAGE_SYSTEMINFO"><code>const val TRACE_MESSAGE_SYSTEMINFO: UInt = 0x20u</code></div>
+<div class="d" id="TRACE_MESSAGE_TIMESTAMP"><code>const val TRACE_MESSAGE_TIMESTAMP: UInt = 0x8u</code></div>
+<div class="d" id="TraceGuidQueryList"><code>const val TraceGuidQueryList: Int = 0</code></div>
+<div class="d" id="TraceGuidQueryInfo"><code>const val TraceGuidQueryInfo: Int = 1</code></div>
+<div class="d" id="TraceGuidQueryProcess"><code>const val TraceGuidQueryProcess: Int = 2</code></div>
+<div class="d" id="TraceStackTracingInfo"><code>const val TraceStackTracingInfo: Int = 3</code></div>
+<div class="d" id="TraceSystemTraceEnableFlagsInfo"><code>const val TraceSystemTraceEnableFlagsInfo: Int = 4</code></div>
+<div class="d" id="TraceSampledProfileIntervalInfo"><code>const val TraceSampledProfileIntervalInfo: Int = 5</code></div>
+<div class="d" id="TraceProfileSourceConfigInfo"><code>const val TraceProfileSourceConfigInfo: Int = 6</code></div>
+<div class="d" id="TraceProfileSourceListInfo"><code>const val TraceProfileSourceListInfo: Int = 7</code></div>
+<div class="d" id="TracePmcEventListInfo"><code>const val TracePmcEventListInfo: Int = 8</code></div>
+<div class="d" id="TracePmcCounterListInfo"><code>const val TracePmcCounterListInfo: Int = 9</code></div>
+<div class="d" id="TraceSetDisallowList"><code>const val TraceSetDisallowList: Int = 10</code></div>
+<div class="d" id="TraceVersionInfo"><code>const val TraceVersionInfo: Int = 11</code></div>
+<div class="d" id="TraceGroupQueryList"><code>const val TraceGroupQueryList: Int = 12</code></div>
+<div class="d" id="TraceGroupQueryInfo"><code>const val TraceGroupQueryInfo: Int = 13</code></div>
+<div class="d" id="TraceDisallowListQuery"><code>const val TraceDisallowListQuery: Int = 14</code></div>
+<div class="d" id="TraceInfoReserved15"><code>const val TraceInfoReserved15: Int = 15</code></div>
+<div class="d" id="TracePeriodicCaptureStateListInfo"><code>const val TracePeriodicCaptureStateListInfo: Int = 16</code></div>
+<div class="d" id="TracePeriodicCaptureStateInfo"><code>const val TracePeriodicCaptureStateInfo: Int = 17</code></div>
+<div class="d" id="TraceProviderBinaryTracking"><code>const val TraceProviderBinaryTracking: Int = 18</code></div>
+<div class="d" id="TraceMaxLoggersQuery"><code>const val TraceMaxLoggersQuery: Int = 19</code></div>
+<div class="d" id="TraceLbrConfigurationInfo"><code>const val TraceLbrConfigurationInfo: Int = 20</code></div>
+<div class="d" id="TraceLbrEventListInfo"><code>const val TraceLbrEventListInfo: Int = 21</code></div>
+<div class="d" id="TraceMaxPmcCounterQuery"><code>const val TraceMaxPmcCounterQuery: Int = 22</code></div>
+<div class="d" id="TraceStreamCount"><code>const val TraceStreamCount: Int = 23</code></div>
+<div class="d" id="TraceStackCachingInfo"><code>const val TraceStackCachingInfo: Int = 24</code></div>
+<div class="d" id="TracePmcCounterOwners"><code>const val TracePmcCounterOwners: Int = 25</code></div>
+<div class="d" id="TraceUnifiedStackCachingInfo"><code>const val TraceUnifiedStackCachingInfo: Int = 26</code></div>
+<div class="d" id="TracePmcSessionInformation"><code>const val TracePmcSessionInformation: Int = 27</code></div>
+<div class="d" id="TraceContextRegisterInfo"><code>const val TraceContextRegisterInfo: Int = 28</code></div>
+<div class="d" id="MaxTraceSetInfoClass"><code>const val MaxTraceSetInfoClass: Int = 29</code></div>
+<div class="d" id="WMI_GET_ALL_DATA"><code>const val WMI_GET_ALL_DATA: Int = 0</code></div>
+<div class="d" id="WMI_GET_SINGLE_INSTANCE"><code>const val WMI_GET_SINGLE_INSTANCE: Int = 1</code></div>
+<div class="d" id="WMI_SET_SINGLE_INSTANCE"><code>const val WMI_SET_SINGLE_INSTANCE: Int = 2</code></div>
+<div class="d" id="WMI_SET_SINGLE_ITEM"><code>const val WMI_SET_SINGLE_ITEM: Int = 3</code></div>
+<div class="d" id="WMI_ENABLE_EVENTS"><code>const val WMI_ENABLE_EVENTS: Int = 4</code></div>
+<div class="d" id="WMI_DISABLE_EVENTS"><code>const val WMI_DISABLE_EVENTS: Int = 5</code></div>
+<div class="d" id="WMI_ENABLE_COLLECTION"><code>const val WMI_ENABLE_COLLECTION: Int = 6</code></div>
+<div class="d" id="WMI_DISABLE_COLLECTION"><code>const val WMI_DISABLE_COLLECTION: Int = 7</code></div>
+<div class="d" id="WMI_REGINFO"><code>const val WMI_REGINFO: Int = 8</code></div>
+<div class="d" id="WMI_EXECUTE_METHOD"><code>const val WMI_EXECUTE_METHOD: Int = 9</code></div>
+<div class="d" id="WMI_CAPTURE_STATE"><code>const val WMI_CAPTURE_STATE: Int = 10</code></div>
+<div class="d" id="TDH_INTYPE_NULL"><code>const val TDH_INTYPE_NULL: Int = 0</code></div>
+<div class="d" id="TDH_INTYPE_UNICODESTRING"><code>const val TDH_INTYPE_UNICODESTRING: Int = 1</code></div>
+<div class="d" id="TDH_INTYPE_ANSISTRING"><code>const val TDH_INTYPE_ANSISTRING: Int = 2</code></div>
+<div class="d" id="TDH_INTYPE_INT8"><code>const val TDH_INTYPE_INT8: Int = 3</code></div>
+<div class="d" id="TDH_INTYPE_UINT8"><code>const val TDH_INTYPE_UINT8: Int = 4</code></div>
+<div class="d" id="TDH_INTYPE_INT16"><code>const val TDH_INTYPE_INT16: Int = 5</code></div>
+<div class="d" id="TDH_INTYPE_UINT16"><code>const val TDH_INTYPE_UINT16: Int = 6</code></div>
+<div class="d" id="TDH_INTYPE_INT32"><code>const val TDH_INTYPE_INT32: Int = 7</code></div>
+<div class="d" id="TDH_INTYPE_UINT32"><code>const val TDH_INTYPE_UINT32: Int = 8</code></div>
+<div class="d" id="TDH_INTYPE_INT64"><code>const val TDH_INTYPE_INT64: Int = 9</code></div>
+<div class="d" id="TDH_INTYPE_UINT64"><code>const val TDH_INTYPE_UINT64: Int = 10</code></div>
+<div class="d" id="TDH_INTYPE_FLOAT"><code>const val TDH_INTYPE_FLOAT: Int = 11</code></div>
+<div class="d" id="TDH_INTYPE_DOUBLE"><code>const val TDH_INTYPE_DOUBLE: Int = 12</code></div>
+<div class="d" id="TDH_INTYPE_BOOLEAN"><code>const val TDH_INTYPE_BOOLEAN: Int = 13</code></div>
+<div class="d" id="TDH_INTYPE_BINARY"><code>const val TDH_INTYPE_BINARY: Int = 14</code></div>
+<div class="d" id="TDH_INTYPE_GUID"><code>const val TDH_INTYPE_GUID: Int = 15</code></div>
+<div class="d" id="TDH_INTYPE_POINTER"><code>const val TDH_INTYPE_POINTER: Int = 16</code></div>
+<div class="d" id="TDH_INTYPE_FILETIME"><code>const val TDH_INTYPE_FILETIME: Int = 17</code></div>
+<div class="d" id="TDH_INTYPE_SYSTEMTIME"><code>const val TDH_INTYPE_SYSTEMTIME: Int = 18</code></div>
+<div class="d" id="TDH_INTYPE_SID"><code>const val TDH_INTYPE_SID: Int = 19</code></div>
+<div class="d" id="TDH_INTYPE_HEXINT32"><code>const val TDH_INTYPE_HEXINT32: Int = 20</code></div>
+<div class="d" id="TDH_INTYPE_HEXINT64"><code>const val TDH_INTYPE_HEXINT64: Int = 21</code></div>
+<div class="d" id="TDH_INTYPE_MANIFEST_COUNTEDSTRING"><code>const val TDH_INTYPE_MANIFEST_COUNTEDSTRING: Int = 22</code></div>
+<div class="d" id="TDH_INTYPE_MANIFEST_COUNTEDANSISTRING"><code>const val TDH_INTYPE_MANIFEST_COUNTEDANSISTRING: Int = 23</code></div>
+<div class="d" id="TDH_INTYPE_RESERVED24"><code>const val TDH_INTYPE_RESERVED24: Int = 24</code></div>
+<div class="d" id="TDH_INTYPE_MANIFEST_COUNTEDBINARY"><code>const val TDH_INTYPE_MANIFEST_COUNTEDBINARY: Int = 25</code></div>
+<div class="d" id="TDH_INTYPE_COUNTEDSTRING"><code>const val TDH_INTYPE_COUNTEDSTRING: Int = 300</code></div>
+<div class="d" id="TDH_INTYPE_COUNTEDANSISTRING"><code>const val TDH_INTYPE_COUNTEDANSISTRING: Int = 301</code></div>
+<div class="d" id="TDH_INTYPE_REVERSEDCOUNTEDSTRING"><code>const val TDH_INTYPE_REVERSEDCOUNTEDSTRING: Int = 302</code></div>
+<div class="d" id="TDH_INTYPE_REVERSEDCOUNTEDANSISTRING"><code>const val TDH_INTYPE_REVERSEDCOUNTEDANSISTRING: Int = 303</code></div>
+<div class="d" id="TDH_INTYPE_NONNULLTERMINATEDSTRING"><code>const val TDH_INTYPE_NONNULLTERMINATEDSTRING: Int = 304</code></div>
+<div class="d" id="TDH_INTYPE_NONNULLTERMINATEDANSISTRING"><code>const val TDH_INTYPE_NONNULLTERMINATEDANSISTRING: Int = 305</code></div>
+<div class="d" id="TDH_INTYPE_UNICODECHAR"><code>const val TDH_INTYPE_UNICODECHAR: Int = 306</code></div>
+<div class="d" id="TDH_INTYPE_ANSICHAR"><code>const val TDH_INTYPE_ANSICHAR: Int = 307</code></div>
+<div class="d" id="TDH_INTYPE_SIZET"><code>const val TDH_INTYPE_SIZET: Int = 308</code></div>
+<div class="d" id="TDH_INTYPE_HEXDUMP"><code>const val TDH_INTYPE_HEXDUMP: Int = 309</code></div>
+<div class="d" id="TDH_INTYPE_WBEMSID"><code>const val TDH_INTYPE_WBEMSID: Int = 310</code></div>
+<div class="d" id="TDH_OUTTYPE_NULL"><code>const val TDH_OUTTYPE_NULL: Int = 0</code></div>
+<div class="d" id="TDH_OUTTYPE_STRING"><code>const val TDH_OUTTYPE_STRING: Int = 1</code></div>
+<div class="d" id="TDH_OUTTYPE_DATETIME"><code>const val TDH_OUTTYPE_DATETIME: Int = 2</code></div>
+<div class="d" id="TDH_OUTTYPE_BYTE"><code>const val TDH_OUTTYPE_BYTE: Int = 3</code></div>
+<div class="d" id="TDH_OUTTYPE_UNSIGNEDBYTE"><code>const val TDH_OUTTYPE_UNSIGNEDBYTE: Int = 4</code></div>
+<div class="d" id="TDH_OUTTYPE_SHORT"><code>const val TDH_OUTTYPE_SHORT: Int = 5</code></div>
+<div class="d" id="TDH_OUTTYPE_UNSIGNEDSHORT"><code>const val TDH_OUTTYPE_UNSIGNEDSHORT: Int = 6</code></div>
+<div class="d" id="TDH_OUTTYPE_INT"><code>const val TDH_OUTTYPE_INT: Int = 7</code></div>
+<div class="d" id="TDH_OUTTYPE_UNSIGNEDINT"><code>const val TDH_OUTTYPE_UNSIGNEDINT: Int = 8</code></div>
+<div class="d" id="TDH_OUTTYPE_LONG"><code>const val TDH_OUTTYPE_LONG: Int = 9</code></div>
+<div class="d" id="TDH_OUTTYPE_UNSIGNEDLONG"><code>const val TDH_OUTTYPE_UNSIGNEDLONG: Int = 10</code></div>
+<div class="d" id="TDH_OUTTYPE_FLOAT"><code>const val TDH_OUTTYPE_FLOAT: Int = 11</code></div>
+<div class="d" id="TDH_OUTTYPE_DOUBLE"><code>const val TDH_OUTTYPE_DOUBLE: Int = 12</code></div>
+<div class="d" id="TDH_OUTTYPE_BOOLEAN"><code>const val TDH_OUTTYPE_BOOLEAN: Int = 13</code></div>
+<div class="d" id="TDH_OUTTYPE_GUID"><code>const val TDH_OUTTYPE_GUID: Int = 14</code></div>
+<div class="d" id="TDH_OUTTYPE_HEXBINARY"><code>const val TDH_OUTTYPE_HEXBINARY: Int = 15</code></div>
+<div class="d" id="TDH_OUTTYPE_HEXINT8"><code>const val TDH_OUTTYPE_HEXINT8: Int = 16</code></div>
+<div class="d" id="TDH_OUTTYPE_HEXINT16"><code>const val TDH_OUTTYPE_HEXINT16: Int = 17</code></div>
+<div class="d" id="TDH_OUTTYPE_HEXINT32"><code>const val TDH_OUTTYPE_HEXINT32: Int = 18</code></div>
+<div class="d" id="TDH_OUTTYPE_HEXINT64"><code>const val TDH_OUTTYPE_HEXINT64: Int = 19</code></div>
+<div class="d" id="TDH_OUTTYPE_PID"><code>const val TDH_OUTTYPE_PID: Int = 20</code></div>
+<div class="d" id="TDH_OUTTYPE_TID"><code>const val TDH_OUTTYPE_TID: Int = 21</code></div>
+<div class="d" id="TDH_OUTTYPE_PORT"><code>const val TDH_OUTTYPE_PORT: Int = 22</code></div>
+<div class="d" id="TDH_OUTTYPE_IPV4"><code>const val TDH_OUTTYPE_IPV4: Int = 23</code></div>
+<div class="d" id="TDH_OUTTYPE_IPV6"><code>const val TDH_OUTTYPE_IPV6: Int = 24</code></div>
+<div class="d" id="TDH_OUTTYPE_SOCKETADDRESS"><code>const val TDH_OUTTYPE_SOCKETADDRESS: Int = 25</code></div>
+<div class="d" id="TDH_OUTTYPE_CIMDATETIME"><code>const val TDH_OUTTYPE_CIMDATETIME: Int = 26</code></div>
+<div class="d" id="TDH_OUTTYPE_ETWTIME"><code>const val TDH_OUTTYPE_ETWTIME: Int = 27</code></div>
+<div class="d" id="TDH_OUTTYPE_XML"><code>const val TDH_OUTTYPE_XML: Int = 28</code></div>
+<div class="d" id="TDH_OUTTYPE_ERRORCODE"><code>const val TDH_OUTTYPE_ERRORCODE: Int = 29</code></div>
+<div class="d" id="TDH_OUTTYPE_WIN32ERROR"><code>const val TDH_OUTTYPE_WIN32ERROR: Int = 30</code></div>
+<div class="d" id="TDH_OUTTYPE_NTSTATUS"><code>const val TDH_OUTTYPE_NTSTATUS: Int = 31</code></div>
+<div class="d" id="TDH_OUTTYPE_HRESULT"><code>const val TDH_OUTTYPE_HRESULT: Int = 32</code></div>
+<div class="d" id="TDH_OUTTYPE_CULTURE_INSENSITIVE_DATETIME"><code>const val TDH_OUTTYPE_CULTURE_INSENSITIVE_DATETIME: Int = 33</code></div>
+<div class="d" id="TDH_OUTTYPE_JSON"><code>const val TDH_OUTTYPE_JSON: Int = 34</code></div>
+<div class="d" id="TDH_OUTTYPE_UTF8"><code>const val TDH_OUTTYPE_UTF8: Int = 35</code></div>
+<div class="d" id="TDH_OUTTYPE_PKCS7_WITH_TYPE_INFO"><code>const val TDH_OUTTYPE_PKCS7_WITH_TYPE_INFO: Int = 36</code></div>
+<div class="d" id="TDH_OUTTYPE_CODE_POINTER"><code>const val TDH_OUTTYPE_CODE_POINTER: Int = 37</code></div>
+<div class="d" id="TDH_OUTTYPE_DATETIME_UTC"><code>const val TDH_OUTTYPE_DATETIME_UTC: Int = 38</code></div>
+<div class="d" id="TDH_OUTTYPE_REDUCEDSTRING"><code>const val TDH_OUTTYPE_REDUCEDSTRING: Int = 300</code></div>
+<div class="d" id="TDH_OUTTYPE_NOPRINT"><code>const val TDH_OUTTYPE_NOPRINT: Int = 301</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.Input</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.Input</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-input:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.input.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="HRAWINPUT"><code>typealias HRAWINPUT = COpaquePointer?</code></div>
+<div class="d" id="INPUT_MESSAGE_DEVICE_TYPE"><code>typealias INPUT_MESSAGE_DEVICE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-input_message_device_type">Microsoft</a></div>
+<div class="d" id="INPUT_MESSAGE_ORIGIN_ID"><code>typealias INPUT_MESSAGE_ORIGIN_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-input_message_origin_id">Microsoft</a></div>
+<div class="d" id="INPUT_MESSAGE_SOURCE"><code>class INPUT_MESSAGE_SOURCE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-input_message_source">Microsoft</a><ul><li><code>var deviceType: Int</code></li><li><code>var originId: Int</code></li></ul></div>
+<div class="d" id="MOUSE_STATE"><code>typealias MOUSE_STATE = UShort</code></div>
+<div class="d" id="RAWHID"><code>class RAWHID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawhid">Microsoft</a><ul><li><code>var dwSizeHid: UInt</code></li><li><code>var dwCount: UInt</code></li><li><code>val bRawData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="RAWINPUT"><code>class RAWINPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawinput">Microsoft</a><ul><li><code>class _data_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val header: RAWINPUTHEADER</code></li><li><code>val data: _data_e__Union</code></li></ul></div>
+<div class="d" id="RAWINPUTDEVICE"><code>class RAWINPUTDEVICE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawinputdevice">Microsoft</a><ul><li><code>var usUsagePage: UShort</code></li><li><code>var usUsage: UShort</code></li><li><code>var dwFlags: UInt</code></li><li><code>var hwndTarget: COpaquePointer?</code></li></ul></div>
+<div class="d" id="RAWINPUTDEVICELIST"><code>class RAWINPUTDEVICELIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawinputdevicelist">Microsoft</a><ul><li><code>var hDevice: COpaquePointer?</code></li><li><code>var dwType: UInt</code></li></ul></div>
+<div class="d" id="RAWINPUTDEVICE_FLAGS"><code>typealias RAWINPUTDEVICE_FLAGS = UInt</code></div>
+<div class="d" id="RAWINPUTHEADER"><code>class RAWINPUTHEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawinputheader">Microsoft</a><ul><li><code>var dwType: UInt</code></li><li><code>var dwSize: UInt</code></li><li><code>var hDevice: COpaquePointer?</code></li><li><code>var wParam: ULong</code></li></ul></div>
+<div class="d" id="RAWKEYBOARD"><code>class RAWKEYBOARD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawkeyboard">Microsoft</a><ul><li><code>var MakeCode: UShort</code></li><li><code>var Flags: UShort</code></li><li><code>var Reserved: UShort</code></li><li><code>var VKey: UShort</code></li><li><code>var Message: UInt</code></li><li><code>var ExtraInformation: UInt</code></li></ul></div>
+<div class="d" id="RAWMOUSE"><code>class RAWMOUSE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawmouse">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var usFlags: UShort</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var ulRawButtons: UInt</code></li><li><code>var lLastX: Int</code></li><li><code>var lLastY: Int</code></li><li><code>var ulExtraInformation: UInt</code></li></ul></div>
+<div class="d" id="RAW_INPUT_DATA_COMMAND_FLAGS"><code>typealias RAW_INPUT_DATA_COMMAND_FLAGS = UInt</code></div>
+<div class="d" id="RAW_INPUT_DEVICE_INFO_COMMAND"><code>typealias RAW_INPUT_DEVICE_INFO_COMMAND = UInt</code></div>
+<div class="d" id="RID_DEVICE_INFO"><code>class RID_DEVICE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rid_device_info">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var cbSize: UInt</code></li><li><code>var dwType: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="RID_DEVICE_INFO_HID"><code>class RID_DEVICE_INFO_HID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rid_device_info_hid">Microsoft</a><ul><li><code>var dwVendorId: UInt</code></li><li><code>var dwProductId: UInt</code></li><li><code>var dwVersionNumber: UInt</code></li><li><code>var usUsagePage: UShort</code></li><li><code>var usUsage: UShort</code></li></ul></div>
+<div class="d" id="RID_DEVICE_INFO_KEYBOARD"><code>class RID_DEVICE_INFO_KEYBOARD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rid_device_info_keyboard">Microsoft</a><ul><li><code>var dwType: UInt</code></li><li><code>var dwSubType: UInt</code></li><li><code>var dwKeyboardMode: UInt</code></li><li><code>var dwNumberOfFunctionKeys: UInt</code></li><li><code>var dwNumberOfIndicators: UInt</code></li><li><code>var dwNumberOfKeysTotal: UInt</code></li></ul></div>
+<div class="d" id="RID_DEVICE_INFO_MOUSE"><code>class RID_DEVICE_INFO_MOUSE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rid_device_info_mouse">Microsoft</a><ul><li><code>var dwId: UInt</code></li><li><code>var dwNumberOfButtons: UInt</code></li><li><code>var dwSampleRate: UInt</code></li><li><code>var fHasHorizontalWheel: Int</code></li></ul></div>
+<div class="d" id="RID_DEVICE_INFO_TYPE"><code>typealias RID_DEVICE_INFO_TYPE = UInt</code></div>
+<h2>Functions</h2>
+<div class="d" id="GetRawInputData"><code>fun GetRawInputData(hRawInput: CPointer&lt;*&gt;?, uiCommand: UInt, pData: CPointer&lt;*&gt;?, pcbSize: CPointer&lt;*&gt;?, cbSizeHeader: UInt): UInt<br>fun GetRawInputData(hRawInput: CValuesRef&lt;*&gt;?, uiCommand: UInt, pData: CValuesRef&lt;*&gt;?, pcbSize: CValuesRef&lt;*&gt;?, cbSizeHeader: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawinputdata">Microsoft</a></div>
+<div class="d" id="GetRawInputDeviceInfoA"><code>fun GetRawInputDeviceInfoA(hDevice: CPointer&lt;*&gt;?, uiCommand: UInt, pData: CPointer&lt;*&gt;?, pcbSize: CPointer&lt;*&gt;?): UInt<br>fun GetRawInputDeviceInfoA(hDevice: CValuesRef&lt;*&gt;?, uiCommand: UInt, pData: CValuesRef&lt;*&gt;?, pcbSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawinputdeviceinfoa">Microsoft</a></div>
+<div class="d" id="GetRawInputDeviceInfoW"><code>fun GetRawInputDeviceInfoW(hDevice: CPointer&lt;*&gt;?, uiCommand: UInt, pData: CPointer&lt;*&gt;?, pcbSize: CPointer&lt;*&gt;?): UInt<br>fun GetRawInputDeviceInfoW(hDevice: CValuesRef&lt;*&gt;?, uiCommand: UInt, pData: CValuesRef&lt;*&gt;?, pcbSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawinputdeviceinfow">Microsoft</a></div>
+<div class="d" id="GetRawInputBuffer"><code>fun GetRawInputBuffer(pData: CPointer&lt;*&gt;?, pcbSize: CPointer&lt;*&gt;?, cbSizeHeader: UInt): UInt<br>fun GetRawInputBuffer(pData: CValuesRef&lt;*&gt;?, pcbSize: CValuesRef&lt;*&gt;?, cbSizeHeader: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawinputbuffer">Microsoft</a></div>
+<div class="d" id="RegisterRawInputDevices"><code>fun RegisterRawInputDevices(pRawInputDevices: CPointer&lt;*&gt;?, uiNumDevices: UInt, cbSize: UInt): Int<br>fun RegisterRawInputDevices(pRawInputDevices: CValuesRef&lt;*&gt;?, uiNumDevices: UInt, cbSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerrawinputdevices">Microsoft</a></div>
+<div class="d" id="GetRegisteredRawInputDevices"><code>fun GetRegisteredRawInputDevices(pRawInputDevices: CPointer&lt;*&gt;?, puiNumDevices: CPointer&lt;*&gt;?, cbSize: UInt): UInt<br>fun GetRegisteredRawInputDevices(pRawInputDevices: CValuesRef&lt;*&gt;?, puiNumDevices: CValuesRef&lt;*&gt;?, cbSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getregisteredrawinputdevices">Microsoft</a></div>
+<div class="d" id="GetRawInputDeviceList"><code>fun GetRawInputDeviceList(pRawInputDeviceList: CPointer&lt;*&gt;?, puiNumDevices: CPointer&lt;*&gt;?, cbSize: UInt): UInt<br>fun GetRawInputDeviceList(pRawInputDeviceList: CValuesRef&lt;*&gt;?, puiNumDevices: CValuesRef&lt;*&gt;?, cbSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawinputdevicelist">Microsoft</a></div>
+<div class="d" id="DefRawInputProc"><code>fun DefRawInputProc(paRawInput: CPointer&lt;*&gt;?, nInput: Int, cbSizeHeader: UInt): Long<br>fun DefRawInputProc(paRawInput: CValuesRef&lt;*&gt;?, nInput: Int, cbSizeHeader: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-defrawinputproc">Microsoft</a></div>
+<div class="d" id="GetCurrentInputMessageSource"><code>fun GetCurrentInputMessageSource(inputMessageSource: CPointer&lt;*&gt;?): Int<br>fun GetCurrentInputMessageSource(inputMessageSource: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcurrentinputmessagesource">Microsoft</a></div>
+<div class="d" id="GetCIMSSM"><code>fun GetCIMSSM(inputMessageSource: CPointer&lt;*&gt;?): Int<br>fun GetCIMSSM(inputMessageSource: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcimssm">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="IMDT_UNAVAILABLE"><code>const val IMDT_UNAVAILABLE: Int = 0</code></div>
+<div class="d" id="IMDT_KEYBOARD"><code>const val IMDT_KEYBOARD: Int = 1</code></div>
+<div class="d" id="IMDT_MOUSE"><code>const val IMDT_MOUSE: Int = 2</code></div>
+<div class="d" id="IMDT_TOUCH"><code>const val IMDT_TOUCH: Int = 4</code></div>
+<div class="d" id="IMDT_PEN"><code>const val IMDT_PEN: Int = 8</code></div>
+<div class="d" id="IMDT_TOUCHPAD"><code>const val IMDT_TOUCHPAD: Int = 16</code></div>
+<div class="d" id="IMO_UNAVAILABLE"><code>const val IMO_UNAVAILABLE: Int = 0</code></div>
+<div class="d" id="IMO_HARDWARE"><code>const val IMO_HARDWARE: Int = 1</code></div>
+<div class="d" id="IMO_INJECTED"><code>const val IMO_INJECTED: Int = 2</code></div>
+<div class="d" id="IMO_SYSTEM"><code>const val IMO_SYSTEM: Int = 4</code></div>
+<div class="d" id="MOUSE_MOVE_RELATIVE"><code>const val MOUSE_MOVE_RELATIVE: UShort = 0u</code></div>
+<div class="d" id="MOUSE_MOVE_ABSOLUTE"><code>const val MOUSE_MOVE_ABSOLUTE: UShort = 1u</code></div>
+<div class="d" id="MOUSE_VIRTUAL_DESKTOP"><code>const val MOUSE_VIRTUAL_DESKTOP: UShort = 2u</code></div>
+<div class="d" id="MOUSE_ATTRIBUTES_CHANGED"><code>const val MOUSE_ATTRIBUTES_CHANGED: UShort = 4u</code></div>
+<div class="d" id="MOUSE_MOVE_NOCOALESCE"><code>const val MOUSE_MOVE_NOCOALESCE: UShort = 8u</code></div>
+<div class="d" id="RIDEV_REMOVE"><code>const val RIDEV_REMOVE: UInt = 0x1u</code></div>
+<div class="d" id="RIDEV_EXCLUDE"><code>const val RIDEV_EXCLUDE: UInt = 0x10u</code></div>
+<div class="d" id="RIDEV_PAGEONLY"><code>const val RIDEV_PAGEONLY: UInt = 0x20u</code></div>
+<div class="d" id="RIDEV_NOLEGACY"><code>const val RIDEV_NOLEGACY: UInt = 0x30u</code></div>
+<div class="d" id="RIDEV_INPUTSINK"><code>const val RIDEV_INPUTSINK: UInt = 0x100u</code></div>
+<div class="d" id="RIDEV_CAPTUREMOUSE"><code>const val RIDEV_CAPTUREMOUSE: UInt = 0x200u</code></div>
+<div class="d" id="RIDEV_NOHOTKEYS"><code>const val RIDEV_NOHOTKEYS: UInt = 0x200u</code></div>
+<div class="d" id="RIDEV_APPKEYS"><code>const val RIDEV_APPKEYS: UInt = 0x400u</code></div>
+<div class="d" id="RIDEV_EXINPUTSINK"><code>const val RIDEV_EXINPUTSINK: UInt = 0x1000u</code></div>
+<div class="d" id="RIDEV_DEVNOTIFY"><code>const val RIDEV_DEVNOTIFY: UInt = 0x2000u</code></div>
+<div class="d" id="RID_HEADER"><code>const val RID_HEADER: UInt = 0x10000005u</code></div>
+<div class="d" id="RID_INPUT"><code>const val RID_INPUT: UInt = 0x10000003u</code></div>
+<div class="d" id="RIDI_PREPARSEDDATA"><code>const val RIDI_PREPARSEDDATA: UInt = 0x20000005u</code></div>
+<div class="d" id="RIDI_DEVICENAME"><code>const val RIDI_DEVICENAME: UInt = 0x20000007u</code></div>
+<div class="d" id="RIDI_DEVICEINFO"><code>const val RIDI_DEVICEINFO: UInt = 0x2000000bu</code></div>
+<div class="d" id="RIM_TYPEMOUSE"><code>const val RIM_TYPEMOUSE: UInt = 0x0u</code></div>
+<div class="d" id="RIM_TYPEKEYBOARD"><code>const val RIM_TYPEKEYBOARD: UInt = 0x1u</code></div>
+<div class="d" id="RIM_TYPEHID"><code>const val RIM_TYPEHID: UInt = 0x2u</code></div>
+</main>
+</body>
+</html>

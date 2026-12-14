@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Graphics.Display.Core</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Graphics.Display.Core</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-graphics-display-core:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.graphics.display.core.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.graphics.display.core">Microsoft's documentation of Windows.Graphics.Display.Core</a></p>
+<h2>Types</h2>
+<div class="d" id="HdmiDisplayColorSpace"><code>object HdmiDisplayColorSpace</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.Display.Core.HdmiDisplayColorSpace">Microsoft</a><ul><li><code>const val RgbLimited: Int = 0</code></li><li><code>const val RgbFull: Int = 1</code></li><li><code>const val BT2020: Int = 2</code></li><li><code>const val BT709: Int = 3</code></li></ul></div>
+<div class="d" id="HdmiDisplayHdr2086Metadata"><code>data class HdmiDisplayHdr2086Metadata(val redPrimaryX: UShort, val redPrimaryY: UShort, val greenPrimaryX: UShort, val greenPrimaryY: UShort, val bluePrimaryX: UShort, val bluePrimaryY: UShort, val whitePointX: UShort, val whitePointY: UShort, val maxMasteringLuminance: UShort, val minMasteringLuminance: UShort, val maxContentLightLevel: UShort, val maxFrameAverageLightLevel: UShort)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.Display.Core.HdmiDisplayHdr2086Metadata">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>HdmiDisplayHdr2086Metadata.read(memory: COpaquePointer): HdmiDisplayHdr2086Metadata</code></li></ul></div>
+<div class="d" id="HdmiDisplayHdrOption"><code>object HdmiDisplayHdrOption</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.Display.Core.HdmiDisplayHdrOption">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val EotfSdr: Int = 1</code></li><li><code>const val Eotf2084: Int = 2</code></li><li><code>const val DolbyVisionLowLatency: Int = 3</code></li></ul></div>
+<div class="d" id="IVectorView_HdmiDisplayMode"><code>class IVectorView_HdmiDisplayMode(ptr: COpaquePointer) : ComVector&lt;windows.graphics.display.core.HdmiDisplayMode?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.graphics.display.core.HdmiDisplayMode?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_HdmiDisplayMode.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="HdmiDisplayInformation"><code>class HdmiDisplayInformation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.Display.Core.HdmiDisplayInformation">Microsoft</a><ul><li><code>fun getSupportedDisplayModes(): windows.graphics.display.core.IVectorView_HdmiDisplayMode?</code></li><li><code>fun getCurrentDisplayMode(): windows.graphics.display.core.HdmiDisplayMode?</code></li><li><code>fun onDisplayModesChanged(handler: (windows.graphics.display.core.HdmiDisplayInformation?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>HdmiDisplayInformation.IID: CValue&lt;GUID&gt;</code></li><li><code>HdmiDisplayInformation.getForCurrentView(): windows.graphics.display.core.HdmiDisplayInformation?</code></li></ul></div>
+<div class="d" id="HdmiDisplayMode"><code>class HdmiDisplayMode(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.Display.Core.HdmiDisplayMode">Microsoft</a><ul><li><code>val resolutionWidthInRawPixels: UInt</code></li><li><code>val resolutionHeightInRawPixels: UInt</code></li><li><code>val refreshRate: Double</code></li><li><code>val stereoEnabled: Boolean</code></li><li><code>val bitsPerPixel: UShort</code></li><li><code>fun isEqual(mode: windows.graphics.display.core.HdmiDisplayMode?): Boolean</code></li><li><code>val colorSpace: Int</code></li><li><code>val pixelEncoding: Int</code></li><li><code>val isSdrLuminanceSupported: Boolean</code></li><li><code>val isSmpte2084Supported: Boolean</code></li><li><code>val is2086MetadataSupported: Boolean</code></li><li><code>val isDolbyVisionLowLatencySupported: Boolean</code></li><li><code>HdmiDisplayMode.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="HdmiDisplayPixelEncoding"><code>object HdmiDisplayPixelEncoding</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.Display.Core.HdmiDisplayPixelEncoding">Microsoft</a><ul><li><code>const val Rgb444: Int = 0</code></li><li><code>const val Ycc444: Int = 1</code></li><li><code>const val Ycc422: Int = 2</code></li><li><code>const val Ycc420: Int = 3</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_HdmiDisplayMode"><code>val IID_IVectorView_HdmiDisplayMode: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_Boolean"><code>val IID_IAsyncOperation_Boolean: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

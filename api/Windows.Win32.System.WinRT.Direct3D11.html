@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.Direct3D11</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.Direct3D11</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-direct3d11:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.direct3d11.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IDirect3DDxgiInterfaceAccess"><code>open class IDirect3DDxgiInterfaceAccess(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.graphics.directx.direct3d11.interop/ns-windows-graphics-directx-direct3d11-interop-idirect3ddxgiinterfaceaccess">Microsoft</a><ul><li><code>fun GetInterface(iid: CPointer&lt;*&gt;?, p: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetInterface(iid: CValuesRef&lt;*&gt;?, p: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDirect3DDxgiInterfaceAccess.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDirect3DDxgiInterfaceAccessImpl"><code>interface IDirect3DDxgiInterfaceAccessImpl</code><ul><li><code>fun GetInterface(iid: COpaquePointer?, p: COpaquePointer?): Int</code></li><li><code>IDirect3DDxgiInterfaceAccessImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDirect3DDxgiInterfaceAccessImpl.face: ComFace</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="CreateDirect3D11DeviceFromDXGIDevice"><code>fun CreateDirect3D11DeviceFromDXGIDevice(dxgiDevice: CPointer&lt;*&gt;?, graphicsDevice: CPointer&lt;*&gt;?): Int<br>fun CreateDirect3D11DeviceFromDXGIDevice(dxgiDevice: CValuesRef&lt;*&gt;?, graphicsDevice: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.graphics.directx.direct3d11.interop/nf-windows-graphics-directx-direct3d11-interop-createdirect3d11devicefromdxgidevice">Microsoft</a></div>
+<div class="d" id="CreateDirect3D11SurfaceFromDXGISurface"><code>fun CreateDirect3D11SurfaceFromDXGISurface(dgxiSurface: CPointer&lt;*&gt;?, graphicsSurface: CPointer&lt;*&gt;?): Int<br>fun CreateDirect3D11SurfaceFromDXGISurface(dgxiSurface: CValuesRef&lt;*&gt;?, graphicsSurface: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.graphics.directx.direct3d11.interop/nf-windows-graphics-directx-direct3d11-interop-createdirect3d11surfacefromdxgisurface">Microsoft</a></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WindowsProgramming</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WindowsProgramming</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-windowsprogramming:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.windowsprogramming.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.system.windowsprogramming.QueryUnbiasedInterruptTime
+
+fun main() = memScoped {
+    val ticks = alloc&lt;ULongVar&gt;()
+    if (QueryUnbiasedInterruptTime(ticks.ptr) == 0) {
+        println(&quot;cannot read the interrupt time&quot;)
+        return@memScoped
+    }
+    val minutes = ticks.value / 600_000_000u
+    println(&quot;awake for ${minutes / 1440u} days, ${minutes / 60u % 24u} hours and ${minutes % 60u} minutes since Windows started, not counting sleep&quot;)
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="ACTCTX_SECTION_KEYED_DATA_2600"><code>class ACTCTX_SECTION_KEYED_DATA_2600(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbSize: UInt</code></li><li><code>var ulDataFormatVersion: UInt</code></li><li><code>var lpData: COpaquePointer?</code></li><li><code>var ulLength: UInt</code></li><li><code>var lpSectionGlobalData: COpaquePointer?</code></li><li><code>var ulSectionGlobalDataLength: UInt</code></li><li><code>var lpSectionBase: COpaquePointer?</code></li><li><code>var ulSectionTotalLength: UInt</code></li><li><code>var hActCtx: COpaquePointer?</code></li><li><code>var ulAssemblyRosterIndex: UInt</code></li></ul></div>
+<div class="d" id="ACTCTX_SECTION_KEYED_DATA_ASSEMBLY_METADATA"><code>class ACTCTX_SECTION_KEYED_DATA_ASSEMBLY_METADATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var lpInformation: COpaquePointer?</code></li><li><code>var lpSectionBase: COpaquePointer?</code></li><li><code>var ulSectionLength: UInt</code></li><li><code>var lpSectionGlobalDataBase: COpaquePointer?</code></li><li><code>var ulSectionGlobalDataLength: UInt</code></li></ul></div>
+<div class="d" id="ACTIVATION_CONTEXT_BASIC_INFORMATION"><code>class ACTIVATION_CONTEXT_BASIC_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hActCtx: COpaquePointer?</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="CABINFOA"><code>class CABINFOA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszCab: COpaquePointer?</code></li><li><code>var pszInf: COpaquePointer?</code></li><li><code>var pszSection: COpaquePointer?</code></li><li><code>val szSrcPath: CPointer&lt;ByteVar&gt;</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="CABINFOW"><code>class CABINFOW(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszCab: COpaquePointer?</code></li><li><code>var pszInf: COpaquePointer?</code></li><li><code>var pszSection: COpaquePointer?</code></li><li><code>val szSrcPath: CPointer&lt;UShortVar&gt;</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="CLIENT_ID"><code>class CLIENT_ID(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var UniqueProcess: COpaquePointer?</code></li><li><code>var UniqueThread: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CUSTOM_SYSTEM_EVENT_TRIGGER_CONFIG"><code>class CUSTOM_SYSTEM_EVENT_TRIGGER_CONFIG(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Size: UInt</code></li><li><code>var TriggerId: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CameraUIControlCaptureMode"><code>typealias CameraUIControlCaptureMode = Int</code></div>
+<div class="d" id="CameraUIControlLinearSelectionMode"><code>typealias CameraUIControlLinearSelectionMode = Int</code></div>
+<div class="d" id="CameraUIControlMode"><code>typealias CameraUIControlMode = Int</code></div>
+<div class="d" id="CameraUIControlPhotoFormat"><code>typealias CameraUIControlPhotoFormat = Int</code></div>
+<div class="d" id="CameraUIControlVideoFormat"><code>typealias CameraUIControlVideoFormat = Int</code></div>
+<div class="d" id="CameraUIControlViewType"><code>typealias CameraUIControlViewType = Int</code></div>
+<div class="d" id="DATETIME"><code>class DATETIME(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var year: UShort</code></li><li><code>var month: UShort</code></li><li><code>var day: UShort</code></li><li><code>var hour: UShort</code></li><li><code>var min: UShort</code></li><li><code>var sec: UShort</code></li></ul></div>
+<div class="d" id="DCICMD"><code>class DCICMD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwCommand: UInt</code></li><li><code>var dwParam1: UInt</code></li><li><code>var dwParam2: UInt</code></li><li><code>var dwVersion: UInt</code></li><li><code>var dwReserved: UInt</code></li></ul></div>
+<div class="d" id="DCICREATEINPUT"><code>class DCICREATEINPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val cmd: DCICMD</code></li><li><code>var dwCompression: UInt</code></li><li><code>val dwMask: CPointer&lt;UIntVar&gt;</code></li><li><code>var dwWidth: UInt</code></li><li><code>var dwHeight: UInt</code></li><li><code>var dwDCICaps: UInt</code></li><li><code>var dwBitCount: UInt</code></li><li><code>var lpSurface: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DCIENUMINPUT"><code>class DCIENUMINPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val cmd: DCICMD</code></li><li><code>val rSrc: platform.windows.RECT</code></li><li><code>val rDst: platform.windows.RECT</code></li><li><code>var EnumCallback: Long</code></li><li><code>var lpContext: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DCIOFFSCREEN"><code>class DCIOFFSCREEN(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val dciInfo: DCISURFACEINFO</code></li><li><code>var Draw: Long</code></li><li><code>var SetClipList: Long</code></li><li><code>var SetDestination: Long</code></li></ul></div>
+<div class="d" id="DCIOVERLAY"><code>class DCIOVERLAY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val dciInfo: DCISURFACEINFO</code></li><li><code>var dwChromakeyValue: UInt</code></li><li><code>var dwChromakeyMask: UInt</code></li></ul></div>
+<div class="d" id="DCISURFACEINFO"><code>class DCISURFACEINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>var dwDCICaps: UInt</code></li><li><code>var dwCompression: UInt</code></li><li><code>val dwMask: CPointer&lt;UIntVar&gt;</code></li><li><code>var dwWidth: UInt</code></li><li><code>var dwHeight: UInt</code></li><li><code>var lStride: Int</code></li><li><code>var dwBitCount: UInt</code></li><li><code>var dwOffSurface: ULong</code></li><li><code>var wSelSurface: UShort</code></li><li><code>var wReserved: UShort</code></li><li><code>var dwReserved1: UInt</code></li><li><code>var dwReserved2: UInt</code></li><li><code>var dwReserved3: UInt</code></li><li><code>var BeginAccess: Long</code></li><li><code>var EndAccess: Long</code></li><li><code>var DestroySurface: Long</code></li></ul></div>
+<div class="d" id="DECISION_LOCATION"><code>typealias DECISION_LOCATION = Int</code></div>
+<div class="d" id="DELAYLOAD_INFO"><code>class DELAYLOAD_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Size: UInt</code></li><li><code>var DelayloadDescriptor: COpaquePointer?</code></li><li><code>var ThunkAddress: COpaquePointer?</code></li><li><code>var TargetDllName: COpaquePointer?</code></li><li><code>val TargetApiDescriptor: DELAYLOAD_PROC_DESCRIPTOR</code></li><li><code>var TargetModuleBase: COpaquePointer?</code></li><li><code>var Unused: COpaquePointer?</code></li><li><code>var LastError: UInt</code></li></ul></div>
+<div class="d" id="DELAYLOAD_PROC_DESCRIPTOR"><code>class DELAYLOAD_PROC_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Description_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var ImportDescribedByName: UInt</code></li><li><code>val Description: _Description_e__Union</code></li></ul></div>
+<div class="d" id="FEATURE_CHANGE_TIME"><code>typealias FEATURE_CHANGE_TIME = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/featurestagingapi/ne-featurestagingapi-feature_change_time">Microsoft</a></div>
+<div class="d" id="FEATURE_ENABLED_STATE"><code>typealias FEATURE_ENABLED_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/featurestagingapi/ne-featurestagingapi-feature_enabled_state">Microsoft</a></div>
+<div class="d" id="FEATURE_ERROR"><code>class FEATURE_ERROR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/featurestagingapi/ns-featurestagingapi-feature_error">Microsoft</a><ul><li><code>var hr: Int</code></li><li><code>var lineNumber: UShort</code></li><li><code>var file: COpaquePointer?</code></li><li><code>var process: COpaquePointer?</code></li><li><code>var module: COpaquePointer?</code></li><li><code>var callerReturnAddressOffset: UInt</code></li><li><code>var callerModule: COpaquePointer?</code></li><li><code>var message: COpaquePointer?</code></li><li><code>var originLineNumber: UShort</code></li><li><code>var originFile: COpaquePointer?</code></li><li><code>var originModule: COpaquePointer?</code></li><li><code>var originCallerReturnAddressOffset: UInt</code></li><li><code>var originCallerModule: COpaquePointer?</code></li><li><code>var originName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="FEATURE_STATE_CHANGE_SUBSCRIPTION"><code>typealias FEATURE_STATE_CHANGE_SUBSCRIPTION = COpaquePointer?</code></div>
+<div class="d" id="HWINWATCH"><code>typealias HWINWATCH = COpaquePointer?</code></div>
+<div class="d" id="HW_PROFILE_INFOA"><code>class HW_PROFILE_INFOA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-hw_profile_infoa">Microsoft</a><ul><li><code>var dwDockInfo: UInt</code></li><li><code>val szHwProfileGuid: CPointer&lt;ByteVar&gt;</code></li><li><code>val szHwProfileName: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="HW_PROFILE_INFOW"><code>class HW_PROFILE_INFOW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-hw_profile_infow">Microsoft</a><ul><li><code>var dwDockInfo: UInt</code></li><li><code>val szHwProfileGuid: CPointer&lt;UShortVar&gt;</code></li><li><code>val szHwProfileName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="ICameraUIControl"><code>open class ICameraUIControl(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/camerauicontrol/nn-camerauicontrol-icamerauicontrol">Microsoft</a><ul><li><code>fun Show(pWindow: CPointer&lt;*&gt;?, mode: Int, selectionMode: Int, captureMode: Int, photoFormat: Int, videoFormat: Int, bHasCloseButton: Int, pEventCallback: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Show(pWindow: CValuesRef&lt;*&gt;?, mode: Int, selectionMode: Int, captureMode: Int, photoFormat: Int, videoFormat: Int, bHasCloseButton: Int, pEventCallback: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Close(): Int</code></li><li><code>fun Suspend(pbDeferralRequired: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Suspend(pbDeferralRequired: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Resume(): Int</code></li><li><code>fun GetCurrentViewType(pViewType: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCurrentViewType(pViewType: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetActiveItem(pbstrActiveItemPath: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetActiveItem(pbstrActiveItemPath: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSelectedItems(ppSelectedItemPaths: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSelectedItems(ppSelectedItemPaths: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RemoveCapturedItem(pszPath: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RemoveCapturedItem(pszPath: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ICameraUIControl.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ICameraUIControlImpl"><code>interface ICameraUIControlImpl</code><ul><li><code>fun Show(pWindow: COpaquePointer?, mode: Int, selectionMode: Int, captureMode: Int, photoFormat: Int, videoFormat: Int, bHasCloseButton: Int, pEventCallback: COpaquePointer?): Int</code></li><li><code>fun Close(): Int</code></li><li><code>fun Suspend(pbDeferralRequired: COpaquePointer?): Int</code></li><li><code>fun Resume(): Int</code></li><li><code>fun GetCurrentViewType(pViewType: COpaquePointer?): Int</code></li><li><code>fun GetActiveItem(pbstrActiveItemPath: COpaquePointer?): Int</code></li><li><code>fun GetSelectedItems(ppSelectedItemPaths: COpaquePointer?): Int</code></li><li><code>fun RemoveCapturedItem(pszPath: COpaquePointer?): Int</code></li><li><code>ICameraUIControlImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ICameraUIControlImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ICameraUIControlEventCallback"><code>open class ICameraUIControlEventCallback(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/camerauicontrol/nn-camerauicontrol-icamerauicontroleventcallback">Microsoft</a><ul><li><code>fun OnStartupComplete(): Unit</code></li><li><code>fun OnSuspendComplete(): Unit</code></li><li><code>fun OnItemCaptured(pszPath: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun OnItemCaptured(pszPath: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun OnItemDeleted(pszPath: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun OnItemDeleted(pszPath: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun OnClosed(): Unit</code></li><li><code>ICameraUIControlEventCallback.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ICameraUIControlEventCallbackImpl"><code>interface ICameraUIControlEventCallbackImpl</code><ul><li><code>ICameraUIControlEventCallbackImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ICameraUIControlEventCallbackImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IClipServiceNotificationHelper"><code>open class IClipServiceNotificationHelper(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun ShowToast(): Int</code></li><li><code>IClipServiceNotificationHelper.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IClipServiceNotificationHelperImpl"><code>interface IClipServiceNotificationHelperImpl</code><ul><li><code>fun ShowToast(): Int</code></li><li><code>IClipServiceNotificationHelperImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IClipServiceNotificationHelperImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IContainerActivationHelper"><code>open class IContainerActivationHelper(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun CanActivateClientVM(isAllowed: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CanActivateClientVM(isAllowed: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IContainerActivationHelper.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IContainerActivationHelperImpl"><code>interface IContainerActivationHelperImpl</code><ul><li><code>fun CanActivateClientVM(isAllowed: COpaquePointer?): Int</code></li><li><code>IContainerActivationHelperImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IContainerActivationHelperImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDefaultBrowserSyncSettings"><code>open class IDefaultBrowserSyncSettings(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun IsEnabled(): Int</code></li><li><code>IDefaultBrowserSyncSettings.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDefaultBrowserSyncSettingsImpl"><code>interface IDefaultBrowserSyncSettingsImpl</code><ul><li><code>fun IsEnabled(): Int</code></li><li><code>IDefaultBrowserSyncSettingsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDefaultBrowserSyncSettingsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDeleteBrowsingHistory"><code>open class IDeleteBrowsingHistory(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun DeleteBrowsingHistory(dwFlags: UInt): Int</code></li><li><code>IDeleteBrowsingHistory.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDeleteBrowsingHistoryImpl"><code>interface IDeleteBrowsingHistoryImpl</code><ul><li><code>fun DeleteBrowsingHistory(dwFlags: UInt): Int</code></li><li><code>IDeleteBrowsingHistoryImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDeleteBrowsingHistoryImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IEditionUpgradeBroker"><code>open class IEditionUpgradeBroker(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun InitializeParentWindow(parentHandle: UInt): Int</code></li><li><code>fun UpdateOperatingSystem(parameter: CPointer&lt;*&gt;?): Int</code></li><li><code>fun UpdateOperatingSystem(parameter: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ShowProductKeyUI(): Int</code></li><li><code>fun CanUpgrade(): Int</code></li><li><code>IEditionUpgradeBroker.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IEditionUpgradeBrokerImpl"><code>interface IEditionUpgradeBrokerImpl</code><ul><li><code>fun InitializeParentWindow(parentHandle: UInt): Int</code></li><li><code>fun UpdateOperatingSystem(parameter: COpaquePointer?): Int</code></li><li><code>fun ShowProductKeyUI(): Int</code></li><li><code>fun CanUpgrade(): Int</code></li><li><code>IEditionUpgradeBrokerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IEditionUpgradeBrokerImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IEditionUpgradeHelper"><code>open class IEditionUpgradeHelper(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/editionupgradehelper/nn-editionupgradehelper-ieditionupgradehelper">Microsoft</a><ul><li><code>fun CanUpgrade(isAllowed: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CanUpgrade(isAllowed: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun UpdateOperatingSystem(contentId: CPointer&lt;*&gt;?): Int</code></li><li><code>fun UpdateOperatingSystem(contentId: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ShowProductKeyUI(): Int</code></li><li><code>fun GetOsProductContentId(contentId: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetOsProductContentId(contentId: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetGenuineLocalStatus(isGenuine: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetGenuineLocalStatus(isGenuine: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IEditionUpgradeHelper.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IEditionUpgradeHelperImpl"><code>interface IEditionUpgradeHelperImpl</code><ul><li><code>fun CanUpgrade(isAllowed: COpaquePointer?): Int</code></li><li><code>fun UpdateOperatingSystem(contentId: COpaquePointer?): Int</code></li><li><code>fun ShowProductKeyUI(): Int</code></li><li><code>fun GetOsProductContentId(contentId: COpaquePointer?): Int</code></li><li><code>fun GetGenuineLocalStatus(isGenuine: COpaquePointer?): Int</code></li><li><code>IEditionUpgradeHelperImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IEditionUpgradeHelperImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFClipNotificationHelper"><code>open class IFClipNotificationHelper(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun ShowSystemDialog(titleText: CPointer&lt;*&gt;?, bodyText: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ShowSystemDialog(titleText: CValuesRef&lt;*&gt;?, bodyText: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFClipNotificationHelper.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFClipNotificationHelperImpl"><code>interface IFClipNotificationHelperImpl</code><ul><li><code>fun ShowSystemDialog(titleText: COpaquePointer?, bodyText: COpaquePointer?): Int</code></li><li><code>IFClipNotificationHelperImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFClipNotificationHelperImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IMAGE_DELAYLOAD_DESCRIPTOR"><code>class IMAGE_DELAYLOAD_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Attributes_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Attributes: _Attributes_e__Union</code></li><li><code>var DllNameRVA: UInt</code></li><li><code>var ModuleHandleRVA: UInt</code></li><li><code>var ImportAddressTableRVA: UInt</code></li><li><code>var ImportNameTableRVA: UInt</code></li><li><code>var BoundImportAddressTableRVA: UInt</code></li><li><code>var UnloadInformationTableRVA: UInt</code></li><li><code>var TimeDateStamp: UInt</code></li></ul></div>
+<div class="d" id="IMAGE_THUNK_DATA32"><code>class IMAGE_THUNK_DATA32(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _u1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val u1: _u1_e__Union</code></li></ul></div>
+<div class="d" id="IMAGE_THUNK_DATA64"><code>class IMAGE_THUNK_DATA64(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _u1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val u1: _u1_e__Union</code></li></ul></div>
+<div class="d" id="IMEPROA"><code>class IMEPROA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hWnd: COpaquePointer?</code></li><li><code>val InstDate: DATETIME</code></li><li><code>var wVersion: UInt</code></li><li><code>val szDescription: CPointer&lt;UByteVar&gt;</code></li><li><code>val szName: CPointer&lt;UByteVar&gt;</code></li><li><code>val szOptions: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="IMEPROW"><code>class IMEPROW(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hWnd: COpaquePointer?</code></li><li><code>val InstDate: DATETIME</code></li><li><code>var wVersion: UInt</code></li><li><code>val szDescription: CPointer&lt;UShortVar&gt;</code></li><li><code>val szName: CPointer&lt;UShortVar&gt;</code></li><li><code>val szOptions: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="IMESTRUCT"><code>class IMESTRUCT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/ime/ns-ime-imestruct">Microsoft</a><ul><li><code>var fnc: UInt</code></li><li><code>var wParam: ULong</code></li><li><code>var wCount: UInt</code></li><li><code>var dchSource: UInt</code></li><li><code>var dchDest: UInt</code></li><li><code>var lParam1: Long</code></li><li><code>var lParam2: Long</code></li><li><code>var lParam3: Long</code></li></ul></div>
+<div class="d" id="IWindowsLockModeHelper"><code>open class IWindowsLockModeHelper(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetSMode(isSmode: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSMode(isSmode: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWindowsLockModeHelper.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWindowsLockModeHelperImpl"><code>interface IWindowsLockModeHelperImpl</code><ul><li><code>fun GetSMode(isSmode: COpaquePointer?): Int</code></li><li><code>IWindowsLockModeHelperImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWindowsLockModeHelperImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="JAVA_TRUST"><code>class JAVA_TRUST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/capi/ns-capi-java_trust">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>var flag: UInt</code></li><li><code>var fAllActiveXPermissions: Int</code></li><li><code>var fAllPermissions: Int</code></li><li><code>var dwEncodingType: UInt</code></li><li><code>var pbJavaPermissions: COpaquePointer?</code></li><li><code>var cbJavaPermissions: UInt</code></li><li><code>var pbSigner: COpaquePointer?</code></li><li><code>var cbSigner: UInt</code></li><li><code>var pwszZone: COpaquePointer?</code></li><li><code>val guidZone: GUID</code></li><li><code>var hVerify: Int</code></li></ul></div>
+<div class="d" id="JIT_DEBUG_INFO"><code>class JIT_DEBUG_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>var dwProcessorArchitecture: UInt</code></li><li><code>var dwThreadID: UInt</code></li><li><code>var dwReserved0: UInt</code></li><li><code>var lpExceptionAddress: ULong</code></li><li><code>var lpExceptionRecord: ULong</code></li><li><code>var lpContextRecord: ULong</code></li></ul></div>
+<div class="d" id="LDR_DATA_TABLE_ENTRY"><code>class LDR_DATA_TABLE_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Reserved1: CPointer&lt;COpaquePointerVar&gt;</code></li><li><code>val InMemoryOrderLinks: windows.win32.system.kernel.LIST_ENTRY</code></li><li><code>val Reserved2: CPointer&lt;COpaquePointerVar&gt;</code></li><li><code>var DllBase: COpaquePointer?</code></li><li><code>val Reserved3: CPointer&lt;COpaquePointerVar&gt;</code></li><li><code>val FullDllName: windows.win32.foundation.UNICODE_STRING</code></li><li><code>val Reserved4: CPointer&lt;UByteVar&gt;</code></li><li><code>val Reserved5: CPointer&lt;COpaquePointerVar&gt;</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var TimeDateStamp: UInt</code></li></ul></div>
+<div class="d" id="PERUSERSECTIONA"><code>class PERUSERSECTIONA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val szGUID: CPointer&lt;ByteVar&gt;</code></li><li><code>val szDispName: CPointer&lt;ByteVar&gt;</code></li><li><code>val szLocale: CPointer&lt;ByteVar&gt;</code></li><li><code>val szStub: CPointer&lt;ByteVar&gt;</code></li><li><code>val szVersion: CPointer&lt;ByteVar&gt;</code></li><li><code>val szCompID: CPointer&lt;ByteVar&gt;</code></li><li><code>var dwIsInstalled: UInt</code></li><li><code>var bRollback: Int</code></li></ul></div>
+<div class="d" id="PERUSERSECTIONW"><code>class PERUSERSECTIONW(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val szGUID: CPointer&lt;UShortVar&gt;</code></li><li><code>val szDispName: CPointer&lt;UShortVar&gt;</code></li><li><code>val szLocale: CPointer&lt;UShortVar&gt;</code></li><li><code>val szStub: CPointer&lt;UShortVar&gt;</code></li><li><code>val szVersion: CPointer&lt;UShortVar&gt;</code></li><li><code>val szCompID: CPointer&lt;UShortVar&gt;</code></li><li><code>var dwIsInstalled: UInt</code></li><li><code>var bRollback: Int</code></li></ul></div>
+<div class="d" id="PROCESS_CREATION_SME_VECTOR_LENGTH"><code>class PROCESS_CREATION_SME_VECTOR_LENGTH(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var Reserved: UInt</code></li></ul></div>
+<div class="d" id="PROCESS_CREATION_SVE_VECTOR_LENGTH"><code>class PROCESS_CREATION_SVE_VECTOR_LENGTH(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Data: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="PUBLIC_OBJECT_BASIC_INFORMATION"><code>class PUBLIC_OBJECT_BASIC_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Attributes: UInt</code></li><li><code>var GrantedAccess: UInt</code></li><li><code>var HandleCount: UInt</code></li><li><code>var PointerCount: UInt</code></li><li><code>val Reserved: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="PUBLIC_OBJECT_TYPE_INFORMATION"><code>class PUBLIC_OBJECT_TYPE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val TypeName: windows.win32.foundation.UNICODE_STRING</code></li><li><code>val Reserved: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="STRENTRYA"><code>class STRENTRYA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/advpub/ns-advpub-strentrya">Microsoft</a><ul><li><code>var pszName: COpaquePointer?</code></li><li><code>var pszValue: COpaquePointer?</code></li></ul></div>
+<div class="d" id="STRENTRYW"><code>class STRENTRYW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/advpub/ns-advpub-strentryw">Microsoft</a><ul><li><code>var pszName: COpaquePointer?</code></li><li><code>var pszValue: COpaquePointer?</code></li></ul></div>
+<div class="d" id="STRINGEXSTRUCT"><code>class STRINGEXSTRUCT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>var uDeterminePos: UInt</code></li><li><code>var uDetermineDelimPos: UInt</code></li><li><code>var uYomiPos: UInt</code></li><li><code>var uYomiDelimPos: UInt</code></li></ul></div>
+<div class="d" id="STRTABLEA"><code>class STRTABLEA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/advpub/ns-advpub-strtablea">Microsoft</a><ul><li><code>var cEntries: UInt</code></li><li><code>var pse: COpaquePointer?</code></li></ul></div>
+<div class="d" id="STRTABLEW"><code>class STRTABLEW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/advpub/ns-advpub-strtablew">Microsoft</a><ul><li><code>var cEntries: UInt</code></li><li><code>var pse: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SYSTEM_BASICPROCESS_INFORMATION"><code>class SYSTEM_BASICPROCESS_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NextEntryOffset: UInt</code></li><li><code>var UniqueProcessId: COpaquePointer?</code></li><li><code>var InheritedFromUniqueProcessId: COpaquePointer?</code></li><li><code>var SequenceNumber: ULong</code></li><li><code>val ImageName: windows.win32.foundation.UNICODE_STRING</code></li></ul></div>
+<div class="d" id="SYSTEM_BASIC_INFORMATION"><code>class SYSTEM_BASIC_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>val Reserved2: CPointer&lt;COpaquePointerVar&gt;</code></li><li><code>var NumberOfProcessors: Byte</code></li></ul></div>
+<div class="d" id="SYSTEM_CODEINTEGRITY_INFORMATION"><code>class SYSTEM_CODEINTEGRITY_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Length: UInt</code></li><li><code>var CodeIntegrityOptions: UInt</code></li></ul></div>
+<div class="d" id="SYSTEM_EXCEPTION_INFORMATION"><code>class SYSTEM_EXCEPTION_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SYSTEM_HANDLECOUNT_INFORMATION"><code>class SYSTEM_HANDLECOUNT_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ProcessCount: UInt</code></li><li><code>var ThreadCount: UInt</code></li><li><code>var HandleCount: UInt</code></li></ul></div>
+<div class="d" id="SYSTEM_INTERRUPT_INFORMATION"><code>class SYSTEM_INTERRUPT_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SYSTEM_LOOKASIDE_INFORMATION"><code>class SYSTEM_LOOKASIDE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SYSTEM_PERFORMANCE_INFORMATION"><code>class SYSTEM_PERFORMANCE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SYSTEM_POLICY_INFORMATION"><code>class SYSTEM_POLICY_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;COpaquePointerVar&gt;</code></li><li><code>val Reserved2: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION"><code>class SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var IdleTime: Long</code></li><li><code>var KernelTime: Long</code></li><li><code>var UserTime: Long</code></li><li><code>val Reserved1: CPointer&lt;LongVar&gt;</code></li><li><code>var Reserved2: UInt</code></li></ul></div>
+<div class="d" id="SYSTEM_PROCESS_INFORMATION"><code>class SYSTEM_PROCESS_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NextEntryOffset: UInt</code></li><li><code>var NumberOfThreads: UInt</code></li><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li><li><code>val ImageName: windows.win32.foundation.UNICODE_STRING</code></li><li><code>var BasePriority: Int</code></li><li><code>var UniqueProcessId: COpaquePointer?</code></li><li><code>var InheritedFromUniqueProcessId: COpaquePointer?</code></li><li><code>var HandleCount: UInt</code></li><li><code>var SessionId: UInt</code></li><li><code>var Reserved3: COpaquePointer?</code></li><li><code>var PeakVirtualSize: ULong</code></li><li><code>var VirtualSize: ULong</code></li><li><code>var Reserved4: UInt</code></li><li><code>var PeakWorkingSetSize: ULong</code></li><li><code>var WorkingSetSize: ULong</code></li><li><code>var Reserved5: COpaquePointer?</code></li><li><code>var QuotaPagedPoolUsage: ULong</code></li><li><code>var Reserved6: COpaquePointer?</code></li><li><code>var QuotaNonPagedPoolUsage: ULong</code></li><li><code>var PagefileUsage: ULong</code></li><li><code>var PeakPagefileUsage: ULong</code></li><li><code>var PrivatePageCount: ULong</code></li><li><code>val Reserved7: CPointer&lt;LongVar&gt;</code></li></ul></div>
+<div class="d" id="SYSTEM_REGISTRY_QUOTA_INFORMATION"><code>class SYSTEM_REGISTRY_QUOTA_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RegistryQuotaAllowed: UInt</code></li><li><code>var RegistryQuotaUsed: UInt</code></li><li><code>var Reserved1: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SYSTEM_THREAD_INFORMATION"><code>class SYSTEM_THREAD_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;LongVar&gt;</code></li><li><code>var Reserved2: UInt</code></li><li><code>var StartAddress: COpaquePointer?</code></li><li><code>val ClientId: CLIENT_ID</code></li><li><code>var Priority: Int</code></li><li><code>var BasePriority: Int</code></li><li><code>var Reserved3: UInt</code></li><li><code>var ThreadState: UInt</code></li><li><code>var WaitReason: UInt</code></li></ul></div>
+<div class="d" id="SYSTEM_TIMEOFDAY_INFORMATION"><code>class SYSTEM_TIMEOFDAY_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="TCP_REQUEST_QUERY_INFORMATION_EX32_XP"><code>class TCP_REQUEST_QUERY_INFORMATION_EX32_XP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ID: TDIObjectID</code></li><li><code>val Context: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="TCP_REQUEST_QUERY_INFORMATION_EX_W2K"><code>class TCP_REQUEST_QUERY_INFORMATION_EX_W2K(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdiinfo/ns-tdiinfo-tcp_request_query_information_ex_w2k">Microsoft</a><ul><li><code>val ID: TDIObjectID</code></li><li><code>val Context: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="TCP_REQUEST_QUERY_INFORMATION_EX_XP"><code>class TCP_REQUEST_QUERY_INFORMATION_EX_XP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdiinfo/ns-tdiinfo-tcp_request_query_information_ex_xp">Microsoft</a><ul><li><code>val ID: TDIObjectID</code></li><li><code>val Context: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="TCP_REQUEST_SET_INFORMATION_EX"><code>class TCP_REQUEST_SET_INFORMATION_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ID: TDIObjectID</code></li><li><code>var BufferSize: UInt</code></li><li><code>val Buffer: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="TDIENTITY_ENTITY_TYPE"><code>typealias TDIENTITY_ENTITY_TYPE = UInt</code></div>
+<div class="d" id="TDIEntityID"><code>class TDIEntityID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdiinfo/ns-tdiinfo-tdientityid">Microsoft</a><ul><li><code>var tei_entity: UInt</code></li><li><code>var tei_instance: UInt</code></li></ul></div>
+<div class="d" id="TDIObjectID"><code>class TDIObjectID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tdiinfo/ns-tdiinfo-tdiobjectid">Microsoft</a><ul><li><code>val toi_entity: TDIEntityID</code></li><li><code>var toi_class: UInt</code></li><li><code>var toi_type: UInt</code></li><li><code>var toi_id: UInt</code></li></ul></div>
+<div class="d" id="TDI_TL_IO_CONTROL_ENDPOINT"><code>class TDI_TL_IO_CONTROL_ENDPOINT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Type: Int</code></li><li><code>var Level: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var InputBuffer: COpaquePointer?</code></li><li><code>var InputBufferLength: UInt</code></li><li><code>var OutputBuffer: COpaquePointer?</code></li><li><code>var OutputBufferLength: UInt</code></li></ul></div>
+<div class="d" id="TDI_TL_IO_CONTROL_TYPE"><code>typealias TDI_TL_IO_CONTROL_TYPE = Int</code></div>
+<div class="d" id="THREAD_NAME_INFORMATION"><code>class THREAD_NAME_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ThreadName: windows.win32.foundation.UNICODE_STRING</code></li></ul></div>
+<div class="d" id="UNDETERMINESTRUCT"><code>class UNDETERMINESTRUCT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSize: UInt</code></li><li><code>var uDefIMESize: UInt</code></li><li><code>var uDefIMEPos: UInt</code></li><li><code>var uUndetTextLen: UInt</code></li><li><code>var uUndetTextPos: UInt</code></li><li><code>var uUndetAttrPos: UInt</code></li><li><code>var uCursorPos: UInt</code></li><li><code>var uDeltaStart: UInt</code></li><li><code>var uDetermineTextLen: UInt</code></li><li><code>var uDetermineTextPos: UInt</code></li><li><code>var uDetermineDelimPos: UInt</code></li><li><code>var uYomiTextLen: UInt</code></li><li><code>var uYomiTextPos: UInt</code></li><li><code>var uYomiDelimPos: UInt</code></li></ul></div>
+<div class="d" id="VALUENAME"><code>typealias VALUENAME = Int</code></div>
+<div class="d" id="WINSTATIONINFOCLASS"><code>typealias WINSTATIONINFOCLASS = Int</code></div>
+<div class="d" id="WINSTATIONINFORMATIONW"><code>class WINSTATIONINFORMATIONW(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reserved2: CPointer&lt;UByteVar&gt;</code></li><li><code>var LogonId: UInt</code></li><li><code>val Reserved3: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="WLDP_DEVICE_SECURITY_INFORMATION"><code>class WLDP_DEVICE_SECURITY_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var UnlockIdSize: UInt</code></li><li><code>var UnlockId: COpaquePointer?</code></li><li><code>var ManufacturerIDLength: UInt</code></li><li><code>var ManufacturerID: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WLDP_EXECUTION_EVALUATION_OPTIONS"><code>typealias WLDP_EXECUTION_EVALUATION_OPTIONS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/ne-wldp-wldp_execution_evaluation_options">Microsoft</a></div>
+<div class="d" id="WLDP_EXECUTION_POLICY"><code>typealias WLDP_EXECUTION_POLICY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/ne-wldp-wldp_execution_policy">Microsoft</a></div>
+<div class="d" id="WLDP_HOST"><code>typealias WLDP_HOST = Int</code></div>
+<div class="d" id="WLDP_HOST_ID"><code>typealias WLDP_HOST_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/ne-wldp-wldp_host_id">Microsoft</a></div>
+<div class="d" id="WLDP_HOST_INFORMATION"><code>class WLDP_HOST_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/ns-wldp-wldp_host_information">Microsoft</a><ul><li><code>var dwRevision: UInt</code></li><li><code>var dwHostId: Int</code></li><li><code>var szSource: COpaquePointer?</code></li><li><code>var hSource: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WLDP_KEY"><code>typealias WLDP_KEY = Int</code></div>
+<div class="d" id="WLDP_POLICY_SETTING"><code>typealias WLDP_POLICY_SETTING = Int</code></div>
+<div class="d" id="WLDP_SECURE_SETTING_VALUE_TYPE"><code>typealias WLDP_SECURE_SETTING_VALUE_TYPE = Int</code></div>
+<div class="d" id="WLDP_WINDOWS_LOCKDOWN_MODE"><code>typealias WLDP_WINDOWS_LOCKDOWN_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/ne-wldp-wldp_windows_lockdown_mode">Microsoft</a></div>
+<div class="d" id="WLDP_WINDOWS_LOCKDOWN_RESTRICTION"><code>typealias WLDP_WINDOWS_LOCKDOWN_RESTRICTION = Int</code></div>
+<h2>Functions</h2>
+<div class="d" id="uaw_lstrcmpW"><code>fun uaw_lstrcmpW(String1: CPointer&lt;*&gt;?, String2: CPointer&lt;*&gt;?): Int<br>fun uaw_lstrcmpW(String1: CValuesRef&lt;*&gt;?, String2: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="uaw_lstrcmpiW"><code>fun uaw_lstrcmpiW(String1: CPointer&lt;*&gt;?, String2: CPointer&lt;*&gt;?): Int<br>fun uaw_lstrcmpiW(String1: CValuesRef&lt;*&gt;?, String2: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="uaw_lstrlenW"><code>fun uaw_lstrlenW(String: CPointer&lt;*&gt;?): Int<br>fun uaw_lstrlenW(String: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="uaw_wcschr"><code>fun uaw_wcschr(String: CPointer&lt;*&gt;?, Character: UShort): COpaquePointer?<br>fun uaw_wcschr(String: CValuesRef&lt;*&gt;?, Character: UShort): COpaquePointer?</code></div>
+<div class="d" id="uaw_wcscpy"><code>fun uaw_wcscpy(Destination: CPointer&lt;*&gt;?, Source: CPointer&lt;*&gt;?): COpaquePointer?<br>fun uaw_wcscpy(Destination: CValuesRef&lt;*&gt;?, Source: CValuesRef&lt;*&gt;?): COpaquePointer?</code></div>
+<div class="d" id="uaw_wcsicmp"><code>fun uaw_wcsicmp(String1: CPointer&lt;*&gt;?, String2: CPointer&lt;*&gt;?): Int<br>fun uaw_wcsicmp(String1: CValuesRef&lt;*&gt;?, String2: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="uaw_wcslen"><code>fun uaw_wcslen(String: CPointer&lt;*&gt;?): ULong<br>fun uaw_wcslen(String: CValuesRef&lt;*&gt;?): ULong</code> <a href="https://learn.microsoft.com/windows/win32/api/stralign/nf-stralign-uaw_wcslen">Microsoft</a></div>
+<div class="d" id="uaw_wcsrchr"><code>fun uaw_wcsrchr(String: CPointer&lt;*&gt;?, Character: UShort): COpaquePointer?<br>fun uaw_wcsrchr(String: CValuesRef&lt;*&gt;?, Character: UShort): COpaquePointer?</code></div>
+<div class="d" id="RtlGetReturnAddressHijackTarget"><code>fun RtlGetReturnAddressHijackTarget(): ULong</code></div>
+<div class="d" id="RtlRaiseCustomSystemEventTrigger"><code>fun RtlRaiseCustomSystemEventTrigger(TriggerConfig: CPointer&lt;*&gt;?): UInt<br>fun RtlRaiseCustomSystemEventTrigger(TriggerConfig: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="IsApiSetImplemented"><code>fun IsApiSetImplemented(Contract: CPointer&lt;*&gt;?): Int<br>fun IsApiSetImplemented(Contract: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/apiquery2/nf-apiquery2-isapisetimplemented">Microsoft</a></div>
+<div class="d" id="GetApiSetModuleBaseName"><code>fun GetApiSetModuleBaseName(contractName: CPointer&lt;*&gt;?, bufferLength: UInt, moduleBaseName: CPointer&lt;*&gt;?, actualNameLength: CPointer&lt;*&gt;?): Int<br>fun GetApiSetModuleBaseName(contractName: CValuesRef&lt;*&gt;?, bufferLength: UInt, moduleBaseName: CValuesRef&lt;*&gt;?, actualNameLength: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="QueryThreadCycleTime"><code>fun QueryThreadCycleTime(ThreadHandle: CPointer&lt;*&gt;?, CycleTime: CPointer&lt;*&gt;?): Int<br>fun QueryThreadCycleTime(ThreadHandle: CValuesRef&lt;*&gt;?, CycleTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-querythreadcycletime">Microsoft</a></div>
+<div class="d" id="QueryProcessCycleTime"><code>fun QueryProcessCycleTime(ProcessHandle: CPointer&lt;*&gt;?, CycleTime: CPointer&lt;*&gt;?): Int<br>fun QueryProcessCycleTime(ProcessHandle: CValuesRef&lt;*&gt;?, CycleTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryprocesscycletime">Microsoft</a></div>
+<div class="d" id="QueryIdleProcessorCycleTime"><code>fun QueryIdleProcessorCycleTime(BufferLength: CPointer&lt;*&gt;?, ProcessorIdleCycleTime: CPointer&lt;*&gt;?): Int<br>fun QueryIdleProcessorCycleTime(BufferLength: CValuesRef&lt;*&gt;?, ProcessorIdleCycleTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryidleprocessorcycletime">Microsoft</a></div>
+<div class="d" id="QueryIdleProcessorCycleTimeEx"><code>fun QueryIdleProcessorCycleTimeEx(Group: UShort, BufferLength: CPointer&lt;*&gt;?, ProcessorIdleCycleTime: CPointer&lt;*&gt;?): Int<br>fun QueryIdleProcessorCycleTimeEx(Group: UShort, BufferLength: CValuesRef&lt;*&gt;?, ProcessorIdleCycleTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryidleprocessorcycletimeex">Microsoft</a></div>
+<div class="d" id="QueryInterruptTimePrecise"><code>fun QueryInterruptTimePrecise(lpInterruptTimePrecise: CPointer&lt;*&gt;?): Unit<br>fun QueryInterruptTimePrecise(lpInterruptTimePrecise: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryinterrupttimeprecise">Microsoft</a></div>
+<div class="d" id="QueryUnbiasedInterruptTimePrecise"><code>fun QueryUnbiasedInterruptTimePrecise(lpUnbiasedInterruptTimePrecise: CPointer&lt;*&gt;?): Unit<br>fun QueryUnbiasedInterruptTimePrecise(lpUnbiasedInterruptTimePrecise: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttimeprecise">Microsoft</a></div>
+<div class="d" id="QueryInterruptTime"><code>fun QueryInterruptTime(lpInterruptTime: CPointer&lt;*&gt;?): Unit<br>fun QueryInterruptTime(lpInterruptTime: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryinterrupttime">Microsoft</a></div>
+<div class="d" id="QueryUnbiasedInterruptTime"><code>fun QueryUnbiasedInterruptTime(UnbiasedTime: CPointer&lt;*&gt;?): Int<br>fun QueryUnbiasedInterruptTime(UnbiasedTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryunbiasedinterrupttime">Microsoft</a></div>
+<div class="d" id="QueryAuxiliaryCounterFrequency"><code>fun QueryAuxiliaryCounterFrequency(lpAuxiliaryCounterFrequency: CPointer&lt;*&gt;?): Int<br>fun QueryAuxiliaryCounterFrequency(lpAuxiliaryCounterFrequency: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-queryauxiliarycounterfrequency">Microsoft</a></div>
+<div class="d" id="ConvertAuxiliaryCounterToPerformanceCounter"><code>fun ConvertAuxiliaryCounterToPerformanceCounter(ullAuxiliaryCounterValue: ULong, lpPerformanceCounterValue: CPointer&lt;*&gt;?, lpConversionError: CPointer&lt;*&gt;?): Int<br>fun ConvertAuxiliaryCounterToPerformanceCounter(ullAuxiliaryCounterValue: ULong, lpPerformanceCounterValue: CValuesRef&lt;*&gt;?, lpConversionError: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertauxiliarycountertoperformancecounter">Microsoft</a></div>
+<div class="d" id="ConvertPerformanceCounterToAuxiliaryCounter"><code>fun ConvertPerformanceCounterToAuxiliaryCounter(ullPerformanceCounterValue: ULong, lpAuxiliaryCounterValue: CPointer&lt;*&gt;?, lpConversionError: CPointer&lt;*&gt;?): Int<br>fun ConvertPerformanceCounterToAuxiliaryCounter(ullPerformanceCounterValue: ULong, lpAuxiliaryCounterValue: CValuesRef&lt;*&gt;?, lpConversionError: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/realtimeapiset/nf-realtimeapiset-convertperformancecountertoauxiliarycounter">Microsoft</a></div>
+<div class="d" id="GlobalCompact"><code>fun GlobalCompact(dwMinFree: UInt): ULong</code></div>
+<div class="d" id="GlobalFix"><code>fun GlobalFix(hMem: CPointer&lt;*&gt;?): Unit<br>fun GlobalFix(hMem: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="GlobalUnfix"><code>fun GlobalUnfix(hMem: CPointer&lt;*&gt;?): Unit<br>fun GlobalUnfix(hMem: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="GlobalWire"><code>fun GlobalWire(hMem: CPointer&lt;*&gt;?): COpaquePointer?<br>fun GlobalWire(hMem: CValuesRef&lt;*&gt;?): COpaquePointer?</code></div>
+<div class="d" id="GlobalUnWire"><code>fun GlobalUnWire(hMem: CPointer&lt;*&gt;?): Int<br>fun GlobalUnWire(hMem: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="LocalShrink"><code>fun LocalShrink(hMem: CPointer&lt;*&gt;?, cbNewSize: UInt): ULong<br>fun LocalShrink(hMem: CValuesRef&lt;*&gt;?, cbNewSize: UInt): ULong</code></div>
+<div class="d" id="LocalCompact"><code>fun LocalCompact(uMinFree: UInt): ULong</code></div>
+<div class="d" id="SetEnvironmentStringsA"><code>fun SetEnvironmentStringsA(NewEnvironment: CPointer&lt;*&gt;?): Int<br>fun SetEnvironmentStringsA(NewEnvironment: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetHandleCount"><code>fun SetHandleCount(uNumber: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-sethandlecount">Microsoft</a></div>
+<div class="d" id="RequestDeviceWakeup"><code>fun RequestDeviceWakeup(hDevice: CPointer&lt;*&gt;?): Int<br>fun RequestDeviceWakeup(hDevice: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CancelDeviceWakeupRequest"><code>fun CancelDeviceWakeupRequest(hDevice: CPointer&lt;*&gt;?): Int<br>fun CancelDeviceWakeupRequest(hDevice: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetMessageWaitingIndicator"><code>fun SetMessageWaitingIndicator(hMsgIndicator: CPointer&lt;*&gt;?, ulMsgCount: UInt): Int<br>fun SetMessageWaitingIndicator(hMsgIndicator: CValuesRef&lt;*&gt;?, ulMsgCount: UInt): Int</code></div>
+<div class="d" id="MulDiv"><code>fun MulDiv(nNumber: Int, nNumerator: Int, nDenominator: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-muldiv">Microsoft</a></div>
+<div class="d" id="GetSystemRegistryQuota"><code>fun GetSystemRegistryQuota(pdwQuotaAllowed: CPointer&lt;*&gt;?, pdwQuotaUsed: CPointer&lt;*&gt;?): Int<br>fun GetSystemRegistryQuota(pdwQuotaAllowed: CValuesRef&lt;*&gt;?, pdwQuotaUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getsystemregistryquota">Microsoft</a></div>
+<div class="d" id="FileTimeToDosDateTime"><code>fun FileTimeToDosDateTime(lpFileTime: CPointer&lt;*&gt;?, lpFatDate: CPointer&lt;*&gt;?, lpFatTime: CPointer&lt;*&gt;?): Int<br>fun FileTimeToDosDateTime(lpFileTime: CValuesRef&lt;*&gt;?, lpFatDate: CValuesRef&lt;*&gt;?, lpFatTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-filetimetodosdatetime">Microsoft</a></div>
+<div class="d" id="DosDateTimeToFileTime"><code>fun DosDateTimeToFileTime(wFatDate: UShort, wFatTime: UShort, lpFileTime: CPointer&lt;*&gt;?): Int<br>fun DosDateTimeToFileTime(wFatDate: UShort, wFatTime: UShort, lpFileTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-dosdatetimetofiletime">Microsoft</a></div>
+<div class="d" id="_lopen"><code>fun _lopen(lpPathName: CPointer&lt;*&gt;?, iReadWrite: Int): Int<br>fun _lopen(lpPathName: CValuesRef&lt;*&gt;?, iReadWrite: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-_lopen">Microsoft</a></div>
+<div class="d" id="_lcreat"><code>fun _lcreat(lpPathName: CPointer&lt;*&gt;?, iAttribute: Int): Int<br>fun _lcreat(lpPathName: CValuesRef&lt;*&gt;?, iAttribute: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-_lcreat">Microsoft</a></div>
+<div class="d" id="_lread"><code>fun _lread(hFile: Int, lpBuffer: CPointer&lt;*&gt;?, uBytes: UInt): UInt<br>fun _lread(hFile: Int, lpBuffer: CValuesRef&lt;*&gt;?, uBytes: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-_lread">Microsoft</a></div>
+<div class="d" id="_lwrite"><code>fun _lwrite(hFile: Int, lpBuffer: CPointer&lt;*&gt;?, uBytes: UInt): UInt<br>fun _lwrite(hFile: Int, lpBuffer: CValuesRef&lt;*&gt;?, uBytes: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-_lwrite">Microsoft</a></div>
+<div class="d" id="_hread"><code>fun _hread(hFile: Int, lpBuffer: CPointer&lt;*&gt;?, lBytes: Int): Int<br>fun _hread(hFile: Int, lpBuffer: CValuesRef&lt;*&gt;?, lBytes: Int): Int</code></div>
+<div class="d" id="_hwrite"><code>fun _hwrite(hFile: Int, lpBuffer: CPointer&lt;*&gt;?, lBytes: Int): Int<br>fun _hwrite(hFile: Int, lpBuffer: CValuesRef&lt;*&gt;?, lBytes: Int): Int</code></div>
+<div class="d" id="_lclose"><code>fun _lclose(hFile: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-_lclose">Microsoft</a></div>
+<div class="d" id="_llseek"><code>fun _llseek(hFile: Int, lOffset: Int, iOrigin: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-_llseek">Microsoft</a></div>
+<div class="d" id="OpenMutexA"><code>fun OpenMutexA(dwDesiredAccess: UInt, bInheritHandle: Int, lpName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun OpenMutexA(dwDesiredAccess: UInt, bInheritHandle: Int, lpName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-openmutexw">Microsoft</a></div>
+<div class="d" id="OpenSemaphoreA"><code>fun OpenSemaphoreA(dwDesiredAccess: UInt, bInheritHandle: Int, lpName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun OpenSemaphoreA(dwDesiredAccess: UInt, bInheritHandle: Int, lpName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/synchapi/nf-synchapi-opensemaphorew">Microsoft</a></div>
+<div class="d" id="GetFirmwareEnvironmentVariableA"><code>fun GetFirmwareEnvironmentVariableA(lpName: CPointer&lt;*&gt;?, lpGuid: CPointer&lt;*&gt;?, pBuffer: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetFirmwareEnvironmentVariableA(lpName: CValuesRef&lt;*&gt;?, lpGuid: CValuesRef&lt;*&gt;?, pBuffer: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getfirmwareenvironmentvariablea">Microsoft</a></div>
+<div class="d" id="GetFirmwareEnvironmentVariableW"><code>fun GetFirmwareEnvironmentVariableW(lpName: CPointer&lt;*&gt;?, lpGuid: CPointer&lt;*&gt;?, pBuffer: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetFirmwareEnvironmentVariableW(lpName: CValuesRef&lt;*&gt;?, lpGuid: CValuesRef&lt;*&gt;?, pBuffer: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getfirmwareenvironmentvariablew">Microsoft</a></div>
+<div class="d" id="GetFirmwareEnvironmentVariableExA"><code>fun GetFirmwareEnvironmentVariableExA(lpName: CPointer&lt;*&gt;?, lpGuid: CPointer&lt;*&gt;?, pBuffer: CPointer&lt;*&gt;?, nSize: UInt, pdwAttribubutes: CPointer&lt;*&gt;?): UInt<br>fun GetFirmwareEnvironmentVariableExA(lpName: CValuesRef&lt;*&gt;?, lpGuid: CValuesRef&lt;*&gt;?, pBuffer: CValuesRef&lt;*&gt;?, nSize: UInt, pdwAttribubutes: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getfirmwareenvironmentvariableexa">Microsoft</a></div>
+<div class="d" id="GetFirmwareEnvironmentVariableExW"><code>fun GetFirmwareEnvironmentVariableExW(lpName: CPointer&lt;*&gt;?, lpGuid: CPointer&lt;*&gt;?, pBuffer: CPointer&lt;*&gt;?, nSize: UInt, pdwAttribubutes: CPointer&lt;*&gt;?): UInt<br>fun GetFirmwareEnvironmentVariableExW(lpName: CValuesRef&lt;*&gt;?, lpGuid: CValuesRef&lt;*&gt;?, pBuffer: CValuesRef&lt;*&gt;?, nSize: UInt, pdwAttribubutes: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getfirmwareenvironmentvariableexw">Microsoft</a></div>
+<div class="d" id="SetFirmwareEnvironmentVariableA"><code>fun SetFirmwareEnvironmentVariableA(lpName: CPointer&lt;*&gt;?, lpGuid: CPointer&lt;*&gt;?, pValue: CPointer&lt;*&gt;?, nSize: UInt): Int<br>fun SetFirmwareEnvironmentVariableA(lpName: CValuesRef&lt;*&gt;?, lpGuid: CValuesRef&lt;*&gt;?, pValue: CValuesRef&lt;*&gt;?, nSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setfirmwareenvironmentvariablea">Microsoft</a></div>
+<div class="d" id="SetFirmwareEnvironmentVariableW"><code>fun SetFirmwareEnvironmentVariableW(lpName: CPointer&lt;*&gt;?, lpGuid: CPointer&lt;*&gt;?, pValue: CPointer&lt;*&gt;?, nSize: UInt): Int<br>fun SetFirmwareEnvironmentVariableW(lpName: CValuesRef&lt;*&gt;?, lpGuid: CValuesRef&lt;*&gt;?, pValue: CValuesRef&lt;*&gt;?, nSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setfirmwareenvironmentvariablew">Microsoft</a></div>
+<div class="d" id="SetFirmwareEnvironmentVariableExA"><code>fun SetFirmwareEnvironmentVariableExA(lpName: CPointer&lt;*&gt;?, lpGuid: CPointer&lt;*&gt;?, pValue: CPointer&lt;*&gt;?, nSize: UInt, dwAttributes: UInt): Int<br>fun SetFirmwareEnvironmentVariableExA(lpName: CValuesRef&lt;*&gt;?, lpGuid: CValuesRef&lt;*&gt;?, pValue: CValuesRef&lt;*&gt;?, nSize: UInt, dwAttributes: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setfirmwareenvironmentvariableexa">Microsoft</a></div>
+<div class="d" id="SetFirmwareEnvironmentVariableExW"><code>fun SetFirmwareEnvironmentVariableExW(lpName: CPointer&lt;*&gt;?, lpGuid: CPointer&lt;*&gt;?, pValue: CPointer&lt;*&gt;?, nSize: UInt, dwAttributes: UInt): Int<br>fun SetFirmwareEnvironmentVariableExW(lpName: CValuesRef&lt;*&gt;?, lpGuid: CValuesRef&lt;*&gt;?, pValue: CValuesRef&lt;*&gt;?, nSize: UInt, dwAttributes: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setfirmwareenvironmentvariableexw">Microsoft</a></div>
+<div class="d" id="IsNativeVhdBoot"><code>fun IsNativeVhdBoot(NativeVhdBoot: CPointer&lt;*&gt;?): Int<br>fun IsNativeVhdBoot(NativeVhdBoot: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isnativevhdboot">Microsoft</a></div>
+<div class="d" id="GetProfileIntA"><code>fun GetProfileIntA(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, nDefault: Int): UInt<br>fun GetProfileIntA(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, nDefault: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprofileinta">Microsoft</a></div>
+<div class="d" id="GetProfileIntW"><code>fun GetProfileIntW(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, nDefault: Int): UInt<br>fun GetProfileIntW(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, nDefault: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprofileintw">Microsoft</a></div>
+<div class="d" id="GetProfileStringA"><code>fun GetProfileStringA(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, lpDefault: CPointer&lt;*&gt;?, lpReturnedString: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetProfileStringA(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, lpDefault: CValuesRef&lt;*&gt;?, lpReturnedString: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprofilestringa">Microsoft</a></div>
+<div class="d" id="GetProfileStringW"><code>fun GetProfileStringW(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, lpDefault: CPointer&lt;*&gt;?, lpReturnedString: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetProfileStringW(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, lpDefault: CValuesRef&lt;*&gt;?, lpReturnedString: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprofilestringw">Microsoft</a></div>
+<div class="d" id="WriteProfileStringA"><code>fun WriteProfileStringA(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, lpString: CPointer&lt;*&gt;?): Int<br>fun WriteProfileStringA(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, lpString: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-writeprofilestringa">Microsoft</a></div>
+<div class="d" id="WriteProfileStringW"><code>fun WriteProfileStringW(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, lpString: CPointer&lt;*&gt;?): Int<br>fun WriteProfileStringW(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, lpString: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-writeprofilestringw">Microsoft</a></div>
+<div class="d" id="GetProfileSectionA"><code>fun GetProfileSectionA(lpAppName: CPointer&lt;*&gt;?, lpReturnedString: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetProfileSectionA(lpAppName: CValuesRef&lt;*&gt;?, lpReturnedString: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprofilesectiona">Microsoft</a></div>
+<div class="d" id="GetProfileSectionW"><code>fun GetProfileSectionW(lpAppName: CPointer&lt;*&gt;?, lpReturnedString: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetProfileSectionW(lpAppName: CValuesRef&lt;*&gt;?, lpReturnedString: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprofilesectionw">Microsoft</a></div>
+<div class="d" id="WriteProfileSectionA"><code>fun WriteProfileSectionA(lpAppName: CPointer&lt;*&gt;?, lpString: CPointer&lt;*&gt;?): Int<br>fun WriteProfileSectionA(lpAppName: CValuesRef&lt;*&gt;?, lpString: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-writeprofilesectiona">Microsoft</a></div>
+<div class="d" id="WriteProfileSectionW"><code>fun WriteProfileSectionW(lpAppName: CPointer&lt;*&gt;?, lpString: CPointer&lt;*&gt;?): Int<br>fun WriteProfileSectionW(lpAppName: CValuesRef&lt;*&gt;?, lpString: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-writeprofilesectionw">Microsoft</a></div>
+<div class="d" id="GetPrivateProfileIntA"><code>fun GetPrivateProfileIntA(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, nDefault: Int, lpFileName: CPointer&lt;*&gt;?): UInt<br>fun GetPrivateProfileIntA(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, nDefault: Int, lpFileName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprivateprofileinta">Microsoft</a></div>
+<div class="d" id="GetPrivateProfileIntW"><code>fun GetPrivateProfileIntW(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, nDefault: Int, lpFileName: CPointer&lt;*&gt;?): Int<br>fun GetPrivateProfileIntW(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, nDefault: Int, lpFileName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprivateprofileintw">Microsoft</a></div>
+<div class="d" id="GetPrivateProfileStringA"><code>fun GetPrivateProfileStringA(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, lpDefault: CPointer&lt;*&gt;?, lpReturnedString: CPointer&lt;*&gt;?, nSize: UInt, lpFileName: CPointer&lt;*&gt;?): UInt<br>fun GetPrivateProfileStringA(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, lpDefault: CValuesRef&lt;*&gt;?, lpReturnedString: CValuesRef&lt;*&gt;?, nSize: UInt, lpFileName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprivateprofilestringa">Microsoft</a></div>
+<div class="d" id="GetPrivateProfileStringW"><code>fun GetPrivateProfileStringW(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, lpDefault: CPointer&lt;*&gt;?, lpReturnedString: CPointer&lt;*&gt;?, nSize: UInt, lpFileName: CPointer&lt;*&gt;?): UInt<br>fun GetPrivateProfileStringW(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, lpDefault: CValuesRef&lt;*&gt;?, lpReturnedString: CValuesRef&lt;*&gt;?, nSize: UInt, lpFileName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprivateprofilestringw">Microsoft</a></div>
+<div class="d" id="WritePrivateProfileStringA"><code>fun WritePrivateProfileStringA(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, lpString: CPointer&lt;*&gt;?, lpFileName: CPointer&lt;*&gt;?): Int<br>fun WritePrivateProfileStringA(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, lpString: CValuesRef&lt;*&gt;?, lpFileName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-writeprivateprofilestringa">Microsoft</a></div>
+<div class="d" id="WritePrivateProfileStringW"><code>fun WritePrivateProfileStringW(lpAppName: CPointer&lt;*&gt;?, lpKeyName: CPointer&lt;*&gt;?, lpString: CPointer&lt;*&gt;?, lpFileName: CPointer&lt;*&gt;?): Int<br>fun WritePrivateProfileStringW(lpAppName: CValuesRef&lt;*&gt;?, lpKeyName: CValuesRef&lt;*&gt;?, lpString: CValuesRef&lt;*&gt;?, lpFileName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-writeprivateprofilestringw">Microsoft</a></div>
+<div class="d" id="GetPrivateProfileSectionA"><code>fun GetPrivateProfileSectionA(lpAppName: CPointer&lt;*&gt;?, lpReturnedString: CPointer&lt;*&gt;?, nSize: UInt, lpFileName: CPointer&lt;*&gt;?): UInt<br>fun GetPrivateProfileSectionA(lpAppName: CValuesRef&lt;*&gt;?, lpReturnedString: CValuesRef&lt;*&gt;?, nSize: UInt, lpFileName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprivateprofilesectiona">Microsoft</a></div>
+<div class="d" id="GetPrivateProfileSectionW"><code>fun GetPrivateProfileSectionW(lpAppName: CPointer&lt;*&gt;?, lpReturnedString: CPointer&lt;*&gt;?, nSize: UInt, lpFileName: CPointer&lt;*&gt;?): UInt<br>fun GetPrivateProfileSectionW(lpAppName: CValuesRef&lt;*&gt;?, lpReturnedString: CValuesRef&lt;*&gt;?, nSize: UInt, lpFileName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprivateprofilesectionw">Microsoft</a></div>
+<div class="d" id="WritePrivateProfileSectionA"><code>fun WritePrivateProfileSectionA(lpAppName: CPointer&lt;*&gt;?, lpString: CPointer&lt;*&gt;?, lpFileName: CPointer&lt;*&gt;?): Int<br>fun WritePrivateProfileSectionA(lpAppName: CValuesRef&lt;*&gt;?, lpString: CValuesRef&lt;*&gt;?, lpFileName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-writeprivateprofilesectiona">Microsoft</a></div>
+<div class="d" id="WritePrivateProfileSectionW"><code>fun WritePrivateProfileSectionW(lpAppName: CPointer&lt;*&gt;?, lpString: CPointer&lt;*&gt;?, lpFileName: CPointer&lt;*&gt;?): Int<br>fun WritePrivateProfileSectionW(lpAppName: CValuesRef&lt;*&gt;?, lpString: CValuesRef&lt;*&gt;?, lpFileName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-writeprivateprofilesectionw">Microsoft</a></div>
+<div class="d" id="GetPrivateProfileSectionNamesA"><code>fun GetPrivateProfileSectionNamesA(lpszReturnBuffer: CPointer&lt;*&gt;?, nSize: UInt, lpFileName: CPointer&lt;*&gt;?): UInt<br>fun GetPrivateProfileSectionNamesA(lpszReturnBuffer: CValuesRef&lt;*&gt;?, nSize: UInt, lpFileName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprivateprofilesectionnamesa">Microsoft</a></div>
+<div class="d" id="GetPrivateProfileSectionNamesW"><code>fun GetPrivateProfileSectionNamesW(lpszReturnBuffer: CPointer&lt;*&gt;?, nSize: UInt, lpFileName: CPointer&lt;*&gt;?): UInt<br>fun GetPrivateProfileSectionNamesW(lpszReturnBuffer: CValuesRef&lt;*&gt;?, nSize: UInt, lpFileName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprivateprofilesectionnamesw">Microsoft</a></div>
+<div class="d" id="GetPrivateProfileStructA"><code>fun GetPrivateProfileStructA(lpszSection: CPointer&lt;*&gt;?, lpszKey: CPointer&lt;*&gt;?, lpStruct: CPointer&lt;*&gt;?, uSizeStruct: UInt, szFile: CPointer&lt;*&gt;?): Int<br>fun GetPrivateProfileStructA(lpszSection: CValuesRef&lt;*&gt;?, lpszKey: CValuesRef&lt;*&gt;?, lpStruct: CValuesRef&lt;*&gt;?, uSizeStruct: UInt, szFile: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprivateprofilestructa">Microsoft</a></div>
+<div class="d" id="GetPrivateProfileStructW"><code>fun GetPrivateProfileStructW(lpszSection: CPointer&lt;*&gt;?, lpszKey: CPointer&lt;*&gt;?, lpStruct: CPointer&lt;*&gt;?, uSizeStruct: UInt, szFile: CPointer&lt;*&gt;?): Int<br>fun GetPrivateProfileStructW(lpszSection: CValuesRef&lt;*&gt;?, lpszKey: CValuesRef&lt;*&gt;?, lpStruct: CValuesRef&lt;*&gt;?, uSizeStruct: UInt, szFile: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getprivateprofilestructw">Microsoft</a></div>
+<div class="d" id="WritePrivateProfileStructA"><code>fun WritePrivateProfileStructA(lpszSection: CPointer&lt;*&gt;?, lpszKey: CPointer&lt;*&gt;?, lpStruct: CPointer&lt;*&gt;?, uSizeStruct: UInt, szFile: CPointer&lt;*&gt;?): Int<br>fun WritePrivateProfileStructA(lpszSection: CValuesRef&lt;*&gt;?, lpszKey: CValuesRef&lt;*&gt;?, lpStruct: CValuesRef&lt;*&gt;?, uSizeStruct: UInt, szFile: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-writeprivateprofilestructa">Microsoft</a></div>
+<div class="d" id="WritePrivateProfileStructW"><code>fun WritePrivateProfileStructW(lpszSection: CPointer&lt;*&gt;?, lpszKey: CPointer&lt;*&gt;?, lpStruct: CPointer&lt;*&gt;?, uSizeStruct: UInt, szFile: CPointer&lt;*&gt;?): Int<br>fun WritePrivateProfileStructW(lpszSection: CValuesRef&lt;*&gt;?, lpszKey: CValuesRef&lt;*&gt;?, lpStruct: CValuesRef&lt;*&gt;?, uSizeStruct: UInt, szFile: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-writeprivateprofilestructw">Microsoft</a></div>
+<div class="d" id="IsBadHugeReadPtr"><code>fun IsBadHugeReadPtr(lp: CPointer&lt;*&gt;?, ucb: ULong): Int<br>fun IsBadHugeReadPtr(lp: CValuesRef&lt;*&gt;?, ucb: ULong): Int</code></div>
+<div class="d" id="IsBadHugeWritePtr"><code>fun IsBadHugeWritePtr(lp: CPointer&lt;*&gt;?, ucb: ULong): Int<br>fun IsBadHugeWritePtr(lp: CValuesRef&lt;*&gt;?, ucb: ULong): Int</code></div>
+<div class="d" id="GetComputerNameA"><code>fun GetComputerNameA(lpBuffer: CPointer&lt;*&gt;?, nSize: CPointer&lt;*&gt;?): Int<br>fun GetComputerNameA(lpBuffer: CValuesRef&lt;*&gt;?, nSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcomputernamea">Microsoft</a></div>
+<div class="d" id="GetComputerNameW"><code>fun GetComputerNameW(lpBuffer: CPointer&lt;*&gt;?, nSize: CPointer&lt;*&gt;?): Int<br>fun GetComputerNameW(lpBuffer: CValuesRef&lt;*&gt;?, nSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcomputernamew">Microsoft</a></div>
+<div class="d" id="DnsHostnameToComputerNameA"><code>fun DnsHostnameToComputerNameA(Hostname: CPointer&lt;*&gt;?, ComputerName: CPointer&lt;*&gt;?, nSize: CPointer&lt;*&gt;?): Int<br>fun DnsHostnameToComputerNameA(Hostname: CValuesRef&lt;*&gt;?, ComputerName: CValuesRef&lt;*&gt;?, nSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-dnshostnametocomputernamea">Microsoft</a></div>
+<div class="d" id="DnsHostnameToComputerNameW"><code>fun DnsHostnameToComputerNameW(Hostname: CPointer&lt;*&gt;?, ComputerName: CPointer&lt;*&gt;?, nSize: CPointer&lt;*&gt;?): Int<br>fun DnsHostnameToComputerNameW(Hostname: CValuesRef&lt;*&gt;?, ComputerName: CValuesRef&lt;*&gt;?, nSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-dnshostnametocomputernamew">Microsoft</a></div>
+<div class="d" id="GetUserNameA"><code>fun GetUserNameA(lpBuffer: CPointer&lt;*&gt;?, pcbBuffer: CPointer&lt;*&gt;?): Int<br>fun GetUserNameA(lpBuffer: CValuesRef&lt;*&gt;?, pcbBuffer: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getusernamea">Microsoft</a></div>
+<div class="d" id="GetUserNameW"><code>fun GetUserNameW(lpBuffer: CPointer&lt;*&gt;?, pcbBuffer: CPointer&lt;*&gt;?): Int<br>fun GetUserNameW(lpBuffer: CValuesRef&lt;*&gt;?, pcbBuffer: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getusernamew">Microsoft</a></div>
+<div class="d" id="IsTokenUntrusted"><code>fun IsTokenUntrusted(TokenHandle: CPointer&lt;*&gt;?): Int<br>fun IsTokenUntrusted(TokenHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetCurrentHwProfileA"><code>fun GetCurrentHwProfileA(lpHwProfileInfo: CPointer&lt;*&gt;?): Int<br>fun GetCurrentHwProfileA(lpHwProfileInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcurrenthwprofilea">Microsoft</a></div>
+<div class="d" id="GetCurrentHwProfileW"><code>fun GetCurrentHwProfileW(lpHwProfileInfo: CPointer&lt;*&gt;?): Int<br>fun GetCurrentHwProfileW(lpHwProfileInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcurrenthwprofilew">Microsoft</a></div>
+<div class="d" id="ReplacePartitionUnit"><code>fun ReplacePartitionUnit(TargetPartition: CPointer&lt;*&gt;?, SparePartition: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun ReplacePartitionUnit(TargetPartition: CValuesRef&lt;*&gt;?, SparePartition: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code></div>
+<div class="d" id="GetThreadEnabledXStateFeatures"><code>fun GetThreadEnabledXStateFeatures(): ULong</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getthreadenabledxstatefeatures">Microsoft</a></div>
+<div class="d" id="EnableProcessOptionalXStateFeatures"><code>fun EnableProcessOptionalXStateFeatures(Features: ULong): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-enableprocessoptionalxstatefeatures">Microsoft</a></div>
+<div class="d" id="RaiseCustomSystemEventTrigger"><code>fun RaiseCustomSystemEventTrigger(CustomSystemEventTriggerConfig: CPointer&lt;*&gt;?): UInt<br>fun RaiseCustomSystemEventTrigger(CustomSystemEventTriggerConfig: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="RtlIsNameLegalDOS8Dot3"><code>fun RtlIsNameLegalDOS8Dot3(Name: CPointer&lt;*&gt;?, OemName: CPointer&lt;*&gt;?, NameContainsSpaces: CPointer&lt;*&gt;?): UByte<br>fun RtlIsNameLegalDOS8Dot3(Name: CValuesRef&lt;*&gt;?, OemName: CValuesRef&lt;*&gt;?, NameContainsSpaces: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlisnamelegaldos8dot3">Microsoft</a></div>
+<div class="d" id="RtlLocalTimeToSystemTime"><code>fun RtlLocalTimeToSystemTime(LocalTime: CPointer&lt;*&gt;?, SystemTime: CPointer&lt;*&gt;?): Int<br>fun RtlLocalTimeToSystemTime(LocalTime: CValuesRef&lt;*&gt;?, SystemTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtllocaltimetosystemtime">Microsoft</a></div>
+<div class="d" id="RtlTimeToSecondsSince1970"><code>fun RtlTimeToSecondsSince1970(Time: CPointer&lt;*&gt;?, ElapsedSeconds: CPointer&lt;*&gt;?): UByte<br>fun RtlTimeToSecondsSince1970(Time: CValuesRef&lt;*&gt;?, ElapsedSeconds: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtltimetosecondssince1970">Microsoft</a></div>
+<div class="d" id="RtlFreeAnsiString"><code>fun RtlFreeAnsiString(AnsiString: CPointer&lt;*&gt;?): Unit<br>fun RtlFreeAnsiString(AnsiString: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeansistring">Microsoft</a></div>
+<div class="d" id="RtlFreeUnicodeString"><code>fun RtlFreeUnicodeString(UnicodeString: CPointer&lt;*&gt;?): Unit<br>fun RtlFreeUnicodeString(UnicodeString: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeunicodestring">Microsoft</a></div>
+<div class="d" id="RtlFreeOemString"><code>fun RtlFreeOemString(OemString: CPointer&lt;*&gt;?): Unit<br>fun RtlFreeOemString(OemString: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlfreeoemstring">Microsoft</a></div>
+<div class="d" id="RtlInitString"><code>fun RtlInitString(DestinationString: CPointer&lt;*&gt;?, SourceString: CPointer&lt;*&gt;?): Unit<br>fun RtlInitString(DestinationString: CValuesRef&lt;*&gt;?, SourceString: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlinitstring">Microsoft</a></div>
+<div class="d" id="RtlInitStringEx"><code>fun RtlInitStringEx(DestinationString: CPointer&lt;*&gt;?, SourceString: CPointer&lt;*&gt;?): Int<br>fun RtlInitStringEx(DestinationString: CValuesRef&lt;*&gt;?, SourceString: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RtlInitAnsiString"><code>fun RtlInitAnsiString(DestinationString: CPointer&lt;*&gt;?, SourceString: CPointer&lt;*&gt;?): Unit<br>fun RtlInitAnsiString(DestinationString: CValuesRef&lt;*&gt;?, SourceString: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="RtlInitAnsiStringEx"><code>fun RtlInitAnsiStringEx(DestinationString: CPointer&lt;*&gt;?, SourceString: CPointer&lt;*&gt;?): Int<br>fun RtlInitAnsiStringEx(DestinationString: CValuesRef&lt;*&gt;?, SourceString: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RtlInitUnicodeString"><code>fun RtlInitUnicodeString(DestinationString: CPointer&lt;*&gt;?, SourceString: CPointer&lt;*&gt;?): Unit<br>fun RtlInitUnicodeString(DestinationString: CValuesRef&lt;*&gt;?, SourceString: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlinitunicodestring">Microsoft</a></div>
+<div class="d" id="RtlAnsiStringToUnicodeString"><code>fun RtlAnsiStringToUnicodeString(DestinationString: CPointer&lt;*&gt;?, SourceString: CPointer&lt;*&gt;?, AllocateDestinationString: UByte): Int<br>fun RtlAnsiStringToUnicodeString(DestinationString: CValuesRef&lt;*&gt;?, SourceString: CValuesRef&lt;*&gt;?, AllocateDestinationString: UByte): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlansistringtounicodestring">Microsoft</a></div>
+<div class="d" id="RtlUnicodeStringToAnsiString"><code>fun RtlUnicodeStringToAnsiString(DestinationString: CPointer&lt;*&gt;?, SourceString: CPointer&lt;*&gt;?, AllocateDestinationString: UByte): Int<br>fun RtlUnicodeStringToAnsiString(DestinationString: CValuesRef&lt;*&gt;?, SourceString: CValuesRef&lt;*&gt;?, AllocateDestinationString: UByte): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlunicodestringtoansistring">Microsoft</a></div>
+<div class="d" id="RtlUnicodeStringToOemString"><code>fun RtlUnicodeStringToOemString(DestinationString: CPointer&lt;*&gt;?, SourceString: CPointer&lt;*&gt;?, AllocateDestinationString: UByte): Int<br>fun RtlUnicodeStringToOemString(DestinationString: CValuesRef&lt;*&gt;?, SourceString: CValuesRef&lt;*&gt;?, AllocateDestinationString: UByte): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlunicodestringtooemstring">Microsoft</a></div>
+<div class="d" id="RtlUnicodeToMultiByteSize"><code>fun RtlUnicodeToMultiByteSize(BytesInMultiByteString: CPointer&lt;*&gt;?, UnicodeString: CPointer&lt;*&gt;?, BytesInUnicodeString: UInt): Int<br>fun RtlUnicodeToMultiByteSize(BytesInMultiByteString: CValuesRef&lt;*&gt;?, UnicodeString: CValuesRef&lt;*&gt;?, BytesInUnicodeString: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlunicodetomultibytesize">Microsoft</a></div>
+<div class="d" id="RtlCharToInteger"><code>fun RtlCharToInteger(String: CPointer&lt;*&gt;?, Base: UInt, Value: CPointer&lt;*&gt;?): Int<br>fun RtlCharToInteger(String: CValuesRef&lt;*&gt;?, Base: UInt, Value: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlchartointeger">Microsoft</a></div>
+<div class="d" id="RtlUniform"><code>fun RtlUniform(Seed: CPointer&lt;*&gt;?): UInt<br>fun RtlUniform(Seed: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtluniform">Microsoft</a></div>
+<div class="d" id="GetFeatureEnabledState"><code>fun GetFeatureEnabledState(featureId: UInt, changeTime: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/featurestagingapi/nf-featurestagingapi-getfeatureenabledstate">Microsoft</a></div>
+<div class="d" id="RecordFeatureUsage"><code>fun RecordFeatureUsage(featureId: UInt, kind: UInt, addend: UInt, originName: CPointer&lt;*&gt;?): Unit<br>fun RecordFeatureUsage(featureId: UInt, kind: UInt, addend: UInt, originName: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/featurestagingapi/nf-featurestagingapi-recordfeatureusage">Microsoft</a></div>
+<div class="d" id="RecordFeatureError"><code>fun RecordFeatureError(featureId: UInt, error: CPointer&lt;*&gt;?): Unit<br>fun RecordFeatureError(featureId: UInt, error: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/featurestagingapi/nf-featurestagingapi-recordfeatureerror">Microsoft</a></div>
+<div class="d" id="SubscribeFeatureStateChangeNotification"><code>fun SubscribeFeatureStateChangeNotification(subscription: CPointer&lt;*&gt;?, callback: CPointer&lt;*&gt;?, context: CPointer&lt;*&gt;?): Unit<br>fun SubscribeFeatureStateChangeNotification(subscription: CValuesRef&lt;*&gt;?, callback: CValuesRef&lt;*&gt;?, context: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/featurestagingapi/nf-featurestagingapi-subscribefeaturestatechangenotification">Microsoft</a></div>
+<div class="d" id="UnsubscribeFeatureStateChangeNotification"><code>fun UnsubscribeFeatureStateChangeNotification(subscription: CPointer&lt;*&gt;?): Unit<br>fun UnsubscribeFeatureStateChangeNotification(subscription: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/featurestagingapi/nf-featurestagingapi-unsubscribefeaturestatechangenotification">Microsoft</a></div>
+<div class="d" id="GetFeatureVariant"><code>fun GetFeatureVariant(featureId: UInt, changeTime: Int, payloadId: CPointer&lt;*&gt;?, hasNotification: CPointer&lt;*&gt;?): UInt<br>fun GetFeatureVariant(featureId: UInt, changeTime: Int, payloadId: CValuesRef&lt;*&gt;?, hasNotification: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/featurestagingapi/nf-featurestagingapi-getfeaturevariant">Microsoft</a></div>
+<div class="d" id="DCIOpenProvider"><code>fun DCIOpenProvider(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/dciman/nf-dciman-dciopenprovider">Microsoft</a></div>
+<div class="d" id="DCICloseProvider"><code>fun DCICloseProvider(hdc: CPointer&lt;*&gt;?): Unit<br>fun DCICloseProvider(hdc: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/dciman/nf-dciman-dcicloseprovider">Microsoft</a></div>
+<div class="d" id="DCICreatePrimary"><code>fun DCICreatePrimary(hdc: CPointer&lt;*&gt;?, lplpSurface: CPointer&lt;*&gt;?): Int<br>fun DCICreatePrimary(hdc: CValuesRef&lt;*&gt;?, lplpSurface: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dciman/nf-dciman-dcicreateprimary">Microsoft</a></div>
+<div class="d" id="DCICreateOffscreen"><code>fun DCICreateOffscreen(hdc: CPointer&lt;*&gt;?, dwCompression: UInt, dwRedMask: UInt, dwGreenMask: UInt, dwBlueMask: UInt, dwWidth: UInt, dwHeight: UInt, dwDCICaps: UInt, dwBitCount: UInt, lplpSurface: CPointer&lt;*&gt;?): Int<br>fun DCICreateOffscreen(hdc: CValuesRef&lt;*&gt;?, dwCompression: UInt, dwRedMask: UInt, dwGreenMask: UInt, dwBlueMask: UInt, dwWidth: UInt, dwHeight: UInt, dwDCICaps: UInt, dwBitCount: UInt, lplpSurface: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DCICreateOverlay"><code>fun DCICreateOverlay(hdc: CPointer&lt;*&gt;?, lpOffscreenSurf: CPointer&lt;*&gt;?, lplpSurface: CPointer&lt;*&gt;?): Int<br>fun DCICreateOverlay(hdc: CValuesRef&lt;*&gt;?, lpOffscreenSurf: CValuesRef&lt;*&gt;?, lplpSurface: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DCIEnum"><code>fun DCIEnum(hdc: CPointer&lt;*&gt;?, lprDst: CPointer&lt;*&gt;?, lprSrc: CPointer&lt;*&gt;?, lpFnCallback: CPointer&lt;*&gt;?, lpContext: CPointer&lt;*&gt;?): Int<br>fun DCIEnum(hdc: CValuesRef&lt;*&gt;?, lprDst: CValuesRef&lt;*&gt;?, lprSrc: CValuesRef&lt;*&gt;?, lpFnCallback: CValuesRef&lt;*&gt;?, lpContext: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DCISetSrcDestClip"><code>fun DCISetSrcDestClip(pdci: CPointer&lt;*&gt;?, srcrc: CPointer&lt;*&gt;?, destrc: CPointer&lt;*&gt;?, prd: CPointer&lt;*&gt;?): Int<br>fun DCISetSrcDestClip(pdci: CValuesRef&lt;*&gt;?, srcrc: CValuesRef&lt;*&gt;?, destrc: CValuesRef&lt;*&gt;?, prd: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WinWatchOpen"><code>fun WinWatchOpen(hwnd: CPointer&lt;*&gt;?): COpaquePointer?<br>fun WinWatchOpen(hwnd: CValuesRef&lt;*&gt;?): COpaquePointer?</code></div>
+<div class="d" id="WinWatchClose"><code>fun WinWatchClose(hWW: CPointer&lt;*&gt;?): Unit<br>fun WinWatchClose(hWW: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="WinWatchGetClipList"><code>fun WinWatchGetClipList(hWW: CPointer&lt;*&gt;?, prc: CPointer&lt;*&gt;?, size: UInt, prd: CPointer&lt;*&gt;?): UInt<br>fun WinWatchGetClipList(hWW: CValuesRef&lt;*&gt;?, prc: CValuesRef&lt;*&gt;?, size: UInt, prd: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="WinWatchDidStatusChange"><code>fun WinWatchDidStatusChange(hWW: CPointer&lt;*&gt;?): Int<br>fun WinWatchDidStatusChange(hWW: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetWindowRegionData"><code>fun GetWindowRegionData(hwnd: CPointer&lt;*&gt;?, size: UInt, prd: CPointer&lt;*&gt;?): UInt<br>fun GetWindowRegionData(hwnd: CValuesRef&lt;*&gt;?, size: UInt, prd: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="GetDCRegionData"><code>fun GetDCRegionData(hdc: CPointer&lt;*&gt;?, size: UInt, prd: CPointer&lt;*&gt;?): UInt<br>fun GetDCRegionData(hdc: CValuesRef&lt;*&gt;?, size: UInt, prd: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="WinWatchNotify"><code>fun WinWatchNotify(hWW: CPointer&lt;*&gt;?, NotifyCallback: CPointer&lt;*&gt;?, NotifyParam: Long): Int<br>fun WinWatchNotify(hWW: CValuesRef&lt;*&gt;?, NotifyCallback: CValuesRef&lt;*&gt;?, NotifyParam: Long): Int</code></div>
+<div class="d" id="DCIEndAccess"><code>fun DCIEndAccess(pdci: CPointer&lt;*&gt;?): Unit<br>fun DCIEndAccess(pdci: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/dciman/nf-dciman-dciendaccess">Microsoft</a></div>
+<div class="d" id="DCIBeginAccess"><code>fun DCIBeginAccess(pdci: CPointer&lt;*&gt;?, x: Int, y: Int, dx: Int, dy: Int): Int<br>fun DCIBeginAccess(pdci: CValuesRef&lt;*&gt;?, x: Int, y: Int, dx: Int, dy: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/dciman/nf-dciman-dcibeginaccess">Microsoft</a></div>
+<div class="d" id="DCIDestroy"><code>fun DCIDestroy(pdci: CPointer&lt;*&gt;?): Unit<br>fun DCIDestroy(pdci: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/dciman/nf-dciman-dcidestroy">Microsoft</a></div>
+<div class="d" id="DCIDraw"><code>fun DCIDraw(pdci: CPointer&lt;*&gt;?): Int<br>fun DCIDraw(pdci: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DCISetClipList"><code>fun DCISetClipList(pdci: CPointer&lt;*&gt;?, prd: CPointer&lt;*&gt;?): Int<br>fun DCISetClipList(pdci: CValuesRef&lt;*&gt;?, prd: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DCISetDestination"><code>fun DCISetDestination(pdci: CPointer&lt;*&gt;?, dst: CPointer&lt;*&gt;?, src: CPointer&lt;*&gt;?): Int<br>fun DCISetDestination(pdci: CValuesRef&lt;*&gt;?, dst: CValuesRef&lt;*&gt;?, src: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GdiEntry13"><code>fun GdiEntry13(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/ddrawgdi/nf-ddrawgdi-ddquerydisplaysettingsuniqueness">Microsoft</a></div>
+<div class="d" id="RunSetupCommandA"><code>fun RunSetupCommandA(hWnd: CPointer&lt;*&gt;?, szCmdName: CPointer&lt;*&gt;?, szInfSection: CPointer&lt;*&gt;?, szDir: CPointer&lt;*&gt;?, lpszTitle: CPointer&lt;*&gt;?, phEXE: CPointer&lt;*&gt;?, dwFlags: UInt, pvReserved: CPointer&lt;*&gt;?): Int<br>fun RunSetupCommandA(hWnd: CValuesRef&lt;*&gt;?, szCmdName: CValuesRef&lt;*&gt;?, szInfSection: CValuesRef&lt;*&gt;?, szDir: CValuesRef&lt;*&gt;?, lpszTitle: CValuesRef&lt;*&gt;?, phEXE: CValuesRef&lt;*&gt;?, dwFlags: UInt, pvReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RunSetupCommandW"><code>fun RunSetupCommandW(hWnd: CPointer&lt;*&gt;?, szCmdName: CPointer&lt;*&gt;?, szInfSection: CPointer&lt;*&gt;?, szDir: CPointer&lt;*&gt;?, lpszTitle: CPointer&lt;*&gt;?, phEXE: CPointer&lt;*&gt;?, dwFlags: UInt, pvReserved: CPointer&lt;*&gt;?): Int<br>fun RunSetupCommandW(hWnd: CValuesRef&lt;*&gt;?, szCmdName: CValuesRef&lt;*&gt;?, szInfSection: CValuesRef&lt;*&gt;?, szDir: CValuesRef&lt;*&gt;?, lpszTitle: CValuesRef&lt;*&gt;?, phEXE: CValuesRef&lt;*&gt;?, dwFlags: UInt, pvReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="NeedRebootInit"><code>fun NeedRebootInit(): UInt</code></div>
+<div class="d" id="NeedReboot"><code>fun NeedReboot(dwRebootCheck: UInt): Int</code></div>
+<div class="d" id="RebootCheckOnInstallA"><code>fun RebootCheckOnInstallA(hwnd: CPointer&lt;*&gt;?, pszINF: CPointer&lt;*&gt;?, pszSec: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun RebootCheckOnInstallA(hwnd: CValuesRef&lt;*&gt;?, pszINF: CValuesRef&lt;*&gt;?, pszSec: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="RebootCheckOnInstallW"><code>fun RebootCheckOnInstallW(hwnd: CPointer&lt;*&gt;?, pszINF: CPointer&lt;*&gt;?, pszSec: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun RebootCheckOnInstallW(hwnd: CValuesRef&lt;*&gt;?, pszINF: CValuesRef&lt;*&gt;?, pszSec: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="TranslateInfStringA"><code>fun TranslateInfStringA(pszInfFilename: CPointer&lt;*&gt;?, pszInstallSection: CPointer&lt;*&gt;?, pszTranslateSection: CPointer&lt;*&gt;?, pszTranslateKey: CPointer&lt;*&gt;?, pszBuffer: CPointer&lt;*&gt;?, cchBuffer: UInt, pdwRequiredSize: CPointer&lt;*&gt;?, pvReserved: CPointer&lt;*&gt;?): Int<br>fun TranslateInfStringA(pszInfFilename: CValuesRef&lt;*&gt;?, pszInstallSection: CValuesRef&lt;*&gt;?, pszTranslateSection: CValuesRef&lt;*&gt;?, pszTranslateKey: CValuesRef&lt;*&gt;?, pszBuffer: CValuesRef&lt;*&gt;?, cchBuffer: UInt, pdwRequiredSize: CValuesRef&lt;*&gt;?, pvReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="TranslateInfStringW"><code>fun TranslateInfStringW(pszInfFilename: CPointer&lt;*&gt;?, pszInstallSection: CPointer&lt;*&gt;?, pszTranslateSection: CPointer&lt;*&gt;?, pszTranslateKey: CPointer&lt;*&gt;?, pszBuffer: CPointer&lt;*&gt;?, cchBuffer: UInt, pdwRequiredSize: CPointer&lt;*&gt;?, pvReserved: CPointer&lt;*&gt;?): Int<br>fun TranslateInfStringW(pszInfFilename: CValuesRef&lt;*&gt;?, pszInstallSection: CValuesRef&lt;*&gt;?, pszTranslateSection: CValuesRef&lt;*&gt;?, pszTranslateKey: CValuesRef&lt;*&gt;?, pszBuffer: CValuesRef&lt;*&gt;?, cchBuffer: UInt, pdwRequiredSize: CValuesRef&lt;*&gt;?, pvReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RegInstallA"><code>fun RegInstallA(hmod: CPointer&lt;*&gt;?, pszSection: CPointer&lt;*&gt;?, pstTable: CPointer&lt;*&gt;?): Int<br>fun RegInstallA(hmod: CValuesRef&lt;*&gt;?, pszSection: CValuesRef&lt;*&gt;?, pstTable: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/advpub/nf-advpub-reginstalla">Microsoft</a></div>
+<div class="d" id="RegInstallW"><code>fun RegInstallW(hmod: CPointer&lt;*&gt;?, pszSection: CPointer&lt;*&gt;?, pstTable: CPointer&lt;*&gt;?): Int<br>fun RegInstallW(hmod: CValuesRef&lt;*&gt;?, pszSection: CValuesRef&lt;*&gt;?, pstTable: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/advpub/nf-advpub-reginstallw">Microsoft</a></div>
+<div class="d" id="LaunchINFSectionExW"><code>fun LaunchINFSectionExW(hwnd: CPointer&lt;*&gt;?, hInstance: CPointer&lt;*&gt;?, pszParms: CPointer&lt;*&gt;?, nShow: Int): Int<br>fun LaunchINFSectionExW(hwnd: CValuesRef&lt;*&gt;?, hInstance: CValuesRef&lt;*&gt;?, pszParms: CValuesRef&lt;*&gt;?, nShow: Int): Int</code></div>
+<div class="d" id="ExecuteCabA"><code>fun ExecuteCabA(hwnd: CPointer&lt;*&gt;?, pCab: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): Int<br>fun ExecuteCabA(hwnd: CValuesRef&lt;*&gt;?, pCab: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ExecuteCabW"><code>fun ExecuteCabW(hwnd: CPointer&lt;*&gt;?, pCab: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): Int<br>fun ExecuteCabW(hwnd: CValuesRef&lt;*&gt;?, pCab: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="AdvInstallFileA"><code>fun AdvInstallFileA(hwnd: CPointer&lt;*&gt;?, lpszSourceDir: CPointer&lt;*&gt;?, lpszSourceFile: CPointer&lt;*&gt;?, lpszDestDir: CPointer&lt;*&gt;?, lpszDestFile: CPointer&lt;*&gt;?, dwFlags: UInt, dwReserved: UInt): Int<br>fun AdvInstallFileA(hwnd: CValuesRef&lt;*&gt;?, lpszSourceDir: CValuesRef&lt;*&gt;?, lpszSourceFile: CValuesRef&lt;*&gt;?, lpszDestDir: CValuesRef&lt;*&gt;?, lpszDestFile: CValuesRef&lt;*&gt;?, dwFlags: UInt, dwReserved: UInt): Int</code></div>
+<div class="d" id="AdvInstallFileW"><code>fun AdvInstallFileW(hwnd: CPointer&lt;*&gt;?, lpszSourceDir: CPointer&lt;*&gt;?, lpszSourceFile: CPointer&lt;*&gt;?, lpszDestDir: CPointer&lt;*&gt;?, lpszDestFile: CPointer&lt;*&gt;?, dwFlags: UInt, dwReserved: UInt): Int<br>fun AdvInstallFileW(hwnd: CValuesRef&lt;*&gt;?, lpszSourceDir: CValuesRef&lt;*&gt;?, lpszSourceFile: CValuesRef&lt;*&gt;?, lpszDestDir: CValuesRef&lt;*&gt;?, lpszDestFile: CValuesRef&lt;*&gt;?, dwFlags: UInt, dwReserved: UInt): Int</code></div>
+<div class="d" id="RegSaveRestoreA"><code>fun RegSaveRestoreA(hWnd: CPointer&lt;*&gt;?, pszTitleString: CPointer&lt;*&gt;?, hkBckupKey: CPointer&lt;*&gt;?, pcszRootKey: CPointer&lt;*&gt;?, pcszSubKey: CPointer&lt;*&gt;?, pcszValueName: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun RegSaveRestoreA(hWnd: CValuesRef&lt;*&gt;?, pszTitleString: CValuesRef&lt;*&gt;?, hkBckupKey: CValuesRef&lt;*&gt;?, pcszRootKey: CValuesRef&lt;*&gt;?, pcszSubKey: CValuesRef&lt;*&gt;?, pcszValueName: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="RegSaveRestoreW"><code>fun RegSaveRestoreW(hWnd: CPointer&lt;*&gt;?, pszTitleString: CPointer&lt;*&gt;?, hkBckupKey: CPointer&lt;*&gt;?, pcszRootKey: CPointer&lt;*&gt;?, pcszSubKey: CPointer&lt;*&gt;?, pcszValueName: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun RegSaveRestoreW(hWnd: CValuesRef&lt;*&gt;?, pszTitleString: CValuesRef&lt;*&gt;?, hkBckupKey: CValuesRef&lt;*&gt;?, pcszRootKey: CValuesRef&lt;*&gt;?, pcszSubKey: CValuesRef&lt;*&gt;?, pcszValueName: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="RegSaveRestoreOnINFA"><code>fun RegSaveRestoreOnINFA(hWnd: CPointer&lt;*&gt;?, pszTitle: CPointer&lt;*&gt;?, pszINF: CPointer&lt;*&gt;?, pszSection: CPointer&lt;*&gt;?, hHKLMBackKey: CPointer&lt;*&gt;?, hHKCUBackKey: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun RegSaveRestoreOnINFA(hWnd: CValuesRef&lt;*&gt;?, pszTitle: CValuesRef&lt;*&gt;?, pszINF: CValuesRef&lt;*&gt;?, pszSection: CValuesRef&lt;*&gt;?, hHKLMBackKey: CValuesRef&lt;*&gt;?, hHKCUBackKey: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="RegSaveRestoreOnINFW"><code>fun RegSaveRestoreOnINFW(hWnd: CPointer&lt;*&gt;?, pszTitle: CPointer&lt;*&gt;?, pszINF: CPointer&lt;*&gt;?, pszSection: CPointer&lt;*&gt;?, hHKLMBackKey: CPointer&lt;*&gt;?, hHKCUBackKey: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun RegSaveRestoreOnINFW(hWnd: CValuesRef&lt;*&gt;?, pszTitle: CValuesRef&lt;*&gt;?, pszINF: CValuesRef&lt;*&gt;?, pszSection: CValuesRef&lt;*&gt;?, hHKLMBackKey: CValuesRef&lt;*&gt;?, hHKCUBackKey: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="RegRestoreAllA"><code>fun RegRestoreAllA(hWnd: CPointer&lt;*&gt;?, pszTitleString: CPointer&lt;*&gt;?, hkBckupKey: CPointer&lt;*&gt;?): Int<br>fun RegRestoreAllA(hWnd: CValuesRef&lt;*&gt;?, pszTitleString: CValuesRef&lt;*&gt;?, hkBckupKey: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RegRestoreAllW"><code>fun RegRestoreAllW(hWnd: CPointer&lt;*&gt;?, pszTitleString: CPointer&lt;*&gt;?, hkBckupKey: CPointer&lt;*&gt;?): Int<br>fun RegRestoreAllW(hWnd: CValuesRef&lt;*&gt;?, pszTitleString: CValuesRef&lt;*&gt;?, hkBckupKey: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="FileSaveRestoreW"><code>fun FileSaveRestoreW(hDlg: CPointer&lt;*&gt;?, lpFileList: CPointer&lt;*&gt;?, lpDir: CPointer&lt;*&gt;?, lpBaseName: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun FileSaveRestoreW(hDlg: CValuesRef&lt;*&gt;?, lpFileList: CValuesRef&lt;*&gt;?, lpDir: CValuesRef&lt;*&gt;?, lpBaseName: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="FileSaveRestoreOnINFA"><code>fun FileSaveRestoreOnINFA(hWnd: CPointer&lt;*&gt;?, pszTitle: CPointer&lt;*&gt;?, pszINF: CPointer&lt;*&gt;?, pszSection: CPointer&lt;*&gt;?, pszBackupDir: CPointer&lt;*&gt;?, pszBaseBackupFile: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun FileSaveRestoreOnINFA(hWnd: CValuesRef&lt;*&gt;?, pszTitle: CValuesRef&lt;*&gt;?, pszINF: CValuesRef&lt;*&gt;?, pszSection: CValuesRef&lt;*&gt;?, pszBackupDir: CValuesRef&lt;*&gt;?, pszBaseBackupFile: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="FileSaveRestoreOnINFW"><code>fun FileSaveRestoreOnINFW(hWnd: CPointer&lt;*&gt;?, pszTitle: CPointer&lt;*&gt;?, pszINF: CPointer&lt;*&gt;?, pszSection: CPointer&lt;*&gt;?, pszBackupDir: CPointer&lt;*&gt;?, pszBaseBackupFile: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun FileSaveRestoreOnINFW(hWnd: CValuesRef&lt;*&gt;?, pszTitle: CValuesRef&lt;*&gt;?, pszINF: CValuesRef&lt;*&gt;?, pszSection: CValuesRef&lt;*&gt;?, pszBackupDir: CValuesRef&lt;*&gt;?, pszBaseBackupFile: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="AddDelBackupEntryA"><code>fun AddDelBackupEntryA(lpcszFileList: CPointer&lt;*&gt;?, lpcszBackupDir: CPointer&lt;*&gt;?, lpcszBaseName: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun AddDelBackupEntryA(lpcszFileList: CValuesRef&lt;*&gt;?, lpcszBackupDir: CValuesRef&lt;*&gt;?, lpcszBaseName: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="AddDelBackupEntryW"><code>fun AddDelBackupEntryW(lpcszFileList: CPointer&lt;*&gt;?, lpcszBackupDir: CPointer&lt;*&gt;?, lpcszBaseName: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun AddDelBackupEntryW(lpcszFileList: CValuesRef&lt;*&gt;?, lpcszBackupDir: CValuesRef&lt;*&gt;?, lpcszBaseName: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="FileSaveMarkNotExistA"><code>fun FileSaveMarkNotExistA(lpFileList: CPointer&lt;*&gt;?, lpDir: CPointer&lt;*&gt;?, lpBaseName: CPointer&lt;*&gt;?): Int<br>fun FileSaveMarkNotExistA(lpFileList: CValuesRef&lt;*&gt;?, lpDir: CValuesRef&lt;*&gt;?, lpBaseName: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="FileSaveMarkNotExistW"><code>fun FileSaveMarkNotExistW(lpFileList: CPointer&lt;*&gt;?, lpDir: CPointer&lt;*&gt;?, lpBaseName: CPointer&lt;*&gt;?): Int<br>fun FileSaveMarkNotExistW(lpFileList: CValuesRef&lt;*&gt;?, lpDir: CValuesRef&lt;*&gt;?, lpBaseName: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetVersionFromFileA"><code>fun GetVersionFromFileA(lpszFilename: CPointer&lt;*&gt;?, pdwMSVer: CPointer&lt;*&gt;?, pdwLSVer: CPointer&lt;*&gt;?, bVersion: Int): Int<br>fun GetVersionFromFileA(lpszFilename: CValuesRef&lt;*&gt;?, pdwMSVer: CValuesRef&lt;*&gt;?, pdwLSVer: CValuesRef&lt;*&gt;?, bVersion: Int): Int</code></div>
+<div class="d" id="GetVersionFromFileW"><code>fun GetVersionFromFileW(lpszFilename: CPointer&lt;*&gt;?, pdwMSVer: CPointer&lt;*&gt;?, pdwLSVer: CPointer&lt;*&gt;?, bVersion: Int): Int<br>fun GetVersionFromFileW(lpszFilename: CValuesRef&lt;*&gt;?, pdwMSVer: CValuesRef&lt;*&gt;?, pdwLSVer: CValuesRef&lt;*&gt;?, bVersion: Int): Int</code></div>
+<div class="d" id="GetVersionFromFileExA"><code>fun GetVersionFromFileExA(lpszFilename: CPointer&lt;*&gt;?, pdwMSVer: CPointer&lt;*&gt;?, pdwLSVer: CPointer&lt;*&gt;?, bVersion: Int): Int<br>fun GetVersionFromFileExA(lpszFilename: CValuesRef&lt;*&gt;?, pdwMSVer: CValuesRef&lt;*&gt;?, pdwLSVer: CValuesRef&lt;*&gt;?, bVersion: Int): Int</code></div>
+<div class="d" id="GetVersionFromFileExW"><code>fun GetVersionFromFileExW(lpszFilename: CPointer&lt;*&gt;?, pdwMSVer: CPointer&lt;*&gt;?, pdwLSVer: CPointer&lt;*&gt;?, bVersion: Int): Int<br>fun GetVersionFromFileExW(lpszFilename: CValuesRef&lt;*&gt;?, pdwMSVer: CValuesRef&lt;*&gt;?, pdwLSVer: CValuesRef&lt;*&gt;?, bVersion: Int): Int</code></div>
+<div class="d" id="IsNTAdmin"><code>fun IsNTAdmin(dwReserved: UInt, lpdwReserved: CPointer&lt;*&gt;?): Int<br>fun IsNTAdmin(dwReserved: UInt, lpdwReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DelNodeA"><code>fun DelNodeA(pszFileOrDirName: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun DelNodeA(pszFileOrDirName: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="DelNodeW"><code>fun DelNodeW(pszFileOrDirName: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun DelNodeW(pszFileOrDirName: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="DelNodeRunDLL32W"><code>fun DelNodeRunDLL32W(hwnd: CPointer&lt;*&gt;?, hInstance: CPointer&lt;*&gt;?, pszParms: CPointer&lt;*&gt;?, nShow: Int): Int<br>fun DelNodeRunDLL32W(hwnd: CValuesRef&lt;*&gt;?, hInstance: CValuesRef&lt;*&gt;?, pszParms: CValuesRef&lt;*&gt;?, nShow: Int): Int</code></div>
+<div class="d" id="OpenINFEngineA"><code>fun OpenINFEngineA(pszInfFilename: CPointer&lt;*&gt;?, pszInstallSection: CPointer&lt;*&gt;?, dwFlags: UInt, phInf: CPointer&lt;*&gt;?, pvReserved: CPointer&lt;*&gt;?): Int<br>fun OpenINFEngineA(pszInfFilename: CValuesRef&lt;*&gt;?, pszInstallSection: CValuesRef&lt;*&gt;?, dwFlags: UInt, phInf: CValuesRef&lt;*&gt;?, pvReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="OpenINFEngineW"><code>fun OpenINFEngineW(pszInfFilename: CPointer&lt;*&gt;?, pszInstallSection: CPointer&lt;*&gt;?, dwFlags: UInt, phInf: CPointer&lt;*&gt;?, pvReserved: CPointer&lt;*&gt;?): Int<br>fun OpenINFEngineW(pszInfFilename: CValuesRef&lt;*&gt;?, pszInstallSection: CValuesRef&lt;*&gt;?, dwFlags: UInt, phInf: CValuesRef&lt;*&gt;?, pvReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="TranslateInfStringExA"><code>fun TranslateInfStringExA(hInf: CPointer&lt;*&gt;?, pszInfFilename: CPointer&lt;*&gt;?, pszTranslateSection: CPointer&lt;*&gt;?, pszTranslateKey: CPointer&lt;*&gt;?, pszBuffer: CPointer&lt;*&gt;?, dwBufferSize: UInt, pdwRequiredSize: CPointer&lt;*&gt;?, pvReserved: CPointer&lt;*&gt;?): Int<br>fun TranslateInfStringExA(hInf: CValuesRef&lt;*&gt;?, pszInfFilename: CValuesRef&lt;*&gt;?, pszTranslateSection: CValuesRef&lt;*&gt;?, pszTranslateKey: CValuesRef&lt;*&gt;?, pszBuffer: CValuesRef&lt;*&gt;?, dwBufferSize: UInt, pdwRequiredSize: CValuesRef&lt;*&gt;?, pvReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="TranslateInfStringExW"><code>fun TranslateInfStringExW(hInf: CPointer&lt;*&gt;?, pszInfFilename: CPointer&lt;*&gt;?, pszTranslateSection: CPointer&lt;*&gt;?, pszTranslateKey: CPointer&lt;*&gt;?, pszBuffer: CPointer&lt;*&gt;?, dwBufferSize: UInt, pdwRequiredSize: CPointer&lt;*&gt;?, pvReserved: CPointer&lt;*&gt;?): Int<br>fun TranslateInfStringExW(hInf: CValuesRef&lt;*&gt;?, pszInfFilename: CValuesRef&lt;*&gt;?, pszTranslateSection: CValuesRef&lt;*&gt;?, pszTranslateKey: CValuesRef&lt;*&gt;?, pszBuffer: CValuesRef&lt;*&gt;?, dwBufferSize: UInt, pdwRequiredSize: CValuesRef&lt;*&gt;?, pvReserved: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CloseINFEngine"><code>fun CloseINFEngine(hInf: CPointer&lt;*&gt;?): Int<br>fun CloseINFEngine(hInf: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ExtractFilesA"><code>fun ExtractFilesA(pszCabName: CPointer&lt;*&gt;?, pszExpandDir: CPointer&lt;*&gt;?, dwFlags: UInt, pszFileList: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun ExtractFilesA(pszCabName: CValuesRef&lt;*&gt;?, pszExpandDir: CValuesRef&lt;*&gt;?, dwFlags: UInt, pszFileList: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="ExtractFilesW"><code>fun ExtractFilesW(pszCabName: CPointer&lt;*&gt;?, pszExpandDir: CPointer&lt;*&gt;?, dwFlags: UInt, pszFileList: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun ExtractFilesW(pszCabName: CValuesRef&lt;*&gt;?, pszExpandDir: CValuesRef&lt;*&gt;?, dwFlags: UInt, pszFileList: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="LaunchINFSectionW"><code>fun LaunchINFSectionW(hwndOwner: CPointer&lt;*&gt;?, hInstance: CPointer&lt;*&gt;?, pszParams: CPointer&lt;*&gt;?, nShow: Int): Int<br>fun LaunchINFSectionW(hwndOwner: CValuesRef&lt;*&gt;?, hInstance: CValuesRef&lt;*&gt;?, pszParams: CValuesRef&lt;*&gt;?, nShow: Int): Int</code></div>
+<div class="d" id="UserInstStubWrapperA"><code>fun UserInstStubWrapperA(hwnd: CPointer&lt;*&gt;?, hInstance: CPointer&lt;*&gt;?, pszParms: CPointer&lt;*&gt;?, nShow: Int): Int<br>fun UserInstStubWrapperA(hwnd: CValuesRef&lt;*&gt;?, hInstance: CValuesRef&lt;*&gt;?, pszParms: CValuesRef&lt;*&gt;?, nShow: Int): Int</code></div>
+<div class="d" id="UserInstStubWrapperW"><code>fun UserInstStubWrapperW(hwnd: CPointer&lt;*&gt;?, hInstance: CPointer&lt;*&gt;?, pszParms: CPointer&lt;*&gt;?, nShow: Int): Int<br>fun UserInstStubWrapperW(hwnd: CValuesRef&lt;*&gt;?, hInstance: CValuesRef&lt;*&gt;?, pszParms: CValuesRef&lt;*&gt;?, nShow: Int): Int</code></div>
+<div class="d" id="UserUnInstStubWrapperA"><code>fun UserUnInstStubWrapperA(hwnd: CPointer&lt;*&gt;?, hInstance: CPointer&lt;*&gt;?, pszParms: CPointer&lt;*&gt;?, nShow: Int): Int<br>fun UserUnInstStubWrapperA(hwnd: CValuesRef&lt;*&gt;?, hInstance: CValuesRef&lt;*&gt;?, pszParms: CValuesRef&lt;*&gt;?, nShow: Int): Int</code></div>
+<div class="d" id="UserUnInstStubWrapperW"><code>fun UserUnInstStubWrapperW(hwnd: CPointer&lt;*&gt;?, hInstance: CPointer&lt;*&gt;?, pszParms: CPointer&lt;*&gt;?, nShow: Int): Int<br>fun UserUnInstStubWrapperW(hwnd: CValuesRef&lt;*&gt;?, hInstance: CValuesRef&lt;*&gt;?, pszParms: CValuesRef&lt;*&gt;?, nShow: Int): Int</code></div>
+<div class="d" id="SetPerUserSecValuesA"><code>fun SetPerUserSecValuesA(pPerUser: CPointer&lt;*&gt;?): Int<br>fun SetPerUserSecValuesA(pPerUser: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetPerUserSecValuesW"><code>fun SetPerUserSecValuesW(pPerUser: CPointer&lt;*&gt;?): Int<br>fun SetPerUserSecValuesW(pPerUser: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SendIMEMessageExA"><code>fun SendIMEMessageExA(param0: CPointer&lt;*&gt;?, param1: Long): Long<br>fun SendIMEMessageExA(param0: CValuesRef&lt;*&gt;?, param1: Long): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/ime/nf-ime-sendimemessageexa">Microsoft</a></div>
+<div class="d" id="SendIMEMessageExW"><code>fun SendIMEMessageExW(param0: CPointer&lt;*&gt;?, param1: Long): Long<br>fun SendIMEMessageExW(param0: CValuesRef&lt;*&gt;?, param1: Long): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/ime/nf-ime-sendimemessageexw">Microsoft</a></div>
+<div class="d" id="IMPGetIMEA"><code>fun IMPGetIMEA(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?): Int<br>fun IMPGetIMEA(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IMPGetIMEW"><code>fun IMPGetIMEW(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?): Int<br>fun IMPGetIMEW(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IMPQueryIMEA"><code>fun IMPQueryIMEA(param0: CPointer&lt;*&gt;?): Int<br>fun IMPQueryIMEA(param0: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IMPQueryIMEW"><code>fun IMPQueryIMEW(param0: CPointer&lt;*&gt;?): Int<br>fun IMPQueryIMEW(param0: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IMPSetIMEA"><code>fun IMPSetIMEA(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?): Int<br>fun IMPSetIMEA(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IMPSetIMEW"><code>fun IMPSetIMEW(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?): Int<br>fun IMPSetIMEW(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WINNLSGetIMEHotkey"><code>fun WINNLSGetIMEHotkey(param0: CPointer&lt;*&gt;?): UInt<br>fun WINNLSGetIMEHotkey(param0: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="WINNLSEnableIME"><code>fun WINNLSEnableIME(param0: CPointer&lt;*&gt;?, param1: Int): Int<br>fun WINNLSEnableIME(param0: CValuesRef&lt;*&gt;?, param1: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnls32/nf-winnls32-winnlsenableime">Microsoft</a></div>
+<div class="d" id="WINNLSGetEnableStatus"><code>fun WINNLSGetEnableStatus(param0: CPointer&lt;*&gt;?): Int<br>fun WINNLSGetEnableStatus(param0: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ApphelpCheckShellObject"><code>fun ApphelpCheckShellObject(ObjectCLSID: CPointer&lt;*&gt;?, bShimIfNecessary: Int, pullFlags: CPointer&lt;*&gt;?): Int<br>fun ApphelpCheckShellObject(ObjectCLSID: CValuesRef&lt;*&gt;?, bShimIfNecessary: Int, pullFlags: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/appcompatapi/nf-appcompatapi-apphelpcheckshellobject">Microsoft</a></div>
+<div class="d" id="WldpGetLockdownPolicy"><code>fun WldpGetLockdownPolicy(hostInformation: CPointer&lt;*&gt;?, lockdownState: CPointer&lt;*&gt;?, lockdownFlags: UInt): Int<br>fun WldpGetLockdownPolicy(hostInformation: CValuesRef&lt;*&gt;?, lockdownState: CValuesRef&lt;*&gt;?, lockdownFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/nf-wldp-wldpgetlockdownpolicy">Microsoft</a></div>
+<div class="d" id="WldpIsClassInApprovedList"><code>fun WldpIsClassInApprovedList(classID: CPointer&lt;*&gt;?, hostInformation: CPointer&lt;*&gt;?, isApproved: CPointer&lt;*&gt;?, optionalFlags: UInt): Int<br>fun WldpIsClassInApprovedList(classID: CValuesRef&lt;*&gt;?, hostInformation: CValuesRef&lt;*&gt;?, isApproved: CValuesRef&lt;*&gt;?, optionalFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/nf-wldp-wldpisclassinapprovedlist">Microsoft</a></div>
+<div class="d" id="WldpQuerySecurityPolicy"><code>fun WldpQuerySecurityPolicy(providerName: CPointer&lt;*&gt;?, keyName: CPointer&lt;*&gt;?, valueName: CPointer&lt;*&gt;?, valueType: CPointer&lt;*&gt;?, valueAddress: CPointer&lt;*&gt;?, valueSize: CPointer&lt;*&gt;?): Int<br>fun WldpQuerySecurityPolicy(providerName: CValuesRef&lt;*&gt;?, keyName: CValuesRef&lt;*&gt;?, valueName: CValuesRef&lt;*&gt;?, valueType: CValuesRef&lt;*&gt;?, valueAddress: CValuesRef&lt;*&gt;?, valueSize: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WldpSetDynamicCodeTrust"><code>fun WldpSetDynamicCodeTrust(fileHandle: CPointer&lt;*&gt;?): Int<br>fun WldpSetDynamicCodeTrust(fileHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/nf-wldp-wldpsetdynamiccodetrust">Microsoft</a></div>
+<div class="d" id="WldpIsDynamicCodePolicyEnabled"><code>fun WldpIsDynamicCodePolicyEnabled(isEnabled: CPointer&lt;*&gt;?): Int<br>fun WldpIsDynamicCodePolicyEnabled(isEnabled: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/nf-wldp-wldpisdynamiccodepolicyenabled">Microsoft</a></div>
+<div class="d" id="WldpQueryDynamicCodeTrust"><code>fun WldpQueryDynamicCodeTrust(fileHandle: CPointer&lt;*&gt;?, baseImage: CPointer&lt;*&gt;?, imageSize: UInt): Int<br>fun WldpQueryDynamicCodeTrust(fileHandle: CValuesRef&lt;*&gt;?, baseImage: CValuesRef&lt;*&gt;?, imageSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/nf-wldp-wldpquerydynamiccodetrust">Microsoft</a></div>
+<div class="d" id="WldpQueryWindowsLockdownMode"><code>fun WldpQueryWindowsLockdownMode(lockdownMode: CPointer&lt;*&gt;?): Int<br>fun WldpQueryWindowsLockdownMode(lockdownMode: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/nf-wldp-wldpquerywindowslockdownmode">Microsoft</a></div>
+<div class="d" id="WldpQueryDeviceSecurityInformation"><code>fun WldpQueryDeviceSecurityInformation(information: CPointer&lt;*&gt;?, informationLength: UInt, returnLength: CPointer&lt;*&gt;?): Int<br>fun WldpQueryDeviceSecurityInformation(information: CValuesRef&lt;*&gt;?, informationLength: UInt, returnLength: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WldpQueryWindowsLockdownRestriction"><code>fun WldpQueryWindowsLockdownRestriction(LockdownRestriction: CPointer&lt;*&gt;?): Int<br>fun WldpQueryWindowsLockdownRestriction(LockdownRestriction: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WldpSetWindowsLockdownRestriction"><code>fun WldpSetWindowsLockdownRestriction(LockdownRestriction: Int): Int</code></div>
+<div class="d" id="WldpIsAppApprovedByPolicy"><code>fun WldpIsAppApprovedByPolicy(PackageFamilyName: CPointer&lt;*&gt;?, PackageVersion: ULong): Int<br>fun WldpIsAppApprovedByPolicy(PackageFamilyName: CValuesRef&lt;*&gt;?, PackageVersion: ULong): Int</code></div>
+<div class="d" id="WldpQueryPolicySettingEnabled"><code>fun WldpQueryPolicySettingEnabled(Setting: Int, Enabled: CPointer&lt;*&gt;?): Int<br>fun WldpQueryPolicySettingEnabled(Setting: Int, Enabled: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WldpQueryPolicySettingEnabled2"><code>fun WldpQueryPolicySettingEnabled2(SettingString: CPointer&lt;*&gt;?, Enabled: CPointer&lt;*&gt;?): Int<br>fun WldpQueryPolicySettingEnabled2(SettingString: CValuesRef&lt;*&gt;?, Enabled: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WldpIsWcosProductionConfiguration"><code>fun WldpIsWcosProductionConfiguration(IsProductionConfiguration: CPointer&lt;*&gt;?): Int<br>fun WldpIsWcosProductionConfiguration(IsProductionConfiguration: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WldpResetWcosProductionConfiguration"><code>fun WldpResetWcosProductionConfiguration(): Int</code></div>
+<div class="d" id="WldpIsProductionConfiguration"><code>fun WldpIsProductionConfiguration(IsProductionConfiguration: CPointer&lt;*&gt;?): Int<br>fun WldpIsProductionConfiguration(IsProductionConfiguration: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WldpResetProductionConfiguration"><code>fun WldpResetProductionConfiguration(): Int</code></div>
+<div class="d" id="WldpCanExecuteFile"><code>fun WldpCanExecuteFile(host: CPointer&lt;*&gt;?, options: Int, fileHandle: CPointer&lt;*&gt;?, auditInfo: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int<br>fun WldpCanExecuteFile(host: CValuesRef&lt;*&gt;?, options: Int, fileHandle: CValuesRef&lt;*&gt;?, auditInfo: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/nf-wldp-wldpcanexecutefile">Microsoft</a></div>
+<div class="d" id="WldpCanExecuteBuffer"><code>fun WldpCanExecuteBuffer(host: CPointer&lt;*&gt;?, options: Int, buffer: CPointer&lt;*&gt;?, bufferSize: UInt, auditInfo: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int<br>fun WldpCanExecuteBuffer(host: CValuesRef&lt;*&gt;?, options: Int, buffer: CValuesRef&lt;*&gt;?, bufferSize: UInt, auditInfo: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/nf-wldp-wldpcanexecutebuffer">Microsoft</a></div>
+<div class="d" id="WldpCanExecuteStream"><code>fun WldpCanExecuteStream(host: CPointer&lt;*&gt;?, options: Int, stream: CPointer&lt;*&gt;?, auditInfo: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int<br>fun WldpCanExecuteStream(host: CValuesRef&lt;*&gt;?, options: Int, stream: CValuesRef&lt;*&gt;?, auditInfo: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wldp/nf-wldp-wldpcanexecutestream">Microsoft</a></div>
+<div class="d" id="WldpCanExecuteFileFromDetachedSignature"><code>fun WldpCanExecuteFileFromDetachedSignature(host: CPointer&lt;*&gt;?, options: Int, contentFileHandle: CPointer&lt;*&gt;?, signatureFileHandle: CPointer&lt;*&gt;?, auditInfo: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int<br>fun WldpCanExecuteFileFromDetachedSignature(host: CValuesRef&lt;*&gt;?, options: Int, contentFileHandle: CValuesRef&lt;*&gt;?, signatureFileHandle: CValuesRef&lt;*&gt;?, auditInfo: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WldpGetApplicationSettingBoolean"><code>fun WldpGetApplicationSettingBoolean(id: CPointer&lt;*&gt;?, setting: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int<br>fun WldpGetApplicationSettingBoolean(id: CValuesRef&lt;*&gt;?, setting: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WldpGetApplicationSettingStringList"><code>fun WldpGetApplicationSettingStringList(id: CPointer&lt;*&gt;?, setting: CPointer&lt;*&gt;?, dataCount: ULong, requiredCount: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int<br>fun WldpGetApplicationSettingStringList(id: CValuesRef&lt;*&gt;?, setting: CValuesRef&lt;*&gt;?, dataCount: ULong, requiredCount: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WldpGetApplicationSettingStringSet"><code>fun WldpGetApplicationSettingStringSet(id: CPointer&lt;*&gt;?, setting: CPointer&lt;*&gt;?, dataCount: ULong, requiredCount: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int<br>fun WldpGetApplicationSettingStringSet(id: CValuesRef&lt;*&gt;?, setting: CValuesRef&lt;*&gt;?, dataCount: ULong, requiredCount: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="WLDP_DLL"><code>const val WLDP_DLL: String = &quot;WLDP.DLL&quot;</code></div>
+<div class="d" id="WLDP_GETLOCKDOWNPOLICY_FN"><code>const val WLDP_GETLOCKDOWNPOLICY_FN: String = &quot;WldpGetLockdownPolicy&quot;</code></div>
+<div class="d" id="WLDP_ISCLASSINAPPROVEDLIST_FN"><code>const val WLDP_ISCLASSINAPPROVEDLIST_FN: String = &quot;WldpIsClassInApprovedList&quot;</code></div>
+<div class="d" id="WLDP_SETDYNAMICCODETRUST_FN"><code>const val WLDP_SETDYNAMICCODETRUST_FN: String = &quot;WldpSetDynamicCodeTrust&quot;</code></div>
+<div class="d" id="WLDP_ISDYNAMICCODEPOLICYENABLED_FN"><code>const val WLDP_ISDYNAMICCODEPOLICYENABLED_FN: String = &quot;WldpIsDynamicCodePolicyEnabled&quot;</code></div>
+<div class="d" id="WLDP_QUERYDANAMICCODETRUST_FN"><code>const val WLDP_QUERYDANAMICCODETRUST_FN: String = &quot;WldpQueryDynamicCodeTrust&quot;</code></div>
+<div class="d" id="WLDP_QUERYDYNAMICCODETRUST_FN"><code>const val WLDP_QUERYDYNAMICCODETRUST_FN: String = &quot;WldpQueryDynamicCodeTrust&quot;</code></div>
+<div class="d" id="WLDP_QUERYWINDOWSLOCKDOWNMODE_FN"><code>const val WLDP_QUERYWINDOWSLOCKDOWNMODE_FN: String = &quot;WldpQueryWindowsLockdownMode&quot;</code></div>
+<div class="d" id="WLDP_SETWINDOWSLOCKDOWNRESTRICTION_FN"><code>const val WLDP_SETWINDOWSLOCKDOWNRESTRICTION_FN: String = &quot;WldpSetWindowsLockdownRestriction&quot;</code></div>
+<div class="d" id="WLDP_QUERYDEVICESECURITYINFORMATION_FN"><code>const val WLDP_QUERYDEVICESECURITYINFORMATION_FN: String = &quot;WldpQueryDeviceSecurityInformation&quot;</code></div>
+<div class="d" id="WLDP_QUERYWINDOWSLOCKDOWNRESTRICTION_FN"><code>const val WLDP_QUERYWINDOWSLOCKDOWNRESTRICTION_FN: String = &quot;WldpQueryWindowsLockdownRestriction&quot;</code></div>
+<div class="d" id="WLDP_ISAPPAPPROVEDBYPOLICY_FN"><code>const val WLDP_ISAPPAPPROVEDBYPOLICY_FN: String = &quot;WldpIsAppApprovedByPolicy&quot;</code></div>
+<div class="d" id="WLDP_QUERYPOLICYSETTINGENABLED_FN"><code>const val WLDP_QUERYPOLICYSETTINGENABLED_FN: String = &quot;WldpQueryPolicySettingEnabled&quot;</code></div>
+<div class="d" id="WLDP_QUERYPOLICYSETTINGENABLED2_FN"><code>const val WLDP_QUERYPOLICYSETTINGENABLED2_FN: String = &quot;WldpQueryPolicySettingEnabled2&quot;</code></div>
+<div class="d" id="WLDP_ISWCOSPRODUCTIONCONFIGURATION_FN"><code>const val WLDP_ISWCOSPRODUCTIONCONFIGURATION_FN: String = &quot;WldpIsWcosProductionConfiguration&quot;</code></div>
+<div class="d" id="WLDP_RESETWCOSPRODUCTIONCONFIGURATION_FN"><code>const val WLDP_RESETWCOSPRODUCTIONCONFIGURATION_FN: String = &quot;WldpResetWcosProductionConfiguration&quot;</code></div>
+<div class="d" id="WLDP_ISPRODUCTIONCONFIGURATION_FN"><code>const val WLDP_ISPRODUCTIONCONFIGURATION_FN: String = &quot;WldpIsProductionConfiguration&quot;</code></div>
+<div class="d" id="WLDP_RESETPRODUCTIONCONFIGURATION_FN"><code>const val WLDP_RESETPRODUCTIONCONFIGURATION_FN: String = &quot;WldpResetProductionConfiguration&quot;</code></div>
+<div class="d" id="WLDP_CANEXECUTEBUFFER_FN"><code>const val WLDP_CANEXECUTEBUFFER_FN: String = &quot;WldpCanExecuteBuffer&quot;</code></div>
+<div class="d" id="WLDP_CANEXECUTEFILE_FN"><code>const val WLDP_CANEXECUTEFILE_FN: String = &quot;WldpCanExecuteFile&quot;</code></div>
+<div class="d" id="WLDP_CANEXECUTEFILEFROMDETACHEDSIGNATURE_FN"><code>const val WLDP_CANEXECUTEFILEFROMDETACHEDSIGNATURE_FN: String = &quot;WldpCanExecuteFileFromDetachedSignature&quot;</code></div>
+<div class="d" id="WLDP_QUERYSECURITYPOLICY_FN"><code>const val WLDP_QUERYSECURITYPOLICY_FN: String = &quot;WldpQuerySecurityPolicy&quot;</code></div>
+<div class="d" id="WLDP_LOCKDOWN_UNDEFINED"><code>const val WLDP_LOCKDOWN_UNDEFINED: UInt = 0x0u</code></div>
+<div class="d" id="WLDP_LOCKDOWN_DEFINED_FLAG"><code>const val WLDP_LOCKDOWN_DEFINED_FLAG: UInt = 0x80000000u</code></div>
+<div class="d" id="WLDP_LOCKDOWN_CONFIG_CI_FLAG"><code>const val WLDP_LOCKDOWN_CONFIG_CI_FLAG: UInt = 0x1u</code></div>
+<div class="d" id="WLDP_LOCKDOWN_CONFIG_CI_AUDIT_FLAG"><code>const val WLDP_LOCKDOWN_CONFIG_CI_AUDIT_FLAG: UInt = 0x2u</code></div>
+<div class="d" id="WLDP_LOCKDOWN_UMCIENFORCE_FLAG"><code>const val WLDP_LOCKDOWN_UMCIENFORCE_FLAG: UInt = 0x4u</code></div>
+<div class="d" id="WLDP_LOCKDOWN_AUDIT_FLAG"><code>const val WLDP_LOCKDOWN_AUDIT_FLAG: UInt = 0x8u</code></div>
+<div class="d" id="WLDP_LOCKDOWN_EXCLUSION_FLAG"><code>const val WLDP_LOCKDOWN_EXCLUSION_FLAG: UInt = 0x10u</code></div>
+<div class="d" id="WLDP_LOCKDOWN_OFF"><code>const val WLDP_LOCKDOWN_OFF: UInt = 0x80000000u</code></div>
+<div class="d" id="WLDP_HOST_INFORMATION_REVISION"><code>const val WLDP_HOST_INFORMATION_REVISION: UInt = 0x1u</code></div>
+<div class="d" id="WLDP_FLAGS_SKIPSIGNATUREVALIDATION"><code>const val WLDP_FLAGS_SKIPSIGNATUREVALIDATION: UInt = 0x100u</code></div>
+<div class="d" id="MAX_TDI_ENTITIES"><code>const val MAX_TDI_ENTITIES: UInt = 0x1000u</code></div>
+<div class="d" id="INFO_CLASS_GENERIC"><code>const val INFO_CLASS_GENERIC: UInt = 0x100u</code></div>
+<div class="d" id="INFO_CLASS_PROTOCOL"><code>const val INFO_CLASS_PROTOCOL: UInt = 0x200u</code></div>
+<div class="d" id="INFO_CLASS_IMPLEMENTATION"><code>const val INFO_CLASS_IMPLEMENTATION: UInt = 0x300u</code></div>
+<div class="d" id="INFO_TYPE_PROVIDER"><code>const val INFO_TYPE_PROVIDER: UInt = 0x100u</code></div>
+<div class="d" id="INFO_TYPE_ADDRESS_OBJECT"><code>const val INFO_TYPE_ADDRESS_OBJECT: UInt = 0x200u</code></div>
+<div class="d" id="INFO_TYPE_CONNECTION"><code>const val INFO_TYPE_CONNECTION: UInt = 0x300u</code></div>
+<div class="d" id="ENTITY_LIST_ID"><code>const val ENTITY_LIST_ID: UInt = 0x0u</code></div>
+<div class="d" id="INVALID_ENTITY_INSTANCE"><code>const val INVALID_ENTITY_INSTANCE: Int = -1</code></div>
+<div class="d" id="CONTEXT_SIZE"><code>const val CONTEXT_SIZE: UInt = 0x10u</code></div>
+<div class="d" id="ENTITY_TYPE_ID"><code>const val ENTITY_TYPE_ID: UInt = 0x1u</code></div>
+<div class="d" id="CO_TL_NBF"><code>const val CO_TL_NBF: UInt = 0x400u</code></div>
+<div class="d" id="CO_TL_SPX"><code>const val CO_TL_SPX: UInt = 0x402u</code></div>
+<div class="d" id="CO_TL_TCP"><code>const val CO_TL_TCP: UInt = 0x404u</code></div>
+<div class="d" id="CO_TL_SPP"><code>const val CO_TL_SPP: UInt = 0x406u</code></div>
+<div class="d" id="CL_TL_NBF"><code>const val CL_TL_NBF: UInt = 0x401u</code></div>
+<div class="d" id="CL_TL_UDP"><code>const val CL_TL_UDP: UInt = 0x403u</code></div>
+<div class="d" id="ER_ICMP"><code>const val ER_ICMP: UInt = 0x380u</code></div>
+<div class="d" id="CL_NL_IPX"><code>const val CL_NL_IPX: UInt = 0x301u</code></div>
+<div class="d" id="CL_NL_IP"><code>const val CL_NL_IP: UInt = 0x303u</code></div>
+<div class="d" id="AT_ARP"><code>const val AT_ARP: UInt = 0x280u</code></div>
+<div class="d" id="AT_NULL"><code>const val AT_NULL: UInt = 0x282u</code></div>
+<div class="d" id="IF_GENERIC"><code>const val IF_GENERIC: UInt = 0x200u</code></div>
+<div class="d" id="IF_MIB"><code>const val IF_MIB: UInt = 0x202u</code></div>
+<div class="d" id="IOCTL_TDI_TL_IO_CONTROL_ENDPOINT"><code>const val IOCTL_TDI_TL_IO_CONTROL_ENDPOINT: UInt = 0x210038u</code></div>
+<div class="d" id="DCI_VERSION"><code>const val DCI_VERSION: UInt = 0x100u</code></div>
+<div class="d" id="DCICREATEPRIMARYSURFACE"><code>const val DCICREATEPRIMARYSURFACE: UInt = 0x1u</code></div>
+<div class="d" id="DCICREATEOFFSCREENSURFACE"><code>const val DCICREATEOFFSCREENSURFACE: UInt = 0x2u</code></div>
+<div class="d" id="DCICREATEOVERLAYSURFACE"><code>const val DCICREATEOVERLAYSURFACE: UInt = 0x3u</code></div>
+<div class="d" id="DCIENUMSURFACE"><code>const val DCIENUMSURFACE: UInt = 0x4u</code></div>
+<div class="d" id="DCIESCAPE"><code>const val DCIESCAPE: UInt = 0x5u</code></div>
+<div class="d" id="DCI_OK"><code>const val DCI_OK: UInt = 0x0u</code></div>
+<div class="d" id="DCI_FAIL_GENERIC"><code>const val DCI_FAIL_GENERIC: Int = -1</code></div>
+<div class="d" id="DCI_FAIL_UNSUPPORTEDVERSION"><code>const val DCI_FAIL_UNSUPPORTEDVERSION: Int = -2</code></div>
+<div class="d" id="DCI_FAIL_INVALIDSURFACE"><code>const val DCI_FAIL_INVALIDSURFACE: Int = -3</code></div>
+<div class="d" id="DCI_FAIL_UNSUPPORTED"><code>const val DCI_FAIL_UNSUPPORTED: Int = -4</code></div>
+<div class="d" id="DCI_ERR_CURRENTLYNOTAVAIL"><code>const val DCI_ERR_CURRENTLYNOTAVAIL: Int = -5</code></div>
+<div class="d" id="DCI_ERR_INVALIDRECT"><code>const val DCI_ERR_INVALIDRECT: Int = -6</code></div>
+<div class="d" id="DCI_ERR_UNSUPPORTEDFORMAT"><code>const val DCI_ERR_UNSUPPORTEDFORMAT: Int = -7</code></div>
+<div class="d" id="DCI_ERR_UNSUPPORTEDMASK"><code>const val DCI_ERR_UNSUPPORTEDMASK: Int = -8</code></div>
+<div class="d" id="DCI_ERR_TOOBIGHEIGHT"><code>const val DCI_ERR_TOOBIGHEIGHT: Int = -9</code></div>
+<div class="d" id="DCI_ERR_TOOBIGWIDTH"><code>const val DCI_ERR_TOOBIGWIDTH: Int = -10</code></div>
+<div class="d" id="DCI_ERR_TOOBIGSIZE"><code>const val DCI_ERR_TOOBIGSIZE: Int = -11</code></div>
+<div class="d" id="DCI_ERR_OUTOFMEMORY"><code>const val DCI_ERR_OUTOFMEMORY: Int = -12</code></div>
+<div class="d" id="DCI_ERR_INVALIDPOSITION"><code>const val DCI_ERR_INVALIDPOSITION: Int = -13</code></div>
+<div class="d" id="DCI_ERR_INVALIDSTRETCH"><code>const val DCI_ERR_INVALIDSTRETCH: Int = -14</code></div>
+<div class="d" id="DCI_ERR_INVALIDCLIPLIST"><code>const val DCI_ERR_INVALIDCLIPLIST: Int = -15</code></div>
+<div class="d" id="DCI_ERR_SURFACEISOBSCURED"><code>const val DCI_ERR_SURFACEISOBSCURED: Int = -16</code></div>
+<div class="d" id="DCI_ERR_XALIGN"><code>const val DCI_ERR_XALIGN: Int = -17</code></div>
+<div class="d" id="DCI_ERR_YALIGN"><code>const val DCI_ERR_YALIGN: Int = -18</code></div>
+<div class="d" id="DCI_ERR_XYALIGN"><code>const val DCI_ERR_XYALIGN: Int = -19</code></div>
+<div class="d" id="DCI_ERR_WIDTHALIGN"><code>const val DCI_ERR_WIDTHALIGN: Int = -20</code></div>
+<div class="d" id="DCI_ERR_HEIGHTALIGN"><code>const val DCI_ERR_HEIGHTALIGN: Int = -21</code></div>
+<div class="d" id="DCI_STATUS_POINTERCHANGED"><code>const val DCI_STATUS_POINTERCHANGED: UInt = 0x1u</code></div>
+<div class="d" id="DCI_STATUS_STRIDECHANGED"><code>const val DCI_STATUS_STRIDECHANGED: UInt = 0x2u</code></div>
+<div class="d" id="DCI_STATUS_FORMATCHANGED"><code>const val DCI_STATUS_FORMATCHANGED: UInt = 0x4u</code></div>
+<div class="d" id="DCI_STATUS_SURFACEINFOCHANGED"><code>const val DCI_STATUS_SURFACEINFOCHANGED: UInt = 0x8u</code></div>
+<div class="d" id="DCI_STATUS_CHROMAKEYCHANGED"><code>const val DCI_STATUS_CHROMAKEYCHANGED: UInt = 0x10u</code></div>
+<div class="d" id="DCI_STATUS_WASSTILLDRAWING"><code>const val DCI_STATUS_WASSTILLDRAWING: UInt = 0x20u</code></div>
+<div class="d" id="DCI_SURFACE_TYPE"><code>const val DCI_SURFACE_TYPE: UInt = 0xfu</code></div>
+<div class="d" id="DCI_PRIMARY"><code>const val DCI_PRIMARY: UInt = 0x0u</code></div>
+<div class="d" id="DCI_OFFSCREEN"><code>const val DCI_OFFSCREEN: UInt = 0x1u</code></div>
+<div class="d" id="DCI_OVERLAY"><code>const val DCI_OVERLAY: UInt = 0x2u</code></div>
+<div class="d" id="DCI_VISIBLE"><code>const val DCI_VISIBLE: UInt = 0x10u</code></div>
+<div class="d" id="DCI_CHROMAKEY"><code>const val DCI_CHROMAKEY: UInt = 0x20u</code></div>
+<div class="d" id="DCI_1632_ACCESS"><code>const val DCI_1632_ACCESS: UInt = 0x40u</code></div>
+<div class="d" id="DCI_DWORDSIZE"><code>const val DCI_DWORDSIZE: UInt = 0x80u</code></div>
+<div class="d" id="DCI_DWORDALIGN"><code>const val DCI_DWORDALIGN: UInt = 0x100u</code></div>
+<div class="d" id="DCI_WRITEONLY"><code>const val DCI_WRITEONLY: UInt = 0x200u</code></div>
+<div class="d" id="DCI_ASYNC"><code>const val DCI_ASYNC: UInt = 0x400u</code></div>
+<div class="d" id="DCI_CAN_STRETCHX"><code>const val DCI_CAN_STRETCHX: UInt = 0x1000u</code></div>
+<div class="d" id="DCI_CAN_STRETCHY"><code>const val DCI_CAN_STRETCHY: UInt = 0x2000u</code></div>
+<div class="d" id="DCI_CAN_STRETCHXN"><code>const val DCI_CAN_STRETCHXN: UInt = 0x4000u</code></div>
+<div class="d" id="DCI_CAN_STRETCHYN"><code>const val DCI_CAN_STRETCHYN: UInt = 0x8000u</code></div>
+<div class="d" id="DCI_CANOVERLAY"><code>const val DCI_CANOVERLAY: UInt = 0x10000u</code></div>
+<div class="d" id="FILE_FLAG_OPEN_REQUIRING_OPLOCK"><code>const val FILE_FLAG_OPEN_REQUIRING_OPLOCK: UInt = 0x40000u</code></div>
+<div class="d" id="FILE_FLAG_IGNORE_IMPERSONATED_DEVICEMAP"><code>const val FILE_FLAG_IGNORE_IMPERSONATED_DEVICEMAP: UInt = 0x20000u</code></div>
+<div class="d" id="FILE_FLAG_DISALLOW_PATH_REDIRECTS"><code>const val FILE_FLAG_DISALLOW_PATH_REDIRECTS: UInt = 0x10000u</code></div>
+<div class="d" id="FAIL_FAST_GENERATE_EXCEPTION_ADDRESS"><code>const val FAIL_FAST_GENERATE_EXCEPTION_ADDRESS: UInt = 0x1u</code></div>
+<div class="d" id="FAIL_FAST_NO_HARD_ERROR_DLG"><code>const val FAIL_FAST_NO_HARD_ERROR_DLG: UInt = 0x2u</code></div>
+<div class="d" id="SP_SERIALCOMM"><code>const val SP_SERIALCOMM: UInt = 0x1u</code></div>
+<div class="d" id="PST_UNSPECIFIED"><code>const val PST_UNSPECIFIED: UInt = 0x0u</code></div>
+<div class="d" id="PST_RS232"><code>const val PST_RS232: UInt = 0x1u</code></div>
+<div class="d" id="PST_PARALLELPORT"><code>const val PST_PARALLELPORT: UInt = 0x2u</code></div>
+<div class="d" id="PST_RS422"><code>const val PST_RS422: UInt = 0x3u</code></div>
+<div class="d" id="PST_RS423"><code>const val PST_RS423: UInt = 0x4u</code></div>
+<div class="d" id="PST_RS449"><code>const val PST_RS449: UInt = 0x5u</code></div>
+<div class="d" id="PST_MODEM"><code>const val PST_MODEM: UInt = 0x6u</code></div>
+<div class="d" id="PST_FAX"><code>const val PST_FAX: UInt = 0x21u</code></div>
+<div class="d" id="PST_SCANNER"><code>const val PST_SCANNER: UInt = 0x22u</code></div>
+<div class="d" id="PST_NETWORK_BRIDGE"><code>const val PST_NETWORK_BRIDGE: UInt = 0x100u</code></div>
+<div class="d" id="PST_LAT"><code>const val PST_LAT: UInt = 0x101u</code></div>
+<div class="d" id="PST_TCPIP_TELNET"><code>const val PST_TCPIP_TELNET: UInt = 0x102u</code></div>
+<div class="d" id="PST_X25"><code>const val PST_X25: UInt = 0x103u</code></div>
+<div class="d" id="PCF_DTRDSR"><code>const val PCF_DTRDSR: UInt = 0x1u</code></div>
+<div class="d" id="PCF_RTSCTS"><code>const val PCF_RTSCTS: UInt = 0x2u</code></div>
+<div class="d" id="PCF_RLSD"><code>const val PCF_RLSD: UInt = 0x4u</code></div>
+<div class="d" id="PCF_PARITY_CHECK"><code>const val PCF_PARITY_CHECK: UInt = 0x8u</code></div>
+<div class="d" id="PCF_XONXOFF"><code>const val PCF_XONXOFF: UInt = 0x10u</code></div>
+<div class="d" id="PCF_SETXCHAR"><code>const val PCF_SETXCHAR: UInt = 0x20u</code></div>
+<div class="d" id="PCF_TOTALTIMEOUTS"><code>const val PCF_TOTALTIMEOUTS: UInt = 0x40u</code></div>
+<div class="d" id="PCF_INTTIMEOUTS"><code>const val PCF_INTTIMEOUTS: UInt = 0x80u</code></div>
+<div class="d" id="PCF_SPECIALCHARS"><code>const val PCF_SPECIALCHARS: UInt = 0x100u</code></div>
+<div class="d" id="PCF_16BITMODE"><code>const val PCF_16BITMODE: UInt = 0x200u</code></div>
+<div class="d" id="SP_PARITY"><code>const val SP_PARITY: UInt = 0x1u</code></div>
+<div class="d" id="SP_BAUD"><code>const val SP_BAUD: UInt = 0x2u</code></div>
+<div class="d" id="SP_DATABITS"><code>const val SP_DATABITS: UInt = 0x4u</code></div>
+<div class="d" id="SP_STOPBITS"><code>const val SP_STOPBITS: UInt = 0x8u</code></div>
+<div class="d" id="SP_HANDSHAKING"><code>const val SP_HANDSHAKING: UInt = 0x10u</code></div>
+<div class="d" id="SP_PARITY_CHECK"><code>const val SP_PARITY_CHECK: UInt = 0x20u</code></div>
+<div class="d" id="SP_RLSD"><code>const val SP_RLSD: UInt = 0x40u</code></div>
+<div class="d" id="BAUD_075"><code>const val BAUD_075: UInt = 0x1u</code></div>
+<div class="d" id="BAUD_110"><code>const val BAUD_110: UInt = 0x2u</code></div>
+<div class="d" id="BAUD_134_5"><code>const val BAUD_134_5: UInt = 0x4u</code></div>
+<div class="d" id="BAUD_150"><code>const val BAUD_150: UInt = 0x8u</code></div>
+<div class="d" id="BAUD_300"><code>const val BAUD_300: UInt = 0x10u</code></div>
+<div class="d" id="BAUD_600"><code>const val BAUD_600: UInt = 0x20u</code></div>
+<div class="d" id="BAUD_1200"><code>const val BAUD_1200: UInt = 0x40u</code></div>
+<div class="d" id="BAUD_1800"><code>const val BAUD_1800: UInt = 0x80u</code></div>
+<div class="d" id="BAUD_2400"><code>const val BAUD_2400: UInt = 0x100u</code></div>
+<div class="d" id="BAUD_4800"><code>const val BAUD_4800: UInt = 0x200u</code></div>
+<div class="d" id="BAUD_7200"><code>const val BAUD_7200: UInt = 0x400u</code></div>
+<div class="d" id="BAUD_9600"><code>const val BAUD_9600: UInt = 0x800u</code></div>
+<div class="d" id="BAUD_14400"><code>const val BAUD_14400: UInt = 0x1000u</code></div>
+<div class="d" id="BAUD_19200"><code>const val BAUD_19200: UInt = 0x2000u</code></div>
+<div class="d" id="BAUD_38400"><code>const val BAUD_38400: UInt = 0x4000u</code></div>
+<div class="d" id="BAUD_56K"><code>const val BAUD_56K: UInt = 0x8000u</code></div>
+<div class="d" id="BAUD_128K"><code>const val BAUD_128K: UInt = 0x10000u</code></div>
+<div class="d" id="BAUD_115200"><code>const val BAUD_115200: UInt = 0x20000u</code></div>
+<div class="d" id="BAUD_57600"><code>const val BAUD_57600: UInt = 0x40000u</code></div>
+<div class="d" id="BAUD_USER"><code>const val BAUD_USER: UInt = 0x10000000u</code></div>
+<div class="d" id="COMMPROP_INITIALIZED"><code>const val COMMPROP_INITIALIZED: UInt = 0xe73cf52eu</code></div>
+<div class="d" id="DTR_CONTROL_DISABLE"><code>const val DTR_CONTROL_DISABLE: UInt = 0x0u</code></div>
+<div class="d" id="DTR_CONTROL_ENABLE"><code>const val DTR_CONTROL_ENABLE: UInt = 0x1u</code></div>
+<div class="d" id="DTR_CONTROL_HANDSHAKE"><code>const val DTR_CONTROL_HANDSHAKE: UInt = 0x2u</code></div>
+<div class="d" id="RTS_CONTROL_DISABLE"><code>const val RTS_CONTROL_DISABLE: UInt = 0x0u</code></div>
+<div class="d" id="RTS_CONTROL_ENABLE"><code>const val RTS_CONTROL_ENABLE: UInt = 0x1u</code></div>
+<div class="d" id="RTS_CONTROL_HANDSHAKE"><code>const val RTS_CONTROL_HANDSHAKE: UInt = 0x2u</code></div>
+<div class="d" id="RTS_CONTROL_TOGGLE"><code>const val RTS_CONTROL_TOGGLE: UInt = 0x3u</code></div>
+<div class="d" id="GMEM_NOCOMPACT"><code>const val GMEM_NOCOMPACT: UInt = 0x10u</code></div>
+<div class="d" id="GMEM_NODISCARD"><code>const val GMEM_NODISCARD: UInt = 0x20u</code></div>
+<div class="d" id="GMEM_MODIFY"><code>const val GMEM_MODIFY: UInt = 0x80u</code></div>
+<div class="d" id="GMEM_DISCARDABLE"><code>const val GMEM_DISCARDABLE: UInt = 0x100u</code></div>
+<div class="d" id="GMEM_NOT_BANKED"><code>const val GMEM_NOT_BANKED: UInt = 0x1000u</code></div>
+<div class="d" id="GMEM_SHARE"><code>const val GMEM_SHARE: UInt = 0x2000u</code></div>
+<div class="d" id="GMEM_DDESHARE"><code>const val GMEM_DDESHARE: UInt = 0x2000u</code></div>
+<div class="d" id="GMEM_NOTIFY"><code>const val GMEM_NOTIFY: UInt = 0x4000u</code></div>
+<div class="d" id="GMEM_LOWER"><code>const val GMEM_LOWER: UInt = 0x1000u</code></div>
+<div class="d" id="GMEM_VALID_FLAGS"><code>const val GMEM_VALID_FLAGS: UInt = 0x7f72u</code></div>
+<div class="d" id="GMEM_INVALID_HANDLE"><code>const val GMEM_INVALID_HANDLE: UInt = 0x8000u</code></div>
+<div class="d" id="GMEM_DISCARDED"><code>const val GMEM_DISCARDED: UInt = 0x4000u</code></div>
+<div class="d" id="GMEM_LOCKCOUNT"><code>const val GMEM_LOCKCOUNT: UInt = 0xffu</code></div>
+<div class="d" id="THREAD_PRIORITY_ERROR_RETURN"><code>const val THREAD_PRIORITY_ERROR_RETURN: UInt = 0x7fffffffu</code></div>
+<div class="d" id="DRIVE_UNKNOWN"><code>const val DRIVE_UNKNOWN: UInt = 0x0u</code></div>
+<div class="d" id="DRIVE_NO_ROOT_DIR"><code>const val DRIVE_NO_ROOT_DIR: UInt = 0x1u</code></div>
+<div class="d" id="DRIVE_REMOVABLE"><code>const val DRIVE_REMOVABLE: UInt = 0x2u</code></div>
+<div class="d" id="DRIVE_FIXED"><code>const val DRIVE_FIXED: UInt = 0x3u</code></div>
+<div class="d" id="DRIVE_REMOTE"><code>const val DRIVE_REMOTE: UInt = 0x4u</code></div>
+<div class="d" id="DRIVE_CDROM"><code>const val DRIVE_CDROM: UInt = 0x5u</code></div>
+<div class="d" id="DRIVE_RAMDISK"><code>const val DRIVE_RAMDISK: UInt = 0x6u</code></div>
+<div class="d" id="IGNORE"><code>const val IGNORE: UInt = 0x0u</code></div>
+<div class="d" id="CBR_110"><code>const val CBR_110: UInt = 0x6eu</code></div>
+<div class="d" id="CBR_300"><code>const val CBR_300: UInt = 0x12cu</code></div>
+<div class="d" id="CBR_600"><code>const val CBR_600: UInt = 0x258u</code></div>
+<div class="d" id="CBR_1200"><code>const val CBR_1200: UInt = 0x4b0u</code></div>
+<div class="d" id="CBR_2400"><code>const val CBR_2400: UInt = 0x960u</code></div>
+<div class="d" id="CBR_4800"><code>const val CBR_4800: UInt = 0x12c0u</code></div>
+<div class="d" id="CBR_9600"><code>const val CBR_9600: UInt = 0x2580u</code></div>
+<div class="d" id="CBR_14400"><code>const val CBR_14400: UInt = 0x3840u</code></div>
+<div class="d" id="CBR_19200"><code>const val CBR_19200: UInt = 0x4b00u</code></div>
+<div class="d" id="CBR_38400"><code>const val CBR_38400: UInt = 0x9600u</code></div>
+<div class="d" id="CBR_56000"><code>const val CBR_56000: UInt = 0xdac0u</code></div>
+<div class="d" id="CBR_57600"><code>const val CBR_57600: UInt = 0xe100u</code></div>
+<div class="d" id="CBR_115200"><code>const val CBR_115200: UInt = 0x1c200u</code></div>
+<div class="d" id="CBR_128000"><code>const val CBR_128000: UInt = 0x1f400u</code></div>
+<div class="d" id="CBR_256000"><code>const val CBR_256000: UInt = 0x3e800u</code></div>
+<div class="d" id="CE_TXFULL"><code>const val CE_TXFULL: UInt = 0x100u</code></div>
+<div class="d" id="CE_PTO"><code>const val CE_PTO: UInt = 0x200u</code></div>
+<div class="d" id="CE_IOE"><code>const val CE_IOE: UInt = 0x400u</code></div>
+<div class="d" id="CE_DNS"><code>const val CE_DNS: UInt = 0x800u</code></div>
+<div class="d" id="CE_OOP"><code>const val CE_OOP: UInt = 0x1000u</code></div>
+<div class="d" id="CE_MODE"><code>const val CE_MODE: UInt = 0x8000u</code></div>
+<div class="d" id="IE_BADID"><code>const val IE_BADID: Int = -1</code></div>
+<div class="d" id="IE_OPEN"><code>const val IE_OPEN: Int = -2</code></div>
+<div class="d" id="IE_NOPEN"><code>const val IE_NOPEN: Int = -3</code></div>
+<div class="d" id="IE_MEMORY"><code>const val IE_MEMORY: Int = -4</code></div>
+<div class="d" id="IE_DEFAULT"><code>const val IE_DEFAULT: Int = -5</code></div>
+<div class="d" id="IE_HARDWARE"><code>const val IE_HARDWARE: Int = -10</code></div>
+<div class="d" id="IE_BYTESIZE"><code>const val IE_BYTESIZE: Int = -11</code></div>
+<div class="d" id="IE_BAUDRATE"><code>const val IE_BAUDRATE: Int = -12</code></div>
+<div class="d" id="RESETDEV"><code>const val RESETDEV: UInt = 0x7u</code></div>
+<div class="d" id="LPTx"><code>const val LPTx: UInt = 0x80u</code></div>
+<div class="d" id="S_QUEUEEMPTY"><code>const val S_QUEUEEMPTY: UInt = 0x0u</code></div>
+<div class="d" id="S_THRESHOLD"><code>const val S_THRESHOLD: UInt = 0x1u</code></div>
+<div class="d" id="S_ALLTHRESHOLD"><code>const val S_ALLTHRESHOLD: UInt = 0x2u</code></div>
+<div class="d" id="S_NORMAL"><code>const val S_NORMAL: UInt = 0x0u</code></div>
+<div class="d" id="S_LEGATO"><code>const val S_LEGATO: UInt = 0x1u</code></div>
+<div class="d" id="S_STACCATO"><code>const val S_STACCATO: UInt = 0x2u</code></div>
+<div class="d" id="S_PERIOD512"><code>const val S_PERIOD512: UInt = 0x0u</code></div>
+<div class="d" id="S_PERIOD1024"><code>const val S_PERIOD1024: UInt = 0x1u</code></div>
+<div class="d" id="S_PERIOD2048"><code>const val S_PERIOD2048: UInt = 0x2u</code></div>
+<div class="d" id="S_PERIODVOICE"><code>const val S_PERIODVOICE: UInt = 0x3u</code></div>
+<div class="d" id="S_WHITE512"><code>const val S_WHITE512: UInt = 0x4u</code></div>
+<div class="d" id="S_WHITE1024"><code>const val S_WHITE1024: UInt = 0x5u</code></div>
+<div class="d" id="S_WHITE2048"><code>const val S_WHITE2048: UInt = 0x6u</code></div>
+<div class="d" id="S_WHITEVOICE"><code>const val S_WHITEVOICE: UInt = 0x7u</code></div>
+<div class="d" id="S_SERDVNA"><code>const val S_SERDVNA: Int = -1</code></div>
+<div class="d" id="S_SEROFM"><code>const val S_SEROFM: Int = -2</code></div>
+<div class="d" id="S_SERMACT"><code>const val S_SERMACT: Int = -3</code></div>
+<div class="d" id="S_SERQFUL"><code>const val S_SERQFUL: Int = -4</code></div>
+<div class="d" id="S_SERBDNT"><code>const val S_SERBDNT: Int = -5</code></div>
+<div class="d" id="S_SERDLN"><code>const val S_SERDLN: Int = -6</code></div>
+<div class="d" id="S_SERDCC"><code>const val S_SERDCC: Int = -7</code></div>
+<div class="d" id="S_SERDTP"><code>const val S_SERDTP: Int = -8</code></div>
+<div class="d" id="S_SERDVL"><code>const val S_SERDVL: Int = -9</code></div>
+<div class="d" id="S_SERDMD"><code>const val S_SERDMD: Int = -10</code></div>
+<div class="d" id="S_SERDSH"><code>const val S_SERDSH: Int = -11</code></div>
+<div class="d" id="S_SERDPT"><code>const val S_SERDPT: Int = -12</code></div>
+<div class="d" id="S_SERDFQ"><code>const val S_SERDFQ: Int = -13</code></div>
+<div class="d" id="S_SERDDR"><code>const val S_SERDDR: Int = -14</code></div>
+<div class="d" id="S_SERDSR"><code>const val S_SERDSR: Int = -15</code></div>
+<div class="d" id="S_SERDST"><code>const val S_SERDST: Int = -16</code></div>
+<div class="d" id="FS_CASE_IS_PRESERVED"><code>const val FS_CASE_IS_PRESERVED: UInt = 0x2u</code></div>
+<div class="d" id="FS_CASE_SENSITIVE"><code>const val FS_CASE_SENSITIVE: UInt = 0x1u</code></div>
+<div class="d" id="FS_UNICODE_STORED_ON_DISK"><code>const val FS_UNICODE_STORED_ON_DISK: UInt = 0x4u</code></div>
+<div class="d" id="FS_PERSISTENT_ACLS"><code>const val FS_PERSISTENT_ACLS: UInt = 0x8u</code></div>
+<div class="d" id="FS_VOL_IS_COMPRESSED"><code>const val FS_VOL_IS_COMPRESSED: UInt = 0x8000u</code></div>
+<div class="d" id="FS_FILE_COMPRESSION"><code>const val FS_FILE_COMPRESSION: UInt = 0x10u</code></div>
+<div class="d" id="FS_FILE_ENCRYPTION"><code>const val FS_FILE_ENCRYPTION: UInt = 0x20000u</code></div>
+<div class="d" id="OFS_MAXPATHNAME"><code>const val OFS_MAXPATHNAME: UInt = 0x80u</code></div>
+<div class="d" id="MAXINTATOM"><code>const val MAXINTATOM: UInt = 0xc000u</code></div>
+<div class="d" id="SCS_32BIT_BINARY"><code>const val SCS_32BIT_BINARY: UInt = 0x0u</code></div>
+<div class="d" id="SCS_DOS_BINARY"><code>const val SCS_DOS_BINARY: UInt = 0x1u</code></div>
+<div class="d" id="SCS_WOW_BINARY"><code>const val SCS_WOW_BINARY: UInt = 0x2u</code></div>
+<div class="d" id="SCS_PIF_BINARY"><code>const val SCS_PIF_BINARY: UInt = 0x3u</code></div>
+<div class="d" id="SCS_POSIX_BINARY"><code>const val SCS_POSIX_BINARY: UInt = 0x4u</code></div>
+<div class="d" id="SCS_OS216_BINARY"><code>const val SCS_OS216_BINARY: UInt = 0x5u</code></div>
+<div class="d" id="SCS_64BIT_BINARY"><code>const val SCS_64BIT_BINARY: UInt = 0x6u</code></div>
+<div class="d" id="SCS_THIS_PLATFORM_BINARY"><code>const val SCS_THIS_PLATFORM_BINARY: UInt = 0x6u</code></div>
+<div class="d" id="FIBER_FLAG_FLOAT_SWITCH"><code>const val FIBER_FLAG_FLOAT_SWITCH: UInt = 0x1u</code></div>
+<div class="d" id="UMS_VERSION"><code>const val UMS_VERSION: UInt = 0x100u</code></div>
+<div class="d" id="FILE_SKIP_COMPLETION_PORT_ON_SUCCESS"><code>const val FILE_SKIP_COMPLETION_PORT_ON_SUCCESS: UInt = 0x1u</code></div>
+<div class="d" id="FILE_SKIP_SET_EVENT_ON_HANDLE"><code>const val FILE_SKIP_SET_EVENT_ON_HANDLE: UInt = 0x2u</code></div>
+<div class="d" id="CRITICAL_SECTION_NO_DEBUG_INFO"><code>const val CRITICAL_SECTION_NO_DEBUG_INFO: UInt = 0x1000000u</code></div>
+<div class="d" id="HINSTANCE_ERROR"><code>const val HINSTANCE_ERROR: UInt = 0x20u</code></div>
+<div class="d" id="FORMAT_MESSAGE_MAX_WIDTH_MASK"><code>const val FORMAT_MESSAGE_MAX_WIDTH_MASK: UInt = 0xffu</code></div>
+<div class="d" id="FILE_ENCRYPTABLE"><code>const val FILE_ENCRYPTABLE: UInt = 0x0u</code></div>
+<div class="d" id="FILE_IS_ENCRYPTED"><code>const val FILE_IS_ENCRYPTED: UInt = 0x1u</code></div>
+<div class="d" id="FILE_SYSTEM_ATTR"><code>const val FILE_SYSTEM_ATTR: UInt = 0x2u</code></div>
+<div class="d" id="FILE_ROOT_DIR"><code>const val FILE_ROOT_DIR: UInt = 0x3u</code></div>
+<div class="d" id="FILE_SYSTEM_DIR"><code>const val FILE_SYSTEM_DIR: UInt = 0x4u</code></div>
+<div class="d" id="FILE_UNKNOWN"><code>const val FILE_UNKNOWN: UInt = 0x5u</code></div>
+<div class="d" id="FILE_SYSTEM_NOT_SUPPORT"><code>const val FILE_SYSTEM_NOT_SUPPORT: UInt = 0x6u</code></div>
+<div class="d" id="FILE_USER_DISALLOWED"><code>const val FILE_USER_DISALLOWED: UInt = 0x7u</code></div>
+<div class="d" id="FILE_READ_ONLY"><code>const val FILE_READ_ONLY: UInt = 0x8u</code></div>
+<div class="d" id="FILE_DIR_DISALLOWED"><code>const val FILE_DIR_DISALLOWED: UInt = 0x9u</code></div>
+<div class="d" id="EFS_USE_RECOVERY_KEYS"><code>const val EFS_USE_RECOVERY_KEYS: UInt = 0x1u</code></div>
+<div class="d" id="CREATE_FOR_IMPORT"><code>const val CREATE_FOR_IMPORT: UInt = 0x1u</code></div>
+<div class="d" id="CREATE_FOR_DIR"><code>const val CREATE_FOR_DIR: UInt = 0x2u</code></div>
+<div class="d" id="OVERWRITE_HIDDEN"><code>const val OVERWRITE_HIDDEN: UInt = 0x4u</code></div>
+<div class="d" id="EFSRPC_SECURE_ONLY"><code>const val EFSRPC_SECURE_ONLY: UInt = 0x8u</code></div>
+<div class="d" id="EFS_DROP_ALTERNATE_STREAMS"><code>const val EFS_DROP_ALTERNATE_STREAMS: UInt = 0x10u</code></div>
+<div class="d" id="BACKUP_INVALID"><code>const val BACKUP_INVALID: UInt = 0x0u</code></div>
+<div class="d" id="BACKUP_GHOSTED_FILE_EXTENTS"><code>const val BACKUP_GHOSTED_FILE_EXTENTS: UInt = 0xbu</code></div>
+<div class="d" id="STREAM_NORMAL_ATTRIBUTE"><code>const val STREAM_NORMAL_ATTRIBUTE: UInt = 0x0u</code></div>
+<div class="d" id="STREAM_MODIFIED_WHEN_READ"><code>const val STREAM_MODIFIED_WHEN_READ: UInt = 0x1u</code></div>
+<div class="d" id="STREAM_CONTAINS_SECURITY"><code>const val STREAM_CONTAINS_SECURITY: UInt = 0x2u</code></div>
+<div class="d" id="STREAM_CONTAINS_PROPERTIES"><code>const val STREAM_CONTAINS_PROPERTIES: UInt = 0x4u</code></div>
+<div class="d" id="STREAM_SPARSE_ATTRIBUTE"><code>const val STREAM_SPARSE_ATTRIBUTE: UInt = 0x8u</code></div>
+<div class="d" id="STREAM_CONTAINS_GHOSTED_FILE_EXTENTS"><code>const val STREAM_CONTAINS_GHOSTED_FILE_EXTENTS: UInt = 0x10u</code></div>
+<div class="d" id="STARTF_HOLOGRAPHIC"><code>const val STARTF_HOLOGRAPHIC: UInt = 0x40000u</code></div>
+<div class="d" id="SHUTDOWN_NORETRY"><code>const val SHUTDOWN_NORETRY: UInt = 0x1u</code></div>
+<div class="d" id="PROTECTION_LEVEL_SAME"><code>const val PROTECTION_LEVEL_SAME: UInt = 0xffffffffu</code></div>
+<div class="d" id="ATOM_FLAG_GLOBAL"><code>const val ATOM_FLAG_GLOBAL: UInt = 0x2u</code></div>
+<div class="d" id="GET_SYSTEM_WOW64_DIRECTORY_NAME_A_A"><code>const val GET_SYSTEM_WOW64_DIRECTORY_NAME_A_A: String = &quot;GetSystemWow64DirectoryA&quot;</code></div>
+<div class="d" id="GET_SYSTEM_WOW64_DIRECTORY_NAME_A_W"><code>const val GET_SYSTEM_WOW64_DIRECTORY_NAME_A_W: String = &quot;GetSystemWow64DirectoryA&quot;</code></div>
+<div class="d" id="GET_SYSTEM_WOW64_DIRECTORY_NAME_A_T"><code>const val GET_SYSTEM_WOW64_DIRECTORY_NAME_A_T: String = &quot;GetSystemWow64DirectoryA&quot;</code></div>
+<div class="d" id="GET_SYSTEM_WOW64_DIRECTORY_NAME_W_A"><code>const val GET_SYSTEM_WOW64_DIRECTORY_NAME_W_A: String = &quot;GetSystemWow64DirectoryW&quot;</code></div>
+<div class="d" id="GET_SYSTEM_WOW64_DIRECTORY_NAME_W_W"><code>const val GET_SYSTEM_WOW64_DIRECTORY_NAME_W_W: String = &quot;GetSystemWow64DirectoryW&quot;</code></div>
+<div class="d" id="GET_SYSTEM_WOW64_DIRECTORY_NAME_W_T"><code>const val GET_SYSTEM_WOW64_DIRECTORY_NAME_W_T: String = &quot;GetSystemWow64DirectoryW&quot;</code></div>
+<div class="d" id="GET_SYSTEM_WOW64_DIRECTORY_NAME_T_A"><code>const val GET_SYSTEM_WOW64_DIRECTORY_NAME_T_A: String = &quot;GetSystemWow64DirectoryW&quot;</code></div>
+<div class="d" id="GET_SYSTEM_WOW64_DIRECTORY_NAME_T_W"><code>const val GET_SYSTEM_WOW64_DIRECTORY_NAME_T_W: String = &quot;GetSystemWow64DirectoryW&quot;</code></div>
+<div class="d" id="GET_SYSTEM_WOW64_DIRECTORY_NAME_T_T"><code>const val GET_SYSTEM_WOW64_DIRECTORY_NAME_T_T: String = &quot;GetSystemWow64DirectoryW&quot;</code></div>
+<div class="d" id="BASE_SEARCH_PATH_ENABLE_SAFE_SEARCHMODE"><code>const val BASE_SEARCH_PATH_ENABLE_SAFE_SEARCHMODE: UInt = 0x1u</code></div>
+<div class="d" id="BASE_SEARCH_PATH_DISABLE_SAFE_SEARCHMODE"><code>const val BASE_SEARCH_PATH_DISABLE_SAFE_SEARCHMODE: UInt = 0x10000u</code></div>
+<div class="d" id="BASE_SEARCH_PATH_PERMANENT"><code>const val BASE_SEARCH_PATH_PERMANENT: UInt = 0x8000u</code></div>
+<div class="d" id="EVENTLOG_FULL_INFO"><code>const val EVENTLOG_FULL_INFO: UInt = 0x0u</code></div>
+<div class="d" id="OPERATION_API_VERSION"><code>const val OPERATION_API_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="MAX_COMPUTERNAME_LENGTH"><code>const val MAX_COMPUTERNAME_LENGTH: UInt = 0xfu</code></div>
+<div class="d" id="LOGON32_PROVIDER_WINNT35"><code>const val LOGON32_PROVIDER_WINNT35: UInt = 0x1u</code></div>
+<div class="d" id="LOGON32_PROVIDER_VIRTUAL"><code>const val LOGON32_PROVIDER_VIRTUAL: UInt = 0x4u</code></div>
+<div class="d" id="LOGON_ZERO_PASSWORD_BUFFER"><code>const val LOGON_ZERO_PASSWORD_BUFFER: UInt = 0x80000000u</code></div>
+<div class="d" id="HW_PROFILE_GUIDLEN"><code>const val HW_PROFILE_GUIDLEN: UInt = 0x27u</code></div>
+<div class="d" id="DOCKINFO_UNDOCKED"><code>const val DOCKINFO_UNDOCKED: UInt = 0x1u</code></div>
+<div class="d" id="DOCKINFO_DOCKED"><code>const val DOCKINFO_DOCKED: UInt = 0x2u</code></div>
+<div class="d" id="DOCKINFO_USER_SUPPLIED"><code>const val DOCKINFO_USER_SUPPLIED: UInt = 0x4u</code></div>
+<div class="d" id="TC_NORMAL"><code>const val TC_NORMAL: UInt = 0x0u</code></div>
+<div class="d" id="TC_HARDERR"><code>const val TC_HARDERR: UInt = 0x1u</code></div>
+<div class="d" id="TC_GP_TRAP"><code>const val TC_GP_TRAP: UInt = 0x2u</code></div>
+<div class="d" id="TC_SIGNAL"><code>const val TC_SIGNAL: UInt = 0x3u</code></div>
+<div class="d" id="AC_LINE_OFFLINE"><code>const val AC_LINE_OFFLINE: UInt = 0x0u</code></div>
+<div class="d" id="AC_LINE_ONLINE"><code>const val AC_LINE_ONLINE: UInt = 0x1u</code></div>
+<div class="d" id="AC_LINE_BACKUP_POWER"><code>const val AC_LINE_BACKUP_POWER: UInt = 0x2u</code></div>
+<div class="d" id="AC_LINE_UNKNOWN"><code>const val AC_LINE_UNKNOWN: UInt = 0xffu</code></div>
+<div class="d" id="BATTERY_FLAG_HIGH"><code>const val BATTERY_FLAG_HIGH: UInt = 0x1u</code></div>
+<div class="d" id="BATTERY_FLAG_LOW"><code>const val BATTERY_FLAG_LOW: UInt = 0x2u</code></div>
+<div class="d" id="BATTERY_FLAG_CRITICAL"><code>const val BATTERY_FLAG_CRITICAL: UInt = 0x4u</code></div>
+<div class="d" id="BATTERY_FLAG_CHARGING"><code>const val BATTERY_FLAG_CHARGING: UInt = 0x8u</code></div>
+<div class="d" id="BATTERY_FLAG_NO_BATTERY"><code>const val BATTERY_FLAG_NO_BATTERY: UInt = 0x80u</code></div>
+<div class="d" id="BATTERY_FLAG_UNKNOWN"><code>const val BATTERY_FLAG_UNKNOWN: UInt = 0xffu</code></div>
+<div class="d" id="BATTERY_PERCENTAGE_UNKNOWN"><code>const val BATTERY_PERCENTAGE_UNKNOWN: UInt = 0xffu</code></div>
+<div class="d" id="SYSTEM_STATUS_FLAG_POWER_SAVING_ON"><code>const val SYSTEM_STATUS_FLAG_POWER_SAVING_ON: UInt = 0x1u</code></div>
+<div class="d" id="BATTERY_LIFE_UNKNOWN"><code>const val BATTERY_LIFE_UNKNOWN: UInt = 0xffffffffu</code></div>
+<div class="d" id="ACTCTX_FLAG_PROCESSOR_ARCHITECTURE_VALID"><code>const val ACTCTX_FLAG_PROCESSOR_ARCHITECTURE_VALID: UInt = 0x1u</code></div>
+<div class="d" id="ACTCTX_FLAG_LANGID_VALID"><code>const val ACTCTX_FLAG_LANGID_VALID: UInt = 0x2u</code></div>
+<div class="d" id="ACTCTX_FLAG_ASSEMBLY_DIRECTORY_VALID"><code>const val ACTCTX_FLAG_ASSEMBLY_DIRECTORY_VALID: UInt = 0x4u</code></div>
+<div class="d" id="ACTCTX_FLAG_RESOURCE_NAME_VALID"><code>const val ACTCTX_FLAG_RESOURCE_NAME_VALID: UInt = 0x8u</code></div>
+<div class="d" id="ACTCTX_FLAG_SET_PROCESS_DEFAULT"><code>const val ACTCTX_FLAG_SET_PROCESS_DEFAULT: UInt = 0x10u</code></div>
+<div class="d" id="ACTCTX_FLAG_APPLICATION_NAME_VALID"><code>const val ACTCTX_FLAG_APPLICATION_NAME_VALID: UInt = 0x20u</code></div>
+<div class="d" id="ACTCTX_FLAG_SOURCE_IS_ASSEMBLYREF"><code>const val ACTCTX_FLAG_SOURCE_IS_ASSEMBLYREF: UInt = 0x40u</code></div>
+<div class="d" id="ACTCTX_FLAG_HMODULE_VALID"><code>const val ACTCTX_FLAG_HMODULE_VALID: UInt = 0x80u</code></div>
+<div class="d" id="DEACTIVATE_ACTCTX_FLAG_FORCE_EARLY_DEACTIVATION"><code>const val DEACTIVATE_ACTCTX_FLAG_FORCE_EARLY_DEACTIVATION: UInt = 0x1u</code></div>
+<div class="d" id="FIND_ACTCTX_SECTION_KEY_RETURN_HACTCTX"><code>const val FIND_ACTCTX_SECTION_KEY_RETURN_HACTCTX: UInt = 0x1u</code></div>
+<div class="d" id="FIND_ACTCTX_SECTION_KEY_RETURN_FLAGS"><code>const val FIND_ACTCTX_SECTION_KEY_RETURN_FLAGS: UInt = 0x2u</code></div>
+<div class="d" id="FIND_ACTCTX_SECTION_KEY_RETURN_ASSEMBLY_METADATA"><code>const val FIND_ACTCTX_SECTION_KEY_RETURN_ASSEMBLY_METADATA: UInt = 0x4u</code></div>
+<div class="d" id="ACTIVATION_CONTEXT_BASIC_INFORMATION_DEFINED"><code>const val ACTIVATION_CONTEXT_BASIC_INFORMATION_DEFINED: UInt = 0x1u</code></div>
+<div class="d" id="QUERY_ACTCTX_FLAG_USE_ACTIVE_ACTCTX"><code>const val QUERY_ACTCTX_FLAG_USE_ACTIVE_ACTCTX: UInt = 0x4u</code></div>
+<div class="d" id="QUERY_ACTCTX_FLAG_ACTCTX_IS_HMODULE"><code>const val QUERY_ACTCTX_FLAG_ACTCTX_IS_HMODULE: UInt = 0x8u</code></div>
+<div class="d" id="QUERY_ACTCTX_FLAG_ACTCTX_IS_ADDRESS"><code>const val QUERY_ACTCTX_FLAG_ACTCTX_IS_ADDRESS: UInt = 0x10u</code></div>
+<div class="d" id="QUERY_ACTCTX_FLAG_NO_ADDREF"><code>const val QUERY_ACTCTX_FLAG_NO_ADDREF: UInt = 0x80000000u</code></div>
+<div class="d" id="RESTART_MAX_CMD_LINE"><code>const val RESTART_MAX_CMD_LINE: UInt = 0x400u</code></div>
+<div class="d" id="RECOVERY_DEFAULT_PING_INTERVAL"><code>const val RECOVERY_DEFAULT_PING_INTERVAL: UInt = 0x1388u</code></div>
+<div class="d" id="FILE_RENAME_FLAG_REPLACE_IF_EXISTS"><code>const val FILE_RENAME_FLAG_REPLACE_IF_EXISTS: UInt = 0x1u</code></div>
+<div class="d" id="FILE_RENAME_FLAG_POSIX_SEMANTICS"><code>const val FILE_RENAME_FLAG_POSIX_SEMANTICS: UInt = 0x2u</code></div>
+<div class="d" id="FILE_RENAME_FLAG_SUPPRESS_PIN_STATE_INHERITANCE"><code>const val FILE_RENAME_FLAG_SUPPRESS_PIN_STATE_INHERITANCE: UInt = 0x4u</code></div>
+<div class="d" id="STORAGE_INFO_FLAGS_ALIGNED_DEVICE"><code>const val STORAGE_INFO_FLAGS_ALIGNED_DEVICE: UInt = 0x1u</code></div>
+<div class="d" id="STORAGE_INFO_FLAGS_PARTITION_ALIGNED_ON_DEVICE"><code>const val STORAGE_INFO_FLAGS_PARTITION_ALIGNED_ON_DEVICE: UInt = 0x2u</code></div>
+<div class="d" id="STORAGE_INFO_OFFSET_UNKNOWN"><code>const val STORAGE_INFO_OFFSET_UNKNOWN: UInt = 0xffffffffu</code></div>
+<div class="d" id="REMOTE_PROTOCOL_INFO_FLAG_LOOPBACK"><code>const val REMOTE_PROTOCOL_INFO_FLAG_LOOPBACK: UInt = 0x1u</code></div>
+<div class="d" id="REMOTE_PROTOCOL_INFO_FLAG_OFFLINE"><code>const val REMOTE_PROTOCOL_INFO_FLAG_OFFLINE: UInt = 0x2u</code></div>
+<div class="d" id="REMOTE_PROTOCOL_INFO_FLAG_PERSISTENT_HANDLE"><code>const val REMOTE_PROTOCOL_INFO_FLAG_PERSISTENT_HANDLE: UInt = 0x4u</code></div>
+<div class="d" id="RPI_FLAG_SMB2_SHARECAP_TIMEWARP"><code>const val RPI_FLAG_SMB2_SHARECAP_TIMEWARP: UInt = 0x2u</code></div>
+<div class="d" id="RPI_FLAG_SMB2_SHARECAP_DFS"><code>const val RPI_FLAG_SMB2_SHARECAP_DFS: UInt = 0x8u</code></div>
+<div class="d" id="RPI_FLAG_SMB2_SHARECAP_CONTINUOUS_AVAILABILITY"><code>const val RPI_FLAG_SMB2_SHARECAP_CONTINUOUS_AVAILABILITY: UInt = 0x10u</code></div>
+<div class="d" id="RPI_FLAG_SMB2_SHARECAP_SCALEOUT"><code>const val RPI_FLAG_SMB2_SHARECAP_SCALEOUT: UInt = 0x20u</code></div>
+<div class="d" id="RPI_FLAG_SMB2_SHARECAP_CLUSTER"><code>const val RPI_FLAG_SMB2_SHARECAP_CLUSTER: UInt = 0x40u</code></div>
+<div class="d" id="RPI_SMB2_SHAREFLAG_ENCRYPT_DATA"><code>const val RPI_SMB2_SHAREFLAG_ENCRYPT_DATA: UInt = 0x1u</code></div>
+<div class="d" id="RPI_SMB2_SHAREFLAG_COMPRESS_DATA"><code>const val RPI_SMB2_SHAREFLAG_COMPRESS_DATA: UInt = 0x2u</code></div>
+<div class="d" id="RPI_SMB2_FLAG_SERVERCAP_DFS"><code>const val RPI_SMB2_FLAG_SERVERCAP_DFS: UInt = 0x1u</code></div>
+<div class="d" id="RPI_SMB2_FLAG_SERVERCAP_LEASING"><code>const val RPI_SMB2_FLAG_SERVERCAP_LEASING: UInt = 0x2u</code></div>
+<div class="d" id="RPI_SMB2_FLAG_SERVERCAP_LARGEMTU"><code>const val RPI_SMB2_FLAG_SERVERCAP_LARGEMTU: UInt = 0x4u</code></div>
+<div class="d" id="RPI_SMB2_FLAG_SERVERCAP_MULTICHANNEL"><code>const val RPI_SMB2_FLAG_SERVERCAP_MULTICHANNEL: UInt = 0x8u</code></div>
+<div class="d" id="RPI_SMB2_FLAG_SERVERCAP_PERSISTENT_HANDLES"><code>const val RPI_SMB2_FLAG_SERVERCAP_PERSISTENT_HANDLES: UInt = 0x10u</code></div>
+<div class="d" id="RPI_SMB2_FLAG_SERVERCAP_DIRECTORY_LEASING"><code>const val RPI_SMB2_FLAG_SERVERCAP_DIRECTORY_LEASING: UInt = 0x20u</code></div>
+<div class="d" id="MICROSOFT_WINDOWS_WINBASE_H_DEFINE_INTERLOCKED_CPLUSPLUS_OVERLOADS"><code>const val MICROSOFT_WINDOWS_WINBASE_H_DEFINE_INTERLOCKED_CPLUSPLUS_OVERLOADS: UInt = 0x0u</code></div>
+<div class="d" id="MICROSOFT_WINBASE_H_DEFINE_INTERLOCKED_CPLUSPLUS_OVERLOADS"><code>const val MICROSOFT_WINBASE_H_DEFINE_INTERLOCKED_CPLUSPLUS_OVERLOADS: UInt = 0x0u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_ENABLED"><code>const val CODEINTEGRITY_OPTION_ENABLED: UInt = 0x1u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_TESTSIGN"><code>const val CODEINTEGRITY_OPTION_TESTSIGN: UInt = 0x2u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_UMCI_ENABLED"><code>const val CODEINTEGRITY_OPTION_UMCI_ENABLED: UInt = 0x4u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_UMCI_AUDITMODE_ENABLED"><code>const val CODEINTEGRITY_OPTION_UMCI_AUDITMODE_ENABLED: UInt = 0x8u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_UMCI_EXCLUSIONPATHS_ENABLED"><code>const val CODEINTEGRITY_OPTION_UMCI_EXCLUSIONPATHS_ENABLED: UInt = 0x10u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_TEST_BUILD"><code>const val CODEINTEGRITY_OPTION_TEST_BUILD: UInt = 0x20u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_PREPRODUCTION_BUILD"><code>const val CODEINTEGRITY_OPTION_PREPRODUCTION_BUILD: UInt = 0x40u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_DEBUGMODE_ENABLED"><code>const val CODEINTEGRITY_OPTION_DEBUGMODE_ENABLED: UInt = 0x80u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_FLIGHT_BUILD"><code>const val CODEINTEGRITY_OPTION_FLIGHT_BUILD: UInt = 0x100u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_FLIGHTING_ENABLED"><code>const val CODEINTEGRITY_OPTION_FLIGHTING_ENABLED: UInt = 0x200u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_HVCI_KMCI_ENABLED"><code>const val CODEINTEGRITY_OPTION_HVCI_KMCI_ENABLED: UInt = 0x400u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_HVCI_KMCI_AUDITMODE_ENABLED"><code>const val CODEINTEGRITY_OPTION_HVCI_KMCI_AUDITMODE_ENABLED: UInt = 0x800u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_HVCI_KMCI_STRICTMODE_ENABLED"><code>const val CODEINTEGRITY_OPTION_HVCI_KMCI_STRICTMODE_ENABLED: UInt = 0x1000u</code></div>
+<div class="d" id="CODEINTEGRITY_OPTION_HVCI_IUM_ENABLED"><code>const val CODEINTEGRITY_OPTION_HVCI_IUM_ENABLED: UInt = 0x2000u</code></div>
+<div class="d" id="FILE_MAXIMUM_DISPOSITION"><code>const val FILE_MAXIMUM_DISPOSITION: UInt = 0x5u</code></div>
+<div class="d" id="FILE_OPEN_REMOTE_INSTANCE"><code>const val FILE_OPEN_REMOTE_INSTANCE: UInt = 0x400u</code></div>
+<div class="d" id="FILE_NO_COMPRESSION"><code>const val FILE_NO_COMPRESSION: UInt = 0x8000u</code></div>
+<div class="d" id="FILE_OPEN_NO_RECALL"><code>const val FILE_OPEN_NO_RECALL: UInt = 0x400000u</code></div>
+<div class="d" id="FILE_VALID_OPTION_FLAGS"><code>const val FILE_VALID_OPTION_FLAGS: UInt = 0xffffffu</code></div>
+<div class="d" id="FILE_VALID_PIPE_OPTION_FLAGS"><code>const val FILE_VALID_PIPE_OPTION_FLAGS: UInt = 0x32u</code></div>
+<div class="d" id="FILE_VALID_MAILSLOT_OPTION_FLAGS"><code>const val FILE_VALID_MAILSLOT_OPTION_FLAGS: UInt = 0x32u</code></div>
+<div class="d" id="FILE_VALID_SET_FLAGS"><code>const val FILE_VALID_SET_FLAGS: UInt = 0x36u</code></div>
+<div class="d" id="FILE_SUPERSEDED"><code>const val FILE_SUPERSEDED: UInt = 0x0u</code></div>
+<div class="d" id="FILE_OPENED"><code>const val FILE_OPENED: UInt = 0x1u</code></div>
+<div class="d" id="FILE_CREATED"><code>const val FILE_CREATED: UInt = 0x2u</code></div>
+<div class="d" id="FILE_OVERWRITTEN"><code>const val FILE_OVERWRITTEN: UInt = 0x3u</code></div>
+<div class="d" id="FILE_EXISTS"><code>const val FILE_EXISTS: UInt = 0x4u</code></div>
+<div class="d" id="FILE_DOES_NOT_EXIST"><code>const val FILE_DOES_NOT_EXIST: UInt = 0x5u</code></div>
+<div class="d" id="WINWATCHNOTIFY_START"><code>const val WINWATCHNOTIFY_START: UInt = 0x0u</code></div>
+<div class="d" id="WINWATCHNOTIFY_STOP"><code>const val WINWATCHNOTIFY_STOP: UInt = 0x1u</code></div>
+<div class="d" id="WINWATCHNOTIFY_DESTROY"><code>const val WINWATCHNOTIFY_DESTROY: UInt = 0x2u</code></div>
+<div class="d" id="WINWATCHNOTIFY_CHANGING"><code>const val WINWATCHNOTIFY_CHANGING: UInt = 0x3u</code></div>
+<div class="d" id="WINWATCHNOTIFY_CHANGED"><code>const val WINWATCHNOTIFY_CHANGED: UInt = 0x4u</code></div>
+<div class="d" id="RSC_FLAG_INF"><code>const val RSC_FLAG_INF: UInt = 0x1u</code></div>
+<div class="d" id="RSC_FLAG_SKIPDISKSPACECHECK"><code>const val RSC_FLAG_SKIPDISKSPACECHECK: UInt = 0x2u</code></div>
+<div class="d" id="RSC_FLAG_QUIET"><code>const val RSC_FLAG_QUIET: UInt = 0x4u</code></div>
+<div class="d" id="RSC_FLAG_NGCONV"><code>const val RSC_FLAG_NGCONV: UInt = 0x8u</code></div>
+<div class="d" id="RSC_FLAG_UPDHLPDLLS"><code>const val RSC_FLAG_UPDHLPDLLS: UInt = 0x10u</code></div>
+<div class="d" id="RSC_FLAG_DELAYREGISTEROCX"><code>const val RSC_FLAG_DELAYREGISTEROCX: UInt = 0x200u</code></div>
+<div class="d" id="RSC_FLAG_SETUPAPI"><code>const val RSC_FLAG_SETUPAPI: UInt = 0x400u</code></div>
+<div class="d" id="ALINF_QUIET"><code>const val ALINF_QUIET: UInt = 0x4u</code></div>
+<div class="d" id="ALINF_NGCONV"><code>const val ALINF_NGCONV: UInt = 0x8u</code></div>
+<div class="d" id="ALINF_UPDHLPDLLS"><code>const val ALINF_UPDHLPDLLS: UInt = 0x10u</code></div>
+<div class="d" id="ALINF_BKINSTALL"><code>const val ALINF_BKINSTALL: UInt = 0x20u</code></div>
+<div class="d" id="ALINF_ROLLBACK"><code>const val ALINF_ROLLBACK: UInt = 0x40u</code></div>
+<div class="d" id="ALINF_CHECKBKDATA"><code>const val ALINF_CHECKBKDATA: UInt = 0x80u</code></div>
+<div class="d" id="ALINF_ROLLBKDOALL"><code>const val ALINF_ROLLBKDOALL: UInt = 0x100u</code></div>
+<div class="d" id="ALINF_DELAYREGISTEROCX"><code>const val ALINF_DELAYREGISTEROCX: UInt = 0x200u</code></div>
+<div class="d" id="AIF_WARNIFSKIP"><code>const val AIF_WARNIFSKIP: UInt = 0x1u</code></div>
+<div class="d" id="AIF_NOSKIP"><code>const val AIF_NOSKIP: UInt = 0x2u</code></div>
+<div class="d" id="AIF_NOVERSIONCHECK"><code>const val AIF_NOVERSIONCHECK: UInt = 0x4u</code></div>
+<div class="d" id="AIF_FORCE_FILE_IN_USE"><code>const val AIF_FORCE_FILE_IN_USE: UInt = 0x8u</code></div>
+<div class="d" id="AIF_NOOVERWRITE"><code>const val AIF_NOOVERWRITE: UInt = 0x10u</code></div>
+<div class="d" id="AIF_NO_VERSION_DIALOG"><code>const val AIF_NO_VERSION_DIALOG: UInt = 0x20u</code></div>
+<div class="d" id="AIF_REPLACEONLY"><code>const val AIF_REPLACEONLY: UInt = 0x400u</code></div>
+<div class="d" id="AIF_NOLANGUAGECHECK"><code>const val AIF_NOLANGUAGECHECK: UInt = 0x10000000u</code></div>
+<div class="d" id="AIF_QUIET"><code>const val AIF_QUIET: UInt = 0x20000000u</code></div>
+<div class="d" id="IE4_RESTORE"><code>const val IE4_RESTORE: UInt = 0x1u</code></div>
+<div class="d" id="IE4_BACKNEW"><code>const val IE4_BACKNEW: UInt = 0x2u</code></div>
+<div class="d" id="IE4_NODELETENEW"><code>const val IE4_NODELETENEW: UInt = 0x4u</code></div>
+<div class="d" id="IE4_NOMESSAGES"><code>const val IE4_NOMESSAGES: UInt = 0x8u</code></div>
+<div class="d" id="IE4_NOPROGRESS"><code>const val IE4_NOPROGRESS: UInt = 0x10u</code></div>
+<div class="d" id="IE4_NOENUMKEY"><code>const val IE4_NOENUMKEY: UInt = 0x20u</code></div>
+<div class="d" id="IE4_NO_CRC_MAPPING"><code>const val IE4_NO_CRC_MAPPING: UInt = 0x40u</code></div>
+<div class="d" id="IE4_REGSECTION"><code>const val IE4_REGSECTION: UInt = 0x80u</code></div>
+<div class="d" id="IE4_FRDOALL"><code>const val IE4_FRDOALL: UInt = 0x100u</code></div>
+<div class="d" id="IE4_UPDREFCNT"><code>const val IE4_UPDREFCNT: UInt = 0x200u</code></div>
+<div class="d" id="IE4_USEREFCNT"><code>const val IE4_USEREFCNT: UInt = 0x400u</code></div>
+<div class="d" id="IE4_EXTRAINCREFCNT"><code>const val IE4_EXTRAINCREFCNT: UInt = 0x800u</code></div>
+<div class="d" id="IE4_REMOVREGBKDATA"><code>const val IE4_REMOVREGBKDATA: UInt = 0x1000u</code></div>
+<div class="d" id="ARSR_RESTORE"><code>const val ARSR_RESTORE: UInt = 0x1u</code></div>
+<div class="d" id="ARSR_NOMESSAGES"><code>const val ARSR_NOMESSAGES: UInt = 0x8u</code></div>
+<div class="d" id="ARSR_REGSECTION"><code>const val ARSR_REGSECTION: UInt = 0x80u</code></div>
+<div class="d" id="ARSR_REMOVREGBKDATA"><code>const val ARSR_REMOVREGBKDATA: UInt = 0x1000u</code></div>
+<div class="d" id="REG_SAVE_LOG_KEY"><code>const val REG_SAVE_LOG_KEY: String = &quot;RegSaveLogFile&quot;</code></div>
+<div class="d" id="REG_RESTORE_LOG_KEY"><code>const val REG_RESTORE_LOG_KEY: String = &quot;RegRestoreLogFile&quot;</code></div>
+<div class="d" id="AFSR_RESTORE"><code>const val AFSR_RESTORE: UInt = 0x1u</code></div>
+<div class="d" id="AFSR_BACKNEW"><code>const val AFSR_BACKNEW: UInt = 0x2u</code></div>
+<div class="d" id="AFSR_NODELETENEW"><code>const val AFSR_NODELETENEW: UInt = 0x4u</code></div>
+<div class="d" id="AFSR_NOMESSAGES"><code>const val AFSR_NOMESSAGES: UInt = 0x8u</code></div>
+<div class="d" id="AFSR_NOPROGRESS"><code>const val AFSR_NOPROGRESS: UInt = 0x10u</code></div>
+<div class="d" id="AFSR_UPDREFCNT"><code>const val AFSR_UPDREFCNT: UInt = 0x200u</code></div>
+<div class="d" id="AFSR_USEREFCNT"><code>const val AFSR_USEREFCNT: UInt = 0x400u</code></div>
+<div class="d" id="AFSR_EXTRAINCREFCNT"><code>const val AFSR_EXTRAINCREFCNT: UInt = 0x800u</code></div>
+<div class="d" id="AADBE_ADD_ENTRY"><code>const val AADBE_ADD_ENTRY: UInt = 0x1u</code></div>
+<div class="d" id="AADBE_DEL_ENTRY"><code>const val AADBE_DEL_ENTRY: UInt = 0x2u</code></div>
+<div class="d" id="ADN_DEL_IF_EMPTY"><code>const val ADN_DEL_IF_EMPTY: UInt = 0x1u</code></div>
+<div class="d" id="ADN_DONT_DEL_SUBDIRS"><code>const val ADN_DONT_DEL_SUBDIRS: UInt = 0x2u</code></div>
+<div class="d" id="ADN_DONT_DEL_DIR"><code>const val ADN_DONT_DEL_DIR: UInt = 0x4u</code></div>
+<div class="d" id="ADN_DEL_UNC_PATHS"><code>const val ADN_DEL_UNC_PATHS: UInt = 0x8u</code></div>
+<div class="d" id="LIS_QUIET"><code>const val LIS_QUIET: UInt = 0x1u</code></div>
+<div class="d" id="LIS_NOGRPCONV"><code>const val LIS_NOGRPCONV: UInt = 0x2u</code></div>
+<div class="d" id="RUNCMDS_QUIET"><code>const val RUNCMDS_QUIET: UInt = 0x1u</code></div>
+<div class="d" id="RUNCMDS_NOWAIT"><code>const val RUNCMDS_NOWAIT: UInt = 0x2u</code></div>
+<div class="d" id="RUNCMDS_DELAYPOSTCMD"><code>const val RUNCMDS_DELAYPOSTCMD: UInt = 0x4u</code></div>
+<div class="d" id="IME_MAXPROCESS"><code>const val IME_MAXPROCESS: UInt = 0x20u</code></div>
+<div class="d" id="CP_HWND"><code>const val CP_HWND: UInt = 0x0u</code></div>
+<div class="d" id="CP_OPEN"><code>const val CP_OPEN: UInt = 0x1u</code></div>
+<div class="d" id="CP_DIRECT"><code>const val CP_DIRECT: UInt = 0x2u</code></div>
+<div class="d" id="CP_LEVEL"><code>const val CP_LEVEL: UInt = 0x3u</code></div>
+<div class="d" id="MCW_DEFAULT"><code>const val MCW_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MCW_RECT"><code>const val MCW_RECT: UInt = 0x1u</code></div>
+<div class="d" id="MCW_WINDOW"><code>const val MCW_WINDOW: UInt = 0x2u</code></div>
+<div class="d" id="MCW_SCREEN"><code>const val MCW_SCREEN: UInt = 0x4u</code></div>
+<div class="d" id="MCW_VERTICAL"><code>const val MCW_VERTICAL: UInt = 0x8u</code></div>
+<div class="d" id="MCW_HIDDEN"><code>const val MCW_HIDDEN: UInt = 0x10u</code></div>
+<div class="d" id="IME_MODE_ALPHANUMERIC"><code>const val IME_MODE_ALPHANUMERIC: UInt = 0x1u</code></div>
+<div class="d" id="IME_MODE_SBCSCHAR"><code>const val IME_MODE_SBCSCHAR: UInt = 0x2u</code></div>
+<div class="d" id="IME_MODE_KATAKANA"><code>const val IME_MODE_KATAKANA: UInt = 0x2u</code></div>
+<div class="d" id="IME_MODE_HIRAGANA"><code>const val IME_MODE_HIRAGANA: UInt = 0x4u</code></div>
+<div class="d" id="IME_MODE_HANJACONVERT"><code>const val IME_MODE_HANJACONVERT: UInt = 0x4u</code></div>
+<div class="d" id="IME_MODE_DBCSCHAR"><code>const val IME_MODE_DBCSCHAR: UInt = 0x10u</code></div>
+<div class="d" id="IME_MODE_ROMAN"><code>const val IME_MODE_ROMAN: UInt = 0x20u</code></div>
+<div class="d" id="IME_MODE_NOROMAN"><code>const val IME_MODE_NOROMAN: UInt = 0x40u</code></div>
+<div class="d" id="IME_MODE_CODEINPUT"><code>const val IME_MODE_CODEINPUT: UInt = 0x80u</code></div>
+<div class="d" id="IME_MODE_NOCODEINPUT"><code>const val IME_MODE_NOCODEINPUT: UInt = 0x100u</code></div>
+<div class="d" id="IME_GETIMECAPS"><code>const val IME_GETIMECAPS: UInt = 0x3u</code></div>
+<div class="d" id="IME_SETOPEN"><code>const val IME_SETOPEN: UInt = 0x4u</code></div>
+<div class="d" id="IME_GETOPEN"><code>const val IME_GETOPEN: UInt = 0x5u</code></div>
+<div class="d" id="IME_GETVERSION"><code>const val IME_GETVERSION: UInt = 0x7u</code></div>
+<div class="d" id="IME_SETCONVERSIONWINDOW"><code>const val IME_SETCONVERSIONWINDOW: UInt = 0x8u</code></div>
+<div class="d" id="IME_MOVEIMEWINDOW"><code>const val IME_MOVEIMEWINDOW: UInt = 0x8u</code></div>
+<div class="d" id="IME_SETCONVERSIONMODE"><code>const val IME_SETCONVERSIONMODE: UInt = 0x10u</code></div>
+<div class="d" id="IME_GETCONVERSIONMODE"><code>const val IME_GETCONVERSIONMODE: UInt = 0x11u</code></div>
+<div class="d" id="IME_SET_MODE"><code>const val IME_SET_MODE: UInt = 0x12u</code></div>
+<div class="d" id="IME_SENDVKEY"><code>const val IME_SENDVKEY: UInt = 0x13u</code></div>
+<div class="d" id="IME_ENTERWORDREGISTERMODE"><code>const val IME_ENTERWORDREGISTERMODE: UInt = 0x18u</code></div>
+<div class="d" id="IME_SETCONVERSIONFONTEX"><code>const val IME_SETCONVERSIONFONTEX: UInt = 0x19u</code></div>
+<div class="d" id="IME_BANJAtoJUNJA"><code>const val IME_BANJAtoJUNJA: UInt = 0x13u</code></div>
+<div class="d" id="IME_JUNJAtoBANJA"><code>const val IME_JUNJAtoBANJA: UInt = 0x14u</code></div>
+<div class="d" id="IME_JOHABtoKS"><code>const val IME_JOHABtoKS: UInt = 0x15u</code></div>
+<div class="d" id="IME_KStoJOHAB"><code>const val IME_KStoJOHAB: UInt = 0x16u</code></div>
+<div class="d" id="IMEA_INIT"><code>const val IMEA_INIT: UInt = 0x1u</code></div>
+<div class="d" id="IMEA_NEXT"><code>const val IMEA_NEXT: UInt = 0x2u</code></div>
+<div class="d" id="IMEA_PREV"><code>const val IMEA_PREV: UInt = 0x3u</code></div>
+<div class="d" id="IME_REQUEST_CONVERT"><code>const val IME_REQUEST_CONVERT: UInt = 0x1u</code></div>
+<div class="d" id="IME_ENABLE_CONVERT"><code>const val IME_ENABLE_CONVERT: UInt = 0x2u</code></div>
+<div class="d" id="INTERIM_WINDOW"><code>const val INTERIM_WINDOW: UInt = 0x0u</code></div>
+<div class="d" id="MODE_WINDOW"><code>const val MODE_WINDOW: UInt = 0x1u</code></div>
+<div class="d" id="HANJA_WINDOW"><code>const val HANJA_WINDOW: UInt = 0x2u</code></div>
+<div class="d" id="IME_RS_ERROR"><code>const val IME_RS_ERROR: UInt = 0x1u</code></div>
+<div class="d" id="IME_RS_NOIME"><code>const val IME_RS_NOIME: UInt = 0x2u</code></div>
+<div class="d" id="IME_RS_TOOLONG"><code>const val IME_RS_TOOLONG: UInt = 0x5u</code></div>
+<div class="d" id="IME_RS_ILLEGAL"><code>const val IME_RS_ILLEGAL: UInt = 0x6u</code></div>
+<div class="d" id="IME_RS_NOTFOUND"><code>const val IME_RS_NOTFOUND: UInt = 0x7u</code></div>
+<div class="d" id="IME_RS_NOROOM"><code>const val IME_RS_NOROOM: UInt = 0xau</code></div>
+<div class="d" id="IME_RS_DISKERROR"><code>const val IME_RS_DISKERROR: UInt = 0xeu</code></div>
+<div class="d" id="IME_RS_INVALID"><code>const val IME_RS_INVALID: UInt = 0x11u</code></div>
+<div class="d" id="IME_RS_NEST"><code>const val IME_RS_NEST: UInt = 0x12u</code></div>
+<div class="d" id="IME_RS_SYSTEMMODAL"><code>const val IME_RS_SYSTEMMODAL: UInt = 0x13u</code></div>
+<div class="d" id="WM_IME_REPORT"><code>const val WM_IME_REPORT: UInt = 0x280u</code></div>
+<div class="d" id="IR_STRINGSTART"><code>const val IR_STRINGSTART: UInt = 0x100u</code></div>
+<div class="d" id="IR_STRINGEND"><code>const val IR_STRINGEND: UInt = 0x101u</code></div>
+<div class="d" id="IR_OPENCONVERT"><code>const val IR_OPENCONVERT: UInt = 0x120u</code></div>
+<div class="d" id="IR_CHANGECONVERT"><code>const val IR_CHANGECONVERT: UInt = 0x121u</code></div>
+<div class="d" id="IR_CLOSECONVERT"><code>const val IR_CLOSECONVERT: UInt = 0x122u</code></div>
+<div class="d" id="IR_FULLCONVERT"><code>const val IR_FULLCONVERT: UInt = 0x123u</code></div>
+<div class="d" id="IR_IMESELECT"><code>const val IR_IMESELECT: UInt = 0x130u</code></div>
+<div class="d" id="IR_STRING"><code>const val IR_STRING: UInt = 0x140u</code></div>
+<div class="d" id="IR_DBCSCHAR"><code>const val IR_DBCSCHAR: UInt = 0x160u</code></div>
+<div class="d" id="IR_UNDETERMINE"><code>const val IR_UNDETERMINE: UInt = 0x170u</code></div>
+<div class="d" id="IR_STRINGEX"><code>const val IR_STRINGEX: UInt = 0x180u</code></div>
+<div class="d" id="IR_MODEINFO"><code>const val IR_MODEINFO: UInt = 0x190u</code></div>
+<div class="d" id="WM_WNT_CONVERTREQUESTEX"><code>const val WM_WNT_CONVERTREQUESTEX: UInt = 0x109u</code></div>
+<div class="d" id="WM_CONVERTREQUEST"><code>const val WM_CONVERTREQUEST: UInt = 0x10au</code></div>
+<div class="d" id="WM_CONVERTRESULT"><code>const val WM_CONVERTRESULT: UInt = 0x10bu</code></div>
+<div class="d" id="WM_INTERIM"><code>const val WM_INTERIM: UInt = 0x10cu</code></div>
+<div class="d" id="WM_IMEKEYDOWN"><code>const val WM_IMEKEYDOWN: UInt = 0x290u</code></div>
+<div class="d" id="WM_IMEKEYUP"><code>const val WM_IMEKEYUP: UInt = 0x291u</code></div>
+<div class="d" id="DELAYLOAD_GPA_FAILURE"><code>const val DELAYLOAD_GPA_FAILURE: UInt = 0x4u</code></div>
+<div class="d" id="CATID_DeleteBrowsingHistory"><code>val CATID_DeleteBrowsingHistory: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DELETE_BROWSING_HISTORY_HISTORY"><code>const val DELETE_BROWSING_HISTORY_HISTORY: UInt = 0x1u</code></div>
+<div class="d" id="DELETE_BROWSING_HISTORY_COOKIES"><code>const val DELETE_BROWSING_HISTORY_COOKIES: UInt = 0x2u</code></div>
+<div class="d" id="DELETE_BROWSING_HISTORY_TIF"><code>const val DELETE_BROWSING_HISTORY_TIF: UInt = 0x4u</code></div>
+<div class="d" id="DELETE_BROWSING_HISTORY_FORMDATA"><code>const val DELETE_BROWSING_HISTORY_FORMDATA: UInt = 0x8u</code></div>
+<div class="d" id="DELETE_BROWSING_HISTORY_PASSWORDS"><code>const val DELETE_BROWSING_HISTORY_PASSWORDS: UInt = 0x10u</code></div>
+<div class="d" id="DELETE_BROWSING_HISTORY_PRESERVEFAVORITES"><code>const val DELETE_BROWSING_HISTORY_PRESERVEFAVORITES: UInt = 0x20u</code></div>
+<div class="d" id="DELETE_BROWSING_HISTORY_DOWNLOADHISTORY"><code>const val DELETE_BROWSING_HISTORY_DOWNLOADHISTORY: UInt = 0x40u</code></div>
+<div class="d" id="WLDP_HOST_CMD"><code>val WLDP_HOST_CMD: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WLDP_HOST_POWERSHELL"><code>val WLDP_HOST_POWERSHELL: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WLDP_HOST_PYTHON"><code>val WLDP_HOST_PYTHON: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WLDP_HOST_WINDOWS_SCRIPT_HOST"><code>val WLDP_HOST_WINDOWS_SCRIPT_HOST: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WLDP_HOST_JAVASCRIPT"><code>val WLDP_HOST_JAVASCRIPT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WLDP_HOST_HTML"><code>val WLDP_HOST_HTML: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WLDP_HOST_XML"><code>val WLDP_HOST_XML: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WLDP_HOST_MSI"><code>val WLDP_HOST_MSI: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WLDP_HOST_OTHER"><code>val WLDP_HOST_OTHER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WLDP_HOST_MCPB"><code>val WLDP_HOST_MCPB: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WLDP_HOST_MSIX"><code>val WLDP_HOST_MSIX: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CameraUIControl"><code>val CameraUIControl: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PhotoOrVideo"><code>const val PhotoOrVideo: Int = 0</code></div>
+<div class="d" id="Photo"><code>const val Photo: Int = 1</code></div>
+<div class="d" id="Video"><code>const val Video: Int = 2</code></div>
+<div class="d" id="Single"><code>const val Single: Int = 0</code></div>
+<div class="d" id="Multiple"><code>const val Multiple: Int = 1</code></div>
+<div class="d" id="Browse"><code>const val Browse: Int = 0</code></div>
+<div class="d" id="Linear"><code>const val Linear: Int = 1</code></div>
+<div class="d" id="Jpeg"><code>const val Jpeg: Int = 0</code></div>
+<div class="d" id="Png"><code>const val Png: Int = 1</code></div>
+<div class="d" id="JpegXR"><code>const val JpegXR: Int = 2</code></div>
+<div class="d" id="Mp4"><code>const val Mp4: Int = 0</code></div>
+<div class="d" id="Wmv"><code>const val Wmv: Int = 1</code></div>
+<div class="d" id="SingleItem"><code>const val SingleItem: Int = 0</code></div>
+<div class="d" id="ItemList"><code>const val ItemList: Int = 1</code></div>
+<div class="d" id="DECISION_LOCATION_REFRESH_GLOBAL_DATA"><code>const val DECISION_LOCATION_REFRESH_GLOBAL_DATA: Int = 0</code></div>
+<div class="d" id="DECISION_LOCATION_PARAMETER_VALIDATION"><code>const val DECISION_LOCATION_PARAMETER_VALIDATION: Int = 1</code></div>
+<div class="d" id="DECISION_LOCATION_AUDIT"><code>const val DECISION_LOCATION_AUDIT: Int = 2</code></div>
+<div class="d" id="DECISION_LOCATION_FAILED_CONVERT_GUID"><code>const val DECISION_LOCATION_FAILED_CONVERT_GUID: Int = 3</code></div>
+<div class="d" id="DECISION_LOCATION_ENTERPRISE_DEFINED_CLASS_ID"><code>const val DECISION_LOCATION_ENTERPRISE_DEFINED_CLASS_ID: Int = 4</code></div>
+<div class="d" id="DECISION_LOCATION_GLOBAL_BUILT_IN_LIST"><code>const val DECISION_LOCATION_GLOBAL_BUILT_IN_LIST: Int = 5</code></div>
+<div class="d" id="DECISION_LOCATION_PROVIDER_BUILT_IN_LIST"><code>const val DECISION_LOCATION_PROVIDER_BUILT_IN_LIST: Int = 6</code></div>
+<div class="d" id="DECISION_LOCATION_ENFORCE_STATE_LIST"><code>const val DECISION_LOCATION_ENFORCE_STATE_LIST: Int = 7</code></div>
+<div class="d" id="DECISION_LOCATION_NOT_FOUND"><code>const val DECISION_LOCATION_NOT_FOUND: Int = 8</code></div>
+<div class="d" id="DECISION_LOCATION_UNKNOWN"><code>const val DECISION_LOCATION_UNKNOWN: Int = 9</code></div>
+<div class="d" id="DefaultBrowserSyncSettings"><code>val DefaultBrowserSyncSettings: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="EditionUpgradeBroker"><code>val EditionUpgradeBroker: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="EditionUpgradeHelper"><code>val EditionUpgradeHelper: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="FEATURE_CHANGE_TIME_READ"><code>const val FEATURE_CHANGE_TIME_READ: Int = 0</code></div>
+<div class="d" id="FEATURE_CHANGE_TIME_MODULE_RELOAD"><code>const val FEATURE_CHANGE_TIME_MODULE_RELOAD: Int = 1</code></div>
+<div class="d" id="FEATURE_CHANGE_TIME_SESSION"><code>const val FEATURE_CHANGE_TIME_SESSION: Int = 2</code></div>
+<div class="d" id="FEATURE_CHANGE_TIME_REBOOT"><code>const val FEATURE_CHANGE_TIME_REBOOT: Int = 3</code></div>
+<div class="d" id="FEATURE_ENABLED_STATE_DEFAULT"><code>const val FEATURE_ENABLED_STATE_DEFAULT: Int = 0</code></div>
+<div class="d" id="FEATURE_ENABLED_STATE_DISABLED"><code>const val FEATURE_ENABLED_STATE_DISABLED: Int = 1</code></div>
+<div class="d" id="FEATURE_ENABLED_STATE_ENABLED"><code>const val FEATURE_ENABLED_STATE_ENABLED: Int = 2</code></div>
+<div class="d" id="GENERIC_ENTITY"><code>const val GENERIC_ENTITY: UInt = 0x0u</code></div>
+<div class="d" id="AT_ENTITY"><code>const val AT_ENTITY: UInt = 0x280u</code></div>
+<div class="d" id="CL_NL_ENTITY"><code>const val CL_NL_ENTITY: UInt = 0x301u</code></div>
+<div class="d" id="CO_NL_ENTITY"><code>const val CO_NL_ENTITY: UInt = 0x300u</code></div>
+<div class="d" id="CL_TL_ENTITY"><code>const val CL_TL_ENTITY: UInt = 0x401u</code></div>
+<div class="d" id="CO_TL_ENTITY"><code>const val CO_TL_ENTITY: UInt = 0x400u</code></div>
+<div class="d" id="ER_ENTITY"><code>const val ER_ENTITY: UInt = 0x380u</code></div>
+<div class="d" id="IF_ENTITY"><code>const val IF_ENTITY: UInt = 0x200u</code></div>
+<div class="d" id="EndpointIoControlType"><code>const val EndpointIoControlType: Int = 0</code></div>
+<div class="d" id="SetSockOptIoControlType"><code>const val SetSockOptIoControlType: Int = 1</code></div>
+<div class="d" id="GetSockOptIoControlType"><code>const val GetSockOptIoControlType: Int = 2</code></div>
+<div class="d" id="SocketIoControlType"><code>const val SocketIoControlType: Int = 3</code></div>
+<div class="d" id="VALUENAME_UNKNOWN"><code>const val VALUENAME_UNKNOWN: Int = 0</code></div>
+<div class="d" id="VALUENAME_ENTERPRISE_DEFINED_CLASS_ID"><code>const val VALUENAME_ENTERPRISE_DEFINED_CLASS_ID: Int = 1</code></div>
+<div class="d" id="VALUENAME_BUILT_IN_LIST"><code>const val VALUENAME_BUILT_IN_LIST: Int = 2</code></div>
+<div class="d" id="WinStationInformation"><code>const val WinStationInformation: Int = 8</code></div>
+<div class="d" id="WLDP_EXECUTION_EVALUATION_OPTION_NONE"><code>const val WLDP_EXECUTION_EVALUATION_OPTION_NONE: Int = 0</code></div>
+<div class="d" id="WLDP_EXECUTION_EVALUATION_OPTION_EXECUTE_IN_INTERACTIVE_SESSION"><code>const val WLDP_EXECUTION_EVALUATION_OPTION_EXECUTE_IN_INTERACTIVE_SESSION: Int = 1</code></div>
+<div class="d" id="WLDP_EXECUTION_POLICY_BLOCKED"><code>const val WLDP_EXECUTION_POLICY_BLOCKED: Int = 0</code></div>
+<div class="d" id="WLDP_EXECUTION_POLICY_ALLOWED"><code>const val WLDP_EXECUTION_POLICY_ALLOWED: Int = 1</code></div>
+<div class="d" id="WLDP_EXECUTION_POLICY_REQUIRE_SANDBOX"><code>const val WLDP_EXECUTION_POLICY_REQUIRE_SANDBOX: Int = 2</code></div>
+<div class="d" id="WLDP_HOST_RUNDLL32"><code>const val WLDP_HOST_RUNDLL32: Int = 0</code></div>
+<div class="d" id="WLDP_HOST_SVCHOST"><code>const val WLDP_HOST_SVCHOST: Int = 1</code></div>
+<div class="d" id="WLDP_HOST_MAX"><code>const val WLDP_HOST_MAX: Int = 2</code></div>
+<div class="d" id="WLDP_HOST_ID_UNKNOWN"><code>const val WLDP_HOST_ID_UNKNOWN: Int = 0</code></div>
+<div class="d" id="WLDP_HOST_ID_GLOBAL"><code>const val WLDP_HOST_ID_GLOBAL: Int = 1</code></div>
+<div class="d" id="WLDP_HOST_ID_VBA"><code>const val WLDP_HOST_ID_VBA: Int = 2</code></div>
+<div class="d" id="WLDP_HOST_ID_WSH"><code>const val WLDP_HOST_ID_WSH: Int = 3</code></div>
+<div class="d" id="WLDP_HOST_ID_POWERSHELL"><code>const val WLDP_HOST_ID_POWERSHELL: Int = 4</code></div>
+<div class="d" id="WLDP_HOST_ID_IE"><code>const val WLDP_HOST_ID_IE: Int = 5</code></div>
+<div class="d" id="WLDP_HOST_ID_MSI"><code>const val WLDP_HOST_ID_MSI: Int = 6</code></div>
+<div class="d" id="WLDP_HOST_ID_ALL"><code>const val WLDP_HOST_ID_ALL: Int = 7</code></div>
+<div class="d" id="WLDP_HOST_ID_MAX"><code>const val WLDP_HOST_ID_MAX: Int = 8</code></div>
+<div class="d" id="KEY_UNKNOWN"><code>const val KEY_UNKNOWN: Int = 0</code></div>
+<div class="d" id="KEY_OVERRIDE"><code>const val KEY_OVERRIDE: Int = 1</code></div>
+<div class="d" id="KEY_ALL_KEYS"><code>const val KEY_ALL_KEYS: Int = 2</code></div>
+<div class="d" id="WLDP_POLICY_SETTING_AV_PERF_MODE"><code>const val WLDP_POLICY_SETTING_AV_PERF_MODE: Int = 1000</code></div>
+<div class="d" id="WLDP_SECURE_SETTING_VALUE_TYPE_BOOLEAN"><code>const val WLDP_SECURE_SETTING_VALUE_TYPE_BOOLEAN: Int = 0</code></div>
+<div class="d" id="WLDP_SECURE_SETTING_VALUE_TYPE_ULONG"><code>const val WLDP_SECURE_SETTING_VALUE_TYPE_ULONG: Int = 1</code></div>
+<div class="d" id="WLDP_SECURE_SETTING_VALUE_TYPE_BINARY"><code>const val WLDP_SECURE_SETTING_VALUE_TYPE_BINARY: Int = 2</code></div>
+<div class="d" id="WLDP_SECURE_SETTING_VALUE_TYPE_STRING"><code>const val WLDP_SECURE_SETTING_VALUE_TYPE_STRING: Int = 3</code></div>
+<div class="d" id="WLDP_WINDOWS_LOCKDOWN_MODE_UNLOCKED"><code>const val WLDP_WINDOWS_LOCKDOWN_MODE_UNLOCKED: Int = 0</code></div>
+<div class="d" id="WLDP_WINDOWS_LOCKDOWN_MODE_TRIAL"><code>const val WLDP_WINDOWS_LOCKDOWN_MODE_TRIAL: Int = 1</code></div>
+<div class="d" id="WLDP_WINDOWS_LOCKDOWN_MODE_LOCKED"><code>const val WLDP_WINDOWS_LOCKDOWN_MODE_LOCKED: Int = 2</code></div>
+<div class="d" id="WLDP_WINDOWS_LOCKDOWN_MODE_MAX"><code>const val WLDP_WINDOWS_LOCKDOWN_MODE_MAX: Int = 3</code></div>
+<div class="d" id="WLDP_WINDOWS_LOCKDOWN_RESTRICTION_NONE"><code>const val WLDP_WINDOWS_LOCKDOWN_RESTRICTION_NONE: Int = 0</code></div>
+<div class="d" id="WLDP_WINDOWS_LOCKDOWN_RESTRICTION_NOUNLOCK"><code>const val WLDP_WINDOWS_LOCKDOWN_RESTRICTION_NOUNLOCK: Int = 1</code></div>
+<div class="d" id="WLDP_WINDOWS_LOCKDOWN_RESTRICTION_NOUNLOCK_PERMANENT"><code>const val WLDP_WINDOWS_LOCKDOWN_RESTRICTION_NOUNLOCK_PERMANENT: Int = 2</code></div>
+<div class="d" id="WLDP_WINDOWS_LOCKDOWN_RESTRICTION_MAX"><code>const val WLDP_WINDOWS_LOCKDOWN_RESTRICTION_MAX: Int = 3</code></div>
+</main>
+</body>
+</html>

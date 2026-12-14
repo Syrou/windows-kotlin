@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Diagnostics.TraceLogging</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Diagnostics.TraceLogging</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-diagnostics-tracelogging:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.diagnostics.tracelogging.*</code></pre>
+<h2>Constants</h2>
+<div class="d" id="WINEVENT_CHANNEL_CLASSIC_TRACE"><code>const val WINEVENT_CHANNEL_CLASSIC_TRACE: Int = 0</code></div>
+<div class="d" id="WINEVENT_CHANNEL_GLOBAL_SYSTEM"><code>const val WINEVENT_CHANNEL_GLOBAL_SYSTEM: Int = 8</code></div>
+<div class="d" id="WINEVENT_CHANNEL_GLOBAL_APPLICATION"><code>const val WINEVENT_CHANNEL_GLOBAL_APPLICATION: Int = 9</code></div>
+<div class="d" id="WINEVENT_CHANNEL_GLOBAL_SECURITY"><code>const val WINEVENT_CHANNEL_GLOBAL_SECURITY: Int = 10</code></div>
+<div class="d" id="WINEVENT_CHANNEL_TRACELOGGING"><code>const val WINEVENT_CHANNEL_TRACELOGGING: Int = 11</code></div>
+<div class="d" id="WINEVENT_CHANNEL_PROVIDERMETADATA"><code>const val WINEVENT_CHANNEL_PROVIDERMETADATA: Int = 12</code></div>
+<div class="d" id="WINEVENT_LEVEL_LOG_ALWAYS"><code>const val WINEVENT_LEVEL_LOG_ALWAYS: Int = 0</code></div>
+<div class="d" id="WINEVENT_LEVEL_CRITICAL"><code>const val WINEVENT_LEVEL_CRITICAL: Int = 1</code></div>
+<div class="d" id="WINEVENT_LEVEL_ERROR"><code>const val WINEVENT_LEVEL_ERROR: Int = 2</code></div>
+<div class="d" id="WINEVENT_LEVEL_WARNING"><code>const val WINEVENT_LEVEL_WARNING: Int = 3</code></div>
+<div class="d" id="WINEVENT_LEVEL_INFO"><code>const val WINEVENT_LEVEL_INFO: Int = 4</code></div>
+<div class="d" id="WINEVENT_LEVEL_VERBOSE"><code>const val WINEVENT_LEVEL_VERBOSE: Int = 5</code></div>
+<div class="d" id="WINEVENT_LEVEL_RESERVED_6"><code>const val WINEVENT_LEVEL_RESERVED_6: Int = 6</code></div>
+<div class="d" id="WINEVENT_LEVEL_RESERVED_7"><code>const val WINEVENT_LEVEL_RESERVED_7: Int = 7</code></div>
+<div class="d" id="WINEVENT_LEVEL_RESERVED_8"><code>const val WINEVENT_LEVEL_RESERVED_8: Int = 8</code></div>
+<div class="d" id="WINEVENT_LEVEL_RESERVED_9"><code>const val WINEVENT_LEVEL_RESERVED_9: Int = 9</code></div>
+<div class="d" id="WINEVENT_LEVEL_RESERVED_10"><code>const val WINEVENT_LEVEL_RESERVED_10: Int = 10</code></div>
+<div class="d" id="WINEVENT_LEVEL_RESERVED_11"><code>const val WINEVENT_LEVEL_RESERVED_11: Int = 11</code></div>
+<div class="d" id="WINEVENT_LEVEL_RESERVED_12"><code>const val WINEVENT_LEVEL_RESERVED_12: Int = 12</code></div>
+<div class="d" id="WINEVENT_LEVEL_RESERVED_13"><code>const val WINEVENT_LEVEL_RESERVED_13: Int = 13</code></div>
+<div class="d" id="WINEVENT_LEVEL_RESERVED_14"><code>const val WINEVENT_LEVEL_RESERVED_14: Int = 14</code></div>
+<div class="d" id="WINEVENT_LEVEL_RESERVED_15"><code>const val WINEVENT_LEVEL_RESERVED_15: Int = 15</code></div>
+<div class="d" id="WINEVENT_OPCODE_INFO"><code>const val WINEVENT_OPCODE_INFO: Int = 0</code></div>
+<div class="d" id="WINEVENT_OPCODE_START"><code>const val WINEVENT_OPCODE_START: Int = 1</code></div>
+<div class="d" id="WINEVENT_OPCODE_STOP"><code>const val WINEVENT_OPCODE_STOP: Int = 2</code></div>
+<div class="d" id="WINEVENT_OPCODE_DC_START"><code>const val WINEVENT_OPCODE_DC_START: Int = 3</code></div>
+<div class="d" id="WINEVENT_OPCODE_DC_STOP"><code>const val WINEVENT_OPCODE_DC_STOP: Int = 4</code></div>
+<div class="d" id="WINEVENT_OPCODE_EXTENSION"><code>const val WINEVENT_OPCODE_EXTENSION: Int = 5</code></div>
+<div class="d" id="WINEVENT_OPCODE_REPLY"><code>const val WINEVENT_OPCODE_REPLY: Int = 6</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESUME"><code>const val WINEVENT_OPCODE_RESUME: Int = 7</code></div>
+<div class="d" id="WINEVENT_OPCODE_SUSPEND"><code>const val WINEVENT_OPCODE_SUSPEND: Int = 8</code></div>
+<div class="d" id="WINEVENT_OPCODE_SEND"><code>const val WINEVENT_OPCODE_SEND: Int = 9</code></div>
+<div class="d" id="WINEVENT_OPCODE_RECEIVE"><code>const val WINEVENT_OPCODE_RECEIVE: Int = 240</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_241"><code>const val WINEVENT_OPCODE_RESERVED_241: Int = 241</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_242"><code>const val WINEVENT_OPCODE_RESERVED_242: Int = 242</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_243"><code>const val WINEVENT_OPCODE_RESERVED_243: Int = 243</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_244"><code>const val WINEVENT_OPCODE_RESERVED_244: Int = 244</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_245"><code>const val WINEVENT_OPCODE_RESERVED_245: Int = 245</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_246"><code>const val WINEVENT_OPCODE_RESERVED_246: Int = 246</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_247"><code>const val WINEVENT_OPCODE_RESERVED_247: Int = 247</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_248"><code>const val WINEVENT_OPCODE_RESERVED_248: Int = 248</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_249"><code>const val WINEVENT_OPCODE_RESERVED_249: Int = 249</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_250"><code>const val WINEVENT_OPCODE_RESERVED_250: Int = 250</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_251"><code>const val WINEVENT_OPCODE_RESERVED_251: Int = 251</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_252"><code>const val WINEVENT_OPCODE_RESERVED_252: Int = 252</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_253"><code>const val WINEVENT_OPCODE_RESERVED_253: Int = 253</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_254"><code>const val WINEVENT_OPCODE_RESERVED_254: Int = 254</code></div>
+<div class="d" id="WINEVENT_OPCODE_RESERVED_255"><code>const val WINEVENT_OPCODE_RESERVED_255: Int = 255</code></div>
+<div class="d" id="WINEVENT_TASK_NONE"><code>const val WINEVENT_TASK_NONE: Int = 0</code></div>
+<div class="d" id="WINEVT_KEYWORD_ANY"><code>const val WINEVT_KEYWORD_ANY: Int = 0</code></div>
+<div class="d" id="WINEVENT_KEYWORD_RESPONSE_TIME"><code>const val WINEVENT_KEYWORD_RESPONSE_TIME: Long = 281474976710656L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_RESERVED_49"><code>const val WINEVENT_KEYWORD_RESERVED_49: Long = 562949953421312L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_WDI_DIAG"><code>const val WINEVENT_KEYWORD_WDI_DIAG: Long = 1125899906842624L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_SQM"><code>const val WINEVENT_KEYWORD_SQM: Long = 2251799813685248L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_AUDIT_FAILURE"><code>const val WINEVENT_KEYWORD_AUDIT_FAILURE: Long = 4503599627370496L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_AUDIT_SUCCESS"><code>const val WINEVENT_KEYWORD_AUDIT_SUCCESS: Long = 9007199254740992L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_CORRELATION_HINT"><code>const val WINEVENT_KEYWORD_CORRELATION_HINT: Long = 18014398509481984L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_EVENTLOG_CLASSIC"><code>const val WINEVENT_KEYWORD_EVENTLOG_CLASSIC: Long = 36028797018963968L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_RESERVED_56"><code>const val WINEVENT_KEYWORD_RESERVED_56: Long = 72057594037927936L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_RESERVED_57"><code>const val WINEVENT_KEYWORD_RESERVED_57: Long = 144115188075855872L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_RESERVED_58"><code>const val WINEVENT_KEYWORD_RESERVED_58: Long = 288230376151711744L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_RESERVED_59"><code>const val WINEVENT_KEYWORD_RESERVED_59: Long = 576460752303423488L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_RESERVED_60"><code>const val WINEVENT_KEYWORD_RESERVED_60: Long = 1152921504606846976L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_RESERVED_61"><code>const val WINEVENT_KEYWORD_RESERVED_61: Long = 2305843009213693952L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_RESERVED_62"><code>const val WINEVENT_KEYWORD_RESERVED_62: Long = 4611686018427387904L</code></div>
+<div class="d" id="WINEVENT_KEYWORD_RESERVED_63"><code>const val WINEVENT_KEYWORD_RESERVED_63: ULong = 0x8000000000000000uL</code></div>
+<div class="d" id="MSG_category_Devices"><code>const val MSG_category_Devices: Int = 1</code></div>
+<div class="d" id="MSG_category_Disk"><code>const val MSG_category_Disk: Int = 2</code></div>
+<div class="d" id="MSG_category_Printers"><code>const val MSG_category_Printers: Int = 3</code></div>
+<div class="d" id="MSG_category_Services"><code>const val MSG_category_Services: Int = 4</code></div>
+<div class="d" id="MSG_category_Shell"><code>const val MSG_category_Shell: Int = 5</code></div>
+<div class="d" id="MSG_category_SystemEvent"><code>const val MSG_category_SystemEvent: Int = 6</code></div>
+<div class="d" id="MSG_category_Network"><code>const val MSG_category_Network: Int = 7</code></div>
+<div class="d" id="MSG_channel_Application"><code>const val MSG_channel_Application: Int = 256</code></div>
+<div class="d" id="MSG_channel_Security"><code>const val MSG_channel_Security: Int = 257</code></div>
+<div class="d" id="MSG_channel_System"><code>const val MSG_channel_System: Int = 258</code></div>
+<div class="d" id="MSG_keyword_AnyKeyword"><code>const val MSG_keyword_AnyKeyword: Int = 268435456</code></div>
+<div class="d" id="MSG_keyword_ResponseTime"><code>const val MSG_keyword_ResponseTime: Int = 268435505</code></div>
+<div class="d" id="MSG_keyword_WDIDiag"><code>const val MSG_keyword_WDIDiag: Int = 268435507</code></div>
+<div class="d" id="MSG_keyword_SQM"><code>const val MSG_keyword_SQM: Int = 268435508</code></div>
+<div class="d" id="MSG_keyword_AuditFailure"><code>const val MSG_keyword_AuditFailure: Int = 268435509</code></div>
+<div class="d" id="MSG_keyword_AuditSuccess"><code>const val MSG_keyword_AuditSuccess: Int = 268435510</code></div>
+<div class="d" id="MSG_keyword_CorrelationHint"><code>const val MSG_keyword_CorrelationHint: Int = 268435511</code></div>
+<div class="d" id="MSG_keyword_Classic"><code>const val MSG_keyword_Classic: Int = 268435512</code></div>
+<div class="d" id="MSG_opcode_Info"><code>const val MSG_opcode_Info: Int = 805306368</code></div>
+<div class="d" id="MSG_opcode_Start"><code>const val MSG_opcode_Start: Int = 805371904</code></div>
+<div class="d" id="MSG_opcode_Stop"><code>const val MSG_opcode_Stop: Int = 805437440</code></div>
+<div class="d" id="MSG_opcode_DCStart"><code>const val MSG_opcode_DCStart: Int = 805502976</code></div>
+<div class="d" id="MSG_opcode_DCStop"><code>const val MSG_opcode_DCStop: Int = 805568512</code></div>
+<div class="d" id="MSG_opcode_Extension"><code>const val MSG_opcode_Extension: Int = 805634048</code></div>
+<div class="d" id="MSG_opcode_Reply"><code>const val MSG_opcode_Reply: Int = 805699584</code></div>
+<div class="d" id="MSG_opcode_Resume"><code>const val MSG_opcode_Resume: Int = 805765120</code></div>
+<div class="d" id="MSG_opcode_Suspend"><code>const val MSG_opcode_Suspend: Int = 805830656</code></div>
+<div class="d" id="MSG_opcode_Send"><code>const val MSG_opcode_Send: Int = 805896192</code></div>
+<div class="d" id="MSG_opcode_Receive"><code>const val MSG_opcode_Receive: Int = 821035008</code></div>
+<div class="d" id="MSG_level_LogAlways"><code>const val MSG_level_LogAlways: Int = 1342177280</code></div>
+<div class="d" id="MSG_level_Critical"><code>const val MSG_level_Critical: Int = 1342177281</code></div>
+<div class="d" id="MSG_level_Error"><code>const val MSG_level_Error: Int = 1342177282</code></div>
+<div class="d" id="MSG_level_Warning"><code>const val MSG_level_Warning: Int = 1342177283</code></div>
+<div class="d" id="MSG_level_Informational"><code>const val MSG_level_Informational: Int = 1342177284</code></div>
+<div class="d" id="MSG_level_Verbose"><code>const val MSG_level_Verbose: Int = 1342177285</code></div>
+<div class="d" id="MSG_task_None"><code>const val MSG_task_None: Int = 1879048192</code></div>
+<div class="d" id="MSG_channel_TraceClassic"><code>const val MSG_channel_TraceClassic: Int = -1879048191</code></div>
+<div class="d" id="MSG_channel_TraceLogging"><code>const val MSG_channel_TraceLogging: Int = -1879048190</code></div>
+<div class="d" id="MSG_channel_ProviderMetadata"><code>const val MSG_channel_ProviderMetadata: Int = -1879048189</code></div>
+</main>
+</body>
+</html>

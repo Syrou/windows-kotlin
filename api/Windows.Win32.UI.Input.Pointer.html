@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.Input.Pointer</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.Input.Pointer</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-input-pointer:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.input.pointer.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="HSYNTHETICPOINTERDEVICE"><code>typealias HSYNTHETICPOINTERDEVICE = COpaquePointer?</code></div>
+<div class="d" id="INPUT_INJECTION_VALUE"><code>class INPUT_INJECTION_VALUE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-input_injection_value">Microsoft</a><ul><li><code>var page: UShort</code></li><li><code>var usage: UShort</code></li><li><code>var value: Int</code></li><li><code>var index: UShort</code></li></ul></div>
+<div class="d" id="INPUT_TRANSFORM"><code>class INPUT_TRANSFORM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-input_transform">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="POINTER_BUTTON_CHANGE_TYPE"><code>typealias POINTER_BUTTON_CHANGE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-pointer_button_change_type">Microsoft</a></div>
+<div class="d" id="POINTER_DEVICE_CURSOR_INFO"><code>class POINTER_DEVICE_CURSOR_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-pointer_device_cursor_info">Microsoft</a><ul><li><code>var cursorId: UInt</code></li><li><code>var cursor: Int</code></li></ul></div>
+<div class="d" id="POINTER_DEVICE_CURSOR_TYPE"><code>typealias POINTER_DEVICE_CURSOR_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-pointer_device_cursor_type">Microsoft</a></div>
+<div class="d" id="POINTER_DEVICE_INFO"><code>class POINTER_DEVICE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-pointer_device_info">Microsoft</a><ul><li><code>var displayOrientation: UInt</code></li><li><code>var device: COpaquePointer?</code></li><li><code>var pointerDeviceType: Int</code></li><li><code>var monitor: COpaquePointer?</code></li><li><code>var startingCursorId: UInt</code></li><li><code>var maxActiveContacts: UShort</code></li><li><code>val productString: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="POINTER_DEVICE_PROPERTY"><code>class POINTER_DEVICE_PROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-pointer_device_property">Microsoft</a><ul><li><code>var logicalMin: Int</code></li><li><code>var logicalMax: Int</code></li><li><code>var physicalMin: Int</code></li><li><code>var physicalMax: Int</code></li><li><code>var unit: UInt</code></li><li><code>var unitExponent: UInt</code></li><li><code>var usagePageId: UShort</code></li><li><code>var usageId: UShort</code></li></ul></div>
+<div class="d" id="POINTER_DEVICE_TYPE"><code>typealias POINTER_DEVICE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-pointer_device_type">Microsoft</a></div>
+<div class="d" id="POINTER_FEEDBACK_MODE"><code>typealias POINTER_FEEDBACK_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-pointer_feedback_mode">Microsoft</a></div>
+<div class="d" id="POINTER_FLAGS"><code>typealias POINTER_FLAGS = UInt</code></div>
+<div class="d" id="POINTER_INFO"><code>class POINTER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-pointer_info">Microsoft</a><ul><li><code>var pointerType: Int</code></li><li><code>var pointerId: UInt</code></li><li><code>var frameId: UInt</code></li><li><code>var pointerFlags: UInt</code></li><li><code>var sourceDevice: COpaquePointer?</code></li><li><code>var hwndTarget: COpaquePointer?</code></li><li><code>val ptPixelLocation: platform.windows.POINT</code></li><li><code>val ptHimetricLocation: platform.windows.POINT</code></li><li><code>val ptPixelLocationRaw: platform.windows.POINT</code></li><li><code>val ptHimetricLocationRaw: platform.windows.POINT</code></li><li><code>var dwTime: UInt</code></li><li><code>var historyCount: UInt</code></li><li><code>var InputData: Int</code></li><li><code>var dwKeyStates: UInt</code></li><li><code>var PerformanceCount: ULong</code></li><li><code>var ButtonChangeType: Int</code></li></ul></div>
+<div class="d" id="POINTER_PEN_INFO"><code>class POINTER_PEN_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-pointer_pen_info">Microsoft</a><ul><li><code>val pointerInfo: POINTER_INFO</code></li><li><code>var penFlags: UInt</code></li><li><code>var penMask: UInt</code></li><li><code>var pressure: UInt</code></li><li><code>var rotation: UInt</code></li><li><code>var tiltX: Int</code></li><li><code>var tiltY: Int</code></li></ul></div>
+<div class="d" id="POINTER_TOUCH_INFO"><code>class POINTER_TOUCH_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-pointer_touch_info">Microsoft</a><ul><li><code>val pointerInfo: POINTER_INFO</code></li><li><code>var touchFlags: UInt</code></li><li><code>var touchMask: UInt</code></li><li><code>val rcContact: platform.windows.RECT</code></li><li><code>val rcContactRaw: platform.windows.RECT</code></li><li><code>var orientation: UInt</code></li><li><code>var pressure: UInt</code></li></ul></div>
+<div class="d" id="POINTER_TYPE_INFO"><code>class POINTER_TYPE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-pointer_type_info">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var type: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="TOUCHPAD_ACTION"><code>typealias TOUCHPAD_ACTION = Int</code></div>
+<div class="d" id="TOUCH_FEEDBACK_MODE"><code>typealias TOUCH_FEEDBACK_MODE = UInt</code></div>
+<h2>Functions</h2>
+<div class="d" id="GetUnpredictedMessagePos"><code>fun GetUnpredictedMessagePos(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getunpredictedmessagepos">Microsoft</a></div>
+<div class="d" id="InitializeTouchInjection"><code>fun InitializeTouchInjection(maxCount: UInt, dwMode: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-initializetouchinjection">Microsoft</a></div>
+<div class="d" id="InjectTouchInput"><code>fun InjectTouchInput(count: UInt, contacts: CPointer&lt;*&gt;?): Int<br>fun InjectTouchInput(count: UInt, contacts: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-injecttouchinput">Microsoft</a></div>
+<div class="d" id="GetPointerType"><code>fun GetPointerType(pointerId: UInt, pointerType: CPointer&lt;*&gt;?): Int<br>fun GetPointerType(pointerId: UInt, pointerType: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointertype">Microsoft</a></div>
+<div class="d" id="GetPointerCursorId"><code>fun GetPointerCursorId(pointerId: UInt, cursorId: CPointer&lt;*&gt;?): Int<br>fun GetPointerCursorId(pointerId: UInt, cursorId: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointercursorid">Microsoft</a></div>
+<div class="d" id="GetPointerInfo"><code>fun GetPointerInfo(pointerId: UInt, pointerInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerInfo(pointerId: UInt, pointerInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerinfo">Microsoft</a></div>
+<div class="d" id="GetPointerInfoHistory"><code>fun GetPointerInfoHistory(pointerId: UInt, entriesCount: CPointer&lt;*&gt;?, pointerInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerInfoHistory(pointerId: UInt, entriesCount: CValuesRef&lt;*&gt;?, pointerInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerinfohistory">Microsoft</a></div>
+<div class="d" id="GetPointerFrameInfo"><code>fun GetPointerFrameInfo(pointerId: UInt, pointerCount: CPointer&lt;*&gt;?, pointerInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerFrameInfo(pointerId: UInt, pointerCount: CValuesRef&lt;*&gt;?, pointerInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerframeinfo">Microsoft</a></div>
+<div class="d" id="GetPointerFrameInfoHistory"><code>fun GetPointerFrameInfoHistory(pointerId: UInt, entriesCount: CPointer&lt;*&gt;?, pointerCount: CPointer&lt;*&gt;?, pointerInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerFrameInfoHistory(pointerId: UInt, entriesCount: CValuesRef&lt;*&gt;?, pointerCount: CValuesRef&lt;*&gt;?, pointerInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerframeinfohistory">Microsoft</a></div>
+<div class="d" id="GetPointerTouchInfo"><code>fun GetPointerTouchInfo(pointerId: UInt, touchInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerTouchInfo(pointerId: UInt, touchInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointertouchinfo">Microsoft</a></div>
+<div class="d" id="GetPointerTouchInfoHistory"><code>fun GetPointerTouchInfoHistory(pointerId: UInt, entriesCount: CPointer&lt;*&gt;?, touchInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerTouchInfoHistory(pointerId: UInt, entriesCount: CValuesRef&lt;*&gt;?, touchInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointertouchinfohistory">Microsoft</a></div>
+<div class="d" id="GetPointerFrameTouchInfo"><code>fun GetPointerFrameTouchInfo(pointerId: UInt, pointerCount: CPointer&lt;*&gt;?, touchInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerFrameTouchInfo(pointerId: UInt, pointerCount: CValuesRef&lt;*&gt;?, touchInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerframetouchinfo">Microsoft</a></div>
+<div class="d" id="GetPointerFrameTouchInfoHistory"><code>fun GetPointerFrameTouchInfoHistory(pointerId: UInt, entriesCount: CPointer&lt;*&gt;?, pointerCount: CPointer&lt;*&gt;?, touchInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerFrameTouchInfoHistory(pointerId: UInt, entriesCount: CValuesRef&lt;*&gt;?, pointerCount: CValuesRef&lt;*&gt;?, touchInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerframetouchinfohistory">Microsoft</a></div>
+<div class="d" id="GetPointerPenInfo"><code>fun GetPointerPenInfo(pointerId: UInt, penInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerPenInfo(pointerId: UInt, penInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerpeninfo">Microsoft</a></div>
+<div class="d" id="GetPointerPenInfoHistory"><code>fun GetPointerPenInfoHistory(pointerId: UInt, entriesCount: CPointer&lt;*&gt;?, penInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerPenInfoHistory(pointerId: UInt, entriesCount: CValuesRef&lt;*&gt;?, penInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerpeninfohistory">Microsoft</a></div>
+<div class="d" id="GetPointerFramePenInfo"><code>fun GetPointerFramePenInfo(pointerId: UInt, pointerCount: CPointer&lt;*&gt;?, penInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerFramePenInfo(pointerId: UInt, pointerCount: CValuesRef&lt;*&gt;?, penInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerframepeninfo">Microsoft</a></div>
+<div class="d" id="GetPointerFramePenInfoHistory"><code>fun GetPointerFramePenInfoHistory(pointerId: UInt, entriesCount: CPointer&lt;*&gt;?, pointerCount: CPointer&lt;*&gt;?, penInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerFramePenInfoHistory(pointerId: UInt, entriesCount: CValuesRef&lt;*&gt;?, pointerCount: CValuesRef&lt;*&gt;?, penInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerframepeninfohistory">Microsoft</a></div>
+<div class="d" id="GetPointerTouchpadInfo"><code>fun GetPointerTouchpadInfo(pointerId: UInt, touchpadInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerTouchpadInfo(pointerId: UInt, touchpadInfo: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetPointerTouchpadInfoHistory"><code>fun GetPointerTouchpadInfoHistory(pointerId: UInt, entriesCount: CPointer&lt;*&gt;?, touchpadInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerTouchpadInfoHistory(pointerId: UInt, entriesCount: CValuesRef&lt;*&gt;?, touchpadInfo: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetPointerFrameTouchpadInfo"><code>fun GetPointerFrameTouchpadInfo(pointerId: UInt, pointerCount: CPointer&lt;*&gt;?, touchpadInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerFrameTouchpadInfo(pointerId: UInt, pointerCount: CValuesRef&lt;*&gt;?, touchpadInfo: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetPointerFrameTouchpadInfoHistory"><code>fun GetPointerFrameTouchpadInfoHistory(pointerId: UInt, entriesCount: CPointer&lt;*&gt;?, pointerCount: CPointer&lt;*&gt;?, touchpadInfo: CPointer&lt;*&gt;?): Int<br>fun GetPointerFrameTouchpadInfoHistory(pointerId: UInt, entriesCount: CValuesRef&lt;*&gt;?, pointerCount: CValuesRef&lt;*&gt;?, touchpadInfo: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SkipPointerFrameMessages"><code>fun SkipPointerFrameMessages(pointerId: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-skippointerframemessages">Microsoft</a></div>
+<div class="d" id="InjectSyntheticPointerInput"><code>fun InjectSyntheticPointerInput(device: CPointer&lt;*&gt;?, pointerInfo: CPointer&lt;*&gt;?, count: UInt): Int<br>fun InjectSyntheticPointerInput(device: CValuesRef&lt;*&gt;?, pointerInfo: CValuesRef&lt;*&gt;?, count: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-injectsyntheticpointerinput">Microsoft</a></div>
+<div class="d" id="DestroySyntheticPointerDevice"><code>fun DestroySyntheticPointerDevice(device: CPointer&lt;*&gt;?): Unit<br>fun DestroySyntheticPointerDevice(device: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-destroysyntheticpointerdevice">Microsoft</a></div>
+<div class="d" id="InjectTouchpadAction"><code>fun InjectTouchpadAction(hDevice: CPointer&lt;*&gt;?, action: Int): Int<br>fun InjectTouchpadAction(hDevice: CValuesRef&lt;*&gt;?, action: Int): Int</code></div>
+<div class="d" id="EnableMouseInPointer"><code>fun EnableMouseInPointer(fEnable: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enablemouseinpointer">Microsoft</a></div>
+<div class="d" id="IsMouseInPointerEnabled"><code>fun IsMouseInPointerEnabled(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-ismouseinpointerenabled">Microsoft</a></div>
+<div class="d" id="GetPointerInputTransform"><code>fun GetPointerInputTransform(pointerId: UInt, historyCount: UInt, inputTransform: CPointer&lt;*&gt;?): Int<br>fun GetPointerInputTransform(pointerId: UInt, historyCount: UInt, inputTransform: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerinputtransform">Microsoft</a></div>
+<div class="d" id="GetPointerDevices"><code>fun GetPointerDevices(deviceCount: CPointer&lt;*&gt;?, pointerDevices: CPointer&lt;*&gt;?): Int<br>fun GetPointerDevices(deviceCount: CValuesRef&lt;*&gt;?, pointerDevices: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerdevices">Microsoft</a></div>
+<div class="d" id="GetPointerDevice"><code>fun GetPointerDevice(device: CPointer&lt;*&gt;?, pointerDevice: CPointer&lt;*&gt;?): Int<br>fun GetPointerDevice(device: CValuesRef&lt;*&gt;?, pointerDevice: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerdevice">Microsoft</a></div>
+<div class="d" id="GetPointerDeviceProperties"><code>fun GetPointerDeviceProperties(device: CPointer&lt;*&gt;?, propertyCount: CPointer&lt;*&gt;?, pointerProperties: CPointer&lt;*&gt;?): Int<br>fun GetPointerDeviceProperties(device: CValuesRef&lt;*&gt;?, propertyCount: CValuesRef&lt;*&gt;?, pointerProperties: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerdeviceproperties">Microsoft</a></div>
+<div class="d" id="GetPointerDeviceRects"><code>fun GetPointerDeviceRects(device: CPointer&lt;*&gt;?, pointerDeviceRect: CPointer&lt;*&gt;?, displayRect: CPointer&lt;*&gt;?): Int<br>fun GetPointerDeviceRects(device: CValuesRef&lt;*&gt;?, pointerDeviceRect: CValuesRef&lt;*&gt;?, displayRect: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerdevicerects">Microsoft</a></div>
+<div class="d" id="GetPointerDeviceCursors"><code>fun GetPointerDeviceCursors(device: CPointer&lt;*&gt;?, cursorCount: CPointer&lt;*&gt;?, deviceCursors: CPointer&lt;*&gt;?): Int<br>fun GetPointerDeviceCursors(device: CValuesRef&lt;*&gt;?, cursorCount: CValuesRef&lt;*&gt;?, deviceCursors: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpointerdevicecursors">Microsoft</a></div>
+<div class="d" id="GetRawPointerDeviceData"><code>fun GetRawPointerDeviceData(pointerId: UInt, historyCount: UInt, propertiesCount: UInt, pProperties: CPointer&lt;*&gt;?, pValues: CPointer&lt;*&gt;?): Int<br>fun GetRawPointerDeviceData(pointerId: UInt, historyCount: UInt, propertiesCount: UInt, pProperties: CValuesRef&lt;*&gt;?, pValues: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawpointerdevicedata">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="POINTER_CHANGE_NONE"><code>const val POINTER_CHANGE_NONE: Int = 0</code></div>
+<div class="d" id="POINTER_CHANGE_FIRSTBUTTON_DOWN"><code>const val POINTER_CHANGE_FIRSTBUTTON_DOWN: Int = 1</code></div>
+<div class="d" id="POINTER_CHANGE_FIRSTBUTTON_UP"><code>const val POINTER_CHANGE_FIRSTBUTTON_UP: Int = 2</code></div>
+<div class="d" id="POINTER_CHANGE_SECONDBUTTON_DOWN"><code>const val POINTER_CHANGE_SECONDBUTTON_DOWN: Int = 3</code></div>
+<div class="d" id="POINTER_CHANGE_SECONDBUTTON_UP"><code>const val POINTER_CHANGE_SECONDBUTTON_UP: Int = 4</code></div>
+<div class="d" id="POINTER_CHANGE_THIRDBUTTON_DOWN"><code>const val POINTER_CHANGE_THIRDBUTTON_DOWN: Int = 5</code></div>
+<div class="d" id="POINTER_CHANGE_THIRDBUTTON_UP"><code>const val POINTER_CHANGE_THIRDBUTTON_UP: Int = 6</code></div>
+<div class="d" id="POINTER_CHANGE_FOURTHBUTTON_DOWN"><code>const val POINTER_CHANGE_FOURTHBUTTON_DOWN: Int = 7</code></div>
+<div class="d" id="POINTER_CHANGE_FOURTHBUTTON_UP"><code>const val POINTER_CHANGE_FOURTHBUTTON_UP: Int = 8</code></div>
+<div class="d" id="POINTER_CHANGE_FIFTHBUTTON_DOWN"><code>const val POINTER_CHANGE_FIFTHBUTTON_DOWN: Int = 9</code></div>
+<div class="d" id="POINTER_CHANGE_FIFTHBUTTON_UP"><code>const val POINTER_CHANGE_FIFTHBUTTON_UP: Int = 10</code></div>
+<div class="d" id="POINTER_DEVICE_CURSOR_TYPE_UNKNOWN"><code>const val POINTER_DEVICE_CURSOR_TYPE_UNKNOWN: Int = 0</code></div>
+<div class="d" id="POINTER_DEVICE_CURSOR_TYPE_TIP"><code>const val POINTER_DEVICE_CURSOR_TYPE_TIP: Int = 1</code></div>
+<div class="d" id="POINTER_DEVICE_CURSOR_TYPE_ERASER"><code>const val POINTER_DEVICE_CURSOR_TYPE_ERASER: Int = 2</code></div>
+<div class="d" id="POINTER_DEVICE_CURSOR_TYPE_MAX"><code>const val POINTER_DEVICE_CURSOR_TYPE_MAX: Int = -1</code></div>
+<div class="d" id="POINTER_DEVICE_TYPE_INTEGRATED_PEN"><code>const val POINTER_DEVICE_TYPE_INTEGRATED_PEN: Int = 1</code></div>
+<div class="d" id="POINTER_DEVICE_TYPE_EXTERNAL_PEN"><code>const val POINTER_DEVICE_TYPE_EXTERNAL_PEN: Int = 2</code></div>
+<div class="d" id="POINTER_DEVICE_TYPE_TOUCH"><code>const val POINTER_DEVICE_TYPE_TOUCH: Int = 3</code></div>
+<div class="d" id="POINTER_DEVICE_TYPE_TOUCH_PAD"><code>const val POINTER_DEVICE_TYPE_TOUCH_PAD: Int = 4</code></div>
+<div class="d" id="POINTER_DEVICE_TYPE_MAX"><code>const val POINTER_DEVICE_TYPE_MAX: Int = -1</code></div>
+<div class="d" id="POINTER_FEEDBACK_DEFAULT"><code>const val POINTER_FEEDBACK_DEFAULT: Int = 1</code></div>
+<div class="d" id="POINTER_FEEDBACK_INDIRECT"><code>const val POINTER_FEEDBACK_INDIRECT: Int = 2</code></div>
+<div class="d" id="POINTER_FEEDBACK_NONE"><code>const val POINTER_FEEDBACK_NONE: Int = 3</code></div>
+<div class="d" id="POINTER_FLAG_NONE"><code>const val POINTER_FLAG_NONE: UInt = 0x0u</code></div>
+<div class="d" id="POINTER_FLAG_NEW"><code>const val POINTER_FLAG_NEW: UInt = 0x1u</code></div>
+<div class="d" id="POINTER_FLAG_INRANGE"><code>const val POINTER_FLAG_INRANGE: UInt = 0x2u</code></div>
+<div class="d" id="POINTER_FLAG_INCONTACT"><code>const val POINTER_FLAG_INCONTACT: UInt = 0x4u</code></div>
+<div class="d" id="POINTER_FLAG_FIRSTBUTTON"><code>const val POINTER_FLAG_FIRSTBUTTON: UInt = 0x10u</code></div>
+<div class="d" id="POINTER_FLAG_SECONDBUTTON"><code>const val POINTER_FLAG_SECONDBUTTON: UInt = 0x20u</code></div>
+<div class="d" id="POINTER_FLAG_THIRDBUTTON"><code>const val POINTER_FLAG_THIRDBUTTON: UInt = 0x40u</code></div>
+<div class="d" id="POINTER_FLAG_FOURTHBUTTON"><code>const val POINTER_FLAG_FOURTHBUTTON: UInt = 0x80u</code></div>
+<div class="d" id="POINTER_FLAG_FIFTHBUTTON"><code>const val POINTER_FLAG_FIFTHBUTTON: UInt = 0x100u</code></div>
+<div class="d" id="POINTER_FLAG_PRIMARY"><code>const val POINTER_FLAG_PRIMARY: UInt = 0x2000u</code></div>
+<div class="d" id="POINTER_FLAG_CONFIDENCE"><code>const val POINTER_FLAG_CONFIDENCE: UInt = 0x4000u</code></div>
+<div class="d" id="POINTER_FLAG_CANCELED"><code>const val POINTER_FLAG_CANCELED: UInt = 0x8000u</code></div>
+<div class="d" id="POINTER_FLAG_DOWN"><code>const val POINTER_FLAG_DOWN: UInt = 0x10000u</code></div>
+<div class="d" id="POINTER_FLAG_UPDATE"><code>const val POINTER_FLAG_UPDATE: UInt = 0x20000u</code></div>
+<div class="d" id="POINTER_FLAG_UP"><code>const val POINTER_FLAG_UP: UInt = 0x40000u</code></div>
+<div class="d" id="POINTER_FLAG_WHEEL"><code>const val POINTER_FLAG_WHEEL: UInt = 0x80000u</code></div>
+<div class="d" id="POINTER_FLAG_HWHEEL"><code>const val POINTER_FLAG_HWHEEL: UInt = 0x100000u</code></div>
+<div class="d" id="POINTER_FLAG_CAPTURECHANGED"><code>const val POINTER_FLAG_CAPTURECHANGED: UInt = 0x200000u</code></div>
+<div class="d" id="POINTER_FLAG_HASTRANSFORM"><code>const val POINTER_FLAG_HASTRANSFORM: UInt = 0x400000u</code></div>
+<div class="d" id="TA_3FINGER_TAP"><code>const val TA_3FINGER_TAP: Int = 0</code></div>
+<div class="d" id="TA_3FINGER_PRESS"><code>const val TA_3FINGER_PRESS: Int = 1</code></div>
+<div class="d" id="TA_3FINGER_RELEASE"><code>const val TA_3FINGER_RELEASE: Int = 2</code></div>
+<div class="d" id="TA_4FINGER_TAP"><code>const val TA_4FINGER_TAP: Int = 3</code></div>
+<div class="d" id="TA_4FINGER_PRESS"><code>const val TA_4FINGER_PRESS: Int = 4</code></div>
+<div class="d" id="TA_4FINGER_RELEASE"><code>const val TA_4FINGER_RELEASE: Int = 5</code></div>
+<div class="d" id="TA_5FINGER_TAP"><code>const val TA_5FINGER_TAP: Int = 6</code></div>
+<div class="d" id="TA_5FINGER_PRESS"><code>const val TA_5FINGER_PRESS: Int = 7</code></div>
+<div class="d" id="TA_5FINGER_RELEASE"><code>const val TA_5FINGER_RELEASE: Int = 8</code></div>
+<div class="d" id="TA_INERTIA_STOP"><code>const val TA_INERTIA_STOP: Int = 9</code></div>
+<div class="d" id="TA_INERTIA_END"><code>const val TA_INERTIA_END: Int = 10</code></div>
+<div class="d" id="TOUCH_FEEDBACK_DEFAULT"><code>const val TOUCH_FEEDBACK_DEFAULT: UInt = 0x1u</code></div>
+<div class="d" id="TOUCH_FEEDBACK_INDIRECT"><code>const val TOUCH_FEEDBACK_INDIRECT: UInt = 0x2u</code></div>
+<div class="d" id="TOUCH_FEEDBACK_NONE"><code>const val TOUCH_FEEDBACK_NONE: UInt = 0x3u</code></div>
+</main>
+</body>
+</html>

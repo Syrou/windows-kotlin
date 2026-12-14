@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Security.Authorization.AppCapabilityAccess</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Security.Authorization.AppCapabilityAccess</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-security-authorization-appcapabilityaccess:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.security.authorization.appcapabilityaccess.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.security.authorization.appcapabilityaccess">Microsoft's documentation of Windows.Security.Authorization.AppCapabilityAccess</a></p>
+<h2>Types</h2>
+<div class="d" id="IIterator_String"><code>class IIterator_String(ptr: COpaquePointer) : ComIterator&lt;String&gt;(ptr)</code><ul><li><code>override val current: String</code></li><li><code>override val hasCurrent: Boolean</code></li><li><code>override fun moveNext(): Boolean</code></li><li><code>IIterator_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterable_String"><code>class IIterable_String(ptr: COpaquePointer) : ComIterable&lt;String&gt;(ptr)</code><ul><li><code>override fun first(): windows.security.authorization.appcapabilityaccess.IIterator_String?</code></li><li><code>IIterable_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMapView_String_AppCapabilityAccessStatus"><code>class IMapView_String_AppCapabilityAccessStatus(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>fun lookup(key: String): Int</code></li><li><code>val size: UInt</code></li><li><code>operator fun contains(key: String): Boolean</code></li><li><code>IMapView_String_AppCapabilityAccessStatus.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppCapability"><code>class AppCapability(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.Authorization.AppCapabilityAccess.AppCapability">Microsoft</a><ul><li><code>val capabilityName: String</code></li><li><code>val user: windows.system.User?</code></li><li><code>fun checkAccess(): Int</code></li><li><code>fun onAccessChanged(handler: (windows.security.authorization.appcapabilityaccess.AppCapability?, windows.security.authorization.appcapabilityaccess.AppCapabilityAccessChangedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>var displayMessage: String</code></li><li><code>AppCapability.IID: CValue&lt;GUID&gt;</code></li><li><code>AppCapability.create(capabilityName: String): windows.security.authorization.appcapabilityaccess.AppCapability?</code></li><li><code>AppCapability.createWithProcessIdForUser(user: windows.system.User?, capabilityName: String, pid: UInt): windows.security.authorization.appcapabilityaccess.AppCapability?</code></li></ul></div>
+<div class="d" id="AppCapabilityAccessChangedEventArgs"><code>class AppCapabilityAccessChangedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.Authorization.AppCapabilityAccess.AppCapabilityAccessChangedEventArgs">Microsoft</a><ul><li><code>AppCapabilityAccessChangedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppCapabilityAccessStatus"><code>object AppCapabilityAccessStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Security.Authorization.AppCapabilityAccess.AppCapabilityAccessStatus">Microsoft</a><ul><li><code>const val DeniedBySystem: Int = 0</code></li><li><code>const val NotDeclaredByApp: Int = 1</code></li><li><code>const val DeniedByUser: Int = 2</code></li><li><code>const val UserPromptRequired: Int = 3</code></li><li><code>const val Allowed: Int = 4</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_AppCapabilityAccessStatus"><code>val IID_IAsyncOperation_AppCapabilityAccessStatus: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterable_String"><code>val IID_IIterable_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterator_String"><code>val IID_IIterator_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_IMapView_String_AppCapabilityAccessStatus"><code>val IID_IAsyncOperation_IMapView_String_AppCapabilityAccessStatus: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Management.MobileDeviceManagementRegistration</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Management.MobileDeviceManagementRegistration</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-management-mobiledevicemanagementregistration:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.management.mobiledevicemanagementregistration.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="MANAGEMENT_REGISTRATION_INFO"><code>class MANAGEMENT_REGISTRATION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var fDeviceRegisteredWithManagement: Int</code></li><li><code>var dwDeviceRegistionKind: UInt</code></li><li><code>var pszUPN: COpaquePointer?</code></li><li><code>var pszMDMServiceUri: COpaquePointer?</code></li></ul></div>
+<div class="d" id="MANAGEMENT_SERVICE_INFO"><code>class MANAGEMENT_SERVICE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/ns-mdmregistration-management_service_info">Microsoft</a><ul><li><code>var pszMDMServiceUri: COpaquePointer?</code></li><li><code>var pszAuthenticationUri: COpaquePointer?</code></li></ul></div>
+<div class="d" id="REGISTRATION_INFORMATION_CLASS"><code>typealias REGISTRATION_INFORMATION_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/ne-mdmregistration-registration_information_class">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="GetDeviceRegistrationInfo"><code>fun GetDeviceRegistrationInfo(DeviceInformationClass: Int, ppDeviceRegistrationInfo: CPointer&lt;*&gt;?): Int<br>fun GetDeviceRegistrationInfo(DeviceInformationClass: Int, ppDeviceRegistrationInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-getdeviceregistrationinfo">Microsoft</a></div>
+<div class="d" id="IsDeviceRegisteredWithManagement"><code>fun IsDeviceRegisteredWithManagement(pfIsDeviceRegisteredWithManagement: CPointer&lt;*&gt;?, cchUPN: UInt, pszUPN: CPointer&lt;*&gt;?): Int<br>fun IsDeviceRegisteredWithManagement(pfIsDeviceRegisteredWithManagement: CValuesRef&lt;*&gt;?, cchUPN: UInt, pszUPN: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-isdeviceregisteredwithmanagement">Microsoft</a></div>
+<div class="d" id="IsManagementRegistrationAllowed"><code>fun IsManagementRegistrationAllowed(pfIsManagementRegistrationAllowed: CPointer&lt;*&gt;?): Int<br>fun IsManagementRegistrationAllowed(pfIsManagementRegistrationAllowed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-ismanagementregistrationallowed">Microsoft</a></div>
+<div class="d" id="IsMdmUxWithoutAadAllowed"><code>fun IsMdmUxWithoutAadAllowed(isEnrollmentAllowed: CPointer&lt;*&gt;?): Int<br>fun IsMdmUxWithoutAadAllowed(isEnrollmentAllowed: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetManagedExternally"><code>fun SetManagedExternally(IsManagedExternally: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-setmanagedexternally">Microsoft</a></div>
+<div class="d" id="DiscoverManagementService"><code>fun DiscoverManagementService(pszUPN: CPointer&lt;*&gt;?, ppMgmtInfo: CPointer&lt;*&gt;?): Int<br>fun DiscoverManagementService(pszUPN: CValuesRef&lt;*&gt;?, ppMgmtInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-discovermanagementservice">Microsoft</a></div>
+<div class="d" id="RegisterDeviceWithManagementUsingAADCredentials"><code>fun RegisterDeviceWithManagementUsingAADCredentials(UserToken: CPointer&lt;*&gt;?): Int<br>fun RegisterDeviceWithManagementUsingAADCredentials(UserToken: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-registerdevicewithmanagementusingaadcredentials">Microsoft</a></div>
+<div class="d" id="RegisterDeviceWithManagementUsingAADDeviceCredentials"><code>fun RegisterDeviceWithManagementUsingAADDeviceCredentials(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-registerdevicewithmanagementusingaaddevicecredentials">Microsoft</a></div>
+<div class="d" id="RegisterDeviceWithManagementUsingAADDeviceCredentials2"><code>fun RegisterDeviceWithManagementUsingAADDeviceCredentials2(MDMApplicationID: CPointer&lt;*&gt;?): Int<br>fun RegisterDeviceWithManagementUsingAADDeviceCredentials2(MDMApplicationID: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RegisterDeviceWithManagement"><code>fun RegisterDeviceWithManagement(pszUPN: CPointer&lt;*&gt;?, ppszMDMServiceUri: CPointer&lt;*&gt;?, ppzsAccessToken: CPointer&lt;*&gt;?): Int<br>fun RegisterDeviceWithManagement(pszUPN: CValuesRef&lt;*&gt;?, ppszMDMServiceUri: CValuesRef&lt;*&gt;?, ppzsAccessToken: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-registerdevicewithmanagement">Microsoft</a></div>
+<div class="d" id="UnregisterDeviceWithManagement"><code>fun UnregisterDeviceWithManagement(enrollmentID: CPointer&lt;*&gt;?): Int<br>fun UnregisterDeviceWithManagement(enrollmentID: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-unregisterdevicewithmanagement">Microsoft</a></div>
+<div class="d" id="GetDeviceManagementConfigInfo"><code>fun GetDeviceManagementConfigInfo(providerID: CPointer&lt;*&gt;?, configStringBufferLength: CPointer&lt;*&gt;?, configString: CPointer&lt;*&gt;?): Int<br>fun GetDeviceManagementConfigInfo(providerID: CValuesRef&lt;*&gt;?, configStringBufferLength: CValuesRef&lt;*&gt;?, configString: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-getdevicemanagementconfiginfo">Microsoft</a></div>
+<div class="d" id="SetDeviceManagementConfigInfo"><code>fun SetDeviceManagementConfigInfo(providerID: CPointer&lt;*&gt;?, configString: CPointer&lt;*&gt;?): Int<br>fun SetDeviceManagementConfigInfo(providerID: CValuesRef&lt;*&gt;?, configString: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-setdevicemanagementconfiginfo">Microsoft</a></div>
+<div class="d" id="GetManagementAppHyperlink"><code>fun GetManagementAppHyperlink(cchHyperlink: UInt, pszHyperlink: CPointer&lt;*&gt;?): Int<br>fun GetManagementAppHyperlink(cchHyperlink: UInt, pszHyperlink: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-getmanagementapphyperlink">Microsoft</a></div>
+<div class="d" id="DiscoverManagementServiceEx"><code>fun DiscoverManagementServiceEx(pszUPN: CPointer&lt;*&gt;?, pszDiscoveryServiceCandidate: CPointer&lt;*&gt;?, ppMgmtInfo: CPointer&lt;*&gt;?): Int<br>fun DiscoverManagementServiceEx(pszUPN: CValuesRef&lt;*&gt;?, pszDiscoveryServiceCandidate: CValuesRef&lt;*&gt;?, ppMgmtInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mdmregistration/nf-mdmregistration-discovermanagementserviceex">Microsoft</a></div>
+<div class="d" id="RegisterDeviceWithLocalManagement"><code>fun RegisterDeviceWithLocalManagement(alreadyRegistered: CPointer&lt;*&gt;?): Int<br>fun RegisterDeviceWithLocalManagement(alreadyRegistered: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ApplyLocalManagementSyncML"><code>fun ApplyLocalManagementSyncML(syncMLRequest: CPointer&lt;*&gt;?, syncMLResult: CPointer&lt;*&gt;?): Int<br>fun ApplyLocalManagementSyncML(syncMLRequest: CValuesRef&lt;*&gt;?, syncMLResult: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="UnregisterDeviceWithLocalManagement"><code>fun UnregisterDeviceWithLocalManagement(): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="MENROLL_E_DEVICE_MESSAGE_FORMAT_ERROR"><code>const val MENROLL_E_DEVICE_MESSAGE_FORMAT_ERROR: Int = -2145910783</code></div>
+<div class="d" id="MENROLL_E_DEVICE_AUTHENTICATION_ERROR"><code>const val MENROLL_E_DEVICE_AUTHENTICATION_ERROR: Int = -2145910782</code></div>
+<div class="d" id="MENROLL_E_DEVICE_AUTHORIZATION_ERROR"><code>const val MENROLL_E_DEVICE_AUTHORIZATION_ERROR: Int = -2145910781</code></div>
+<div class="d" id="MENROLL_E_DEVICE_CERTIFICATEREQUEST_ERROR"><code>const val MENROLL_E_DEVICE_CERTIFICATEREQUEST_ERROR: Int = -2145910780</code></div>
+<div class="d" id="MENROLL_E_DEVICE_CONFIGMGRSERVER_ERROR"><code>const val MENROLL_E_DEVICE_CONFIGMGRSERVER_ERROR: Int = -2145910779</code></div>
+<div class="d" id="MENROLL_E_DEVICE_INTERNALSERVICE_ERROR"><code>const val MENROLL_E_DEVICE_INTERNALSERVICE_ERROR: Int = -2145910778</code></div>
+<div class="d" id="MENROLL_E_DEVICE_INVALIDSECURITY_ERROR"><code>const val MENROLL_E_DEVICE_INVALIDSECURITY_ERROR: Int = -2145910777</code></div>
+<div class="d" id="MENROLL_E_DEVICE_UNKNOWN_ERROR"><code>const val MENROLL_E_DEVICE_UNKNOWN_ERROR: Int = -2145910776</code></div>
+<div class="d" id="MENROLL_E_ENROLLMENT_IN_PROGRESS"><code>const val MENROLL_E_ENROLLMENT_IN_PROGRESS: Int = -2145910775</code></div>
+<div class="d" id="MENROLL_E_DEVICE_ALREADY_ENROLLED"><code>const val MENROLL_E_DEVICE_ALREADY_ENROLLED: Int = -2145910774</code></div>
+<div class="d" id="MENROLL_E_DISCOVERY_SEC_CERT_DATE_INVALID"><code>const val MENROLL_E_DISCOVERY_SEC_CERT_DATE_INVALID: Int = -2145910771</code></div>
+<div class="d" id="MENROLL_E_PASSWORD_NEEDED"><code>const val MENROLL_E_PASSWORD_NEEDED: Int = -2145910770</code></div>
+<div class="d" id="MENROLL_E_WAB_ERROR"><code>const val MENROLL_E_WAB_ERROR: Int = -2145910769</code></div>
+<div class="d" id="MENROLL_E_CONNECTIVITY"><code>const val MENROLL_E_CONNECTIVITY: Int = -2145910768</code></div>
+<div class="d" id="MENROLL_E_INVALIDSSLCERT"><code>const val MENROLL_E_INVALIDSSLCERT: Int = -2145910766</code></div>
+<div class="d" id="MENROLL_E_DEVICECAPREACHED"><code>const val MENROLL_E_DEVICECAPREACHED: Int = -2145910765</code></div>
+<div class="d" id="MENROLL_E_DEVICENOTSUPPORTED"><code>const val MENROLL_E_DEVICENOTSUPPORTED: Int = -2145910764</code></div>
+<div class="d" id="MENROLL_E_NOT_SUPPORTED"><code>const val MENROLL_E_NOT_SUPPORTED: Int = -2145910763</code></div>
+<div class="d" id="MENROLL_E_NOTELIGIBLETORENEW"><code>const val MENROLL_E_NOTELIGIBLETORENEW: Int = -2145910762</code></div>
+<div class="d" id="MENROLL_E_INMAINTENANCE"><code>const val MENROLL_E_INMAINTENANCE: Int = -2145910761</code></div>
+<div class="d" id="MENROLL_E_USER_LICENSE"><code>const val MENROLL_E_USER_LICENSE: Int = -2145910760</code></div>
+<div class="d" id="MENROLL_E_ENROLLMENTDATAINVALID"><code>const val MENROLL_E_ENROLLMENTDATAINVALID: Int = -2145910759</code></div>
+<div class="d" id="MENROLL_E_INSECUREREDIRECT"><code>const val MENROLL_E_INSECUREREDIRECT: Int = -2145910758</code></div>
+<div class="d" id="MENROLL_E_PLATFORM_WRONG_STATE"><code>const val MENROLL_E_PLATFORM_WRONG_STATE: Int = -2145910757</code></div>
+<div class="d" id="MENROLL_E_PLATFORM_LICENSE_ERROR"><code>const val MENROLL_E_PLATFORM_LICENSE_ERROR: Int = -2145910756</code></div>
+<div class="d" id="MENROLL_E_PLATFORM_UNKNOWN_ERROR"><code>const val MENROLL_E_PLATFORM_UNKNOWN_ERROR: Int = -2145910755</code></div>
+<div class="d" id="MENROLL_E_PROV_CSP_CERTSTORE"><code>const val MENROLL_E_PROV_CSP_CERTSTORE: Int = -2145910754</code></div>
+<div class="d" id="MENROLL_E_PROV_CSP_W7"><code>const val MENROLL_E_PROV_CSP_W7: Int = -2145910753</code></div>
+<div class="d" id="MENROLL_E_PROV_CSP_DMCLIENT"><code>const val MENROLL_E_PROV_CSP_DMCLIENT: Int = -2145910752</code></div>
+<div class="d" id="MENROLL_E_PROV_CSP_PFW"><code>const val MENROLL_E_PROV_CSP_PFW: Int = -2145910751</code></div>
+<div class="d" id="MENROLL_E_PROV_CSP_MISC"><code>const val MENROLL_E_PROV_CSP_MISC: Int = -2145910750</code></div>
+<div class="d" id="MENROLL_E_PROV_UNKNOWN"><code>const val MENROLL_E_PROV_UNKNOWN: Int = -2145910749</code></div>
+<div class="d" id="MENROLL_E_PROV_SSLCERTNOTFOUND"><code>const val MENROLL_E_PROV_SSLCERTNOTFOUND: Int = -2145910748</code></div>
+<div class="d" id="MENROLL_E_PROV_CSP_APPMGMT"><code>const val MENROLL_E_PROV_CSP_APPMGMT: Int = -2145910747</code></div>
+<div class="d" id="MENROLL_E_DEVICE_MANAGEMENT_BLOCKED"><code>const val MENROLL_E_DEVICE_MANAGEMENT_BLOCKED: Int = -2145910746</code></div>
+<div class="d" id="MENROLL_E_CERTPOLICY_PRIVATEKEYCREATION_FAILED"><code>const val MENROLL_E_CERTPOLICY_PRIVATEKEYCREATION_FAILED: Int = -2145910745</code></div>
+<div class="d" id="MENROLL_E_CERTAUTH_FAILED_TO_FIND_CERT"><code>const val MENROLL_E_CERTAUTH_FAILED_TO_FIND_CERT: Int = -2145910744</code></div>
+<div class="d" id="MENROLL_E_EMPTY_MESSAGE"><code>const val MENROLL_E_EMPTY_MESSAGE: Int = -2145910743</code></div>
+<div class="d" id="MENROLL_E_USER_CANCELLED"><code>const val MENROLL_E_USER_CANCELLED: Int = -2145910736</code></div>
+<div class="d" id="MENROLL_E_MDM_NOT_CONFIGURED"><code>const val MENROLL_E_MDM_NOT_CONFIGURED: Int = -2145910735</code></div>
+<div class="d" id="MENROLL_E_CUSTOMSERVERERROR"><code>const val MENROLL_E_CUSTOMSERVERERROR: Int = -2145910734</code></div>
+<div class="d" id="MENROLL_E_SERVER429"><code>const val MENROLL_E_SERVER429: Int = -2145910733</code></div>
+<div class="d" id="MDM_REGISTRATION_FACILITY_CODE"><code>const val MDM_REGISTRATION_FACILITY_CODE: UInt = 0x19u</code></div>
+<div class="d" id="DEVICE_ENROLLER_FACILITY_CODE"><code>const val DEVICE_ENROLLER_FACILITY_CODE: UInt = 0x18u</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_MESSAGE_FORMAT_ERROR"><code>const val MREGISTER_E_DEVICE_MESSAGE_FORMAT_ERROR: Int = -2145845247</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_AUTHENTICATION_ERROR"><code>const val MREGISTER_E_DEVICE_AUTHENTICATION_ERROR: Int = -2145845246</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_AUTHORIZATION_ERROR"><code>const val MREGISTER_E_DEVICE_AUTHORIZATION_ERROR: Int = -2145845245</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_CERTIFCATEREQUEST_ERROR"><code>const val MREGISTER_E_DEVICE_CERTIFCATEREQUEST_ERROR: Int = -2145845244</code></div>
+<div class="d" id="MENROLL_E_DEVICE_CERTIFCATEREQUEST_ERROR"><code>const val MENROLL_E_DEVICE_CERTIFCATEREQUEST_ERROR: Int = -2145910780</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_CONFIGMGRSERVER_ERROR"><code>const val MREGISTER_E_DEVICE_CONFIGMGRSERVER_ERROR: Int = -2145845243</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_INTERNALSERVICE_ERROR"><code>const val MREGISTER_E_DEVICE_INTERNALSERVICE_ERROR: Int = -2145845242</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_INVALIDSECURITY_ERROR"><code>const val MREGISTER_E_DEVICE_INVALIDSECURITY_ERROR: Int = -2145845241</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_UNKNOWN_ERROR"><code>const val MREGISTER_E_DEVICE_UNKNOWN_ERROR: Int = -2145845240</code></div>
+<div class="d" id="MREGISTER_E_REGISTRATION_IN_PROGRESS"><code>const val MREGISTER_E_REGISTRATION_IN_PROGRESS: Int = -2145845239</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_ALREADY_REGISTERED"><code>const val MREGISTER_E_DEVICE_ALREADY_REGISTERED: Int = -2145845238</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_NOT_REGISTERED"><code>const val MREGISTER_E_DEVICE_NOT_REGISTERED: Int = -2145845237</code></div>
+<div class="d" id="MENROLL_E_DEVICE_NOT_ENROLLED"><code>const val MENROLL_E_DEVICE_NOT_ENROLLED: Int = -2145910773</code></div>
+<div class="d" id="MREGISTER_E_DISCOVERY_REDIRECTED"><code>const val MREGISTER_E_DISCOVERY_REDIRECTED: Int = -2145845236</code></div>
+<div class="d" id="MREGISTER_E_DEVICE_NOT_AD_REGISTERED_ERROR"><code>const val MREGISTER_E_DEVICE_NOT_AD_REGISTERED_ERROR: Int = -2145845235</code></div>
+<div class="d" id="MREGISTER_E_DISCOVERY_FAILED"><code>const val MREGISTER_E_DISCOVERY_FAILED: Int = -2145845234</code></div>
+<div class="d" id="MENROLL_E_NOTSUPPORTED"><code>const val MENROLL_E_NOTSUPPORTED: Int = -2145910763</code></div>
+<div class="d" id="MENROLL_E_USERLICENSE"><code>const val MENROLL_E_USERLICENSE: Int = -2145910760</code></div>
+<div class="d" id="MENROLL_E_USER_CANCELED"><code>const val MENROLL_E_USER_CANCELED: Int = -2145910742</code></div>
+<div class="d" id="DEVICEREGISTRATIONTYPE_MDM_ONLY"><code>const val DEVICEREGISTRATIONTYPE_MDM_ONLY: UInt = 0x0u</code></div>
+<div class="d" id="DEVICEREGISTRATIONTYPE_MAM"><code>const val DEVICEREGISTRATIONTYPE_MAM: UInt = 0x5u</code></div>
+<div class="d" id="DEVICEREGISTRATIONTYPE_MDM_DEVICEWIDE_WITH_AAD"><code>const val DEVICEREGISTRATIONTYPE_MDM_DEVICEWIDE_WITH_AAD: UInt = 0x6u</code></div>
+<div class="d" id="DEVICEREGISTRATIONTYPE_MDM_USERSPECIFIC_WITH_AAD"><code>const val DEVICEREGISTRATIONTYPE_MDM_USERSPECIFIC_WITH_AAD: UInt = 0xdu</code></div>
+<div class="d" id="DeviceRegistrationBasicInfo"><code>const val DeviceRegistrationBasicInfo: Int = 1</code></div>
+<div class="d" id="MaxDeviceInfoClass"><code>const val MaxDeviceInfoClass: Int = 2</code></div>
+</main>
+</body>
+</html>

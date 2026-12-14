@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.Contacts.Provider</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.Contacts.Provider</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.contacts.provider.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.contacts.provider">Microsoft's documentation of Windows.ApplicationModel.Contacts.Provider</a></p>
+<h2>Types</h2>
+<div class="d" id="AddContactResult"><code>object AddContactResult</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Contacts.Provider.AddContactResult">Microsoft</a><ul><li><code>const val Added: Int = 0</code></li><li><code>const val AlreadyAdded: Int = 1</code></li><li><code>const val Unavailable: Int = 2</code></li></ul></div>
+<div class="d" id="IVectorView_String"><code>class IVectorView_String(ptr: COpaquePointer) : ComVector&lt;String&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): String</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_ContactFieldType"><code>class IVectorView_ContactFieldType(ptr: COpaquePointer) : ComVector&lt;Int&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): Int</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_ContactFieldType.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVector_ContactFieldType"><code>class IVector_ContactFieldType(ptr: COpaquePointer) : ComVector&lt;Int&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): Int</code></li><li><code>override val size: UInt</code></li><li><code>fun getView(): windows.applicationmodel.contacts.provider.IVectorView_ContactFieldType?</code></li><li><code>operator fun set(index: UInt, value0: Int): Unit</code></li><li><code>fun insertAt(index: UInt, value0: Int): Unit</code></li><li><code>fun removeAt(index: UInt): Unit</code></li><li><code>fun append(value0: Int): Unit</code></li><li><code>fun removeAtEnd(): Unit</code></li><li><code>fun clear(): Unit</code></li><li><code>IVector_ContactFieldType.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ContactPickerUI"><code>class ContactPickerUI(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Contacts.Provider.ContactPickerUI">Microsoft</a><ul><li><code>fun addContact(id: String, contact: windows.applicationmodel.contacts.Contact?): Int</code></li><li><code>fun removeContact(id: String): Unit</code></li><li><code>fun containsContact(id: String): Boolean</code></li><li><code>val desiredFields: windows.applicationmodel.contacts.provider.IVectorView_String?</code></li><li><code>val selectionMode: Int</code></li><li><code>fun onContactRemoved(handler: (windows.applicationmodel.contacts.provider.ContactPickerUI?, windows.applicationmodel.contacts.provider.ContactRemovedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun addContact(contact: windows.applicationmodel.contacts.Contact?): Int</code></li><li><code>val desiredFieldsWithContactFieldType: windows.applicationmodel.contacts.provider.IVector_ContactFieldType?</code></li><li><code>ContactPickerUI.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ContactRemovedEventArgs"><code>class ContactRemovedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Contacts.Provider.ContactRemovedEventArgs">Microsoft</a><ul><li><code>val id: String</code></li><li><code>ContactRemovedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IContactProvider"><code>class IContactProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Contacts.Provider.IContactProvider">Microsoft</a><ul><li><code>val contactListId: String</code></li><li><code>IContactProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_String"><code>val IID_IVectorView_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVector_ContactFieldType"><code>val IID_IVector_ContactFieldType: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_ContactFieldType"><code>val IID_IVectorView_ContactFieldType: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_Contact"><code>val IID_IAsyncOperation_Contact: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Sensors.Custom</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Sensors.Custom</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-sensors-custom:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.sensors.custom.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.sensors.custom">Microsoft's documentation of Windows.Devices.Sensors.Custom</a></p>
+<h2>Types</h2>
+<div class="d" id="CustomSensor"><code>class CustomSensor(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Sensors.Custom.CustomSensor">Microsoft</a><ul><li><code>fun getCurrentReading(): windows.devices.sensors.custom.CustomSensorReading?</code></li><li><code>val minimumReportInterval: UInt</code></li><li><code>var reportInterval: UInt</code></li><li><code>val deviceId: String</code></li><li><code>fun onReadingChanged(handler: (windows.devices.sensors.custom.CustomSensor?, windows.devices.sensors.custom.CustomSensorReadingChangedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>var reportLatency: UInt</code></li><li><code>val maxBatchSize: UInt</code></li><li><code>CustomSensor.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMapView_String_Object"><code>class IMapView_String_Object(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>fun lookup(key: String): Inspectable?</code></li><li><code>val size: UInt</code></li><li><code>operator fun contains(key: String): Boolean</code></li><li><code>IMapView_String_Object.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IReference_TimeSpan"><code>class IReference_TimeSpan(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: windows.foundation.TimeSpan</code></li><li><code>IReference_TimeSpan.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="CustomSensorReading"><code>class CustomSensorReading(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Sensors.Custom.CustomSensorReading">Microsoft</a><ul><li><code>val timestamp: windows.foundation.DateTime</code></li><li><code>val properties: windows.devices.sensors.custom.IMapView_String_Object?</code></li><li><code>val performanceCount: windows.devices.sensors.custom.IReference_TimeSpan?</code></li><li><code>CustomSensorReading.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="CustomSensorReadingChangedEventArgs"><code>class CustomSensorReadingChangedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Sensors.Custom.CustomSensorReadingChangedEventArgs">Microsoft</a><ul><li><code>val reading: windows.devices.sensors.custom.CustomSensorReading?</code></li><li><code>CustomSensorReadingChangedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_CustomSensor"><code>val IID_IAsyncOperation_CustomSensor: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IMapView_String_Object"><code>val IID_IMapView_String_Object: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IReference_TimeSpan"><code>val IID_IReference_TimeSpan: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

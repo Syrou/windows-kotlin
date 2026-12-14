@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.Properties</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.Properties</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-properties:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.properties.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="DEVPROPCOMPKEY"><code>class DEVPROPCOMPKEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Key: windows.win32.foundation.DEVPROPKEY</code></li><li><code>var Store: Int</code></li><li><code>var LocaleName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DEVPROPERTY"><code>class DEVPROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val CompKey: DEVPROPCOMPKEY</code></li><li><code>var Type: UInt</code></li><li><code>var BufferSize: UInt</code></li><li><code>var Buffer: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DEVPROPSTORE"><code>typealias DEVPROPSTORE = Int</code></div>
+<div class="d" id="DEVPROPTYPE"><code>typealias DEVPROPTYPE = UInt</code></div>
+<div class="d" id="DEVPROP_BOOLEAN"><code>typealias DEVPROP_BOOLEAN = UByte</code></div>
+<h2>Constants</h2>
+<div class="d" id="DEVPROP_TRUE"><code>const val DEVPROP_TRUE: UByte = 255u</code></div>
+<div class="d" id="DEVPROP_FALSE"><code>const val DEVPROP_FALSE: UByte = 0u</code></div>
+<div class="d" id="DEVPKEY_DeviceInterface_Autoplay_Silent"><code>val DEVPKEY_DeviceInterface_Autoplay_Silent: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_NAME"><code>val DEVPKEY_NAME: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DeviceDesc"><code>val DEVPKEY_Device_DeviceDesc: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_HardwareIds"><code>val DEVPKEY_Device_HardwareIds: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_CompatibleIds"><code>val DEVPKEY_Device_CompatibleIds: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Service"><code>val DEVPKEY_Device_Service: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Class"><code>val DEVPKEY_Device_Class: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ClassGuid"><code>val DEVPKEY_Device_ClassGuid: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Driver"><code>val DEVPKEY_Device_Driver: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ConfigFlags"><code>val DEVPKEY_Device_ConfigFlags: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Manufacturer"><code>val DEVPKEY_Device_Manufacturer: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_FriendlyName"><code>val DEVPKEY_Device_FriendlyName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_LocationInfo"><code>val DEVPKEY_Device_LocationInfo: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_PDOName"><code>val DEVPKEY_Device_PDOName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Capabilities"><code>val DEVPKEY_Device_Capabilities: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_UINumber"><code>val DEVPKEY_Device_UINumber: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_UpperFilters"><code>val DEVPKEY_Device_UpperFilters: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_LowerFilters"><code>val DEVPKEY_Device_LowerFilters: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_BusTypeGuid"><code>val DEVPKEY_Device_BusTypeGuid: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_LegacyBusType"><code>val DEVPKEY_Device_LegacyBusType: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_BusNumber"><code>val DEVPKEY_Device_BusNumber: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_EnumeratorName"><code>val DEVPKEY_Device_EnumeratorName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Security"><code>val DEVPKEY_Device_Security: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SecuritySDS"><code>val DEVPKEY_Device_SecuritySDS: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DevType"><code>val DEVPKEY_Device_DevType: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Exclusive"><code>val DEVPKEY_Device_Exclusive: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Characteristics"><code>val DEVPKEY_Device_Characteristics: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Address"><code>val DEVPKEY_Device_Address: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_UINumberDescFormat"><code>val DEVPKEY_Device_UINumberDescFormat: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_PowerData"><code>val DEVPKEY_Device_PowerData: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_RemovalPolicy"><code>val DEVPKEY_Device_RemovalPolicy: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_RemovalPolicyDefault"><code>val DEVPKEY_Device_RemovalPolicyDefault: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_RemovalPolicyOverride"><code>val DEVPKEY_Device_RemovalPolicyOverride: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_InstallState"><code>val DEVPKEY_Device_InstallState: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_LocationPaths"><code>val DEVPKEY_Device_LocationPaths: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_BaseContainerId"><code>val DEVPKEY_Device_BaseContainerId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_InstanceId"><code>val DEVPKEY_Device_InstanceId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DevNodeStatus"><code>val DEVPKEY_Device_DevNodeStatus: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ProblemCode"><code>val DEVPKEY_Device_ProblemCode: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_EjectionRelations"><code>val DEVPKEY_Device_EjectionRelations: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_RemovalRelations"><code>val DEVPKEY_Device_RemovalRelations: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_PowerRelations"><code>val DEVPKEY_Device_PowerRelations: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_BusRelations"><code>val DEVPKEY_Device_BusRelations: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Parent"><code>val DEVPKEY_Device_Parent: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Children"><code>val DEVPKEY_Device_Children: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Siblings"><code>val DEVPKEY_Device_Siblings: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_TransportRelations"><code>val DEVPKEY_Device_TransportRelations: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ProblemStatus"><code>val DEVPKEY_Device_ProblemStatus: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Reported"><code>val DEVPKEY_Device_Reported: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Legacy"><code>val DEVPKEY_Device_Legacy: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ContainerId"><code>val DEVPKEY_Device_ContainerId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_InLocalMachineContainer"><code>val DEVPKEY_Device_InLocalMachineContainer: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ContainerModelName"><code>val DEVPKEY_Device_ContainerModelName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ContainerManufacturer"><code>val DEVPKEY_Device_ContainerManufacturer: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ContainerCategories"><code>val DEVPKEY_Device_ContainerCategories: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ContainerIcon"><code>val DEVPKEY_Device_ContainerIcon: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Model"><code>val DEVPKEY_Device_Model: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ModelId"><code>val DEVPKEY_Device_ModelId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_FriendlyNameAttributes"><code>val DEVPKEY_Device_FriendlyNameAttributes: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ManufacturerAttributes"><code>val DEVPKEY_Device_ManufacturerAttributes: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_PresenceNotForDevice"><code>val DEVPKEY_Device_PresenceNotForDevice: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SignalStrength"><code>val DEVPKEY_Device_SignalStrength: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_IsAssociateableByUserAction"><code>val DEVPKEY_Device_IsAssociateableByUserAction: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ShowInUninstallUI"><code>val DEVPKEY_Device_ShowInUninstallUI: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_CompanionApps"><code>val DEVPKEY_Device_CompanionApps: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_PrimaryCompanionApp"><code>val DEVPKEY_Device_PrimaryCompanionApp: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Numa_Proximity_Domain"><code>val DEVPKEY_Device_Numa_Proximity_Domain: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DHP_Rebalance_Policy"><code>val DEVPKEY_Device_DHP_Rebalance_Policy: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Numa_Node"><code>val DEVPKEY_Device_Numa_Node: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_BusReportedDeviceDesc"><code>val DEVPKEY_Device_BusReportedDeviceDesc: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_IsPresent"><code>val DEVPKEY_Device_IsPresent: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_HasProblem"><code>val DEVPKEY_Device_HasProblem: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ConfigurationId"><code>val DEVPKEY_Device_ConfigurationId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ReportedDeviceIdsHash"><code>val DEVPKEY_Device_ReportedDeviceIdsHash: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_PhysicalDeviceLocation"><code>val DEVPKEY_Device_PhysicalDeviceLocation: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_BiosDeviceName"><code>val DEVPKEY_Device_BiosDeviceName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverProblemDesc"><code>val DEVPKEY_Device_DriverProblemDesc: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DebuggerSafe"><code>val DEVPKEY_Device_DebuggerSafe: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_PostInstallInProgress"><code>val DEVPKEY_Device_PostInstallInProgress: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_Stack"><code>val DEVPKEY_Device_Stack: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ExtendedConfigurationIds"><code>val DEVPKEY_Device_ExtendedConfigurationIds: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_IsRebootRequired"><code>val DEVPKEY_Device_IsRebootRequired: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_FirmwareDate"><code>val DEVPKEY_Device_FirmwareDate: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_FirmwareVersion"><code>val DEVPKEY_Device_FirmwareVersion: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_FirmwareRevision"><code>val DEVPKEY_Device_FirmwareRevision: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DependencyProviders"><code>val DEVPKEY_Device_DependencyProviders: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DependencyDependents"><code>val DEVPKEY_Device_DependencyDependents: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SoftRestartSupported"><code>val DEVPKEY_Device_SoftRestartSupported: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ExtendedAddress"><code>val DEVPKEY_Device_ExtendedAddress: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_AssignedToGuest"><code>val DEVPKEY_Device_AssignedToGuest: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_CreatorProcessId"><code>val DEVPKEY_Device_CreatorProcessId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_FirmwareVendor"><code>val DEVPKEY_Device_FirmwareVendor: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SessionId"><code>val DEVPKEY_Device_SessionId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_InstallDate"><code>val DEVPKEY_Device_InstallDate: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_FirstInstallDate"><code>val DEVPKEY_Device_FirstInstallDate: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_LastArrivalDate"><code>val DEVPKEY_Device_LastArrivalDate: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_LastRemovalDate"><code>val DEVPKEY_Device_LastRemovalDate: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverDate"><code>val DEVPKEY_Device_DriverDate: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverVersion"><code>val DEVPKEY_Device_DriverVersion: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverDesc"><code>val DEVPKEY_Device_DriverDesc: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverInfPath"><code>val DEVPKEY_Device_DriverInfPath: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverInfSection"><code>val DEVPKEY_Device_DriverInfSection: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverInfSectionExt"><code>val DEVPKEY_Device_DriverInfSectionExt: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_MatchingDeviceId"><code>val DEVPKEY_Device_MatchingDeviceId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverProvider"><code>val DEVPKEY_Device_DriverProvider: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverPropPageProvider"><code>val DEVPKEY_Device_DriverPropPageProvider: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverCoInstallers"><code>val DEVPKEY_Device_DriverCoInstallers: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ResourcePickerTags"><code>val DEVPKEY_Device_ResourcePickerTags: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_ResourcePickerExceptions"><code>val DEVPKEY_Device_ResourcePickerExceptions: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverRank"><code>val DEVPKEY_Device_DriverRank: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_DriverLogoLevel"><code>val DEVPKEY_Device_DriverLogoLevel: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_NoConnectSound"><code>val DEVPKEY_Device_NoConnectSound: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_GenericDriverInstalled"><code>val DEVPKEY_Device_GenericDriverInstalled: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_AdditionalSoftwareRequested"><code>val DEVPKEY_Device_AdditionalSoftwareRequested: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SafeRemovalRequired"><code>val DEVPKEY_Device_SafeRemovalRequired: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_Device_SafeRemovalRequiredOverride"><code>val DEVPKEY_Device_SafeRemovalRequiredOverride: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DrvPkg_Model"><code>val DEVPKEY_DrvPkg_Model: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DrvPkg_VendorWebSite"><code>val DEVPKEY_DrvPkg_VendorWebSite: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DrvPkg_DetailedDescription"><code>val DEVPKEY_DrvPkg_DetailedDescription: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DrvPkg_DocumentationLink"><code>val DEVPKEY_DrvPkg_DocumentationLink: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DrvPkg_Icon"><code>val DEVPKEY_DrvPkg_Icon: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DrvPkg_BrandingIcon"><code>val DEVPKEY_DrvPkg_BrandingIcon: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_UpperFilters"><code>val DEVPKEY_DeviceClass_UpperFilters: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_LowerFilters"><code>val DEVPKEY_DeviceClass_LowerFilters: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_Security"><code>val DEVPKEY_DeviceClass_Security: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_SecuritySDS"><code>val DEVPKEY_DeviceClass_SecuritySDS: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_DevType"><code>val DEVPKEY_DeviceClass_DevType: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_Exclusive"><code>val DEVPKEY_DeviceClass_Exclusive: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_Characteristics"><code>val DEVPKEY_DeviceClass_Characteristics: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_Name"><code>val DEVPKEY_DeviceClass_Name: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_ClassName"><code>val DEVPKEY_DeviceClass_ClassName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_Icon"><code>val DEVPKEY_DeviceClass_Icon: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_ClassInstaller"><code>val DEVPKEY_DeviceClass_ClassInstaller: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_PropPageProvider"><code>val DEVPKEY_DeviceClass_PropPageProvider: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_NoInstallClass"><code>val DEVPKEY_DeviceClass_NoInstallClass: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_NoDisplayClass"><code>val DEVPKEY_DeviceClass_NoDisplayClass: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_SilentInstall"><code>val DEVPKEY_DeviceClass_SilentInstall: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_NoUseClass"><code>val DEVPKEY_DeviceClass_NoUseClass: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_DefaultService"><code>val DEVPKEY_DeviceClass_DefaultService: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_IconPath"><code>val DEVPKEY_DeviceClass_IconPath: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_DHPRebalanceOptOut"><code>val DEVPKEY_DeviceClass_DHPRebalanceOptOut: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceClass_ClassCoInstallers"><code>val DEVPKEY_DeviceClass_ClassCoInstallers: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterface_FriendlyName"><code>val DEVPKEY_DeviceInterface_FriendlyName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterface_Enabled"><code>val DEVPKEY_DeviceInterface_Enabled: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterface_ClassGuid"><code>val DEVPKEY_DeviceInterface_ClassGuid: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterface_ReferenceString"><code>val DEVPKEY_DeviceInterface_ReferenceString: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterface_Restricted"><code>val DEVPKEY_DeviceInterface_Restricted: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterface_UnrestrictedAppCapabilities"><code>val DEVPKEY_DeviceInterface_UnrestrictedAppCapabilities: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterface_SchematicName"><code>val DEVPKEY_DeviceInterface_SchematicName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterfaceClass_DefaultInterface"><code>val DEVPKEY_DeviceInterfaceClass_DefaultInterface: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterfaceClass_Name"><code>val DEVPKEY_DeviceInterfaceClass_Name: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_Address"><code>val DEVPKEY_DeviceContainer_Address: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_DiscoveryMethod"><code>val DEVPKEY_DeviceContainer_DiscoveryMethod: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsEncrypted"><code>val DEVPKEY_DeviceContainer_IsEncrypted: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsAuthenticated"><code>val DEVPKEY_DeviceContainer_IsAuthenticated: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsConnected"><code>val DEVPKEY_DeviceContainer_IsConnected: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsPaired"><code>val DEVPKEY_DeviceContainer_IsPaired: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_Icon"><code>val DEVPKEY_DeviceContainer_Icon: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_Version"><code>val DEVPKEY_DeviceContainer_Version: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_Last_Seen"><code>val DEVPKEY_DeviceContainer_Last_Seen: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_Last_Connected"><code>val DEVPKEY_DeviceContainer_Last_Connected: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsShowInDisconnectedState"><code>val DEVPKEY_DeviceContainer_IsShowInDisconnectedState: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsLocalMachine"><code>val DEVPKEY_DeviceContainer_IsLocalMachine: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_MetadataPath"><code>val DEVPKEY_DeviceContainer_MetadataPath: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsMetadataSearchInProgress"><code>val DEVPKEY_DeviceContainer_IsMetadataSearchInProgress: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_MetadataChecksum"><code>val DEVPKEY_DeviceContainer_MetadataChecksum: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsNotInterestingForDisplay"><code>val DEVPKEY_DeviceContainer_IsNotInterestingForDisplay: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_LaunchDeviceStageOnDeviceConnect"><code>val DEVPKEY_DeviceContainer_LaunchDeviceStageOnDeviceConnect: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_LaunchDeviceStageFromExplorer"><code>val DEVPKEY_DeviceContainer_LaunchDeviceStageFromExplorer: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_BaselineExperienceId"><code>val DEVPKEY_DeviceContainer_BaselineExperienceId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsDeviceUniquelyIdentifiable"><code>val DEVPKEY_DeviceContainer_IsDeviceUniquelyIdentifiable: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_AssociationArray"><code>val DEVPKEY_DeviceContainer_AssociationArray: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_DeviceDescription1"><code>val DEVPKEY_DeviceContainer_DeviceDescription1: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_DeviceDescription2"><code>val DEVPKEY_DeviceContainer_DeviceDescription2: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_HasProblem"><code>val DEVPKEY_DeviceContainer_HasProblem: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsSharedDevice"><code>val DEVPKEY_DeviceContainer_IsSharedDevice: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsNetworkDevice"><code>val DEVPKEY_DeviceContainer_IsNetworkDevice: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsDefaultDevice"><code>val DEVPKEY_DeviceContainer_IsDefaultDevice: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_MetadataCabinet"><code>val DEVPKEY_DeviceContainer_MetadataCabinet: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_RequiresPairingElevation"><code>val DEVPKEY_DeviceContainer_RequiresPairingElevation: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_ExperienceId"><code>val DEVPKEY_DeviceContainer_ExperienceId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_Category"><code>val DEVPKEY_DeviceContainer_Category: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_Category_Desc_Singular"><code>val DEVPKEY_DeviceContainer_Category_Desc_Singular: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_Category_Desc_Plural"><code>val DEVPKEY_DeviceContainer_Category_Desc_Plural: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_Category_Icon"><code>val DEVPKEY_DeviceContainer_Category_Icon: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_CategoryGroup_Desc"><code>val DEVPKEY_DeviceContainer_CategoryGroup_Desc: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_CategoryGroup_Icon"><code>val DEVPKEY_DeviceContainer_CategoryGroup_Icon: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_PrimaryCategory"><code>val DEVPKEY_DeviceContainer_PrimaryCategory: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_UnpairUninstall"><code>val DEVPKEY_DeviceContainer_UnpairUninstall: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_RequiresUninstallElevation"><code>val DEVPKEY_DeviceContainer_RequiresUninstallElevation: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_DeviceFunctionSubRank"><code>val DEVPKEY_DeviceContainer_DeviceFunctionSubRank: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_AlwaysShowDeviceAsConnected"><code>val DEVPKEY_DeviceContainer_AlwaysShowDeviceAsConnected: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_ConfigFlags"><code>val DEVPKEY_DeviceContainer_ConfigFlags: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_PrivilegedPackageFamilyNames"><code>val DEVPKEY_DeviceContainer_PrivilegedPackageFamilyNames: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_CustomPrivilegedPackageFamilyNames"><code>val DEVPKEY_DeviceContainer_CustomPrivilegedPackageFamilyNames: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_IsRebootRequired"><code>val DEVPKEY_DeviceContainer_IsRebootRequired: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_FriendlyName"><code>val DEVPKEY_DeviceContainer_FriendlyName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_Manufacturer"><code>val DEVPKEY_DeviceContainer_Manufacturer: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_ModelName"><code>val DEVPKEY_DeviceContainer_ModelName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_ModelNumber"><code>val DEVPKEY_DeviceContainer_ModelNumber: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceContainer_InstallInProgress"><code>val DEVPKEY_DeviceContainer_InstallInProgress: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DevQuery_ObjectType"><code>val DEVPKEY_DevQuery_ObjectType: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="MAX_DEVPROP_TYPE"><code>const val MAX_DEVPROP_TYPE: UInt = 0x19u</code></div>
+<div class="d" id="MAX_DEVPROP_TYPEMOD"><code>const val MAX_DEVPROP_TYPEMOD: UInt = 0x2000u</code></div>
+<div class="d" id="DEVPROP_MASK_TYPE"><code>const val DEVPROP_MASK_TYPE: UInt = 0xfffu</code></div>
+<div class="d" id="DEVPROP_MASK_TYPEMOD"><code>const val DEVPROP_MASK_TYPEMOD: UInt = 0xf000u</code></div>
+<div class="d" id="DEVPROPID_FIRST_USABLE"><code>const val DEVPROPID_FIRST_USABLE: UInt = 0x2u</code></div>
+<div class="d" id="DEVPROP_STORE_SYSTEM"><code>const val DEVPROP_STORE_SYSTEM: Int = 0</code></div>
+<div class="d" id="DEVPROP_STORE_USER"><code>const val DEVPROP_STORE_USER: Int = 1</code></div>
+<div class="d" id="DEVPROP_TYPEMOD_ARRAY"><code>const val DEVPROP_TYPEMOD_ARRAY: UInt = 0x1000u</code></div>
+<div class="d" id="DEVPROP_TYPEMOD_LIST"><code>const val DEVPROP_TYPEMOD_LIST: UInt = 0x2000u</code></div>
+<div class="d" id="DEVPROP_TYPE_EMPTY"><code>const val DEVPROP_TYPE_EMPTY: UInt = 0x0u</code></div>
+<div class="d" id="DEVPROP_TYPE_NULL"><code>const val DEVPROP_TYPE_NULL: UInt = 0x1u</code></div>
+<div class="d" id="DEVPROP_TYPE_SBYTE"><code>const val DEVPROP_TYPE_SBYTE: UInt = 0x2u</code></div>
+<div class="d" id="DEVPROP_TYPE_BYTE"><code>const val DEVPROP_TYPE_BYTE: UInt = 0x3u</code></div>
+<div class="d" id="DEVPROP_TYPE_INT16"><code>const val DEVPROP_TYPE_INT16: UInt = 0x4u</code></div>
+<div class="d" id="DEVPROP_TYPE_UINT16"><code>const val DEVPROP_TYPE_UINT16: UInt = 0x5u</code></div>
+<div class="d" id="DEVPROP_TYPE_INT32"><code>const val DEVPROP_TYPE_INT32: UInt = 0x6u</code></div>
+<div class="d" id="DEVPROP_TYPE_UINT32"><code>const val DEVPROP_TYPE_UINT32: UInt = 0x7u</code></div>
+<div class="d" id="DEVPROP_TYPE_INT64"><code>const val DEVPROP_TYPE_INT64: UInt = 0x8u</code></div>
+<div class="d" id="DEVPROP_TYPE_UINT64"><code>const val DEVPROP_TYPE_UINT64: UInt = 0x9u</code></div>
+<div class="d" id="DEVPROP_TYPE_FLOAT"><code>const val DEVPROP_TYPE_FLOAT: UInt = 0xau</code></div>
+<div class="d" id="DEVPROP_TYPE_DOUBLE"><code>const val DEVPROP_TYPE_DOUBLE: UInt = 0xbu</code></div>
+<div class="d" id="DEVPROP_TYPE_DECIMAL"><code>const val DEVPROP_TYPE_DECIMAL: UInt = 0xcu</code></div>
+<div class="d" id="DEVPROP_TYPE_GUID"><code>const val DEVPROP_TYPE_GUID: UInt = 0xdu</code></div>
+<div class="d" id="DEVPROP_TYPE_CURRENCY"><code>const val DEVPROP_TYPE_CURRENCY: UInt = 0xeu</code></div>
+<div class="d" id="DEVPROP_TYPE_DATE"><code>const val DEVPROP_TYPE_DATE: UInt = 0xfu</code></div>
+<div class="d" id="DEVPROP_TYPE_FILETIME"><code>const val DEVPROP_TYPE_FILETIME: UInt = 0x10u</code></div>
+<div class="d" id="DEVPROP_TYPE_BOOLEAN"><code>const val DEVPROP_TYPE_BOOLEAN: UInt = 0x11u</code></div>
+<div class="d" id="DEVPROP_TYPE_STRING"><code>const val DEVPROP_TYPE_STRING: UInt = 0x12u</code></div>
+<div class="d" id="DEVPROP_TYPE_STRING_LIST"><code>const val DEVPROP_TYPE_STRING_LIST: UInt = 0x2012u</code></div>
+<div class="d" id="DEVPROP_TYPE_SECURITY_DESCRIPTOR"><code>const val DEVPROP_TYPE_SECURITY_DESCRIPTOR: UInt = 0x13u</code></div>
+<div class="d" id="DEVPROP_TYPE_SECURITY_DESCRIPTOR_STRING"><code>const val DEVPROP_TYPE_SECURITY_DESCRIPTOR_STRING: UInt = 0x14u</code></div>
+<div class="d" id="DEVPROP_TYPE_DEVPROPKEY"><code>const val DEVPROP_TYPE_DEVPROPKEY: UInt = 0x15u</code></div>
+<div class="d" id="DEVPROP_TYPE_DEVPROPTYPE"><code>const val DEVPROP_TYPE_DEVPROPTYPE: UInt = 0x16u</code></div>
+<div class="d" id="DEVPROP_TYPE_BINARY"><code>const val DEVPROP_TYPE_BINARY: UInt = 0x1003u</code></div>
+<div class="d" id="DEVPROP_TYPE_ERROR"><code>const val DEVPROP_TYPE_ERROR: UInt = 0x17u</code></div>
+<div class="d" id="DEVPROP_TYPE_NTSTATUS"><code>const val DEVPROP_TYPE_NTSTATUS: UInt = 0x18u</code></div>
+<div class="d" id="DEVPROP_TYPE_STRING_INDIRECT"><code>const val DEVPROP_TYPE_STRING_INDIRECT: UInt = 0x19u</code></div>
+</main>
+</body>
+</html>

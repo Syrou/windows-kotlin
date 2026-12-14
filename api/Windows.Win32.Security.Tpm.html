@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Security.Tpm</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Security.Tpm</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-security-tpm:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.security.tpm.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="ITpmVirtualSmartCardManager"><code>open class ITpmVirtualSmartCardManager(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tpmvscmgr/nn-tpmvscmgr-itpmvirtualsmartcardmanager">Microsoft</a><ul><li><code>fun CreateVirtualSmartCard(pszFriendlyName: CPointer&lt;*&gt;?, bAdminAlgId: UByte, pbAdminKey: CPointer&lt;*&gt;?, cbAdminKey: UInt, pbAdminKcv: CPointer&lt;*&gt;?, cbAdminKcv: UInt, pbPuk: CPointer&lt;*&gt;?, cbPuk: UInt, pbPin: CPointer&lt;*&gt;?, cbPin: UInt, fGenerate: Int, pStatusCallback: CPointer&lt;*&gt;?, ppszInstanceId: CPointer&lt;*&gt;?, pfNeedReboot: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateVirtualSmartCard(pszFriendlyName: CValuesRef&lt;*&gt;?, bAdminAlgId: UByte, pbAdminKey: CValuesRef&lt;*&gt;?, cbAdminKey: UInt, pbAdminKcv: CValuesRef&lt;*&gt;?, cbAdminKcv: UInt, pbPuk: CValuesRef&lt;*&gt;?, cbPuk: UInt, pbPin: CValuesRef&lt;*&gt;?, cbPin: UInt, fGenerate: Int, pStatusCallback: CValuesRef&lt;*&gt;?, ppszInstanceId: CValuesRef&lt;*&gt;?, pfNeedReboot: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun DestroyVirtualSmartCard(pszInstanceId: CPointer&lt;*&gt;?, pStatusCallback: CPointer&lt;*&gt;?, pfNeedReboot: CPointer&lt;*&gt;?): Int</code></li><li><code>fun DestroyVirtualSmartCard(pszInstanceId: CValuesRef&lt;*&gt;?, pStatusCallback: CValuesRef&lt;*&gt;?, pfNeedReboot: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ITpmVirtualSmartCardManager.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ITpmVirtualSmartCardManagerImpl"><code>interface ITpmVirtualSmartCardManagerImpl</code><ul><li><code>fun CreateVirtualSmartCard(pszFriendlyName: COpaquePointer?, bAdminAlgId: UByte, pbAdminKey: COpaquePointer?, cbAdminKey: UInt, pbAdminKcv: COpaquePointer?, cbAdminKcv: UInt, pbPuk: COpaquePointer?, cbPuk: UInt, pbPin: COpaquePointer?, cbPin: UInt, fGenerate: Int, pStatusCallback: COpaquePointer?, ppszInstanceId: COpaquePointer?, pfNeedReboot: COpaquePointer?): Int</code></li><li><code>fun DestroyVirtualSmartCard(pszInstanceId: COpaquePointer?, pStatusCallback: COpaquePointer?, pfNeedReboot: COpaquePointer?): Int</code></li><li><code>ITpmVirtualSmartCardManagerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ITpmVirtualSmartCardManagerImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ITpmVirtualSmartCardManager2"><code>open class ITpmVirtualSmartCardManager2(ptr: COpaquePointer) : ITpmVirtualSmartCardManager(ptr)</code><ul><li><code>fun CreateVirtualSmartCardWithPinPolicy(pszFriendlyName: CPointer&lt;*&gt;?, bAdminAlgId: UByte, pbAdminKey: CPointer&lt;*&gt;?, cbAdminKey: UInt, pbAdminKcv: CPointer&lt;*&gt;?, cbAdminKcv: UInt, pbPuk: CPointer&lt;*&gt;?, cbPuk: UInt, pbPin: CPointer&lt;*&gt;?, cbPin: UInt, pbPinPolicy: CPointer&lt;*&gt;?, cbPinPolicy: UInt, fGenerate: Int, pStatusCallback: CPointer&lt;*&gt;?, ppszInstanceId: CPointer&lt;*&gt;?, pfNeedReboot: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateVirtualSmartCardWithPinPolicy(pszFriendlyName: CValuesRef&lt;*&gt;?, bAdminAlgId: UByte, pbAdminKey: CValuesRef&lt;*&gt;?, cbAdminKey: UInt, pbAdminKcv: CValuesRef&lt;*&gt;?, cbAdminKcv: UInt, pbPuk: CValuesRef&lt;*&gt;?, cbPuk: UInt, pbPin: CValuesRef&lt;*&gt;?, cbPin: UInt, pbPinPolicy: CValuesRef&lt;*&gt;?, cbPinPolicy: UInt, fGenerate: Int, pStatusCallback: CValuesRef&lt;*&gt;?, ppszInstanceId: CValuesRef&lt;*&gt;?, pfNeedReboot: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ITpmVirtualSmartCardManager2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ITpmVirtualSmartCardManager2Impl"><code>interface ITpmVirtualSmartCardManager2Impl : ITpmVirtualSmartCardManagerImpl</code><ul><li><code>fun CreateVirtualSmartCardWithPinPolicy(pszFriendlyName: COpaquePointer?, bAdminAlgId: UByte, pbAdminKey: COpaquePointer?, cbAdminKey: UInt, pbAdminKcv: COpaquePointer?, cbAdminKcv: UInt, pbPuk: COpaquePointer?, cbPuk: UInt, pbPin: COpaquePointer?, cbPin: UInt, pbPinPolicy: COpaquePointer?, cbPinPolicy: UInt, fGenerate: Int, pStatusCallback: COpaquePointer?, ppszInstanceId: COpaquePointer?, pfNeedReboot: COpaquePointer?): Int</code></li><li><code>ITpmVirtualSmartCardManager2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>ITpmVirtualSmartCardManager2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="ITpmVirtualSmartCardManager3"><code>open class ITpmVirtualSmartCardManager3(ptr: COpaquePointer) : ITpmVirtualSmartCardManager2(ptr)</code><ul><li><code>fun CreateVirtualSmartCardWithAttestation(pszFriendlyName: CPointer&lt;*&gt;?, bAdminAlgId: UByte, pbAdminKey: CPointer&lt;*&gt;?, cbAdminKey: UInt, pbAdminKcv: CPointer&lt;*&gt;?, cbAdminKcv: UInt, pbPuk: CPointer&lt;*&gt;?, cbPuk: UInt, pbPin: CPointer&lt;*&gt;?, cbPin: UInt, pbPinPolicy: CPointer&lt;*&gt;?, cbPinPolicy: UInt, attestationType: Int, fGenerate: Int, pStatusCallback: CPointer&lt;*&gt;?, ppszInstanceId: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateVirtualSmartCardWithAttestation(pszFriendlyName: CValuesRef&lt;*&gt;?, bAdminAlgId: UByte, pbAdminKey: CValuesRef&lt;*&gt;?, cbAdminKey: UInt, pbAdminKcv: CValuesRef&lt;*&gt;?, cbAdminKcv: UInt, pbPuk: CValuesRef&lt;*&gt;?, cbPuk: UInt, pbPin: CValuesRef&lt;*&gt;?, cbPin: UInt, pbPinPolicy: CValuesRef&lt;*&gt;?, cbPinPolicy: UInt, attestationType: Int, fGenerate: Int, pStatusCallback: CValuesRef&lt;*&gt;?, ppszInstanceId: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ITpmVirtualSmartCardManager3.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ITpmVirtualSmartCardManager3Impl"><code>interface ITpmVirtualSmartCardManager3Impl : ITpmVirtualSmartCardManager2Impl</code><ul><li><code>fun CreateVirtualSmartCardWithAttestation(pszFriendlyName: COpaquePointer?, bAdminAlgId: UByte, pbAdminKey: COpaquePointer?, cbAdminKey: UInt, pbAdminKcv: COpaquePointer?, cbAdminKcv: UInt, pbPuk: COpaquePointer?, cbPuk: UInt, pbPin: COpaquePointer?, cbPin: UInt, pbPinPolicy: COpaquePointer?, cbPinPolicy: UInt, attestationType: Int, fGenerate: Int, pStatusCallback: COpaquePointer?, ppszInstanceId: COpaquePointer?): Int</code></li><li><code>ITpmVirtualSmartCardManager3Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>ITpmVirtualSmartCardManager3Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="ITpmVirtualSmartCardManagerStatusCallback"><code>open class ITpmVirtualSmartCardManagerStatusCallback(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/tpmvscmgr/nn-tpmvscmgr-itpmvirtualsmartcardmanagerstatuscallback">Microsoft</a><ul><li><code>fun ReportProgress(Status: Int): Int</code></li><li><code>fun ReportError(Error: Int): Int</code></li><li><code>ITpmVirtualSmartCardManagerStatusCallback.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ITpmVirtualSmartCardManagerStatusCallbackImpl"><code>interface ITpmVirtualSmartCardManagerStatusCallbackImpl</code><ul><li><code>fun ReportProgress(Status: Int): Int</code></li><li><code>fun ReportError(Error: Int): Int</code></li><li><code>ITpmVirtualSmartCardManagerStatusCallbackImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ITpmVirtualSmartCardManagerStatusCallbackImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="TPMVSCMGR_ERROR"><code>typealias TPMVSCMGR_ERROR = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tpmvscmgr/ne-tpmvscmgr-tpmvscmgr_error">Microsoft</a></div>
+<div class="d" id="TPMVSCMGR_STATUS"><code>typealias TPMVSCMGR_STATUS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/tpmvscmgr/ne-tpmvscmgr-tpmvscmgr_status">Microsoft</a></div>
+<div class="d" id="TPMVSC_ATTESTATION_TYPE"><code>typealias TPMVSC_ATTESTATION_TYPE = Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="TPMVSC_DEFAULT_ADMIN_ALGORITHM_ID"><code>const val TPMVSC_DEFAULT_ADMIN_ALGORITHM_ID: UInt = 0x82u</code></div>
+<div class="d" id="RemoteTpmVirtualSmartCardManager"><code>val RemoteTpmVirtualSmartCardManager: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_IMPERSONATION"><code>const val TPMVSCMGR_ERROR_IMPERSONATION: Int = 0</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_PIN_COMPLEXITY"><code>const val TPMVSCMGR_ERROR_PIN_COMPLEXITY: Int = 1</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_READER_COUNT_LIMIT"><code>const val TPMVSCMGR_ERROR_READER_COUNT_LIMIT: Int = 2</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_TERMINAL_SERVICES_SESSION"><code>const val TPMVSCMGR_ERROR_TERMINAL_SERVICES_SESSION: Int = 3</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VTPMSMARTCARD_INITIALIZE"><code>const val TPMVSCMGR_ERROR_VTPMSMARTCARD_INITIALIZE: Int = 4</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VTPMSMARTCARD_CREATE"><code>const val TPMVSCMGR_ERROR_VTPMSMARTCARD_CREATE: Int = 5</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VTPMSMARTCARD_DESTROY"><code>const val TPMVSCMGR_ERROR_VTPMSMARTCARD_DESTROY: Int = 6</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VGIDSSIMULATOR_INITIALIZE"><code>const val TPMVSCMGR_ERROR_VGIDSSIMULATOR_INITIALIZE: Int = 7</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VGIDSSIMULATOR_CREATE"><code>const val TPMVSCMGR_ERROR_VGIDSSIMULATOR_CREATE: Int = 8</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VGIDSSIMULATOR_DESTROY"><code>const val TPMVSCMGR_ERROR_VGIDSSIMULATOR_DESTROY: Int = 9</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VGIDSSIMULATOR_WRITE_PROPERTY"><code>const val TPMVSCMGR_ERROR_VGIDSSIMULATOR_WRITE_PROPERTY: Int = 10</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VGIDSSIMULATOR_READ_PROPERTY"><code>const val TPMVSCMGR_ERROR_VGIDSSIMULATOR_READ_PROPERTY: Int = 11</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VREADER_INITIALIZE"><code>const val TPMVSCMGR_ERROR_VREADER_INITIALIZE: Int = 12</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VREADER_CREATE"><code>const val TPMVSCMGR_ERROR_VREADER_CREATE: Int = 13</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_VREADER_DESTROY"><code>const val TPMVSCMGR_ERROR_VREADER_DESTROY: Int = 14</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_GENERATE_LOCATE_READER"><code>const val TPMVSCMGR_ERROR_GENERATE_LOCATE_READER: Int = 15</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_GENERATE_FILESYSTEM"><code>const val TPMVSCMGR_ERROR_GENERATE_FILESYSTEM: Int = 16</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_CARD_CREATE"><code>const val TPMVSCMGR_ERROR_CARD_CREATE: Int = 17</code></div>
+<div class="d" id="TPMVSCMGR_ERROR_CARD_DESTROY"><code>const val TPMVSCMGR_ERROR_CARD_DESTROY: Int = 18</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_VTPMSMARTCARD_INITIALIZING"><code>const val TPMVSCMGR_STATUS_VTPMSMARTCARD_INITIALIZING: Int = 0</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_VTPMSMARTCARD_CREATING"><code>const val TPMVSCMGR_STATUS_VTPMSMARTCARD_CREATING: Int = 1</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_VTPMSMARTCARD_DESTROYING"><code>const val TPMVSCMGR_STATUS_VTPMSMARTCARD_DESTROYING: Int = 2</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_VGIDSSIMULATOR_INITIALIZING"><code>const val TPMVSCMGR_STATUS_VGIDSSIMULATOR_INITIALIZING: Int = 3</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_VGIDSSIMULATOR_CREATING"><code>const val TPMVSCMGR_STATUS_VGIDSSIMULATOR_CREATING: Int = 4</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_VGIDSSIMULATOR_DESTROYING"><code>const val TPMVSCMGR_STATUS_VGIDSSIMULATOR_DESTROYING: Int = 5</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_VREADER_INITIALIZING"><code>const val TPMVSCMGR_STATUS_VREADER_INITIALIZING: Int = 6</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_VREADER_CREATING"><code>const val TPMVSCMGR_STATUS_VREADER_CREATING: Int = 7</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_VREADER_DESTROYING"><code>const val TPMVSCMGR_STATUS_VREADER_DESTROYING: Int = 8</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_GENERATE_WAITING"><code>const val TPMVSCMGR_STATUS_GENERATE_WAITING: Int = 9</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_GENERATE_AUTHENTICATING"><code>const val TPMVSCMGR_STATUS_GENERATE_AUTHENTICATING: Int = 10</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_GENERATE_RUNNING"><code>const val TPMVSCMGR_STATUS_GENERATE_RUNNING: Int = 11</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_CARD_CREATED"><code>const val TPMVSCMGR_STATUS_CARD_CREATED: Int = 12</code></div>
+<div class="d" id="TPMVSCMGR_STATUS_CARD_DESTROYED"><code>const val TPMVSCMGR_STATUS_CARD_DESTROYED: Int = 13</code></div>
+<div class="d" id="TPMVSC_ATTESTATION_NONE"><code>const val TPMVSC_ATTESTATION_NONE: Int = 0</code></div>
+<div class="d" id="TPMVSC_ATTESTATION_AIK_ONLY"><code>const val TPMVSC_ATTESTATION_AIK_ONLY: Int = 1</code></div>
+<div class="d" id="TPMVSC_ATTESTATION_AIK_AND_CERTIFICATE"><code>const val TPMVSC_ATTESTATION_AIK_AND_CERTIFICATE: Int = 2</code></div>
+<div class="d" id="TpmVirtualSmartCardManager"><code>val TpmVirtualSmartCardManager: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

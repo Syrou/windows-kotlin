@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Media</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Media</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-media:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.media.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IReferenceClock"><code>open class IReferenceClock(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/wmformat/ireferenceclock">Microsoft</a><ul><li><code>fun GetTime(pTime: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetTime(pTime: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun AdviseTime(baseTime: Long, streamTime: Long, hEvent: CPointer&lt;*&gt;?, pdwAdviseCookie: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AdviseTime(baseTime: Long, streamTime: Long, hEvent: CValuesRef&lt;*&gt;?, pdwAdviseCookie: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun AdvisePeriodic(startTime: Long, periodTime: Long, hSemaphore: CPointer&lt;*&gt;?, pdwAdviseCookie: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AdvisePeriodic(startTime: Long, periodTime: Long, hSemaphore: CValuesRef&lt;*&gt;?, pdwAdviseCookie: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Unadvise(dwAdviseCookie: ULong): Int</code></li><li><code>IReferenceClock.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IReferenceClockImpl"><code>interface IReferenceClockImpl</code><ul><li><code>fun GetTime(pTime: COpaquePointer?): Int</code></li><li><code>fun AdviseTime(baseTime: Long, streamTime: Long, hEvent: COpaquePointer?, pdwAdviseCookie: COpaquePointer?): Int</code></li><li><code>fun AdvisePeriodic(startTime: Long, periodTime: Long, hSemaphore: COpaquePointer?, pdwAdviseCookie: COpaquePointer?): Int</code></li><li><code>fun Unadvise(dwAdviseCookie: ULong): Int</code></li><li><code>IReferenceClockImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IReferenceClockImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IReferenceClock2"><code>open class IReferenceClock2(ptr: COpaquePointer) : IReferenceClock(ptr)</code><ul><li><code>IReferenceClock2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IReferenceClock2Impl"><code>interface IReferenceClock2Impl : IReferenceClockImpl</code><ul><li><code>IReferenceClock2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IReferenceClock2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IReferenceClockTimerControl"><code>open class IReferenceClockTimerControl(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/strmif/nn-strmif-ireferenceclocktimercontrol">Microsoft</a><ul><li><code>fun SetDefaultTimerResolution(timerResolution: Long): Int</code></li><li><code>fun GetDefaultTimerResolution(pTimerResolution: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetDefaultTimerResolution(pTimerResolution: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IReferenceClockTimerControl.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IReferenceClockTimerControlImpl"><code>interface IReferenceClockTimerControlImpl</code><ul><li><code>fun SetDefaultTimerResolution(timerResolution: Long): Int</code></li><li><code>fun GetDefaultTimerResolution(pTimerResolution: COpaquePointer?): Int</code></li><li><code>IReferenceClockTimerControlImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IReferenceClockTimerControlImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="MMTIME"><code>class MMTIME(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _u_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var wType: UInt</code></li><li><code>val u: _u_e__Union</code></li></ul></div>
+<div class="d" id="TIMECAPS"><code>class TIMECAPS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/timeapi/ns-timeapi-timecaps">Microsoft</a><ul><li><code>var wPeriodMin: UInt</code></li><li><code>var wPeriodMax: UInt</code></li></ul></div>
+<div class="d" id="TIMECODE"><code>class TIMECODE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/strmif/ns-strmif-timecode">Microsoft</a><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var qw: ULong</code></li></ul></div>
+<div class="d" id="TIMECODE_SAMPLE"><code>class TIMECODE_SAMPLE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/strmif/ns-strmif-timecode_sample">Microsoft</a><ul><li><code>var qwTick: Long</code></li><li><code>val timecode: TIMECODE</code></li><li><code>var dwUser: UInt</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="TIMECODE_SAMPLE_FLAGS"><code>typealias TIMECODE_SAMPLE_FLAGS = UInt</code></div>
+<h2>Functions</h2>
+<div class="d" id="timeGetSystemTime"><code>fun timeGetSystemTime(pmmt: CPointer&lt;*&gt;?, cbmmt: UInt): UInt<br>fun timeGetSystemTime(pmmt: CValuesRef&lt;*&gt;?, cbmmt: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timegetsystemtime">Microsoft</a></div>
+<div class="d" id="timeGetTime"><code>fun timeGetTime(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timegettime">Microsoft</a></div>
+<div class="d" id="timeGetDevCaps"><code>fun timeGetDevCaps(ptc: CPointer&lt;*&gt;?, cbtc: UInt): UInt<br>fun timeGetDevCaps(ptc: CValuesRef&lt;*&gt;?, cbtc: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timegetdevcaps">Microsoft</a></div>
+<div class="d" id="timeBeginPeriod"><code>fun timeBeginPeriod(uPeriod: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timebeginperiod">Microsoft</a></div>
+<div class="d" id="timeEndPeriod"><code>fun timeEndPeriod(uPeriod: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/timeapi/nf-timeapi-timeendperiod">Microsoft</a></div>
+<div class="d" id="timeSetEvent"><code>fun timeSetEvent(uDelay: UInt, uResolution: UInt, fptc: CPointer&lt;*&gt;?, dwUser: ULong, fuEvent: UInt): UInt<br>fun timeSetEvent(uDelay: UInt, uResolution: UInt, fptc: CValuesRef&lt;*&gt;?, dwUser: ULong, fuEvent: UInt): UInt</code></div>
+<div class="d" id="timeKillEvent"><code>fun timeKillEvent(uTimerID: UInt): UInt</code></div>
+<h2>Constants</h2>
+<div class="d" id="TIMERR_NOERROR"><code>const val TIMERR_NOERROR: UInt = 0x0u</code></div>
+<div class="d" id="TIMERR_NOCANDO"><code>const val TIMERR_NOCANDO: UInt = 0x61u</code></div>
+<div class="d" id="TIMERR_STRUCT"><code>const val TIMERR_STRUCT: UInt = 0x81u</code></div>
+<div class="d" id="MAXPNAMELEN"><code>const val MAXPNAMELEN: UInt = 0x20u</code></div>
+<div class="d" id="MAXERRORLENGTH"><code>const val MAXERRORLENGTH: UInt = 0x100u</code></div>
+<div class="d" id="MM_MICROSOFT"><code>const val MM_MICROSOFT: UInt = 0x1u</code></div>
+<div class="d" id="MM_MIDI_MAPPER"><code>const val MM_MIDI_MAPPER: UInt = 0x1u</code></div>
+<div class="d" id="MM_WAVE_MAPPER"><code>const val MM_WAVE_MAPPER: UInt = 0x2u</code></div>
+<div class="d" id="MM_SNDBLST_MIDIOUT"><code>const val MM_SNDBLST_MIDIOUT: UInt = 0x3u</code></div>
+<div class="d" id="MM_SNDBLST_MIDIIN"><code>const val MM_SNDBLST_MIDIIN: UInt = 0x4u</code></div>
+<div class="d" id="MM_SNDBLST_SYNTH"><code>const val MM_SNDBLST_SYNTH: UInt = 0x5u</code></div>
+<div class="d" id="MM_SNDBLST_WAVEOUT"><code>const val MM_SNDBLST_WAVEOUT: UInt = 0x6u</code></div>
+<div class="d" id="MM_SNDBLST_WAVEIN"><code>const val MM_SNDBLST_WAVEIN: UInt = 0x7u</code></div>
+<div class="d" id="MM_ADLIB"><code>const val MM_ADLIB: UInt = 0x9u</code></div>
+<div class="d" id="MM_MPU401_MIDIOUT"><code>const val MM_MPU401_MIDIOUT: UInt = 0xau</code></div>
+<div class="d" id="MM_MPU401_MIDIIN"><code>const val MM_MPU401_MIDIIN: UInt = 0xbu</code></div>
+<div class="d" id="MM_PC_JOYSTICK"><code>const val MM_PC_JOYSTICK: UInt = 0xcu</code></div>
+<div class="d" id="TIME_MS"><code>const val TIME_MS: UInt = 0x1u</code></div>
+<div class="d" id="TIME_SAMPLES"><code>const val TIME_SAMPLES: UInt = 0x2u</code></div>
+<div class="d" id="TIME_BYTES"><code>const val TIME_BYTES: UInt = 0x4u</code></div>
+<div class="d" id="TIME_SMPTE"><code>const val TIME_SMPTE: UInt = 0x8u</code></div>
+<div class="d" id="TIME_MIDI"><code>const val TIME_MIDI: UInt = 0x10u</code></div>
+<div class="d" id="TIME_TICKS"><code>const val TIME_TICKS: UInt = 0x20u</code></div>
+<div class="d" id="MM_JOY1MOVE"><code>const val MM_JOY1MOVE: UInt = 0x3a0u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-joy1move">Microsoft</a></div>
+<div class="d" id="MM_JOY2MOVE"><code>const val MM_JOY2MOVE: UInt = 0x3a1u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-joy2move">Microsoft</a></div>
+<div class="d" id="MM_JOY1ZMOVE"><code>const val MM_JOY1ZMOVE: UInt = 0x3a2u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-joy1zmove">Microsoft</a></div>
+<div class="d" id="MM_JOY2ZMOVE"><code>const val MM_JOY2ZMOVE: UInt = 0x3a3u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-joy2zmove">Microsoft</a></div>
+<div class="d" id="MM_JOY1BUTTONDOWN"><code>const val MM_JOY1BUTTONDOWN: UInt = 0x3b5u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-joy1buttondown">Microsoft</a></div>
+<div class="d" id="MM_JOY2BUTTONDOWN"><code>const val MM_JOY2BUTTONDOWN: UInt = 0x3b6u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-joy2buttondown">Microsoft</a></div>
+<div class="d" id="MM_JOY1BUTTONUP"><code>const val MM_JOY1BUTTONUP: UInt = 0x3b7u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-joy1buttonup">Microsoft</a></div>
+<div class="d" id="MM_JOY2BUTTONUP"><code>const val MM_JOY2BUTTONUP: UInt = 0x3b8u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-joy2buttonup">Microsoft</a></div>
+<div class="d" id="MM_MCINOTIFY"><code>const val MM_MCINOTIFY: UInt = 0x3b9u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mcinotify">Microsoft</a></div>
+<div class="d" id="MM_WOM_OPEN"><code>const val MM_WOM_OPEN: UInt = 0x3bbu</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-wom-open">Microsoft</a></div>
+<div class="d" id="MM_WOM_CLOSE"><code>const val MM_WOM_CLOSE: UInt = 0x3bcu</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-wom-close">Microsoft</a></div>
+<div class="d" id="MM_WOM_DONE"><code>const val MM_WOM_DONE: UInt = 0x3bdu</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-wom-done">Microsoft</a></div>
+<div class="d" id="MM_WIM_OPEN"><code>const val MM_WIM_OPEN: UInt = 0x3beu</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-wim-open">Microsoft</a></div>
+<div class="d" id="MM_WIM_CLOSE"><code>const val MM_WIM_CLOSE: UInt = 0x3bfu</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-wim-close">Microsoft</a></div>
+<div class="d" id="MM_WIM_DATA"><code>const val MM_WIM_DATA: UInt = 0x3c0u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-wim-data">Microsoft</a></div>
+<div class="d" id="MM_MIM_OPEN"><code>const val MM_MIM_OPEN: UInt = 0x3c1u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mim-open">Microsoft</a></div>
+<div class="d" id="MM_MIM_CLOSE"><code>const val MM_MIM_CLOSE: UInt = 0x3c2u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mim-close">Microsoft</a></div>
+<div class="d" id="MM_MIM_DATA"><code>const val MM_MIM_DATA: UInt = 0x3c3u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mim-data">Microsoft</a></div>
+<div class="d" id="MM_MIM_LONGDATA"><code>const val MM_MIM_LONGDATA: UInt = 0x3c4u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mim-longdata">Microsoft</a></div>
+<div class="d" id="MM_MIM_ERROR"><code>const val MM_MIM_ERROR: UInt = 0x3c5u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mim-error">Microsoft</a></div>
+<div class="d" id="MM_MIM_LONGERROR"><code>const val MM_MIM_LONGERROR: UInt = 0x3c6u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mim-longerror">Microsoft</a></div>
+<div class="d" id="MM_MOM_OPEN"><code>const val MM_MOM_OPEN: UInt = 0x3c7u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mom-open">Microsoft</a></div>
+<div class="d" id="MM_MOM_CLOSE"><code>const val MM_MOM_CLOSE: UInt = 0x3c8u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mom-close">Microsoft</a></div>
+<div class="d" id="MM_MOM_DONE"><code>const val MM_MOM_DONE: UInt = 0x3c9u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mom-done">Microsoft</a></div>
+<div class="d" id="MM_DRVM_OPEN"><code>const val MM_DRVM_OPEN: UInt = 0x3d0u</code></div>
+<div class="d" id="MM_DRVM_CLOSE"><code>const val MM_DRVM_CLOSE: UInt = 0x3d1u</code></div>
+<div class="d" id="MM_DRVM_DATA"><code>const val MM_DRVM_DATA: UInt = 0x3d2u</code></div>
+<div class="d" id="MM_DRVM_ERROR"><code>const val MM_DRVM_ERROR: UInt = 0x3d3u</code></div>
+<div class="d" id="MM_STREAM_OPEN"><code>const val MM_STREAM_OPEN: UInt = 0x3d4u</code></div>
+<div class="d" id="MM_STREAM_CLOSE"><code>const val MM_STREAM_CLOSE: UInt = 0x3d5u</code></div>
+<div class="d" id="MM_STREAM_DONE"><code>const val MM_STREAM_DONE: UInt = 0x3d6u</code></div>
+<div class="d" id="MM_STREAM_ERROR"><code>const val MM_STREAM_ERROR: UInt = 0x3d7u</code></div>
+<div class="d" id="MM_MOM_POSITIONCB"><code>const val MM_MOM_POSITIONCB: UInt = 0x3cau</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mom-positioncb">Microsoft</a></div>
+<div class="d" id="MM_MCISIGNAL"><code>const val MM_MCISIGNAL: UInt = 0x3cbu</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mcisignal">Microsoft</a></div>
+<div class="d" id="MM_MIM_MOREDATA"><code>const val MM_MIM_MOREDATA: UInt = 0x3ccu</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mim-moredata">Microsoft</a></div>
+<div class="d" id="MM_MIXM_LINE_CHANGE"><code>const val MM_MIXM_LINE_CHANGE: UInt = 0x3d0u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mixm-line-change">Microsoft</a></div>
+<div class="d" id="MM_MIXM_CONTROL_CHANGE"><code>const val MM_MIXM_CONTROL_CHANGE: UInt = 0x3d1u</code> <a href="https://learn.microsoft.com/windows/win32/Multimedia/mm-mixm-control-change">Microsoft</a></div>
+<div class="d" id="MMSYSERR_BASE"><code>const val MMSYSERR_BASE: UInt = 0x0u</code></div>
+<div class="d" id="WAVERR_BASE"><code>const val WAVERR_BASE: UInt = 0x20u</code></div>
+<div class="d" id="MIDIERR_BASE"><code>const val MIDIERR_BASE: UInt = 0x40u</code></div>
+<div class="d" id="TIMERR_BASE"><code>const val TIMERR_BASE: UInt = 0x60u</code></div>
+<div class="d" id="JOYERR_BASE"><code>const val JOYERR_BASE: UInt = 0xa0u</code></div>
+<div class="d" id="MCIERR_BASE"><code>const val MCIERR_BASE: UInt = 0x100u</code></div>
+<div class="d" id="MIXERR_BASE"><code>const val MIXERR_BASE: UInt = 0x400u</code></div>
+<div class="d" id="MCI_STRING_OFFSET"><code>const val MCI_STRING_OFFSET: UInt = 0x200u</code></div>
+<div class="d" id="MCI_VD_OFFSET"><code>const val MCI_VD_OFFSET: UInt = 0x400u</code></div>
+<div class="d" id="MCI_CD_OFFSET"><code>const val MCI_CD_OFFSET: UInt = 0x440u</code></div>
+<div class="d" id="MCI_WAVE_OFFSET"><code>const val MCI_WAVE_OFFSET: UInt = 0x480u</code></div>
+<div class="d" id="MCI_SEQ_OFFSET"><code>const val MCI_SEQ_OFFSET: UInt = 0x4c0u</code></div>
+<div class="d" id="MMSYSERR_NOERROR"><code>const val MMSYSERR_NOERROR: UInt = 0x0u</code></div>
+<div class="d" id="MMSYSERR_ERROR"><code>const val MMSYSERR_ERROR: UInt = 0x1u</code></div>
+<div class="d" id="MMSYSERR_BADDEVICEID"><code>const val MMSYSERR_BADDEVICEID: UInt = 0x2u</code></div>
+<div class="d" id="MMSYSERR_NOTENABLED"><code>const val MMSYSERR_NOTENABLED: UInt = 0x3u</code></div>
+<div class="d" id="MMSYSERR_ALLOCATED"><code>const val MMSYSERR_ALLOCATED: UInt = 0x4u</code></div>
+<div class="d" id="MMSYSERR_INVALHANDLE"><code>const val MMSYSERR_INVALHANDLE: UInt = 0x5u</code></div>
+<div class="d" id="MMSYSERR_NODRIVER"><code>const val MMSYSERR_NODRIVER: UInt = 0x6u</code></div>
+<div class="d" id="MMSYSERR_NOMEM"><code>const val MMSYSERR_NOMEM: UInt = 0x7u</code></div>
+<div class="d" id="MMSYSERR_NOTSUPPORTED"><code>const val MMSYSERR_NOTSUPPORTED: UInt = 0x8u</code></div>
+<div class="d" id="MMSYSERR_BADERRNUM"><code>const val MMSYSERR_BADERRNUM: UInt = 0x9u</code></div>
+<div class="d" id="MMSYSERR_INVALFLAG"><code>const val MMSYSERR_INVALFLAG: UInt = 0xau</code></div>
+<div class="d" id="MMSYSERR_INVALPARAM"><code>const val MMSYSERR_INVALPARAM: UInt = 0xbu</code></div>
+<div class="d" id="MMSYSERR_HANDLEBUSY"><code>const val MMSYSERR_HANDLEBUSY: UInt = 0xcu</code></div>
+<div class="d" id="MMSYSERR_INVALIDALIAS"><code>const val MMSYSERR_INVALIDALIAS: UInt = 0xdu</code></div>
+<div class="d" id="MMSYSERR_BADDB"><code>const val MMSYSERR_BADDB: UInt = 0xeu</code></div>
+<div class="d" id="MMSYSERR_KEYNOTFOUND"><code>const val MMSYSERR_KEYNOTFOUND: UInt = 0xfu</code></div>
+<div class="d" id="MMSYSERR_READERROR"><code>const val MMSYSERR_READERROR: UInt = 0x10u</code></div>
+<div class="d" id="MMSYSERR_WRITEERROR"><code>const val MMSYSERR_WRITEERROR: UInt = 0x11u</code></div>
+<div class="d" id="MMSYSERR_DELETEERROR"><code>const val MMSYSERR_DELETEERROR: UInt = 0x12u</code></div>
+<div class="d" id="MMSYSERR_VALNOTFOUND"><code>const val MMSYSERR_VALNOTFOUND: UInt = 0x13u</code></div>
+<div class="d" id="MMSYSERR_NODRIVERCB"><code>const val MMSYSERR_NODRIVERCB: UInt = 0x14u</code></div>
+<div class="d" id="MMSYSERR_MOREDATA"><code>const val MMSYSERR_MOREDATA: UInt = 0x15u</code></div>
+<div class="d" id="MMSYSERR_LASTERROR"><code>const val MMSYSERR_LASTERROR: UInt = 0x15u</code></div>
+<div class="d" id="TIME_ONESHOT"><code>const val TIME_ONESHOT: UInt = 0x0u</code></div>
+<div class="d" id="TIME_PERIODIC"><code>const val TIME_PERIODIC: UInt = 0x1u</code></div>
+<div class="d" id="TIME_CALLBACK_FUNCTION"><code>const val TIME_CALLBACK_FUNCTION: UInt = 0x0u</code></div>
+<div class="d" id="TIME_CALLBACK_EVENT_SET"><code>const val TIME_CALLBACK_EVENT_SET: UInt = 0x10u</code></div>
+<div class="d" id="TIME_CALLBACK_EVENT_PULSE"><code>const val TIME_CALLBACK_EVENT_PULSE: UInt = 0x20u</code></div>
+<div class="d" id="TIME_KILL_SYNCHRONOUS"><code>const val TIME_KILL_SYNCHRONOUS: UInt = 0x100u</code></div>
+<div class="d" id="ED_DEVCAP_TIMECODE_READ"><code>const val ED_DEVCAP_TIMECODE_READ: UInt = 0x1019u</code></div>
+<div class="d" id="ED_DEVCAP_ATN_READ"><code>const val ED_DEVCAP_ATN_READ: UInt = 0x13b7u</code></div>
+<div class="d" id="ED_DEVCAP_RTC_READ"><code>const val ED_DEVCAP_RTC_READ: UInt = 0x13bau</code></div>
+</main>
+</body>
+</html>

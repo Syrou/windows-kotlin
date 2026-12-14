@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Pwm</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Pwm</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-pwm:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.pwm.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.pwm">Microsoft's documentation of Windows.Devices.Pwm</a></p>
+<h2>Types</h2>
+<div class="d" id="IVectorView_PwmController"><code>class IVectorView_PwmController(ptr: COpaquePointer) : ComVector&lt;windows.devices.pwm.PwmController?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.pwm.PwmController?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_PwmController.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PwmController"><code>class PwmController(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Pwm.PwmController">Microsoft</a><ul><li><code>val pinCount: Int</code></li><li><code>val actualFrequency: Double</code></li><li><code>fun setDesiredFrequency(desiredFrequency: Double): Double</code></li><li><code>val minFrequency: Double</code></li><li><code>val maxFrequency: Double</code></li><li><code>fun openPin(pinNumber: Int): windows.devices.pwm.PwmPin?</code></li><li><code>PwmController.IID: CValue&lt;GUID&gt;</code></li><li><code>PwmController.getDeviceSelector(): String</code></li><li><code>PwmController.getDeviceSelector(friendlyName: String): String</code></li></ul></div>
+<div class="d" id="PwmPin"><code>class PwmPin(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Pwm.PwmPin">Microsoft</a><ul><li><code>val controller: windows.devices.pwm.PwmController?</code></li><li><code>fun getActiveDutyCyclePercentage(): Double</code></li><li><code>fun setActiveDutyCyclePercentage(dutyCyclePercentage: Double): Unit</code></li><li><code>var polarity: Int</code></li><li><code>fun start(): Unit</code></li><li><code>fun stop(): Unit</code></li><li><code>val isStarted: Boolean</code></li><li><code>fun close(): Unit</code></li><li><code>PwmPin.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PwmPulsePolarity"><code>object PwmPulsePolarity</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Pwm.PwmPulsePolarity">Microsoft</a><ul><li><code>const val ActiveHigh: Int = 0</code></li><li><code>const val ActiveLow: Int = 1</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_PwmController"><code>val IID_IAsyncOperation_PwmController: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_IVectorView_PwmController"><code>val IID_IAsyncOperation_IVectorView_PwmController: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

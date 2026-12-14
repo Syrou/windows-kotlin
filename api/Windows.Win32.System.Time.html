@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Time</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Time</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-time:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.time.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlin.math.absoluteValue
+import kotlinx.cinterop.*
+import platform.windows.SYSTEMTIME
+import windows.win32.system.time.DYNAMIC_TIME_ZONE_INFORMATION
+import windows.win32.system.time.GetDynamicTimeZoneInformation
+import windows.win32.system.time.TIME_ZONE_ID_INVALID
+
+val weeks = listOf(&quot;first&quot;, &quot;second&quot;, &quot;third&quot;, &quot;fourth&quot;, &quot;last&quot;)
+val days = listOf(&quot;Sunday&quot;, &quot;Monday&quot;, &quot;Tuesday&quot;, &quot;Wednesday&quot;, &quot;Thursday&quot;, &quot;Friday&quot;, &quot;Saturday&quot;)
+val months = listOf(&quot;January&quot;, &quot;February&quot;, &quot;March&quot;, &quot;April&quot;, &quot;May&quot;, &quot;June&quot;, &quot;July&quot;, &quot;August&quot;, &quot;September&quot;, &quot;October&quot;, &quot;November&quot;, &quot;December&quot;)
+
+fun main() = memScoped {
+    val zone = alloc&lt;DYNAMIC_TIME_ZONE_INFORMATION&gt;()
+    if (GetDynamicTimeZoneInformation(zone.ptr) == TIME_ZONE_ID_INVALID) {
+        println(&quot;cannot read the time zone&quot;)
+        return@memScoped
+    }
+    val offset = -zone.Bias
+    val sign = if (offset &lt; 0) &quot;-&quot; else &quot;+&quot;
+    println(&quot;${zone.TimeZoneKeyName.toKString()}, UTC$sign${offset.absoluteValue / 60}:${(offset.absoluteValue % 60).toString().padStart(2, '0')}&quot;)
+    if (zone.DaylightDate.wMonth.toInt() == 0) {
+        println(&quot;no daylight saving time&quot;)
+    } else {
+        println(&quot;clocks go ${-zone.DaylightBias} minutes forward on ${spoken(zone.DaylightDate)}&quot;)
+        println(&quot;and back on ${spoken(zone.StandardDate)}&quot;)
+    }
+}
+
+fun spoken(date: SYSTEMTIME): String {
+    val month = months[date.wMonth.toInt() - 1]
+    val day = if (date.wYear.toInt() == 0) &quot;the ${weeks[date.wDay.toInt() - 1]} ${days[date.wDayOfWeek.toInt()]} of $month&quot; else &quot;$month ${date.wDay}&quot;
+    return &quot;$day at ${date.wHour}:${date.wMinute.toString().padStart(2, '0')}&quot;
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="DYNAMIC_TIME_ZONE_INFORMATION"><code>class DYNAMIC_TIME_ZONE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/ns-timezoneapi-dynamic_time_zone_information">Microsoft</a><ul><li><code>var Bias: Int</code></li><li><code>val StandardName: CPointer&lt;UShortVar&gt;</code></li><li><code>val StandardDate: platform.windows.SYSTEMTIME</code></li><li><code>var StandardBias: Int</code></li><li><code>val DaylightName: CPointer&lt;UShortVar&gt;</code></li><li><code>val DaylightDate: platform.windows.SYSTEMTIME</code></li><li><code>var DaylightBias: Int</code></li><li><code>val TimeZoneKeyName: CPointer&lt;UShortVar&gt;</code></li><li><code>var DynamicDaylightTimeDisabled: UByte</code></li></ul></div>
+<div class="d" id="TIME_ZONE_INFORMATION"><code>class TIME_ZONE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/ns-timezoneapi-time_zone_information">Microsoft</a><ul><li><code>var Bias: Int</code></li><li><code>val StandardName: CPointer&lt;UShortVar&gt;</code></li><li><code>val StandardDate: platform.windows.SYSTEMTIME</code></li><li><code>var StandardBias: Int</code></li><li><code>val DaylightName: CPointer&lt;UShortVar&gt;</code></li><li><code>val DaylightDate: platform.windows.SYSTEMTIME</code></li><li><code>var DaylightBias: Int</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="SystemTimeToTzSpecificLocalTime"><code>fun SystemTimeToTzSpecificLocalTime(lpTimeZoneInformation: CPointer&lt;*&gt;?, lpUniversalTime: CPointer&lt;*&gt;?, lpLocalTime: CPointer&lt;*&gt;?): Int<br>fun SystemTimeToTzSpecificLocalTime(lpTimeZoneInformation: CValuesRef&lt;*&gt;?, lpUniversalTime: CValuesRef&lt;*&gt;?, lpLocalTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetotzspecificlocaltime">Microsoft</a></div>
+<div class="d" id="TzSpecificLocalTimeToSystemTime"><code>fun TzSpecificLocalTimeToSystemTime(lpTimeZoneInformation: CPointer&lt;*&gt;?, lpLocalTime: CPointer&lt;*&gt;?, lpUniversalTime: CPointer&lt;*&gt;?): Int<br>fun TzSpecificLocalTimeToSystemTime(lpTimeZoneInformation: CValuesRef&lt;*&gt;?, lpLocalTime: CValuesRef&lt;*&gt;?, lpUniversalTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-tzspecificlocaltimetosystemtime">Microsoft</a></div>
+<div class="d" id="FileTimeToSystemTime"><code>fun FileTimeToSystemTime(lpFileTime: CPointer&lt;*&gt;?, lpSystemTime: CPointer&lt;*&gt;?): Int<br>fun FileTimeToSystemTime(lpFileTime: CValuesRef&lt;*&gt;?, lpSystemTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-filetimetosystemtime">Microsoft</a></div>
+<div class="d" id="SystemTimeToFileTime"><code>fun SystemTimeToFileTime(lpSystemTime: CPointer&lt;*&gt;?, lpFileTime: CPointer&lt;*&gt;?): Int<br>fun SystemTimeToFileTime(lpSystemTime: CValuesRef&lt;*&gt;?, lpFileTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetofiletime">Microsoft</a></div>
+<div class="d" id="GetTimeZoneInformation"><code>fun GetTimeZoneInformation(lpTimeZoneInformation: CPointer&lt;*&gt;?): UInt<br>fun GetTimeZoneInformation(lpTimeZoneInformation: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-gettimezoneinformation">Microsoft</a></div>
+<div class="d" id="SetTimeZoneInformation"><code>fun SetTimeZoneInformation(lpTimeZoneInformation: CPointer&lt;*&gt;?): Int<br>fun SetTimeZoneInformation(lpTimeZoneInformation: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-settimezoneinformation">Microsoft</a></div>
+<div class="d" id="SetDynamicTimeZoneInformation"><code>fun SetDynamicTimeZoneInformation(lpTimeZoneInformation: CPointer&lt;*&gt;?): Int<br>fun SetDynamicTimeZoneInformation(lpTimeZoneInformation: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-setdynamictimezoneinformation">Microsoft</a></div>
+<div class="d" id="GetDynamicTimeZoneInformation"><code>fun GetDynamicTimeZoneInformation(pTimeZoneInformation: CPointer&lt;*&gt;?): UInt<br>fun GetDynamicTimeZoneInformation(pTimeZoneInformation: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-getdynamictimezoneinformation">Microsoft</a></div>
+<div class="d" id="GetTimeZoneInformationForYear"><code>fun GetTimeZoneInformationForYear(wYear: UShort, pdtzi: CPointer&lt;*&gt;?, ptzi: CPointer&lt;*&gt;?): Int<br>fun GetTimeZoneInformationForYear(wYear: UShort, pdtzi: CValuesRef&lt;*&gt;?, ptzi: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-gettimezoneinformationforyear">Microsoft</a></div>
+<div class="d" id="EnumDynamicTimeZoneInformation"><code>fun EnumDynamicTimeZoneInformation(dwIndex: UInt, lpTimeZoneInformation: CPointer&lt;*&gt;?): UInt<br>fun EnumDynamicTimeZoneInformation(dwIndex: UInt, lpTimeZoneInformation: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-enumdynamictimezoneinformation">Microsoft</a></div>
+<div class="d" id="GetDynamicTimeZoneInformationEffectiveYears"><code>fun GetDynamicTimeZoneInformationEffectiveYears(lpTimeZoneInformation: CPointer&lt;*&gt;?, FirstYear: CPointer&lt;*&gt;?, LastYear: CPointer&lt;*&gt;?): UInt<br>fun GetDynamicTimeZoneInformationEffectiveYears(lpTimeZoneInformation: CValuesRef&lt;*&gt;?, FirstYear: CValuesRef&lt;*&gt;?, LastYear: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-getdynamictimezoneinformationeffectiveyears">Microsoft</a></div>
+<div class="d" id="SystemTimeToTzSpecificLocalTimeEx"><code>fun SystemTimeToTzSpecificLocalTimeEx(lpTimeZoneInformation: CPointer&lt;*&gt;?, lpUniversalTime: CPointer&lt;*&gt;?, lpLocalTime: CPointer&lt;*&gt;?): Int<br>fun SystemTimeToTzSpecificLocalTimeEx(lpTimeZoneInformation: CValuesRef&lt;*&gt;?, lpUniversalTime: CValuesRef&lt;*&gt;?, lpLocalTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-systemtimetotzspecificlocaltimeex">Microsoft</a></div>
+<div class="d" id="TzSpecificLocalTimeToSystemTimeEx"><code>fun TzSpecificLocalTimeToSystemTimeEx(lpTimeZoneInformation: CPointer&lt;*&gt;?, lpLocalTime: CPointer&lt;*&gt;?, lpUniversalTime: CPointer&lt;*&gt;?): Int<br>fun TzSpecificLocalTimeToSystemTimeEx(lpTimeZoneInformation: CValuesRef&lt;*&gt;?, lpLocalTime: CValuesRef&lt;*&gt;?, lpUniversalTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/timezoneapi/nf-timezoneapi-tzspecificlocaltimetosystemtimeex">Microsoft</a></div>
+<div class="d" id="LocalFileTimeToLocalSystemTime"><code>fun LocalFileTimeToLocalSystemTime(timeZoneInformation: CPointer&lt;*&gt;?, localFileTime: CPointer&lt;*&gt;?, localSystemTime: CPointer&lt;*&gt;?): Int<br>fun LocalFileTimeToLocalSystemTime(timeZoneInformation: CValuesRef&lt;*&gt;?, localFileTime: CValuesRef&lt;*&gt;?, localSystemTime: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="LocalSystemTimeToLocalFileTime"><code>fun LocalSystemTimeToLocalFileTime(timeZoneInformation: CPointer&lt;*&gt;?, localSystemTime: CPointer&lt;*&gt;?, localFileTime: CPointer&lt;*&gt;?): Int<br>fun LocalSystemTimeToLocalFileTime(timeZoneInformation: CValuesRef&lt;*&gt;?, localSystemTime: CValuesRef&lt;*&gt;?, localFileTime: CValuesRef&lt;*&gt;?): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="wszW32TimeRegKeyTimeProviders"><code>const val wszW32TimeRegKeyTimeProviders: String = &quot;System\\CurrentControlSet\\Services\\W32Time\\TimeProviders&quot;</code></div>
+<div class="d" id="wszW32TimeRegKeyPolicyTimeProviders"><code>const val wszW32TimeRegKeyPolicyTimeProviders: String = &quot;Software\\Policies\\Microsoft\\W32Time\\TimeProviders&quot;</code></div>
+<div class="d" id="wszW32TimeRegValueEnabled"><code>const val wszW32TimeRegValueEnabled: String = &quot;Enabled&quot;</code></div>
+<div class="d" id="wszW32TimeRegValueDllName"><code>const val wszW32TimeRegValueDllName: String = &quot;DllName&quot;</code></div>
+<div class="d" id="wszW32TimeRegValueInputProvider"><code>const val wszW32TimeRegValueInputProvider: String = &quot;InputProvider&quot;</code></div>
+<div class="d" id="wszW32TimeRegValueMetaDataProvider"><code>const val wszW32TimeRegValueMetaDataProvider: String = &quot;MetaDataProvider&quot;</code></div>
+<div class="d" id="TSF_Hardware"><code>const val TSF_Hardware: UInt = 0x1u</code></div>
+<div class="d" id="TSF_Authenticated"><code>const val TSF_Authenticated: UInt = 0x2u</code></div>
+<div class="d" id="TSF_IPv6"><code>const val TSF_IPv6: UInt = 0x4u</code></div>
+<div class="d" id="TSF_SignatureAuthenticated"><code>const val TSF_SignatureAuthenticated: UInt = 0x8u</code></div>
+<div class="d" id="TIME_ZONE_ID_INVALID"><code>const val TIME_ZONE_ID_INVALID: UInt = 0xffffffffu</code></div>
+</main>
+</body>
+</html>

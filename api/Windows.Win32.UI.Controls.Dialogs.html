@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.Controls.Dialogs</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.Controls.Dialogs</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-controls-dialogs:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.controls.dialogs.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CHOOSECOLORA"><code>class CHOOSECOLORA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosecolora">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var rgbResult: UInt</code></li><li><code>var lpCustColors: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnHook: COpaquePointer?</code></li><li><code>var lpTemplateName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CHOOSECOLORW"><code>class CHOOSECOLORW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosecolorw">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var rgbResult: UInt</code></li><li><code>var lpCustColors: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnHook: COpaquePointer?</code></li><li><code>var lpTemplateName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CHOOSECOLOR_FLAGS"><code>typealias CHOOSECOLOR_FLAGS = UInt</code></div>
+<div class="d" id="CHOOSEFONTA"><code>class CHOOSEFONTA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosefonta">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hDC: COpaquePointer?</code></li><li><code>var lpLogFont: COpaquePointer?</code></li><li><code>var iPointSize: Int</code></li><li><code>var Flags: UInt</code></li><li><code>var rgbColors: UInt</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnHook: COpaquePointer?</code></li><li><code>var lpTemplateName: COpaquePointer?</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lpszStyle: COpaquePointer?</code></li><li><code>var nFontType: UShort</code></li><li><code>var ___MISSING_ALIGNMENT__: UShort</code></li><li><code>var nSizeMin: Int</code></li><li><code>var nSizeMax: Int</code></li></ul></div>
+<div class="d" id="CHOOSEFONTW"><code>class CHOOSEFONTW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-choosefontw">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hDC: COpaquePointer?</code></li><li><code>var lpLogFont: COpaquePointer?</code></li><li><code>var iPointSize: Int</code></li><li><code>var Flags: UInt</code></li><li><code>var rgbColors: UInt</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnHook: COpaquePointer?</code></li><li><code>var lpTemplateName: COpaquePointer?</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lpszStyle: COpaquePointer?</code></li><li><code>var nFontType: UShort</code></li><li><code>var ___MISSING_ALIGNMENT__: UShort</code></li><li><code>var nSizeMin: Int</code></li><li><code>var nSizeMax: Int</code></li></ul></div>
+<div class="d" id="CHOOSEFONT_FLAGS"><code>typealias CHOOSEFONT_FLAGS = UInt</code></div>
+<div class="d" id="CHOOSEFONT_FONT_TYPE"><code>typealias CHOOSEFONT_FONT_TYPE = UShort</code></div>
+<div class="d" id="COMMON_DLG_ERRORS"><code>typealias COMMON_DLG_ERRORS = UInt</code></div>
+<div class="d" id="DEVNAMES"><code>class DEVNAMES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-devnames">Microsoft</a><ul><li><code>var wDriverOffset: UShort</code></li><li><code>var wDeviceOffset: UShort</code></li><li><code>var wOutputOffset: UShort</code></li><li><code>var wDefault: UShort</code></li></ul></div>
+<div class="d" id="FINDREPLACEA"><code>class FINDREPLACEA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-findreplacea">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var lpstrFindWhat: COpaquePointer?</code></li><li><code>var lpstrReplaceWith: COpaquePointer?</code></li><li><code>var wFindWhatLen: UShort</code></li><li><code>var wReplaceWithLen: UShort</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnHook: COpaquePointer?</code></li><li><code>var lpTemplateName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="FINDREPLACEW"><code>class FINDREPLACEW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-findreplacew">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var lpstrFindWhat: COpaquePointer?</code></li><li><code>var lpstrReplaceWith: COpaquePointer?</code></li><li><code>var wFindWhatLen: UShort</code></li><li><code>var wReplaceWithLen: UShort</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnHook: COpaquePointer?</code></li><li><code>var lpTemplateName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="FINDREPLACE_FLAGS"><code>typealias FINDREPLACE_FLAGS = UInt</code></div>
+<div class="d" id="IPrintDialogCallback"><code>open class IPrintDialogCallback(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nn-commdlg-iprintdialogcallback">Microsoft</a><ul><li><code>fun InitDone(): Int</code></li><li><code>fun SelectionChange(): Int</code></li><li><code>fun HandleMessage(hDlg: CPointer&lt;*&gt;?, uMsg: UInt, wParam: ULong, lParam: Long, pResult: CPointer&lt;*&gt;?): Int</code></li><li><code>fun HandleMessage(hDlg: CValuesRef&lt;*&gt;?, uMsg: UInt, wParam: ULong, lParam: Long, pResult: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IPrintDialogCallback.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IPrintDialogCallbackImpl"><code>interface IPrintDialogCallbackImpl</code><ul><li><code>fun InitDone(): Int</code></li><li><code>fun SelectionChange(): Int</code></li><li><code>fun HandleMessage(hDlg: COpaquePointer?, uMsg: UInt, wParam: ULong, lParam: Long, pResult: COpaquePointer?): Int</code></li><li><code>IPrintDialogCallbackImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IPrintDialogCallbackImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IPrintDialogServices"><code>open class IPrintDialogServices(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nn-commdlg-iprintdialogservices">Microsoft</a><ul><li><code>fun GetCurrentDevMode(pDevMode: CPointer&lt;*&gt;?, pcbSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCurrentDevMode(pDevMode: CValuesRef&lt;*&gt;?, pcbSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetCurrentPrinterName(pPrinterName: CPointer&lt;*&gt;?, pcchSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCurrentPrinterName(pPrinterName: CValuesRef&lt;*&gt;?, pcchSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetCurrentPortName(pPortName: CPointer&lt;*&gt;?, pcchSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCurrentPortName(pPortName: CValuesRef&lt;*&gt;?, pcchSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IPrintDialogServices.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IPrintDialogServicesImpl"><code>interface IPrintDialogServicesImpl</code><ul><li><code>fun GetCurrentDevMode(pDevMode: COpaquePointer?, pcbSize: COpaquePointer?): Int</code></li><li><code>fun GetCurrentPrinterName(pPrinterName: COpaquePointer?, pcchSize: COpaquePointer?): Int</code></li><li><code>fun GetCurrentPortName(pPortName: COpaquePointer?, pcchSize: COpaquePointer?): Int</code></li><li><code>IPrintDialogServicesImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IPrintDialogServicesImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="OFNOTIFYA"><code>class OFNOTIFYA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-ofnotifya">Microsoft</a><ul><li><code>val hdr: windows.win32.ui.controls.NMHDR</code></li><li><code>var lpOFN: COpaquePointer?</code></li><li><code>var pszFile: COpaquePointer?</code></li></ul></div>
+<div class="d" id="OFNOTIFYEXA"><code>class OFNOTIFYEXA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-ofnotifyexa">Microsoft</a><ul><li><code>val hdr: windows.win32.ui.controls.NMHDR</code></li><li><code>var lpOFN: COpaquePointer?</code></li><li><code>var psf: COpaquePointer?</code></li><li><code>var pidl: COpaquePointer?</code></li></ul></div>
+<div class="d" id="OFNOTIFYEXW"><code>class OFNOTIFYEXW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-ofnotifyexw">Microsoft</a><ul><li><code>val hdr: windows.win32.ui.controls.NMHDR</code></li><li><code>var lpOFN: COpaquePointer?</code></li><li><code>var psf: COpaquePointer?</code></li><li><code>var pidl: COpaquePointer?</code></li></ul></div>
+<div class="d" id="OFNOTIFYW"><code>class OFNOTIFYW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-ofnotifyw">Microsoft</a><ul><li><code>val hdr: windows.win32.ui.controls.NMHDR</code></li><li><code>var lpOFN: COpaquePointer?</code></li><li><code>var pszFile: COpaquePointer?</code></li></ul></div>
+<div class="d" id="OPENFILENAMEA"><code>class OPENFILENAMEA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-openfilenamea">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lpstrFilter: COpaquePointer?</code></li><li><code>var lpstrCustomFilter: COpaquePointer?</code></li><li><code>var nMaxCustFilter: UInt</code></li><li><code>var nFilterIndex: UInt</code></li><li><code>var lpstrFile: COpaquePointer?</code></li><li><code>var nMaxFile: UInt</code></li><li><code>var lpstrFileTitle: COpaquePointer?</code></li><li><code>var nMaxFileTitle: UInt</code></li><li><code>var lpstrInitialDir: COpaquePointer?</code></li><li><code>var lpstrTitle: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var nFileOffset: UShort</code></li><li><code>var nFileExtension: UShort</code></li><li><code>var lpstrDefExt: COpaquePointer?</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnHook: COpaquePointer?</code></li><li><code>var lpTemplateName: COpaquePointer?</code></li><li><code>var pvReserved: COpaquePointer?</code></li><li><code>var dwReserved: UInt</code></li><li><code>var FlagsEx: UInt</code></li></ul></div>
+<div class="d" id="OPENFILENAMEW"><code>class OPENFILENAMEW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-openfilenamew">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lpstrFilter: COpaquePointer?</code></li><li><code>var lpstrCustomFilter: COpaquePointer?</code></li><li><code>var nMaxCustFilter: UInt</code></li><li><code>var nFilterIndex: UInt</code></li><li><code>var lpstrFile: COpaquePointer?</code></li><li><code>var nMaxFile: UInt</code></li><li><code>var lpstrFileTitle: COpaquePointer?</code></li><li><code>var nMaxFileTitle: UInt</code></li><li><code>var lpstrInitialDir: COpaquePointer?</code></li><li><code>var lpstrTitle: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var nFileOffset: UShort</code></li><li><code>var nFileExtension: UShort</code></li><li><code>var lpstrDefExt: COpaquePointer?</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnHook: COpaquePointer?</code></li><li><code>var lpTemplateName: COpaquePointer?</code></li><li><code>var pvReserved: COpaquePointer?</code></li><li><code>var dwReserved: UInt</code></li><li><code>var FlagsEx: UInt</code></li></ul></div>
+<div class="d" id="OPENFILENAME_NT4A"><code>class OPENFILENAME_NT4A(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-openfilename_nt4a">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lpstrFilter: COpaquePointer?</code></li><li><code>var lpstrCustomFilter: COpaquePointer?</code></li><li><code>var nMaxCustFilter: UInt</code></li><li><code>var nFilterIndex: UInt</code></li><li><code>var lpstrFile: COpaquePointer?</code></li><li><code>var nMaxFile: UInt</code></li><li><code>var lpstrFileTitle: COpaquePointer?</code></li><li><code>var nMaxFileTitle: UInt</code></li><li><code>var lpstrInitialDir: COpaquePointer?</code></li><li><code>var lpstrTitle: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var nFileOffset: UShort</code></li><li><code>var nFileExtension: UShort</code></li><li><code>var lpstrDefExt: COpaquePointer?</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnHook: COpaquePointer?</code></li><li><code>var lpTemplateName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="OPENFILENAME_NT4W"><code>class OPENFILENAME_NT4W(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-openfilename_nt4w">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lpstrFilter: COpaquePointer?</code></li><li><code>var lpstrCustomFilter: COpaquePointer?</code></li><li><code>var nMaxCustFilter: UInt</code></li><li><code>var nFilterIndex: UInt</code></li><li><code>var lpstrFile: COpaquePointer?</code></li><li><code>var nMaxFile: UInt</code></li><li><code>var lpstrFileTitle: COpaquePointer?</code></li><li><code>var nMaxFileTitle: UInt</code></li><li><code>var lpstrInitialDir: COpaquePointer?</code></li><li><code>var lpstrTitle: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var nFileOffset: UShort</code></li><li><code>var nFileExtension: UShort</code></li><li><code>var lpstrDefExt: COpaquePointer?</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnHook: COpaquePointer?</code></li><li><code>var lpTemplateName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="OPEN_FILENAME_FLAGS"><code>typealias OPEN_FILENAME_FLAGS = UInt</code></div>
+<div class="d" id="OPEN_FILENAME_FLAGS_EX"><code>typealias OPEN_FILENAME_FLAGS_EX = UInt</code></div>
+<div class="d" id="PAGESETUPDLGA"><code>class PAGESETUPDLGA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-pagesetupdlga">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hDevMode: COpaquePointer?</code></li><li><code>var hDevNames: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>val ptPaperSize: platform.windows.POINT</code></li><li><code>val rtMinMargin: platform.windows.RECT</code></li><li><code>val rtMargin: platform.windows.RECT</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnPageSetupHook: COpaquePointer?</code></li><li><code>var lpfnPagePaintHook: COpaquePointer?</code></li><li><code>var lpPageSetupTemplateName: COpaquePointer?</code></li><li><code>var hPageSetupTemplate: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PAGESETUPDLGW"><code>class PAGESETUPDLGW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-pagesetupdlgw">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hDevMode: COpaquePointer?</code></li><li><code>var hDevNames: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>val ptPaperSize: platform.windows.POINT</code></li><li><code>val rtMinMargin: platform.windows.RECT</code></li><li><code>val rtMargin: platform.windows.RECT</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnPageSetupHook: COpaquePointer?</code></li><li><code>var lpfnPagePaintHook: COpaquePointer?</code></li><li><code>var lpPageSetupTemplateName: COpaquePointer?</code></li><li><code>var hPageSetupTemplate: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PAGESETUPDLG_FLAGS"><code>typealias PAGESETUPDLG_FLAGS = UInt</code></div>
+<div class="d" id="PRINTDLGA"><code>class PRINTDLGA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printdlga">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hDevMode: COpaquePointer?</code></li><li><code>var hDevNames: COpaquePointer?</code></li><li><code>var hDC: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var nFromPage: UShort</code></li><li><code>var nToPage: UShort</code></li><li><code>var nMinPage: UShort</code></li><li><code>var nMaxPage: UShort</code></li><li><code>var nCopies: UShort</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnPrintHook: COpaquePointer?</code></li><li><code>var lpfnSetupHook: COpaquePointer?</code></li><li><code>var lpPrintTemplateName: COpaquePointer?</code></li><li><code>var lpSetupTemplateName: COpaquePointer?</code></li><li><code>var hPrintTemplate: COpaquePointer?</code></li><li><code>var hSetupTemplate: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PRINTDLGEXA"><code>class PRINTDLGEXA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printdlgexa">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hDevMode: COpaquePointer?</code></li><li><code>var hDevNames: COpaquePointer?</code></li><li><code>var hDC: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var Flags2: UInt</code></li><li><code>var ExclusionFlags: UInt</code></li><li><code>var nPageRanges: UInt</code></li><li><code>var nMaxPageRanges: UInt</code></li><li><code>var lpPageRanges: COpaquePointer?</code></li><li><code>var nMinPage: UInt</code></li><li><code>var nMaxPage: UInt</code></li><li><code>var nCopies: UInt</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lpPrintTemplateName: COpaquePointer?</code></li><li><code>var lpCallback: COpaquePointer?</code></li><li><code>var nPropertyPages: UInt</code></li><li><code>var lphPropertyPages: COpaquePointer?</code></li><li><code>var nStartPage: UInt</code></li><li><code>var dwResultAction: UInt</code></li></ul></div>
+<div class="d" id="PRINTDLGEXW"><code>class PRINTDLGEXW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printdlgexw">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hDevMode: COpaquePointer?</code></li><li><code>var hDevNames: COpaquePointer?</code></li><li><code>var hDC: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var Flags2: UInt</code></li><li><code>var ExclusionFlags: UInt</code></li><li><code>var nPageRanges: UInt</code></li><li><code>var nMaxPageRanges: UInt</code></li><li><code>var lpPageRanges: COpaquePointer?</code></li><li><code>var nMinPage: UInt</code></li><li><code>var nMaxPage: UInt</code></li><li><code>var nCopies: UInt</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lpPrintTemplateName: COpaquePointer?</code></li><li><code>var lpCallback: COpaquePointer?</code></li><li><code>var nPropertyPages: UInt</code></li><li><code>var lphPropertyPages: COpaquePointer?</code></li><li><code>var nStartPage: UInt</code></li><li><code>var dwResultAction: UInt</code></li></ul></div>
+<div class="d" id="PRINTDLGEX_FLAGS"><code>typealias PRINTDLGEX_FLAGS = UInt</code></div>
+<div class="d" id="PRINTDLGW"><code>class PRINTDLGW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printdlgw">Microsoft</a><ul><li><code>var lStructSize: UInt</code></li><li><code>var hwndOwner: COpaquePointer?</code></li><li><code>var hDevMode: COpaquePointer?</code></li><li><code>var hDevNames: COpaquePointer?</code></li><li><code>var hDC: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var nFromPage: UShort</code></li><li><code>var nToPage: UShort</code></li><li><code>var nMinPage: UShort</code></li><li><code>var nMaxPage: UShort</code></li><li><code>var nCopies: UShort</code></li><li><code>var hInstance: COpaquePointer?</code></li><li><code>var lCustData: Long</code></li><li><code>var lpfnPrintHook: COpaquePointer?</code></li><li><code>var lpfnSetupHook: COpaquePointer?</code></li><li><code>var lpPrintTemplateName: COpaquePointer?</code></li><li><code>var lpSetupTemplateName: COpaquePointer?</code></li><li><code>var hPrintTemplate: COpaquePointer?</code></li><li><code>var hSetupTemplate: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PRINTPAGERANGE"><code>class PRINTPAGERANGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-printpagerange">Microsoft</a><ul><li><code>var nFromPage: UInt</code></li><li><code>var nToPage: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="GetOpenFileNameA"><code>fun GetOpenFileNameA(param0: CPointer&lt;*&gt;?): Int<br>fun GetOpenFileNameA(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getopenfilenamea">Microsoft</a></div>
+<div class="d" id="GetOpenFileNameW"><code>fun GetOpenFileNameW(param0: CPointer&lt;*&gt;?): Int<br>fun GetOpenFileNameW(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getopenfilenamew">Microsoft</a></div>
+<div class="d" id="GetSaveFileNameA"><code>fun GetSaveFileNameA(param0: CPointer&lt;*&gt;?): Int<br>fun GetSaveFileNameA(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getsavefilenamea">Microsoft</a></div>
+<div class="d" id="GetSaveFileNameW"><code>fun GetSaveFileNameW(param0: CPointer&lt;*&gt;?): Int<br>fun GetSaveFileNameW(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getsavefilenamew">Microsoft</a></div>
+<div class="d" id="GetFileTitleA"><code>fun GetFileTitleA(param0: CPointer&lt;*&gt;?, Buf: CPointer&lt;*&gt;?, cchSize: UShort): Short<br>fun GetFileTitleA(param0: CValuesRef&lt;*&gt;?, Buf: CValuesRef&lt;*&gt;?, cchSize: UShort): Short</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlea">Microsoft</a></div>
+<div class="d" id="GetFileTitleW"><code>fun GetFileTitleW(param0: CPointer&lt;*&gt;?, Buf: CPointer&lt;*&gt;?, cchSize: UShort): Short<br>fun GetFileTitleW(param0: CValuesRef&lt;*&gt;?, Buf: CValuesRef&lt;*&gt;?, cchSize: UShort): Short</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-getfiletitlew">Microsoft</a></div>
+<div class="d" id="ChooseColorA"><code>fun ChooseColorA(param0: CPointer&lt;*&gt;?): Int<br>fun ChooseColorA(param0: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ChooseColorW"><code>fun ChooseColorW(param0: CPointer&lt;*&gt;?): Int<br>fun ChooseColorW(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-choosecolorw">Microsoft</a></div>
+<div class="d" id="FindTextA"><code>fun FindTextA(param0: CPointer&lt;*&gt;?): COpaquePointer?<br>fun FindTextA(param0: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-findtexta">Microsoft</a></div>
+<div class="d" id="FindTextW"><code>fun FindTextW(param0: CPointer&lt;*&gt;?): COpaquePointer?<br>fun FindTextW(param0: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-findtextw">Microsoft</a></div>
+<div class="d" id="ReplaceTextA"><code>fun ReplaceTextA(param0: CPointer&lt;*&gt;?): COpaquePointer?<br>fun ReplaceTextA(param0: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-replacetexta">Microsoft</a></div>
+<div class="d" id="ReplaceTextW"><code>fun ReplaceTextW(param0: CPointer&lt;*&gt;?): COpaquePointer?<br>fun ReplaceTextW(param0: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-replacetextw">Microsoft</a></div>
+<div class="d" id="ChooseFontA"><code>fun ChooseFontA(param0: CPointer&lt;*&gt;?): Int<br>fun ChooseFontA(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-choosefonta">Microsoft</a></div>
+<div class="d" id="ChooseFontW"><code>fun ChooseFontW(param0: CPointer&lt;*&gt;?): Int<br>fun ChooseFontW(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-choosefontw">Microsoft</a></div>
+<div class="d" id="PrintDlgA"><code>fun PrintDlgA(pPD: CPointer&lt;*&gt;?): Int<br>fun PrintDlgA(pPD: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlga">Microsoft</a></div>
+<div class="d" id="PrintDlgW"><code>fun PrintDlgW(pPD: CPointer&lt;*&gt;?): Int<br>fun PrintDlgW(pPD: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlgw">Microsoft</a></div>
+<div class="d" id="PrintDlgExA"><code>fun PrintDlgExA(pPD: CPointer&lt;*&gt;?): Int<br>fun PrintDlgExA(pPD: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlgexa">Microsoft</a></div>
+<div class="d" id="PrintDlgExW"><code>fun PrintDlgExW(pPD: CPointer&lt;*&gt;?): Int<br>fun PrintDlgExW(pPD: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-printdlgexw">Microsoft</a></div>
+<div class="d" id="CommDlgExtendedError"><code>fun CommDlgExtendedError(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nf-commdlg-commdlgextendederror">Microsoft</a></div>
+<div class="d" id="PageSetupDlgA"><code>fun PageSetupDlgA(param0: CPointer&lt;*&gt;?): Int<br>fun PageSetupDlgA(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-pagesetupdlga">Microsoft</a></div>
+<div class="d" id="PageSetupDlgW"><code>fun PageSetupDlgW(param0: CPointer&lt;*&gt;?): Int<br>fun PageSetupDlgW(param0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/commdlg/nc-commdlg-pagesetupdlgw">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="OFN_SHAREFALLTHROUGH"><code>const val OFN_SHAREFALLTHROUGH: UInt = 0x2u</code></div>
+<div class="d" id="OFN_SHARENOWARN"><code>const val OFN_SHARENOWARN: UInt = 0x1u</code></div>
+<div class="d" id="OFN_SHAREWARN"><code>const val OFN_SHAREWARN: UInt = 0x0u</code></div>
+<div class="d" id="CDN_INITDONE"><code>const val CDN_INITDONE: UInt = 0xfffffda7u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdn-initdone">Microsoft</a></div>
+<div class="d" id="CDN_SELCHANGE"><code>const val CDN_SELCHANGE: UInt = 0xfffffda6u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdn-selchange">Microsoft</a></div>
+<div class="d" id="CDN_FOLDERCHANGE"><code>const val CDN_FOLDERCHANGE: UInt = 0xfffffda5u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdn-folderchange">Microsoft</a></div>
+<div class="d" id="CDN_SHAREVIOLATION"><code>const val CDN_SHAREVIOLATION: UInt = 0xfffffda4u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdn-shareviolation">Microsoft</a></div>
+<div class="d" id="CDN_HELP"><code>const val CDN_HELP: UInt = 0xfffffda3u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdn-help">Microsoft</a></div>
+<div class="d" id="CDN_FILEOK"><code>const val CDN_FILEOK: UInt = 0xfffffda2u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdn-fileok">Microsoft</a></div>
+<div class="d" id="CDN_TYPECHANGE"><code>const val CDN_TYPECHANGE: UInt = 0xfffffda1u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdn-typechange">Microsoft</a></div>
+<div class="d" id="CDN_INCLUDEITEM"><code>const val CDN_INCLUDEITEM: UInt = 0xfffffda0u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdn-includeitem">Microsoft</a></div>
+<div class="d" id="CDM_FIRST"><code>const val CDM_FIRST: UInt = 0x464u</code></div>
+<div class="d" id="CDM_LAST"><code>const val CDM_LAST: UInt = 0x4c8u</code></div>
+<div class="d" id="CDM_GETSPEC"><code>const val CDM_GETSPEC: UInt = 0x464u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdm-getspec">Microsoft</a></div>
+<div class="d" id="CDM_GETFILEPATH"><code>const val CDM_GETFILEPATH: UInt = 0x465u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdm-getfilepath">Microsoft</a></div>
+<div class="d" id="CDM_GETFOLDERPATH"><code>const val CDM_GETFOLDERPATH: UInt = 0x466u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdm-getfolderpath">Microsoft</a></div>
+<div class="d" id="CDM_GETFOLDERIDLIST"><code>const val CDM_GETFOLDERIDLIST: UInt = 0x467u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdm-getfolderidlist">Microsoft</a></div>
+<div class="d" id="CDM_SETCONTROLTEXT"><code>const val CDM_SETCONTROLTEXT: UInt = 0x468u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdm-setcontroltext">Microsoft</a></div>
+<div class="d" id="CDM_HIDECONTROL"><code>const val CDM_HIDECONTROL: UInt = 0x469u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdm-hidecontrol">Microsoft</a></div>
+<div class="d" id="CDM_SETDEFEXT"><code>const val CDM_SETDEFEXT: UInt = 0x46au</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/cdm-setdefext">Microsoft</a></div>
+<div class="d" id="FRM_FIRST"><code>const val FRM_FIRST: UInt = 0x464u</code></div>
+<div class="d" id="FRM_LAST"><code>const val FRM_LAST: UInt = 0x4c8u</code></div>
+<div class="d" id="FRM_SETOPERATIONRESULT"><code>const val FRM_SETOPERATIONRESULT: UInt = 0x464u</code></div>
+<div class="d" id="FRM_SETOPERATIONRESULTTEXT"><code>const val FRM_SETOPERATIONRESULTTEXT: UInt = 0x465u</code></div>
+<div class="d" id="PS_OPENTYPE_FONTTYPE"><code>const val PS_OPENTYPE_FONTTYPE: UInt = 0x10000u</code></div>
+<div class="d" id="TT_OPENTYPE_FONTTYPE"><code>const val TT_OPENTYPE_FONTTYPE: UInt = 0x20000u</code></div>
+<div class="d" id="TYPE1_FONTTYPE"><code>const val TYPE1_FONTTYPE: UInt = 0x40000u</code></div>
+<div class="d" id="SYMBOL_FONTTYPE"><code>const val SYMBOL_FONTTYPE: UInt = 0x80000u</code></div>
+<div class="d" id="WM_CHOOSEFONT_GETLOGFONT"><code>const val WM_CHOOSEFONT_GETLOGFONT: UInt = 0x401u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/wm-choosefont-getlogfont">Microsoft</a></div>
+<div class="d" id="WM_CHOOSEFONT_SETLOGFONT"><code>const val WM_CHOOSEFONT_SETLOGFONT: UInt = 0x465u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/wm-choosefont-setlogfont">Microsoft</a></div>
+<div class="d" id="WM_CHOOSEFONT_SETFLAGS"><code>const val WM_CHOOSEFONT_SETFLAGS: UInt = 0x466u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/wm-choosefont-setflags">Microsoft</a></div>
+<div class="d" id="LBSELCHSTRINGA"><code>const val LBSELCHSTRINGA: String = &quot;commdlg_LBSelChangedNotify&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/lbselchstring">Microsoft</a></div>
+<div class="d" id="SHAREVISTRINGA"><code>const val SHAREVISTRINGA: String = &quot;commdlg_ShareViolation&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/sharevistring">Microsoft</a></div>
+<div class="d" id="FILEOKSTRINGA"><code>const val FILEOKSTRINGA: String = &quot;commdlg_FileNameOK&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/fileokstring">Microsoft</a></div>
+<div class="d" id="COLOROKSTRINGA"><code>const val COLOROKSTRINGA: String = &quot;commdlg_ColorOK&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/colorokstring">Microsoft</a></div>
+<div class="d" id="SETRGBSTRINGA"><code>const val SETRGBSTRINGA: String = &quot;commdlg_SetRGBColor&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/setrgbstring">Microsoft</a></div>
+<div class="d" id="HELPMSGSTRINGA"><code>const val HELPMSGSTRINGA: String = &quot;commdlg_help&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/helpmsgstring">Microsoft</a></div>
+<div class="d" id="FINDMSGSTRINGA"><code>const val FINDMSGSTRINGA: String = &quot;commdlg_FindReplace&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/findmsgstring">Microsoft</a></div>
+<div class="d" id="LBSELCHSTRINGW"><code>const val LBSELCHSTRINGW: String = &quot;commdlg_LBSelChangedNotify&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/lbselchstring">Microsoft</a></div>
+<div class="d" id="SHAREVISTRINGW"><code>const val SHAREVISTRINGW: String = &quot;commdlg_ShareViolation&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/sharevistring">Microsoft</a></div>
+<div class="d" id="FILEOKSTRINGW"><code>const val FILEOKSTRINGW: String = &quot;commdlg_FileNameOK&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/fileokstring">Microsoft</a></div>
+<div class="d" id="COLOROKSTRINGW"><code>const val COLOROKSTRINGW: String = &quot;commdlg_ColorOK&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/colorokstring">Microsoft</a></div>
+<div class="d" id="SETRGBSTRINGW"><code>const val SETRGBSTRINGW: String = &quot;commdlg_SetRGBColor&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/setrgbstring">Microsoft</a></div>
+<div class="d" id="HELPMSGSTRINGW"><code>const val HELPMSGSTRINGW: String = &quot;commdlg_help&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/helpmsgstring">Microsoft</a></div>
+<div class="d" id="FINDMSGSTRINGW"><code>const val FINDMSGSTRINGW: String = &quot;commdlg_FindReplace&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/findmsgstring">Microsoft</a></div>
+<div class="d" id="LBSELCHSTRING"><code>const val LBSELCHSTRING: String = &quot;commdlg_LBSelChangedNotify&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/lbselchstring">Microsoft</a></div>
+<div class="d" id="SHAREVISTRING"><code>const val SHAREVISTRING: String = &quot;commdlg_ShareViolation&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/sharevistring">Microsoft</a></div>
+<div class="d" id="FILEOKSTRING"><code>const val FILEOKSTRING: String = &quot;commdlg_FileNameOK&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/fileokstring">Microsoft</a></div>
+<div class="d" id="COLOROKSTRING"><code>const val COLOROKSTRING: String = &quot;commdlg_ColorOK&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/colorokstring">Microsoft</a></div>
+<div class="d" id="SETRGBSTRING"><code>const val SETRGBSTRING: String = &quot;commdlg_SetRGBColor&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/setrgbstring">Microsoft</a></div>
+<div class="d" id="HELPMSGSTRING"><code>const val HELPMSGSTRING: String = &quot;commdlg_help&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/helpmsgstring">Microsoft</a></div>
+<div class="d" id="FINDMSGSTRING"><code>const val FINDMSGSTRING: String = &quot;commdlg_FindReplace&quot;</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/findmsgstring">Microsoft</a></div>
+<div class="d" id="CD_LBSELNOITEMS"><code>const val CD_LBSELNOITEMS: Int = -1</code></div>
+<div class="d" id="CD_LBSELCHANGE"><code>const val CD_LBSELCHANGE: UInt = 0x0u</code></div>
+<div class="d" id="CD_LBSELSUB"><code>const val CD_LBSELSUB: UInt = 0x1u</code></div>
+<div class="d" id="CD_LBSELADD"><code>const val CD_LBSELADD: UInt = 0x2u</code></div>
+<div class="d" id="START_PAGE_GENERAL"><code>const val START_PAGE_GENERAL: UInt = 0xffffffffu</code></div>
+<div class="d" id="PD_RESULT_CANCEL"><code>const val PD_RESULT_CANCEL: UInt = 0x0u</code></div>
+<div class="d" id="PD_RESULT_PRINT"><code>const val PD_RESULT_PRINT: UInt = 0x1u</code></div>
+<div class="d" id="PD_RESULT_APPLY"><code>const val PD_RESULT_APPLY: UInt = 0x2u</code></div>
+<div class="d" id="DN_DEFAULTPRN"><code>const val DN_DEFAULTPRN: UInt = 0x1u</code></div>
+<div class="d" id="WM_PSD_FULLPAGERECT"><code>const val WM_PSD_FULLPAGERECT: UInt = 0x401u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/wm-psd-fullpagerect">Microsoft</a></div>
+<div class="d" id="WM_PSD_MINMARGINRECT"><code>const val WM_PSD_MINMARGINRECT: UInt = 0x402u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/wm-psd-minmarginrect">Microsoft</a></div>
+<div class="d" id="WM_PSD_MARGINRECT"><code>const val WM_PSD_MARGINRECT: UInt = 0x403u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/wm-psd-marginrect">Microsoft</a></div>
+<div class="d" id="WM_PSD_GREEKTEXTRECT"><code>const val WM_PSD_GREEKTEXTRECT: UInt = 0x404u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/wm-psd-greektextrect">Microsoft</a></div>
+<div class="d" id="WM_PSD_ENVSTAMPRECT"><code>const val WM_PSD_ENVSTAMPRECT: UInt = 0x405u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/wm-psd-envstamprect">Microsoft</a></div>
+<div class="d" id="WM_PSD_YAFULLPAGERECT"><code>const val WM_PSD_YAFULLPAGERECT: UInt = 0x406u</code> <a href="https://learn.microsoft.com/windows/win32/dlgbox/wm-psd-yafullpagerect">Microsoft</a></div>
+<div class="d" id="DLG_COLOR"><code>const val DLG_COLOR: UInt = 0xau</code></div>
+<div class="d" id="COLOR_HUESCROLL"><code>const val COLOR_HUESCROLL: UInt = 0x2bcu</code></div>
+<div class="d" id="COLOR_SATSCROLL"><code>const val COLOR_SATSCROLL: UInt = 0x2bdu</code></div>
+<div class="d" id="COLOR_LUMSCROLL"><code>const val COLOR_LUMSCROLL: UInt = 0x2beu</code></div>
+<div class="d" id="COLOR_HUE"><code>const val COLOR_HUE: UInt = 0x2bfu</code></div>
+<div class="d" id="COLOR_SAT"><code>const val COLOR_SAT: UInt = 0x2c0u</code></div>
+<div class="d" id="COLOR_LUM"><code>const val COLOR_LUM: UInt = 0x2c1u</code></div>
+<div class="d" id="COLOR_RED"><code>const val COLOR_RED: UInt = 0x2c2u</code></div>
+<div class="d" id="COLOR_GREEN"><code>const val COLOR_GREEN: UInt = 0x2c3u</code></div>
+<div class="d" id="COLOR_BLUE"><code>const val COLOR_BLUE: UInt = 0x2c4u</code></div>
+<div class="d" id="COLOR_CURRENT"><code>const val COLOR_CURRENT: UInt = 0x2c5u</code></div>
+<div class="d" id="COLOR_RAINBOW"><code>const val COLOR_RAINBOW: UInt = 0x2c6u</code></div>
+<div class="d" id="COLOR_SAVE"><code>const val COLOR_SAVE: UInt = 0x2c7u</code></div>
+<div class="d" id="COLOR_ADD"><code>const val COLOR_ADD: UInt = 0x2c8u</code></div>
+<div class="d" id="COLOR_SOLID"><code>const val COLOR_SOLID: UInt = 0x2c9u</code></div>
+<div class="d" id="COLOR_TUNE"><code>const val COLOR_TUNE: UInt = 0x2cau</code></div>
+<div class="d" id="COLOR_SCHEMES"><code>const val COLOR_SCHEMES: UInt = 0x2cbu</code></div>
+<div class="d" id="COLOR_ELEMENT"><code>const val COLOR_ELEMENT: UInt = 0x2ccu</code></div>
+<div class="d" id="COLOR_SAMPLES"><code>const val COLOR_SAMPLES: UInt = 0x2cdu</code></div>
+<div class="d" id="COLOR_PALETTE"><code>const val COLOR_PALETTE: UInt = 0x2ceu</code></div>
+<div class="d" id="COLOR_MIX"><code>const val COLOR_MIX: UInt = 0x2cfu</code></div>
+<div class="d" id="COLOR_BOX1"><code>const val COLOR_BOX1: UInt = 0x2d0u</code></div>
+<div class="d" id="COLOR_CUSTOM1"><code>const val COLOR_CUSTOM1: UInt = 0x2d1u</code></div>
+<div class="d" id="COLOR_HUEACCEL"><code>const val COLOR_HUEACCEL: UInt = 0x2d3u</code></div>
+<div class="d" id="COLOR_SATACCEL"><code>const val COLOR_SATACCEL: UInt = 0x2d4u</code></div>
+<div class="d" id="COLOR_LUMACCEL"><code>const val COLOR_LUMACCEL: UInt = 0x2d5u</code></div>
+<div class="d" id="COLOR_REDACCEL"><code>const val COLOR_REDACCEL: UInt = 0x2d6u</code></div>
+<div class="d" id="COLOR_GREENACCEL"><code>const val COLOR_GREENACCEL: UInt = 0x2d7u</code></div>
+<div class="d" id="COLOR_BLUEACCEL"><code>const val COLOR_BLUEACCEL: UInt = 0x2d8u</code></div>
+<div class="d" id="COLOR_SOLID_LEFT"><code>const val COLOR_SOLID_LEFT: UInt = 0x2dau</code></div>
+<div class="d" id="COLOR_SOLID_RIGHT"><code>const val COLOR_SOLID_RIGHT: UInt = 0x2dbu</code></div>
+<div class="d" id="NUM_BASIC_COLORS"><code>const val NUM_BASIC_COLORS: UInt = 0x30u</code></div>
+<div class="d" id="NUM_CUSTOM_COLORS"><code>const val NUM_CUSTOM_COLORS: UInt = 0x10u</code></div>
+<div class="d" id="CC_RGBINIT"><code>const val CC_RGBINIT: UInt = 0x1u</code></div>
+<div class="d" id="CC_FULLOPEN"><code>const val CC_FULLOPEN: UInt = 0x2u</code></div>
+<div class="d" id="CC_PREVENTFULLOPEN"><code>const val CC_PREVENTFULLOPEN: UInt = 0x4u</code></div>
+<div class="d" id="CC_SHOWHELP"><code>const val CC_SHOWHELP: UInt = 0x8u</code></div>
+<div class="d" id="CC_ENABLEHOOK"><code>const val CC_ENABLEHOOK: UInt = 0x10u</code></div>
+<div class="d" id="CC_ENABLETEMPLATE"><code>const val CC_ENABLETEMPLATE: UInt = 0x20u</code></div>
+<div class="d" id="CC_ENABLETEMPLATEHANDLE"><code>const val CC_ENABLETEMPLATEHANDLE: UInt = 0x40u</code></div>
+<div class="d" id="CC_SOLIDCOLOR"><code>const val CC_SOLIDCOLOR: UInt = 0x80u</code></div>
+<div class="d" id="CC_ANYCOLOR"><code>const val CC_ANYCOLOR: UInt = 0x100u</code></div>
+<div class="d" id="CF_APPLY"><code>const val CF_APPLY: UInt = 0x200u</code></div>
+<div class="d" id="CF_ANSIONLY"><code>const val CF_ANSIONLY: UInt = 0x400u</code></div>
+<div class="d" id="CF_BOTH"><code>const val CF_BOTH: UInt = 0x3u</code></div>
+<div class="d" id="CF_EFFECTS"><code>const val CF_EFFECTS: UInt = 0x100u</code></div>
+<div class="d" id="CF_ENABLEHOOK"><code>const val CF_ENABLEHOOK: UInt = 0x8u</code></div>
+<div class="d" id="CF_ENABLETEMPLATE"><code>const val CF_ENABLETEMPLATE: UInt = 0x10u</code></div>
+<div class="d" id="CF_ENABLETEMPLATEHANDLE"><code>const val CF_ENABLETEMPLATEHANDLE: UInt = 0x20u</code></div>
+<div class="d" id="CF_FIXEDPITCHONLY"><code>const val CF_FIXEDPITCHONLY: UInt = 0x4000u</code></div>
+<div class="d" id="CF_FORCEFONTEXIST"><code>const val CF_FORCEFONTEXIST: UInt = 0x10000u</code></div>
+<div class="d" id="CF_INACTIVEFONTS"><code>const val CF_INACTIVEFONTS: UInt = 0x2000000u</code></div>
+<div class="d" id="CF_INITTOLOGFONTSTRUCT"><code>const val CF_INITTOLOGFONTSTRUCT: UInt = 0x40u</code></div>
+<div class="d" id="CF_LIMITSIZE"><code>const val CF_LIMITSIZE: UInt = 0x2000u</code></div>
+<div class="d" id="CF_NOOEMFONTS"><code>const val CF_NOOEMFONTS: UInt = 0x800u</code></div>
+<div class="d" id="CF_NOFACESEL"><code>const val CF_NOFACESEL: UInt = 0x80000u</code></div>
+<div class="d" id="CF_NOSCRIPTSEL"><code>const val CF_NOSCRIPTSEL: UInt = 0x800000u</code></div>
+<div class="d" id="CF_NOSIMULATIONS"><code>const val CF_NOSIMULATIONS: UInt = 0x1000u</code></div>
+<div class="d" id="CF_NOSIZESEL"><code>const val CF_NOSIZESEL: UInt = 0x200000u</code></div>
+<div class="d" id="CF_NOSTYLESEL"><code>const val CF_NOSTYLESEL: UInt = 0x100000u</code></div>
+<div class="d" id="CF_NOVECTORFONTS"><code>const val CF_NOVECTORFONTS: UInt = 0x800u</code></div>
+<div class="d" id="CF_NOVERTFONTS"><code>const val CF_NOVERTFONTS: UInt = 0x1000000u</code></div>
+<div class="d" id="CF_PRINTERFONTS"><code>const val CF_PRINTERFONTS: UInt = 0x2u</code></div>
+<div class="d" id="CF_SCALABLEONLY"><code>const val CF_SCALABLEONLY: UInt = 0x20000u</code></div>
+<div class="d" id="CF_SCREENFONTS"><code>const val CF_SCREENFONTS: UInt = 0x1u</code></div>
+<div class="d" id="CF_SCRIPTSONLY"><code>const val CF_SCRIPTSONLY: UInt = 0x400u</code></div>
+<div class="d" id="CF_SELECTSCRIPT"><code>const val CF_SELECTSCRIPT: UInt = 0x400000u</code></div>
+<div class="d" id="CF_SHOWHELP"><code>const val CF_SHOWHELP: UInt = 0x4u</code></div>
+<div class="d" id="CF_TTONLY"><code>const val CF_TTONLY: UInt = 0x40000u</code></div>
+<div class="d" id="CF_USESTYLE"><code>const val CF_USESTYLE: UInt = 0x80u</code></div>
+<div class="d" id="CF_WYSIWYG"><code>const val CF_WYSIWYG: UInt = 0x8000u</code></div>
+<div class="d" id="BOLD_FONTTYPE"><code>const val BOLD_FONTTYPE: UShort = 256u</code></div>
+<div class="d" id="ITALIC_FONTTYPE"><code>const val ITALIC_FONTTYPE: UShort = 512u</code></div>
+<div class="d" id="PRINTER_FONTTYPE"><code>const val PRINTER_FONTTYPE: UShort = 16384u</code></div>
+<div class="d" id="REGULAR_FONTTYPE"><code>const val REGULAR_FONTTYPE: UShort = 1024u</code></div>
+<div class="d" id="SCREEN_FONTTYPE"><code>const val SCREEN_FONTTYPE: UShort = 8192u</code></div>
+<div class="d" id="SIMULATED_FONTTYPE"><code>const val SIMULATED_FONTTYPE: UShort = 32768u</code></div>
+<div class="d" id="CDERR_DIALOGFAILURE"><code>const val CDERR_DIALOGFAILURE: UInt = 0xffffu</code></div>
+<div class="d" id="CDERR_GENERALCODES"><code>const val CDERR_GENERALCODES: UInt = 0x0u</code></div>
+<div class="d" id="CDERR_STRUCTSIZE"><code>const val CDERR_STRUCTSIZE: UInt = 0x1u</code></div>
+<div class="d" id="CDERR_INITIALIZATION"><code>const val CDERR_INITIALIZATION: UInt = 0x2u</code></div>
+<div class="d" id="CDERR_NOTEMPLATE"><code>const val CDERR_NOTEMPLATE: UInt = 0x3u</code></div>
+<div class="d" id="CDERR_NOHINSTANCE"><code>const val CDERR_NOHINSTANCE: UInt = 0x4u</code></div>
+<div class="d" id="CDERR_LOADSTRFAILURE"><code>const val CDERR_LOADSTRFAILURE: UInt = 0x5u</code></div>
+<div class="d" id="CDERR_FINDRESFAILURE"><code>const val CDERR_FINDRESFAILURE: UInt = 0x6u</code></div>
+<div class="d" id="CDERR_LOADRESFAILURE"><code>const val CDERR_LOADRESFAILURE: UInt = 0x7u</code></div>
+<div class="d" id="CDERR_LOCKRESFAILURE"><code>const val CDERR_LOCKRESFAILURE: UInt = 0x8u</code></div>
+<div class="d" id="CDERR_MEMALLOCFAILURE"><code>const val CDERR_MEMALLOCFAILURE: UInt = 0x9u</code></div>
+<div class="d" id="CDERR_MEMLOCKFAILURE"><code>const val CDERR_MEMLOCKFAILURE: UInt = 0xau</code></div>
+<div class="d" id="CDERR_NOHOOK"><code>const val CDERR_NOHOOK: UInt = 0xbu</code></div>
+<div class="d" id="CDERR_REGISTERMSGFAIL"><code>const val CDERR_REGISTERMSGFAIL: UInt = 0xcu</code></div>
+<div class="d" id="PDERR_PRINTERCODES"><code>const val PDERR_PRINTERCODES: UInt = 0x1000u</code></div>
+<div class="d" id="PDERR_SETUPFAILURE"><code>const val PDERR_SETUPFAILURE: UInt = 0x1001u</code></div>
+<div class="d" id="PDERR_PARSEFAILURE"><code>const val PDERR_PARSEFAILURE: UInt = 0x1002u</code></div>
+<div class="d" id="PDERR_RETDEFFAILURE"><code>const val PDERR_RETDEFFAILURE: UInt = 0x1003u</code></div>
+<div class="d" id="PDERR_LOADDRVFAILURE"><code>const val PDERR_LOADDRVFAILURE: UInt = 0x1004u</code></div>
+<div class="d" id="PDERR_GETDEVMODEFAIL"><code>const val PDERR_GETDEVMODEFAIL: UInt = 0x1005u</code></div>
+<div class="d" id="PDERR_INITFAILURE"><code>const val PDERR_INITFAILURE: UInt = 0x1006u</code></div>
+<div class="d" id="PDERR_NODEVICES"><code>const val PDERR_NODEVICES: UInt = 0x1007u</code></div>
+<div class="d" id="PDERR_NODEFAULTPRN"><code>const val PDERR_NODEFAULTPRN: UInt = 0x1008u</code></div>
+<div class="d" id="PDERR_DNDMMISMATCH"><code>const val PDERR_DNDMMISMATCH: UInt = 0x1009u</code></div>
+<div class="d" id="PDERR_CREATEICFAILURE"><code>const val PDERR_CREATEICFAILURE: UInt = 0x100au</code></div>
+<div class="d" id="PDERR_PRINTERNOTFOUND"><code>const val PDERR_PRINTERNOTFOUND: UInt = 0x100bu</code></div>
+<div class="d" id="PDERR_DEFAULTDIFFERENT"><code>const val PDERR_DEFAULTDIFFERENT: UInt = 0x100cu</code></div>
+<div class="d" id="CFERR_CHOOSEFONTCODES"><code>const val CFERR_CHOOSEFONTCODES: UInt = 0x2000u</code></div>
+<div class="d" id="CFERR_NOFONTS"><code>const val CFERR_NOFONTS: UInt = 0x2001u</code></div>
+<div class="d" id="CFERR_MAXLESSTHANMIN"><code>const val CFERR_MAXLESSTHANMIN: UInt = 0x2002u</code></div>
+<div class="d" id="FNERR_FILENAMECODES"><code>const val FNERR_FILENAMECODES: UInt = 0x3000u</code></div>
+<div class="d" id="FNERR_SUBCLASSFAILURE"><code>const val FNERR_SUBCLASSFAILURE: UInt = 0x3001u</code></div>
+<div class="d" id="FNERR_INVALIDFILENAME"><code>const val FNERR_INVALIDFILENAME: UInt = 0x3002u</code></div>
+<div class="d" id="FNERR_BUFFERTOOSMALL"><code>const val FNERR_BUFFERTOOSMALL: UInt = 0x3003u</code></div>
+<div class="d" id="FRERR_FINDREPLACECODES"><code>const val FRERR_FINDREPLACECODES: UInt = 0x4000u</code></div>
+<div class="d" id="FRERR_BUFFERLENGTHZERO"><code>const val FRERR_BUFFERLENGTHZERO: UInt = 0x4001u</code></div>
+<div class="d" id="CCERR_CHOOSECOLORCODES"><code>const val CCERR_CHOOSECOLORCODES: UInt = 0x5000u</code></div>
+<div class="d" id="FR_DOWN"><code>const val FR_DOWN: UInt = 0x1u</code></div>
+<div class="d" id="FR_WHOLEWORD"><code>const val FR_WHOLEWORD: UInt = 0x2u</code></div>
+<div class="d" id="FR_MATCHCASE"><code>const val FR_MATCHCASE: UInt = 0x4u</code></div>
+<div class="d" id="FR_FINDNEXT"><code>const val FR_FINDNEXT: UInt = 0x8u</code></div>
+<div class="d" id="FR_REPLACE"><code>const val FR_REPLACE: UInt = 0x10u</code></div>
+<div class="d" id="FR_REPLACEALL"><code>const val FR_REPLACEALL: UInt = 0x20u</code></div>
+<div class="d" id="FR_DIALOGTERM"><code>const val FR_DIALOGTERM: UInt = 0x40u</code></div>
+<div class="d" id="FR_SHOWHELP"><code>const val FR_SHOWHELP: UInt = 0x80u</code></div>
+<div class="d" id="FR_ENABLEHOOK"><code>const val FR_ENABLEHOOK: UInt = 0x100u</code></div>
+<div class="d" id="FR_ENABLETEMPLATE"><code>const val FR_ENABLETEMPLATE: UInt = 0x200u</code></div>
+<div class="d" id="FR_NOUPDOWN"><code>const val FR_NOUPDOWN: UInt = 0x400u</code></div>
+<div class="d" id="FR_NOMATCHCASE"><code>const val FR_NOMATCHCASE: UInt = 0x800u</code></div>
+<div class="d" id="FR_NOWHOLEWORD"><code>const val FR_NOWHOLEWORD: UInt = 0x1000u</code></div>
+<div class="d" id="FR_ENABLETEMPLATEHANDLE"><code>const val FR_ENABLETEMPLATEHANDLE: UInt = 0x2000u</code></div>
+<div class="d" id="FR_HIDEUPDOWN"><code>const val FR_HIDEUPDOWN: UInt = 0x4000u</code></div>
+<div class="d" id="FR_HIDEMATCHCASE"><code>const val FR_HIDEMATCHCASE: UInt = 0x8000u</code></div>
+<div class="d" id="FR_HIDEWHOLEWORD"><code>const val FR_HIDEWHOLEWORD: UInt = 0x10000u</code></div>
+<div class="d" id="FR_RAW"><code>const val FR_RAW: UInt = 0x20000u</code></div>
+<div class="d" id="FR_SHOWWRAPAROUND"><code>const val FR_SHOWWRAPAROUND: UInt = 0x40000u</code></div>
+<div class="d" id="FR_NOWRAPAROUND"><code>const val FR_NOWRAPAROUND: UInt = 0x80000u</code></div>
+<div class="d" id="FR_WRAPAROUND"><code>const val FR_WRAPAROUND: UInt = 0x100000u</code></div>
+<div class="d" id="FR_MATCHDIAC"><code>const val FR_MATCHDIAC: UInt = 0x20000000u</code></div>
+<div class="d" id="FR_MATCHKASHIDA"><code>const val FR_MATCHKASHIDA: UInt = 0x40000000u</code></div>
+<div class="d" id="FR_MATCHALEFHAMZA"><code>const val FR_MATCHALEFHAMZA: UInt = 0x80000000u</code></div>
+<div class="d" id="OFN_READONLY"><code>const val OFN_READONLY: UInt = 0x1u</code></div>
+<div class="d" id="OFN_OVERWRITEPROMPT"><code>const val OFN_OVERWRITEPROMPT: UInt = 0x2u</code></div>
+<div class="d" id="OFN_HIDEREADONLY"><code>const val OFN_HIDEREADONLY: UInt = 0x4u</code></div>
+<div class="d" id="OFN_NOCHANGEDIR"><code>const val OFN_NOCHANGEDIR: UInt = 0x8u</code></div>
+<div class="d" id="OFN_SHOWHELP"><code>const val OFN_SHOWHELP: UInt = 0x10u</code></div>
+<div class="d" id="OFN_ENABLEHOOK"><code>const val OFN_ENABLEHOOK: UInt = 0x20u</code></div>
+<div class="d" id="OFN_ENABLETEMPLATE"><code>const val OFN_ENABLETEMPLATE: UInt = 0x40u</code></div>
+<div class="d" id="OFN_ENABLETEMPLATEHANDLE"><code>const val OFN_ENABLETEMPLATEHANDLE: UInt = 0x80u</code></div>
+<div class="d" id="OFN_NOVALIDATE"><code>const val OFN_NOVALIDATE: UInt = 0x100u</code></div>
+<div class="d" id="OFN_ALLOWMULTISELECT"><code>const val OFN_ALLOWMULTISELECT: UInt = 0x200u</code></div>
+<div class="d" id="OFN_EXTENSIONDIFFERENT"><code>const val OFN_EXTENSIONDIFFERENT: UInt = 0x400u</code></div>
+<div class="d" id="OFN_PATHMUSTEXIST"><code>const val OFN_PATHMUSTEXIST: UInt = 0x800u</code></div>
+<div class="d" id="OFN_FILEMUSTEXIST"><code>const val OFN_FILEMUSTEXIST: UInt = 0x1000u</code></div>
+<div class="d" id="OFN_CREATEPROMPT"><code>const val OFN_CREATEPROMPT: UInt = 0x2000u</code></div>
+<div class="d" id="OFN_SHAREAWARE"><code>const val OFN_SHAREAWARE: UInt = 0x4000u</code></div>
+<div class="d" id="OFN_NOREADONLYRETURN"><code>const val OFN_NOREADONLYRETURN: UInt = 0x8000u</code></div>
+<div class="d" id="OFN_NOTESTFILECREATE"><code>const val OFN_NOTESTFILECREATE: UInt = 0x10000u</code></div>
+<div class="d" id="OFN_NONETWORKBUTTON"><code>const val OFN_NONETWORKBUTTON: UInt = 0x20000u</code></div>
+<div class="d" id="OFN_NOLONGNAMES"><code>const val OFN_NOLONGNAMES: UInt = 0x40000u</code></div>
+<div class="d" id="OFN_EXPLORER"><code>const val OFN_EXPLORER: UInt = 0x80000u</code></div>
+<div class="d" id="OFN_NODEREFERENCELINKS"><code>const val OFN_NODEREFERENCELINKS: UInt = 0x100000u</code></div>
+<div class="d" id="OFN_LONGNAMES"><code>const val OFN_LONGNAMES: UInt = 0x200000u</code></div>
+<div class="d" id="OFN_ENABLEINCLUDENOTIFY"><code>const val OFN_ENABLEINCLUDENOTIFY: UInt = 0x400000u</code></div>
+<div class="d" id="OFN_ENABLESIZING"><code>const val OFN_ENABLESIZING: UInt = 0x800000u</code></div>
+<div class="d" id="OFN_DONTADDTORECENT"><code>const val OFN_DONTADDTORECENT: UInt = 0x2000000u</code></div>
+<div class="d" id="OFN_FORCESHOWHIDDEN"><code>const val OFN_FORCESHOWHIDDEN: UInt = 0x10000000u</code></div>
+<div class="d" id="OFN_EX_NONE"><code>const val OFN_EX_NONE: UInt = 0x0u</code></div>
+<div class="d" id="OFN_EX_NOPLACESBAR"><code>const val OFN_EX_NOPLACESBAR: UInt = 0x1u</code></div>
+<div class="d" id="PSD_DEFAULTMINMARGINS"><code>const val PSD_DEFAULTMINMARGINS: UInt = 0x0u</code></div>
+<div class="d" id="PSD_DISABLEMARGINS"><code>const val PSD_DISABLEMARGINS: UInt = 0x10u</code></div>
+<div class="d" id="PSD_DISABLEORIENTATION"><code>const val PSD_DISABLEORIENTATION: UInt = 0x100u</code></div>
+<div class="d" id="PSD_DISABLEPAGEPAINTING"><code>const val PSD_DISABLEPAGEPAINTING: UInt = 0x80000u</code></div>
+<div class="d" id="PSD_DISABLEPAPER"><code>const val PSD_DISABLEPAPER: UInt = 0x200u</code></div>
+<div class="d" id="PSD_DISABLEPRINTER"><code>const val PSD_DISABLEPRINTER: UInt = 0x20u</code></div>
+<div class="d" id="PSD_ENABLEPAGEPAINTHOOK"><code>const val PSD_ENABLEPAGEPAINTHOOK: UInt = 0x40000u</code></div>
+<div class="d" id="PSD_ENABLEPAGESETUPHOOK"><code>const val PSD_ENABLEPAGESETUPHOOK: UInt = 0x2000u</code></div>
+<div class="d" id="PSD_ENABLEPAGESETUPTEMPLATE"><code>const val PSD_ENABLEPAGESETUPTEMPLATE: UInt = 0x8000u</code></div>
+<div class="d" id="PSD_ENABLEPAGESETUPTEMPLATEHANDLE"><code>const val PSD_ENABLEPAGESETUPTEMPLATEHANDLE: UInt = 0x20000u</code></div>
+<div class="d" id="PSD_INHUNDREDTHSOFMILLIMETERS"><code>const val PSD_INHUNDREDTHSOFMILLIMETERS: UInt = 0x8u</code></div>
+<div class="d" id="PSD_INTHOUSANDTHSOFINCHES"><code>const val PSD_INTHOUSANDTHSOFINCHES: UInt = 0x4u</code></div>
+<div class="d" id="PSD_INWININIINTLMEASURE"><code>const val PSD_INWININIINTLMEASURE: UInt = 0x0u</code></div>
+<div class="d" id="PSD_MARGINS"><code>const val PSD_MARGINS: UInt = 0x2u</code></div>
+<div class="d" id="PSD_MINMARGINS"><code>const val PSD_MINMARGINS: UInt = 0x1u</code></div>
+<div class="d" id="PSD_NONETWORKBUTTON"><code>const val PSD_NONETWORKBUTTON: UInt = 0x200000u</code></div>
+<div class="d" id="PSD_NOWARNING"><code>const val PSD_NOWARNING: UInt = 0x80u</code></div>
+<div class="d" id="PSD_RETURNDEFAULT"><code>const val PSD_RETURNDEFAULT: UInt = 0x400u</code></div>
+<div class="d" id="PSD_SHOWHELP"><code>const val PSD_SHOWHELP: UInt = 0x800u</code></div>
+<div class="d" id="PD_ALLPAGES"><code>const val PD_ALLPAGES: UInt = 0x0u</code></div>
+<div class="d" id="PD_COLLATE"><code>const val PD_COLLATE: UInt = 0x10u</code></div>
+<div class="d" id="PD_CURRENTPAGE"><code>const val PD_CURRENTPAGE: UInt = 0x400000u</code></div>
+<div class="d" id="PD_DISABLEPRINTTOFILE"><code>const val PD_DISABLEPRINTTOFILE: UInt = 0x80000u</code></div>
+<div class="d" id="PD_ENABLEPRINTTEMPLATE"><code>const val PD_ENABLEPRINTTEMPLATE: UInt = 0x4000u</code></div>
+<div class="d" id="PD_ENABLEPRINTTEMPLATEHANDLE"><code>const val PD_ENABLEPRINTTEMPLATEHANDLE: UInt = 0x10000u</code></div>
+<div class="d" id="PD_EXCLUSIONFLAGS"><code>const val PD_EXCLUSIONFLAGS: UInt = 0x1000000u</code></div>
+<div class="d" id="PD_HIDEPRINTTOFILE"><code>const val PD_HIDEPRINTTOFILE: UInt = 0x100000u</code></div>
+<div class="d" id="PD_NOCURRENTPAGE"><code>const val PD_NOCURRENTPAGE: UInt = 0x800000u</code></div>
+<div class="d" id="PD_NOPAGENUMS"><code>const val PD_NOPAGENUMS: UInt = 0x8u</code></div>
+<div class="d" id="PD_NOSELECTION"><code>const val PD_NOSELECTION: UInt = 0x4u</code></div>
+<div class="d" id="PD_NOWARNING"><code>const val PD_NOWARNING: UInt = 0x80u</code></div>
+<div class="d" id="PD_PAGENUMS"><code>const val PD_PAGENUMS: UInt = 0x2u</code></div>
+<div class="d" id="PD_PRINTTOFILE"><code>const val PD_PRINTTOFILE: UInt = 0x20u</code></div>
+<div class="d" id="PD_RETURNDC"><code>const val PD_RETURNDC: UInt = 0x100u</code></div>
+<div class="d" id="PD_RETURNDEFAULT"><code>const val PD_RETURNDEFAULT: UInt = 0x400u</code></div>
+<div class="d" id="PD_RETURNIC"><code>const val PD_RETURNIC: UInt = 0x200u</code></div>
+<div class="d" id="PD_SELECTION"><code>const val PD_SELECTION: UInt = 0x1u</code></div>
+<div class="d" id="PD_USEDEVMODECOPIES"><code>const val PD_USEDEVMODECOPIES: UInt = 0x40000u</code></div>
+<div class="d" id="PD_USEDEVMODECOPIESANDCOLLATE"><code>const val PD_USEDEVMODECOPIESANDCOLLATE: UInt = 0x40000u</code></div>
+<div class="d" id="PD_USELARGETEMPLATE"><code>const val PD_USELARGETEMPLATE: UInt = 0x10000000u</code></div>
+<div class="d" id="PD_ENABLEPRINTHOOK"><code>const val PD_ENABLEPRINTHOOK: UInt = 0x1000u</code></div>
+<div class="d" id="PD_ENABLESETUPHOOK"><code>const val PD_ENABLESETUPHOOK: UInt = 0x2000u</code></div>
+<div class="d" id="PD_ENABLESETUPTEMPLATE"><code>const val PD_ENABLESETUPTEMPLATE: UInt = 0x8000u</code></div>
+<div class="d" id="PD_ENABLESETUPTEMPLATEHANDLE"><code>const val PD_ENABLESETUPTEMPLATEHANDLE: UInt = 0x20000u</code></div>
+<div class="d" id="PD_NONETWORKBUTTON"><code>const val PD_NONETWORKBUTTON: UInt = 0x200000u</code></div>
+<div class="d" id="PD_PRINTSETUP"><code>const val PD_PRINTSETUP: UInt = 0x40u</code></div>
+<div class="d" id="PD_SHOWHELP"><code>const val PD_SHOWHELP: UInt = 0x800u</code></div>
+</main>
+</body>
+</html>

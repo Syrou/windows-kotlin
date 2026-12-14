@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Graphics.Printing.PrintTicket</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Graphics.Printing.PrintTicket</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-graphics-printing-printticket:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.graphics.printing.printticket.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="EDefaultDevmodeType"><code>typealias EDefaultDevmodeType = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/ne-prntvpt-edefaultdevmodetype">Microsoft</a></div>
+<div class="d" id="EPrintTicketScope"><code>typealias EPrintTicketScope = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/ne-prntvpt-eprintticketscope">Microsoft</a></div>
+<div class="d" id="HPTPROVIDER"><code>typealias HPTPROVIDER = COpaquePointer?</code></div>
+<h2>Functions</h2>
+<div class="d" id="PTQuerySchemaVersionSupport"><code>fun PTQuerySchemaVersionSupport(pszPrinterName: CPointer&lt;*&gt;?, pMaxVersion: CPointer&lt;*&gt;?): Int<br>fun PTQuerySchemaVersionSupport(pszPrinterName: CValuesRef&lt;*&gt;?, pMaxVersion: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptqueryschemaversionsupport">Microsoft</a></div>
+<div class="d" id="PTOpenProvider"><code>fun PTOpenProvider(pszPrinterName: CPointer&lt;*&gt;?, dwVersion: UInt, phProvider: CPointer&lt;*&gt;?): Int<br>fun PTOpenProvider(pszPrinterName: CValuesRef&lt;*&gt;?, dwVersion: UInt, phProvider: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptopenprovider">Microsoft</a></div>
+<div class="d" id="PTOpenProviderEx"><code>fun PTOpenProviderEx(pszPrinterName: CPointer&lt;*&gt;?, dwMaxVersion: UInt, dwPrefVersion: UInt, phProvider: CPointer&lt;*&gt;?, pUsedVersion: CPointer&lt;*&gt;?): Int<br>fun PTOpenProviderEx(pszPrinterName: CValuesRef&lt;*&gt;?, dwMaxVersion: UInt, dwPrefVersion: UInt, phProvider: CValuesRef&lt;*&gt;?, pUsedVersion: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptopenproviderex">Microsoft</a></div>
+<div class="d" id="PTCloseProvider"><code>fun PTCloseProvider(hProvider: CPointer&lt;*&gt;?): Int<br>fun PTCloseProvider(hProvider: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptcloseprovider">Microsoft</a></div>
+<div class="d" id="PTReleaseMemory"><code>fun PTReleaseMemory(pBuffer: CPointer&lt;*&gt;?): Int<br>fun PTReleaseMemory(pBuffer: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptreleasememory">Microsoft</a></div>
+<div class="d" id="PTGetPrintCapabilities"><code>fun PTGetPrintCapabilities(hProvider: CPointer&lt;*&gt;?, pPrintTicket: CPointer&lt;*&gt;?, pCapabilities: CPointer&lt;*&gt;?, pbstrErrorMessage: CPointer&lt;*&gt;?): Int<br>fun PTGetPrintCapabilities(hProvider: CValuesRef&lt;*&gt;?, pPrintTicket: CValuesRef&lt;*&gt;?, pCapabilities: CValuesRef&lt;*&gt;?, pbstrErrorMessage: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptgetprintcapabilities">Microsoft</a></div>
+<div class="d" id="PTGetPrintDeviceCapabilities"><code>fun PTGetPrintDeviceCapabilities(hProvider: CPointer&lt;*&gt;?, pPrintTicket: CPointer&lt;*&gt;?, pDeviceCapabilities: CPointer&lt;*&gt;?, pbstrErrorMessage: CPointer&lt;*&gt;?): Int<br>fun PTGetPrintDeviceCapabilities(hProvider: CValuesRef&lt;*&gt;?, pPrintTicket: CValuesRef&lt;*&gt;?, pDeviceCapabilities: CValuesRef&lt;*&gt;?, pbstrErrorMessage: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptgetprintdevicecapabilities">Microsoft</a></div>
+<div class="d" id="PTGetPrintDeviceResources"><code>fun PTGetPrintDeviceResources(hProvider: CPointer&lt;*&gt;?, pszLocaleName: CPointer&lt;*&gt;?, pPrintTicket: CPointer&lt;*&gt;?, pDeviceResources: CPointer&lt;*&gt;?, pbstrErrorMessage: CPointer&lt;*&gt;?): Int<br>fun PTGetPrintDeviceResources(hProvider: CValuesRef&lt;*&gt;?, pszLocaleName: CValuesRef&lt;*&gt;?, pPrintTicket: CValuesRef&lt;*&gt;?, pDeviceResources: CValuesRef&lt;*&gt;?, pbstrErrorMessage: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptgetprintdeviceresources">Microsoft</a></div>
+<div class="d" id="PTMergeAndValidatePrintTicket"><code>fun PTMergeAndValidatePrintTicket(hProvider: CPointer&lt;*&gt;?, pBaseTicket: CPointer&lt;*&gt;?, pDeltaTicket: CPointer&lt;*&gt;?, scope: Int, pResultTicket: CPointer&lt;*&gt;?, pbstrErrorMessage: CPointer&lt;*&gt;?): Int<br>fun PTMergeAndValidatePrintTicket(hProvider: CValuesRef&lt;*&gt;?, pBaseTicket: CValuesRef&lt;*&gt;?, pDeltaTicket: CValuesRef&lt;*&gt;?, scope: Int, pResultTicket: CValuesRef&lt;*&gt;?, pbstrErrorMessage: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptmergeandvalidateprintticket">Microsoft</a></div>
+<div class="d" id="PTConvertPrintTicketToDevMode"><code>fun PTConvertPrintTicketToDevMode(hProvider: CPointer&lt;*&gt;?, pPrintTicket: CPointer&lt;*&gt;?, baseDevmodeType: Int, scope: Int, pcbDevmode: CPointer&lt;*&gt;?, ppDevmode: CPointer&lt;*&gt;?, pbstrErrorMessage: CPointer&lt;*&gt;?): Int<br>fun PTConvertPrintTicketToDevMode(hProvider: CValuesRef&lt;*&gt;?, pPrintTicket: CValuesRef&lt;*&gt;?, baseDevmodeType: Int, scope: Int, pcbDevmode: CValuesRef&lt;*&gt;?, ppDevmode: CValuesRef&lt;*&gt;?, pbstrErrorMessage: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptconvertprinttickettodevmode">Microsoft</a></div>
+<div class="d" id="PTConvertDevModeToPrintTicket"><code>fun PTConvertDevModeToPrintTicket(hProvider: CPointer&lt;*&gt;?, cbDevmode: UInt, pDevmode: CPointer&lt;*&gt;?, scope: Int, pPrintTicket: CPointer&lt;*&gt;?): Int<br>fun PTConvertDevModeToPrintTicket(hProvider: CValuesRef&lt;*&gt;?, cbDevmode: UInt, pDevmode: CValuesRef&lt;*&gt;?, scope: Int, pPrintTicket: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/prntvpt/nf-prntvpt-ptconvertdevmodetoprintticket">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="PRINTTICKET_ISTREAM_APIS"><code>const val PRINTTICKET_ISTREAM_APIS: UInt = 0x1u</code></div>
+<div class="d" id="S_PT_NO_CONFLICT"><code>const val S_PT_NO_CONFLICT: UInt = 0x40001u</code></div>
+<div class="d" id="S_PT_CONFLICT_RESOLVED"><code>const val S_PT_CONFLICT_RESOLVED: UInt = 0x40002u</code></div>
+<div class="d" id="E_PRINTTICKET_FORMAT"><code>const val E_PRINTTICKET_FORMAT: UInt = 0x80040003u</code></div>
+<div class="d" id="E_PRINTCAPABILITIES_FORMAT"><code>const val E_PRINTCAPABILITIES_FORMAT: UInt = 0x80040004u</code></div>
+<div class="d" id="E_DELTA_PRINTTICKET_FORMAT"><code>const val E_DELTA_PRINTTICKET_FORMAT: UInt = 0x80040005u</code></div>
+<div class="d" id="E_PRINTDEVICECAPABILITIES_FORMAT"><code>const val E_PRINTDEVICECAPABILITIES_FORMAT: UInt = 0x80040006u</code></div>
+<div class="d" id="kUserDefaultDevmode"><code>const val kUserDefaultDevmode: Int = 0</code></div>
+<div class="d" id="kPrinterDefaultDevmode"><code>const val kPrinterDefaultDevmode: Int = 1</code></div>
+<div class="d" id="kPTPageScope"><code>const val kPTPageScope: Int = 0</code></div>
+<div class="d" id="kPTDocumentScope"><code>const val kPTDocumentScope: Int = 1</code></div>
+<div class="d" id="kPTJobScope"><code>const val kPTJobScope: Int = 2</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Popups</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Popups</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-popups:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.popups.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.popups">Microsoft's documentation of Windows.UI.Popups</a></p>
+<h2>Types</h2>
+<div class="d" id="IUICommand"><code>class IUICommand(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Popups.IUICommand">Microsoft</a><ul><li><code>var label: String</code></li><li><code>var id: Inspectable?</code></li><li><code>IUICommand.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_IUICommand"><code>class IVectorView_IUICommand(ptr: COpaquePointer) : ComVector&lt;windows.ui.popups.IUICommand?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.ui.popups.IUICommand?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_IUICommand.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVector_IUICommand"><code>class IVector_IUICommand(ptr: COpaquePointer) : ComVector&lt;windows.ui.popups.IUICommand?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.ui.popups.IUICommand?</code></li><li><code>override val size: UInt</code></li><li><code>fun getView(): windows.ui.popups.IVectorView_IUICommand?</code></li><li><code>operator fun set(index: UInt, value0: Inspectable?): Unit</code></li><li><code>fun insertAt(index: UInt, value0: Inspectable?): Unit</code></li><li><code>fun removeAt(index: UInt): Unit</code></li><li><code>fun append(value0: Inspectable?): Unit</code></li><li><code>fun removeAtEnd(): Unit</code></li><li><code>fun clear(): Unit</code></li><li><code>IVector_IUICommand.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="MessageDialog"><code>class MessageDialog(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Popups.MessageDialog">Microsoft</a><ul><li><code>constructor(content: String)</code></li><li><code>constructor(content: String, title: String)</code></li><li><code>var title: String</code></li><li><code>val commands: windows.ui.popups.IVector_IUICommand?</code></li><li><code>var defaultCommandIndex: UInt</code></li><li><code>var cancelCommandIndex: UInt</code></li><li><code>var content: String</code></li><li><code>var options: UInt</code></li><li><code>MessageDialog.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="MessageDialogOptions"><code>object MessageDialogOptions</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Popups.MessageDialogOptions">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val AcceptUserInputAfterDelay: Int = 1</code></li></ul></div>
+<div class="d" id="Placement"><code>object Placement</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Popups.Placement">Microsoft</a><ul><li><code>const val Default: Int = 0</code></li><li><code>const val Above: Int = 1</code></li><li><code>const val Below: Int = 2</code></li><li><code>const val Left: Int = 3</code></li><li><code>const val Right: Int = 4</code></li></ul></div>
+<div class="d" id="PopupMenu"><code>class PopupMenu(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Popups.PopupMenu">Microsoft</a><ul><li><code>constructor()</code></li><li><code>val commands: windows.ui.popups.IVector_IUICommand?</code></li><li><code>PopupMenu.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="UICommand"><code>class UICommand(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Popups.UICommand">Microsoft</a><ul><li><code>constructor(label: String)</code></li><li><code>constructor(label: String, action: (windows.ui.popups.IUICommand?) -&gt; Unit)</code></li><li><code>constructor(label: String, action: (windows.ui.popups.IUICommand?) -&gt; Unit, commandId: Inspectable?)</code></li><li><code>constructor()</code></li><li><code>var label: String</code></li><li><code>var id: Inspectable?</code></li><li><code>UICommand.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="UICommandSeparator"><code>class UICommandSeparator(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Popups.UICommandSeparator">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var label: String</code></li><li><code>var id: Inspectable?</code></li><li><code>UICommandSeparator.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVector_IUICommand"><code>val IID_IVector_IUICommand: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_IUICommand"><code>val IID_IVectorView_IUICommand: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_IUICommand"><code>val IID_IAsyncOperation_IUICommand: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

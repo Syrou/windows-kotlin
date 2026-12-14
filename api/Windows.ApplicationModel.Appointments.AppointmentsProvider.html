@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.Appointments.AppointmentsProvider</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.Appointments.AppointmentsProvider</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.appointments.appointmentsprovider.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.appointments.appointmentsprovider">Microsoft's documentation of Windows.ApplicationModel.Appointments.AppointmentsProvider</a></p>
+<h2>Types</h2>
+<div class="d" id="AddAppointmentOperation"><code>class AddAppointmentOperation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Appointments.AppointmentsProvider.AddAppointmentOperation">Microsoft</a><ul><li><code>val appointmentInformation: windows.applicationmodel.appointments.Appointment?</code></li><li><code>val sourcePackageFamilyName: String</code></li><li><code>fun reportCompleted(itemId: String): Unit</code></li><li><code>fun reportCanceled(): Unit</code></li><li><code>fun reportError(value0: String): Unit</code></li><li><code>fun dismissUI(): Unit</code></li><li><code>AddAppointmentOperation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppointmentsProviderLaunchActionVerbs"><code>class AppointmentsProviderLaunchActionVerbs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Appointments.AppointmentsProvider.AppointmentsProviderLaunchActionVerbs">Microsoft</a><ul><li><code>AppointmentsProviderLaunchActionVerbs.addAppointment: String</code></li><li><code>AppointmentsProviderLaunchActionVerbs.replaceAppointment: String</code></li><li><code>AppointmentsProviderLaunchActionVerbs.removeAppointment: String</code></li><li><code>AppointmentsProviderLaunchActionVerbs.showTimeFrame: String</code></li><li><code>AppointmentsProviderLaunchActionVerbs.showAppointmentDetails: String</code></li></ul></div>
+<div class="d" id="IReference_DateTime"><code>class IReference_DateTime(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: windows.foundation.DateTime</code></li><li><code>IReference_DateTime.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="RemoveAppointmentOperation"><code>class RemoveAppointmentOperation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Appointments.AppointmentsProvider.RemoveAppointmentOperation">Microsoft</a><ul><li><code>val appointmentId: String</code></li><li><code>val instanceStartDate: windows.applicationmodel.appointments.appointmentsprovider.IReference_DateTime?</code></li><li><code>val sourcePackageFamilyName: String</code></li><li><code>fun reportCompleted(): Unit</code></li><li><code>fun reportCanceled(): Unit</code></li><li><code>fun reportError(value0: String): Unit</code></li><li><code>fun dismissUI(): Unit</code></li><li><code>RemoveAppointmentOperation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ReplaceAppointmentOperation"><code>class ReplaceAppointmentOperation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Appointments.AppointmentsProvider.ReplaceAppointmentOperation">Microsoft</a><ul><li><code>val appointmentId: String</code></li><li><code>val appointmentInformation: windows.applicationmodel.appointments.Appointment?</code></li><li><code>val instanceStartDate: windows.applicationmodel.appointments.appointmentsprovider.IReference_DateTime?</code></li><li><code>val sourcePackageFamilyName: String</code></li><li><code>fun reportCompleted(itemId: String): Unit</code></li><li><code>fun reportCanceled(): Unit</code></li><li><code>fun reportError(value0: String): Unit</code></li><li><code>fun dismissUI(): Unit</code></li><li><code>ReplaceAppointmentOperation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IReference_DateTime"><code>val IID_IReference_DateTime: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

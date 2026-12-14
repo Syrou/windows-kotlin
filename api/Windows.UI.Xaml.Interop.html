@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Xaml.Interop</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Xaml.Interop</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-xaml-interop:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.xaml.interop.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.xaml.interop">Microsoft's documentation of Windows.UI.Xaml.Interop</a></p>
+<h2>Types</h2>
+<div class="d" id="IBindableIterable"><code>class IBindableIterable(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Interop.IBindableIterable">Microsoft</a><ul><li><code>fun first(): windows.ui.xaml.interop.IBindableIterator?</code></li><li><code>IBindableIterable.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IBindableIterator"><code>class IBindableIterator(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Interop.IBindableIterator">Microsoft</a><ul><li><code>val current: Inspectable?</code></li><li><code>val hasCurrent: Boolean</code></li><li><code>fun moveNext(): Boolean</code></li><li><code>IBindableIterator.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IBindableObservableVector"><code>class IBindableObservableVector(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Interop.IBindableObservableVector">Microsoft</a><ul><li><code>fun onVectorChanged(handler: (windows.ui.xaml.interop.IBindableObservableVector?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>IBindableObservableVector.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IBindableVector"><code>class IBindableVector(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Interop.IBindableVector">Microsoft</a><ul><li><code>fun getAt(index: UInt): Inspectable?</code></li><li><code>val size: UInt</code></li><li><code>fun getView(): windows.ui.xaml.interop.IBindableVectorView?</code></li><li><code>fun setAt(index: UInt, value0: Inspectable?): Unit</code></li><li><code>fun insertAt(index: UInt, value0: Inspectable?): Unit</code></li><li><code>fun removeAt(index: UInt): Unit</code></li><li><code>fun append(value0: Inspectable?): Unit</code></li><li><code>fun removeAtEnd(): Unit</code></li><li><code>fun clear(): Unit</code></li><li><code>IBindableVector.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IBindableVectorView"><code>class IBindableVectorView(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Interop.IBindableVectorView">Microsoft</a><ul><li><code>fun getAt(index: UInt): Inspectable?</code></li><li><code>val size: UInt</code></li><li><code>IBindableVectorView.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="INotifyCollectionChanged"><code>class INotifyCollectionChanged(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Interop.INotifyCollectionChanged">Microsoft</a><ul><li><code>fun onCollectionChanged(handler: (Inspectable?, windows.ui.xaml.interop.NotifyCollectionChangedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>INotifyCollectionChanged.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="NotifyCollectionChangedAction"><code>object NotifyCollectionChangedAction</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Interop.NotifyCollectionChangedAction">Microsoft</a><ul><li><code>const val Add: Int = 0</code></li><li><code>const val Remove: Int = 1</code></li><li><code>const val Replace: Int = 2</code></li><li><code>const val Move: Int = 3</code></li><li><code>const val Reset: Int = 4</code></li></ul></div>
+<div class="d" id="NotifyCollectionChangedEventArgs"><code>class NotifyCollectionChangedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Interop.NotifyCollectionChangedEventArgs">Microsoft</a><ul><li><code>val action: Int</code></li><li><code>val newItems: windows.ui.xaml.interop.IBindableVector?</code></li><li><code>val oldItems: windows.ui.xaml.interop.IBindableVector?</code></li><li><code>val newStartingIndex: Int</code></li><li><code>val oldStartingIndex: Int</code></li><li><code>NotifyCollectionChangedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="TypeKind"><code>object TypeKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Xaml.Interop.TypeKind">Microsoft</a><ul><li><code>const val Primitive: Int = 0</code></li><li><code>const val Metadata: Int = 1</code></li><li><code>const val Custom: Int = 2</code></li></ul></div>
+</main>
+</body>
+</html>

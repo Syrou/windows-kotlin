@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Foundation.Metadata</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Foundation.Metadata</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-foundation-metadata:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.foundation.metadata.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.foundation.metadata">Microsoft's documentation of Windows.Foundation.Metadata</a></p>
+<h2>Types</h2>
+<div class="d" id="ApiInformation"><code>class ApiInformation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Metadata.ApiInformation">Microsoft</a><ul><li><code>ApiInformation.isTypePresent(typeName: String): Boolean</code></li><li><code>ApiInformation.isMethodPresent(typeName: String, methodName: String): Boolean</code></li><li><code>ApiInformation.isMethodPresent(typeName: String, methodName: String, inputParameterCount: UInt): Boolean</code></li><li><code>ApiInformation.isEventPresent(typeName: String, eventName: String): Boolean</code></li><li><code>ApiInformation.isPropertyPresent(typeName: String, propertyName: String): Boolean</code></li><li><code>ApiInformation.isReadOnlyPropertyPresent(typeName: String, propertyName: String): Boolean</code></li><li><code>ApiInformation.isWriteablePropertyPresent(typeName: String, propertyName: String): Boolean</code></li><li><code>ApiInformation.isEnumNamedValuePresent(enumTypeName: String, valueName: String): Boolean</code></li><li><code>ApiInformation.isApiContractPresent(contractName: String, majorVersion: UShort): Boolean</code></li><li><code>ApiInformation.isApiContractPresent(contractName: String, majorVersion: UShort, minorVersion: UShort): Boolean</code></li></ul></div>
+<div class="d" id="AttributeTargets"><code>object AttributeTargets</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Metadata.AttributeTargets">Microsoft</a><ul><li><code>const val All: Int = -1</code></li><li><code>const val Delegate: Int = 1</code></li><li><code>const val Enum: Int = 2</code></li><li><code>const val Event: Int = 4</code></li><li><code>const val Field: Int = 8</code></li><li><code>const val Interface: Int = 16</code></li><li><code>const val Method: Int = 64</code></li><li><code>const val Parameter: Int = 128</code></li><li><code>const val Property: Int = 256</code></li><li><code>const val RuntimeClass: Int = 512</code></li><li><code>const val Struct: Int = 1024</code></li><li><code>const val InterfaceImpl: Int = 2048</code></li><li><code>const val ApiContract: Int = 8192</code></li></ul></div>
+<div class="d" id="CompositionType"><code>object CompositionType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Metadata.CompositionType">Microsoft</a><ul><li><code>const val Protected: Int = 1</code></li><li><code>const val Public: Int = 2</code></li></ul></div>
+<div class="d" id="DeprecationType"><code>object DeprecationType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Metadata.DeprecationType">Microsoft</a><ul><li><code>const val Deprecate: Int = 0</code></li><li><code>const val Remove: Int = 1</code></li></ul></div>
+<div class="d" id="FeatureStage"><code>object FeatureStage</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Metadata.FeatureStage">Microsoft</a><ul><li><code>const val AlwaysDisabled: Int = 0</code></li><li><code>const val DisabledByDefault: Int = 1</code></li><li><code>const val EnabledByDefault: Int = 2</code></li><li><code>const val AlwaysEnabled: Int = 3</code></li></ul></div>
+<div class="d" id="GCPressureAmount"><code>object GCPressureAmount</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Metadata.GCPressureAmount">Microsoft</a><ul><li><code>const val Low: Int = 0</code></li><li><code>const val Medium: Int = 1</code></li><li><code>const val High: Int = 2</code></li></ul></div>
+<div class="d" id="MarshalingType"><code>object MarshalingType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Metadata.MarshalingType">Microsoft</a><ul><li><code>const val None: Int = 1</code></li><li><code>const val Agile: Int = 2</code></li><li><code>const val Standard: Int = 3</code></li><li><code>const val InvalidMarshaling: Int = 0</code></li></ul></div>
+<div class="d" id="Platform"><code>object Platform</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Metadata.Platform">Microsoft</a><ul><li><code>const val Windows: Int = 0</code></li><li><code>const val WindowsPhone: Int = 1</code></li></ul></div>
+<div class="d" id="ThreadingModel"><code>object ThreadingModel</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Metadata.ThreadingModel">Microsoft</a><ul><li><code>const val STA: Int = 1</code></li><li><code>const val MTA: Int = 2</code></li><li><code>const val Both: Int = 3</code></li><li><code>const val InvalidThreading: Int = 0</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.Pdf</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.Pdf</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-pdf:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.pdf.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IPdfRendererNative"><code>open class IPdfRendererNative(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.data.pdf.interop/nn-windows-data-pdf-interop-ipdfrenderernative">Microsoft</a><ul><li><code>fun RenderPageToSurface(pdfPage: CPointer&lt;*&gt;?, pSurface: CPointer&lt;*&gt;?, offset: CValue&lt;platform.windows.POINT&gt;, pRenderParams: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RenderPageToSurface(pdfPage: CValuesRef&lt;*&gt;?, pSurface: CValuesRef&lt;*&gt;?, offset: CValue&lt;platform.windows.POINT&gt;, pRenderParams: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RenderPageToDeviceContext(pdfPage: CPointer&lt;*&gt;?, pD2DDeviceContext: CPointer&lt;*&gt;?, pRenderParams: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RenderPageToDeviceContext(pdfPage: CValuesRef&lt;*&gt;?, pD2DDeviceContext: CValuesRef&lt;*&gt;?, pRenderParams: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IPdfRendererNative.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IPdfRendererNativeImpl"><code>interface IPdfRendererNativeImpl</code><ul><li><code>fun RenderPageToDeviceContext(pdfPage: COpaquePointer?, pD2DDeviceContext: COpaquePointer?, pRenderParams: COpaquePointer?): Int</code></li><li><code>IPdfRendererNativeImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IPdfRendererNativeImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="PDF_RENDER_PARAMS"><code>class PDF_RENDER_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.data.pdf.interop/ns-windows-data-pdf-interop-pdf_render_params">Microsoft</a><ul><li><code>val SourceRect: windows.win32.graphics.direct2d.common.D2D_RECT_F</code></li><li><code>var DestinationWidth: UInt</code></li><li><code>var DestinationHeight: UInt</code></li><li><code>val BackgroundColor: windows.win32.graphics.direct2d.common.D2D_COLOR_F</code></li><li><code>var IgnoreHighContrast: UByte</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="PdfCreateRenderer"><code>fun PdfCreateRenderer(pDevice: CPointer&lt;*&gt;?, ppRenderer: CPointer&lt;*&gt;?): Int<br>fun PdfCreateRenderer(pDevice: CValuesRef&lt;*&gt;?, ppRenderer: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.data.pdf.interop/nf-windows-data-pdf-interop-pdfcreaterenderer">Microsoft</a></div>
+</main>
+</body>
+</html>

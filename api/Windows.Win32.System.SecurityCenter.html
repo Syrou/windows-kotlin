@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.SecurityCenter</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.SecurityCenter</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-securitycenter:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.securitycenter.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IWSCDefaultProduct"><code>open class IWSCDefaultProduct(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code><ul><li><code>fun SetDefaultProduct(eType: Int, pGuid: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetDefaultProduct(eType: Int, pGuid: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSCDefaultProduct.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSCDefaultProductImpl"><code>interface IWSCDefaultProductImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun SetDefaultProduct(eType: Int, pGuid: COpaquePointer?): Int</code></li><li><code>IWSCDefaultProductImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSCDefaultProductImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSCProductList"><code>open class IWSCProductList(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/iwscapi/nn-iwscapi-iwscproductlist">Microsoft</a><ul><li><code>fun Initialize(provider: UInt): Int</code></li><li><code>fun get_Count(pVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_Count(pVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_Item(index: UInt, pVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_Item(index: UInt, pVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSCProductList.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSCProductListImpl"><code>interface IWSCProductListImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun Initialize(provider: UInt): Int</code></li><li><code>fun get_Count(pVal: COpaquePointer?): Int</code></li><li><code>fun get_Item(index: UInt, pVal: COpaquePointer?): Int</code></li><li><code>IWSCProductListImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSCProductListImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWscProduct"><code>open class IWscProduct(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/iwscapi/nn-iwscapi-iwscproduct">Microsoft</a><ul><li><code>fun get_ProductName(pVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_ProductName(pVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_ProductState(pVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_ProductState(pVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_SignatureStatus(pVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_SignatureStatus(pVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_RemediationPath(pVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_RemediationPath(pVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_ProductStateTimestamp(pVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_ProductStateTimestamp(pVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_ProductGuid(pVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_ProductGuid(pVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_ProductIsDefault(pVal: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_ProductIsDefault(pVal: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWscProduct.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWscProductImpl"><code>interface IWscProductImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun get_ProductName(pVal: COpaquePointer?): Int</code></li><li><code>fun get_ProductState(pVal: COpaquePointer?): Int</code></li><li><code>fun get_SignatureStatus(pVal: COpaquePointer?): Int</code></li><li><code>fun get_RemediationPath(pVal: COpaquePointer?): Int</code></li><li><code>fun get_ProductStateTimestamp(pVal: COpaquePointer?): Int</code></li><li><code>fun get_ProductGuid(pVal: COpaquePointer?): Int</code></li><li><code>fun get_ProductIsDefault(pVal: COpaquePointer?): Int</code></li><li><code>IWscProductImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWscProductImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWscProduct2"><code>open class IWscProduct2(ptr: COpaquePointer) : IWscProduct(ptr)</code><ul><li><code>fun get_AntivirusScanSubstatus(peStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_AntivirusScanSubstatus(peStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_AntivirusSettingsSubstatus(peStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_AntivirusSettingsSubstatus(peStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_AntivirusProtectionUpdateSubstatus(peStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_AntivirusProtectionUpdateSubstatus(peStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_FirewallDomainProfileSubstatus(peStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_FirewallDomainProfileSubstatus(peStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_FirewallPrivateProfileSubstatus(peStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_FirewallPrivateProfileSubstatus(peStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_FirewallPublicProfileSubstatus(peStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_FirewallPublicProfileSubstatus(peStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWscProduct2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWscProduct2Impl"><code>interface IWscProduct2Impl : IWscProductImpl</code><ul><li><code>fun get_AntivirusScanSubstatus(peStatus: COpaquePointer?): Int</code></li><li><code>fun get_AntivirusSettingsSubstatus(peStatus: COpaquePointer?): Int</code></li><li><code>fun get_AntivirusProtectionUpdateSubstatus(peStatus: COpaquePointer?): Int</code></li><li><code>fun get_FirewallDomainProfileSubstatus(peStatus: COpaquePointer?): Int</code></li><li><code>fun get_FirewallPrivateProfileSubstatus(peStatus: COpaquePointer?): Int</code></li><li><code>fun get_FirewallPublicProfileSubstatus(peStatus: COpaquePointer?): Int</code></li><li><code>IWscProduct2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWscProduct2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWscProduct3"><code>open class IWscProduct3(ptr: COpaquePointer) : IWscProduct2(ptr)</code><ul><li><code>fun get_AntivirusDaysUntilExpired(pdwDays: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_AntivirusDaysUntilExpired(pdwDays: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWscProduct3.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWscProduct3Impl"><code>interface IWscProduct3Impl : IWscProduct2Impl</code><ul><li><code>fun get_AntivirusDaysUntilExpired(pdwDays: COpaquePointer?): Int</code></li><li><code>IWscProduct3Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWscProduct3Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="SECURITY_PRODUCT_TYPE"><code>typealias SECURITY_PRODUCT_TYPE = Int</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_STATE"><code>typealias WSC_SECURITY_PRODUCT_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/iwscapi/ne-iwscapi-wsc_security_product_state">Microsoft</a></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_SUBSTATUS"><code>typealias WSC_SECURITY_PRODUCT_SUBSTATUS = Int</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER"><code>typealias WSC_SECURITY_PROVIDER = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wscapi/ne-wscapi-wsc_security_provider">Microsoft</a></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_HEALTH"><code>typealias WSC_SECURITY_PROVIDER_HEALTH = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wscapi/ne-wscapi-wsc_security_provider_health">Microsoft</a></div>
+<div class="d" id="WSC_SECURITY_SIGNATURE_STATUS"><code>typealias WSC_SECURITY_SIGNATURE_STATUS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/iwscapi/ne-iwscapi-wsc_security_signature_status">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="WscRegisterForChanges"><code>fun WscRegisterForChanges(Reserved: CPointer&lt;*&gt;?, phCallbackRegistration: CPointer&lt;*&gt;?, lpCallbackAddress: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?): Int<br>fun WscRegisterForChanges(Reserved: CValuesRef&lt;*&gt;?, phCallbackRegistration: CValuesRef&lt;*&gt;?, lpCallbackAddress: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wscapi/nf-wscapi-wscregisterforchanges">Microsoft</a></div>
+<div class="d" id="WscUnRegisterChanges"><code>fun WscUnRegisterChanges(hRegistrationHandle: CPointer&lt;*&gt;?): Int<br>fun WscUnRegisterChanges(hRegistrationHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wscapi/nf-wscapi-wscunregisterchanges">Microsoft</a></div>
+<div class="d" id="WscRegisterForUserNotifications"><code>fun WscRegisterForUserNotifications(): Int</code></div>
+<div class="d" id="WscGetSecurityProviderHealth"><code>fun WscGetSecurityProviderHealth(Providers: UInt, pHealth: CPointer&lt;*&gt;?): Int<br>fun WscGetSecurityProviderHealth(Providers: UInt, pHealth: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wscapi/nf-wscapi-wscgetsecurityproviderhealth">Microsoft</a></div>
+<div class="d" id="WscQueryAntiMalwareUri"><code>fun WscQueryAntiMalwareUri(): Int</code></div>
+<div class="d" id="WscGetAntiMalwareUri"><code>fun WscGetAntiMalwareUri(ppszUri: CPointer&lt;*&gt;?): Int<br>fun WscGetAntiMalwareUri(ppszUri: CValuesRef&lt;*&gt;?): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="SECURITY_PRODUCT_TYPE_ANTIVIRUS"><code>const val SECURITY_PRODUCT_TYPE_ANTIVIRUS: Int = 0</code></div>
+<div class="d" id="SECURITY_PRODUCT_TYPE_FIREWALL"><code>const val SECURITY_PRODUCT_TYPE_FIREWALL: Int = 1</code></div>
+<div class="d" id="SECURITY_PRODUCT_TYPE_ANTISPYWARE"><code>const val SECURITY_PRODUCT_TYPE_ANTISPYWARE: Int = 2</code></div>
+<div class="d" id="WSCDefaultProduct"><code>val WSCDefaultProduct: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WSCProductList"><code>val WSCProductList: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_STATE_ON"><code>const val WSC_SECURITY_PRODUCT_STATE_ON: Int = 0</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_STATE_OFF"><code>const val WSC_SECURITY_PRODUCT_STATE_OFF: Int = 1</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_STATE_SNOOZED"><code>const val WSC_SECURITY_PRODUCT_STATE_SNOOZED: Int = 2</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_STATE_EXPIRED"><code>const val WSC_SECURITY_PRODUCT_STATE_EXPIRED: Int = 3</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_SUBSTATUS_NOT_SET"><code>const val WSC_SECURITY_PRODUCT_SUBSTATUS_NOT_SET: Int = 0</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_SUBSTATUS_NO_ACTION"><code>const val WSC_SECURITY_PRODUCT_SUBSTATUS_NO_ACTION: Int = 1</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_SUBSTATUS_ACTION_RECOMMENDED"><code>const val WSC_SECURITY_PRODUCT_SUBSTATUS_ACTION_RECOMMENDED: Int = 2</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_SUBSTATUS_ACTION_NEEDED"><code>const val WSC_SECURITY_PRODUCT_SUBSTATUS_ACTION_NEEDED: Int = 3</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_FIREWALL"><code>const val WSC_SECURITY_PROVIDER_FIREWALL: Int = 1</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_AUTOUPDATE_SETTINGS"><code>const val WSC_SECURITY_PROVIDER_AUTOUPDATE_SETTINGS: Int = 2</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_ANTIVIRUS"><code>const val WSC_SECURITY_PROVIDER_ANTIVIRUS: Int = 4</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_ANTISPYWARE"><code>const val WSC_SECURITY_PROVIDER_ANTISPYWARE: Int = 8</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_INTERNET_SETTINGS"><code>const val WSC_SECURITY_PROVIDER_INTERNET_SETTINGS: Int = 16</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_USER_ACCOUNT_CONTROL"><code>const val WSC_SECURITY_PROVIDER_USER_ACCOUNT_CONTROL: Int = 32</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_SERVICE"><code>const val WSC_SECURITY_PROVIDER_SERVICE: Int = 64</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_NONE"><code>const val WSC_SECURITY_PROVIDER_NONE: Int = 0</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_ALL"><code>const val WSC_SECURITY_PROVIDER_ALL: Int = 127</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_HEALTH_GOOD"><code>const val WSC_SECURITY_PROVIDER_HEALTH_GOOD: Int = 0</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_HEALTH_NOTMONITORED"><code>const val WSC_SECURITY_PROVIDER_HEALTH_NOTMONITORED: Int = 1</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_HEALTH_POOR"><code>const val WSC_SECURITY_PROVIDER_HEALTH_POOR: Int = 2</code></div>
+<div class="d" id="WSC_SECURITY_PROVIDER_HEALTH_SNOOZE"><code>const val WSC_SECURITY_PROVIDER_HEALTH_SNOOZE: Int = 3</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_OUT_OF_DATE"><code>const val WSC_SECURITY_PRODUCT_OUT_OF_DATE: Int = 0</code></div>
+<div class="d" id="WSC_SECURITY_PRODUCT_UP_TO_DATE"><code>const val WSC_SECURITY_PRODUCT_UP_TO_DATE: Int = 1</code></div>
+</main>
+</body>
+</html>

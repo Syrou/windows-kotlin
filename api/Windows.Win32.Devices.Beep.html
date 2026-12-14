@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.Beep</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.Beep</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-beep:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.beep.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="BEEP_SET_PARAMETERS"><code>class BEEP_SET_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Frequency: UInt</code></li><li><code>var Duration: UInt</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="DD_BEEP_DEVICE_NAME"><code>const val DD_BEEP_DEVICE_NAME: String = &quot;\\Device\\Beep&quot;</code></div>
+<div class="d" id="DD_BEEP_DEVICE_NAME_U"><code>const val DD_BEEP_DEVICE_NAME_U: String = &quot;\\Device\\Beep&quot;</code></div>
+<div class="d" id="IOCTL_BEEP_SET"><code>const val IOCTL_BEEP_SET: UInt = 0x10000u</code></div>
+<div class="d" id="BEEP_FREQUENCY_MINIMUM"><code>const val BEEP_FREQUENCY_MINIMUM: UInt = 0x25u</code></div>
+<div class="d" id="BEEP_FREQUENCY_MAXIMUM"><code>const val BEEP_FREQUENCY_MAXIMUM: UInt = 0x7fffu</code></div>
+</main>
+</body>
+</html>

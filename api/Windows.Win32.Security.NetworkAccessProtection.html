@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Security.NetworkAccessProtection</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Security.NetworkAccessProtection</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-security-networkaccessprotection:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.security.networkaccessprotection.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CorrelationId"><code>class CorrelationId(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-correlationid">Microsoft</a><ul><li><code>val connId: GUID</code></li><li><code>val timeStamp: platform.windows.FILETIME</code></li></ul></div>
+<div class="d" id="CountedString"><code>class CountedString(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-countedstring">Microsoft</a><ul><li><code>var length: UShort</code></li><li><code>var string: COpaquePointer?</code></li></ul></div>
+<div class="d" id="ExtendedIsolationState"><code>typealias ExtendedIsolationState = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ne-naptypes-extendedisolationstate">Microsoft</a></div>
+<div class="d" id="FailureCategory"><code>typealias FailureCategory = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ne-naptypes-failurecategory">Microsoft</a></div>
+<div class="d" id="FailureCategoryMapping"><code>class FailureCategoryMapping(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-failurecategorymapping">Microsoft</a><ul><li><code>val mappingCompliance: CPointer&lt;IntVar&gt;</code></li></ul></div>
+<div class="d" id="FixupInfo"><code>class FixupInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-fixupinfo">Microsoft</a><ul><li><code>var state: Int</code></li><li><code>var percentage: UByte</code></li><li><code>val resultCodes: ResultCodes</code></li><li><code>var fixupMsgId: UInt</code></li></ul></div>
+<div class="d" id="FixupState"><code>typealias FixupState = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ne-naptypes-fixupstate">Microsoft</a></div>
+<div class="d" id="Ipv4Address"><code>class Ipv4Address(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-ipv4address">Microsoft</a><ul><li><code>val addr: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="Ipv6Address"><code>class Ipv6Address(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-ipv6address">Microsoft</a><ul><li><code>val addr: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="IsolationInfo"><code>class IsolationInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-isolationinfo">Microsoft</a><ul><li><code>var isolationState: Int</code></li><li><code>val probEndTime: platform.windows.FILETIME</code></li><li><code>val failureUrl: CountedString</code></li></ul></div>
+<div class="d" id="IsolationInfoEx"><code>class IsolationInfoEx(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-isolationinfoex">Microsoft</a><ul><li><code>var isolationState: Int</code></li><li><code>var extendedIsolationState: Int</code></li><li><code>val probEndTime: platform.windows.FILETIME</code></li><li><code>val failureUrl: CountedString</code></li></ul></div>
+<div class="d" id="IsolationState"><code>typealias IsolationState = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ne-naptypes-isolationstate">Microsoft</a></div>
+<div class="d" id="NapComponentRegistrationInfo"><code>class NapComponentRegistrationInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-napcomponentregistrationinfo">Microsoft</a><ul><li><code>var id: UInt</code></li><li><code>val friendlyName: CountedString</code></li><li><code>val description: CountedString</code></li><li><code>val version: CountedString</code></li><li><code>val vendorName: CountedString</code></li><li><code>val infoClsid: GUID</code></li><li><code>val configClsid: GUID</code></li><li><code>val registrationDate: platform.windows.FILETIME</code></li><li><code>var componentType: UInt</code></li></ul></div>
+<div class="d" id="NapNotifyType"><code>typealias NapNotifyType = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ne-naptypes-napnotifytype">Microsoft</a></div>
+<div class="d" id="NapTracingLevel"><code>typealias NapTracingLevel = Int</code></div>
+<div class="d" id="NetworkSoH"><code>class NetworkSoH(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-networksoh">Microsoft</a><ul><li><code>var size: UShort</code></li><li><code>var data: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PrivateData"><code>class PrivateData(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-privatedata">Microsoft</a><ul><li><code>var size: UShort</code></li><li><code>var data: COpaquePointer?</code></li></ul></div>
+<div class="d" id="RemoteConfigurationType"><code>typealias RemoteConfigurationType = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ne-naptypes-remoteconfigurationtype">Microsoft</a></div>
+<div class="d" id="ResultCodes"><code>class ResultCodes(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-resultcodes">Microsoft</a><ul><li><code>var count: UShort</code></li><li><code>var results: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SoH"><code>class SoH(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-soh">Microsoft</a><ul><li><code>var count: UShort</code></li><li><code>var attributes: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SoHAttribute"><code>class SoHAttribute(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-sohattribute">Microsoft</a><ul><li><code>var type: UShort</code></li><li><code>var size: UShort</code></li><li><code>var value: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SystemHealthAgentState"><code>class SystemHealthAgentState(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/naptypes/ns-naptypes-systemhealthagentstate">Microsoft</a><ul><li><code>var id: UInt</code></li><li><code>val shaResultCodes: ResultCodes</code></li><li><code>var failureCategory: Int</code></li><li><code>val fixupInfo: FixupInfo</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="maxSoHAttributeCount"><code>const val maxSoHAttributeCount: UInt = 0x64u</code></div>
+<div class="d" id="maxSoHAttributeSize"><code>const val maxSoHAttributeSize: UInt = 0xfa0u</code></div>
+<div class="d" id="minNetworkSoHSize"><code>const val minNetworkSoHSize: UInt = 0xcu</code></div>
+<div class="d" id="maxNetworkSoHSize"><code>const val maxNetworkSoHSize: UInt = 0xfa0u</code></div>
+<div class="d" id="maxStringLength"><code>const val maxStringLength: UInt = 0x400u</code></div>
+<div class="d" id="maxSystemHealthEntityCount"><code>const val maxSystemHealthEntityCount: UInt = 0x14u</code></div>
+<div class="d" id="maxEnforcerCount"><code>const val maxEnforcerCount: UInt = 0x14u</code></div>
+<div class="d" id="maxPrivateDataSize"><code>const val maxPrivateDataSize: UInt = 0xc8u</code></div>
+<div class="d" id="maxConnectionCountPerEnforcer"><code>const val maxConnectionCountPerEnforcer: UInt = 0x14u</code></div>
+<div class="d" id="freshSoHRequest"><code>const val freshSoHRequest: UInt = 0x1u</code></div>
+<div class="d" id="shaFixup"><code>const val shaFixup: UInt = 0x1u</code></div>
+<div class="d" id="failureCategoryCount"><code>const val failureCategoryCount: UInt = 0x5u</code></div>
+<div class="d" id="ComponentTypeEnforcementClientSoH"><code>const val ComponentTypeEnforcementClientSoH: UInt = 0x1u</code></div>
+<div class="d" id="ComponentTypeEnforcementClientRp"><code>const val ComponentTypeEnforcementClientRp: UInt = 0x2u</code></div>
+<div class="d" id="percentageNotSupported"><code>const val percentageNotSupported: UInt = 0x65u</code></div>
+<div class="d" id="extendedIsolationStateNoData"><code>const val extendedIsolationStateNoData: Int = 0</code></div>
+<div class="d" id="extendedIsolationStateTransition"><code>const val extendedIsolationStateTransition: Int = 1</code></div>
+<div class="d" id="extendedIsolationStateInfected"><code>const val extendedIsolationStateInfected: Int = 2</code></div>
+<div class="d" id="extendedIsolationStateUnknown"><code>const val extendedIsolationStateUnknown: Int = 3</code></div>
+<div class="d" id="failureCategoryNone"><code>const val failureCategoryNone: Int = 0</code></div>
+<div class="d" id="failureCategoryOther"><code>const val failureCategoryOther: Int = 1</code></div>
+<div class="d" id="failureCategoryClientComponent"><code>const val failureCategoryClientComponent: Int = 2</code></div>
+<div class="d" id="failureCategoryClientCommunication"><code>const val failureCategoryClientCommunication: Int = 3</code></div>
+<div class="d" id="failureCategoryServerComponent"><code>const val failureCategoryServerComponent: Int = 4</code></div>
+<div class="d" id="failureCategoryServerCommunication"><code>const val failureCategoryServerCommunication: Int = 5</code></div>
+<div class="d" id="fixupStateSuccess"><code>const val fixupStateSuccess: Int = 0</code></div>
+<div class="d" id="fixupStateInProgress"><code>const val fixupStateInProgress: Int = 1</code></div>
+<div class="d" id="fixupStateCouldNotUpdate"><code>const val fixupStateCouldNotUpdate: Int = 2</code></div>
+<div class="d" id="isolationStateNotRestricted"><code>const val isolationStateNotRestricted: Int = 1</code></div>
+<div class="d" id="isolationStateInProbation"><code>const val isolationStateInProbation: Int = 2</code></div>
+<div class="d" id="isolationStateRestrictedAccess"><code>const val isolationStateRestrictedAccess: Int = 3</code></div>
+<div class="d" id="napNotifyTypeUnknown"><code>const val napNotifyTypeUnknown: Int = 0</code></div>
+<div class="d" id="napNotifyTypeServiceState"><code>const val napNotifyTypeServiceState: Int = 1</code></div>
+<div class="d" id="napNotifyTypeQuarState"><code>const val napNotifyTypeQuarState: Int = 2</code></div>
+<div class="d" id="tracingLevelUndefined"><code>const val tracingLevelUndefined: Int = 0</code></div>
+<div class="d" id="tracingLevelBasic"><code>const val tracingLevelBasic: Int = 1</code></div>
+<div class="d" id="tracingLevelAdvanced"><code>const val tracingLevelAdvanced: Int = 2</code></div>
+<div class="d" id="tracingLevelDebug"><code>const val tracingLevelDebug: Int = 3</code></div>
+<div class="d" id="remoteConfigTypeMachine"><code>const val remoteConfigTypeMachine: Int = 1</code></div>
+<div class="d" id="remoteConfigTypeConfigBlob"><code>const val remoteConfigTypeConfigBlob: Int = 2</code></div>
+</main>
+</body>
+</html>

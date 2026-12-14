@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Spi</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Spi</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-spi:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.spi.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.spi">Microsoft's documentation of Windows.Devices.Spi</a></p>
+<h2>Types</h2>
+<div class="d" id="ISpiDeviceStatics"><code>class ISpiDeviceStatics(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.ISpiDeviceStatics">Microsoft</a><ul><li><code>fun getDeviceSelector(): String</code></li><li><code>fun getDeviceSelector(friendlyName: String): String</code></li><li><code>fun getBusInfo(busId: String): windows.devices.spi.SpiBusInfo?</code></li><li><code>ISpiDeviceStatics.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_Int32"><code>class IVectorView_Int32(ptr: COpaquePointer) : ComVector&lt;Int&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): Int</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_Int32.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpiBusInfo"><code>class SpiBusInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.SpiBusInfo">Microsoft</a><ul><li><code>val chipSelectLineCount: Int</code></li><li><code>val minClockFrequency: Int</code></li><li><code>val maxClockFrequency: Int</code></li><li><code>val supportedDataBitLengths: windows.devices.spi.IVectorView_Int32?</code></li><li><code>SpiBusInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpiConnectionSettings"><code>class SpiConnectionSettings(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.SpiConnectionSettings">Microsoft</a><ul><li><code>constructor(chipSelectLine: Int)</code></li><li><code>var chipSelectLine: Int</code></li><li><code>var mode: Int</code></li><li><code>var dataBitLength: Int</code></li><li><code>var clockFrequency: Int</code></li><li><code>var sharingMode: Int</code></li><li><code>SpiConnectionSettings.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_SpiController"><code>class IVectorView_SpiController(ptr: COpaquePointer) : ComVector&lt;windows.devices.spi.SpiController?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.spi.SpiController?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_SpiController.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpiController"><code>class SpiController(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.SpiController">Microsoft</a><ul><li><code>fun getDevice(settings: windows.devices.spi.SpiConnectionSettings?): windows.devices.spi.SpiDevice?</code></li><li><code>SpiController.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SpiDevice"><code>class SpiDevice(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.SpiDevice">Microsoft</a><ul><li><code>val deviceId: String</code></li><li><code>val connectionSettings: windows.devices.spi.SpiConnectionSettings?</code></li><li><code>fun close(): Unit</code></li><li><code>SpiDevice.IID: CValue&lt;GUID&gt;</code></li><li><code>SpiDevice.getDeviceSelector(): String</code></li><li><code>SpiDevice.getDeviceSelector(friendlyName: String): String</code></li><li><code>SpiDevice.getBusInfo(busId: String): windows.devices.spi.SpiBusInfo?</code></li></ul></div>
+<div class="d" id="SpiMode"><code>object SpiMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.SpiMode">Microsoft</a><ul><li><code>const val Mode0: Int = 0</code></li><li><code>const val Mode1: Int = 1</code></li><li><code>const val Mode2: Int = 2</code></li><li><code>const val Mode3: Int = 3</code></li></ul></div>
+<div class="d" id="SpiSharingMode"><code>object SpiSharingMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Spi.SpiSharingMode">Microsoft</a><ul><li><code>const val Exclusive: Int = 0</code></li><li><code>const val Shared: Int = 1</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_SpiDevice"><code>val IID_IAsyncOperation_SpiDevice: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_Int32"><code>val IID_IVectorView_Int32: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_SpiController"><code>val IID_IAsyncOperation_SpiController: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_IVectorView_SpiController"><code>val IID_IAsyncOperation_IVectorView_SpiController: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

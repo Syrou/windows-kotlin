@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Iis</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Iis</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-iis:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.iis.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="AsyncIFtpAuthenticationProvider"><code>open class AsyncIFtpAuthenticationProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Begin_AuthenticateUser(pszSessionId: CPointer&lt;*&gt;?, pszSiteName: CPointer&lt;*&gt;?, pszUserName: CPointer&lt;*&gt;?, pszPassword: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Begin_AuthenticateUser(pszSessionId: CValuesRef&lt;*&gt;?, pszSiteName: CValuesRef&lt;*&gt;?, pszUserName: CValuesRef&lt;*&gt;?, pszPassword: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Finish_AuthenticateUser(ppszCanonicalUserName: CPointer&lt;*&gt;?, pfAuthenticated: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Finish_AuthenticateUser(ppszCanonicalUserName: CValuesRef&lt;*&gt;?, pfAuthenticated: CValuesRef&lt;*&gt;?): Int</code></li><li><code>AsyncIFtpAuthenticationProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AsyncIFtpAuthenticationProviderImpl"><code>interface AsyncIFtpAuthenticationProviderImpl</code><ul><li><code>fun Begin_AuthenticateUser(pszSessionId: COpaquePointer?, pszSiteName: COpaquePointer?, pszUserName: COpaquePointer?, pszPassword: COpaquePointer?): Int</code></li><li><code>fun Finish_AuthenticateUser(ppszCanonicalUserName: COpaquePointer?, pfAuthenticated: COpaquePointer?): Int</code></li><li><code>AsyncIFtpAuthenticationProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>AsyncIFtpAuthenticationProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="AsyncIFtpAuthorizationProvider"><code>open class AsyncIFtpAuthorizationProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Begin_GetUserAccessPermission(pszSessionId: CPointer&lt;*&gt;?, pszSiteName: CPointer&lt;*&gt;?, pszVirtualPath: CPointer&lt;*&gt;?, pszUserName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Begin_GetUserAccessPermission(pszSessionId: CValuesRef&lt;*&gt;?, pszSiteName: CValuesRef&lt;*&gt;?, pszVirtualPath: CValuesRef&lt;*&gt;?, pszUserName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Finish_GetUserAccessPermission(pFtpAccess: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Finish_GetUserAccessPermission(pFtpAccess: CValuesRef&lt;*&gt;?): Int</code></li><li><code>AsyncIFtpAuthorizationProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AsyncIFtpAuthorizationProviderImpl"><code>interface AsyncIFtpAuthorizationProviderImpl</code><ul><li><code>fun Begin_GetUserAccessPermission(pszSessionId: COpaquePointer?, pszSiteName: COpaquePointer?, pszVirtualPath: COpaquePointer?, pszUserName: COpaquePointer?): Int</code></li><li><code>fun Finish_GetUserAccessPermission(pFtpAccess: COpaquePointer?): Int</code></li><li><code>AsyncIFtpAuthorizationProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>AsyncIFtpAuthorizationProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="AsyncIFtpHomeDirectoryProvider"><code>open class AsyncIFtpHomeDirectoryProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Begin_GetUserHomeDirectoryData(pszSessionId: CPointer&lt;*&gt;?, pszSiteName: CPointer&lt;*&gt;?, pszUserName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Begin_GetUserHomeDirectoryData(pszSessionId: CValuesRef&lt;*&gt;?, pszSiteName: CValuesRef&lt;*&gt;?, pszUserName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Finish_GetUserHomeDirectoryData(ppszHomeDirectoryData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Finish_GetUserHomeDirectoryData(ppszHomeDirectoryData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>AsyncIFtpHomeDirectoryProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AsyncIFtpHomeDirectoryProviderImpl"><code>interface AsyncIFtpHomeDirectoryProviderImpl</code><ul><li><code>fun Begin_GetUserHomeDirectoryData(pszSessionId: COpaquePointer?, pszSiteName: COpaquePointer?, pszUserName: COpaquePointer?): Int</code></li><li><code>fun Finish_GetUserHomeDirectoryData(ppszHomeDirectoryData: COpaquePointer?): Int</code></li><li><code>AsyncIFtpHomeDirectoryProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>AsyncIFtpHomeDirectoryProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="AsyncIFtpLogProvider"><code>open class AsyncIFtpLogProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Begin_Log(pLoggingParameters: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Begin_Log(pLoggingParameters: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Finish_Log(): Int</code></li><li><code>AsyncIFtpLogProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AsyncIFtpLogProviderImpl"><code>interface AsyncIFtpLogProviderImpl</code><ul><li><code>fun Begin_Log(pLoggingParameters: COpaquePointer?): Int</code></li><li><code>fun Finish_Log(): Int</code></li><li><code>AsyncIFtpLogProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>AsyncIFtpLogProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="AsyncIFtpPostprocessProvider"><code>open class AsyncIFtpPostprocessProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Begin_HandlePostprocess(pPostProcessParameters: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Begin_HandlePostprocess(pPostProcessParameters: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Finish_HandlePostprocess(pFtpProcessStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Finish_HandlePostprocess(pFtpProcessStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>AsyncIFtpPostprocessProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AsyncIFtpPostprocessProviderImpl"><code>interface AsyncIFtpPostprocessProviderImpl</code><ul><li><code>fun Begin_HandlePostprocess(pPostProcessParameters: COpaquePointer?): Int</code></li><li><code>fun Finish_HandlePostprocess(pFtpProcessStatus: COpaquePointer?): Int</code></li><li><code>AsyncIFtpPostprocessProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>AsyncIFtpPostprocessProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="AsyncIFtpPreprocessProvider"><code>open class AsyncIFtpPreprocessProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Begin_HandlePreprocess(pPreProcessParameters: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Begin_HandlePreprocess(pPreProcessParameters: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Finish_HandlePreprocess(pFtpProcessStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Finish_HandlePreprocess(pFtpProcessStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>AsyncIFtpPreprocessProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AsyncIFtpPreprocessProviderImpl"><code>interface AsyncIFtpPreprocessProviderImpl</code><ul><li><code>fun Begin_HandlePreprocess(pPreProcessParameters: COpaquePointer?): Int</code></li><li><code>fun Finish_HandlePreprocess(pFtpProcessStatus: COpaquePointer?): Int</code></li><li><code>AsyncIFtpPreprocessProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>AsyncIFtpPreprocessProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="AsyncIFtpRoleProvider"><code>open class AsyncIFtpRoleProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Begin_IsUserInRole(pszSessionId: CPointer&lt;*&gt;?, pszSiteName: CPointer&lt;*&gt;?, pszUserName: CPointer&lt;*&gt;?, pszRole: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Begin_IsUserInRole(pszSessionId: CValuesRef&lt;*&gt;?, pszSiteName: CValuesRef&lt;*&gt;?, pszUserName: CValuesRef&lt;*&gt;?, pszRole: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Finish_IsUserInRole(pfIsInRole: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Finish_IsUserInRole(pfIsInRole: CValuesRef&lt;*&gt;?): Int</code></li><li><code>AsyncIFtpRoleProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AsyncIFtpRoleProviderImpl"><code>interface AsyncIFtpRoleProviderImpl</code><ul><li><code>fun Begin_IsUserInRole(pszSessionId: COpaquePointer?, pszSiteName: COpaquePointer?, pszUserName: COpaquePointer?, pszRole: COpaquePointer?): Int</code></li><li><code>fun Finish_IsUserInRole(pfIsInRole: COpaquePointer?): Int</code></li><li><code>AsyncIFtpRoleProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>AsyncIFtpRoleProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="AsyncIMSAdminBaseSinkW"><code>open class AsyncIMSAdminBaseSinkW(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Begin_SinkNotify(dwMDNumElements: UInt, pcoChangeList: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Begin_SinkNotify(dwMDNumElements: UInt, pcoChangeList: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Finish_SinkNotify(): Int</code></li><li><code>fun Begin_ShutdownNotify(): Int</code></li><li><code>fun Finish_ShutdownNotify(): Int</code></li><li><code>AsyncIMSAdminBaseSinkW.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AsyncIMSAdminBaseSinkWImpl"><code>interface AsyncIMSAdminBaseSinkWImpl</code><ul><li><code>fun Begin_SinkNotify(dwMDNumElements: UInt, pcoChangeList: COpaquePointer?): Int</code></li><li><code>fun Finish_SinkNotify(): Int</code></li><li><code>fun Begin_ShutdownNotify(): Int</code></li><li><code>fun Finish_ShutdownNotify(): Int</code></li><li><code>AsyncIMSAdminBaseSinkWImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>AsyncIMSAdminBaseSinkWImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="CERT_CONTEXT_EX"><code>class CERT_CONTEXT_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val CertContext: windows.win32.security.cryptography.CERT_CONTEXT</code></li><li><code>var cbAllocated: UInt</code></li><li><code>var dwCertificateFlags: UInt</code></li></ul></div>
+<div class="d" id="CONFIGURATION_ENTRY"><code>class CONFIGURATION_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var bstrKey: COpaquePointer?</code></li><li><code>var bstrValue: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EXTENSION_CONTROL_BLOCK"><code>class EXTENSION_CONTROL_BLOCK(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbSize: UInt</code></li><li><code>var dwVersion: UInt</code></li><li><code>var ConnID: COpaquePointer?</code></li><li><code>var dwHttpStatusCode: UInt</code></li><li><code>val lpszLogData: CPointer&lt;ByteVar&gt;</code></li><li><code>var lpszMethod: COpaquePointer?</code></li><li><code>var lpszQueryString: COpaquePointer?</code></li><li><code>var lpszPathInfo: COpaquePointer?</code></li><li><code>var lpszPathTranslated: COpaquePointer?</code></li><li><code>var cbTotalBytes: UInt</code></li><li><code>var cbAvailable: UInt</code></li><li><code>var lpbData: COpaquePointer?</code></li><li><code>var lpszContentType: COpaquePointer?</code></li><li><code>var GetServerVariable: COpaquePointer?</code></li><li><code>var WriteClient: COpaquePointer?</code></li><li><code>var ReadClient: COpaquePointer?</code></li><li><code>var ServerSupportFunction: COpaquePointer?</code></li></ul></div>
+<div class="d" id="FTP_ACCESS"><code>typealias FTP_ACCESS = Int</code></div>
+<div class="d" id="FTP_PROCESS_STATUS"><code>typealias FTP_PROCESS_STATUS = Int</code></div>
+<div class="d" id="HCONN"><code>typealias HCONN = COpaquePointer?</code></div>
+<div class="d" id="HSE_CUSTOM_ERROR_INFO"><code>class HSE_CUSTOM_ERROR_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszStatus: COpaquePointer?</code></li><li><code>var uHttpSubError: UShort</code></li><li><code>var fAsync: Int</code></li></ul></div>
+<div class="d" id="HSE_EXEC_UNICODE_URL_INFO"><code>class HSE_EXEC_UNICODE_URL_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszUrl: COpaquePointer?</code></li><li><code>var pszMethod: COpaquePointer?</code></li><li><code>var pszChildHeaders: COpaquePointer?</code></li><li><code>var pUserInfo: COpaquePointer?</code></li><li><code>var pEntity: COpaquePointer?</code></li><li><code>var dwExecUrlFlags: UInt</code></li></ul></div>
+<div class="d" id="HSE_EXEC_UNICODE_URL_USER_INFO"><code>class HSE_EXEC_UNICODE_URL_USER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hImpersonationToken: COpaquePointer?</code></li><li><code>var pszCustomUserName: COpaquePointer?</code></li><li><code>var pszCustomAuthType: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HSE_EXEC_URL_ENTITY_INFO"><code>class HSE_EXEC_URL_ENTITY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbAvailable: UInt</code></li><li><code>var lpbData: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HSE_EXEC_URL_INFO"><code>class HSE_EXEC_URL_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszUrl: COpaquePointer?</code></li><li><code>var pszMethod: COpaquePointer?</code></li><li><code>var pszChildHeaders: COpaquePointer?</code></li><li><code>var pUserInfo: COpaquePointer?</code></li><li><code>var pEntity: COpaquePointer?</code></li><li><code>var dwExecUrlFlags: UInt</code></li></ul></div>
+<div class="d" id="HSE_EXEC_URL_STATUS"><code>class HSE_EXEC_URL_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var uHttpStatusCode: UShort</code></li><li><code>var uHttpSubStatus: UShort</code></li><li><code>var dwWin32Error: UInt</code></li></ul></div>
+<div class="d" id="HSE_EXEC_URL_USER_INFO"><code>class HSE_EXEC_URL_USER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hImpersonationToken: COpaquePointer?</code></li><li><code>var pszCustomUserName: COpaquePointer?</code></li><li><code>var pszCustomAuthType: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HSE_RESPONSE_VECTOR"><code>class HSE_RESPONSE_VECTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwFlags: UInt</code></li><li><code>var pszStatus: COpaquePointer?</code></li><li><code>var pszHeaders: COpaquePointer?</code></li><li><code>var nElementCount: UInt</code></li><li><code>var lpElementArray: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HSE_SEND_HEADER_EX_INFO"><code>class HSE_SEND_HEADER_EX_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszStatus: COpaquePointer?</code></li><li><code>var pszHeader: COpaquePointer?</code></li><li><code>var cchStatus: UInt</code></li><li><code>var cchHeader: UInt</code></li><li><code>var fKeepConn: Int</code></li></ul></div>
+<div class="d" id="HSE_TF_INFO"><code>class HSE_TF_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pfnHseIO: COpaquePointer?</code></li><li><code>var pContext: COpaquePointer?</code></li><li><code>var hFile: COpaquePointer?</code></li><li><code>var pszStatusCode: COpaquePointer?</code></li><li><code>var BytesToWrite: UInt</code></li><li><code>var Offset: UInt</code></li><li><code>var pHead: COpaquePointer?</code></li><li><code>var HeadLength: UInt</code></li><li><code>var pTail: COpaquePointer?</code></li><li><code>var TailLength: UInt</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="HSE_TRACE_INFO"><code>class HSE_TRACE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var fTraceRequest: Int</code></li><li><code>val TraceContextId: CPointer&lt;UByteVar&gt;</code></li><li><code>var dwReserved1: UInt</code></li><li><code>var dwReserved2: UInt</code></li></ul></div>
+<div class="d" id="HSE_UNICODE_URL_MAPEX_INFO"><code>class HSE_UNICODE_URL_MAPEX_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val lpszPath: CPointer&lt;UShortVar&gt;</code></li><li><code>var dwFlags: UInt</code></li><li><code>var cchMatchingPath: UInt</code></li><li><code>var cchMatchingURL: UInt</code></li></ul></div>
+<div class="d" id="HSE_URL_MAPEX_INFO"><code>class HSE_URL_MAPEX_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val lpszPath: CPointer&lt;ByteVar&gt;</code></li><li><code>var dwFlags: UInt</code></li><li><code>var cchMatchingPath: UInt</code></li><li><code>var cchMatchingURL: UInt</code></li><li><code>var dwReserved1: UInt</code></li><li><code>var dwReserved2: UInt</code></li></ul></div>
+<div class="d" id="HSE_VECTOR_ELEMENT"><code>class HSE_VECTOR_ELEMENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ElementType: UInt</code></li><li><code>var pvContext: COpaquePointer?</code></li><li><code>var cbOffset: ULong</code></li><li><code>var cbSize: ULong</code></li></ul></div>
+<div class="d" id="HSE_VERSION_INFO"><code>class HSE_VERSION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwExtensionVersion: UInt</code></li><li><code>val lpszExtensionDesc: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="HTTP_FILTER_ACCESS_DENIED"><code>class HTTP_FILTER_ACCESS_DENIED(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszURL: COpaquePointer?</code></li><li><code>var pszPhysicalPath: COpaquePointer?</code></li><li><code>var dwReason: UInt</code></li></ul></div>
+<div class="d" id="HTTP_FILTER_AUTHENT"><code>class HTTP_FILTER_AUTHENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszUser: COpaquePointer?</code></li><li><code>var cbUserBuff: UInt</code></li><li><code>var pszPassword: COpaquePointer?</code></li><li><code>var cbPasswordBuff: UInt</code></li></ul></div>
+<div class="d" id="HTTP_FILTER_AUTH_COMPLETE_INFO"><code>class HTTP_FILTER_AUTH_COMPLETE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var GetHeader: Long</code></li><li><code>var SetHeader: Long</code></li><li><code>var AddHeader: Long</code></li><li><code>var GetUserToken: Long</code></li><li><code>var HttpStatus: UInt</code></li><li><code>var fResetAuth: Int</code></li><li><code>var dwReserved: UInt</code></li></ul></div>
+<div class="d" id="HTTP_FILTER_CONTEXT"><code>class HTTP_FILTER_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbSize: UInt</code></li><li><code>var Revision: UInt</code></li><li><code>var ServerContext: COpaquePointer?</code></li><li><code>var ulReserved: UInt</code></li><li><code>var fIsSecurePort: Int</code></li><li><code>var pFilterContext: COpaquePointer?</code></li><li><code>var GetServerVariable: Long</code></li><li><code>var AddResponseHeaders: Long</code></li><li><code>var WriteClient: Long</code></li><li><code>var AllocMem: Long</code></li><li><code>var ServerSupportFunction: Long</code></li></ul></div>
+<div class="d" id="HTTP_FILTER_LOG"><code>class HTTP_FILTER_LOG(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszClientHostName: COpaquePointer?</code></li><li><code>var pszClientUserName: COpaquePointer?</code></li><li><code>var pszServerName: COpaquePointer?</code></li><li><code>var pszOperation: COpaquePointer?</code></li><li><code>var pszTarget: COpaquePointer?</code></li><li><code>var pszParameters: COpaquePointer?</code></li><li><code>var dwHttpStatus: UInt</code></li><li><code>var dwWin32Status: UInt</code></li><li><code>var dwBytesSent: UInt</code></li><li><code>var dwBytesRecvd: UInt</code></li><li><code>var msTimeForProcessing: UInt</code></li></ul></div>
+<div class="d" id="HTTP_FILTER_PREPROC_HEADERS"><code>class HTTP_FILTER_PREPROC_HEADERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var GetHeader: Long</code></li><li><code>var SetHeader: Long</code></li><li><code>var AddHeader: Long</code></li><li><code>var HttpStatus: UInt</code></li><li><code>var dwReserved: UInt</code></li></ul></div>
+<div class="d" id="HTTP_FILTER_RAW_DATA"><code>class HTTP_FILTER_RAW_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pvInData: COpaquePointer?</code></li><li><code>var cbInData: UInt</code></li><li><code>var cbInBuffer: UInt</code></li><li><code>var dwReserved: UInt</code></li></ul></div>
+<div class="d" id="HTTP_FILTER_URL_MAP"><code>class HTTP_FILTER_URL_MAP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszURL: COpaquePointer?</code></li><li><code>var pszPhysicalPath: COpaquePointer?</code></li><li><code>var cbPathBuff: UInt</code></li></ul></div>
+<div class="d" id="HTTP_FILTER_URL_MAP_EX"><code>class HTTP_FILTER_URL_MAP_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszURL: COpaquePointer?</code></li><li><code>var pszPhysicalPath: COpaquePointer?</code></li><li><code>var cbPathBuff: UInt</code></li><li><code>var dwFlags: UInt</code></li><li><code>var cchMatchingPath: UInt</code></li><li><code>var cchMatchingURL: UInt</code></li><li><code>var pszScriptMapEntry: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_FILTER_VERSION"><code>class HTTP_FILTER_VERSION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwServerFilterVersion: UInt</code></li><li><code>var dwFilterVersion: UInt</code></li><li><code>val lpszFilterDesc: CPointer&lt;ByteVar&gt;</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="HTTP_TRACE_CONFIGURATION"><code>class HTTP_TRACE_CONFIGURATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pProviderGuid: COpaquePointer?</code></li><li><code>var dwAreas: UInt</code></li><li><code>var dwVerbosity: UInt</code></li><li><code>var fProviderEnabled: Int</code></li></ul></div>
+<div class="d" id="HTTP_TRACE_EVENT"><code>class HTTP_TRACE_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pProviderGuid: COpaquePointer?</code></li><li><code>var dwArea: UInt</code></li><li><code>var pAreaGuid: COpaquePointer?</code></li><li><code>var dwEvent: UInt</code></li><li><code>var pszEventName: COpaquePointer?</code></li><li><code>var dwEventVersion: UInt</code></li><li><code>var dwVerbosity: UInt</code></li><li><code>var pActivityGuid: COpaquePointer?</code></li><li><code>var pRelatedActivityGuid: COpaquePointer?</code></li><li><code>var dwTimeStamp: UInt</code></li><li><code>var dwFlags: UInt</code></li><li><code>var cEventItems: UInt</code></li><li><code>var pEventItems: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_TRACE_EVENT_ITEM"><code>class HTTP_TRACE_EVENT_ITEM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszName: COpaquePointer?</code></li><li><code>var dwDataType: Int</code></li><li><code>var pbData: COpaquePointer?</code></li><li><code>var cbData: UInt</code></li><li><code>var pszDataDescription: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTTP_TRACE_TYPE"><code>typealias HTTP_TRACE_TYPE = Int</code></div>
+<div class="d" id="IADMEXT"><code>open class IADMEXT(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Initialize(): Int</code></li><li><code>fun EnumDcomCLSIDs(pclsidDcom: CPointer&lt;*&gt;?, dwEnumIndex: UInt): Int</code></li><li><code>fun EnumDcomCLSIDs(pclsidDcom: CValuesRef&lt;*&gt;?, dwEnumIndex: UInt): Int</code></li><li><code>fun Terminate(): Int</code></li><li><code>IADMEXT.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IADMEXTImpl"><code>interface IADMEXTImpl</code><ul><li><code>fun Initialize(): Int</code></li><li><code>fun EnumDcomCLSIDs(pclsidDcom: COpaquePointer?, dwEnumIndex: UInt): Int</code></li><li><code>fun Terminate(): Int</code></li><li><code>IADMEXTImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IADMEXTImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFtpAuthenticationProvider"><code>open class IFtpAuthenticationProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun AuthenticateUser(pszSessionId: CPointer&lt;*&gt;?, pszSiteName: CPointer&lt;*&gt;?, pszUserName: CPointer&lt;*&gt;?, pszPassword: CPointer&lt;*&gt;?, ppszCanonicalUserName: CPointer&lt;*&gt;?, pfAuthenticated: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AuthenticateUser(pszSessionId: CValuesRef&lt;*&gt;?, pszSiteName: CValuesRef&lt;*&gt;?, pszUserName: CValuesRef&lt;*&gt;?, pszPassword: CValuesRef&lt;*&gt;?, ppszCanonicalUserName: CValuesRef&lt;*&gt;?, pfAuthenticated: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFtpAuthenticationProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFtpAuthenticationProviderImpl"><code>interface IFtpAuthenticationProviderImpl</code><ul><li><code>fun AuthenticateUser(pszSessionId: COpaquePointer?, pszSiteName: COpaquePointer?, pszUserName: COpaquePointer?, pszPassword: COpaquePointer?, ppszCanonicalUserName: COpaquePointer?, pfAuthenticated: COpaquePointer?): Int</code></li><li><code>IFtpAuthenticationProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFtpAuthenticationProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFtpAuthorizationProvider"><code>open class IFtpAuthorizationProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetUserAccessPermission(pszSessionId: CPointer&lt;*&gt;?, pszSiteName: CPointer&lt;*&gt;?, pszVirtualPath: CPointer&lt;*&gt;?, pszUserName: CPointer&lt;*&gt;?, pFtpAccess: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetUserAccessPermission(pszSessionId: CValuesRef&lt;*&gt;?, pszSiteName: CValuesRef&lt;*&gt;?, pszVirtualPath: CValuesRef&lt;*&gt;?, pszUserName: CValuesRef&lt;*&gt;?, pFtpAccess: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFtpAuthorizationProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFtpAuthorizationProviderImpl"><code>interface IFtpAuthorizationProviderImpl</code><ul><li><code>fun GetUserAccessPermission(pszSessionId: COpaquePointer?, pszSiteName: COpaquePointer?, pszVirtualPath: COpaquePointer?, pszUserName: COpaquePointer?, pFtpAccess: COpaquePointer?): Int</code></li><li><code>IFtpAuthorizationProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFtpAuthorizationProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFtpHomeDirectoryProvider"><code>open class IFtpHomeDirectoryProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetUserHomeDirectoryData(pszSessionId: CPointer&lt;*&gt;?, pszSiteName: CPointer&lt;*&gt;?, pszUserName: CPointer&lt;*&gt;?, ppszHomeDirectoryData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetUserHomeDirectoryData(pszSessionId: CValuesRef&lt;*&gt;?, pszSiteName: CValuesRef&lt;*&gt;?, pszUserName: CValuesRef&lt;*&gt;?, ppszHomeDirectoryData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFtpHomeDirectoryProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFtpHomeDirectoryProviderImpl"><code>interface IFtpHomeDirectoryProviderImpl</code><ul><li><code>fun GetUserHomeDirectoryData(pszSessionId: COpaquePointer?, pszSiteName: COpaquePointer?, pszUserName: COpaquePointer?, ppszHomeDirectoryData: COpaquePointer?): Int</code></li><li><code>IFtpHomeDirectoryProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFtpHomeDirectoryProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFtpLogProvider"><code>open class IFtpLogProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Log(pLoggingParameters: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Log(pLoggingParameters: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFtpLogProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFtpLogProviderImpl"><code>interface IFtpLogProviderImpl</code><ul><li><code>fun Log(pLoggingParameters: COpaquePointer?): Int</code></li><li><code>IFtpLogProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFtpLogProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFtpPostprocessProvider"><code>open class IFtpPostprocessProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun HandlePostprocess(pPostProcessParameters: CPointer&lt;*&gt;?, pFtpProcessStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun HandlePostprocess(pPostProcessParameters: CValuesRef&lt;*&gt;?, pFtpProcessStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFtpPostprocessProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFtpPostprocessProviderImpl"><code>interface IFtpPostprocessProviderImpl</code><ul><li><code>fun HandlePostprocess(pPostProcessParameters: COpaquePointer?, pFtpProcessStatus: COpaquePointer?): Int</code></li><li><code>IFtpPostprocessProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFtpPostprocessProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFtpPreprocessProvider"><code>open class IFtpPreprocessProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun HandlePreprocess(pPreProcessParameters: CPointer&lt;*&gt;?, pFtpProcessStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun HandlePreprocess(pPreProcessParameters: CValuesRef&lt;*&gt;?, pFtpProcessStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFtpPreprocessProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFtpPreprocessProviderImpl"><code>interface IFtpPreprocessProviderImpl</code><ul><li><code>fun HandlePreprocess(pPreProcessParameters: COpaquePointer?, pFtpProcessStatus: COpaquePointer?): Int</code></li><li><code>IFtpPreprocessProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFtpPreprocessProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFtpProviderConstruct"><code>open class IFtpProviderConstruct(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Construct(configurationEntries: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Construct(configurationEntries: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFtpProviderConstruct.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFtpProviderConstructImpl"><code>interface IFtpProviderConstructImpl</code><ul><li><code>fun Construct(configurationEntries: COpaquePointer?): Int</code></li><li><code>IFtpProviderConstructImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFtpProviderConstructImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFtpRoleProvider"><code>open class IFtpRoleProvider(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun IsUserInRole(pszSessionId: CPointer&lt;*&gt;?, pszSiteName: CPointer&lt;*&gt;?, pszUserName: CPointer&lt;*&gt;?, pszRole: CPointer&lt;*&gt;?, pfIsInRole: CPointer&lt;*&gt;?): Int</code></li><li><code>fun IsUserInRole(pszSessionId: CValuesRef&lt;*&gt;?, pszSiteName: CValuesRef&lt;*&gt;?, pszUserName: CValuesRef&lt;*&gt;?, pszRole: CValuesRef&lt;*&gt;?, pfIsInRole: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFtpRoleProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFtpRoleProviderImpl"><code>interface IFtpRoleProviderImpl</code><ul><li><code>fun IsUserInRole(pszSessionId: COpaquePointer?, pszSiteName: COpaquePointer?, pszUserName: COpaquePointer?, pszRole: COpaquePointer?, pfIsInRole: COpaquePointer?): Int</code></li><li><code>IFtpRoleProviderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFtpRoleProviderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IMSAdminBase2W"><code>open class IMSAdminBase2W(ptr: COpaquePointer) : IMSAdminBaseW(ptr)</code><ul><li><code>fun BackupWithPasswd(pszMDBackupLocation: CPointer&lt;*&gt;?, dwMDVersion: UInt, dwMDFlags: UInt, pszPasswd: CPointer&lt;*&gt;?): Int</code></li><li><code>fun BackupWithPasswd(pszMDBackupLocation: CValuesRef&lt;*&gt;?, dwMDVersion: UInt, dwMDFlags: UInt, pszPasswd: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RestoreWithPasswd(pszMDBackupLocation: CPointer&lt;*&gt;?, dwMDVersion: UInt, dwMDFlags: UInt, pszPasswd: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RestoreWithPasswd(pszMDBackupLocation: CValuesRef&lt;*&gt;?, dwMDVersion: UInt, dwMDFlags: UInt, pszPasswd: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Export(pszPasswd: CPointer&lt;*&gt;?, pszFileName: CPointer&lt;*&gt;?, pszSourcePath: CPointer&lt;*&gt;?, dwMDFlags: UInt): Int</code></li><li><code>fun Export(pszPasswd: CValuesRef&lt;*&gt;?, pszFileName: CValuesRef&lt;*&gt;?, pszSourcePath: CValuesRef&lt;*&gt;?, dwMDFlags: UInt): Int</code></li><li><code>fun Import(pszPasswd: CPointer&lt;*&gt;?, pszFileName: CPointer&lt;*&gt;?, pszSourcePath: CPointer&lt;*&gt;?, pszDestPath: CPointer&lt;*&gt;?, dwMDFlags: UInt): Int</code></li><li><code>fun Import(pszPasswd: CValuesRef&lt;*&gt;?, pszFileName: CValuesRef&lt;*&gt;?, pszSourcePath: CValuesRef&lt;*&gt;?, pszDestPath: CValuesRef&lt;*&gt;?, dwMDFlags: UInt): Int</code></li><li><code>fun RestoreHistory(pszMDHistoryLocation: CPointer&lt;*&gt;?, dwMDMajorVersion: UInt, dwMDMinorVersion: UInt, dwMDFlags: UInt): Int</code></li><li><code>fun RestoreHistory(pszMDHistoryLocation: CValuesRef&lt;*&gt;?, dwMDMajorVersion: UInt, dwMDMinorVersion: UInt, dwMDFlags: UInt): Int</code></li><li><code>fun EnumHistory(pszMDHistoryLocation: CPointer&lt;*&gt;?, pdwMDMajorVersion: CPointer&lt;*&gt;?, pdwMDMinorVersion: CPointer&lt;*&gt;?, pftMDHistoryTime: CPointer&lt;*&gt;?, dwMDEnumIndex: UInt): Int</code></li><li><code>fun EnumHistory(pszMDHistoryLocation: CValuesRef&lt;*&gt;?, pdwMDMajorVersion: CValuesRef&lt;*&gt;?, pdwMDMinorVersion: CValuesRef&lt;*&gt;?, pftMDHistoryTime: CValuesRef&lt;*&gt;?, dwMDEnumIndex: UInt): Int</code></li><li><code>IMSAdminBase2W.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMSAdminBase2WImpl"><code>interface IMSAdminBase2WImpl : IMSAdminBaseWImpl</code><ul><li><code>fun BackupWithPasswd(pszMDBackupLocation: COpaquePointer?, dwMDVersion: UInt, dwMDFlags: UInt, pszPasswd: COpaquePointer?): Int</code></li><li><code>fun RestoreWithPasswd(pszMDBackupLocation: COpaquePointer?, dwMDVersion: UInt, dwMDFlags: UInt, pszPasswd: COpaquePointer?): Int</code></li><li><code>fun Export(pszPasswd: COpaquePointer?, pszFileName: COpaquePointer?, pszSourcePath: COpaquePointer?, dwMDFlags: UInt): Int</code></li><li><code>fun Import(pszPasswd: COpaquePointer?, pszFileName: COpaquePointer?, pszSourcePath: COpaquePointer?, pszDestPath: COpaquePointer?, dwMDFlags: UInt): Int</code></li><li><code>fun RestoreHistory(pszMDHistoryLocation: COpaquePointer?, dwMDMajorVersion: UInt, dwMDMinorVersion: UInt, dwMDFlags: UInt): Int</code></li><li><code>fun EnumHistory(pszMDHistoryLocation: COpaquePointer?, pdwMDMajorVersion: COpaquePointer?, pdwMDMinorVersion: COpaquePointer?, pftMDHistoryTime: COpaquePointer?, dwMDEnumIndex: UInt): Int</code></li><li><code>IMSAdminBase2WImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IMSAdminBase2WImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IMSAdminBase3W"><code>open class IMSAdminBase3W(ptr: COpaquePointer) : IMSAdminBase2W(ptr)</code><ul><li><code>fun GetChildPaths(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, cchMDBufferSize: UInt, pszBuffer: CPointer&lt;*&gt;?, pcchMDRequiredBufferSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetChildPaths(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, cchMDBufferSize: UInt, pszBuffer: CValuesRef&lt;*&gt;?, pcchMDRequiredBufferSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IMSAdminBase3W.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMSAdminBase3WImpl"><code>interface IMSAdminBase3WImpl : IMSAdminBase2WImpl</code><ul><li><code>fun GetChildPaths(hMDHandle: UInt, pszMDPath: COpaquePointer?, cchMDBufferSize: UInt, pszBuffer: COpaquePointer?, pcchMDRequiredBufferSize: COpaquePointer?): Int</code></li><li><code>IMSAdminBase3WImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IMSAdminBase3WImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IMSAdminBaseSinkW"><code>open class IMSAdminBaseSinkW(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun SinkNotify(dwMDNumElements: UInt, pcoChangeList: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SinkNotify(dwMDNumElements: UInt, pcoChangeList: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ShutdownNotify(): Int</code></li><li><code>IMSAdminBaseSinkW.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMSAdminBaseSinkWImpl"><code>interface IMSAdminBaseSinkWImpl</code><ul><li><code>fun SinkNotify(dwMDNumElements: UInt, pcoChangeList: COpaquePointer?): Int</code></li><li><code>fun ShutdownNotify(): Int</code></li><li><code>IMSAdminBaseSinkWImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IMSAdminBaseSinkWImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IMSAdminBaseW"><code>open class IMSAdminBaseW(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun AddKey(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AddKey(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun DeleteKey(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?): Int</code></li><li><code>fun DeleteKey(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun DeleteChildKeys(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?): Int</code></li><li><code>fun DeleteChildKeys(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumKeys(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, pszMDName: CPointer&lt;*&gt;?, dwMDEnumObjectIndex: UInt): Int</code></li><li><code>fun EnumKeys(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, pszMDName: CValuesRef&lt;*&gt;?, dwMDEnumObjectIndex: UInt): Int</code></li><li><code>fun CopyKey(hMDSourceHandle: UInt, pszMDSourcePath: CPointer&lt;*&gt;?, hMDDestHandle: UInt, pszMDDestPath: CPointer&lt;*&gt;?, bMDOverwriteFlag: Int, bMDCopyFlag: Int): Int</code></li><li><code>fun CopyKey(hMDSourceHandle: UInt, pszMDSourcePath: CValuesRef&lt;*&gt;?, hMDDestHandle: UInt, pszMDDestPath: CValuesRef&lt;*&gt;?, bMDOverwriteFlag: Int, bMDCopyFlag: Int): Int</code></li><li><code>fun RenameKey(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, pszMDNewName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RenameKey(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, pszMDNewName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetData(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, pmdrMDData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetData(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, pmdrMDData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetData(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, pmdrMDData: CPointer&lt;*&gt;?, pdwMDRequiredDataLen: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetData(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, pmdrMDData: CValuesRef&lt;*&gt;?, pdwMDRequiredDataLen: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun DeleteData(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, dwMDIdentifier: UInt, dwMDDataType: UInt): Int</code></li><li><code>fun DeleteData(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, dwMDIdentifier: UInt, dwMDDataType: UInt): Int</code></li><li><code>fun EnumData(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, pmdrMDData: CPointer&lt;*&gt;?, dwMDEnumDataIndex: UInt, pdwMDRequiredDataLen: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumData(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, pmdrMDData: CValuesRef&lt;*&gt;?, dwMDEnumDataIndex: UInt, pdwMDRequiredDataLen: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetAllData(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, dwMDAttributes: UInt, dwMDUserType: UInt, dwMDDataType: UInt, pdwMDNumDataEntries: CPointer&lt;*&gt;?, pdwMDDataSetNumber: CPointer&lt;*&gt;?, dwMDBufferSize: UInt, pbMDBuffer: CPointer&lt;*&gt;?, pdwMDRequiredBufferSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetAllData(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, dwMDAttributes: UInt, dwMDUserType: UInt, dwMDDataType: UInt, pdwMDNumDataEntries: CValuesRef&lt;*&gt;?, pdwMDDataSetNumber: CValuesRef&lt;*&gt;?, dwMDBufferSize: UInt, pbMDBuffer: CValuesRef&lt;*&gt;?, pdwMDRequiredBufferSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun DeleteAllData(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, dwMDUserType: UInt, dwMDDataType: UInt): Int</code></li><li><code>fun DeleteAllData(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, dwMDUserType: UInt, dwMDDataType: UInt): Int</code></li><li><code>fun CopyData(hMDSourceHandle: UInt, pszMDSourcePath: CPointer&lt;*&gt;?, hMDDestHandle: UInt, pszMDDestPath: CPointer&lt;*&gt;?, dwMDAttributes: UInt, dwMDUserType: UInt, dwMDDataType: UInt, bMDCopyFlag: Int): Int</code></li><li><code>fun CopyData(hMDSourceHandle: UInt, pszMDSourcePath: CValuesRef&lt;*&gt;?, hMDDestHandle: UInt, pszMDDestPath: CValuesRef&lt;*&gt;?, dwMDAttributes: UInt, dwMDUserType: UInt, dwMDDataType: UInt, bMDCopyFlag: Int): Int</code></li><li><code>fun GetDataPaths(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, dwMDIdentifier: UInt, dwMDDataType: UInt, dwMDBufferSize: UInt, pszBuffer: CPointer&lt;*&gt;?, pdwMDRequiredBufferSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetDataPaths(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, dwMDIdentifier: UInt, dwMDDataType: UInt, dwMDBufferSize: UInt, pszBuffer: CValuesRef&lt;*&gt;?, pdwMDRequiredBufferSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun OpenKey(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, dwMDAccessRequested: UInt, dwMDTimeOut: UInt, phMDNewHandle: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OpenKey(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, dwMDAccessRequested: UInt, dwMDTimeOut: UInt, phMDNewHandle: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CloseKey(hMDHandle: UInt): Int</code></li><li><code>fun ChangePermissions(hMDHandle: UInt, dwMDTimeOut: UInt, dwMDAccessRequested: UInt): Int</code></li><li><code>fun SaveData(): Int</code></li><li><code>fun GetHandleInfo(hMDHandle: UInt, pmdhiInfo: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetHandleInfo(hMDHandle: UInt, pmdhiInfo: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSystemChangeNumber(pdwSystemChangeNumber: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSystemChangeNumber(pdwSystemChangeNumber: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetDataSetNumber(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, pdwMDDataSetNumber: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetDataSetNumber(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, pdwMDDataSetNumber: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetLastChangeTime(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, pftMDLastChangeTime: CPointer&lt;*&gt;?, bLocalTime: Int): Int</code></li><li><code>fun SetLastChangeTime(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, pftMDLastChangeTime: CValuesRef&lt;*&gt;?, bLocalTime: Int): Int</code></li><li><code>fun GetLastChangeTime(hMDHandle: UInt, pszMDPath: CPointer&lt;*&gt;?, pftMDLastChangeTime: CPointer&lt;*&gt;?, bLocalTime: Int): Int</code></li><li><code>fun GetLastChangeTime(hMDHandle: UInt, pszMDPath: CValuesRef&lt;*&gt;?, pftMDLastChangeTime: CValuesRef&lt;*&gt;?, bLocalTime: Int): Int</code></li><li><code>fun KeyExchangePhase1(): Int</code></li><li><code>fun KeyExchangePhase2(): Int</code></li><li><code>fun Backup(pszMDBackupLocation: CPointer&lt;*&gt;?, dwMDVersion: UInt, dwMDFlags: UInt): Int</code></li><li><code>fun Backup(pszMDBackupLocation: CValuesRef&lt;*&gt;?, dwMDVersion: UInt, dwMDFlags: UInt): Int</code></li><li><code>fun Restore(pszMDBackupLocation: CPointer&lt;*&gt;?, dwMDVersion: UInt, dwMDFlags: UInt): Int</code></li><li><code>fun Restore(pszMDBackupLocation: CValuesRef&lt;*&gt;?, dwMDVersion: UInt, dwMDFlags: UInt): Int</code></li><li><code>fun EnumBackups(pszMDBackupLocation: CPointer&lt;*&gt;?, pdwMDVersion: CPointer&lt;*&gt;?, pftMDBackupTime: CPointer&lt;*&gt;?, dwMDEnumIndex: UInt): Int</code></li><li><code>fun EnumBackups(pszMDBackupLocation: CValuesRef&lt;*&gt;?, pdwMDVersion: CValuesRef&lt;*&gt;?, pftMDBackupTime: CValuesRef&lt;*&gt;?, dwMDEnumIndex: UInt): Int</code></li><li><code>fun DeleteBackup(pszMDBackupLocation: CPointer&lt;*&gt;?, dwMDVersion: UInt): Int</code></li><li><code>fun DeleteBackup(pszMDBackupLocation: CValuesRef&lt;*&gt;?, dwMDVersion: UInt): Int</code></li><li><code>fun UnmarshalInterface(piadmbwInterface: CPointer&lt;*&gt;?): Int</code></li><li><code>fun UnmarshalInterface(piadmbwInterface: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetServerGuid(): Int</code></li><li><code>IMSAdminBaseW.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMSAdminBaseWImpl"><code>interface IMSAdminBaseWImpl</code><ul><li><code>fun AddKey(hMDHandle: UInt, pszMDPath: COpaquePointer?): Int</code></li><li><code>fun DeleteKey(hMDHandle: UInt, pszMDPath: COpaquePointer?): Int</code></li><li><code>fun DeleteChildKeys(hMDHandle: UInt, pszMDPath: COpaquePointer?): Int</code></li><li><code>fun EnumKeys(hMDHandle: UInt, pszMDPath: COpaquePointer?, pszMDName: COpaquePointer?, dwMDEnumObjectIndex: UInt): Int</code></li><li><code>fun CopyKey(hMDSourceHandle: UInt, pszMDSourcePath: COpaquePointer?, hMDDestHandle: UInt, pszMDDestPath: COpaquePointer?, bMDOverwriteFlag: Int, bMDCopyFlag: Int): Int</code></li><li><code>fun RenameKey(hMDHandle: UInt, pszMDPath: COpaquePointer?, pszMDNewName: COpaquePointer?): Int</code></li><li><code>fun SetData(hMDHandle: UInt, pszMDPath: COpaquePointer?, pmdrMDData: COpaquePointer?): Int</code></li><li><code>fun GetData(hMDHandle: UInt, pszMDPath: COpaquePointer?, pmdrMDData: COpaquePointer?, pdwMDRequiredDataLen: COpaquePointer?): Int</code></li><li><code>fun DeleteData(hMDHandle: UInt, pszMDPath: COpaquePointer?, dwMDIdentifier: UInt, dwMDDataType: UInt): Int</code></li><li><code>fun EnumData(hMDHandle: UInt, pszMDPath: COpaquePointer?, pmdrMDData: COpaquePointer?, dwMDEnumDataIndex: UInt, pdwMDRequiredDataLen: COpaquePointer?): Int</code></li><li><code>fun GetAllData(hMDHandle: UInt, pszMDPath: COpaquePointer?, dwMDAttributes: UInt, dwMDUserType: UInt, dwMDDataType: UInt, pdwMDNumDataEntries: COpaquePointer?, pdwMDDataSetNumber: COpaquePointer?, dwMDBufferSize: UInt, pbMDBuffer: COpaquePointer?, pdwMDRequiredBufferSize: COpaquePointer?): Int</code></li><li><code>fun DeleteAllData(hMDHandle: UInt, pszMDPath: COpaquePointer?, dwMDUserType: UInt, dwMDDataType: UInt): Int</code></li><li><code>fun CopyData(hMDSourceHandle: UInt, pszMDSourcePath: COpaquePointer?, hMDDestHandle: UInt, pszMDDestPath: COpaquePointer?, dwMDAttributes: UInt, dwMDUserType: UInt, dwMDDataType: UInt, bMDCopyFlag: Int): Int</code></li><li><code>fun GetDataPaths(hMDHandle: UInt, pszMDPath: COpaquePointer?, dwMDIdentifier: UInt, dwMDDataType: UInt, dwMDBufferSize: UInt, pszBuffer: COpaquePointer?, pdwMDRequiredBufferSize: COpaquePointer?): Int</code></li><li><code>fun OpenKey(hMDHandle: UInt, pszMDPath: COpaquePointer?, dwMDAccessRequested: UInt, dwMDTimeOut: UInt, phMDNewHandle: COpaquePointer?): Int</code></li><li><code>fun CloseKey(hMDHandle: UInt): Int</code></li><li><code>fun ChangePermissions(hMDHandle: UInt, dwMDTimeOut: UInt, dwMDAccessRequested: UInt): Int</code></li><li><code>fun SaveData(): Int</code></li><li><code>fun GetHandleInfo(hMDHandle: UInt, pmdhiInfo: COpaquePointer?): Int</code></li><li><code>fun GetSystemChangeNumber(pdwSystemChangeNumber: COpaquePointer?): Int</code></li><li><code>fun GetDataSetNumber(hMDHandle: UInt, pszMDPath: COpaquePointer?, pdwMDDataSetNumber: COpaquePointer?): Int</code></li><li><code>fun SetLastChangeTime(hMDHandle: UInt, pszMDPath: COpaquePointer?, pftMDLastChangeTime: COpaquePointer?, bLocalTime: Int): Int</code></li><li><code>fun GetLastChangeTime(hMDHandle: UInt, pszMDPath: COpaquePointer?, pftMDLastChangeTime: COpaquePointer?, bLocalTime: Int): Int</code></li><li><code>fun KeyExchangePhase1(): Int</code></li><li><code>fun KeyExchangePhase2(): Int</code></li><li><code>fun Backup(pszMDBackupLocation: COpaquePointer?, dwMDVersion: UInt, dwMDFlags: UInt): Int</code></li><li><code>fun Restore(pszMDBackupLocation: COpaquePointer?, dwMDVersion: UInt, dwMDFlags: UInt): Int</code></li><li><code>fun EnumBackups(pszMDBackupLocation: COpaquePointer?, pdwMDVersion: COpaquePointer?, pftMDBackupTime: COpaquePointer?, dwMDEnumIndex: UInt): Int</code></li><li><code>fun DeleteBackup(pszMDBackupLocation: COpaquePointer?, dwMDVersion: UInt): Int</code></li><li><code>fun UnmarshalInterface(piadmbwInterface: COpaquePointer?): Int</code></li><li><code>fun GetServerGuid(): Int</code></li><li><code>IMSAdminBaseWImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IMSAdminBaseWImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IMSImpExpHelpW"><code>open class IMSImpExpHelpW(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun EnumeratePathsInFile(pszFileName: CPointer&lt;*&gt;?, pszKeyType: CPointer&lt;*&gt;?, dwMDBufferSize: UInt, pszBuffer: CPointer&lt;*&gt;?, pdwMDRequiredBufferSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumeratePathsInFile(pszFileName: CValuesRef&lt;*&gt;?, pszKeyType: CValuesRef&lt;*&gt;?, dwMDBufferSize: UInt, pszBuffer: CValuesRef&lt;*&gt;?, pdwMDRequiredBufferSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IMSImpExpHelpW.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMSImpExpHelpWImpl"><code>interface IMSImpExpHelpWImpl</code><ul><li><code>fun EnumeratePathsInFile(pszFileName: COpaquePointer?, pszKeyType: COpaquePointer?, dwMDBufferSize: UInt, pszBuffer: COpaquePointer?, pdwMDRequiredBufferSize: COpaquePointer?): Int</code></li><li><code>IMSImpExpHelpWImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IMSImpExpHelpWImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="LOGGING_PARAMETERS"><code>class LOGGING_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszSessionId: COpaquePointer?</code></li><li><code>var pszSiteName: COpaquePointer?</code></li><li><code>var pszUserName: COpaquePointer?</code></li><li><code>var pszHostName: COpaquePointer?</code></li><li><code>var pszRemoteIpAddress: COpaquePointer?</code></li><li><code>var dwRemoteIpPort: UInt</code></li><li><code>var pszLocalIpAddress: COpaquePointer?</code></li><li><code>var dwLocalIpPort: UInt</code></li><li><code>var BytesSent: ULong</code></li><li><code>var BytesReceived: ULong</code></li><li><code>var pszCommand: COpaquePointer?</code></li><li><code>var pszCommandParameters: COpaquePointer?</code></li><li><code>var pszFullPath: COpaquePointer?</code></li><li><code>var dwElapsedMilliseconds: UInt</code></li><li><code>var FtpStatus: UInt</code></li><li><code>var FtpSubStatus: UInt</code></li><li><code>var hrStatus: Int</code></li><li><code>var pszInformation: COpaquePointer?</code></li></ul></div>
+<div class="d" id="MD_CHANGE_OBJECT_W"><code>class MD_CHANGE_OBJECT_W(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszMDPath: COpaquePointer?</code></li><li><code>var dwMDChangeType: UInt</code></li><li><code>var dwMDNumDataIDs: UInt</code></li><li><code>var pdwMDDataIDs: COpaquePointer?</code></li></ul></div>
+<div class="d" id="METADATATYPES"><code>typealias METADATATYPES = Int</code></div>
+<div class="d" id="METADATA_GETALL_INTERNAL_RECORD"><code>class METADATA_GETALL_INTERNAL_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var dwMDIdentifier: UInt</code></li><li><code>var dwMDAttributes: UInt</code></li><li><code>var dwMDUserType: UInt</code></li><li><code>var dwMDDataType: UInt</code></li><li><code>var dwMDDataLen: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var dwMDDataTag: UInt</code></li></ul></div>
+<div class="d" id="METADATA_GETALL_RECORD"><code>class METADATA_GETALL_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwMDIdentifier: UInt</code></li><li><code>var dwMDAttributes: UInt</code></li><li><code>var dwMDUserType: UInt</code></li><li><code>var dwMDDataType: UInt</code></li><li><code>var dwMDDataLen: UInt</code></li><li><code>var dwMDDataOffset: UInt</code></li><li><code>var dwMDDataTag: UInt</code></li></ul></div>
+<div class="d" id="METADATA_HANDLE_INFO"><code>class METADATA_HANDLE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwMDPermissions: UInt</code></li><li><code>var dwMDSystemChangeNumber: UInt</code></li></ul></div>
+<div class="d" id="METADATA_RECORD"><code>class METADATA_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwMDIdentifier: UInt</code></li><li><code>var dwMDAttributes: UInt</code></li><li><code>var dwMDUserType: UInt</code></li><li><code>var dwMDDataType: UInt</code></li><li><code>var dwMDDataLen: UInt</code></li><li><code>var pbMDData: COpaquePointer?</code></li><li><code>var dwMDDataTag: UInt</code></li></ul></div>
+<div class="d" id="POST_PROCESS_PARAMETERS"><code>class POST_PROCESS_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszSessionId: COpaquePointer?</code></li><li><code>var pszSiteName: COpaquePointer?</code></li><li><code>var pszUserName: COpaquePointer?</code></li><li><code>var pszHostName: COpaquePointer?</code></li><li><code>var pszRemoteIpAddress: COpaquePointer?</code></li><li><code>var dwRemoteIpPort: UInt</code></li><li><code>var pszLocalIpAddress: COpaquePointer?</code></li><li><code>var dwLocalIpPort: UInt</code></li><li><code>var BytesSent: ULong</code></li><li><code>var BytesReceived: ULong</code></li><li><code>var pszCommand: COpaquePointer?</code></li><li><code>var pszCommandParameters: COpaquePointer?</code></li><li><code>var pszFullPath: COpaquePointer?</code></li><li><code>var pszPhysicalPath: COpaquePointer?</code></li><li><code>var FtpStatus: UInt</code></li><li><code>var FtpSubStatus: UInt</code></li><li><code>var hrStatus: Int</code></li><li><code>val SessionStartTime: platform.windows.FILETIME</code></li><li><code>var BytesSentPerSession: ULong</code></li><li><code>var BytesReceivedPerSession: ULong</code></li></ul></div>
+<div class="d" id="PRE_PROCESS_PARAMETERS"><code>class PRE_PROCESS_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pszSessionId: COpaquePointer?</code></li><li><code>var pszSiteName: COpaquePointer?</code></li><li><code>var pszUserName: COpaquePointer?</code></li><li><code>var pszHostName: COpaquePointer?</code></li><li><code>var pszRemoteIpAddress: COpaquePointer?</code></li><li><code>var dwRemoteIpPort: UInt</code></li><li><code>var pszLocalIpAddress: COpaquePointer?</code></li><li><code>var dwLocalIpPort: UInt</code></li><li><code>var pszCommand: COpaquePointer?</code></li><li><code>var pszCommandParameters: COpaquePointer?</code></li><li><code>val SessionStartTime: platform.windows.FILETIME</code></li><li><code>var BytesSentPerSession: ULong</code></li><li><code>var BytesReceivedPerSession: ULong</code></li></ul></div>
+<div class="d" id="SF_PROPERTY_IIS"><code>typealias SF_PROPERTY_IIS = Int</code></div>
+<div class="d" id="SF_REQ_TYPE"><code>typealias SF_REQ_TYPE = Int</code></div>
+<div class="d" id="SF_STATUS_TYPE"><code>typealias SF_STATUS_TYPE = Int</code></div>
+<h2>Functions</h2>
+<div class="d" id="GetExtensionVersion"><code>fun GetExtensionVersion(pVer: CPointer&lt;*&gt;?): Int<br>fun GetExtensionVersion(pVer: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="HttpExtensionProc"><code>fun HttpExtensionProc(pECB: CPointer&lt;*&gt;?): UInt<br>fun HttpExtensionProc(pECB: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="HttpFilterProc"><code>fun HttpFilterProc(pfc: CPointer&lt;*&gt;?, NotificationType: UInt, pvNotification: CPointer&lt;*&gt;?): UInt<br>fun HttpFilterProc(pfc: CValuesRef&lt;*&gt;?, NotificationType: UInt, pvNotification: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="GetFilterVersion"><code>fun GetFilterVersion(pVer: CPointer&lt;*&gt;?): Int<br>fun GetFilterVersion(pVer: CValuesRef&lt;*&gt;?): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="IISADMIN_EXTENSIONS_REG_KEYA"><code>const val IISADMIN_EXTENSIONS_REG_KEYA: String = &quot;SOFTWARE\\Microsoft\\InetStp\\Extensions&quot;</code></div>
+<div class="d" id="IISADMIN_EXTENSIONS_REG_KEYW"><code>const val IISADMIN_EXTENSIONS_REG_KEYW: String = &quot;SOFTWARE\\Microsoft\\InetStp\\Extensions&quot;</code></div>
+<div class="d" id="IISADMIN_EXTENSIONS_REG_KEY"><code>const val IISADMIN_EXTENSIONS_REG_KEY: String = &quot;SOFTWARE\\Microsoft\\InetStp\\Extensions&quot;</code></div>
+<div class="d" id="IISADMIN_EXTENSIONS_CLSID_MD_KEYA"><code>const val IISADMIN_EXTENSIONS_CLSID_MD_KEYA: String = &quot;LM/IISADMIN/EXTENSIONS/DCOMCLSIDS&quot;</code></div>
+<div class="d" id="IISADMIN_EXTENSIONS_CLSID_MD_KEYW"><code>const val IISADMIN_EXTENSIONS_CLSID_MD_KEYW: String = &quot;LM/IISADMIN/EXTENSIONS/DCOMCLSIDS&quot;</code></div>
+<div class="d" id="IISADMIN_EXTENSIONS_CLSID_MD_KEY"><code>const val IISADMIN_EXTENSIONS_CLSID_MD_KEY: String = &quot;LM/IISADMIN/EXTENSIONS/DCOMCLSIDS&quot;</code></div>
+<div class="d" id="ADMINDATA_MAX_NAME_LEN"><code>const val ADMINDATA_MAX_NAME_LEN: UInt = 0x100u</code></div>
+<div class="d" id="CLSID_MSAdminBase_W"><code>val CLSID_MSAdminBase_W: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IMGCHG_SIZE"><code>const val IMGCHG_SIZE: UInt = 0x1u</code></div>
+<div class="d" id="IMGCHG_VIEW"><code>const val IMGCHG_VIEW: UInt = 0x2u</code></div>
+<div class="d" id="IMGCHG_COMPLETE"><code>const val IMGCHG_COMPLETE: UInt = 0x4u</code></div>
+<div class="d" id="IMGCHG_ANIMATE"><code>const val IMGCHG_ANIMATE: UInt = 0x8u</code></div>
+<div class="d" id="IMGCHG_MASK"><code>const val IMGCHG_MASK: UInt = 0xfu</code></div>
+<div class="d" id="IMGLOAD_NOTLOADED"><code>const val IMGLOAD_NOTLOADED: UInt = 0x100000u</code></div>
+<div class="d" id="IMGLOAD_LOADING"><code>const val IMGLOAD_LOADING: UInt = 0x200000u</code></div>
+<div class="d" id="IMGLOAD_STOPPED"><code>const val IMGLOAD_STOPPED: UInt = 0x400000u</code></div>
+<div class="d" id="IMGLOAD_ERROR"><code>const val IMGLOAD_ERROR: UInt = 0x800000u</code></div>
+<div class="d" id="IMGLOAD_COMPLETE"><code>const val IMGLOAD_COMPLETE: UInt = 0x1000000u</code></div>
+<div class="d" id="IMGLOAD_MASK"><code>const val IMGLOAD_MASK: UInt = 0x1f00000u</code></div>
+<div class="d" id="IMGBITS_NONE"><code>const val IMGBITS_NONE: UInt = 0x2000000u</code></div>
+<div class="d" id="IMGBITS_PARTIAL"><code>const val IMGBITS_PARTIAL: UInt = 0x4000000u</code></div>
+<div class="d" id="IMGBITS_TOTAL"><code>const val IMGBITS_TOTAL: UInt = 0x8000000u</code></div>
+<div class="d" id="IMGBITS_MASK"><code>const val IMGBITS_MASK: UInt = 0xe000000u</code></div>
+<div class="d" id="IMGANIM_ANIMATED"><code>const val IMGANIM_ANIMATED: UInt = 0x10000000u</code></div>
+<div class="d" id="IMGANIM_MASK"><code>const val IMGANIM_MASK: UInt = 0x10000000u</code></div>
+<div class="d" id="IMGTRANS_OPAQUE"><code>const val IMGTRANS_OPAQUE: UInt = 0x20000000u</code></div>
+<div class="d" id="IMGTRANS_MASK"><code>const val IMGTRANS_MASK: UInt = 0x20000000u</code></div>
+<div class="d" id="DWN_COLORMODE"><code>const val DWN_COLORMODE: UInt = 0x3fu</code></div>
+<div class="d" id="DWN_DOWNLOADONLY"><code>const val DWN_DOWNLOADONLY: UInt = 0x40u</code></div>
+<div class="d" id="DWN_FORCEDITHER"><code>const val DWN_FORCEDITHER: UInt = 0x80u</code></div>
+<div class="d" id="DWN_RAWIMAGE"><code>const val DWN_RAWIMAGE: UInt = 0x100u</code></div>
+<div class="d" id="DWN_MIRRORIMAGE"><code>const val DWN_MIRRORIMAGE: UInt = 0x200u</code></div>
+<div class="d" id="CLSID_IImgCtx"><code>val CLSID_IImgCtx: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IIS_MD_LOCAL_MACHINE_PATH"><code>const val IIS_MD_LOCAL_MACHINE_PATH: String = &quot;LM&quot;</code></div>
+<div class="d" id="IIS_MD_INSTANCE_ROOT"><code>const val IIS_MD_INSTANCE_ROOT: String = &quot;Root&quot;</code></div>
+<div class="d" id="IIS_MD_ISAPI_FILTERS"><code>const val IIS_MD_ISAPI_FILTERS: String = &quot;/Filters&quot;</code></div>
+<div class="d" id="IIS_MD_SVC_INFO_PATH"><code>const val IIS_MD_SVC_INFO_PATH: String = &quot;Info&quot;</code></div>
+<div class="d" id="IIS_MD_ADSI_SCHEMA_PATH_A"><code>const val IIS_MD_ADSI_SCHEMA_PATH_A: String = &quot;/Schema&quot;</code></div>
+<div class="d" id="IIS_MD_ADSI_SCHEMA_PATH_W"><code>const val IIS_MD_ADSI_SCHEMA_PATH_W: String = &quot;/Schema&quot;</code></div>
+<div class="d" id="IIS_MD_ADSI_METAID_BEGIN"><code>const val IIS_MD_ADSI_METAID_BEGIN: UInt = 0x1fbd0u</code></div>
+<div class="d" id="IIS_MD_UT_SERVER"><code>const val IIS_MD_UT_SERVER: UInt = 0x1u</code></div>
+<div class="d" id="IIS_MD_UT_FILE"><code>const val IIS_MD_UT_FILE: UInt = 0x2u</code></div>
+<div class="d" id="IIS_MD_UT_WAM"><code>const val IIS_MD_UT_WAM: UInt = 0x64u</code></div>
+<div class="d" id="ASP_MD_UT_APP"><code>const val ASP_MD_UT_APP: UInt = 0x65u</code></div>
+<div class="d" id="IIS_MD_UT_END_RESERVED"><code>const val IIS_MD_UT_END_RESERVED: UInt = 0x7d0u</code></div>
+<div class="d" id="IIS_MD_ID_BEGIN_RESERVED"><code>const val IIS_MD_ID_BEGIN_RESERVED: UInt = 0x1u</code></div>
+<div class="d" id="IIS_MD_ID_END_RESERVED"><code>const val IIS_MD_ID_END_RESERVED: UInt = 0x7fffu</code></div>
+<div class="d" id="ASP_MD_ID_BEGIN_RESERVED"><code>const val ASP_MD_ID_BEGIN_RESERVED: UInt = 0x7000u</code></div>
+<div class="d" id="ASP_MD_ID_END_RESERVED"><code>const val ASP_MD_ID_END_RESERVED: UInt = 0x74ffu</code></div>
+<div class="d" id="WAM_MD_ID_BEGIN_RESERVED"><code>const val WAM_MD_ID_BEGIN_RESERVED: UInt = 0x7500u</code></div>
+<div class="d" id="WAM_MD_ID_END_RESERVED"><code>const val WAM_MD_ID_END_RESERVED: UInt = 0x7fffu</code></div>
+<div class="d" id="FP_MD_ID_BEGIN_RESERVED"><code>const val FP_MD_ID_BEGIN_RESERVED: UInt = 0x8000u</code></div>
+<div class="d" id="FP_MD_ID_END_RESERVED"><code>const val FP_MD_ID_END_RESERVED: UInt = 0x8fffu</code></div>
+<div class="d" id="SMTP_MD_ID_BEGIN_RESERVED"><code>const val SMTP_MD_ID_BEGIN_RESERVED: UInt = 0x9000u</code></div>
+<div class="d" id="SMTP_MD_ID_END_RESERVED"><code>const val SMTP_MD_ID_END_RESERVED: UInt = 0x9fffu</code></div>
+<div class="d" id="POP3_MD_ID_BEGIN_RESERVED"><code>const val POP3_MD_ID_BEGIN_RESERVED: UInt = 0xa000u</code></div>
+<div class="d" id="POP3_MD_ID_END_RESERVED"><code>const val POP3_MD_ID_END_RESERVED: UInt = 0xafffu</code></div>
+<div class="d" id="NNTP_MD_ID_BEGIN_RESERVED"><code>const val NNTP_MD_ID_BEGIN_RESERVED: UInt = 0xb000u</code></div>
+<div class="d" id="NNTP_MD_ID_END_RESERVED"><code>const val NNTP_MD_ID_END_RESERVED: UInt = 0xbfffu</code></div>
+<div class="d" id="IMAP_MD_ID_BEGIN_RESERVED"><code>const val IMAP_MD_ID_BEGIN_RESERVED: UInt = 0xc000u</code></div>
+<div class="d" id="IMAP_MD_ID_END_RESERVED"><code>const val IMAP_MD_ID_END_RESERVED: UInt = 0xcfffu</code></div>
+<div class="d" id="MSCS_MD_ID_BEGIN_RESERVED"><code>const val MSCS_MD_ID_BEGIN_RESERVED: UInt = 0xd000u</code></div>
+<div class="d" id="MSCS_MD_ID_END_RESERVED"><code>const val MSCS_MD_ID_END_RESERVED: UInt = 0xdfffu</code></div>
+<div class="d" id="APPCTR_MD_ID_BEGIN_RESERVED"><code>const val APPCTR_MD_ID_BEGIN_RESERVED: UInt = 0xe000u</code></div>
+<div class="d" id="APPCTR_MD_ID_END_RESERVED"><code>const val APPCTR_MD_ID_END_RESERVED: UInt = 0xefffu</code></div>
+<div class="d" id="USER_MD_ID_BASE_RESERVED"><code>const val USER_MD_ID_BASE_RESERVED: UInt = 0xffffu</code></div>
+<div class="d" id="IIS_MD_SERVER_BASE"><code>const val IIS_MD_SERVER_BASE: UInt = 0x3e8u</code></div>
+<div class="d" id="MD_MAX_BANDWIDTH"><code>const val MD_MAX_BANDWIDTH: UInt = 0x3e8u</code></div>
+<div class="d" id="MD_KEY_TYPE"><code>const val MD_KEY_TYPE: UInt = 0x3eau</code></div>
+<div class="d" id="MD_MAX_BANDWIDTH_BLOCKED"><code>const val MD_MAX_BANDWIDTH_BLOCKED: UInt = 0x3ebu</code></div>
+<div class="d" id="MD_SCHEMA_METAID"><code>const val MD_SCHEMA_METAID: UInt = 0x3ecu</code></div>
+<div class="d" id="MD_SERVER_COMMAND"><code>const val MD_SERVER_COMMAND: UInt = 0x3f4u</code></div>
+<div class="d" id="MD_CONNECTION_TIMEOUT"><code>const val MD_CONNECTION_TIMEOUT: UInt = 0x3f5u</code></div>
+<div class="d" id="MD_MAX_CONNECTIONS"><code>const val MD_MAX_CONNECTIONS: UInt = 0x3f6u</code></div>
+<div class="d" id="MD_SERVER_COMMENT"><code>const val MD_SERVER_COMMENT: UInt = 0x3f7u</code></div>
+<div class="d" id="MD_SERVER_STATE"><code>const val MD_SERVER_STATE: UInt = 0x3f8u</code></div>
+<div class="d" id="MD_SERVER_AUTOSTART"><code>const val MD_SERVER_AUTOSTART: UInt = 0x3f9u</code></div>
+<div class="d" id="MD_SERVER_SIZE"><code>const val MD_SERVER_SIZE: UInt = 0x3fau</code></div>
+<div class="d" id="MD_SERVER_LISTEN_BACKLOG"><code>const val MD_SERVER_LISTEN_BACKLOG: UInt = 0x3fbu</code></div>
+<div class="d" id="MD_SERVER_LISTEN_TIMEOUT"><code>const val MD_SERVER_LISTEN_TIMEOUT: UInt = 0x3fcu</code></div>
+<div class="d" id="MD_DOWNLEVEL_ADMIN_INSTANCE"><code>const val MD_DOWNLEVEL_ADMIN_INSTANCE: UInt = 0x3fdu</code></div>
+<div class="d" id="MD_LEVELS_TO_SCAN"><code>const val MD_LEVELS_TO_SCAN: UInt = 0x3feu</code></div>
+<div class="d" id="MD_SERVER_BINDINGS"><code>const val MD_SERVER_BINDINGS: UInt = 0x3ffu</code></div>
+<div class="d" id="MD_MAX_ENDPOINT_CONNECTIONS"><code>const val MD_MAX_ENDPOINT_CONNECTIONS: UInt = 0x400u</code></div>
+<div class="d" id="MD_SERVER_CONFIGURATION_INFO"><code>const val MD_SERVER_CONFIGURATION_INFO: UInt = 0x403u</code></div>
+<div class="d" id="MD_IISADMIN_EXTENSIONS"><code>const val MD_IISADMIN_EXTENSIONS: UInt = 0x404u</code></div>
+<div class="d" id="MD_DISABLE_SOCKET_POOLING"><code>const val MD_DISABLE_SOCKET_POOLING: UInt = 0x405u</code></div>
+<div class="d" id="MD_METADATA_ID_REGISTRATION"><code>const val MD_METADATA_ID_REGISTRATION: UInt = 0x406u</code></div>
+<div class="d" id="IIS_MD_HTTP_BASE"><code>const val IIS_MD_HTTP_BASE: UInt = 0x7d0u</code></div>
+<div class="d" id="MD_SECURE_BINDINGS"><code>const val MD_SECURE_BINDINGS: UInt = 0x7e5u</code></div>
+<div class="d" id="MD_BINDINGS"><code>const val MD_BINDINGS: UInt = 0x7e6u</code></div>
+<div class="d" id="MD_ENABLEDPROTOCOLS"><code>const val MD_ENABLEDPROTOCOLS: UInt = 0x7e7u</code></div>
+<div class="d" id="MD_FILTER_LOAD_ORDER"><code>const val MD_FILTER_LOAD_ORDER: UInt = 0x7f8u</code></div>
+<div class="d" id="MD_FILTER_IMAGE_PATH"><code>const val MD_FILTER_IMAGE_PATH: UInt = 0x7f9u</code></div>
+<div class="d" id="MD_FILTER_STATE"><code>const val MD_FILTER_STATE: UInt = 0x7fau</code></div>
+<div class="d" id="MD_FILTER_ENABLED"><code>const val MD_FILTER_ENABLED: UInt = 0x7fbu</code></div>
+<div class="d" id="MD_FILTER_FLAGS"><code>const val MD_FILTER_FLAGS: UInt = 0x7fcu</code></div>
+<div class="d" id="MD_FILTER_DESCRIPTION"><code>const val MD_FILTER_DESCRIPTION: UInt = 0x7fdu</code></div>
+<div class="d" id="MD_FILTER_ENABLE_CACHE"><code>const val MD_FILTER_ENABLE_CACHE: UInt = 0x7feu</code></div>
+<div class="d" id="MD_ADV_NOTIFY_PWD_EXP_IN_DAYS"><code>const val MD_ADV_NOTIFY_PWD_EXP_IN_DAYS: UInt = 0x80fu</code></div>
+<div class="d" id="MD_ADV_CACHE_TTL"><code>const val MD_ADV_CACHE_TTL: UInt = 0x810u</code></div>
+<div class="d" id="MD_NET_LOGON_WKS"><code>const val MD_NET_LOGON_WKS: UInt = 0x811u</code></div>
+<div class="d" id="MD_USE_HOST_NAME"><code>const val MD_USE_HOST_NAME: UInt = 0x812u</code></div>
+<div class="d" id="MD_AUTH_CHANGE_FLAGS"><code>const val MD_AUTH_CHANGE_FLAGS: UInt = 0x814u</code></div>
+<div class="d" id="MD_PROCESS_NTCR_IF_LOGGED_ON"><code>const val MD_PROCESS_NTCR_IF_LOGGED_ON: UInt = 0x816u</code></div>
+<div class="d" id="MD_FRONTPAGE_WEB"><code>const val MD_FRONTPAGE_WEB: UInt = 0x818u</code></div>
+<div class="d" id="MD_IN_PROCESS_ISAPI_APPS"><code>const val MD_IN_PROCESS_ISAPI_APPS: UInt = 0x819u</code></div>
+<div class="d" id="MD_AUTH_CHANGE_URL"><code>const val MD_AUTH_CHANGE_URL: UInt = 0x80cu</code></div>
+<div class="d" id="MD_AUTH_EXPIRED_URL"><code>const val MD_AUTH_EXPIRED_URL: UInt = 0x80du</code></div>
+<div class="d" id="MD_AUTH_EXPIRED_UNSECUREURL"><code>const val MD_AUTH_EXPIRED_UNSECUREURL: UInt = 0x813u</code></div>
+<div class="d" id="MD_ALLOW_PATH_INFO_FOR_SCRIPT_MAPPINGS"><code>const val MD_ALLOW_PATH_INFO_FOR_SCRIPT_MAPPINGS: UInt = 0x82fu</code></div>
+<div class="d" id="MD_APP_FRIENDLY_NAME"><code>const val MD_APP_FRIENDLY_NAME: UInt = 0x836u</code></div>
+<div class="d" id="MD_APP_ROOT"><code>const val MD_APP_ROOT: UInt = 0x837u</code></div>
+<div class="d" id="MD_APP_ISOLATED"><code>const val MD_APP_ISOLATED: UInt = 0x838u</code></div>
+<div class="d" id="MD_APP_WAM_CLSID"><code>const val MD_APP_WAM_CLSID: UInt = 0x839u</code></div>
+<div class="d" id="MD_APP_PACKAGE_ID"><code>const val MD_APP_PACKAGE_ID: UInt = 0x83au</code></div>
+<div class="d" id="MD_APP_PACKAGE_NAME"><code>const val MD_APP_PACKAGE_NAME: UInt = 0x83bu</code></div>
+<div class="d" id="MD_APP_OOP_RECOVER_LIMIT"><code>const val MD_APP_OOP_RECOVER_LIMIT: UInt = 0x83eu</code></div>
+<div class="d" id="MD_APP_PERIODIC_RESTART_TIME"><code>const val MD_APP_PERIODIC_RESTART_TIME: UInt = 0x83fu</code></div>
+<div class="d" id="MD_APP_PERIODIC_RESTART_REQUESTS"><code>const val MD_APP_PERIODIC_RESTART_REQUESTS: UInt = 0x840u</code></div>
+<div class="d" id="MD_APP_PERIODIC_RESTART_SCHEDULE"><code>const val MD_APP_PERIODIC_RESTART_SCHEDULE: UInt = 0x841u</code></div>
+<div class="d" id="MD_APP_SHUTDOWN_TIME_LIMIT"><code>const val MD_APP_SHUTDOWN_TIME_LIMIT: UInt = 0x842u</code></div>
+<div class="d" id="MD_ADMIN_INSTANCE"><code>const val MD_ADMIN_INSTANCE: UInt = 0x843u</code></div>
+<div class="d" id="MD_NOT_DELETABLE"><code>const val MD_NOT_DELETABLE: UInt = 0x844u</code></div>
+<div class="d" id="MD_APP_TRACE_URL_LIST"><code>const val MD_APP_TRACE_URL_LIST: UInt = 0x846u</code></div>
+<div class="d" id="MD_CENTRAL_W3C_LOGGING_ENABLED"><code>const val MD_CENTRAL_W3C_LOGGING_ENABLED: UInt = 0x847u</code></div>
+<div class="d" id="MD_CUSTOM_ERROR_DESC"><code>const val MD_CUSTOM_ERROR_DESC: UInt = 0x848u</code></div>
+<div class="d" id="MD_CAL_VC_PER_CONNECT"><code>const val MD_CAL_VC_PER_CONNECT: UInt = 0x852u</code></div>
+<div class="d" id="MD_CAL_AUTH_RESERVE_TIMEOUT"><code>const val MD_CAL_AUTH_RESERVE_TIMEOUT: UInt = 0x853u</code></div>
+<div class="d" id="MD_CAL_SSL_RESERVE_TIMEOUT"><code>const val MD_CAL_SSL_RESERVE_TIMEOUT: UInt = 0x854u</code></div>
+<div class="d" id="MD_CAL_W3_ERROR"><code>const val MD_CAL_W3_ERROR: UInt = 0x855u</code></div>
+<div class="d" id="MD_CPU_CGI_ENABLED"><code>const val MD_CPU_CGI_ENABLED: UInt = 0x85cu</code></div>
+<div class="d" id="MD_CPU_APP_ENABLED"><code>const val MD_CPU_APP_ENABLED: UInt = 0x85du</code></div>
+<div class="d" id="MD_CPU_LIMITS_ENABLED"><code>const val MD_CPU_LIMITS_ENABLED: UInt = 0x85fu</code></div>
+<div class="d" id="MD_CPU_RESET_INTERVAL"><code>const val MD_CPU_RESET_INTERVAL: UInt = 0x860u</code></div>
+<div class="d" id="MD_CPU_LOGGING_INTERVAL"><code>const val MD_CPU_LOGGING_INTERVAL: UInt = 0x861u</code></div>
+<div class="d" id="MD_CPU_LOGGING_OPTIONS"><code>const val MD_CPU_LOGGING_OPTIONS: UInt = 0x862u</code></div>
+<div class="d" id="MD_CPU_CGI_LIMIT"><code>const val MD_CPU_CGI_LIMIT: UInt = 0x864u</code></div>
+<div class="d" id="MD_CPU_LIMIT_LOGEVENT"><code>const val MD_CPU_LIMIT_LOGEVENT: UInt = 0x865u</code></div>
+<div class="d" id="MD_CPU_LIMIT_PRIORITY"><code>const val MD_CPU_LIMIT_PRIORITY: UInt = 0x866u</code></div>
+<div class="d" id="MD_CPU_LIMIT_PROCSTOP"><code>const val MD_CPU_LIMIT_PROCSTOP: UInt = 0x867u</code></div>
+<div class="d" id="MD_CPU_LIMIT_PAUSE"><code>const val MD_CPU_LIMIT_PAUSE: UInt = 0x868u</code></div>
+<div class="d" id="MD_SET_HOST_NAME"><code>const val MD_SET_HOST_NAME: UInt = 0x86au</code></div>
+<div class="d" id="MD_CPU_DISABLE_ALL_LOGGING"><code>const val MD_CPU_DISABLE_ALL_LOGGING: UInt = 0x0u</code></div>
+<div class="d" id="MD_CPU_ENABLE_ALL_PROC_LOGGING"><code>const val MD_CPU_ENABLE_ALL_PROC_LOGGING: UInt = 0x1u</code></div>
+<div class="d" id="MD_CPU_ENABLE_CGI_LOGGING"><code>const val MD_CPU_ENABLE_CGI_LOGGING: UInt = 0x2u</code></div>
+<div class="d" id="MD_CPU_ENABLE_APP_LOGGING"><code>const val MD_CPU_ENABLE_APP_LOGGING: UInt = 0x4u</code></div>
+<div class="d" id="MD_CPU_ENABLE_EVENT"><code>const val MD_CPU_ENABLE_EVENT: UInt = 0x1u</code></div>
+<div class="d" id="MD_CPU_ENABLE_PROC_TYPE"><code>const val MD_CPU_ENABLE_PROC_TYPE: UInt = 0x2u</code></div>
+<div class="d" id="MD_CPU_ENABLE_USER_TIME"><code>const val MD_CPU_ENABLE_USER_TIME: UInt = 0x4u</code></div>
+<div class="d" id="MD_CPU_ENABLE_KERNEL_TIME"><code>const val MD_CPU_ENABLE_KERNEL_TIME: UInt = 0x8u</code></div>
+<div class="d" id="MD_CPU_ENABLE_PAGE_FAULTS"><code>const val MD_CPU_ENABLE_PAGE_FAULTS: UInt = 0x10u</code></div>
+<div class="d" id="MD_CPU_ENABLE_TOTAL_PROCS"><code>const val MD_CPU_ENABLE_TOTAL_PROCS: UInt = 0x20u</code></div>
+<div class="d" id="MD_CPU_ENABLE_ACTIVE_PROCS"><code>const val MD_CPU_ENABLE_ACTIVE_PROCS: UInt = 0x40u</code></div>
+<div class="d" id="MD_CPU_ENABLE_TERMINATED_PROCS"><code>const val MD_CPU_ENABLE_TERMINATED_PROCS: UInt = 0x80u</code></div>
+<div class="d" id="MD_CPU_ENABLE_LOGGING"><code>const val MD_CPU_ENABLE_LOGGING: UInt = 0x80000000u</code></div>
+<div class="d" id="MD_ISAPI_RESTRICTION_LIST"><code>const val MD_ISAPI_RESTRICTION_LIST: UInt = 0x873u</code></div>
+<div class="d" id="MD_CGI_RESTRICTION_LIST"><code>const val MD_CGI_RESTRICTION_LIST: UInt = 0x874u</code></div>
+<div class="d" id="MD_RESTRICTION_LIST_CUSTOM_DESC"><code>const val MD_RESTRICTION_LIST_CUSTOM_DESC: UInt = 0x875u</code></div>
+<div class="d" id="MD_SECURITY_SETUP_REQUIRED"><code>const val MD_SECURITY_SETUP_REQUIRED: UInt = 0x876u</code></div>
+<div class="d" id="MD_APP_DEPENDENCIES"><code>const val MD_APP_DEPENDENCIES: UInt = 0x877u</code></div>
+<div class="d" id="MD_WEB_SVC_EXT_RESTRICTION_LIST"><code>const val MD_WEB_SVC_EXT_RESTRICTION_LIST: UInt = 0x878u</code></div>
+<div class="d" id="MD_MD_SERVER_SS_AUTH_MAPPING"><code>const val MD_MD_SERVER_SS_AUTH_MAPPING: UInt = 0x898u</code></div>
+<div class="d" id="MD_CERT_NO_REVOC_CHECK"><code>const val MD_CERT_NO_REVOC_CHECK: UInt = 0x1u</code></div>
+<div class="d" id="MD_CERT_CACHE_RETRIEVAL_ONLY"><code>const val MD_CERT_CACHE_RETRIEVAL_ONLY: UInt = 0x2u</code></div>
+<div class="d" id="MD_CERT_CHECK_REVOCATION_FRESHNESS_TIME"><code>const val MD_CERT_CHECK_REVOCATION_FRESHNESS_TIME: UInt = 0x4u</code></div>
+<div class="d" id="MD_CERT_NO_USAGE_CHECK"><code>const val MD_CERT_NO_USAGE_CHECK: UInt = 0x10000u</code></div>
+<div class="d" id="MD_HC_COMPRESSION_DIRECTORY"><code>const val MD_HC_COMPRESSION_DIRECTORY: UInt = 0x8a2u</code></div>
+<div class="d" id="MD_HC_CACHE_CONTROL_HEADER"><code>const val MD_HC_CACHE_CONTROL_HEADER: UInt = 0x8a3u</code></div>
+<div class="d" id="MD_HC_EXPIRES_HEADER"><code>const val MD_HC_EXPIRES_HEADER: UInt = 0x8a4u</code></div>
+<div class="d" id="MD_HC_DO_DYNAMIC_COMPRESSION"><code>const val MD_HC_DO_DYNAMIC_COMPRESSION: UInt = 0x8a5u</code></div>
+<div class="d" id="MD_HC_DO_STATIC_COMPRESSION"><code>const val MD_HC_DO_STATIC_COMPRESSION: UInt = 0x8a6u</code></div>
+<div class="d" id="MD_HC_DO_ON_DEMAND_COMPRESSION"><code>const val MD_HC_DO_ON_DEMAND_COMPRESSION: UInt = 0x8a7u</code></div>
+<div class="d" id="MD_HC_DO_DISK_SPACE_LIMITING"><code>const val MD_HC_DO_DISK_SPACE_LIMITING: UInt = 0x8a8u</code></div>
+<div class="d" id="MD_HC_NO_COMPRESSION_FOR_HTTP_10"><code>const val MD_HC_NO_COMPRESSION_FOR_HTTP_10: UInt = 0x8a9u</code></div>
+<div class="d" id="MD_HC_NO_COMPRESSION_FOR_PROXIES"><code>const val MD_HC_NO_COMPRESSION_FOR_PROXIES: UInt = 0x8aau</code></div>
+<div class="d" id="MD_HC_NO_COMPRESSION_FOR_RANGE"><code>const val MD_HC_NO_COMPRESSION_FOR_RANGE: UInt = 0x8abu</code></div>
+<div class="d" id="MD_HC_SEND_CACHE_HEADERS"><code>const val MD_HC_SEND_CACHE_HEADERS: UInt = 0x8acu</code></div>
+<div class="d" id="MD_HC_MAX_DISK_SPACE_USAGE"><code>const val MD_HC_MAX_DISK_SPACE_USAGE: UInt = 0x8adu</code></div>
+<div class="d" id="MD_HC_IO_BUFFER_SIZE"><code>const val MD_HC_IO_BUFFER_SIZE: UInt = 0x8aeu</code></div>
+<div class="d" id="MD_HC_COMPRESSION_BUFFER_SIZE"><code>const val MD_HC_COMPRESSION_BUFFER_SIZE: UInt = 0x8afu</code></div>
+<div class="d" id="MD_HC_MAX_QUEUE_LENGTH"><code>const val MD_HC_MAX_QUEUE_LENGTH: UInt = 0x8b0u</code></div>
+<div class="d" id="MD_HC_FILES_DELETED_PER_DISK_FREE"><code>const val MD_HC_FILES_DELETED_PER_DISK_FREE: UInt = 0x8b1u</code></div>
+<div class="d" id="MD_HC_MIN_FILE_SIZE_FOR_COMP"><code>const val MD_HC_MIN_FILE_SIZE_FOR_COMP: UInt = 0x8b2u</code></div>
+<div class="d" id="MD_HC_COMPRESSION_DLL"><code>const val MD_HC_COMPRESSION_DLL: UInt = 0x8bdu</code></div>
+<div class="d" id="MD_HC_FILE_EXTENSIONS"><code>const val MD_HC_FILE_EXTENSIONS: UInt = 0x8beu</code></div>
+<div class="d" id="MD_HC_MIME_TYPE"><code>const val MD_HC_MIME_TYPE: UInt = 0x8bfu</code></div>
+<div class="d" id="MD_HC_PRIORITY"><code>const val MD_HC_PRIORITY: UInt = 0x8c0u</code></div>
+<div class="d" id="MD_HC_DYNAMIC_COMPRESSION_LEVEL"><code>const val MD_HC_DYNAMIC_COMPRESSION_LEVEL: UInt = 0x8c1u</code></div>
+<div class="d" id="MD_HC_ON_DEMAND_COMP_LEVEL"><code>const val MD_HC_ON_DEMAND_COMP_LEVEL: UInt = 0x8c2u</code></div>
+<div class="d" id="MD_HC_CREATE_FLAGS"><code>const val MD_HC_CREATE_FLAGS: UInt = 0x8c3u</code></div>
+<div class="d" id="MD_HC_SCRIPT_FILE_EXTENSIONS"><code>const val MD_HC_SCRIPT_FILE_EXTENSIONS: UInt = 0x8c4u</code></div>
+<div class="d" id="MD_HC_DO_NAMESPACE_DYNAMIC_COMPRESSION"><code>const val MD_HC_DO_NAMESPACE_DYNAMIC_COMPRESSION: UInt = 0x8cfu</code></div>
+<div class="d" id="MD_HC_DO_NAMESPACE_STATIC_COMPRESSION"><code>const val MD_HC_DO_NAMESPACE_STATIC_COMPRESSION: UInt = 0x8d0u</code></div>
+<div class="d" id="MD_WIN32_ERROR"><code>const val MD_WIN32_ERROR: UInt = 0x44bu</code></div>
+<div class="d" id="IIS_MD_VR_BASE"><code>const val IIS_MD_VR_BASE: UInt = 0xbb8u</code></div>
+<div class="d" id="MD_VR_PATH"><code>const val MD_VR_PATH: UInt = 0xbb9u</code></div>
+<div class="d" id="MD_VR_USERNAME"><code>const val MD_VR_USERNAME: UInt = 0xbbau</code></div>
+<div class="d" id="MD_VR_PASSWORD"><code>const val MD_VR_PASSWORD: UInt = 0xbbbu</code></div>
+<div class="d" id="MD_VR_PASSTHROUGH"><code>const val MD_VR_PASSTHROUGH: UInt = 0xbbeu</code></div>
+<div class="d" id="MD_VR_NO_CACHE"><code>const val MD_VR_NO_CACHE: UInt = 0xbbfu</code></div>
+<div class="d" id="MD_VR_IGNORE_TRANSLATE"><code>const val MD_VR_IGNORE_TRANSLATE: UInt = 0xbc0u</code></div>
+<div class="d" id="IIS_MD_LOG_BASE"><code>const val IIS_MD_LOG_BASE: UInt = 0xfa0u</code></div>
+<div class="d" id="MD_LOG_TYPE"><code>const val MD_LOG_TYPE: UInt = 0xfa0u</code></div>
+<div class="d" id="MD_LOGFILE_DIRECTORY"><code>const val MD_LOGFILE_DIRECTORY: UInt = 0xfa1u</code></div>
+<div class="d" id="MD_LOG_UNUSED1"><code>const val MD_LOG_UNUSED1: UInt = 0xfa2u</code></div>
+<div class="d" id="MD_LOGFILE_PERIOD"><code>const val MD_LOGFILE_PERIOD: UInt = 0xfa3u</code></div>
+<div class="d" id="MD_LOGFILE_TRUNCATE_SIZE"><code>const val MD_LOGFILE_TRUNCATE_SIZE: UInt = 0xfa4u</code></div>
+<div class="d" id="MD_LOG_PLUGIN_MOD_ID"><code>const val MD_LOG_PLUGIN_MOD_ID: UInt = 0xfa5u</code></div>
+<div class="d" id="MD_LOG_PLUGIN_UI_ID"><code>const val MD_LOG_PLUGIN_UI_ID: UInt = 0xfa6u</code></div>
+<div class="d" id="MD_LOGSQL_DATA_SOURCES"><code>const val MD_LOGSQL_DATA_SOURCES: UInt = 0xfa7u</code></div>
+<div class="d" id="MD_LOGSQL_TABLE_NAME"><code>const val MD_LOGSQL_TABLE_NAME: UInt = 0xfa8u</code></div>
+<div class="d" id="MD_LOGSQL_USER_NAME"><code>const val MD_LOGSQL_USER_NAME: UInt = 0xfa9u</code></div>
+<div class="d" id="MD_LOGSQL_PASSWORD"><code>const val MD_LOGSQL_PASSWORD: UInt = 0xfaau</code></div>
+<div class="d" id="MD_LOG_PLUGIN_ORDER"><code>const val MD_LOG_PLUGIN_ORDER: UInt = 0xfabu</code></div>
+<div class="d" id="MD_LOG_PLUGINS_AVAILABLE"><code>const val MD_LOG_PLUGINS_AVAILABLE: UInt = 0xfacu</code></div>
+<div class="d" id="MD_LOGEXT_FIELD_MASK"><code>const val MD_LOGEXT_FIELD_MASK: UInt = 0xfadu</code></div>
+<div class="d" id="MD_LOGEXT_FIELD_MASK2"><code>const val MD_LOGEXT_FIELD_MASK2: UInt = 0xfaeu</code></div>
+<div class="d" id="MD_LOGFILE_LOCALTIME_ROLLOVER"><code>const val MD_LOGFILE_LOCALTIME_ROLLOVER: UInt = 0xfafu</code></div>
+<div class="d" id="IIS_MD_LOG_LAST"><code>const val IIS_MD_LOG_LAST: UInt = 0xfafu</code></div>
+<div class="d" id="MD_GLOBAL_BINARY_LOGGING_ENABLED"><code>const val MD_GLOBAL_BINARY_LOGGING_ENABLED: UInt = 0xfb0u</code></div>
+<div class="d" id="MD_LOG_TYPE_DISABLED"><code>const val MD_LOG_TYPE_DISABLED: UInt = 0x0u</code></div>
+<div class="d" id="MD_LOG_TYPE_ENABLED"><code>const val MD_LOG_TYPE_ENABLED: UInt = 0x1u</code></div>
+<div class="d" id="MD_LOGFILE_PERIOD_NONE"><code>const val MD_LOGFILE_PERIOD_NONE: UInt = 0x0u</code></div>
+<div class="d" id="MD_LOGFILE_PERIOD_MAXSIZE"><code>const val MD_LOGFILE_PERIOD_MAXSIZE: UInt = 0x0u</code></div>
+<div class="d" id="MD_LOGFILE_PERIOD_DAILY"><code>const val MD_LOGFILE_PERIOD_DAILY: UInt = 0x1u</code></div>
+<div class="d" id="MD_LOGFILE_PERIOD_WEEKLY"><code>const val MD_LOGFILE_PERIOD_WEEKLY: UInt = 0x2u</code></div>
+<div class="d" id="MD_LOGFILE_PERIOD_MONTHLY"><code>const val MD_LOGFILE_PERIOD_MONTHLY: UInt = 0x3u</code></div>
+<div class="d" id="MD_LOGFILE_PERIOD_HOURLY"><code>const val MD_LOGFILE_PERIOD_HOURLY: UInt = 0x4u</code></div>
+<div class="d" id="MD_EXTLOG_DATE"><code>const val MD_EXTLOG_DATE: UInt = 0x1u</code></div>
+<div class="d" id="MD_EXTLOG_TIME"><code>const val MD_EXTLOG_TIME: UInt = 0x2u</code></div>
+<div class="d" id="MD_EXTLOG_CLIENT_IP"><code>const val MD_EXTLOG_CLIENT_IP: UInt = 0x4u</code></div>
+<div class="d" id="MD_EXTLOG_USERNAME"><code>const val MD_EXTLOG_USERNAME: UInt = 0x8u</code></div>
+<div class="d" id="MD_EXTLOG_SITE_NAME"><code>const val MD_EXTLOG_SITE_NAME: UInt = 0x10u</code></div>
+<div class="d" id="MD_EXTLOG_COMPUTER_NAME"><code>const val MD_EXTLOG_COMPUTER_NAME: UInt = 0x20u</code></div>
+<div class="d" id="MD_EXTLOG_SERVER_IP"><code>const val MD_EXTLOG_SERVER_IP: UInt = 0x40u</code></div>
+<div class="d" id="MD_EXTLOG_METHOD"><code>const val MD_EXTLOG_METHOD: UInt = 0x80u</code></div>
+<div class="d" id="MD_EXTLOG_URI_STEM"><code>const val MD_EXTLOG_URI_STEM: UInt = 0x100u</code></div>
+<div class="d" id="MD_EXTLOG_URI_QUERY"><code>const val MD_EXTLOG_URI_QUERY: UInt = 0x200u</code></div>
+<div class="d" id="MD_EXTLOG_HTTP_STATUS"><code>const val MD_EXTLOG_HTTP_STATUS: UInt = 0x400u</code></div>
+<div class="d" id="MD_EXTLOG_WIN32_STATUS"><code>const val MD_EXTLOG_WIN32_STATUS: UInt = 0x800u</code></div>
+<div class="d" id="MD_EXTLOG_BYTES_SENT"><code>const val MD_EXTLOG_BYTES_SENT: UInt = 0x1000u</code></div>
+<div class="d" id="MD_EXTLOG_BYTES_RECV"><code>const val MD_EXTLOG_BYTES_RECV: UInt = 0x2000u</code></div>
+<div class="d" id="MD_EXTLOG_TIME_TAKEN"><code>const val MD_EXTLOG_TIME_TAKEN: UInt = 0x4000u</code></div>
+<div class="d" id="MD_EXTLOG_SERVER_PORT"><code>const val MD_EXTLOG_SERVER_PORT: UInt = 0x8000u</code></div>
+<div class="d" id="MD_EXTLOG_USER_AGENT"><code>const val MD_EXTLOG_USER_AGENT: UInt = 0x10000u</code></div>
+<div class="d" id="MD_EXTLOG_COOKIE"><code>const val MD_EXTLOG_COOKIE: UInt = 0x20000u</code></div>
+<div class="d" id="MD_EXTLOG_REFERER"><code>const val MD_EXTLOG_REFERER: UInt = 0x40000u</code></div>
+<div class="d" id="MD_EXTLOG_PROTOCOL_VERSION"><code>const val MD_EXTLOG_PROTOCOL_VERSION: UInt = 0x80000u</code></div>
+<div class="d" id="MD_EXTLOG_HOST"><code>const val MD_EXTLOG_HOST: UInt = 0x100000u</code></div>
+<div class="d" id="MD_EXTLOG_HTTP_SUB_STATUS"><code>const val MD_EXTLOG_HTTP_SUB_STATUS: UInt = 0x200000u</code></div>
+<div class="d" id="IIS_MD_LOGCUSTOM_BASE"><code>const val IIS_MD_LOGCUSTOM_BASE: UInt = 0x1194u</code></div>
+<div class="d" id="MD_LOGCUSTOM_PROPERTY_NAME"><code>const val MD_LOGCUSTOM_PROPERTY_NAME: UInt = 0x1195u</code></div>
+<div class="d" id="MD_LOGCUSTOM_PROPERTY_HEADER"><code>const val MD_LOGCUSTOM_PROPERTY_HEADER: UInt = 0x1196u</code></div>
+<div class="d" id="MD_LOGCUSTOM_PROPERTY_ID"><code>const val MD_LOGCUSTOM_PROPERTY_ID: UInt = 0x1197u</code></div>
+<div class="d" id="MD_LOGCUSTOM_PROPERTY_MASK"><code>const val MD_LOGCUSTOM_PROPERTY_MASK: UInt = 0x1198u</code></div>
+<div class="d" id="MD_LOGCUSTOM_PROPERTY_DATATYPE"><code>const val MD_LOGCUSTOM_PROPERTY_DATATYPE: UInt = 0x1199u</code></div>
+<div class="d" id="MD_LOGCUSTOM_SERVICES_STRING"><code>const val MD_LOGCUSTOM_SERVICES_STRING: UInt = 0x119au</code></div>
+<div class="d" id="MD_CPU_LOGGING_MASK"><code>const val MD_CPU_LOGGING_MASK: UInt = 0x119bu</code></div>
+<div class="d" id="MD_LOGCUSTOM_PROPERTY_NODE_ID"><code>const val MD_LOGCUSTOM_PROPERTY_NODE_ID: UInt = 0x119cu</code></div>
+<div class="d" id="IIS_MD_LOGCUSTOM_LAST"><code>const val IIS_MD_LOGCUSTOM_LAST: UInt = 0x119cu</code></div>
+<div class="d" id="MD_LOGCUSTOM_DATATYPE_INT"><code>const val MD_LOGCUSTOM_DATATYPE_INT: UInt = 0x0u</code></div>
+<div class="d" id="MD_LOGCUSTOM_DATATYPE_UINT"><code>const val MD_LOGCUSTOM_DATATYPE_UINT: UInt = 0x1u</code></div>
+<div class="d" id="MD_LOGCUSTOM_DATATYPE_LONG"><code>const val MD_LOGCUSTOM_DATATYPE_LONG: UInt = 0x2u</code></div>
+<div class="d" id="MD_LOGCUSTOM_DATATYPE_ULONG"><code>const val MD_LOGCUSTOM_DATATYPE_ULONG: UInt = 0x3u</code></div>
+<div class="d" id="MD_LOGCUSTOM_DATATYPE_FLOAT"><code>const val MD_LOGCUSTOM_DATATYPE_FLOAT: UInt = 0x4u</code></div>
+<div class="d" id="MD_LOGCUSTOM_DATATYPE_DOUBLE"><code>const val MD_LOGCUSTOM_DATATYPE_DOUBLE: UInt = 0x5u</code></div>
+<div class="d" id="MD_LOGCUSTOM_DATATYPE_LPSTR"><code>const val MD_LOGCUSTOM_DATATYPE_LPSTR: UInt = 0x6u</code></div>
+<div class="d" id="MD_LOGCUSTOM_DATATYPE_LPWSTR"><code>const val MD_LOGCUSTOM_DATATYPE_LPWSTR: UInt = 0x7u</code></div>
+<div class="d" id="MD_NOTIFY_SECURE_PORT"><code>const val MD_NOTIFY_SECURE_PORT: UInt = 0x1u</code></div>
+<div class="d" id="MD_NOTIFY_NONSECURE_PORT"><code>const val MD_NOTIFY_NONSECURE_PORT: UInt = 0x2u</code></div>
+<div class="d" id="MD_NOTIFY_READ_RAW_DATA"><code>const val MD_NOTIFY_READ_RAW_DATA: UInt = 0x8000u</code></div>
+<div class="d" id="MD_NOTIFY_PREPROC_HEADERS"><code>const val MD_NOTIFY_PREPROC_HEADERS: UInt = 0x4000u</code></div>
+<div class="d" id="MD_NOTIFY_AUTHENTICATION"><code>const val MD_NOTIFY_AUTHENTICATION: UInt = 0x2000u</code></div>
+<div class="d" id="MD_NOTIFY_URL_MAP"><code>const val MD_NOTIFY_URL_MAP: UInt = 0x1000u</code></div>
+<div class="d" id="MD_NOTIFY_ACCESS_DENIED"><code>const val MD_NOTIFY_ACCESS_DENIED: UInt = 0x800u</code></div>
+<div class="d" id="MD_NOTIFY_SEND_RESPONSE"><code>const val MD_NOTIFY_SEND_RESPONSE: UInt = 0x40u</code></div>
+<div class="d" id="MD_NOTIFY_SEND_RAW_DATA"><code>const val MD_NOTIFY_SEND_RAW_DATA: UInt = 0x400u</code></div>
+<div class="d" id="MD_NOTIFY_LOG"><code>const val MD_NOTIFY_LOG: UInt = 0x200u</code></div>
+<div class="d" id="MD_NOTIFY_END_OF_REQUEST"><code>const val MD_NOTIFY_END_OF_REQUEST: UInt = 0x80u</code></div>
+<div class="d" id="MD_NOTIFY_END_OF_NET_SESSION"><code>const val MD_NOTIFY_END_OF_NET_SESSION: UInt = 0x100u</code></div>
+<div class="d" id="MD_NOTIFY_AUTH_COMPLETE"><code>const val MD_NOTIFY_AUTH_COMPLETE: UInt = 0x4000000u</code></div>
+<div class="d" id="MD_NOTIFY_ORDER_HIGH"><code>const val MD_NOTIFY_ORDER_HIGH: UInt = 0x80000u</code></div>
+<div class="d" id="MD_NOTIFY_ORDER_MEDIUM"><code>const val MD_NOTIFY_ORDER_MEDIUM: UInt = 0x40000u</code></div>
+<div class="d" id="MD_NOTIFY_ORDER_LOW"><code>const val MD_NOTIFY_ORDER_LOW: UInt = 0x20000u</code></div>
+<div class="d" id="MD_NOTIFY_ORDER_DEFAULT"><code>const val MD_NOTIFY_ORDER_DEFAULT: UInt = 0x20000u</code></div>
+<div class="d" id="IIS_MD_FTP_BASE"><code>const val IIS_MD_FTP_BASE: UInt = 0x1388u</code></div>
+<div class="d" id="MD_EXIT_MESSAGE"><code>const val MD_EXIT_MESSAGE: UInt = 0x1389u</code></div>
+<div class="d" id="MD_GREETING_MESSAGE"><code>const val MD_GREETING_MESSAGE: UInt = 0x138au</code></div>
+<div class="d" id="MD_MAX_CLIENTS_MESSAGE"><code>const val MD_MAX_CLIENTS_MESSAGE: UInt = 0x138bu</code></div>
+<div class="d" id="MD_MSDOS_DIR_OUTPUT"><code>const val MD_MSDOS_DIR_OUTPUT: UInt = 0x138cu</code></div>
+<div class="d" id="MD_ALLOW_ANONYMOUS"><code>const val MD_ALLOW_ANONYMOUS: UInt = 0x138du</code></div>
+<div class="d" id="MD_ANONYMOUS_ONLY"><code>const val MD_ANONYMOUS_ONLY: UInt = 0x138eu</code></div>
+<div class="d" id="MD_LOG_ANONYMOUS"><code>const val MD_LOG_ANONYMOUS: UInt = 0x138fu</code></div>
+<div class="d" id="MD_LOG_NONANONYMOUS"><code>const val MD_LOG_NONANONYMOUS: UInt = 0x1390u</code></div>
+<div class="d" id="MD_ALLOW_REPLACE_ON_RENAME"><code>const val MD_ALLOW_REPLACE_ON_RENAME: UInt = 0x1391u</code></div>
+<div class="d" id="MD_SHOW_4_DIGIT_YEAR"><code>const val MD_SHOW_4_DIGIT_YEAR: UInt = 0x1392u</code></div>
+<div class="d" id="MD_BANNER_MESSAGE"><code>const val MD_BANNER_MESSAGE: UInt = 0x1393u</code></div>
+<div class="d" id="MD_USER_ISOLATION"><code>const val MD_USER_ISOLATION: UInt = 0x1394u</code></div>
+<div class="d" id="MD_FTP_LOG_IN_UTF_8"><code>const val MD_FTP_LOG_IN_UTF_8: UInt = 0x1395u</code></div>
+<div class="d" id="MD_AD_CONNECTIONS_USERNAME"><code>const val MD_AD_CONNECTIONS_USERNAME: UInt = 0x1396u</code></div>
+<div class="d" id="MD_AD_CONNECTIONS_PASSWORD"><code>const val MD_AD_CONNECTIONS_PASSWORD: UInt = 0x1397u</code></div>
+<div class="d" id="MD_PASSIVE_PORT_RANGE"><code>const val MD_PASSIVE_PORT_RANGE: UInt = 0x1398u</code></div>
+<div class="d" id="MD_SUPPRESS_DEFAULT_BANNER"><code>const val MD_SUPPRESS_DEFAULT_BANNER: UInt = 0x1399u</code></div>
+<div class="d" id="MD_FTP_PASV_RESPONSE_IP"><code>const val MD_FTP_PASV_RESPONSE_IP: UInt = 0x139au</code></div>
+<div class="d" id="MD_FTP_KEEP_PARTIAL_UPLOADS"><code>const val MD_FTP_KEEP_PARTIAL_UPLOADS: UInt = 0x139bu</code></div>
+<div class="d" id="MD_FTP_UTF8_FILE_NAMES"><code>const val MD_FTP_UTF8_FILE_NAMES: UInt = 0x139cu</code></div>
+<div class="d" id="MD_FTPS_SECURE_CONTROL_CHANNEL"><code>const val MD_FTPS_SECURE_CONTROL_CHANNEL: UInt = 0x13bau</code></div>
+<div class="d" id="MD_FTPS_SECURE_DATA_CHANNEL"><code>const val MD_FTPS_SECURE_DATA_CHANNEL: UInt = 0x13bbu</code></div>
+<div class="d" id="MD_FTPS_SECURE_ANONYMOUS"><code>const val MD_FTPS_SECURE_ANONYMOUS: UInt = 0x13bcu</code></div>
+<div class="d" id="MD_FTPS_128_BITS"><code>const val MD_FTPS_128_BITS: UInt = 0x13bdu</code></div>
+<div class="d" id="MD_FTPS_ALLOW_CCC"><code>const val MD_FTPS_ALLOW_CCC: UInt = 0x13beu</code></div>
+<div class="d" id="IIS_MD_SSL_BASE"><code>const val IIS_MD_SSL_BASE: UInt = 0x157cu</code></div>
+<div class="d" id="MD_SSL_PUBLIC_KEY"><code>const val MD_SSL_PUBLIC_KEY: UInt = 0x157cu</code></div>
+<div class="d" id="MD_SSL_PRIVATE_KEY"><code>const val MD_SSL_PRIVATE_KEY: UInt = 0x157du</code></div>
+<div class="d" id="MD_SSL_KEY_PASSWORD"><code>const val MD_SSL_KEY_PASSWORD: UInt = 0x157eu</code></div>
+<div class="d" id="MD_SSL_KEY_REQUEST"><code>const val MD_SSL_KEY_REQUEST: UInt = 0x157fu</code></div>
+<div class="d" id="MD_SSL_USE_DS_MAPPER"><code>const val MD_SSL_USE_DS_MAPPER: UInt = 0x158fu</code></div>
+<div class="d" id="MD_SSL_ALWAYS_NEGO_CLIENT_CERT"><code>const val MD_SSL_ALWAYS_NEGO_CLIENT_CERT: UInt = 0x1591u</code></div>
+<div class="d" id="IIS_MD_FILE_PROP_BASE"><code>const val IIS_MD_FILE_PROP_BASE: UInt = 0x1770u</code></div>
+<div class="d" id="MD_AUTHORIZATION"><code>const val MD_AUTHORIZATION: UInt = 0x1770u</code></div>
+<div class="d" id="MD_REALM"><code>const val MD_REALM: UInt = 0x1771u</code></div>
+<div class="d" id="MD_HTTP_EXPIRES"><code>const val MD_HTTP_EXPIRES: UInt = 0x1772u</code></div>
+<div class="d" id="MD_HTTP_PICS"><code>const val MD_HTTP_PICS: UInt = 0x1773u</code></div>
+<div class="d" id="MD_HTTP_CUSTOM"><code>const val MD_HTTP_CUSTOM: UInt = 0x1774u</code></div>
+<div class="d" id="MD_DIRECTORY_BROWSING"><code>const val MD_DIRECTORY_BROWSING: UInt = 0x1775u</code></div>
+<div class="d" id="MD_DEFAULT_LOAD_FILE"><code>const val MD_DEFAULT_LOAD_FILE: UInt = 0x1776u</code></div>
+<div class="d" id="MD_CUSTOM_ERROR"><code>const val MD_CUSTOM_ERROR: UInt = 0x1778u</code></div>
+<div class="d" id="MD_FOOTER_DOCUMENT"><code>const val MD_FOOTER_DOCUMENT: UInt = 0x1779u</code></div>
+<div class="d" id="MD_FOOTER_ENABLED"><code>const val MD_FOOTER_ENABLED: UInt = 0x177au</code></div>
+<div class="d" id="MD_HTTP_REDIRECT"><code>const val MD_HTTP_REDIRECT: UInt = 0x177bu</code></div>
+<div class="d" id="MD_DEFAULT_LOGON_DOMAIN"><code>const val MD_DEFAULT_LOGON_DOMAIN: UInt = 0x177cu</code></div>
+<div class="d" id="MD_LOGON_METHOD"><code>const val MD_LOGON_METHOD: UInt = 0x177du</code></div>
+<div class="d" id="MD_SCRIPT_MAPS"><code>const val MD_SCRIPT_MAPS: UInt = 0x177eu</code></div>
+<div class="d" id="MD_MIME_MAP"><code>const val MD_MIME_MAP: UInt = 0x177fu</code></div>
+<div class="d" id="MD_ACCESS_PERM"><code>const val MD_ACCESS_PERM: UInt = 0x1780u</code></div>
+<div class="d" id="MD_IP_SEC"><code>const val MD_IP_SEC: UInt = 0x1783u</code></div>
+<div class="d" id="MD_ANONYMOUS_USER_NAME"><code>const val MD_ANONYMOUS_USER_NAME: UInt = 0x1784u</code></div>
+<div class="d" id="MD_ANONYMOUS_PWD"><code>const val MD_ANONYMOUS_PWD: UInt = 0x1785u</code></div>
+<div class="d" id="MD_ANONYMOUS_USE_SUBAUTH"><code>const val MD_ANONYMOUS_USE_SUBAUTH: UInt = 0x1786u</code></div>
+<div class="d" id="MD_DONT_LOG"><code>const val MD_DONT_LOG: UInt = 0x1787u</code></div>
+<div class="d" id="MD_ADMIN_ACL"><code>const val MD_ADMIN_ACL: UInt = 0x178bu</code></div>
+<div class="d" id="MD_SSI_EXEC_DISABLED"><code>const val MD_SSI_EXEC_DISABLED: UInt = 0x178cu</code></div>
+<div class="d" id="MD_DO_REVERSE_DNS"><code>const val MD_DO_REVERSE_DNS: UInt = 0x178du</code></div>
+<div class="d" id="MD_SSL_ACCESS_PERM"><code>const val MD_SSL_ACCESS_PERM: UInt = 0x178eu</code></div>
+<div class="d" id="MD_AUTHORIZATION_PERSISTENCE"><code>const val MD_AUTHORIZATION_PERSISTENCE: UInt = 0x178fu</code></div>
+<div class="d" id="MD_NTAUTHENTICATION_PROVIDERS"><code>const val MD_NTAUTHENTICATION_PROVIDERS: UInt = 0x1790u</code></div>
+<div class="d" id="MD_SCRIPT_TIMEOUT"><code>const val MD_SCRIPT_TIMEOUT: UInt = 0x1791u</code></div>
+<div class="d" id="MD_CACHE_EXTENSIONS"><code>const val MD_CACHE_EXTENSIONS: UInt = 0x1792u</code></div>
+<div class="d" id="MD_CREATE_PROCESS_AS_USER"><code>const val MD_CREATE_PROCESS_AS_USER: UInt = 0x1793u</code></div>
+<div class="d" id="MD_CREATE_PROC_NEW_CONSOLE"><code>const val MD_CREATE_PROC_NEW_CONSOLE: UInt = 0x1794u</code></div>
+<div class="d" id="MD_POOL_IDC_TIMEOUT"><code>const val MD_POOL_IDC_TIMEOUT: UInt = 0x1795u</code></div>
+<div class="d" id="MD_ALLOW_KEEPALIVES"><code>const val MD_ALLOW_KEEPALIVES: UInt = 0x1796u</code></div>
+<div class="d" id="MD_IS_CONTENT_INDEXED"><code>const val MD_IS_CONTENT_INDEXED: UInt = 0x1797u</code></div>
+<div class="d" id="MD_CC_NO_CACHE"><code>const val MD_CC_NO_CACHE: UInt = 0x1799u</code></div>
+<div class="d" id="MD_CC_MAX_AGE"><code>const val MD_CC_MAX_AGE: UInt = 0x179au</code></div>
+<div class="d" id="MD_CC_OTHER"><code>const val MD_CC_OTHER: UInt = 0x179bu</code></div>
+<div class="d" id="MD_REDIRECT_HEADERS"><code>const val MD_REDIRECT_HEADERS: UInt = 0x179cu</code></div>
+<div class="d" id="MD_UPLOAD_READAHEAD_SIZE"><code>const val MD_UPLOAD_READAHEAD_SIZE: UInt = 0x179du</code></div>
+<div class="d" id="MD_PUT_READ_SIZE"><code>const val MD_PUT_READ_SIZE: UInt = 0x179eu</code></div>
+<div class="d" id="MD_USE_DIGEST_SSP"><code>const val MD_USE_DIGEST_SSP: UInt = 0x179fu</code></div>
+<div class="d" id="MD_ENABLE_URL_AUTHORIZATION"><code>const val MD_ENABLE_URL_AUTHORIZATION: UInt = 0x17a0u</code></div>
+<div class="d" id="MD_URL_AUTHORIZATION_STORE_NAME"><code>const val MD_URL_AUTHORIZATION_STORE_NAME: UInt = 0x17a1u</code></div>
+<div class="d" id="MD_URL_AUTHORIZATION_SCOPE_NAME"><code>const val MD_URL_AUTHORIZATION_SCOPE_NAME: UInt = 0x17a2u</code></div>
+<div class="d" id="MD_MAX_REQUEST_ENTITY_ALLOWED"><code>const val MD_MAX_REQUEST_ENTITY_ALLOWED: UInt = 0x17a3u</code></div>
+<div class="d" id="MD_PASSPORT_REQUIRE_AD_MAPPING"><code>const val MD_PASSPORT_REQUIRE_AD_MAPPING: UInt = 0x17a4u</code></div>
+<div class="d" id="MD_URL_AUTHORIZATION_IMPERSONATION_LEVEL"><code>const val MD_URL_AUTHORIZATION_IMPERSONATION_LEVEL: UInt = 0x17a5u</code></div>
+<div class="d" id="MD_HTTP_FORWARDER_CUSTOM"><code>const val MD_HTTP_FORWARDER_CUSTOM: UInt = 0x17a6u</code></div>
+<div class="d" id="MD_CUSTOM_DEPLOYMENT_DATA"><code>const val MD_CUSTOM_DEPLOYMENT_DATA: UInt = 0x17a7u</code></div>
+<div class="d" id="MD_HTTPERRORS_EXISTING_RESPONSE"><code>const val MD_HTTPERRORS_EXISTING_RESPONSE: UInt = 0x17a8u</code></div>
+<div class="d" id="ASP_MD_SERVER_BASE"><code>const val ASP_MD_SERVER_BASE: UInt = 0x1b58u</code></div>
+<div class="d" id="MD_ASP_BUFFERINGON"><code>const val MD_ASP_BUFFERINGON: UInt = 0x1b58u</code></div>
+<div class="d" id="MD_ASP_LOGERRORREQUESTS"><code>const val MD_ASP_LOGERRORREQUESTS: UInt = 0x1b59u</code></div>
+<div class="d" id="MD_ASP_SCRIPTERRORSSENTTOBROWSER"><code>const val MD_ASP_SCRIPTERRORSSENTTOBROWSER: UInt = 0x1b5au</code></div>
+<div class="d" id="MD_ASP_SCRIPTERRORMESSAGE"><code>const val MD_ASP_SCRIPTERRORMESSAGE: UInt = 0x1b5bu</code></div>
+<div class="d" id="MD_ASP_SCRIPTFILECACHESIZE"><code>const val MD_ASP_SCRIPTFILECACHESIZE: UInt = 0x1b5cu</code></div>
+<div class="d" id="MD_ASP_SCRIPTENGINECACHEMAX"><code>const val MD_ASP_SCRIPTENGINECACHEMAX: UInt = 0x1b5du</code></div>
+<div class="d" id="MD_ASP_SCRIPTTIMEOUT"><code>const val MD_ASP_SCRIPTTIMEOUT: UInt = 0x1b5eu</code></div>
+<div class="d" id="MD_ASP_SESSIONTIMEOUT"><code>const val MD_ASP_SESSIONTIMEOUT: UInt = 0x1b5fu</code></div>
+<div class="d" id="MD_ASP_ENABLEPARENTPATHS"><code>const val MD_ASP_ENABLEPARENTPATHS: UInt = 0x1b60u</code></div>
+<div class="d" id="MD_ASP_MEMFREEFACTOR"><code>const val MD_ASP_MEMFREEFACTOR: UInt = 0x1b61u</code></div>
+<div class="d" id="MD_ASP_MINUSEDBLOCKS"><code>const val MD_ASP_MINUSEDBLOCKS: UInt = 0x1b62u</code></div>
+<div class="d" id="MD_ASP_ALLOWSESSIONSTATE"><code>const val MD_ASP_ALLOWSESSIONSTATE: UInt = 0x1b63u</code></div>
+<div class="d" id="MD_ASP_SCRIPTLANGUAGE"><code>const val MD_ASP_SCRIPTLANGUAGE: UInt = 0x1b64u</code></div>
+<div class="d" id="MD_ASP_QUEUETIMEOUT"><code>const val MD_ASP_QUEUETIMEOUT: UInt = 0x1b65u</code></div>
+<div class="d" id="MD_ASP_ALLOWOUTOFPROCCOMPONENTS"><code>const val MD_ASP_ALLOWOUTOFPROCCOMPONENTS: UInt = 0x1b66u</code></div>
+<div class="d" id="MD_ASP_ALLOWOUTOFPROCCMPNTS"><code>const val MD_ASP_ALLOWOUTOFPROCCMPNTS: UInt = 0x1b66u</code></div>
+<div class="d" id="MD_ASP_EXCEPTIONCATCHENABLE"><code>const val MD_ASP_EXCEPTIONCATCHENABLE: UInt = 0x1b67u</code></div>
+<div class="d" id="MD_ASP_CODEPAGE"><code>const val MD_ASP_CODEPAGE: UInt = 0x1b68u</code></div>
+<div class="d" id="MD_ASP_SCRIPTLANGUAGELIST"><code>const val MD_ASP_SCRIPTLANGUAGELIST: UInt = 0x1b69u</code></div>
+<div class="d" id="MD_ASP_ENABLESERVERDEBUG"><code>const val MD_ASP_ENABLESERVERDEBUG: UInt = 0x1b6au</code></div>
+<div class="d" id="MD_ASP_ENABLECLIENTDEBUG"><code>const val MD_ASP_ENABLECLIENTDEBUG: UInt = 0x1b6bu</code></div>
+<div class="d" id="MD_ASP_TRACKTHREADINGMODEL"><code>const val MD_ASP_TRACKTHREADINGMODEL: UInt = 0x1b6cu</code></div>
+<div class="d" id="MD_ASP_ENABLEASPHTMLFALLBACK"><code>const val MD_ASP_ENABLEASPHTMLFALLBACK: UInt = 0x1b6du</code></div>
+<div class="d" id="MD_ASP_ENABLECHUNKEDENCODING"><code>const val MD_ASP_ENABLECHUNKEDENCODING: UInt = 0x1b6eu</code></div>
+<div class="d" id="MD_ASP_ENABLETYPELIBCACHE"><code>const val MD_ASP_ENABLETYPELIBCACHE: UInt = 0x1b6fu</code></div>
+<div class="d" id="MD_ASP_ERRORSTONTLOG"><code>const val MD_ASP_ERRORSTONTLOG: UInt = 0x1b70u</code></div>
+<div class="d" id="MD_ASP_PROCESSORTHREADMAX"><code>const val MD_ASP_PROCESSORTHREADMAX: UInt = 0x1b71u</code></div>
+<div class="d" id="MD_ASP_REQEUSTQUEUEMAX"><code>const val MD_ASP_REQEUSTQUEUEMAX: UInt = 0x1b72u</code></div>
+<div class="d" id="MD_ASP_ENABLEAPPLICATIONRESTART"><code>const val MD_ASP_ENABLEAPPLICATIONRESTART: UInt = 0x1b73u</code></div>
+<div class="d" id="MD_ASP_QUEUECONNECTIONTESTTIME"><code>const val MD_ASP_QUEUECONNECTIONTESTTIME: UInt = 0x1b74u</code></div>
+<div class="d" id="MD_ASP_SESSIONMAX"><code>const val MD_ASP_SESSIONMAX: UInt = 0x1b75u</code></div>
+<div class="d" id="MD_ASP_THREADGATEENABLED"><code>const val MD_ASP_THREADGATEENABLED: UInt = 0x1b76u</code></div>
+<div class="d" id="MD_ASP_THREADGATETIMESLICE"><code>const val MD_ASP_THREADGATETIMESLICE: UInt = 0x1b77u</code></div>
+<div class="d" id="MD_ASP_THREADGATESLEEPDELAY"><code>const val MD_ASP_THREADGATESLEEPDELAY: UInt = 0x1b78u</code></div>
+<div class="d" id="MD_ASP_THREADGATESLEEPMAX"><code>const val MD_ASP_THREADGATESLEEPMAX: UInt = 0x1b79u</code></div>
+<div class="d" id="MD_ASP_THREADGATELOADLOW"><code>const val MD_ASP_THREADGATELOADLOW: UInt = 0x1b7au</code></div>
+<div class="d" id="MD_ASP_THREADGATELOADHIGH"><code>const val MD_ASP_THREADGATELOADHIGH: UInt = 0x1b7bu</code></div>
+<div class="d" id="MD_ASP_DISKTEMPLATECACHEDIRECTORY"><code>const val MD_ASP_DISKTEMPLATECACHEDIRECTORY: UInt = 0x1b7cu</code></div>
+<div class="d" id="MD_ASP_MAXDISKTEMPLATECACHEFILES"><code>const val MD_ASP_MAXDISKTEMPLATECACHEFILES: UInt = 0x1b80u</code></div>
+<div class="d" id="MD_ASP_EXECUTEINMTA"><code>const val MD_ASP_EXECUTEINMTA: UInt = 0x1b81u</code></div>
+<div class="d" id="MD_ASP_LCID"><code>const val MD_ASP_LCID: UInt = 0x1b82u</code></div>
+<div class="d" id="MD_ASP_KEEPSESSIONIDSECURE"><code>const val MD_ASP_KEEPSESSIONIDSECURE: UInt = 0x1b83u</code></div>
+<div class="d" id="MD_ASP_SERVICE_FLAGS"><code>const val MD_ASP_SERVICE_FLAGS: UInt = 0x1b84u</code></div>
+<div class="d" id="MD_ASP_SERVICE_FLAG_TRACKER"><code>const val MD_ASP_SERVICE_FLAG_TRACKER: UInt = 0x1b85u</code></div>
+<div class="d" id="MD_ASP_SERVICE_FLAG_FUSION"><code>const val MD_ASP_SERVICE_FLAG_FUSION: UInt = 0x1b86u</code></div>
+<div class="d" id="MD_ASP_SERVICE_FLAG_PARTITIONS"><code>const val MD_ASP_SERVICE_FLAG_PARTITIONS: UInt = 0x1b87u</code></div>
+<div class="d" id="MD_ASP_SERVICE_PARTITION_ID"><code>const val MD_ASP_SERVICE_PARTITION_ID: UInt = 0x1b88u</code></div>
+<div class="d" id="MD_ASP_SERVICE_SXS_NAME"><code>const val MD_ASP_SERVICE_SXS_NAME: UInt = 0x1b89u</code></div>
+<div class="d" id="MD_ASP_SERVICE_ENABLE_TRACKER"><code>const val MD_ASP_SERVICE_ENABLE_TRACKER: UInt = 0x1u</code></div>
+<div class="d" id="MD_ASP_SERVICE_ENABLE_SXS"><code>const val MD_ASP_SERVICE_ENABLE_SXS: UInt = 0x2u</code></div>
+<div class="d" id="MD_ASP_SERVICE_USE_PARTITION"><code>const val MD_ASP_SERVICE_USE_PARTITION: UInt = 0x4u</code></div>
+<div class="d" id="MD_ASP_CALCLINENUMBER"><code>const val MD_ASP_CALCLINENUMBER: UInt = 0x1b8au</code></div>
+<div class="d" id="MD_ASP_RUN_ONEND_ANON"><code>const val MD_ASP_RUN_ONEND_ANON: UInt = 0x1b8bu</code></div>
+<div class="d" id="MD_ASP_BUFFER_LIMIT"><code>const val MD_ASP_BUFFER_LIMIT: UInt = 0x1b8cu</code></div>
+<div class="d" id="MD_ASP_MAX_REQUEST_ENTITY_ALLOWED"><code>const val MD_ASP_MAX_REQUEST_ENTITY_ALLOWED: UInt = 0x1b8du</code></div>
+<div class="d" id="MD_ASP_MAXREQUESTENTITY"><code>const val MD_ASP_MAXREQUESTENTITY: UInt = 0x1b8du</code></div>
+<div class="d" id="MD_ASP_ID_LAST"><code>const val MD_ASP_ID_LAST: UInt = 0x1b8du</code></div>
+<div class="d" id="WAM_MD_SERVER_BASE"><code>const val WAM_MD_SERVER_BASE: UInt = 0x1d4cu</code></div>
+<div class="d" id="MD_WAM_USER_NAME"><code>const val MD_WAM_USER_NAME: UInt = 0x1d4du</code></div>
+<div class="d" id="MD_WAM_PWD"><code>const val MD_WAM_PWD: UInt = 0x1d4eu</code></div>
+<div class="d" id="WEBDAV_MD_SERVER_BASE"><code>const val WEBDAV_MD_SERVER_BASE: UInt = 0x2134u</code></div>
+<div class="d" id="MD_WEBDAV_MAX_ATTRIBUTES_PER_ELEMENT"><code>const val MD_WEBDAV_MAX_ATTRIBUTES_PER_ELEMENT: UInt = 0x2135u</code></div>
+<div class="d" id="IIS_MD_APPPOOL_BASE"><code>const val IIS_MD_APPPOOL_BASE: UInt = 0x2328u</code></div>
+<div class="d" id="MD_APPPOOL_PERIODIC_RESTART_TIME"><code>const val MD_APPPOOL_PERIODIC_RESTART_TIME: UInt = 0x2329u</code></div>
+<div class="d" id="MD_APPPOOL_PERIODIC_RESTART_REQUEST_COUNT"><code>const val MD_APPPOOL_PERIODIC_RESTART_REQUEST_COUNT: UInt = 0x232au</code></div>
+<div class="d" id="MD_APPPOOL_MAX_PROCESS_COUNT"><code>const val MD_APPPOOL_MAX_PROCESS_COUNT: UInt = 0x232bu</code></div>
+<div class="d" id="MD_APPPOOL_PINGING_ENABLED"><code>const val MD_APPPOOL_PINGING_ENABLED: UInt = 0x232cu</code></div>
+<div class="d" id="MD_APPPOOL_IDLE_TIMEOUT"><code>const val MD_APPPOOL_IDLE_TIMEOUT: UInt = 0x232du</code></div>
+<div class="d" id="MD_APPPOOL_RAPID_FAIL_PROTECTION_ENABLED"><code>const val MD_APPPOOL_RAPID_FAIL_PROTECTION_ENABLED: UInt = 0x232eu</code></div>
+<div class="d" id="MD_APPPOOL_SMP_AFFINITIZED"><code>const val MD_APPPOOL_SMP_AFFINITIZED: UInt = 0x232fu</code></div>
+<div class="d" id="MD_APPPOOL_SMP_AFFINITIZED_PROCESSOR_MASK"><code>const val MD_APPPOOL_SMP_AFFINITIZED_PROCESSOR_MASK: UInt = 0x2330u</code></div>
+<div class="d" id="MD_APPPOOL_ORPHAN_PROCESSES_FOR_DEBUGGING"><code>const val MD_APPPOOL_ORPHAN_PROCESSES_FOR_DEBUGGING: UInt = 0x2331u</code></div>
+<div class="d" id="MD_APPPOOL_STARTUP_TIMELIMIT"><code>const val MD_APPPOOL_STARTUP_TIMELIMIT: UInt = 0x2333u</code></div>
+<div class="d" id="MD_APPPOOL_SHUTDOWN_TIMELIMIT"><code>const val MD_APPPOOL_SHUTDOWN_TIMELIMIT: UInt = 0x2334u</code></div>
+<div class="d" id="MD_APPPOOL_PING_INTERVAL"><code>const val MD_APPPOOL_PING_INTERVAL: UInt = 0x2335u</code></div>
+<div class="d" id="MD_APPPOOL_PING_RESPONSE_TIMELIMIT"><code>const val MD_APPPOOL_PING_RESPONSE_TIMELIMIT: UInt = 0x2336u</code></div>
+<div class="d" id="MD_APPPOOL_DISALLOW_OVERLAPPING_ROTATION"><code>const val MD_APPPOOL_DISALLOW_OVERLAPPING_ROTATION: UInt = 0x2337u</code></div>
+<div class="d" id="MD_APPPOOL_UL_APPPOOL_QUEUE_LENGTH"><code>const val MD_APPPOOL_UL_APPPOOL_QUEUE_LENGTH: UInt = 0x2339u</code></div>
+<div class="d" id="MD_APPPOOL_DISALLOW_ROTATION_ON_CONFIG_CHANGE"><code>const val MD_APPPOOL_DISALLOW_ROTATION_ON_CONFIG_CHANGE: UInt = 0x233au</code></div>
+<div class="d" id="MD_APPPOOL_PERIODIC_RESTART_SCHEDULE"><code>const val MD_APPPOOL_PERIODIC_RESTART_SCHEDULE: UInt = 0x233cu</code></div>
+<div class="d" id="MD_APPPOOL_IDENTITY_TYPE"><code>const val MD_APPPOOL_IDENTITY_TYPE: UInt = 0x233du</code></div>
+<div class="d" id="MD_CPU_ACTION"><code>const val MD_CPU_ACTION: UInt = 0x233eu</code></div>
+<div class="d" id="MD_CPU_LIMIT"><code>const val MD_CPU_LIMIT: UInt = 0x233fu</code></div>
+<div class="d" id="MD_APPPOOL_PERIODIC_RESTART_MEMORY"><code>const val MD_APPPOOL_PERIODIC_RESTART_MEMORY: UInt = 0x2340u</code></div>
+<div class="d" id="MD_APPPOOL_COMMAND"><code>const val MD_APPPOOL_COMMAND: UInt = 0x2342u</code></div>
+<div class="d" id="MD_APPPOOL_STATE"><code>const val MD_APPPOOL_STATE: UInt = 0x2343u</code></div>
+<div class="d" id="MD_APPPOOL_AUTO_START"><code>const val MD_APPPOOL_AUTO_START: UInt = 0x2344u</code></div>
+<div class="d" id="MD_RAPID_FAIL_PROTECTION_INTERVAL"><code>const val MD_RAPID_FAIL_PROTECTION_INTERVAL: UInt = 0x2345u</code></div>
+<div class="d" id="MD_RAPID_FAIL_PROTECTION_MAX_CRASHES"><code>const val MD_RAPID_FAIL_PROTECTION_MAX_CRASHES: UInt = 0x2346u</code></div>
+<div class="d" id="MD_APPPOOL_ORPHAN_ACTION_EXE"><code>const val MD_APPPOOL_ORPHAN_ACTION_EXE: UInt = 0x2347u</code></div>
+<div class="d" id="MD_APPPOOL_ORPHAN_ACTION_PARAMS"><code>const val MD_APPPOOL_ORPHAN_ACTION_PARAMS: UInt = 0x2348u</code></div>
+<div class="d" id="MB_DONT_IMPERSONATE"><code>const val MB_DONT_IMPERSONATE: UInt = 0x2349u</code></div>
+<div class="d" id="MD_LOAD_BALANCER_CAPABILITIES"><code>const val MD_LOAD_BALANCER_CAPABILITIES: UInt = 0x234au</code></div>
+<div class="d" id="MD_APPPOOL_AUTO_SHUTDOWN_EXE"><code>const val MD_APPPOOL_AUTO_SHUTDOWN_EXE: UInt = 0x234bu</code></div>
+<div class="d" id="MD_APPPOOL_AUTO_SHUTDOWN_PARAMS"><code>const val MD_APPPOOL_AUTO_SHUTDOWN_PARAMS: UInt = 0x234cu</code></div>
+<div class="d" id="MD_APP_POOL_LOG_EVENT_ON_RECYCLE"><code>const val MD_APP_POOL_LOG_EVENT_ON_RECYCLE: UInt = 0x234du</code></div>
+<div class="d" id="MD_APPPOOL_PERIODIC_RESTART_PRIVATE_MEMORY"><code>const val MD_APPPOOL_PERIODIC_RESTART_PRIVATE_MEMORY: UInt = 0x234eu</code></div>
+<div class="d" id="MD_APPPOOL_MANAGED_RUNTIME_VERSION"><code>const val MD_APPPOOL_MANAGED_RUNTIME_VERSION: UInt = 0x234fu</code></div>
+<div class="d" id="MD_APPPOOL_32_BIT_APP_ON_WIN64"><code>const val MD_APPPOOL_32_BIT_APP_ON_WIN64: UInt = 0x2350u</code></div>
+<div class="d" id="MD_APPPOOL_MANAGED_PIPELINE_MODE"><code>const val MD_APPPOOL_MANAGED_PIPELINE_MODE: UInt = 0x2351u</code></div>
+<div class="d" id="MD_APP_POOL_LOG_EVENT_ON_PROCESSMODEL"><code>const val MD_APP_POOL_LOG_EVENT_ON_PROCESSMODEL: UInt = 0x2352u</code></div>
+<div class="d" id="MD_APPPOOL_EMULATION_ON_WINARM64"><code>const val MD_APPPOOL_EMULATION_ON_WINARM64: UInt = 0x2353u</code></div>
+<div class="d" id="MD_APP_POOL_PROCESSMODEL_IDLE_TIMEOUT"><code>const val MD_APP_POOL_PROCESSMODEL_IDLE_TIMEOUT: UInt = 0x1u</code></div>
+<div class="d" id="MD_APP_POOL_RECYCLE_TIME"><code>const val MD_APP_POOL_RECYCLE_TIME: UInt = 0x1u</code></div>
+<div class="d" id="MD_APP_POOL_RECYCLE_REQUESTS"><code>const val MD_APP_POOL_RECYCLE_REQUESTS: UInt = 0x2u</code></div>
+<div class="d" id="MD_APP_POOL_RECYCLE_SCHEDULE"><code>const val MD_APP_POOL_RECYCLE_SCHEDULE: UInt = 0x4u</code></div>
+<div class="d" id="MD_APP_POOL_RECYCLE_MEMORY"><code>const val MD_APP_POOL_RECYCLE_MEMORY: UInt = 0x8u</code></div>
+<div class="d" id="MD_APP_POOL_RECYCLE_ISAPI_UNHEALTHY"><code>const val MD_APP_POOL_RECYCLE_ISAPI_UNHEALTHY: UInt = 0x10u</code></div>
+<div class="d" id="MD_APP_POOL_RECYCLE_ON_DEMAND"><code>const val MD_APP_POOL_RECYCLE_ON_DEMAND: UInt = 0x20u</code></div>
+<div class="d" id="MD_APP_POOL_RECYCLE_CONFIG_CHANGE"><code>const val MD_APP_POOL_RECYCLE_CONFIG_CHANGE: UInt = 0x40u</code></div>
+<div class="d" id="MD_APP_POOL_RECYCLE_PRIVATE_MEMORY"><code>const val MD_APP_POOL_RECYCLE_PRIVATE_MEMORY: UInt = 0x80u</code></div>
+<div class="d" id="MD_CPU_NO_ACTION"><code>const val MD_CPU_NO_ACTION: UInt = 0x0u</code></div>
+<div class="d" id="MD_CPU_KILL_W3WP"><code>const val MD_CPU_KILL_W3WP: UInt = 0x1u</code></div>
+<div class="d" id="MD_CPU_TRACE"><code>const val MD_CPU_TRACE: UInt = 0x2u</code></div>
+<div class="d" id="MD_CPU_THROTTLE"><code>const val MD_CPU_THROTTLE: UInt = 0x3u</code></div>
+<div class="d" id="MD_APPPOOL_COMMAND_START"><code>const val MD_APPPOOL_COMMAND_START: UInt = 0x1u</code></div>
+<div class="d" id="MD_APPPOOL_COMMAND_STOP"><code>const val MD_APPPOOL_COMMAND_STOP: UInt = 0x2u</code></div>
+<div class="d" id="MD_APPPOOL_STATE_STARTING"><code>const val MD_APPPOOL_STATE_STARTING: UInt = 0x1u</code></div>
+<div class="d" id="MD_APPPOOL_STATE_STARTED"><code>const val MD_APPPOOL_STATE_STARTED: UInt = 0x2u</code></div>
+<div class="d" id="MD_APPPOOL_STATE_STOPPING"><code>const val MD_APPPOOL_STATE_STOPPING: UInt = 0x3u</code></div>
+<div class="d" id="MD_APPPOOL_STATE_STOPPED"><code>const val MD_APPPOOL_STATE_STOPPED: UInt = 0x4u</code></div>
+<div class="d" id="MD_APPPOOL_IDENTITY_TYPE_LOCALSYSTEM"><code>const val MD_APPPOOL_IDENTITY_TYPE_LOCALSYSTEM: UInt = 0x0u</code></div>
+<div class="d" id="MD_APPPOOL_IDENTITY_TYPE_LOCALSERVICE"><code>const val MD_APPPOOL_IDENTITY_TYPE_LOCALSERVICE: UInt = 0x1u</code></div>
+<div class="d" id="MD_APPPOOL_IDENTITY_TYPE_NETWORKSERVICE"><code>const val MD_APPPOOL_IDENTITY_TYPE_NETWORKSERVICE: UInt = 0x2u</code></div>
+<div class="d" id="MD_APPPOOL_IDENTITY_TYPE_SPECIFICUSER"><code>const val MD_APPPOOL_IDENTITY_TYPE_SPECIFICUSER: UInt = 0x3u</code></div>
+<div class="d" id="MD_LOAD_BALANCER_CAPABILITIES_BASIC"><code>const val MD_LOAD_BALANCER_CAPABILITIES_BASIC: UInt = 0x1u</code></div>
+<div class="d" id="MD_LOAD_BALANCER_CAPABILITIES_SOPHISTICATED"><code>const val MD_LOAD_BALANCER_CAPABILITIES_SOPHISTICATED: UInt = 0x2u</code></div>
+<div class="d" id="IIS_MD_APP_BASE"><code>const val IIS_MD_APP_BASE: UInt = 0x238cu</code></div>
+<div class="d" id="MD_APP_APPPOOL_ID"><code>const val MD_APP_APPPOOL_ID: UInt = 0x238du</code></div>
+<div class="d" id="MD_APP_ALLOW_TRANSIENT_REGISTRATION"><code>const val MD_APP_ALLOW_TRANSIENT_REGISTRATION: UInt = 0x238eu</code></div>
+<div class="d" id="MD_APP_AUTO_START"><code>const val MD_APP_AUTO_START: UInt = 0x238fu</code></div>
+<div class="d" id="MD_APPPOOL_PERIODIC_RESTART_CONNECTIONS"><code>const val MD_APPPOOL_PERIODIC_RESTART_CONNECTIONS: UInt = 0x2390u</code></div>
+<div class="d" id="MD_APPPOOL_APPPOOL_ID"><code>const val MD_APPPOOL_APPPOOL_ID: UInt = 0x23f1u</code></div>
+<div class="d" id="MD_APPPOOL_ALLOW_TRANSIENT_REGISTRATION"><code>const val MD_APPPOOL_ALLOW_TRANSIENT_REGISTRATION: UInt = 0x23f2u</code></div>
+<div class="d" id="IIS_MD_GLOBAL_BASE"><code>const val IIS_MD_GLOBAL_BASE: UInt = 0x23f0u</code></div>
+<div class="d" id="MD_MAX_GLOBAL_BANDWIDTH"><code>const val MD_MAX_GLOBAL_BANDWIDTH: UInt = 0x23f1u</code></div>
+<div class="d" id="MD_MAX_GLOBAL_CONNECTIONS"><code>const val MD_MAX_GLOBAL_CONNECTIONS: UInt = 0x23f2u</code></div>
+<div class="d" id="MD_GLOBAL_STANDARD_APP_MODE_ENABLED"><code>const val MD_GLOBAL_STANDARD_APP_MODE_ENABLED: UInt = 0x23f3u</code></div>
+<div class="d" id="MD_HEADER_WAIT_TIMEOUT"><code>const val MD_HEADER_WAIT_TIMEOUT: UInt = 0x23f4u</code></div>
+<div class="d" id="MD_MIN_FILE_BYTES_PER_SEC"><code>const val MD_MIN_FILE_BYTES_PER_SEC: UInt = 0x23f5u</code></div>
+<div class="d" id="MD_GLOBAL_LOG_IN_UTF_8"><code>const val MD_GLOBAL_LOG_IN_UTF_8: UInt = 0x23f6u</code></div>
+<div class="d" id="MD_DEMAND_START_THRESHOLD"><code>const val MD_DEMAND_START_THRESHOLD: UInt = 0x23f7u</code></div>
+<div class="d" id="MD_GLOBAL_SESSIONKEY"><code>const val MD_GLOBAL_SESSIONKEY: UInt = 0x270fu</code></div>
+<div class="d" id="MD_ROOT_ENABLE_EDIT_WHILE_RUNNING"><code>const val MD_ROOT_ENABLE_EDIT_WHILE_RUNNING: UInt = 0x270eu</code></div>
+<div class="d" id="MD_GLOBAL_CHANGE_NUMBER"><code>const val MD_GLOBAL_CHANGE_NUMBER: UInt = 0x270du</code></div>
+<div class="d" id="MD_ROOT_ENABLE_HISTORY"><code>const val MD_ROOT_ENABLE_HISTORY: UInt = 0x270cu</code></div>
+<div class="d" id="MD_ROOT_MAX_HISTORY_FILES"><code>const val MD_ROOT_MAX_HISTORY_FILES: UInt = 0x270bu</code></div>
+<div class="d" id="MD_GLOBAL_EDIT_WHILE_RUNNING_MAJOR_VERSION_NUMBER"><code>const val MD_GLOBAL_EDIT_WHILE_RUNNING_MAJOR_VERSION_NUMBER: UInt = 0x270au</code></div>
+<div class="d" id="MD_GLOBAL_EDIT_WHILE_RUNNING_MINOR_VERSION_NUMBER"><code>const val MD_GLOBAL_EDIT_WHILE_RUNNING_MINOR_VERSION_NUMBER: UInt = 0x2709u</code></div>
+<div class="d" id="MD_GLOBAL_XMLSCHEMATIMESTAMP"><code>const val MD_GLOBAL_XMLSCHEMATIMESTAMP: UInt = 0x2708u</code></div>
+<div class="d" id="MD_GLOBAL_BINSCHEMATIMESTAMP"><code>const val MD_GLOBAL_BINSCHEMATIMESTAMP: UInt = 0x2707u</code></div>
+<div class="d" id="MD_COMMENTS"><code>const val MD_COMMENTS: UInt = 0x2706u</code></div>
+<div class="d" id="MD_LOCATION"><code>const val MD_LOCATION: UInt = 0x2705u</code></div>
+<div class="d" id="MD_MAX_ERROR_FILES"><code>const val MD_MAX_ERROR_FILES: UInt = 0x2704u</code></div>
+<div class="d" id="MD_STOP_LISTENING"><code>const val MD_STOP_LISTENING: UInt = 0x2703u</code></div>
+<div class="d" id="MD_AUTH_ANONYMOUS"><code>const val MD_AUTH_ANONYMOUS: UInt = 0x1u</code></div>
+<div class="d" id="MD_AUTH_BASIC"><code>const val MD_AUTH_BASIC: UInt = 0x2u</code></div>
+<div class="d" id="MD_AUTH_NT"><code>const val MD_AUTH_NT: UInt = 0x4u</code></div>
+<div class="d" id="MD_AUTH_MD5"><code>const val MD_AUTH_MD5: UInt = 0x10u</code></div>
+<div class="d" id="MD_AUTH_PASSPORT"><code>const val MD_AUTH_PASSPORT: UInt = 0x40u</code></div>
+<div class="d" id="MD_AUTH_SINGLEREQUEST"><code>const val MD_AUTH_SINGLEREQUEST: UInt = 0x40u</code></div>
+<div class="d" id="MD_AUTH_SINGLEREQUESTIFPROXY"><code>const val MD_AUTH_SINGLEREQUESTIFPROXY: UInt = 0x80u</code></div>
+<div class="d" id="MD_AUTH_SINGLEREQUESTALWAYSIFPROXY"><code>const val MD_AUTH_SINGLEREQUESTALWAYSIFPROXY: UInt = 0x100u</code></div>
+<div class="d" id="MD_ACCESS_READ"><code>const val MD_ACCESS_READ: UInt = 0x1u</code></div>
+<div class="d" id="MD_ACCESS_WRITE"><code>const val MD_ACCESS_WRITE: UInt = 0x2u</code></div>
+<div class="d" id="MD_ACCESS_EXECUTE"><code>const val MD_ACCESS_EXECUTE: UInt = 0x4u</code></div>
+<div class="d" id="MD_ACCESS_SOURCE"><code>const val MD_ACCESS_SOURCE: UInt = 0x10u</code></div>
+<div class="d" id="MD_ACCESS_SCRIPT"><code>const val MD_ACCESS_SCRIPT: UInt = 0x200u</code></div>
+<div class="d" id="MD_ACCESS_NO_REMOTE_WRITE"><code>const val MD_ACCESS_NO_REMOTE_WRITE: UInt = 0x400u</code></div>
+<div class="d" id="MD_ACCESS_NO_REMOTE_READ"><code>const val MD_ACCESS_NO_REMOTE_READ: UInt = 0x1000u</code></div>
+<div class="d" id="MD_ACCESS_NO_REMOTE_EXECUTE"><code>const val MD_ACCESS_NO_REMOTE_EXECUTE: UInt = 0x2000u</code></div>
+<div class="d" id="MD_ACCESS_NO_REMOTE_SCRIPT"><code>const val MD_ACCESS_NO_REMOTE_SCRIPT: UInt = 0x4000u</code></div>
+<div class="d" id="MD_ACCESS_NO_PHYSICAL_DIR"><code>const val MD_ACCESS_NO_PHYSICAL_DIR: UInt = 0x8000u</code></div>
+<div class="d" id="MD_ACCESS_SSL"><code>const val MD_ACCESS_SSL: UInt = 0x8u</code></div>
+<div class="d" id="MD_ACCESS_NEGO_CERT"><code>const val MD_ACCESS_NEGO_CERT: UInt = 0x20u</code></div>
+<div class="d" id="MD_ACCESS_REQUIRE_CERT"><code>const val MD_ACCESS_REQUIRE_CERT: UInt = 0x40u</code></div>
+<div class="d" id="MD_ACCESS_MAP_CERT"><code>const val MD_ACCESS_MAP_CERT: UInt = 0x80u</code></div>
+<div class="d" id="MD_ACCESS_SSL128"><code>const val MD_ACCESS_SSL128: UInt = 0x100u</code></div>
+<div class="d" id="MD_ACCESS_MASK"><code>const val MD_ACCESS_MASK: UInt = 0xffffu</code></div>
+<div class="d" id="MD_DIRBROW_SHOW_DATE"><code>const val MD_DIRBROW_SHOW_DATE: UInt = 0x2u</code></div>
+<div class="d" id="MD_DIRBROW_SHOW_TIME"><code>const val MD_DIRBROW_SHOW_TIME: UInt = 0x4u</code></div>
+<div class="d" id="MD_DIRBROW_SHOW_SIZE"><code>const val MD_DIRBROW_SHOW_SIZE: UInt = 0x8u</code></div>
+<div class="d" id="MD_DIRBROW_SHOW_EXTENSION"><code>const val MD_DIRBROW_SHOW_EXTENSION: UInt = 0x10u</code></div>
+<div class="d" id="MD_DIRBROW_LONG_DATE"><code>const val MD_DIRBROW_LONG_DATE: UInt = 0x20u</code></div>
+<div class="d" id="MD_DIRBROW_ENABLED"><code>const val MD_DIRBROW_ENABLED: UInt = 0x80000000u</code></div>
+<div class="d" id="MD_DIRBROW_LOADDEFAULT"><code>const val MD_DIRBROW_LOADDEFAULT: UInt = 0x40000000u</code></div>
+<div class="d" id="MD_LOGON_INTERACTIVE"><code>const val MD_LOGON_INTERACTIVE: UInt = 0x0u</code></div>
+<div class="d" id="MD_LOGON_BATCH"><code>const val MD_LOGON_BATCH: UInt = 0x1u</code></div>
+<div class="d" id="MD_LOGON_NETWORK"><code>const val MD_LOGON_NETWORK: UInt = 0x2u</code></div>
+<div class="d" id="MD_LOGON_NETWORK_CLEARTEXT"><code>const val MD_LOGON_NETWORK_CLEARTEXT: UInt = 0x3u</code></div>
+<div class="d" id="MD_PASSPORT_NO_MAPPING"><code>const val MD_PASSPORT_NO_MAPPING: UInt = 0x0u</code></div>
+<div class="d" id="MD_PASSPORT_TRY_MAPPING"><code>const val MD_PASSPORT_TRY_MAPPING: UInt = 0x1u</code></div>
+<div class="d" id="MD_PASSPORT_NEED_MAPPING"><code>const val MD_PASSPORT_NEED_MAPPING: UInt = 0x2u</code></div>
+<div class="d" id="MD_NOTIFEXAUTH_NTLMSSL"><code>const val MD_NOTIFEXAUTH_NTLMSSL: UInt = 0x1u</code></div>
+<div class="d" id="MD_FILTER_STATE_LOADED"><code>const val MD_FILTER_STATE_LOADED: UInt = 0x1u</code></div>
+<div class="d" id="MD_FILTER_STATE_UNLOADED"><code>const val MD_FILTER_STATE_UNLOADED: UInt = 0x4u</code></div>
+<div class="d" id="MD_SERVER_STATE_STARTING"><code>const val MD_SERVER_STATE_STARTING: UInt = 0x1u</code></div>
+<div class="d" id="MD_SERVER_STATE_STARTED"><code>const val MD_SERVER_STATE_STARTED: UInt = 0x2u</code></div>
+<div class="d" id="MD_SERVER_STATE_STOPPING"><code>const val MD_SERVER_STATE_STOPPING: UInt = 0x3u</code></div>
+<div class="d" id="MD_SERVER_STATE_STOPPED"><code>const val MD_SERVER_STATE_STOPPED: UInt = 0x4u</code></div>
+<div class="d" id="MD_SERVER_STATE_PAUSING"><code>const val MD_SERVER_STATE_PAUSING: UInt = 0x5u</code></div>
+<div class="d" id="MD_SERVER_STATE_PAUSED"><code>const val MD_SERVER_STATE_PAUSED: UInt = 0x6u</code></div>
+<div class="d" id="MD_SERVER_STATE_CONTINUING"><code>const val MD_SERVER_STATE_CONTINUING: UInt = 0x7u</code></div>
+<div class="d" id="MD_SERVER_COMMAND_START"><code>const val MD_SERVER_COMMAND_START: UInt = 0x1u</code></div>
+<div class="d" id="MD_SERVER_COMMAND_STOP"><code>const val MD_SERVER_COMMAND_STOP: UInt = 0x2u</code></div>
+<div class="d" id="MD_SERVER_COMMAND_PAUSE"><code>const val MD_SERVER_COMMAND_PAUSE: UInt = 0x3u</code></div>
+<div class="d" id="MD_SERVER_COMMAND_CONTINUE"><code>const val MD_SERVER_COMMAND_CONTINUE: UInt = 0x4u</code></div>
+<div class="d" id="MD_SERVER_SIZE_SMALL"><code>const val MD_SERVER_SIZE_SMALL: UInt = 0x0u</code></div>
+<div class="d" id="MD_SERVER_SIZE_MEDIUM"><code>const val MD_SERVER_SIZE_MEDIUM: UInt = 0x1u</code></div>
+<div class="d" id="MD_SERVER_SIZE_LARGE"><code>const val MD_SERVER_SIZE_LARGE: UInt = 0x2u</code></div>
+<div class="d" id="MD_SERVER_CONFIG_SSL_40"><code>const val MD_SERVER_CONFIG_SSL_40: UInt = 0x1u</code></div>
+<div class="d" id="MD_SERVER_CONFIG_SSL_128"><code>const val MD_SERVER_CONFIG_SSL_128: UInt = 0x2u</code></div>
+<div class="d" id="MD_SERVER_CONFIG_ALLOW_ENCRYPT"><code>const val MD_SERVER_CONFIG_ALLOW_ENCRYPT: UInt = 0x4u</code></div>
+<div class="d" id="MD_SERVER_CONFIG_AUTO_PW_SYNC"><code>const val MD_SERVER_CONFIG_AUTO_PW_SYNC: UInt = 0x8u</code></div>
+<div class="d" id="MD_SCRIPTMAPFLAG_SCRIPT"><code>const val MD_SCRIPTMAPFLAG_SCRIPT: UInt = 0x1u</code></div>
+<div class="d" id="MD_SCRIPTMAPFLAG_CHECK_PATH_INFO"><code>const val MD_SCRIPTMAPFLAG_CHECK_PATH_INFO: UInt = 0x4u</code></div>
+<div class="d" id="MD_SCRIPTMAPFLAG_ALLOWED_ON_READ_DIR"><code>const val MD_SCRIPTMAPFLAG_ALLOWED_ON_READ_DIR: UInt = 0x1u</code></div>
+<div class="d" id="MD_AUTH_CHANGE_UNSECURE"><code>const val MD_AUTH_CHANGE_UNSECURE: UInt = 0x1u</code></div>
+<div class="d" id="MD_AUTH_CHANGE_DISABLE"><code>const val MD_AUTH_CHANGE_DISABLE: UInt = 0x2u</code></div>
+<div class="d" id="MD_AUTH_ADVNOTIFY_DISABLE"><code>const val MD_AUTH_ADVNOTIFY_DISABLE: UInt = 0x4u</code></div>
+<div class="d" id="MD_NETLOGON_WKS_NONE"><code>const val MD_NETLOGON_WKS_NONE: UInt = 0x0u</code></div>
+<div class="d" id="MD_NETLOGON_WKS_IP"><code>const val MD_NETLOGON_WKS_IP: UInt = 0x1u</code></div>
+<div class="d" id="MD_NETLOGON_WKS_DNS"><code>const val MD_NETLOGON_WKS_DNS: UInt = 0x2u</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_DESTINATION"><code>const val MD_ERROR_SUB400_INVALID_DESTINATION: UInt = 0x1u</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_DEPTH"><code>const val MD_ERROR_SUB400_INVALID_DEPTH: UInt = 0x2u</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_IF"><code>const val MD_ERROR_SUB400_INVALID_IF: UInt = 0x3u</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_OVERWRITE"><code>const val MD_ERROR_SUB400_INVALID_OVERWRITE: UInt = 0x4u</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_TRANSLATE"><code>const val MD_ERROR_SUB400_INVALID_TRANSLATE: UInt = 0x5u</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_REQUEST_BODY"><code>const val MD_ERROR_SUB400_INVALID_REQUEST_BODY: UInt = 0x6u</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_CONTENT_LENGTH"><code>const val MD_ERROR_SUB400_INVALID_CONTENT_LENGTH: UInt = 0x7u</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_TIMEOUT"><code>const val MD_ERROR_SUB400_INVALID_TIMEOUT: UInt = 0x8u</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_LOCK_TOKEN"><code>const val MD_ERROR_SUB400_INVALID_LOCK_TOKEN: UInt = 0x9u</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_XFF_HEADER"><code>const val MD_ERROR_SUB400_INVALID_XFF_HEADER: UInt = 0xau</code></div>
+<div class="d" id="MD_ERROR_SUB400_INVALID_WEBSOCKET_REQUEST"><code>const val MD_ERROR_SUB400_INVALID_WEBSOCKET_REQUEST: UInt = 0xbu</code></div>
+<div class="d" id="MD_ERROR_SUB401_LOGON"><code>const val MD_ERROR_SUB401_LOGON: UInt = 0x1u</code></div>
+<div class="d" id="MD_ERROR_SUB401_LOGON_CONFIG"><code>const val MD_ERROR_SUB401_LOGON_CONFIG: UInt = 0x2u</code></div>
+<div class="d" id="MD_ERROR_SUB401_LOGON_ACL"><code>const val MD_ERROR_SUB401_LOGON_ACL: UInt = 0x3u</code></div>
+<div class="d" id="MD_ERROR_SUB401_FILTER"><code>const val MD_ERROR_SUB401_FILTER: UInt = 0x4u</code></div>
+<div class="d" id="MD_ERROR_SUB401_APPLICATION"><code>const val MD_ERROR_SUB401_APPLICATION: UInt = 0x5u</code></div>
+<div class="d" id="MD_ERROR_SUB401_URLAUTH_POLICY"><code>const val MD_ERROR_SUB401_URLAUTH_POLICY: UInt = 0x7u</code></div>
+<div class="d" id="MD_ERROR_SUB403_EXECUTE_ACCESS_DENIED"><code>const val MD_ERROR_SUB403_EXECUTE_ACCESS_DENIED: UInt = 0x1u</code></div>
+<div class="d" id="MD_ERROR_SUB403_READ_ACCESS_DENIED"><code>const val MD_ERROR_SUB403_READ_ACCESS_DENIED: UInt = 0x2u</code></div>
+<div class="d" id="MD_ERROR_SUB403_WRITE_ACCESS_DENIED"><code>const val MD_ERROR_SUB403_WRITE_ACCESS_DENIED: UInt = 0x3u</code></div>
+<div class="d" id="MD_ERROR_SUB403_SSL_REQUIRED"><code>const val MD_ERROR_SUB403_SSL_REQUIRED: UInt = 0x4u</code></div>
+<div class="d" id="MD_ERROR_SUB403_SSL128_REQUIRED"><code>const val MD_ERROR_SUB403_SSL128_REQUIRED: UInt = 0x5u</code></div>
+<div class="d" id="MD_ERROR_SUB403_ADDR_REJECT"><code>const val MD_ERROR_SUB403_ADDR_REJECT: UInt = 0x6u</code></div>
+<div class="d" id="MD_ERROR_SUB403_CERT_REQUIRED"><code>const val MD_ERROR_SUB403_CERT_REQUIRED: UInt = 0x7u</code></div>
+<div class="d" id="MD_ERROR_SUB403_SITE_ACCESS_DENIED"><code>const val MD_ERROR_SUB403_SITE_ACCESS_DENIED: UInt = 0x8u</code></div>
+<div class="d" id="MD_ERROR_SUB403_TOO_MANY_USERS"><code>const val MD_ERROR_SUB403_TOO_MANY_USERS: UInt = 0x9u</code></div>
+<div class="d" id="MD_ERROR_SUB403_INVALID_CNFG"><code>const val MD_ERROR_SUB403_INVALID_CNFG: UInt = 0xau</code></div>
+<div class="d" id="MD_ERROR_SUB403_PWD_CHANGE"><code>const val MD_ERROR_SUB403_PWD_CHANGE: UInt = 0xbu</code></div>
+<div class="d" id="MD_ERROR_SUB403_MAPPER_DENY_ACCESS"><code>const val MD_ERROR_SUB403_MAPPER_DENY_ACCESS: UInt = 0xcu</code></div>
+<div class="d" id="MD_ERROR_SUB403_CERT_REVOKED"><code>const val MD_ERROR_SUB403_CERT_REVOKED: UInt = 0xdu</code></div>
+<div class="d" id="MD_ERROR_SUB403_DIR_LIST_DENIED"><code>const val MD_ERROR_SUB403_DIR_LIST_DENIED: UInt = 0xeu</code></div>
+<div class="d" id="MD_ERROR_SUB403_CAL_EXCEEDED"><code>const val MD_ERROR_SUB403_CAL_EXCEEDED: UInt = 0xfu</code></div>
+<div class="d" id="MD_ERROR_SUB403_CERT_BAD"><code>const val MD_ERROR_SUB403_CERT_BAD: UInt = 0x10u</code></div>
+<div class="d" id="MD_ERROR_SUB403_CERT_TIME_INVALID"><code>const val MD_ERROR_SUB403_CERT_TIME_INVALID: UInt = 0x11u</code></div>
+<div class="d" id="MD_ERROR_SUB403_APPPOOL_DENIED"><code>const val MD_ERROR_SUB403_APPPOOL_DENIED: UInt = 0x12u</code></div>
+<div class="d" id="MD_ERROR_SUB403_INSUFFICIENT_PRIVILEGE_FOR_CGI"><code>const val MD_ERROR_SUB403_INSUFFICIENT_PRIVILEGE_FOR_CGI: UInt = 0x13u</code></div>
+<div class="d" id="MD_ERROR_SUB403_PASSPORT_LOGIN_FAILURE"><code>const val MD_ERROR_SUB403_PASSPORT_LOGIN_FAILURE: UInt = 0x14u</code></div>
+<div class="d" id="MD_ERROR_SUB403_SOURCE_ACCESS_DENIED"><code>const val MD_ERROR_SUB403_SOURCE_ACCESS_DENIED: UInt = 0x15u</code></div>
+<div class="d" id="MD_ERROR_SUB403_INFINITE_DEPTH_DENIED"><code>const val MD_ERROR_SUB403_INFINITE_DEPTH_DENIED: UInt = 0x16u</code></div>
+<div class="d" id="MD_ERROR_SUB403_LOCK_TOKEN_REQUIRED"><code>const val MD_ERROR_SUB403_LOCK_TOKEN_REQUIRED: UInt = 0x17u</code></div>
+<div class="d" id="MD_ERROR_SUB403_VALIDATION_FAILURE"><code>const val MD_ERROR_SUB403_VALIDATION_FAILURE: UInt = 0x18u</code></div>
+<div class="d" id="MD_ERROR_SUB404_SITE_NOT_FOUND"><code>const val MD_ERROR_SUB404_SITE_NOT_FOUND: UInt = 0x1u</code></div>
+<div class="d" id="MD_ERROR_SUB404_DENIED_BY_POLICY"><code>const val MD_ERROR_SUB404_DENIED_BY_POLICY: UInt = 0x2u</code></div>
+<div class="d" id="MD_ERROR_SUB404_DENIED_BY_MIMEMAP"><code>const val MD_ERROR_SUB404_DENIED_BY_MIMEMAP: UInt = 0x3u</code></div>
+<div class="d" id="MD_ERROR_SUB404_NO_HANDLER"><code>const val MD_ERROR_SUB404_NO_HANDLER: UInt = 0x4u</code></div>
+<div class="d" id="MD_ERROR_SUB404_URL_SEQUENCE_DENIED"><code>const val MD_ERROR_SUB404_URL_SEQUENCE_DENIED: UInt = 0x5u</code></div>
+<div class="d" id="MD_ERROR_SUB404_VERB_DENIED"><code>const val MD_ERROR_SUB404_VERB_DENIED: UInt = 0x6u</code></div>
+<div class="d" id="MD_ERROR_SUB404_FILE_EXTENSION_DENIED"><code>const val MD_ERROR_SUB404_FILE_EXTENSION_DENIED: UInt = 0x7u</code></div>
+<div class="d" id="MD_ERROR_SUB404_HIDDEN_SEGMENT"><code>const val MD_ERROR_SUB404_HIDDEN_SEGMENT: UInt = 0x8u</code></div>
+<div class="d" id="MD_ERROR_SUB404_FILE_ATTRIBUTE_HIDDEN"><code>const val MD_ERROR_SUB404_FILE_ATTRIBUTE_HIDDEN: UInt = 0x9u</code></div>
+<div class="d" id="MD_ERROR_SUB404_URL_DOUBLE_ESCAPED"><code>const val MD_ERROR_SUB404_URL_DOUBLE_ESCAPED: UInt = 0xbu</code></div>
+<div class="d" id="MD_ERROR_SUB404_URL_HAS_HIGH_BIT_CHARS"><code>const val MD_ERROR_SUB404_URL_HAS_HIGH_BIT_CHARS: UInt = 0xcu</code></div>
+<div class="d" id="MD_ERROR_SUB404_URL_TOO_LONG"><code>const val MD_ERROR_SUB404_URL_TOO_LONG: UInt = 0xeu</code></div>
+<div class="d" id="MD_ERROR_SUB404_QUERY_STRING_TOO_LONG"><code>const val MD_ERROR_SUB404_QUERY_STRING_TOO_LONG: UInt = 0xfu</code></div>
+<div class="d" id="MD_ERROR_SUB404_STATICFILE_DAV"><code>const val MD_ERROR_SUB404_STATICFILE_DAV: UInt = 0x10u</code></div>
+<div class="d" id="MD_ERROR_SUB404_PRECONDITIONED_HANDLER"><code>const val MD_ERROR_SUB404_PRECONDITIONED_HANDLER: UInt = 0x11u</code></div>
+<div class="d" id="MD_ERROR_SUB404_QUERY_STRING_SEQUENCE_DENIED"><code>const val MD_ERROR_SUB404_QUERY_STRING_SEQUENCE_DENIED: UInt = 0x12u</code></div>
+<div class="d" id="MD_ERROR_SUB404_DENIED_BY_FILTERING_RULE"><code>const val MD_ERROR_SUB404_DENIED_BY_FILTERING_RULE: UInt = 0x13u</code></div>
+<div class="d" id="MD_ERROR_SUB404_TOO_MANY_URL_SEGMENTS"><code>const val MD_ERROR_SUB404_TOO_MANY_URL_SEGMENTS: UInt = 0x14u</code></div>
+<div class="d" id="MD_ERROR_SUB413_CONTENT_LENGTH_TOO_LARGE"><code>const val MD_ERROR_SUB413_CONTENT_LENGTH_TOO_LARGE: UInt = 0x1u</code></div>
+<div class="d" id="MD_ERROR_SUB423_LOCK_TOKEN_SUBMITTED"><code>const val MD_ERROR_SUB423_LOCK_TOKEN_SUBMITTED: UInt = 0x1u</code></div>
+<div class="d" id="MD_ERROR_SUB423_NO_CONFLICTING_LOCK"><code>const val MD_ERROR_SUB423_NO_CONFLICTING_LOCK: UInt = 0x2u</code></div>
+<div class="d" id="MD_ERROR_SUB500_UNC_ACCESS"><code>const val MD_ERROR_SUB500_UNC_ACCESS: UInt = 0x10u</code></div>
+<div class="d" id="MD_ERROR_SUB500_URLAUTH_NO_STORE"><code>const val MD_ERROR_SUB500_URLAUTH_NO_STORE: UInt = 0x11u</code></div>
+<div class="d" id="MD_ERROR_SUB500_URLAUTH_STORE_ERROR"><code>const val MD_ERROR_SUB500_URLAUTH_STORE_ERROR: UInt = 0x12u</code></div>
+<div class="d" id="MD_ERROR_SUB500_BAD_METADATA"><code>const val MD_ERROR_SUB500_BAD_METADATA: UInt = 0x13u</code></div>
+<div class="d" id="MD_ERROR_SUB500_URLAUTH_NO_SCOPE"><code>const val MD_ERROR_SUB500_URLAUTH_NO_SCOPE: UInt = 0x14u</code></div>
+<div class="d" id="MD_ERROR_SUB500_HANDLERS_MODULE"><code>const val MD_ERROR_SUB500_HANDLERS_MODULE: UInt = 0x15u</code></div>
+<div class="d" id="MD_ERROR_SUB500_ASPNET_MODULES"><code>const val MD_ERROR_SUB500_ASPNET_MODULES: UInt = 0x16u</code></div>
+<div class="d" id="MD_ERROR_SUB500_ASPNET_HANDLERS"><code>const val MD_ERROR_SUB500_ASPNET_HANDLERS: UInt = 0x17u</code></div>
+<div class="d" id="MD_ERROR_SUB500_ASPNET_IMPERSONATION"><code>const val MD_ERROR_SUB500_ASPNET_IMPERSONATION: UInt = 0x18u</code></div>
+<div class="d" id="MD_ERROR_SUB502_TIMEOUT"><code>const val MD_ERROR_SUB502_TIMEOUT: UInt = 0x1u</code></div>
+<div class="d" id="MD_ERROR_SUB502_PREMATURE_EXIT"><code>const val MD_ERROR_SUB502_PREMATURE_EXIT: UInt = 0x2u</code></div>
+<div class="d" id="MD_ERROR_SUB502_ARR_CONNECTION_ERROR"><code>const val MD_ERROR_SUB502_ARR_CONNECTION_ERROR: UInt = 0x3u</code></div>
+<div class="d" id="MD_ERROR_SUB502_ARR_NO_SERVER"><code>const val MD_ERROR_SUB502_ARR_NO_SERVER: UInt = 0x4u</code></div>
+<div class="d" id="MD_ERROR_SUB503_CPU_LIMIT"><code>const val MD_ERROR_SUB503_CPU_LIMIT: UInt = 0x1u</code></div>
+<div class="d" id="MD_ERROR_SUB503_APP_CONCURRENT"><code>const val MD_ERROR_SUB503_APP_CONCURRENT: UInt = 0x2u</code></div>
+<div class="d" id="MD_ERROR_SUB503_ASPNET_QUEUE_FULL"><code>const val MD_ERROR_SUB503_ASPNET_QUEUE_FULL: UInt = 0x3u</code></div>
+<div class="d" id="MD_ERROR_SUB503_FASTCGI_QUEUE_FULL"><code>const val MD_ERROR_SUB503_FASTCGI_QUEUE_FULL: UInt = 0x4u</code></div>
+<div class="d" id="MD_ERROR_SUB503_CONNECTION_LIMIT"><code>const val MD_ERROR_SUB503_CONNECTION_LIMIT: UInt = 0x5u</code></div>
+<div class="d" id="MD_ACR_READ"><code>const val MD_ACR_READ: UInt = 0x1u</code></div>
+<div class="d" id="MD_ACR_WRITE"><code>const val MD_ACR_WRITE: UInt = 0x2u</code></div>
+<div class="d" id="MD_ACR_RESTRICTED_WRITE"><code>const val MD_ACR_RESTRICTED_WRITE: UInt = 0x20u</code></div>
+<div class="d" id="MD_ACR_UNSECURE_PROPS_READ"><code>const val MD_ACR_UNSECURE_PROPS_READ: UInt = 0x80u</code></div>
+<div class="d" id="MD_ACR_ENUM_KEYS"><code>const val MD_ACR_ENUM_KEYS: UInt = 0x8u</code></div>
+<div class="d" id="MD_ACR_WRITE_DAC"><code>const val MD_ACR_WRITE_DAC: UInt = 0x40000u</code></div>
+<div class="d" id="MD_USER_ISOLATION_NONE"><code>const val MD_USER_ISOLATION_NONE: UInt = 0x0u</code></div>
+<div class="d" id="MD_USER_ISOLATION_BASIC"><code>const val MD_USER_ISOLATION_BASIC: UInt = 0x1u</code></div>
+<div class="d" id="MD_USER_ISOLATION_AD"><code>const val MD_USER_ISOLATION_AD: UInt = 0x2u</code></div>
+<div class="d" id="MD_USER_ISOLATION_LAST"><code>const val MD_USER_ISOLATION_LAST: UInt = 0x2u</code></div>
+<div class="d" id="IIS_CLASS_COMPUTER"><code>const val IIS_CLASS_COMPUTER: String = &quot;IIsComputer&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_SERVICE"><code>const val IIS_CLASS_WEB_SERVICE: String = &quot;IIsWebService&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_SERVER"><code>const val IIS_CLASS_WEB_SERVER: String = &quot;IIsWebServer&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_INFO"><code>const val IIS_CLASS_WEB_INFO: String = &quot;IIsWebInfo&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_DIR"><code>const val IIS_CLASS_WEB_DIR: String = &quot;IIsWebDirectory&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_VDIR"><code>const val IIS_CLASS_WEB_VDIR: String = &quot;IIsWebVirtualDir&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_FILE"><code>const val IIS_CLASS_WEB_FILE: String = &quot;IIsWebFile&quot;</code></div>
+<div class="d" id="IIS_CLASS_FTP_SERVICE"><code>const val IIS_CLASS_FTP_SERVICE: String = &quot;IIsFtpService&quot;</code></div>
+<div class="d" id="IIS_CLASS_FTP_SERVER"><code>const val IIS_CLASS_FTP_SERVER: String = &quot;IIsFtpServer&quot;</code></div>
+<div class="d" id="IIS_CLASS_FTP_INFO"><code>const val IIS_CLASS_FTP_INFO: String = &quot;IIsFtpInfo&quot;</code></div>
+<div class="d" id="IIS_CLASS_FTP_VDIR"><code>const val IIS_CLASS_FTP_VDIR: String = &quot;IIsFtpVirtualDir&quot;</code></div>
+<div class="d" id="IIS_CLASS_FILTERS"><code>const val IIS_CLASS_FILTERS: String = &quot;IIsFilters&quot;</code></div>
+<div class="d" id="IIS_CLASS_FILTER"><code>const val IIS_CLASS_FILTER: String = &quot;IIsFilter&quot;</code></div>
+<div class="d" id="IIS_CLASS_LOG_MODULES"><code>const val IIS_CLASS_LOG_MODULES: String = &quot;IIsLogModules&quot;</code></div>
+<div class="d" id="IIS_CLASS_LOG_MODULE"><code>const val IIS_CLASS_LOG_MODULE: String = &quot;IIsLogModule&quot;</code></div>
+<div class="d" id="IIS_CLASS_MIMEMAP"><code>const val IIS_CLASS_MIMEMAP: String = &quot;IIsMimeMap&quot;</code></div>
+<div class="d" id="IIS_CLASS_CERTMAPPER"><code>const val IIS_CLASS_CERTMAPPER: String = &quot;IIsCertMapper&quot;</code></div>
+<div class="d" id="IIS_CLASS_COMPRESS_SCHEMES"><code>const val IIS_CLASS_COMPRESS_SCHEMES: String = &quot;IIsCompressionSchemes&quot;</code></div>
+<div class="d" id="IIS_CLASS_COMPRESS_SCHEME"><code>const val IIS_CLASS_COMPRESS_SCHEME: String = &quot;IIsCompressionScheme&quot;</code></div>
+<div class="d" id="IIS_CLASS_COMPUTER_W"><code>const val IIS_CLASS_COMPUTER_W: String = &quot;IIsComputer&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_SERVICE_W"><code>const val IIS_CLASS_WEB_SERVICE_W: String = &quot;IIsWebService&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_SERVER_W"><code>const val IIS_CLASS_WEB_SERVER_W: String = &quot;IIsWebServer&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_INFO_W"><code>const val IIS_CLASS_WEB_INFO_W: String = &quot;IIsWebInfo&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_DIR_W"><code>const val IIS_CLASS_WEB_DIR_W: String = &quot;IIsWebDirectory&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_VDIR_W"><code>const val IIS_CLASS_WEB_VDIR_W: String = &quot;IIsWebVirtualDir&quot;</code></div>
+<div class="d" id="IIS_CLASS_WEB_FILE_W"><code>const val IIS_CLASS_WEB_FILE_W: String = &quot;IIsWebFile&quot;</code></div>
+<div class="d" id="IIS_CLASS_FTP_SERVICE_W"><code>const val IIS_CLASS_FTP_SERVICE_W: String = &quot;IIsFtpService&quot;</code></div>
+<div class="d" id="IIS_CLASS_FTP_SERVER_W"><code>const val IIS_CLASS_FTP_SERVER_W: String = &quot;IIsFtpServer&quot;</code></div>
+<div class="d" id="IIS_CLASS_FTP_INFO_W"><code>const val IIS_CLASS_FTP_INFO_W: String = &quot;IIsFtpInfo&quot;</code></div>
+<div class="d" id="IIS_CLASS_FTP_VDIR_W"><code>const val IIS_CLASS_FTP_VDIR_W: String = &quot;IIsFtpVirtualDir&quot;</code></div>
+<div class="d" id="IIS_CLASS_FILTERS_W"><code>const val IIS_CLASS_FILTERS_W: String = &quot;IIsFilters&quot;</code></div>
+<div class="d" id="IIS_CLASS_FILTER_W"><code>const val IIS_CLASS_FILTER_W: String = &quot;IIsFilter&quot;</code></div>
+<div class="d" id="IIS_CLASS_LOG_MODULES_W"><code>const val IIS_CLASS_LOG_MODULES_W: String = &quot;IIsLogModules&quot;</code></div>
+<div class="d" id="IIS_CLASS_LOG_MODULE_W"><code>const val IIS_CLASS_LOG_MODULE_W: String = &quot;IIsLogModule&quot;</code></div>
+<div class="d" id="IIS_CLASS_MIMEMAP_W"><code>const val IIS_CLASS_MIMEMAP_W: String = &quot;IIsMimeMap&quot;</code></div>
+<div class="d" id="IIS_CLASS_CERTMAPPER_W"><code>const val IIS_CLASS_CERTMAPPER_W: String = &quot;IIsCertMapper&quot;</code></div>
+<div class="d" id="IIS_CLASS_COMPRESS_SCHEMES_W"><code>const val IIS_CLASS_COMPRESS_SCHEMES_W: String = &quot;IIsCompressionSchemes&quot;</code></div>
+<div class="d" id="IIS_CLASS_COMPRESS_SCHEME_W"><code>const val IIS_CLASS_COMPRESS_SCHEME_W: String = &quot;IIsCompressionScheme&quot;</code></div>
+<div class="d" id="CLSID_IisServiceControl"><code>val CLSID_IisServiceControl: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="LIBID_IISRSTALib"><code>val LIBID_IISRSTALib: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IIS_WEBSOCKET"><code>const val IIS_WEBSOCKET: String = &quot;websockets&quot;</code></div>
+<div class="d" id="IIS_WEBSOCKET_SERVER_VARIABLE"><code>const val IIS_WEBSOCKET_SERVER_VARIABLE: String = &quot;IIS_WEBSOCK&quot;</code></div>
+<div class="d" id="LIBID_WAMREGLib"><code>val LIBID_WAMREGLib: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_WamAdmin"><code>val CLSID_WamAdmin: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="APPSTATUS_STOPPED"><code>const val APPSTATUS_STOPPED: UInt = 0x0u</code></div>
+<div class="d" id="APPSTATUS_RUNNING"><code>const val APPSTATUS_RUNNING: UInt = 0x1u</code></div>
+<div class="d" id="APPSTATUS_NOTDEFINED"><code>const val APPSTATUS_NOTDEFINED: UInt = 0x2u</code></div>
+<div class="d" id="METADATA_MAX_NAME_LEN"><code>const val METADATA_MAX_NAME_LEN: UInt = 0x100u</code></div>
+<div class="d" id="METADATA_PERMISSION_READ"><code>const val METADATA_PERMISSION_READ: UInt = 0x1u</code></div>
+<div class="d" id="METADATA_PERMISSION_WRITE"><code>const val METADATA_PERMISSION_WRITE: UInt = 0x2u</code></div>
+<div class="d" id="METADATA_NO_ATTRIBUTES"><code>const val METADATA_NO_ATTRIBUTES: UInt = 0x0u</code></div>
+<div class="d" id="METADATA_INHERIT"><code>const val METADATA_INHERIT: UInt = 0x1u</code></div>
+<div class="d" id="METADATA_PARTIAL_PATH"><code>const val METADATA_PARTIAL_PATH: UInt = 0x2u</code></div>
+<div class="d" id="METADATA_SECURE"><code>const val METADATA_SECURE: UInt = 0x4u</code></div>
+<div class="d" id="METADATA_REFERENCE"><code>const val METADATA_REFERENCE: UInt = 0x8u</code></div>
+<div class="d" id="METADATA_VOLATILE"><code>const val METADATA_VOLATILE: UInt = 0x10u</code></div>
+<div class="d" id="METADATA_ISINHERITED"><code>const val METADATA_ISINHERITED: UInt = 0x20u</code></div>
+<div class="d" id="METADATA_INSERT_PATH"><code>const val METADATA_INSERT_PATH: UInt = 0x40u</code></div>
+<div class="d" id="METADATA_LOCAL_MACHINE_ONLY"><code>const val METADATA_LOCAL_MACHINE_ONLY: UInt = 0x80u</code></div>
+<div class="d" id="METADATA_NON_SECURE_ONLY"><code>const val METADATA_NON_SECURE_ONLY: UInt = 0x100u</code></div>
+<div class="d" id="METADATA_DONT_EXPAND"><code>const val METADATA_DONT_EXPAND: UInt = 0x200u</code></div>
+<div class="d" id="MD_BACKUP_OVERWRITE"><code>const val MD_BACKUP_OVERWRITE: UInt = 0x1u</code></div>
+<div class="d" id="MD_BACKUP_SAVE_FIRST"><code>const val MD_BACKUP_SAVE_FIRST: UInt = 0x2u</code></div>
+<div class="d" id="MD_BACKUP_FORCE_BACKUP"><code>const val MD_BACKUP_FORCE_BACKUP: UInt = 0x4u</code></div>
+<div class="d" id="MD_BACKUP_NEXT_VERSION"><code>const val MD_BACKUP_NEXT_VERSION: UInt = 0xffffffffu</code></div>
+<div class="d" id="MD_BACKUP_HIGHEST_VERSION"><code>const val MD_BACKUP_HIGHEST_VERSION: UInt = 0xfffffffeu</code></div>
+<div class="d" id="MD_BACKUP_MAX_VERSION"><code>const val MD_BACKUP_MAX_VERSION: UInt = 0x270fu</code></div>
+<div class="d" id="MD_BACKUP_MAX_LEN"><code>const val MD_BACKUP_MAX_LEN: UInt = 0x64u</code></div>
+<div class="d" id="MD_DEFAULT_BACKUP_LOCATION"><code>const val MD_DEFAULT_BACKUP_LOCATION: String = &quot;MDBackUp&quot;</code></div>
+<div class="d" id="MD_HISTORY_LATEST"><code>const val MD_HISTORY_LATEST: UInt = 0x1u</code></div>
+<div class="d" id="MD_EXPORT_INHERITED"><code>const val MD_EXPORT_INHERITED: UInt = 0x1u</code></div>
+<div class="d" id="MD_EXPORT_NODE_ONLY"><code>const val MD_EXPORT_NODE_ONLY: UInt = 0x2u</code></div>
+<div class="d" id="MD_IMPORT_INHERITED"><code>const val MD_IMPORT_INHERITED: UInt = 0x1u</code></div>
+<div class="d" id="MD_IMPORT_NODE_ONLY"><code>const val MD_IMPORT_NODE_ONLY: UInt = 0x2u</code></div>
+<div class="d" id="MD_IMPORT_MERGE"><code>const val MD_IMPORT_MERGE: UInt = 0x4u</code></div>
+<div class="d" id="MD_INSERT_PATH_STRINGA"><code>const val MD_INSERT_PATH_STRINGA: String = &quot;&lt;%INSERT_PATH%&gt;&quot;</code></div>
+<div class="d" id="MD_INSERT_PATH_STRING"><code>const val MD_INSERT_PATH_STRING: String = &quot;&lt;%INSERT_PATH%&gt;&quot;</code></div>
+<div class="d" id="METADATA_MASTER_ROOT_HANDLE"><code>const val METADATA_MASTER_ROOT_HANDLE: UInt = 0x0u</code></div>
+<div class="d" id="MD_CHANGE_TYPE_DELETE_OBJECT"><code>const val MD_CHANGE_TYPE_DELETE_OBJECT: UInt = 0x1u</code></div>
+<div class="d" id="MD_CHANGE_TYPE_ADD_OBJECT"><code>const val MD_CHANGE_TYPE_ADD_OBJECT: UInt = 0x2u</code></div>
+<div class="d" id="MD_CHANGE_TYPE_SET_DATA"><code>const val MD_CHANGE_TYPE_SET_DATA: UInt = 0x4u</code></div>
+<div class="d" id="MD_CHANGE_TYPE_DELETE_DATA"><code>const val MD_CHANGE_TYPE_DELETE_DATA: UInt = 0x8u</code></div>
+<div class="d" id="MD_CHANGE_TYPE_RENAME_OBJECT"><code>const val MD_CHANGE_TYPE_RENAME_OBJECT: UInt = 0x10u</code></div>
+<div class="d" id="MD_CHANGE_TYPE_RESTORE"><code>const val MD_CHANGE_TYPE_RESTORE: UInt = 0x20u</code></div>
+<div class="d" id="MD_MAX_CHANGE_ENTRIES"><code>const val MD_MAX_CHANGE_ENTRIES: UInt = 0x64u</code></div>
+<div class="d" id="MD_ERROR_NOT_INITIALIZED"><code>const val MD_ERROR_NOT_INITIALIZED: Int = -2146646016</code></div>
+<div class="d" id="MD_ERROR_DATA_NOT_FOUND"><code>const val MD_ERROR_DATA_NOT_FOUND: Int = -2146646015</code></div>
+<div class="d" id="MD_ERROR_INVALID_VERSION"><code>const val MD_ERROR_INVALID_VERSION: Int = -2146646014</code></div>
+<div class="d" id="MD_WARNING_PATH_NOT_FOUND"><code>const val MD_WARNING_PATH_NOT_FOUND: Int = 837635</code></div>
+<div class="d" id="MD_WARNING_DUP_NAME"><code>const val MD_WARNING_DUP_NAME: Int = 837636</code></div>
+<div class="d" id="MD_WARNING_INVALID_DATA"><code>const val MD_WARNING_INVALID_DATA: Int = 837637</code></div>
+<div class="d" id="MD_ERROR_SECURE_CHANNEL_FAILURE"><code>const val MD_ERROR_SECURE_CHANNEL_FAILURE: Int = -2146646010</code></div>
+<div class="d" id="MD_WARNING_PATH_NOT_INSERTED"><code>const val MD_WARNING_PATH_NOT_INSERTED: Int = 837639</code></div>
+<div class="d" id="MD_ERROR_CANNOT_REMOVE_SECURE_ATTRIBUTE"><code>const val MD_ERROR_CANNOT_REMOVE_SECURE_ATTRIBUTE: Int = -2146646008</code></div>
+<div class="d" id="MD_WARNING_SAVE_FAILED"><code>const val MD_WARNING_SAVE_FAILED: Int = 837641</code></div>
+<div class="d" id="MD_ERROR_IISAO_INVALID_SCHEMA"><code>const val MD_ERROR_IISAO_INVALID_SCHEMA: Int = -2146646000</code></div>
+<div class="d" id="MD_ERROR_READ_METABASE_FILE"><code>const val MD_ERROR_READ_METABASE_FILE: Int = -2146645991</code></div>
+<div class="d" id="MD_ERROR_NO_SESSION_KEY"><code>const val MD_ERROR_NO_SESSION_KEY: Int = -2146645987</code></div>
+<div class="d" id="LIBID_ASPTypeLibrary"><code>val LIBID_ASPTypeLibrary: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_Request"><code>val CLSID_Request: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_Response"><code>val CLSID_Response: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_Session"><code>val CLSID_Session: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_Server"><code>val CLSID_Server: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_ScriptingContext"><code>val CLSID_ScriptingContext: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="HSE_VERSION_MAJOR"><code>const val HSE_VERSION_MAJOR: UInt = 0x8u</code></div>
+<div class="d" id="HSE_VERSION_MINOR"><code>const val HSE_VERSION_MINOR: UInt = 0x0u</code></div>
+<div class="d" id="HSE_LOG_BUFFER_LEN"><code>const val HSE_LOG_BUFFER_LEN: UInt = 0x50u</code></div>
+<div class="d" id="HSE_MAX_EXT_DLL_NAME_LEN"><code>const val HSE_MAX_EXT_DLL_NAME_LEN: UInt = 0x100u</code></div>
+<div class="d" id="HSE_STATUS_SUCCESS"><code>const val HSE_STATUS_SUCCESS: UInt = 0x1u</code></div>
+<div class="d" id="HSE_STATUS_SUCCESS_AND_KEEP_CONN"><code>const val HSE_STATUS_SUCCESS_AND_KEEP_CONN: UInt = 0x2u</code></div>
+<div class="d" id="HSE_STATUS_PENDING"><code>const val HSE_STATUS_PENDING: UInt = 0x3u</code></div>
+<div class="d" id="HSE_STATUS_ERROR"><code>const val HSE_STATUS_ERROR: UInt = 0x4u</code></div>
+<div class="d" id="HSE_REQ_BASE"><code>const val HSE_REQ_BASE: UInt = 0x0u</code></div>
+<div class="d" id="HSE_REQ_SEND_URL_REDIRECT_RESP"><code>const val HSE_REQ_SEND_URL_REDIRECT_RESP: UInt = 0x1u</code></div>
+<div class="d" id="HSE_REQ_SEND_URL"><code>const val HSE_REQ_SEND_URL: UInt = 0x2u</code></div>
+<div class="d" id="HSE_REQ_SEND_RESPONSE_HEADER"><code>const val HSE_REQ_SEND_RESPONSE_HEADER: UInt = 0x3u</code></div>
+<div class="d" id="HSE_REQ_DONE_WITH_SESSION"><code>const val HSE_REQ_DONE_WITH_SESSION: UInt = 0x4u</code></div>
+<div class="d" id="HSE_REQ_END_RESERVED"><code>const val HSE_REQ_END_RESERVED: UInt = 0x3e8u</code></div>
+<div class="d" id="HSE_REQ_MAP_URL_TO_PATH"><code>const val HSE_REQ_MAP_URL_TO_PATH: UInt = 0x3e9u</code></div>
+<div class="d" id="HSE_REQ_GET_SSPI_INFO"><code>const val HSE_REQ_GET_SSPI_INFO: UInt = 0x3eau</code></div>
+<div class="d" id="HSE_APPEND_LOG_PARAMETER"><code>const val HSE_APPEND_LOG_PARAMETER: UInt = 0x3ebu</code></div>
+<div class="d" id="HSE_REQ_IO_COMPLETION"><code>const val HSE_REQ_IO_COMPLETION: UInt = 0x3edu</code></div>
+<div class="d" id="HSE_REQ_TRANSMIT_FILE"><code>const val HSE_REQ_TRANSMIT_FILE: UInt = 0x3eeu</code></div>
+<div class="d" id="HSE_REQ_REFRESH_ISAPI_ACL"><code>const val HSE_REQ_REFRESH_ISAPI_ACL: UInt = 0x3efu</code></div>
+<div class="d" id="HSE_REQ_IS_KEEP_CONN"><code>const val HSE_REQ_IS_KEEP_CONN: UInt = 0x3f0u</code></div>
+<div class="d" id="HSE_REQ_ASYNC_READ_CLIENT"><code>const val HSE_REQ_ASYNC_READ_CLIENT: UInt = 0x3f2u</code></div>
+<div class="d" id="HSE_REQ_GET_IMPERSONATION_TOKEN"><code>const val HSE_REQ_GET_IMPERSONATION_TOKEN: UInt = 0x3f3u</code></div>
+<div class="d" id="HSE_REQ_MAP_URL_TO_PATH_EX"><code>const val HSE_REQ_MAP_URL_TO_PATH_EX: UInt = 0x3f4u</code></div>
+<div class="d" id="HSE_REQ_ABORTIVE_CLOSE"><code>const val HSE_REQ_ABORTIVE_CLOSE: UInt = 0x3f6u</code></div>
+<div class="d" id="HSE_REQ_GET_CERT_INFO_EX"><code>const val HSE_REQ_GET_CERT_INFO_EX: UInt = 0x3f7u</code></div>
+<div class="d" id="HSE_REQ_SEND_RESPONSE_HEADER_EX"><code>const val HSE_REQ_SEND_RESPONSE_HEADER_EX: UInt = 0x3f8u</code></div>
+<div class="d" id="HSE_REQ_CLOSE_CONNECTION"><code>const val HSE_REQ_CLOSE_CONNECTION: UInt = 0x3f9u</code></div>
+<div class="d" id="HSE_REQ_IS_CONNECTED"><code>const val HSE_REQ_IS_CONNECTED: UInt = 0x3fau</code></div>
+<div class="d" id="HSE_REQ_MAP_UNICODE_URL_TO_PATH"><code>const val HSE_REQ_MAP_UNICODE_URL_TO_PATH: UInt = 0x3ffu</code></div>
+<div class="d" id="HSE_REQ_MAP_UNICODE_URL_TO_PATH_EX"><code>const val HSE_REQ_MAP_UNICODE_URL_TO_PATH_EX: UInt = 0x400u</code></div>
+<div class="d" id="HSE_REQ_EXEC_UNICODE_URL"><code>const val HSE_REQ_EXEC_UNICODE_URL: UInt = 0x401u</code></div>
+<div class="d" id="HSE_REQ_EXEC_URL"><code>const val HSE_REQ_EXEC_URL: UInt = 0x402u</code></div>
+<div class="d" id="HSE_REQ_GET_EXEC_URL_STATUS"><code>const val HSE_REQ_GET_EXEC_URL_STATUS: UInt = 0x403u</code></div>
+<div class="d" id="HSE_REQ_SEND_CUSTOM_ERROR"><code>const val HSE_REQ_SEND_CUSTOM_ERROR: UInt = 0x404u</code></div>
+<div class="d" id="HSE_REQ_IS_IN_PROCESS"><code>const val HSE_REQ_IS_IN_PROCESS: UInt = 0x406u</code></div>
+<div class="d" id="HSE_REQ_REPORT_UNHEALTHY"><code>const val HSE_REQ_REPORT_UNHEALTHY: UInt = 0x408u</code></div>
+<div class="d" id="HSE_REQ_NORMALIZE_URL"><code>const val HSE_REQ_NORMALIZE_URL: UInt = 0x409u</code></div>
+<div class="d" id="HSE_REQ_VECTOR_SEND"><code>const val HSE_REQ_VECTOR_SEND: UInt = 0x40du</code></div>
+<div class="d" id="HSE_REQ_GET_ANONYMOUS_TOKEN"><code>const val HSE_REQ_GET_ANONYMOUS_TOKEN: UInt = 0x40eu</code></div>
+<div class="d" id="HSE_REQ_GET_CACHE_INVALIDATION_CALLBACK"><code>const val HSE_REQ_GET_CACHE_INVALIDATION_CALLBACK: UInt = 0x410u</code></div>
+<div class="d" id="HSE_REQ_GET_UNICODE_ANONYMOUS_TOKEN"><code>const val HSE_REQ_GET_UNICODE_ANONYMOUS_TOKEN: UInt = 0x411u</code></div>
+<div class="d" id="HSE_REQ_GET_TRACE_INFO"><code>const val HSE_REQ_GET_TRACE_INFO: UInt = 0x412u</code></div>
+<div class="d" id="HSE_REQ_SET_FLUSH_FLAG"><code>const val HSE_REQ_SET_FLUSH_FLAG: UInt = 0x413u</code></div>
+<div class="d" id="HSE_REQ_GET_TRACE_INFO_EX"><code>const val HSE_REQ_GET_TRACE_INFO_EX: UInt = 0x414u</code></div>
+<div class="d" id="HSE_REQ_RAISE_TRACE_EVENT"><code>const val HSE_REQ_RAISE_TRACE_EVENT: UInt = 0x415u</code></div>
+<div class="d" id="HSE_REQ_GET_CONFIG_OBJECT"><code>const val HSE_REQ_GET_CONFIG_OBJECT: UInt = 0x416u</code></div>
+<div class="d" id="HSE_REQ_GET_WORKER_PROCESS_SETTINGS"><code>const val HSE_REQ_GET_WORKER_PROCESS_SETTINGS: UInt = 0x417u</code></div>
+<div class="d" id="HSE_REQ_GET_PROTOCOL_MANAGER_CUSTOM_INTERFACE_CALLBACK"><code>const val HSE_REQ_GET_PROTOCOL_MANAGER_CUSTOM_INTERFACE_CALLBACK: UInt = 0x418u</code></div>
+<div class="d" id="HSE_REQ_CANCEL_IO"><code>const val HSE_REQ_CANCEL_IO: UInt = 0x419u</code></div>
+<div class="d" id="HSE_REQ_GET_CHANNEL_BINDING_TOKEN"><code>const val HSE_REQ_GET_CHANNEL_BINDING_TOKEN: UInt = 0x41au</code></div>
+<div class="d" id="HSE_TERM_ADVISORY_UNLOAD"><code>const val HSE_TERM_ADVISORY_UNLOAD: UInt = 0x1u</code></div>
+<div class="d" id="HSE_TERM_MUST_UNLOAD"><code>const val HSE_TERM_MUST_UNLOAD: UInt = 0x2u</code></div>
+<div class="d" id="HSE_IO_SYNC"><code>const val HSE_IO_SYNC: UInt = 0x1u</code></div>
+<div class="d" id="HSE_IO_ASYNC"><code>const val HSE_IO_ASYNC: UInt = 0x2u</code></div>
+<div class="d" id="HSE_IO_DISCONNECT_AFTER_SEND"><code>const val HSE_IO_DISCONNECT_AFTER_SEND: UInt = 0x4u</code></div>
+<div class="d" id="HSE_IO_SEND_HEADERS"><code>const val HSE_IO_SEND_HEADERS: UInt = 0x8u</code></div>
+<div class="d" id="HSE_IO_NODELAY"><code>const val HSE_IO_NODELAY: UInt = 0x1000u</code></div>
+<div class="d" id="HSE_IO_FINAL_SEND"><code>const val HSE_IO_FINAL_SEND: UInt = 0x10u</code></div>
+<div class="d" id="HSE_IO_CACHE_RESPONSE"><code>const val HSE_IO_CACHE_RESPONSE: UInt = 0x20u</code></div>
+<div class="d" id="HSE_IO_TRY_SKIP_CUSTOM_ERRORS"><code>const val HSE_IO_TRY_SKIP_CUSTOM_ERRORS: UInt = 0x40u</code></div>
+<div class="d" id="HSE_URL_FLAGS_READ"><code>const val HSE_URL_FLAGS_READ: UInt = 0x1u</code></div>
+<div class="d" id="HSE_URL_FLAGS_WRITE"><code>const val HSE_URL_FLAGS_WRITE: UInt = 0x2u</code></div>
+<div class="d" id="HSE_URL_FLAGS_EXECUTE"><code>const val HSE_URL_FLAGS_EXECUTE: UInt = 0x4u</code></div>
+<div class="d" id="HSE_URL_FLAGS_SSL"><code>const val HSE_URL_FLAGS_SSL: UInt = 0x8u</code></div>
+<div class="d" id="HSE_URL_FLAGS_DONT_CACHE"><code>const val HSE_URL_FLAGS_DONT_CACHE: UInt = 0x10u</code></div>
+<div class="d" id="HSE_URL_FLAGS_NEGO_CERT"><code>const val HSE_URL_FLAGS_NEGO_CERT: UInt = 0x20u</code></div>
+<div class="d" id="HSE_URL_FLAGS_REQUIRE_CERT"><code>const val HSE_URL_FLAGS_REQUIRE_CERT: UInt = 0x40u</code></div>
+<div class="d" id="HSE_URL_FLAGS_MAP_CERT"><code>const val HSE_URL_FLAGS_MAP_CERT: UInt = 0x80u</code></div>
+<div class="d" id="HSE_URL_FLAGS_SSL128"><code>const val HSE_URL_FLAGS_SSL128: UInt = 0x100u</code></div>
+<div class="d" id="HSE_URL_FLAGS_SCRIPT"><code>const val HSE_URL_FLAGS_SCRIPT: UInt = 0x200u</code></div>
+<div class="d" id="HSE_URL_FLAGS_MASK"><code>const val HSE_URL_FLAGS_MASK: UInt = 0x3ffu</code></div>
+<div class="d" id="HSE_EXEC_URL_NO_HEADERS"><code>const val HSE_EXEC_URL_NO_HEADERS: UInt = 0x2u</code></div>
+<div class="d" id="HSE_EXEC_URL_IGNORE_CURRENT_INTERCEPTOR"><code>const val HSE_EXEC_URL_IGNORE_CURRENT_INTERCEPTOR: UInt = 0x4u</code></div>
+<div class="d" id="HSE_EXEC_URL_IGNORE_VALIDATION_AND_RANGE"><code>const val HSE_EXEC_URL_IGNORE_VALIDATION_AND_RANGE: UInt = 0x10u</code></div>
+<div class="d" id="HSE_EXEC_URL_DISABLE_CUSTOM_ERROR"><code>const val HSE_EXEC_URL_DISABLE_CUSTOM_ERROR: UInt = 0x20u</code></div>
+<div class="d" id="HSE_EXEC_URL_SSI_CMD"><code>const val HSE_EXEC_URL_SSI_CMD: UInt = 0x40u</code></div>
+<div class="d" id="HSE_EXEC_URL_HTTP_CACHE_ELIGIBLE"><code>const val HSE_EXEC_URL_HTTP_CACHE_ELIGIBLE: UInt = 0x80u</code></div>
+<div class="d" id="HSE_VECTOR_ELEMENT_TYPE_MEMORY_BUFFER"><code>const val HSE_VECTOR_ELEMENT_TYPE_MEMORY_BUFFER: UInt = 0x0u</code></div>
+<div class="d" id="HSE_VECTOR_ELEMENT_TYPE_FILE_HANDLE"><code>const val HSE_VECTOR_ELEMENT_TYPE_FILE_HANDLE: UInt = 0x1u</code></div>
+<div class="d" id="HSE_APP_FLAG_IN_PROCESS"><code>const val HSE_APP_FLAG_IN_PROCESS: UInt = 0x0u</code></div>
+<div class="d" id="HSE_APP_FLAG_ISOLATED_OOP"><code>const val HSE_APP_FLAG_ISOLATED_OOP: UInt = 0x1u</code></div>
+<div class="d" id="HSE_APP_FLAG_POOLED_OOP"><code>const val HSE_APP_FLAG_POOLED_OOP: UInt = 0x2u</code></div>
+<div class="d" id="SF_MAX_USERNAME"><code>const val SF_MAX_USERNAME: UInt = 0x101u</code></div>
+<div class="d" id="SF_MAX_PASSWORD"><code>const val SF_MAX_PASSWORD: UInt = 0x101u</code></div>
+<div class="d" id="SF_MAX_AUTH_TYPE"><code>const val SF_MAX_AUTH_TYPE: UInt = 0x21u</code></div>
+<div class="d" id="SF_MAX_FILTER_DESC_LEN"><code>const val SF_MAX_FILTER_DESC_LEN: UInt = 0x101u</code></div>
+<div class="d" id="SF_DENIED_LOGON"><code>const val SF_DENIED_LOGON: UInt = 0x1u</code></div>
+<div class="d" id="SF_DENIED_RESOURCE"><code>const val SF_DENIED_RESOURCE: UInt = 0x2u</code></div>
+<div class="d" id="SF_DENIED_FILTER"><code>const val SF_DENIED_FILTER: UInt = 0x4u</code></div>
+<div class="d" id="SF_DENIED_APPLICATION"><code>const val SF_DENIED_APPLICATION: UInt = 0x8u</code></div>
+<div class="d" id="SF_DENIED_BY_CONFIG"><code>const val SF_DENIED_BY_CONFIG: UInt = 0x10000u</code></div>
+<div class="d" id="SF_NOTIFY_SECURE_PORT"><code>const val SF_NOTIFY_SECURE_PORT: UInt = 0x1u</code></div>
+<div class="d" id="SF_NOTIFY_NONSECURE_PORT"><code>const val SF_NOTIFY_NONSECURE_PORT: UInt = 0x2u</code></div>
+<div class="d" id="SF_NOTIFY_READ_RAW_DATA"><code>const val SF_NOTIFY_READ_RAW_DATA: UInt = 0x8000u</code></div>
+<div class="d" id="SF_NOTIFY_PREPROC_HEADERS"><code>const val SF_NOTIFY_PREPROC_HEADERS: UInt = 0x4000u</code></div>
+<div class="d" id="SF_NOTIFY_AUTHENTICATION"><code>const val SF_NOTIFY_AUTHENTICATION: UInt = 0x2000u</code></div>
+<div class="d" id="SF_NOTIFY_URL_MAP"><code>const val SF_NOTIFY_URL_MAP: UInt = 0x1000u</code></div>
+<div class="d" id="SF_NOTIFY_ACCESS_DENIED"><code>const val SF_NOTIFY_ACCESS_DENIED: UInt = 0x800u</code></div>
+<div class="d" id="SF_NOTIFY_SEND_RESPONSE"><code>const val SF_NOTIFY_SEND_RESPONSE: UInt = 0x40u</code></div>
+<div class="d" id="SF_NOTIFY_SEND_RAW_DATA"><code>const val SF_NOTIFY_SEND_RAW_DATA: UInt = 0x400u</code></div>
+<div class="d" id="SF_NOTIFY_LOG"><code>const val SF_NOTIFY_LOG: UInt = 0x200u</code></div>
+<div class="d" id="SF_NOTIFY_END_OF_REQUEST"><code>const val SF_NOTIFY_END_OF_REQUEST: UInt = 0x80u</code></div>
+<div class="d" id="SF_NOTIFY_END_OF_NET_SESSION"><code>const val SF_NOTIFY_END_OF_NET_SESSION: UInt = 0x100u</code></div>
+<div class="d" id="SF_NOTIFY_AUTH_COMPLETE"><code>const val SF_NOTIFY_AUTH_COMPLETE: UInt = 0x4000000u</code></div>
+<div class="d" id="SF_NOTIFY_ORDER_HIGH"><code>const val SF_NOTIFY_ORDER_HIGH: UInt = 0x80000u</code></div>
+<div class="d" id="SF_NOTIFY_ORDER_MEDIUM"><code>const val SF_NOTIFY_ORDER_MEDIUM: UInt = 0x40000u</code></div>
+<div class="d" id="SF_NOTIFY_ORDER_LOW"><code>const val SF_NOTIFY_ORDER_LOW: UInt = 0x20000u</code></div>
+<div class="d" id="SF_NOTIFY_ORDER_DEFAULT"><code>const val SF_NOTIFY_ORDER_DEFAULT: UInt = 0x20000u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_BASE"><code>const val DISPID_HTTPREQUEST_BASE: UInt = 0x1u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_OPEN"><code>const val DISPID_HTTPREQUEST_OPEN: UInt = 0x1u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_SETREQUESTHEADER"><code>const val DISPID_HTTPREQUEST_SETREQUESTHEADER: UInt = 0x2u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_GETRESPONSEHEADER"><code>const val DISPID_HTTPREQUEST_GETRESPONSEHEADER: UInt = 0x3u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_GETALLRESPONSEHEADERS"><code>const val DISPID_HTTPREQUEST_GETALLRESPONSEHEADERS: UInt = 0x4u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_SEND"><code>const val DISPID_HTTPREQUEST_SEND: UInt = 0x5u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_OPTION"><code>const val DISPID_HTTPREQUEST_OPTION: UInt = 0x6u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_STATUS"><code>const val DISPID_HTTPREQUEST_STATUS: UInt = 0x7u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_STATUSTEXT"><code>const val DISPID_HTTPREQUEST_STATUSTEXT: UInt = 0x8u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_RESPONSETEXT"><code>const val DISPID_HTTPREQUEST_RESPONSETEXT: UInt = 0x9u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_RESPONSEBODY"><code>const val DISPID_HTTPREQUEST_RESPONSEBODY: UInt = 0xau</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_RESPONSESTREAM"><code>const val DISPID_HTTPREQUEST_RESPONSESTREAM: UInt = 0xbu</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_ABORT"><code>const val DISPID_HTTPREQUEST_ABORT: UInt = 0xcu</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_SETPROXY"><code>const val DISPID_HTTPREQUEST_SETPROXY: UInt = 0xdu</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_SETCREDENTIALS"><code>const val DISPID_HTTPREQUEST_SETCREDENTIALS: UInt = 0xeu</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_WAITFORRESPONSE"><code>const val DISPID_HTTPREQUEST_WAITFORRESPONSE: UInt = 0xfu</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_SETTIMEOUTS"><code>const val DISPID_HTTPREQUEST_SETTIMEOUTS: UInt = 0x10u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_SETCLIENTCERTIFICATE"><code>const val DISPID_HTTPREQUEST_SETCLIENTCERTIFICATE: UInt = 0x11u</code></div>
+<div class="d" id="DISPID_HTTPREQUEST_SETAUTOLOGONPOLICY"><code>const val DISPID_HTTPREQUEST_SETAUTOLOGONPOLICY: UInt = 0x12u</code></div>
+<div class="d" id="HTTP_TRACE_EVENT_FLAG_STATIC_DESCRIPTIVE_FIELDS"><code>const val HTTP_TRACE_EVENT_FLAG_STATIC_DESCRIPTIVE_FIELDS: UInt = 0x1u</code></div>
+<div class="d" id="HTTP_TRACE_LEVEL_START"><code>const val HTTP_TRACE_LEVEL_START: UInt = 0x6u</code></div>
+<div class="d" id="HTTP_TRACE_LEVEL_END"><code>const val HTTP_TRACE_LEVEL_END: UInt = 0x7u</code></div>
+<div class="d" id="GUID_IIS_ALL_TRACE_PROVIDERS"><code>val GUID_IIS_ALL_TRACE_PROVIDERS: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_IIS_WWW_SERVER_TRACE_PROVIDER"><code>val GUID_IIS_WWW_SERVER_TRACE_PROVIDER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_IIS_WWW_SERVER_V2_TRACE_PROVIDER"><code>val GUID_IIS_WWW_SERVER_V2_TRACE_PROVIDER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_IIS_ASPNET_TRACE_PROVIDER"><code>val GUID_IIS_ASPNET_TRACE_PROVIDER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_IIS_ASP_TRACE_TRACE_PROVIDER"><code>val GUID_IIS_ASP_TRACE_TRACE_PROVIDER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_IIS_WWW_GLOBAL_TRACE_PROVIDER"><code>val GUID_IIS_WWW_GLOBAL_TRACE_PROVIDER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_IIS_ISAPI_TRACE_PROVIDER"><code>val GUID_IIS_ISAPI_TRACE_PROVIDER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WEB_CORE_DLL_NAME"><code>const val WEB_CORE_DLL_NAME: String = &quot;hwebcore.dll&quot;</code></div>
+<div class="d" id="WEB_CORE_ACTIVATE_DLL_ENTRY"><code>const val WEB_CORE_ACTIVATE_DLL_ENTRY: String = &quot;WebCoreActivate&quot;</code></div>
+<div class="d" id="WEB_CORE_SHUTDOWN_DLL_ENTRY"><code>const val WEB_CORE_SHUTDOWN_DLL_ENTRY: String = &quot;WebCoreShutdown&quot;</code></div>
+<div class="d" id="WEB_CORE_SET_METADATA_DLL_ENTRY"><code>const val WEB_CORE_SET_METADATA_DLL_ENTRY: String = &quot;WebCoreSetMetadata&quot;</code></div>
+<div class="d" id="FTP_ACCESS_NONE"><code>const val FTP_ACCESS_NONE: Int = 0</code></div>
+<div class="d" id="FTP_ACCESS_READ"><code>const val FTP_ACCESS_READ: Int = 1</code></div>
+<div class="d" id="FTP_ACCESS_WRITE"><code>const val FTP_ACCESS_WRITE: Int = 2</code></div>
+<div class="d" id="FTP_ACCESS_READ_WRITE"><code>const val FTP_ACCESS_READ_WRITE: Int = 3</code></div>
+<div class="d" id="FTP_PROCESS_CONTINUE"><code>const val FTP_PROCESS_CONTINUE: Int = 0</code></div>
+<div class="d" id="FTP_PROCESS_CLOSE_SESSION"><code>const val FTP_PROCESS_CLOSE_SESSION: Int = 1</code></div>
+<div class="d" id="FTP_PROCESS_TERMINATE_SESSION"><code>const val FTP_PROCESS_TERMINATE_SESSION: Int = 2</code></div>
+<div class="d" id="FTP_PROCESS_REJECT_COMMAND"><code>const val FTP_PROCESS_REJECT_COMMAND: Int = 3</code></div>
+<div class="d" id="FtpProvider"><code>val FtpProvider: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_BYTE"><code>const val HTTP_TRACE_TYPE_BYTE: Int = 17</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_USHORT"><code>const val HTTP_TRACE_TYPE_USHORT: Int = 18</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_ULONG"><code>const val HTTP_TRACE_TYPE_ULONG: Int = 19</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_ULONGLONG"><code>const val HTTP_TRACE_TYPE_ULONGLONG: Int = 21</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_CHAR"><code>const val HTTP_TRACE_TYPE_CHAR: Int = 16</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_SHORT"><code>const val HTTP_TRACE_TYPE_SHORT: Int = 2</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_LONG"><code>const val HTTP_TRACE_TYPE_LONG: Int = 3</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_LONGLONG"><code>const val HTTP_TRACE_TYPE_LONGLONG: Int = 20</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_LPCWSTR"><code>const val HTTP_TRACE_TYPE_LPCWSTR: Int = 31</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_LPCSTR"><code>const val HTTP_TRACE_TYPE_LPCSTR: Int = 30</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_LPCGUID"><code>const val HTTP_TRACE_TYPE_LPCGUID: Int = 72</code></div>
+<div class="d" id="HTTP_TRACE_TYPE_BOOL"><code>const val HTTP_TRACE_TYPE_BOOL: Int = 11</code></div>
+<div class="d" id="ALL_METADATA"><code>const val ALL_METADATA: Int = 0</code></div>
+<div class="d" id="DWORD_METADATA"><code>const val DWORD_METADATA: Int = 1</code></div>
+<div class="d" id="STRING_METADATA"><code>const val STRING_METADATA: Int = 2</code></div>
+<div class="d" id="BINARY_METADATA"><code>const val BINARY_METADATA: Int = 3</code></div>
+<div class="d" id="EXPANDSZ_METADATA"><code>const val EXPANDSZ_METADATA: Int = 4</code></div>
+<div class="d" id="MULTISZ_METADATA"><code>const val MULTISZ_METADATA: Int = 5</code></div>
+<div class="d" id="INVALID_END_METADATA"><code>const val INVALID_END_METADATA: Int = 6</code></div>
+<div class="d" id="SF_PROPERTY_SSL_CTXT"><code>const val SF_PROPERTY_SSL_CTXT: Int = 0</code></div>
+<div class="d" id="SF_PROPERTY_INSTANCE_NUM_ID"><code>const val SF_PROPERTY_INSTANCE_NUM_ID: Int = 1</code></div>
+<div class="d" id="SF_REQ_SEND_RESPONSE_HEADER"><code>const val SF_REQ_SEND_RESPONSE_HEADER: Int = 0</code></div>
+<div class="d" id="SF_REQ_ADD_HEADERS_ON_DENIAL"><code>const val SF_REQ_ADD_HEADERS_ON_DENIAL: Int = 1</code></div>
+<div class="d" id="SF_REQ_SET_NEXT_READ_SIZE"><code>const val SF_REQ_SET_NEXT_READ_SIZE: Int = 2</code></div>
+<div class="d" id="SF_REQ_SET_PROXY_INFO"><code>const val SF_REQ_SET_PROXY_INFO: Int = 3</code></div>
+<div class="d" id="SF_REQ_GET_CONNID"><code>const val SF_REQ_GET_CONNID: Int = 4</code></div>
+<div class="d" id="SF_REQ_SET_CERTIFICATE_INFO"><code>const val SF_REQ_SET_CERTIFICATE_INFO: Int = 5</code></div>
+<div class="d" id="SF_REQ_GET_PROPERTY"><code>const val SF_REQ_GET_PROPERTY: Int = 6</code></div>
+<div class="d" id="SF_REQ_NORMALIZE_URL"><code>const val SF_REQ_NORMALIZE_URL: Int = 7</code></div>
+<div class="d" id="SF_REQ_DISABLE_NOTIFICATIONS"><code>const val SF_REQ_DISABLE_NOTIFICATIONS: Int = 8</code></div>
+<div class="d" id="SF_STATUS_REQ_FINISHED"><code>const val SF_STATUS_REQ_FINISHED: Int = 134217728</code></div>
+<div class="d" id="SF_STATUS_REQ_FINISHED_KEEP_CONN"><code>const val SF_STATUS_REQ_FINISHED_KEEP_CONN: Int = 134217729</code></div>
+<div class="d" id="SF_STATUS_REQ_NEXT_NOTIFICATION"><code>const val SF_STATUS_REQ_NEXT_NOTIFICATION: Int = 134217730</code></div>
+<div class="d" id="SF_STATUS_REQ_HANDLED_NOTIFICATION"><code>const val SF_STATUS_REQ_HANDLED_NOTIFICATION: Int = 134217731</code></div>
+<div class="d" id="SF_STATUS_REQ_ERROR"><code>const val SF_STATUS_REQ_ERROR: Int = 134217732</code></div>
+<div class="d" id="SF_STATUS_REQ_READ_NEXT"><code>const val SF_STATUS_REQ_READ_NEXT: Int = 134217733</code></div>
+</main>
+</body>
+</html>

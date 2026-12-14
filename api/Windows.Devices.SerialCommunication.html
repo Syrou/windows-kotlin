@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.SerialCommunication</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.SerialCommunication</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-serialcommunication:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.serialcommunication.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.serialcommunication">Microsoft's documentation of Windows.Devices.SerialCommunication</a></p>
+<h2>Types</h2>
+<div class="d" id="ErrorReceivedEventArgs"><code>class ErrorReceivedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.SerialCommunication.ErrorReceivedEventArgs">Microsoft</a><ul><li><code>val error: Int</code></li><li><code>ErrorReceivedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PinChangedEventArgs"><code>class PinChangedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.SerialCommunication.PinChangedEventArgs">Microsoft</a><ul><li><code>val pinChange: Int</code></li><li><code>PinChangedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SerialDevice"><code>class SerialDevice(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.SerialCommunication.SerialDevice">Microsoft</a><ul><li><code>var baudRate: UInt</code></li><li><code>var breakSignalState: Boolean</code></li><li><code>val bytesReceived: UInt</code></li><li><code>val carrierDetectState: Boolean</code></li><li><code>val clearToSendState: Boolean</code></li><li><code>var dataBits: UShort</code></li><li><code>val dataSetReadyState: Boolean</code></li><li><code>var handshake: Int</code></li><li><code>var isDataTerminalReadyEnabled: Boolean</code></li><li><code>var isRequestToSendEnabled: Boolean</code></li><li><code>var parity: Int</code></li><li><code>val portName: String</code></li><li><code>var readTimeout: windows.foundation.TimeSpan</code></li><li><code>var stopBits: Int</code></li><li><code>val usbVendorId: UShort</code></li><li><code>val usbProductId: UShort</code></li><li><code>var writeTimeout: windows.foundation.TimeSpan</code></li><li><code>val inputStream: windows.storage.streams.IInputStream?</code></li><li><code>val outputStream: windows.storage.streams.IOutputStream?</code></li><li><code>fun onErrorReceived(handler: (windows.devices.serialcommunication.SerialDevice?, windows.devices.serialcommunication.ErrorReceivedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onPinChanged(handler: (windows.devices.serialcommunication.SerialDevice?, windows.devices.serialcommunication.PinChangedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun close(): Unit</code></li><li><code>SerialDevice.IID: CValue&lt;GUID&gt;</code></li><li><code>SerialDevice.getDeviceSelector(): String</code></li><li><code>SerialDevice.getDeviceSelector(portName: String): String</code></li><li><code>SerialDevice.getDeviceSelectorFromUsbVidPid(vendorId: UShort, productId: UShort): String</code></li></ul></div>
+<div class="d" id="SerialError"><code>object SerialError</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.SerialCommunication.SerialError">Microsoft</a><ul><li><code>const val Frame: Int = 0</code></li><li><code>const val BufferOverrun: Int = 1</code></li><li><code>const val ReceiveFull: Int = 2</code></li><li><code>const val ReceiveParity: Int = 3</code></li><li><code>const val TransmitFull: Int = 4</code></li></ul></div>
+<div class="d" id="SerialHandshake"><code>object SerialHandshake</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.SerialCommunication.SerialHandshake">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val RequestToSend: Int = 1</code></li><li><code>const val XOnXOff: Int = 2</code></li><li><code>const val RequestToSendXOnXOff: Int = 3</code></li></ul></div>
+<div class="d" id="SerialParity"><code>object SerialParity</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.SerialCommunication.SerialParity">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val Odd: Int = 1</code></li><li><code>const val Even: Int = 2</code></li><li><code>const val Mark: Int = 3</code></li><li><code>const val Space: Int = 4</code></li></ul></div>
+<div class="d" id="SerialPinChange"><code>object SerialPinChange</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.SerialCommunication.SerialPinChange">Microsoft</a><ul><li><code>const val BreakSignal: Int = 0</code></li><li><code>const val CarrierDetect: Int = 1</code></li><li><code>const val ClearToSend: Int = 2</code></li><li><code>const val DataSetReady: Int = 3</code></li><li><code>const val RingIndicator: Int = 4</code></li></ul></div>
+<div class="d" id="SerialStopBitCount"><code>object SerialStopBitCount</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.SerialCommunication.SerialStopBitCount">Microsoft</a><ul><li><code>const val One: Int = 0</code></li><li><code>const val OnePointFive: Int = 1</code></li><li><code>const val Two: Int = 2</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_SerialDevice"><code>val IID_IAsyncOperation_SerialDevice: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

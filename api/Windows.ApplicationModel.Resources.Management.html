@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.Resources.Management</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.Resources.Management</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-resources-management:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.resources.management.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.resources.management">Microsoft's documentation of Windows.ApplicationModel.Resources.Management</a></p>
+<h2>Types</h2>
+<div class="d" id="IMapView_String_String"><code>class IMapView_String_String(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>fun lookup(key: String): String</code></li><li><code>val size: UInt</code></li><li><code>operator fun contains(key: String): Boolean</code></li><li><code>IMapView_String_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_IndexedResourceQualifier"><code>class IVectorView_IndexedResourceQualifier(ptr: COpaquePointer) : ComVector&lt;windows.applicationmodel.resources.management.IndexedResourceQualifier?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.applicationmodel.resources.management.IndexedResourceQualifier?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_IndexedResourceQualifier.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IndexedResourceCandidate"><code>class IndexedResourceCandidate(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Resources.Management.IndexedResourceCandidate">Microsoft</a><ul><li><code>val type: Int</code></li><li><code>val uri: windows.foundation.Uri?</code></li><li><code>val metadata: windows.applicationmodel.resources.management.IMapView_String_String?</code></li><li><code>val qualifiers: windows.applicationmodel.resources.management.IVectorView_IndexedResourceQualifier?</code></li><li><code>val valueAsString: String</code></li><li><code>fun getQualifierValue(qualifierName: String): String</code></li><li><code>IndexedResourceCandidate.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IndexedResourceQualifier"><code>class IndexedResourceQualifier(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Resources.Management.IndexedResourceQualifier">Microsoft</a><ul><li><code>val qualifierName: String</code></li><li><code>val qualifierValue: String</code></li><li><code>IndexedResourceQualifier.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IndexedResourceType"><code>object IndexedResourceType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Resources.Management.IndexedResourceType">Microsoft</a><ul><li><code>const val String: Int = 0</code></li><li><code>const val Path: Int = 1</code></li><li><code>const val EmbeddedData: Int = 2</code></li></ul></div>
+<div class="d" id="IVectorView_IndexedResourceCandidate"><code>class IVectorView_IndexedResourceCandidate(ptr: COpaquePointer) : ComVector&lt;windows.applicationmodel.resources.management.IndexedResourceCandidate?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.applicationmodel.resources.management.IndexedResourceCandidate?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_IndexedResourceCandidate.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ResourceIndexer"><code>class ResourceIndexer(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Resources.Management.ResourceIndexer">Microsoft</a><ul><li><code>constructor(projectRoot: windows.foundation.Uri?)</code></li><li><code>constructor(projectRoot: windows.foundation.Uri?, extensionDllPath: windows.foundation.Uri?)</code></li><li><code>fun indexFilePath(filePath: windows.foundation.Uri?): windows.applicationmodel.resources.management.IndexedResourceCandidate?</code></li><li><code>ResourceIndexer.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IMapView_String_String"><code>val IID_IMapView_String_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_IndexedResourceQualifier"><code>val IID_IVectorView_IndexedResourceQualifier: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_IVectorView_IndexedResourceCandidate"><code>val IID_IAsyncOperation_IVectorView_IndexedResourceCandidate: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

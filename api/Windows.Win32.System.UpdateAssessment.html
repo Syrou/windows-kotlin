@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.UpdateAssessment</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.UpdateAssessment</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-updateassessment:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.updateassessment.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CloudCampaignAssessment"><code>class CloudCampaignAssessment(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var name: COpaquePointer?</code></li><li><code>var tool: COpaquePointer?</code></li></ul></div>
+<div class="d" id="IWaaSAssessor"><code>open class IWaaSAssessor(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/waasapi/nn-waasapi-iwaasassessor">Microsoft</a><ul><li><code>fun GetOSUpdateAssessment(result: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetOSUpdateAssessment(result: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWaaSAssessor.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWaaSAssessorImpl"><code>interface IWaaSAssessorImpl</code><ul><li><code>fun GetOSUpdateAssessment(result: COpaquePointer?): Int</code></li><li><code>IWaaSAssessorImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWaaSAssessorImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="OSUpdateAssessment"><code>class OSUpdateAssessment(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/waasapitypes/ns-waasapitypes-osupdateassessment">Microsoft</a><ul><li><code>var isEndOfSupport: Int</code></li><li><code>val assessmentForCurrent: UpdateAssessment</code></li><li><code>val assessmentForUpToDate: UpdateAssessment</code></li><li><code>var securityStatus: Int</code></li><li><code>val assessmentTime: platform.windows.FILETIME</code></li><li><code>val releaseInfoTime: platform.windows.FILETIME</code></li><li><code>var currentOSBuild: COpaquePointer?</code></li><li><code>val currentOSReleaseTime: platform.windows.FILETIME</code></li><li><code>var upToDateOSBuild: COpaquePointer?</code></li><li><code>val upToDateOSReleaseTime: platform.windows.FILETIME</code></li></ul></div>
+<div class="d" id="UpdateAssessment"><code>class UpdateAssessment(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/waasapitypes/ns-waasapitypes-updateassessment">Microsoft</a><ul><li><code>var status: Int</code></li><li><code>var impact: Int</code></li><li><code>var daysOutOfDate: UInt</code></li></ul></div>
+<div class="d" id="UpdateAssessmentStatus"><code>typealias UpdateAssessmentStatus = Int</code> <a href="https://learn.microsoft.com/windows/win32/SysInfo/updateassessmentstatus">Microsoft</a></div>
+<div class="d" id="UpdateImpactLevel"><code>typealias UpdateImpactLevel = Int</code> <a href="https://learn.microsoft.com/windows/win32/SysInfo/updateimpactlevel">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="UpdateAssessmentStatus_Latest"><code>const val UpdateAssessmentStatus_Latest: Int = 0</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestSoftRestriction"><code>const val UpdateAssessmentStatus_NotLatestSoftRestriction: Int = 1</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestHardRestriction"><code>const val UpdateAssessmentStatus_NotLatestHardRestriction: Int = 2</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestEndOfSupport"><code>const val UpdateAssessmentStatus_NotLatestEndOfSupport: Int = 3</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestServicingTrain"><code>const val UpdateAssessmentStatus_NotLatestServicingTrain: Int = 4</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestDeferredFeature"><code>const val UpdateAssessmentStatus_NotLatestDeferredFeature: Int = 5</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestDeferredQuality"><code>const val UpdateAssessmentStatus_NotLatestDeferredQuality: Int = 6</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestPausedFeature"><code>const val UpdateAssessmentStatus_NotLatestPausedFeature: Int = 7</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestPausedQuality"><code>const val UpdateAssessmentStatus_NotLatestPausedQuality: Int = 8</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestManaged"><code>const val UpdateAssessmentStatus_NotLatestManaged: Int = 9</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestUnknown"><code>const val UpdateAssessmentStatus_NotLatestUnknown: Int = 10</code></div>
+<div class="d" id="UpdateAssessmentStatus_NotLatestTargetedVersion"><code>const val UpdateAssessmentStatus_NotLatestTargetedVersion: Int = 11</code></div>
+<div class="d" id="UpdateImpactLevel_None"><code>const val UpdateImpactLevel_None: Int = 0</code></div>
+<div class="d" id="UpdateImpactLevel_Low"><code>const val UpdateImpactLevel_Low: Int = 1</code></div>
+<div class="d" id="UpdateImpactLevel_Medium"><code>const val UpdateImpactLevel_Medium: Int = 2</code></div>
+<div class="d" id="UpdateImpactLevel_High"><code>const val UpdateImpactLevel_High: Int = 3</code></div>
+<div class="d" id="WaaSAssessor"><code>val WaaSAssessor: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

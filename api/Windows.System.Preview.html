@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.System.Preview</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.System.Preview</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-system-preview:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.system.preview.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.system.preview">Microsoft's documentation of Windows.System.Preview</a></p>
+<h2>Types</h2>
+<div class="d" id="HingeState"><code>object HingeState</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Preview.HingeState">Microsoft</a><ul><li><code>const val Unknown: Int = 0</code></li><li><code>const val Closed: Int = 1</code></li><li><code>const val Concave: Int = 2</code></li><li><code>const val Flat: Int = 3</code></li><li><code>const val Convex: Int = 4</code></li><li><code>const val Full: Int = 5</code></li></ul></div>
+<div class="d" id="TwoPanelHingedDevicePosturePreview"><code>class TwoPanelHingedDevicePosturePreview(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Preview.TwoPanelHingedDevicePosturePreview">Microsoft</a><ul><li><code>fun onPostureChanged(handler: (windows.system.preview.TwoPanelHingedDevicePosturePreview?, windows.system.preview.TwoPanelHingedDevicePosturePreviewReadingChangedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>TwoPanelHingedDevicePosturePreview.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="TwoPanelHingedDevicePosturePreviewReading"><code>class TwoPanelHingedDevicePosturePreviewReading(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Preview.TwoPanelHingedDevicePosturePreviewReading">Microsoft</a><ul><li><code>val timestamp: windows.foundation.DateTime</code></li><li><code>val hingeState: Int</code></li><li><code>val panel1Orientation: Int</code></li><li><code>val panel1Id: String</code></li><li><code>val panel2Orientation: Int</code></li><li><code>val panel2Id: String</code></li><li><code>TwoPanelHingedDevicePosturePreviewReading.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="TwoPanelHingedDevicePosturePreviewReadingChangedEventArgs"><code>class TwoPanelHingedDevicePosturePreviewReadingChangedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Preview.TwoPanelHingedDevicePosturePreviewReadingChangedEventArgs">Microsoft</a><ul><li><code>val reading: windows.system.preview.TwoPanelHingedDevicePosturePreviewReading?</code></li><li><code>TwoPanelHingedDevicePosturePreviewReadingChangedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_TwoPanelHingedDevicePosturePreviewReading"><code>val IID_IAsyncOperation_TwoPanelHingedDevicePosturePreviewReading: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_TwoPanelHingedDevicePosturePreview"><code>val IID_IAsyncOperation_TwoPanelHingedDevicePosturePreview: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

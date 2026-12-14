@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Media.ContentRestrictions</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Media.ContentRestrictions</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-media-contentrestrictions:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.media.contentrestrictions.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.media.contentrestrictions">Microsoft's documentation of Windows.Media.ContentRestrictions</a></p>
+<h2>Types</h2>
+<div class="d" id="ContentAccessRestrictionLevel"><code>object ContentAccessRestrictionLevel</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.ContentRestrictions.ContentAccessRestrictionLevel">Microsoft</a><ul><li><code>const val Allow: Int = 0</code></li><li><code>const val Warn: Int = 1</code></li><li><code>const val Block: Int = 2</code></li><li><code>const val Hide: Int = 3</code></li></ul></div>
+<div class="d" id="IReference_UInt32"><code>class IReference_UInt32(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: UInt</code></li><li><code>IReference_UInt32.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ContentRestrictionsBrowsePolicy"><code>class ContentRestrictionsBrowsePolicy(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.ContentRestrictions.ContentRestrictionsBrowsePolicy">Microsoft</a><ul><li><code>val geographicRegion: String</code></li><li><code>val maxBrowsableAgeRating: windows.media.contentrestrictions.IReference_UInt32?</code></li><li><code>val preferredAgeRating: windows.media.contentrestrictions.IReference_UInt32?</code></li><li><code>ContentRestrictionsBrowsePolicy.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="RatedContentCategory"><code>object RatedContentCategory</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.ContentRestrictions.RatedContentCategory">Microsoft</a><ul><li><code>const val General: Int = 0</code></li><li><code>const val Application: Int = 1</code></li><li><code>const val Game: Int = 2</code></li><li><code>const val Movie: Int = 3</code></li><li><code>const val Television: Int = 4</code></li><li><code>const val Music: Int = 5</code></li></ul></div>
+<div class="d" id="IVectorView_String"><code>class IVectorView_String(ptr: COpaquePointer) : ComVector&lt;String&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): String</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVector_String"><code>class IVector_String(ptr: COpaquePointer) : ComVector&lt;String&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): String</code></li><li><code>override val size: UInt</code></li><li><code>fun getView(): windows.media.contentrestrictions.IVectorView_String?</code></li><li><code>operator fun set(index: UInt, value0: String): Unit</code></li><li><code>fun insertAt(index: UInt, value0: String): Unit</code></li><li><code>fun removeAt(index: UInt): Unit</code></li><li><code>fun append(value0: String): Unit</code></li><li><code>fun removeAtEnd(): Unit</code></li><li><code>fun clear(): Unit</code></li><li><code>IVector_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="RatedContentDescription"><code>class RatedContentDescription(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.ContentRestrictions.RatedContentDescription">Microsoft</a><ul><li><code>constructor(id: String, title: String, category: Int)</code></li><li><code>var id: String</code></li><li><code>var title: String</code></li><li><code>var image: windows.storage.streams.IRandomAccessStreamReference?</code></li><li><code>var category: Int</code></li><li><code>var ratings: windows.media.contentrestrictions.IVector_String?</code></li><li><code>RatedContentDescription.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="RatedContentRestrictions"><code>class RatedContentRestrictions(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.ContentRestrictions.RatedContentRestrictions">Microsoft</a><ul><li><code>constructor(maxAgeRating: UInt)</code></li><li><code>constructor()</code></li><li><code>fun onRestrictionsChanged(handler: (Inspectable?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>RatedContentRestrictions.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IReference_UInt32"><code>val IID_IReference_UInt32: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVector_String"><code>val IID_IVector_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_String"><code>val IID_IVectorView_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_ContentRestrictionsBrowsePolicy"><code>val IID_IAsyncOperation_ContentRestrictionsBrowsePolicy: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_ContentAccessRestrictionLevel"><code>val IID_IAsyncOperation_ContentAccessRestrictionLevel: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_Boolean"><code>val IID_IAsyncOperation_Boolean: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

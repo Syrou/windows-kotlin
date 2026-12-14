@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Security.WinTrust</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Security.WinTrust</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-security-wintrust:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.security.wintrust.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CAT_MEMBERINFO"><code>class CAT_MEMBERINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pwszSubjGuid: COpaquePointer?</code></li><li><code>var dwCertVersion: UInt</code></li></ul></div>
+<div class="d" id="CAT_MEMBERINFO2"><code>class CAT_MEMBERINFO2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val SubjectGuid: GUID</code></li><li><code>var dwCertVersion: UInt</code></li></ul></div>
+<div class="d" id="CAT_NAMEVALUE"><code>class CAT_NAMEVALUE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pwszTag: COpaquePointer?</code></li><li><code>var fdwFlags: UInt</code></li><li><code>val Value: windows.win32.security.cryptography.CRYPT_INTEGER_BLOB</code></li></ul></div>
+<div class="d" id="CONFIG_CI_PROV_INFO"><code>class CONFIG_CI_PROV_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbSize: UInt</code></li><li><code>var dwPolicies: UInt</code></li><li><code>var pPolicies: COpaquePointer?</code></li><li><code>val result: CONFIG_CI_PROV_INFO_RESULT</code></li><li><code>var dwScenario: UInt</code></li><li><code>var result2: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CONFIG_CI_PROV_INFO_RESULT"><code>class CONFIG_CI_PROV_INFO_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hr: Int</code></li><li><code>var dwResult: UInt</code></li><li><code>var dwPolicyIndex: UInt</code></li><li><code>var fIsExplicitDeny: UByte</code></li></ul></div>
+<div class="d" id="CONFIG_CI_PROV_INFO_RESULT2"><code>class CONFIG_CI_PROV_INFO_RESULT2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbSize: UInt</code></li><li><code>var hr: Int</code></li><li><code>var dwResult: UInt</code></li><li><code>var dwPolicyIndex: UInt</code></li><li><code>var fIsExplicitDeny: UByte</code></li><li><code>var cbCalculatedFileHash: UInt</code></li><li><code>var pbCalculatedFileHash: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_PROVIDER_CERT"><code>class CRYPT_PROVIDER_CERT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_cert">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var pCert: COpaquePointer?</code></li><li><code>var fCommercial: Int</code></li><li><code>var fTrustedRoot: Int</code></li><li><code>var fSelfSigned: Int</code></li><li><code>var fTestCert: Int</code></li><li><code>var dwRevokedReason: UInt</code></li><li><code>var dwConfidence: UInt</code></li><li><code>var dwError: UInt</code></li><li><code>var pTrustListContext: COpaquePointer?</code></li><li><code>var fTrustListSignerCert: Int</code></li><li><code>var pCtlContext: COpaquePointer?</code></li><li><code>var dwCtlError: UInt</code></li><li><code>var fIsCyclic: Int</code></li><li><code>var pChainElement: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_PROVIDER_DATA"><code>class CRYPT_PROVIDER_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_data">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var cbStruct: UInt</code></li><li><code>var pWintrustData: COpaquePointer?</code></li><li><code>var fOpenedFile: Int</code></li><li><code>var hWndParent: COpaquePointer?</code></li><li><code>var pgActionID: COpaquePointer?</code></li><li><code>var hProv: ULong</code></li><li><code>var dwError: UInt</code></li><li><code>var dwRegSecuritySettings: UInt</code></li><li><code>var dwRegPolicySettings: UInt</code></li><li><code>var psPfns: COpaquePointer?</code></li><li><code>var cdwTrustStepErrors: UInt</code></li><li><code>var padwTrustStepErrors: COpaquePointer?</code></li><li><code>var chStores: UInt</code></li><li><code>var pahStores: COpaquePointer?</code></li><li><code>var dwEncoding: UInt</code></li><li><code>var hMsg: COpaquePointer?</code></li><li><code>var csSigners: UInt</code></li><li><code>var pasSigners: COpaquePointer?</code></li><li><code>var csProvPrivData: UInt</code></li><li><code>var pasProvPrivData: COpaquePointer?</code></li><li><code>var dwSubjectChoice: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var pszUsageOID: COpaquePointer?</code></li><li><code>var fRecallWithState: Int</code></li><li><code>val sftSystemTime: platform.windows.FILETIME</code></li><li><code>var pszCTLSignerUsageOID: COpaquePointer?</code></li><li><code>var dwProvFlags: UInt</code></li><li><code>var dwFinalError: UInt</code></li><li><code>var pRequestUsage: COpaquePointer?</code></li><li><code>var dwTrustPubSettings: UInt</code></li><li><code>var dwUIStateFlags: UInt</code></li><li><code>var pSigState: COpaquePointer?</code></li><li><code>var pSigSettings: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_PROVIDER_DEFUSAGE"><code>class CRYPT_PROVIDER_DEFUSAGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_defusage">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>val gActionID: GUID</code></li><li><code>var pDefPolicyCallbackData: COpaquePointer?</code></li><li><code>var pDefSIPClientData: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_PROVIDER_FUNCTIONS"><code>class CRYPT_PROVIDER_FUNCTIONS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_functions">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var pfnAlloc: COpaquePointer?</code></li><li><code>var pfnFree: COpaquePointer?</code></li><li><code>var pfnAddStore2Chain: COpaquePointer?</code></li><li><code>var pfnAddSgnr2Chain: COpaquePointer?</code></li><li><code>var pfnAddCert2Chain: COpaquePointer?</code></li><li><code>var pfnAddPrivData2Chain: COpaquePointer?</code></li><li><code>var pfnInitialize: COpaquePointer?</code></li><li><code>var pfnObjectTrust: COpaquePointer?</code></li><li><code>var pfnSignatureTrust: COpaquePointer?</code></li><li><code>var pfnCertificateTrust: COpaquePointer?</code></li><li><code>var pfnFinalPolicy: COpaquePointer?</code></li><li><code>var pfnCertCheckPolicy: COpaquePointer?</code></li><li><code>var pfnTestFinalPolicy: COpaquePointer?</code></li><li><code>var psUIpfns: COpaquePointer?</code></li><li><code>var pfnCleanupPolicy: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_PROVIDER_PRIVDATA"><code>class CRYPT_PROVIDER_PRIVDATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_privdata">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>val gProviderID: GUID</code></li><li><code>var cbProvData: UInt</code></li><li><code>var pvProvData: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_PROVIDER_REGDEFUSAGE"><code>class CRYPT_PROVIDER_REGDEFUSAGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_regdefusage">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var pgActionID: COpaquePointer?</code></li><li><code>var pwszDllName: COpaquePointer?</code></li><li><code>var pwszLoadCallbackDataFunctionName: COpaquePointer?</code></li><li><code>var pwszFreeCallbackDataFunctionName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_PROVIDER_SGNR"><code>class CRYPT_PROVIDER_SGNR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_sgnr">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>val sftVerifyAsOf: platform.windows.FILETIME</code></li><li><code>var csCertChain: UInt</code></li><li><code>var pasCertChain: COpaquePointer?</code></li><li><code>var dwSignerType: UInt</code></li><li><code>var psSigner: COpaquePointer?</code></li><li><code>var dwError: UInt</code></li><li><code>var csCounterSigners: UInt</code></li><li><code>var pasCounterSigners: COpaquePointer?</code></li><li><code>var pChainContext: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_PROVIDER_SIGSTATE"><code>class CRYPT_PROVIDER_SIGSTATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provider_sigstate">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var rhSecondarySigs: COpaquePointer?</code></li><li><code>var hPrimarySig: COpaquePointer?</code></li><li><code>var fFirstAttemptMade: Int</code></li><li><code>var fNoMoreSigs: Int</code></li><li><code>var cSecondarySigs: UInt</code></li><li><code>var dwCurrentIndex: UInt</code></li><li><code>var fSupportMultiSig: Int</code></li><li><code>var dwCryptoPolicySupport: UInt</code></li><li><code>var iAttemptCount: UInt</code></li><li><code>var fCheckedSealing: Int</code></li><li><code>var pSealingSignature: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_PROVUI_DATA"><code>class CRYPT_PROVUI_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provui_data">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var dwFinalError: UInt</code></li><li><code>var pYesButtonText: COpaquePointer?</code></li><li><code>var pNoButtonText: COpaquePointer?</code></li><li><code>var pMoreInfoButtonText: COpaquePointer?</code></li><li><code>var pAdvancedLinkText: COpaquePointer?</code></li><li><code>var pCopyActionText: COpaquePointer?</code></li><li><code>var pCopyActionTextNoTS: COpaquePointer?</code></li><li><code>var pCopyActionTextNotSigned: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_PROVUI_FUNCS"><code>class CRYPT_PROVUI_FUNCS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_provui_funcs">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var psUIData: COpaquePointer?</code></li><li><code>var pfnOnMoreInfoClick: COpaquePointer?</code></li><li><code>var pfnOnMoreInfoClickDefault: COpaquePointer?</code></li><li><code>var pfnOnAdvancedClick: COpaquePointer?</code></li><li><code>var pfnOnAdvancedClickDefault: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CRYPT_REGISTER_ACTIONID"><code>class CRYPT_REGISTER_ACTIONID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_register_actionid">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>val sInitProvider: CRYPT_TRUST_REG_ENTRY</code></li><li><code>val sObjectProvider: CRYPT_TRUST_REG_ENTRY</code></li><li><code>val sSignatureProvider: CRYPT_TRUST_REG_ENTRY</code></li><li><code>val sCertificateProvider: CRYPT_TRUST_REG_ENTRY</code></li><li><code>val sCertificatePolicyProvider: CRYPT_TRUST_REG_ENTRY</code></li><li><code>val sFinalPolicyProvider: CRYPT_TRUST_REG_ENTRY</code></li><li><code>val sTestPolicyProvider: CRYPT_TRUST_REG_ENTRY</code></li><li><code>val sCleanupProvider: CRYPT_TRUST_REG_ENTRY</code></li></ul></div>
+<div class="d" id="CRYPT_TRUST_REG_ENTRY"><code>class CRYPT_TRUST_REG_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-crypt_trust_reg_entry">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var pwszDLLName: COpaquePointer?</code></li><li><code>var pwszFunctionName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DRIVER_VER_INFO"><code>class DRIVER_VER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbStruct: UInt</code></li><li><code>var dwReserved1: ULong</code></li><li><code>var dwReserved2: ULong</code></li><li><code>var dwPlatform: UInt</code></li><li><code>var dwVersion: UInt</code></li><li><code>val wszVersion: CPointer&lt;UShortVar&gt;</code></li><li><code>val wszSignedBy: CPointer&lt;UShortVar&gt;</code></li><li><code>var pcSignerCertContext: COpaquePointer?</code></li><li><code>val sOSVersionLow: DRIVER_VER_MAJORMINOR</code></li><li><code>val sOSVersionHigh: DRIVER_VER_MAJORMINOR</code></li><li><code>var dwBuildNumberLow: UInt</code></li><li><code>var dwBuildNumberHigh: UInt</code></li></ul></div>
+<div class="d" id="DRIVER_VER_MAJORMINOR"><code>class DRIVER_VER_MAJORMINOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwMajor: UInt</code></li><li><code>var dwMinor: UInt</code></li></ul></div>
+<div class="d" id="INTENT_TO_SEAL_ATTRIBUTE"><code>class INTENT_TO_SEAL_ATTRIBUTE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var version: UInt</code></li><li><code>var seal: UByte</code></li></ul></div>
+<div class="d" id="PROVDATA_SIP"><code>class PROVDATA_SIP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbStruct: UInt</code></li><li><code>val gSubject: GUID</code></li><li><code>var pSip: COpaquePointer?</code></li><li><code>var pCATSip: COpaquePointer?</code></li><li><code>var psSipSubjectInfo: COpaquePointer?</code></li><li><code>var psSipCATSubjectInfo: COpaquePointer?</code></li><li><code>var psIndirectData: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SEALING_SIGNATURE_ATTRIBUTE"><code>class SEALING_SIGNATURE_ATTRIBUTE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var version: UInt</code></li><li><code>var signerIndex: UInt</code></li><li><code>val signatureAlgorithm: windows.win32.security.cryptography.CRYPT_ALGORITHM_IDENTIFIER</code></li><li><code>val encryptedDigest: windows.win32.security.cryptography.CRYPT_INTEGER_BLOB</code></li></ul></div>
+<div class="d" id="SEALING_TIMESTAMP_ATTRIBUTE"><code>class SEALING_TIMESTAMP_ATTRIBUTE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var version: UInt</code></li><li><code>var signerIndex: UInt</code></li><li><code>val sealTimeStampToken: windows.win32.security.cryptography.CRYPT_INTEGER_BLOB</code></li></ul></div>
+<div class="d" id="SPC_FINANCIAL_CRITERIA"><code>class SPC_FINANCIAL_CRITERIA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var fFinancialInfoAvailable: Int</code></li><li><code>var fMeetsCriteria: Int</code></li></ul></div>
+<div class="d" id="SPC_IMAGE"><code>class SPC_IMAGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pImageLink: COpaquePointer?</code></li><li><code>val Bitmap: windows.win32.security.cryptography.CRYPT_INTEGER_BLOB</code></li><li><code>val Metafile: windows.win32.security.cryptography.CRYPT_INTEGER_BLOB</code></li><li><code>val EnhancedMetafile: windows.win32.security.cryptography.CRYPT_INTEGER_BLOB</code></li><li><code>val GifFile: windows.win32.security.cryptography.CRYPT_INTEGER_BLOB</code></li></ul></div>
+<div class="d" id="SPC_INDIRECT_DATA_CONTENT"><code>class SPC_INDIRECT_DATA_CONTENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-spc_indirect_data_content">Microsoft</a><ul><li><code>val Data: windows.win32.security.cryptography.CRYPT_ATTRIBUTE_TYPE_VALUE</code></li><li><code>val DigestAlgorithm: windows.win32.security.cryptography.CRYPT_ALGORITHM_IDENTIFIER</code></li><li><code>val Digest: windows.win32.security.cryptography.CRYPT_INTEGER_BLOB</code></li></ul></div>
+<div class="d" id="SPC_LINK"><code>class SPC_LINK(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var dwLinkChoice: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="SPC_PE_IMAGE_DATA"><code>class SPC_PE_IMAGE_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Flags: windows.win32.security.cryptography.CRYPT_BIT_BLOB</code></li><li><code>var pFile: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SPC_SERIALIZED_OBJECT"><code>class SPC_SERIALIZED_OBJECT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ClassId: CPointer&lt;UByteVar&gt;</code></li><li><code>val SerializedData: windows.win32.security.cryptography.CRYPT_INTEGER_BLOB</code></li></ul></div>
+<div class="d" id="SPC_SIGINFO"><code>class SPC_SIGINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSipVersion: UInt</code></li><li><code>val gSIPGuid: GUID</code></li><li><code>var dwReserved1: UInt</code></li><li><code>var dwReserved2: UInt</code></li><li><code>var dwReserved3: UInt</code></li><li><code>var dwReserved4: UInt</code></li><li><code>var dwReserved5: UInt</code></li></ul></div>
+<div class="d" id="SPC_SP_AGENCY_INFO"><code>class SPC_SP_AGENCY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pPolicyInformation: COpaquePointer?</code></li><li><code>var pwszPolicyDisplayText: COpaquePointer?</code></li><li><code>var pLogoImage: COpaquePointer?</code></li><li><code>var pLogoLink: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SPC_SP_OPUS_INFO"><code>class SPC_SP_OPUS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pwszProgramName: COpaquePointer?</code></li><li><code>var pMoreInfo: COpaquePointer?</code></li><li><code>var pPublisherInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SPC_STATEMENT_TYPE"><code>class SPC_STATEMENT_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cKeyPurposeId: UInt</code></li><li><code>var rgpszKeyPurposeId: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINTRUST_BLOB_INFO"><code>class WINTRUST_BLOB_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-wintrust_blob_info">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>val gSubject: GUID</code></li><li><code>var pcwszDisplayName: COpaquePointer?</code></li><li><code>var cbMemObject: UInt</code></li><li><code>var pbMemObject: COpaquePointer?</code></li><li><code>var cbMemSignedMsg: UInt</code></li><li><code>var pbMemSignedMsg: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINTRUST_CATALOG_INFO"><code>class WINTRUST_CATALOG_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-wintrust_catalog_info">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var dwCatalogVersion: UInt</code></li><li><code>var pcwszCatalogFilePath: COpaquePointer?</code></li><li><code>var pcwszMemberTag: COpaquePointer?</code></li><li><code>var pcwszMemberFilePath: COpaquePointer?</code></li><li><code>var hMemberFile: COpaquePointer?</code></li><li><code>var pbCalculatedFileHash: COpaquePointer?</code></li><li><code>var cbCalculatedFileHash: UInt</code></li><li><code>var pcCatalogContext: COpaquePointer?</code></li><li><code>var hCatAdmin: Long</code></li></ul></div>
+<div class="d" id="WINTRUST_CERT_INFO"><code>class WINTRUST_CERT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-wintrust_cert_info">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var pcwszDisplayName: COpaquePointer?</code></li><li><code>var psCertContext: COpaquePointer?</code></li><li><code>var chStores: UInt</code></li><li><code>var pahStores: COpaquePointer?</code></li><li><code>var dwFlags: UInt</code></li><li><code>var psftVerifyAsOf: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINTRUST_DATA"><code>class WINTRUST_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-wintrust_data">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var cbStruct: UInt</code></li><li><code>var pPolicyCallbackData: COpaquePointer?</code></li><li><code>var pSIPClientData: COpaquePointer?</code></li><li><code>var dwUIChoice: UInt</code></li><li><code>var fdwRevocationChecks: UInt</code></li><li><code>var dwUnionChoice: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var dwStateAction: UInt</code></li><li><code>var hWVTStateData: COpaquePointer?</code></li><li><code>var pwszURLReference: COpaquePointer?</code></li><li><code>var dwProvFlags: UInt</code></li><li><code>var dwUIContext: UInt</code></li><li><code>var pSignatureSettings: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINTRUST_DATA_PROVIDER_FLAGS"><code>typealias WINTRUST_DATA_PROVIDER_FLAGS = UInt</code></div>
+<div class="d" id="WINTRUST_DATA_REVOCATION_CHECKS"><code>typealias WINTRUST_DATA_REVOCATION_CHECKS = UInt</code></div>
+<div class="d" id="WINTRUST_DATA_STATE_ACTION"><code>typealias WINTRUST_DATA_STATE_ACTION = UInt</code></div>
+<div class="d" id="WINTRUST_DATA_UICHOICE"><code>typealias WINTRUST_DATA_UICHOICE = UInt</code></div>
+<div class="d" id="WINTRUST_DATA_UICONTEXT"><code>typealias WINTRUST_DATA_UICONTEXT = UInt</code></div>
+<div class="d" id="WINTRUST_DATA_UNION_CHOICE"><code>typealias WINTRUST_DATA_UNION_CHOICE = UInt</code></div>
+<div class="d" id="WINTRUST_DETACHED_SIG_BLOBS"><code>class WINTRUST_DETACHED_SIG_BLOBS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbContentObject: Long</code></li><li><code>var pbContentObject: COpaquePointer?</code></li><li><code>var cbSignatureObject: UInt</code></li><li><code>var pbSignatureObject: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINTRUST_DETACHED_SIG_FILE_HANDLES"><code>class WINTRUST_DETACHED_SIG_FILE_HANDLES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hContentFile: COpaquePointer?</code></li><li><code>var hSignatureFile: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINTRUST_DETACHED_SIG_INFO"><code>class WINTRUST_DETACHED_SIG_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var cbStruct: UInt</code></li><li><code>var dwUnionChoice: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WINTRUST_FILE_INFO"><code>class WINTRUST_FILE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-wintrust_file_info">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var pcwszFilePath: COpaquePointer?</code></li><li><code>var hFile: COpaquePointer?</code></li><li><code>var pgKnownSubject: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINTRUST_GET_DEFAULT_FOR_USAGE_ACTION"><code>typealias WINTRUST_GET_DEFAULT_FOR_USAGE_ACTION = UInt</code></div>
+<div class="d" id="WINTRUST_POLICY_FLAGS"><code>typealias WINTRUST_POLICY_FLAGS = UInt</code></div>
+<div class="d" id="WINTRUST_SGNR_INFO"><code>class WINTRUST_SGNR_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-wintrust_sgnr_info">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var pcwszDisplayName: COpaquePointer?</code></li><li><code>var psSignerInfo: COpaquePointer?</code></li><li><code>var chStores: UInt</code></li><li><code>var pahStores: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINTRUST_SIGNATURE_SETTINGS"><code>class WINTRUST_SIGNATURE_SETTINGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-wintrust_signature_settings">Microsoft</a><ul><li><code>var cbStruct: UInt</code></li><li><code>var dwIndex: UInt</code></li><li><code>var dwFlags: UInt</code></li><li><code>var cSecondarySigs: UInt</code></li><li><code>var dwVerifiedSigIndex: UInt</code></li><li><code>var pCryptoPolicy: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WINTRUST_SIGNATURE_SETTINGS_FLAGS"><code>typealias WINTRUST_SIGNATURE_SETTINGS_FLAGS = UInt</code></div>
+<div class="d" id="WIN_CERTIFICATE"><code>class WIN_CERTIFICATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/ns-wintrust-win_certificate">Microsoft</a><ul><li><code>var dwLength: UInt</code></li><li><code>var wRevision: UShort</code></li><li><code>var wCertificateType: UShort</code></li><li><code>val bCertificate: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="WIN_SPUB_TRUSTED_PUBLISHER_DATA"><code>class WIN_SPUB_TRUSTED_PUBLISHER_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hClientToken: COpaquePointer?</code></li><li><code>var lpCertificate: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WIN_TRUST_ACTDATA_CONTEXT_WITH_SUBJECT"><code>class WIN_TRUST_ACTDATA_CONTEXT_WITH_SUBJECT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hClientToken: COpaquePointer?</code></li><li><code>var SubjectType: COpaquePointer?</code></li><li><code>var Subject: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WIN_TRUST_ACTDATA_SUBJECT_ONLY"><code>class WIN_TRUST_ACTDATA_SUBJECT_ONLY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var SubjectType: COpaquePointer?</code></li><li><code>var Subject: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WIN_TRUST_SUBJECT_FILE"><code>class WIN_TRUST_SUBJECT_FILE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hFile: COpaquePointer?</code></li><li><code>var lpPath: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WIN_TRUST_SUBJECT_FILE_AND_DISPLAY"><code>class WIN_TRUST_SUBJECT_FILE_AND_DISPLAY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hFile: COpaquePointer?</code></li><li><code>var lpPath: COpaquePointer?</code></li><li><code>var lpDisplayName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WTD_GENERIC_CHAIN_POLICY_CREATE_INFO"><code>class WTD_GENERIC_CHAIN_POLICY_CREATE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var hChainEngine: COpaquePointer?</code></li><li><code>var pChainPara: COpaquePointer?</code></li><li><code>var dwFlags: UInt</code></li><li><code>var pvReserved: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WTD_GENERIC_CHAIN_POLICY_DATA"><code>class WTD_GENERIC_CHAIN_POLICY_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var pSignerChainInfo: COpaquePointer?</code></li><li><code>var pCounterSignerChainInfo: COpaquePointer?</code></li><li><code>var pfnPolicyCallback: COpaquePointer?</code></li><li><code>var pvPolicyArg: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WTD_GENERIC_CHAIN_POLICY_SIGNER_INFO"><code>class WTD_GENERIC_CHAIN_POLICY_SIGNER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var pChainContext: COpaquePointer?</code></li><li><code>var dwSignerType: UInt</code></li><li><code>var pMsgSignerInfo: COpaquePointer?</code></li><li><code>var dwError: UInt</code></li><li><code>var cCounterSigner: UInt</code></li><li><code>var rgpCounterSigner: COpaquePointer?</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="WinVerifyTrust"><code>fun WinVerifyTrust(hwnd: CPointer&lt;*&gt;?, pgActionID: CPointer&lt;*&gt;?, pWVTData: CPointer&lt;*&gt;?): Int<br>fun WinVerifyTrust(hwnd: CValuesRef&lt;*&gt;?, pgActionID: CValuesRef&lt;*&gt;?, pWVTData: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-winverifytrust">Microsoft</a></div>
+<div class="d" id="WinVerifyTrustEx"><code>fun WinVerifyTrustEx(hwnd: CPointer&lt;*&gt;?, pgActionID: CPointer&lt;*&gt;?, pWinTrustData: CPointer&lt;*&gt;?): Int<br>fun WinVerifyTrustEx(hwnd: CValuesRef&lt;*&gt;?, pgActionID: CValuesRef&lt;*&gt;?, pWinTrustData: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-winverifytrustex">Microsoft</a></div>
+<div class="d" id="WintrustGetRegPolicyFlags"><code>fun WintrustGetRegPolicyFlags(pdwPolicyFlags: CPointer&lt;*&gt;?): Unit<br>fun WintrustGetRegPolicyFlags(pdwPolicyFlags: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustgetregpolicyflags">Microsoft</a></div>
+<div class="d" id="WintrustSetRegPolicyFlags"><code>fun WintrustSetRegPolicyFlags(dwPolicyFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustsetregpolicyflags">Microsoft</a></div>
+<div class="d" id="WintrustAddActionID"><code>fun WintrustAddActionID(pgActionID: CPointer&lt;*&gt;?, fdwFlags: UInt, psProvInfo: CPointer&lt;*&gt;?): Int<br>fun WintrustAddActionID(pgActionID: CValuesRef&lt;*&gt;?, fdwFlags: UInt, psProvInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustaddactionid">Microsoft</a></div>
+<div class="d" id="WintrustRemoveActionID"><code>fun WintrustRemoveActionID(pgActionID: CPointer&lt;*&gt;?): Int<br>fun WintrustRemoveActionID(pgActionID: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustremoveactionid">Microsoft</a></div>
+<div class="d" id="WintrustLoadFunctionPointers"><code>fun WintrustLoadFunctionPointers(pgActionID: CPointer&lt;*&gt;?, pPfns: CPointer&lt;*&gt;?): Int<br>fun WintrustLoadFunctionPointers(pgActionID: CValuesRef&lt;*&gt;?, pPfns: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustloadfunctionpointers">Microsoft</a></div>
+<div class="d" id="WintrustAddDefaultForUsage"><code>fun WintrustAddDefaultForUsage(pszUsageOID: CPointer&lt;*&gt;?, psDefUsage: CPointer&lt;*&gt;?): Int<br>fun WintrustAddDefaultForUsage(pszUsageOID: CValuesRef&lt;*&gt;?, psDefUsage: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustadddefaultforusage">Microsoft</a></div>
+<div class="d" id="WintrustGetDefaultForUsage"><code>fun WintrustGetDefaultForUsage(dwAction: UInt, pszUsageOID: CPointer&lt;*&gt;?, psUsage: CPointer&lt;*&gt;?): Int<br>fun WintrustGetDefaultForUsage(dwAction: UInt, pszUsageOID: CValuesRef&lt;*&gt;?, psUsage: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustgetdefaultforusage">Microsoft</a></div>
+<div class="d" id="WTHelperGetProvSignerFromChain"><code>fun WTHelperGetProvSignerFromChain(pProvData: CPointer&lt;*&gt;?, idxSigner: UInt, fCounterSigner: Int, idxCounterSigner: UInt): COpaquePointer?<br>fun WTHelperGetProvSignerFromChain(pProvData: CValuesRef&lt;*&gt;?, idxSigner: UInt, fCounterSigner: Int, idxCounterSigner: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpergetprovsignerfromchain">Microsoft</a></div>
+<div class="d" id="WTHelperGetProvCertFromChain"><code>fun WTHelperGetProvCertFromChain(pSgnr: CPointer&lt;*&gt;?, idxCert: UInt): COpaquePointer?<br>fun WTHelperGetProvCertFromChain(pSgnr: CValuesRef&lt;*&gt;?, idxCert: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpergetprovcertfromchain">Microsoft</a></div>
+<div class="d" id="WTHelperProvDataFromStateData"><code>fun WTHelperProvDataFromStateData(hStateData: CPointer&lt;*&gt;?): COpaquePointer?<br>fun WTHelperProvDataFromStateData(hStateData: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelperprovdatafromstatedata">Microsoft</a></div>
+<div class="d" id="WTHelperGetProvPrivateDataFromChain"><code>fun WTHelperGetProvPrivateDataFromChain(pProvData: CPointer&lt;*&gt;?, pgProviderID: CPointer&lt;*&gt;?): COpaquePointer?<br>fun WTHelperGetProvPrivateDataFromChain(pProvData: CValuesRef&lt;*&gt;?, pgProviderID: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpergetprovprivatedatafromchain">Microsoft</a></div>
+<div class="d" id="WTHelperCertIsSelfSigned"><code>fun WTHelperCertIsSelfSigned(dwEncoding: UInt, pCert: CPointer&lt;*&gt;?): Int<br>fun WTHelperCertIsSelfSigned(dwEncoding: UInt, pCert: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpercertisselfsigned">Microsoft</a></div>
+<div class="d" id="WTHelperCertCheckValidSignature"><code>fun WTHelperCertCheckValidSignature(pProvData: CPointer&lt;*&gt;?): Int<br>fun WTHelperCertCheckValidSignature(pProvData: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wthelpercertcheckvalidsignature">Microsoft</a></div>
+<div class="d" id="OpenPersonalTrustDBDialogEx"><code>fun OpenPersonalTrustDBDialogEx(hwndParent: CPointer&lt;*&gt;?, dwFlags: UInt, pvReserved: CPointer&lt;*&gt;?): Int<br>fun OpenPersonalTrustDBDialogEx(hwndParent: CValuesRef&lt;*&gt;?, dwFlags: UInt, pvReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-openpersonaltrustdbdialogex">Microsoft</a></div>
+<div class="d" id="OpenPersonalTrustDBDialog"><code>fun OpenPersonalTrustDBDialog(hwndParent: CPointer&lt;*&gt;?): Int<br>fun OpenPersonalTrustDBDialog(hwndParent: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-openpersonaltrustdbdialog">Microsoft</a></div>
+<div class="d" id="WintrustSetDefaultIncludePEPageHashes"><code>fun WintrustSetDefaultIncludePEPageHashes(fIncludePEPageHashes: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wintrust/nf-wintrust-wintrustsetdefaultincludepepagehashes">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="WINTRUST_CONFIG_REGPATH"><code>const val WINTRUST_CONFIG_REGPATH: String = &quot;Software\\Microsoft\\Cryptography\\Wintrust\\Config&quot;</code></div>
+<div class="d" id="WINTRUST_MAX_HEADER_BYTES_TO_MAP_VALUE_NAME"><code>const val WINTRUST_MAX_HEADER_BYTES_TO_MAP_VALUE_NAME: String = &quot;MaxHeaderBytesToMap&quot;</code></div>
+<div class="d" id="WINTRUST_MAX_HEADER_BYTES_TO_MAP_DEFAULT"><code>const val WINTRUST_MAX_HEADER_BYTES_TO_MAP_DEFAULT: UInt = 0xa00000u</code></div>
+<div class="d" id="WINTRUST_MAX_HASH_BYTES_TO_MAP_VALUE_NAME"><code>const val WINTRUST_MAX_HASH_BYTES_TO_MAP_VALUE_NAME: String = &quot;MaxHashBytesToMap&quot;</code></div>
+<div class="d" id="WINTRUST_MAX_HASH_BYTES_TO_MAP_DEFAULT"><code>const val WINTRUST_MAX_HASH_BYTES_TO_MAP_DEFAULT: UInt = 0x100000u</code></div>
+<div class="d" id="WTD_CHOICE_DETACHED_SIG"><code>const val WTD_CHOICE_DETACHED_SIG: UInt = 0x6u</code></div>
+<div class="d" id="WTD_PROV_FLAGS_MASK"><code>const val WTD_PROV_FLAGS_MASK: UInt = 0xffffu</code></div>
+<div class="d" id="WTD_USE_LOCAL_MACHINE_CERTS"><code>const val WTD_USE_LOCAL_MACHINE_CERTS: UInt = 0x8u</code></div>
+<div class="d" id="WTD_CODE_INTEGRITY_DRIVER_MODE"><code>const val WTD_CODE_INTEGRITY_DRIVER_MODE: UInt = 0x8000u</code></div>
+<div class="d" id="WSS_VERIFY_SEALING"><code>const val WSS_VERIFY_SEALING: UInt = 0x4u</code></div>
+<div class="d" id="WSS_INPUT_FLAG_MASK"><code>const val WSS_INPUT_FLAG_MASK: UInt = 0x7u</code></div>
+<div class="d" id="WSS_OUT_SEALING_STATUS_VERIFIED"><code>const val WSS_OUT_SEALING_STATUS_VERIFIED: UInt = 0x80000000u</code></div>
+<div class="d" id="WSS_OUT_HAS_SEALING_INTENT"><code>const val WSS_OUT_HAS_SEALING_INTENT: UInt = 0x40000000u</code></div>
+<div class="d" id="WSS_OUT_FILE_SUPPORTS_SEAL"><code>const val WSS_OUT_FILE_SUPPORTS_SEAL: UInt = 0x20000000u</code></div>
+<div class="d" id="WSS_OUTPUT_FLAG_MASK"><code>const val WSS_OUTPUT_FLAG_MASK: UInt = 0xe0000000u</code></div>
+<div class="d" id="WINTRUST_DETACHED_SIG_CHOICE_HANDLE"><code>const val WINTRUST_DETACHED_SIG_CHOICE_HANDLE: UInt = 0x1u</code></div>
+<div class="d" id="WINTRUST_DETACHED_SIG_CHOICE_BLOB"><code>const val WINTRUST_DETACHED_SIG_CHOICE_BLOB: UInt = 0x2u</code></div>
+<div class="d" id="WTCI_DONT_OPEN_STORES"><code>const val WTCI_DONT_OPEN_STORES: UInt = 0x1u</code></div>
+<div class="d" id="WTCI_OPEN_ONLY_ROOT"><code>const val WTCI_OPEN_ONLY_ROOT: UInt = 0x2u</code></div>
+<div class="d" id="WTCI_USE_LOCAL_MACHINE"><code>const val WTCI_USE_LOCAL_MACHINE: UInt = 0x4u</code></div>
+<div class="d" id="TRUSTERROR_STEP_WVTPARAMS"><code>const val TRUSTERROR_STEP_WVTPARAMS: UInt = 0x0u</code></div>
+<div class="d" id="TRUSTERROR_STEP_FILEIO"><code>const val TRUSTERROR_STEP_FILEIO: UInt = 0x2u</code></div>
+<div class="d" id="TRUSTERROR_STEP_SIP"><code>const val TRUSTERROR_STEP_SIP: UInt = 0x3u</code></div>
+<div class="d" id="TRUSTERROR_STEP_SIPSUBJINFO"><code>const val TRUSTERROR_STEP_SIPSUBJINFO: UInt = 0x5u</code></div>
+<div class="d" id="TRUSTERROR_STEP_CATALOGFILE"><code>const val TRUSTERROR_STEP_CATALOGFILE: UInt = 0x6u</code></div>
+<div class="d" id="TRUSTERROR_STEP_CERTSTORE"><code>const val TRUSTERROR_STEP_CERTSTORE: UInt = 0x7u</code></div>
+<div class="d" id="TRUSTERROR_STEP_MESSAGE"><code>const val TRUSTERROR_STEP_MESSAGE: UInt = 0x8u</code></div>
+<div class="d" id="TRUSTERROR_STEP_MSG_SIGNERCOUNT"><code>const val TRUSTERROR_STEP_MSG_SIGNERCOUNT: UInt = 0x9u</code></div>
+<div class="d" id="TRUSTERROR_STEP_MSG_INNERCNTTYPE"><code>const val TRUSTERROR_STEP_MSG_INNERCNTTYPE: UInt = 0xau</code></div>
+<div class="d" id="TRUSTERROR_STEP_MSG_INNERCNT"><code>const val TRUSTERROR_STEP_MSG_INNERCNT: UInt = 0xbu</code></div>
+<div class="d" id="TRUSTERROR_STEP_MSG_STORE"><code>const val TRUSTERROR_STEP_MSG_STORE: UInt = 0xcu</code></div>
+<div class="d" id="TRUSTERROR_STEP_MSG_SIGNERINFO"><code>const val TRUSTERROR_STEP_MSG_SIGNERINFO: UInt = 0xdu</code></div>
+<div class="d" id="TRUSTERROR_STEP_MSG_SIGNERCERT"><code>const val TRUSTERROR_STEP_MSG_SIGNERCERT: UInt = 0xeu</code></div>
+<div class="d" id="TRUSTERROR_STEP_MSG_CERTCHAIN"><code>const val TRUSTERROR_STEP_MSG_CERTCHAIN: UInt = 0xfu</code></div>
+<div class="d" id="TRUSTERROR_STEP_MSG_COUNTERSIGINFO"><code>const val TRUSTERROR_STEP_MSG_COUNTERSIGINFO: UInt = 0x10u</code></div>
+<div class="d" id="TRUSTERROR_STEP_MSG_COUNTERSIGCERT"><code>const val TRUSTERROR_STEP_MSG_COUNTERSIGCERT: UInt = 0x11u</code></div>
+<div class="d" id="TRUSTERROR_STEP_VERIFY_MSGHASH"><code>const val TRUSTERROR_STEP_VERIFY_MSGHASH: UInt = 0x12u</code></div>
+<div class="d" id="TRUSTERROR_STEP_VERIFY_MSGINDIRECTDATA"><code>const val TRUSTERROR_STEP_VERIFY_MSGINDIRECTDATA: UInt = 0x13u</code></div>
+<div class="d" id="TRUSTERROR_STEP_FINAL_WVTINIT"><code>const val TRUSTERROR_STEP_FINAL_WVTINIT: UInt = 0x1eu</code></div>
+<div class="d" id="TRUSTERROR_STEP_FINAL_INITPROV"><code>const val TRUSTERROR_STEP_FINAL_INITPROV: UInt = 0x1fu</code></div>
+<div class="d" id="TRUSTERROR_STEP_FINAL_OBJPROV"><code>const val TRUSTERROR_STEP_FINAL_OBJPROV: UInt = 0x20u</code></div>
+<div class="d" id="TRUSTERROR_STEP_FINAL_SIGPROV"><code>const val TRUSTERROR_STEP_FINAL_SIGPROV: UInt = 0x21u</code></div>
+<div class="d" id="TRUSTERROR_STEP_FINAL_CERTPROV"><code>const val TRUSTERROR_STEP_FINAL_CERTPROV: UInt = 0x22u</code></div>
+<div class="d" id="TRUSTERROR_STEP_FINAL_CERTCHKPROV"><code>const val TRUSTERROR_STEP_FINAL_CERTCHKPROV: UInt = 0x23u</code></div>
+<div class="d" id="TRUSTERROR_STEP_FINAL_POLICYPROV"><code>const val TRUSTERROR_STEP_FINAL_POLICYPROV: UInt = 0x24u</code></div>
+<div class="d" id="TRUSTERROR_STEP_FINAL_UIPROV"><code>const val TRUSTERROR_STEP_FINAL_UIPROV: UInt = 0x25u</code></div>
+<div class="d" id="TRUSTERROR_MAX_STEPS"><code>const val TRUSTERROR_MAX_STEPS: UInt = 0x26u</code></div>
+<div class="d" id="CPD_CHOICE_SIP"><code>const val CPD_CHOICE_SIP: UInt = 0x1u</code></div>
+<div class="d" id="CPD_USE_NT5_CHAIN_FLAG"><code>const val CPD_USE_NT5_CHAIN_FLAG: UInt = 0x80000000u</code></div>
+<div class="d" id="CPD_REVOCATION_CHECK_NONE"><code>const val CPD_REVOCATION_CHECK_NONE: UInt = 0x10000u</code></div>
+<div class="d" id="CPD_REVOCATION_CHECK_END_CERT"><code>const val CPD_REVOCATION_CHECK_END_CERT: UInt = 0x20000u</code></div>
+<div class="d" id="CPD_REVOCATION_CHECK_CHAIN"><code>const val CPD_REVOCATION_CHECK_CHAIN: UInt = 0x40000u</code></div>
+<div class="d" id="CPD_REVOCATION_CHECK_CHAIN_EXCLUDE_ROOT"><code>const val CPD_REVOCATION_CHECK_CHAIN_EXCLUDE_ROOT: UInt = 0x80000u</code></div>
+<div class="d" id="CPD_RETURN_LOWER_QUALITY_CHAINS"><code>const val CPD_RETURN_LOWER_QUALITY_CHAINS: UInt = 0x100000u</code></div>
+<div class="d" id="CPD_RFC3161v21"><code>const val CPD_RFC3161v21: UInt = 0x200000u</code></div>
+<div class="d" id="CPD_UISTATE_MODE_PROMPT"><code>const val CPD_UISTATE_MODE_PROMPT: UInt = 0x0u</code></div>
+<div class="d" id="CPD_UISTATE_MODE_BLOCK"><code>const val CPD_UISTATE_MODE_BLOCK: UInt = 0x1u</code></div>
+<div class="d" id="CPD_UISTATE_MODE_ALLOW"><code>const val CPD_UISTATE_MODE_ALLOW: UInt = 0x2u</code></div>
+<div class="d" id="CPD_UISTATE_MODE_MASK"><code>const val CPD_UISTATE_MODE_MASK: UInt = 0x3u</code></div>
+<div class="d" id="WSS_OBJTRUST_SUPPORT"><code>const val WSS_OBJTRUST_SUPPORT: UInt = 0x1u</code></div>
+<div class="d" id="WSS_SIGTRUST_SUPPORT"><code>const val WSS_SIGTRUST_SUPPORT: UInt = 0x2u</code></div>
+<div class="d" id="WSS_CERTTRUST_SUPPORT"><code>const val WSS_CERTTRUST_SUPPORT: UInt = 0x4u</code></div>
+<div class="d" id="SGNR_TYPE_TIMESTAMP"><code>const val SGNR_TYPE_TIMESTAMP: UInt = 0x10u</code></div>
+<div class="d" id="CERT_CONFIDENCE_SIG"><code>const val CERT_CONFIDENCE_SIG: UInt = 0x10000000u</code></div>
+<div class="d" id="CERT_CONFIDENCE_TIME"><code>const val CERT_CONFIDENCE_TIME: UInt = 0x1000000u</code></div>
+<div class="d" id="CERT_CONFIDENCE_TIMENEST"><code>const val CERT_CONFIDENCE_TIMENEST: UInt = 0x100000u</code></div>
+<div class="d" id="CERT_CONFIDENCE_AUTHIDEXT"><code>const val CERT_CONFIDENCE_AUTHIDEXT: UInt = 0x10000u</code></div>
+<div class="d" id="CERT_CONFIDENCE_HYGIENE"><code>const val CERT_CONFIDENCE_HYGIENE: UInt = 0x1000u</code></div>
+<div class="d" id="CERT_CONFIDENCE_HIGHEST"><code>const val CERT_CONFIDENCE_HIGHEST: UInt = 0x11111000u</code></div>
+<div class="d" id="WT_CURRENT_VERSION"><code>const val WT_CURRENT_VERSION: UInt = 0x200u</code></div>
+<div class="d" id="WT_PROVIDER_DLL_NAME"><code>const val WT_PROVIDER_DLL_NAME: String = &quot;WINTRUST.DLL&quot;</code></div>
+<div class="d" id="WT_PROVIDER_CERTTRUST_FUNCTION"><code>const val WT_PROVIDER_CERTTRUST_FUNCTION: String = &quot;WintrustCertificateTrust&quot;</code></div>
+<div class="d" id="WT_ADD_ACTION_ID_RET_RESULT_FLAG"><code>const val WT_ADD_ACTION_ID_RET_RESULT_FLAG: UInt = 0x1u</code></div>
+<div class="d" id="szOID_TRUSTED_CODESIGNING_CA_LIST"><code>const val szOID_TRUSTED_CODESIGNING_CA_LIST: String = &quot;1.3.6.1.4.1.311.2.2.1&quot;</code></div>
+<div class="d" id="szOID_TRUSTED_CLIENT_AUTH_CA_LIST"><code>const val szOID_TRUSTED_CLIENT_AUTH_CA_LIST: String = &quot;1.3.6.1.4.1.311.2.2.2&quot;</code></div>
+<div class="d" id="szOID_TRUSTED_SERVER_AUTH_CA_LIST"><code>const val szOID_TRUSTED_SERVER_AUTH_CA_LIST: String = &quot;1.3.6.1.4.1.311.2.2.3&quot;</code></div>
+<div class="d" id="SPC_COMMON_NAME_OBJID"><code>const val SPC_COMMON_NAME_OBJID: String = &quot;2.5.4.3&quot;</code></div>
+<div class="d" id="SPC_TIME_STAMP_REQUEST_OBJID"><code>const val SPC_TIME_STAMP_REQUEST_OBJID: String = &quot;1.3.6.1.4.1.311.3.2.1&quot;</code></div>
+<div class="d" id="SPC_INDIRECT_DATA_OBJID"><code>const val SPC_INDIRECT_DATA_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.4&quot;</code></div>
+<div class="d" id="SPC_SP_AGENCY_INFO_OBJID"><code>const val SPC_SP_AGENCY_INFO_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.10&quot;</code></div>
+<div class="d" id="SPC_STATEMENT_TYPE_OBJID"><code>const val SPC_STATEMENT_TYPE_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.11&quot;</code></div>
+<div class="d" id="SPC_SP_OPUS_INFO_OBJID"><code>const val SPC_SP_OPUS_INFO_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.12&quot;</code></div>
+<div class="d" id="SPC_CERT_EXTENSIONS_OBJID"><code>const val SPC_CERT_EXTENSIONS_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.14&quot;</code></div>
+<div class="d" id="SPC_PE_IMAGE_DATA_OBJID"><code>const val SPC_PE_IMAGE_DATA_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.15&quot;</code></div>
+<div class="d" id="SPC_RAW_FILE_DATA_OBJID"><code>const val SPC_RAW_FILE_DATA_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.18&quot;</code></div>
+<div class="d" id="SPC_STRUCTURED_STORAGE_DATA_OBJID"><code>const val SPC_STRUCTURED_STORAGE_DATA_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.19&quot;</code></div>
+<div class="d" id="SPC_JAVA_CLASS_DATA_OBJID"><code>const val SPC_JAVA_CLASS_DATA_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.20&quot;</code></div>
+<div class="d" id="SPC_INDIVIDUAL_SP_KEY_PURPOSE_OBJID"><code>const val SPC_INDIVIDUAL_SP_KEY_PURPOSE_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.21&quot;</code></div>
+<div class="d" id="SPC_COMMERCIAL_SP_KEY_PURPOSE_OBJID"><code>const val SPC_COMMERCIAL_SP_KEY_PURPOSE_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.22&quot;</code></div>
+<div class="d" id="SPC_CAB_DATA_OBJID"><code>const val SPC_CAB_DATA_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.25&quot;</code></div>
+<div class="d" id="SPC_GLUE_RDN_OBJID"><code>const val SPC_GLUE_RDN_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.25&quot;</code></div>
+<div class="d" id="SPC_MINIMAL_CRITERIA_OBJID"><code>const val SPC_MINIMAL_CRITERIA_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.26&quot;</code></div>
+<div class="d" id="SPC_FINANCIAL_CRITERIA_OBJID"><code>const val SPC_FINANCIAL_CRITERIA_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.27&quot;</code></div>
+<div class="d" id="SPC_LINK_OBJID"><code>const val SPC_LINK_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.28&quot;</code></div>
+<div class="d" id="SPC_SIGINFO_OBJID"><code>const val SPC_SIGINFO_OBJID: String = &quot;1.3.6.1.4.1.311.2.1.30&quot;</code></div>
+<div class="d" id="SPC_PE_IMAGE_PAGE_HASHES_V1_OBJID"><code>const val SPC_PE_IMAGE_PAGE_HASHES_V1_OBJID: String = &quot;1.3.6.1.4.1.311.2.3.1&quot;</code></div>
+<div class="d" id="SPC_PE_IMAGE_PAGE_HASHES_V2_OBJID"><code>const val SPC_PE_IMAGE_PAGE_HASHES_V2_OBJID: String = &quot;1.3.6.1.4.1.311.2.3.2&quot;</code></div>
+<div class="d" id="szOID_NESTED_SIGNATURE"><code>const val szOID_NESTED_SIGNATURE: String = &quot;1.3.6.1.4.1.311.2.4.1&quot;</code></div>
+<div class="d" id="szOID_INTENT_TO_SEAL"><code>const val szOID_INTENT_TO_SEAL: String = &quot;1.3.6.1.4.1.311.2.4.2&quot;</code></div>
+<div class="d" id="szOID_SEALING_SIGNATURE"><code>const val szOID_SEALING_SIGNATURE: String = &quot;1.3.6.1.4.1.311.2.4.3&quot;</code></div>
+<div class="d" id="szOID_SEALING_TIMESTAMP"><code>const val szOID_SEALING_TIMESTAMP: String = &quot;1.3.6.1.4.1.311.2.4.4&quot;</code></div>
+<div class="d" id="szOID_ENHANCED_HASH"><code>const val szOID_ENHANCED_HASH: String = &quot;1.3.6.1.4.1.311.2.5.1&quot;</code></div>
+<div class="d" id="SPC_RELAXED_PE_MARKER_CHECK_OBJID"><code>const val SPC_RELAXED_PE_MARKER_CHECK_OBJID: String = &quot;1.3.6.1.4.1.311.2.6.1&quot;</code></div>
+<div class="d" id="SPC_ENCRYPTED_DIGEST_RETRY_COUNT_OBJID"><code>const val SPC_ENCRYPTED_DIGEST_RETRY_COUNT_OBJID: String = &quot;1.3.6.1.4.1.311.2.6.2&quot;</code></div>
+<div class="d" id="szOID_SIGNED_ATTRIBUTE_INTERNAL_NAME"><code>const val szOID_SIGNED_ATTRIBUTE_INTERNAL_NAME: String = &quot;1.3.6.1.4.1.311.2.7.1&quot;</code></div>
+<div class="d" id="szOID_SIGNED_ATTRIBUTE_FILE_VERSION"><code>const val szOID_SIGNED_ATTRIBUTE_FILE_VERSION: String = &quot;1.3.6.1.4.1.311.2.7.2&quot;</code></div>
+<div class="d" id="szOID_SIGNED_ATTRIBUTE_FILE_DESCRIPTION"><code>const val szOID_SIGNED_ATTRIBUTE_FILE_DESCRIPTION: String = &quot;1.3.6.1.4.1.311.2.7.3&quot;</code></div>
+<div class="d" id="szOID_SIGNED_ATTRIBUTE_PRODUCT"><code>const val szOID_SIGNED_ATTRIBUTE_PRODUCT: String = &quot;1.3.6.1.4.1.311.2.7.4&quot;</code></div>
+<div class="d" id="szOID_SIGNED_ATTRIBUTE_PRODUCT_VERSION"><code>const val szOID_SIGNED_ATTRIBUTE_PRODUCT_VERSION: String = &quot;1.3.6.1.4.1.311.2.7.5&quot;</code></div>
+<div class="d" id="szOID_SIGNED_ATTRIBUTE_ORIGINAL_FILENAME"><code>const val szOID_SIGNED_ATTRIBUTE_ORIGINAL_FILENAME: String = &quot;1.3.6.1.4.1.311.2.7.6&quot;</code></div>
+<div class="d" id="szOID_SIGNED_ATTRIBUTE_LANGUAGE"><code>const val szOID_SIGNED_ATTRIBUTE_LANGUAGE: String = &quot;1.3.6.1.4.1.311.2.7.7&quot;</code></div>
+<div class="d" id="szOID_SIGNED_ATTRIBUTE_AUTHOR"><code>const val szOID_SIGNED_ATTRIBUTE_AUTHOR: String = &quot;1.3.6.1.4.1.311.2.7.8&quot;</code></div>
+<div class="d" id="szOID_SIGNED_ATTRIBUTE_PUBLISH_TIME"><code>const val szOID_SIGNED_ATTRIBUTE_PUBLISH_TIME: String = &quot;1.3.6.1.4.1.311.2.7.9&quot;</code></div>
+<div class="d" id="szOID_SIGNED_ATTRIBUTE_SOURCE_URL"><code>const val szOID_SIGNED_ATTRIBUTE_SOURCE_URL: String = &quot;1.3.6.1.4.1.311.2.7.10&quot;</code></div>
+<div class="d" id="szOID_PKCS_9_SEQUENCE_NUMBER"><code>const val szOID_PKCS_9_SEQUENCE_NUMBER: String = &quot;1.2.840.113549.1.9.25.4&quot;</code></div>
+<div class="d" id="CAT_NAMEVALUE_OBJID"><code>const val CAT_NAMEVALUE_OBJID: String = &quot;1.3.6.1.4.1.311.12.2.1&quot;</code></div>
+<div class="d" id="CAT_MEMBERINFO_OBJID"><code>const val CAT_MEMBERINFO_OBJID: String = &quot;1.3.6.1.4.1.311.12.2.2&quot;</code></div>
+<div class="d" id="CAT_MEMBERINFO2_OBJID"><code>const val CAT_MEMBERINFO2_OBJID: String = &quot;1.3.6.1.4.1.311.12.2.3&quot;</code></div>
+<div class="d" id="SPC_WINDOWS_HELLO_COMPATIBILITY_OBJID"><code>const val SPC_WINDOWS_HELLO_COMPATIBILITY_OBJID: String = &quot;1.3.6.1.4.1.311.10.41.1&quot;</code></div>
+<div class="d" id="SPC_NATURAL_AUTH_PLUGIN_OBJID"><code>const val SPC_NATURAL_AUTH_PLUGIN_OBJID: String = &quot;1.3.6.1.4.1.311.96.1.1&quot;</code></div>
+<div class="d" id="SPC_SP_AGENCY_INFO_STRUCT"><code>val SPC_SP_AGENCY_INFO_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_MINIMAL_CRITERIA_STRUCT"><code>val SPC_MINIMAL_CRITERIA_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_FINANCIAL_CRITERIA_STRUCT"><code>val SPC_FINANCIAL_CRITERIA_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_INDIRECT_DATA_CONTENT_STRUCT"><code>val SPC_INDIRECT_DATA_CONTENT_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_PE_IMAGE_DATA_STRUCT"><code>val SPC_PE_IMAGE_DATA_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_LINK_STRUCT"><code>val SPC_LINK_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_STATEMENT_TYPE_STRUCT"><code>val SPC_STATEMENT_TYPE_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_SP_OPUS_INFO_STRUCT"><code>val SPC_SP_OPUS_INFO_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_CAB_DATA_STRUCT"><code>val SPC_CAB_DATA_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_JAVA_CLASS_DATA_STRUCT"><code>val SPC_JAVA_CLASS_DATA_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="INTENT_TO_SEAL_ATTRIBUTE_STRUCT"><code>val INTENT_TO_SEAL_ATTRIBUTE_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SEALING_SIGNATURE_ATTRIBUTE_STRUCT"><code>val SEALING_SIGNATURE_ATTRIBUTE_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SEALING_TIMESTAMP_ATTRIBUTE_STRUCT"><code>val SEALING_TIMESTAMP_ATTRIBUTE_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_SIGINFO_STRUCT"><code>val SPC_SIGINFO_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="CAT_NAMEVALUE_STRUCT"><code>val CAT_NAMEVALUE_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="CAT_MEMBERINFO_STRUCT"><code>val CAT_MEMBERINFO_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="CAT_MEMBERINFO2_STRUCT"><code>val CAT_MEMBERINFO2_STRUCT: COpaquePointer?</code></div>
+<div class="d" id="SPC_UUID_LENGTH"><code>const val SPC_UUID_LENGTH: UInt = 0x10u</code></div>
+<div class="d" id="SPC_URL_LINK_CHOICE"><code>const val SPC_URL_LINK_CHOICE: UInt = 0x1u</code></div>
+<div class="d" id="SPC_MONIKER_LINK_CHOICE"><code>const val SPC_MONIKER_LINK_CHOICE: UInt = 0x2u</code></div>
+<div class="d" id="SPC_FILE_LINK_CHOICE"><code>const val SPC_FILE_LINK_CHOICE: UInt = 0x3u</code></div>
+<div class="d" id="WIN_CERT_REVISION_1_0"><code>const val WIN_CERT_REVISION_1_0: UInt = 0x100u</code></div>
+<div class="d" id="WIN_CERT_REVISION_2_0"><code>const val WIN_CERT_REVISION_2_0: UInt = 0x200u</code></div>
+<div class="d" id="WIN_CERT_TYPE_X509"><code>const val WIN_CERT_TYPE_X509: UInt = 0x1u</code></div>
+<div class="d" id="WIN_CERT_TYPE_PKCS_SIGNED_DATA"><code>const val WIN_CERT_TYPE_PKCS_SIGNED_DATA: UInt = 0x2u</code></div>
+<div class="d" id="WIN_CERT_TYPE_RESERVED_1"><code>const val WIN_CERT_TYPE_RESERVED_1: UInt = 0x3u</code></div>
+<div class="d" id="WIN_CERT_TYPE_TS_STACK_SIGNED"><code>const val WIN_CERT_TYPE_TS_STACK_SIGNED: UInt = 0x4u</code></div>
+<div class="d" id="WIN_TRUST_SUBJTYPE_RAW_FILE"><code>val WIN_TRUST_SUBJTYPE_RAW_FILE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_TRUST_SUBJTYPE_PE_IMAGE"><code>val WIN_TRUST_SUBJTYPE_PE_IMAGE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_TRUST_SUBJTYPE_JAVA_CLASS"><code>val WIN_TRUST_SUBJTYPE_JAVA_CLASS: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_TRUST_SUBJTYPE_CABINET"><code>val WIN_TRUST_SUBJTYPE_CABINET: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_TRUST_SUBJTYPE_RAW_FILEEX"><code>val WIN_TRUST_SUBJTYPE_RAW_FILEEX: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_TRUST_SUBJTYPE_PE_IMAGEEX"><code>val WIN_TRUST_SUBJTYPE_PE_IMAGEEX: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_TRUST_SUBJTYPE_JAVA_CLASSEX"><code>val WIN_TRUST_SUBJTYPE_JAVA_CLASSEX: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_TRUST_SUBJTYPE_CABINETEX"><code>val WIN_TRUST_SUBJTYPE_CABINETEX: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_TRUST_SUBJTYPE_OLE_STORAGE"><code>val WIN_TRUST_SUBJTYPE_OLE_STORAGE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_SPUB_ACTION_TRUSTED_PUBLISHER"><code>val WIN_SPUB_ACTION_TRUSTED_PUBLISHER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_SPUB_ACTION_NT_ACTIVATE_IMAGE"><code>val WIN_SPUB_ACTION_NT_ACTIVATE_IMAGE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WIN_SPUB_ACTION_PUBLISHED_SOFTWARE"><code>val WIN_SPUB_ACTION_PUBLISHED_SOFTWARE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WT_TRUSTDBDIALOG_NO_UI_FLAG"><code>const val WT_TRUSTDBDIALOG_NO_UI_FLAG: UInt = 0x1u</code></div>
+<div class="d" id="WT_TRUSTDBDIALOG_ONLY_PUB_TAB_FLAG"><code>const val WT_TRUSTDBDIALOG_ONLY_PUB_TAB_FLAG: UInt = 0x2u</code></div>
+<div class="d" id="WT_TRUSTDBDIALOG_WRITE_LEGACY_REG_FLAG"><code>const val WT_TRUSTDBDIALOG_WRITE_LEGACY_REG_FLAG: UInt = 0x100u</code></div>
+<div class="d" id="WT_TRUSTDBDIALOG_WRITE_IEAK_STORE_FLAG"><code>const val WT_TRUSTDBDIALOG_WRITE_IEAK_STORE_FLAG: UInt = 0x200u</code></div>
+<div class="d" id="SP_POLICY_PROVIDER_DLL_NAME"><code>const val SP_POLICY_PROVIDER_DLL_NAME: String = &quot;WINTRUST.DLL&quot;</code></div>
+<div class="d" id="WINTRUST_ACTION_GENERIC_VERIFY_V2"><code>val WINTRUST_ACTION_GENERIC_VERIFY_V2: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SP_INIT_FUNCTION"><code>const val SP_INIT_FUNCTION: String = &quot;SoftpubInitialize&quot;</code></div>
+<div class="d" id="SP_OBJTRUST_FUNCTION"><code>const val SP_OBJTRUST_FUNCTION: String = &quot;SoftpubLoadMessage&quot;</code></div>
+<div class="d" id="SP_SIGTRUST_FUNCTION"><code>const val SP_SIGTRUST_FUNCTION: String = &quot;SoftpubLoadSignature&quot;</code></div>
+<div class="d" id="SP_CHKCERT_FUNCTION"><code>const val SP_CHKCERT_FUNCTION: String = &quot;SoftpubCheckCert&quot;</code></div>
+<div class="d" id="SP_FINALPOLICY_FUNCTION"><code>const val SP_FINALPOLICY_FUNCTION: String = &quot;SoftpubAuthenticode&quot;</code></div>
+<div class="d" id="SP_CLEANUPPOLICY_FUNCTION"><code>const val SP_CLEANUPPOLICY_FUNCTION: String = &quot;SoftpubCleanup&quot;</code></div>
+<div class="d" id="WINTRUST_ACTION_TRUSTPROVIDER_TEST"><code>val WINTRUST_ACTION_TRUSTPROVIDER_TEST: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SP_TESTDUMPPOLICY_FUNCTION_TEST"><code>const val SP_TESTDUMPPOLICY_FUNCTION_TEST: String = &quot;SoftpubDumpStructure&quot;</code></div>
+<div class="d" id="WINTRUST_ACTION_GENERIC_CERT_VERIFY"><code>val WINTRUST_ACTION_GENERIC_CERT_VERIFY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SP_GENERIC_CERT_INIT_FUNCTION"><code>const val SP_GENERIC_CERT_INIT_FUNCTION: String = &quot;SoftpubDefCertInit&quot;</code></div>
+<div class="d" id="WINTRUST_ACTION_GENERIC_CHAIN_VERIFY"><code>val WINTRUST_ACTION_GENERIC_CHAIN_VERIFY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GENERIC_CHAIN_FINALPOLICY_FUNCTION"><code>const val GENERIC_CHAIN_FINALPOLICY_FUNCTION: String = &quot;GenericChainFinalProv&quot;</code></div>
+<div class="d" id="GENERIC_CHAIN_CERTTRUST_FUNCTION"><code>const val GENERIC_CHAIN_CERTTRUST_FUNCTION: String = &quot;GenericChainCertificateTrust&quot;</code></div>
+<div class="d" id="HTTPSPROV_ACTION"><code>val HTTPSPROV_ACTION: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="HTTPS_FINALPOLICY_FUNCTION"><code>const val HTTPS_FINALPOLICY_FUNCTION: String = &quot;HTTPSFinalProv&quot;</code></div>
+<div class="d" id="HTTPS_CHKCERT_FUNCTION"><code>const val HTTPS_CHKCERT_FUNCTION: String = &quot;HTTPSCheckCertProv&quot;</code></div>
+<div class="d" id="HTTPS_CERTTRUST_FUNCTION"><code>const val HTTPS_CERTTRUST_FUNCTION: String = &quot;HTTPSCertificateTrust&quot;</code></div>
+<div class="d" id="OFFICESIGN_ACTION_VERIFY"><code>val OFFICESIGN_ACTION_VERIFY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="OFFICE_POLICY_PROVIDER_DLL_NAME"><code>const val OFFICE_POLICY_PROVIDER_DLL_NAME: String = &quot;WINTRUST.DLL&quot;</code></div>
+<div class="d" id="OFFICE_INITPROV_FUNCTION"><code>const val OFFICE_INITPROV_FUNCTION: String = &quot;OfficeInitializePolicy&quot;</code></div>
+<div class="d" id="OFFICE_CLEANUPPOLICY_FUNCTION"><code>const val OFFICE_CLEANUPPOLICY_FUNCTION: String = &quot;OfficeCleanupPolicy&quot;</code></div>
+<div class="d" id="DRIVER_ACTION_VERIFY"><code>val DRIVER_ACTION_VERIFY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="DRIVER_INITPROV_FUNCTION"><code>const val DRIVER_INITPROV_FUNCTION: String = &quot;DriverInitializePolicy&quot;</code></div>
+<div class="d" id="DRIVER_FINALPOLPROV_FUNCTION"><code>const val DRIVER_FINALPOLPROV_FUNCTION: String = &quot;DriverFinalPolicy&quot;</code></div>
+<div class="d" id="DRIVER_CLEANUPPOLICY_FUNCTION"><code>const val DRIVER_CLEANUPPOLICY_FUNCTION: String = &quot;DriverCleanupPolicy&quot;</code></div>
+<div class="d" id="CONFIG_CI_ACTION_VERIFY"><code>val CONFIG_CI_ACTION_VERIFY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CCPI_RESULT_ALLOW"><code>const val CCPI_RESULT_ALLOW: UInt = 0x1u</code></div>
+<div class="d" id="CCPI_RESULT_DENY"><code>const val CCPI_RESULT_DENY: UInt = 0x2u</code></div>
+<div class="d" id="CCPI_RESULT_AUDIT"><code>const val CCPI_RESULT_AUDIT: UInt = 0x3u</code></div>
+<div class="d" id="WTD_USE_IE4_TRUST_FLAG"><code>const val WTD_USE_IE4_TRUST_FLAG: UInt = 0x1u</code></div>
+<div class="d" id="WTD_NO_IE4_CHAIN_FLAG"><code>const val WTD_NO_IE4_CHAIN_FLAG: UInt = 0x2u</code></div>
+<div class="d" id="WTD_NO_POLICY_USAGE_FLAG"><code>const val WTD_NO_POLICY_USAGE_FLAG: UInt = 0x4u</code></div>
+<div class="d" id="WTD_REVOCATION_CHECK_NONE"><code>const val WTD_REVOCATION_CHECK_NONE: UInt = 0x10u</code></div>
+<div class="d" id="WTD_REVOCATION_CHECK_END_CERT"><code>const val WTD_REVOCATION_CHECK_END_CERT: UInt = 0x20u</code></div>
+<div class="d" id="WTD_REVOCATION_CHECK_CHAIN"><code>const val WTD_REVOCATION_CHECK_CHAIN: UInt = 0x40u</code></div>
+<div class="d" id="WTD_REVOCATION_CHECK_CHAIN_EXCLUDE_ROOT"><code>const val WTD_REVOCATION_CHECK_CHAIN_EXCLUDE_ROOT: UInt = 0x80u</code></div>
+<div class="d" id="WTD_SAFER_FLAG"><code>const val WTD_SAFER_FLAG: UInt = 0x100u</code></div>
+<div class="d" id="WTD_HASH_ONLY_FLAG"><code>const val WTD_HASH_ONLY_FLAG: UInt = 0x200u</code></div>
+<div class="d" id="WTD_USE_DEFAULT_OSVER_CHECK"><code>const val WTD_USE_DEFAULT_OSVER_CHECK: UInt = 0x400u</code></div>
+<div class="d" id="WTD_LIFETIME_SIGNING_FLAG"><code>const val WTD_LIFETIME_SIGNING_FLAG: UInt = 0x800u</code></div>
+<div class="d" id="WTD_CACHE_ONLY_URL_RETRIEVAL"><code>const val WTD_CACHE_ONLY_URL_RETRIEVAL: UInt = 0x1000u</code></div>
+<div class="d" id="WTD_DISABLE_MD2_MD4"><code>const val WTD_DISABLE_MD2_MD4: UInt = 0x2000u</code></div>
+<div class="d" id="WTD_MOTW"><code>const val WTD_MOTW: UInt = 0x4000u</code></div>
+<div class="d" id="WTD_REVOKE_NONE"><code>const val WTD_REVOKE_NONE: UInt = 0x0u</code></div>
+<div class="d" id="WTD_REVOKE_WHOLECHAIN"><code>const val WTD_REVOKE_WHOLECHAIN: UInt = 0x1u</code></div>
+<div class="d" id="WTD_STATEACTION_IGNORE"><code>const val WTD_STATEACTION_IGNORE: UInt = 0x0u</code></div>
+<div class="d" id="WTD_STATEACTION_VERIFY"><code>const val WTD_STATEACTION_VERIFY: UInt = 0x1u</code></div>
+<div class="d" id="WTD_STATEACTION_CLOSE"><code>const val WTD_STATEACTION_CLOSE: UInt = 0x2u</code></div>
+<div class="d" id="WTD_STATEACTION_AUTO_CACHE"><code>const val WTD_STATEACTION_AUTO_CACHE: UInt = 0x3u</code></div>
+<div class="d" id="WTD_STATEACTION_AUTO_CACHE_FLUSH"><code>const val WTD_STATEACTION_AUTO_CACHE_FLUSH: UInt = 0x4u</code></div>
+<div class="d" id="WTD_UI_ALL"><code>const val WTD_UI_ALL: UInt = 0x1u</code></div>
+<div class="d" id="WTD_UI_NONE"><code>const val WTD_UI_NONE: UInt = 0x2u</code></div>
+<div class="d" id="WTD_UI_NOBAD"><code>const val WTD_UI_NOBAD: UInt = 0x3u</code></div>
+<div class="d" id="WTD_UI_NOGOOD"><code>const val WTD_UI_NOGOOD: UInt = 0x4u</code></div>
+<div class="d" id="WTD_UICONTEXT_EXECUTE"><code>const val WTD_UICONTEXT_EXECUTE: UInt = 0x0u</code></div>
+<div class="d" id="WTD_UICONTEXT_INSTALL"><code>const val WTD_UICONTEXT_INSTALL: UInt = 0x1u</code></div>
+<div class="d" id="WTD_CHOICE_FILE"><code>const val WTD_CHOICE_FILE: UInt = 0x1u</code></div>
+<div class="d" id="WTD_CHOICE_CATALOG"><code>const val WTD_CHOICE_CATALOG: UInt = 0x2u</code></div>
+<div class="d" id="WTD_CHOICE_BLOB"><code>const val WTD_CHOICE_BLOB: UInt = 0x3u</code></div>
+<div class="d" id="WTD_CHOICE_SIGNER"><code>const val WTD_CHOICE_SIGNER: UInt = 0x4u</code></div>
+<div class="d" id="WTD_CHOICE_CERT"><code>const val WTD_CHOICE_CERT: UInt = 0x5u</code></div>
+<div class="d" id="DWACTION_ALLOCANDFILL"><code>const val DWACTION_ALLOCANDFILL: UInt = 0x1u</code></div>
+<div class="d" id="DWACTION_FREE"><code>const val DWACTION_FREE: UInt = 0x2u</code></div>
+<div class="d" id="WTPF_TRUSTTEST"><code>const val WTPF_TRUSTTEST: UInt = 0x20u</code></div>
+<div class="d" id="WTPF_TESTCANBEVALID"><code>const val WTPF_TESTCANBEVALID: UInt = 0x80u</code></div>
+<div class="d" id="WTPF_IGNOREEXPIRATION"><code>const val WTPF_IGNOREEXPIRATION: UInt = 0x100u</code></div>
+<div class="d" id="WTPF_IGNOREREVOKATION"><code>const val WTPF_IGNOREREVOKATION: UInt = 0x200u</code></div>
+<div class="d" id="WTPF_OFFLINEOK_IND"><code>const val WTPF_OFFLINEOK_IND: UInt = 0x400u</code></div>
+<div class="d" id="WTPF_OFFLINEOK_COM"><code>const val WTPF_OFFLINEOK_COM: UInt = 0x800u</code></div>
+<div class="d" id="WTPF_OFFLINEOKNBU_IND"><code>const val WTPF_OFFLINEOKNBU_IND: UInt = 0x1000u</code></div>
+<div class="d" id="WTPF_OFFLINEOKNBU_COM"><code>const val WTPF_OFFLINEOKNBU_COM: UInt = 0x2000u</code></div>
+<div class="d" id="WTPF_VERIFY_V1_OFF"><code>const val WTPF_VERIFY_V1_OFF: UInt = 0x10000u</code></div>
+<div class="d" id="WTPF_IGNOREREVOCATIONONTS"><code>const val WTPF_IGNOREREVOCATIONONTS: UInt = 0x20000u</code></div>
+<div class="d" id="WTPF_ALLOWONLYPERTRUST"><code>const val WTPF_ALLOWONLYPERTRUST: UInt = 0x40000u</code></div>
+<div class="d" id="WSS_VERIFY_SPECIFIC"><code>const val WSS_VERIFY_SPECIFIC: UInt = 0x1u</code></div>
+<div class="d" id="WSS_GET_SECONDARY_SIG_COUNT"><code>const val WSS_GET_SECONDARY_SIG_COUNT: UInt = 0x2u</code></div>
+</main>
+</body>
+</html>

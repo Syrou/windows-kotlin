@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.LibraryLoader</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.LibraryLoader</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-libraryloader:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-foundation:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.libraryloader.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.foundation.FreeLibrary
+import windows.win32.system.libraryloader.GetProcAddress
+import windows.win32.system.libraryloader.LOAD_LIBRARY_SEARCH_SYSTEM32
+import windows.win32.system.libraryloader.LoadLibraryExW
+
+const val VULKAN_1_0 = 0x400000u
+
+fun main() {
+    val vulkan = LoadLibraryExW(&quot;vulkan-1.dll&quot;.wcstr, null, LOAD_LIBRARY_SEARCH_SYSTEM32)
+    if (vulkan == null) {
+        println(&quot;Vulkan is not installed&quot;)
+        return
+    }
+    val version = memScoped {
+        val enumerate = GetProcAddress(vulkan, &quot;vkEnumerateInstanceVersion&quot;.cstr)?.reinterpret&lt;CFunction&lt;(CPointer&lt;UIntVar&gt;) -&gt; Int&gt;&gt;()
+        val found = alloc&lt;UIntVar&gt;()
+        if (enumerate == null || enumerate(found.ptr) != 0) VULKAN_1_0 else found.value
+    }
+    FreeLibrary(vulkan)
+    println(&quot;Vulkan ${version shr 22 and 0x7fu}.${version shr 12 and 0x3ffu}.${version and 0xfffu}&quot;)
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="ENUMUILANG"><code>class ENUMUILANG(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NumOfEnumUILang: UInt</code></li><li><code>var SizeOfEnumUIBuffer: UInt</code></li><li><code>var pEnumUIBuffer: COpaquePointer?</code></li></ul></div>
+<div class="d" id="LOAD_LIBRARY_FLAGS"><code>typealias LOAD_LIBRARY_FLAGS = UInt</code></div>
+<div class="d" id="REDIRECTION_DESCRIPTOR"><code>class REDIRECTION_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: UInt</code></li><li><code>var FunctionCount: UInt</code></li><li><code>var Redirections: COpaquePointer?</code></li></ul></div>
+<div class="d" id="REDIRECTION_FUNCTION_DESCRIPTOR"><code>class REDIRECTION_FUNCTION_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var DllName: COpaquePointer?</code></li><li><code>var FunctionName: COpaquePointer?</code></li><li><code>var RedirectionTarget: COpaquePointer?</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="DisableThreadLibraryCalls"><code>fun DisableThreadLibraryCalls(hLibModule: CPointer&lt;*&gt;?): Int<br>fun DisableThreadLibraryCalls(hLibModule: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-disablethreadlibrarycalls">Microsoft</a></div>
+<div class="d" id="FindResourceExW"><code>fun FindResourceExW(hModule: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?, wLanguage: UShort): COpaquePointer?<br>fun FindResourceExW(hModule: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?, wLanguage: UShort): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-findresourceexw">Microsoft</a></div>
+<div class="d" id="FreeLibraryAndExitThread"><code>fun FreeLibraryAndExitThread(hLibModule: CPointer&lt;*&gt;?, dwExitCode: UInt): Unit<br>fun FreeLibraryAndExitThread(hLibModule: CValuesRef&lt;*&gt;?, dwExitCode: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-freelibraryandexitthread">Microsoft</a></div>
+<div class="d" id="FreeResource"><code>fun FreeResource(hResData: CPointer&lt;*&gt;?): Int<br>fun FreeResource(hResData: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-freeresource">Microsoft</a></div>
+<div class="d" id="GetModuleFileNameA"><code>fun GetModuleFileNameA(hModule: CPointer&lt;*&gt;?, lpFilename: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetModuleFileNameA(hModule: CValuesRef&lt;*&gt;?, lpFilename: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamea">Microsoft</a></div>
+<div class="d" id="GetModuleFileNameW"><code>fun GetModuleFileNameW(hModule: CPointer&lt;*&gt;?, lpFilename: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetModuleFileNameW(hModule: CValuesRef&lt;*&gt;?, lpFilename: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamew">Microsoft</a></div>
+<div class="d" id="GetModuleHandleA"><code>fun GetModuleHandleA(lpModuleName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun GetModuleHandleA(lpModuleName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlea">Microsoft</a></div>
+<div class="d" id="GetModuleHandleW"><code>fun GetModuleHandleW(lpModuleName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun GetModuleHandleW(lpModuleName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlew">Microsoft</a></div>
+<div class="d" id="GetModuleHandleExA"><code>fun GetModuleHandleExA(dwFlags: UInt, lpModuleName: CPointer&lt;*&gt;?, phModule: CPointer&lt;*&gt;?): Int<br>fun GetModuleHandleExA(dwFlags: UInt, lpModuleName: CValuesRef&lt;*&gt;?, phModule: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexa">Microsoft</a></div>
+<div class="d" id="GetModuleHandleExW"><code>fun GetModuleHandleExW(dwFlags: UInt, lpModuleName: CPointer&lt;*&gt;?, phModule: CPointer&lt;*&gt;?): Int<br>fun GetModuleHandleExW(dwFlags: UInt, lpModuleName: CValuesRef&lt;*&gt;?, phModule: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw">Microsoft</a></div>
+<div class="d" id="GetProcAddress"><code>fun GetProcAddress(hModule: CPointer&lt;*&gt;?, lpProcName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun GetProcAddress(hModule: CValuesRef&lt;*&gt;?, lpProcName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress">Microsoft</a></div>
+<div class="d" id="LoadLibraryExA"><code>fun LoadLibraryExA(lpLibFileName: CPointer&lt;*&gt;?, hFile: CPointer&lt;*&gt;?, dwFlags: UInt): COpaquePointer?<br>fun LoadLibraryExA(lpLibFileName: CValuesRef&lt;*&gt;?, hFile: CValuesRef&lt;*&gt;?, dwFlags: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexa">Microsoft</a></div>
+<div class="d" id="LoadLibraryExW"><code>fun LoadLibraryExW(lpLibFileName: CPointer&lt;*&gt;?, hFile: CPointer&lt;*&gt;?, dwFlags: UInt): COpaquePointer?<br>fun LoadLibraryExW(lpLibFileName: CValuesRef&lt;*&gt;?, hFile: CValuesRef&lt;*&gt;?, dwFlags: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexw">Microsoft</a></div>
+<div class="d" id="LoadResource"><code>fun LoadResource(hModule: CPointer&lt;*&gt;?, hResInfo: CPointer&lt;*&gt;?): COpaquePointer?<br>fun LoadResource(hModule: CValuesRef&lt;*&gt;?, hResInfo: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadresource">Microsoft</a></div>
+<div class="d" id="LockResource"><code>fun LockResource(hResData: CPointer&lt;*&gt;?): COpaquePointer?<br>fun LockResource(hResData: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-lockresource">Microsoft</a></div>
+<div class="d" id="SizeofResource"><code>fun SizeofResource(hModule: CPointer&lt;*&gt;?, hResInfo: CPointer&lt;*&gt;?): UInt<br>fun SizeofResource(hModule: CValuesRef&lt;*&gt;?, hResInfo: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-sizeofresource">Microsoft</a></div>
+<div class="d" id="AddDllDirectory"><code>fun AddDllDirectory(NewDirectory: CPointer&lt;*&gt;?): COpaquePointer?<br>fun AddDllDirectory(NewDirectory: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-adddlldirectory">Microsoft</a></div>
+<div class="d" id="RemoveDllDirectory"><code>fun RemoveDllDirectory(Cookie: CPointer&lt;*&gt;?): Int<br>fun RemoveDllDirectory(Cookie: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-removedlldirectory">Microsoft</a></div>
+<div class="d" id="SetDefaultDllDirectories"><code>fun SetDefaultDllDirectories(DirectoryFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-setdefaultdlldirectories">Microsoft</a></div>
+<div class="d" id="EnumResourceLanguagesExA"><code>fun EnumResourceLanguagesExA(hModule: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int<br>fun EnumResourceLanguagesExA(hModule: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcelanguagesexa">Microsoft</a></div>
+<div class="d" id="EnumResourceLanguagesExW"><code>fun EnumResourceLanguagesExW(hModule: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int<br>fun EnumResourceLanguagesExW(hModule: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcelanguagesexw">Microsoft</a></div>
+<div class="d" id="EnumResourceNamesExA"><code>fun EnumResourceNamesExA(hModule: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int<br>fun EnumResourceNamesExA(hModule: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcenamesexa">Microsoft</a></div>
+<div class="d" id="EnumResourceNamesExW"><code>fun EnumResourceNamesExW(hModule: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int<br>fun EnumResourceNamesExW(hModule: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcenamesexw">Microsoft</a></div>
+<div class="d" id="EnumResourceTypesExA"><code>fun EnumResourceTypesExA(hModule: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int<br>fun EnumResourceTypesExA(hModule: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcetypesexa">Microsoft</a></div>
+<div class="d" id="EnumResourceTypesExW"><code>fun EnumResourceTypesExW(hModule: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int<br>fun EnumResourceTypesExW(hModule: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long, dwFlags: UInt, LangId: UShort): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcetypesexw">Microsoft</a></div>
+<div class="d" id="FindResourceW"><code>fun FindResourceW(hModule: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?): COpaquePointer?<br>fun FindResourceW(hModule: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-findresourcew">Microsoft</a></div>
+<div class="d" id="LoadLibraryA"><code>fun LoadLibraryA(lpLibFileName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun LoadLibraryA(lpLibFileName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibrarya">Microsoft</a></div>
+<div class="d" id="LoadLibraryW"><code>fun LoadLibraryW(lpLibFileName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun LoadLibraryW(lpLibFileName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryw">Microsoft</a></div>
+<div class="d" id="EnumResourceNamesW"><code>fun EnumResourceNamesW(hModule: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumResourceNamesW(hModule: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcenamesw">Microsoft</a></div>
+<div class="d" id="EnumResourceNamesA"><code>fun EnumResourceNamesA(hModule: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumResourceNamesA(hModule: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcenamesa">Microsoft</a></div>
+<div class="d" id="LoadPackagedLibrary"><code>fun LoadPackagedLibrary(lpwLibFileName: CPointer&lt;*&gt;?, Reserved: UInt): COpaquePointer?<br>fun LoadPackagedLibrary(lpwLibFileName: CValuesRef&lt;*&gt;?, Reserved: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-loadpackagedlibrary">Microsoft</a></div>
+<div class="d" id="QueryOptionalDelayLoadedAPI"><code>fun QueryOptionalDelayLoadedAPI(hParentModule: CPointer&lt;*&gt;?, lpDllName: CPointer&lt;*&gt;?, lpProcName: CPointer&lt;*&gt;?, Reserved: UInt): Int<br>fun QueryOptionalDelayLoadedAPI(hParentModule: CValuesRef&lt;*&gt;?, lpDllName: CValuesRef&lt;*&gt;?, lpProcName: CValuesRef&lt;*&gt;?, Reserved: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/libloaderapi2/nf-libloaderapi2-queryoptionaldelayloadedapi">Microsoft</a></div>
+<div class="d" id="LoadModule"><code>fun LoadModule(lpModuleName: CPointer&lt;*&gt;?, lpParameterBlock: CPointer&lt;*&gt;?): UInt<br>fun LoadModule(lpModuleName: CValuesRef&lt;*&gt;?, lpParameterBlock: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-loadmodule">Microsoft</a></div>
+<div class="d" id="FindResourceA"><code>fun FindResourceA(hModule: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?): COpaquePointer?<br>fun FindResourceA(hModule: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-findresourcea">Microsoft</a></div>
+<div class="d" id="FindResourceExA"><code>fun FindResourceExA(hModule: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?, wLanguage: UShort): COpaquePointer?<br>fun FindResourceExA(hModule: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?, wLanguage: UShort): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-findresourceexa">Microsoft</a></div>
+<div class="d" id="EnumResourceTypesA"><code>fun EnumResourceTypesA(hModule: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumResourceTypesA(hModule: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-enumresourcetypesa">Microsoft</a></div>
+<div class="d" id="EnumResourceTypesW"><code>fun EnumResourceTypesW(hModule: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumResourceTypesW(hModule: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-enumresourcetypesw">Microsoft</a></div>
+<div class="d" id="EnumResourceLanguagesA"><code>fun EnumResourceLanguagesA(hModule: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumResourceLanguagesA(hModule: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-enumresourcelanguagesa">Microsoft</a></div>
+<div class="d" id="EnumResourceLanguagesW"><code>fun EnumResourceLanguagesW(hModule: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?, lpEnumFunc: CPointer&lt;*&gt;?, lParam: Long): Int<br>fun EnumResourceLanguagesW(hModule: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?, lpEnumFunc: CValuesRef&lt;*&gt;?, lParam: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-enumresourcelanguagesw">Microsoft</a></div>
+<div class="d" id="BeginUpdateResourceA"><code>fun BeginUpdateResourceA(pFileName: CPointer&lt;*&gt;?, bDeleteExistingResources: Int): COpaquePointer?<br>fun BeginUpdateResourceA(pFileName: CValuesRef&lt;*&gt;?, bDeleteExistingResources: Int): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-beginupdateresourcea">Microsoft</a></div>
+<div class="d" id="BeginUpdateResourceW"><code>fun BeginUpdateResourceW(pFileName: CPointer&lt;*&gt;?, bDeleteExistingResources: Int): COpaquePointer?<br>fun BeginUpdateResourceW(pFileName: CValuesRef&lt;*&gt;?, bDeleteExistingResources: Int): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-beginupdateresourcew">Microsoft</a></div>
+<div class="d" id="UpdateResourceA"><code>fun UpdateResourceA(hUpdate: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?, wLanguage: UShort, lpData: CPointer&lt;*&gt;?, cb: UInt): Int<br>fun UpdateResourceA(hUpdate: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?, wLanguage: UShort, lpData: CValuesRef&lt;*&gt;?, cb: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-updateresourcea">Microsoft</a></div>
+<div class="d" id="UpdateResourceW"><code>fun UpdateResourceW(hUpdate: CPointer&lt;*&gt;?, lpType: CPointer&lt;*&gt;?, lpName: CPointer&lt;*&gt;?, wLanguage: UShort, lpData: CPointer&lt;*&gt;?, cb: UInt): Int<br>fun UpdateResourceW(hUpdate: CValuesRef&lt;*&gt;?, lpType: CValuesRef&lt;*&gt;?, lpName: CValuesRef&lt;*&gt;?, wLanguage: UShort, lpData: CValuesRef&lt;*&gt;?, cb: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-updateresourcew">Microsoft</a></div>
+<div class="d" id="EndUpdateResourceA"><code>fun EndUpdateResourceA(hUpdate: CPointer&lt;*&gt;?, fDiscard: Int): Int<br>fun EndUpdateResourceA(hUpdate: CValuesRef&lt;*&gt;?, fDiscard: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-endupdateresourcea">Microsoft</a></div>
+<div class="d" id="EndUpdateResourceW"><code>fun EndUpdateResourceW(hUpdate: CPointer&lt;*&gt;?, fDiscard: Int): Int<br>fun EndUpdateResourceW(hUpdate: CValuesRef&lt;*&gt;?, fDiscard: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-endupdateresourcew">Microsoft</a></div>
+<div class="d" id="SetDllDirectoryA"><code>fun SetDllDirectoryA(lpPathName: CPointer&lt;*&gt;?): Int<br>fun SetDllDirectoryA(lpPathName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setdlldirectorya">Microsoft</a></div>
+<div class="d" id="SetDllDirectoryW"><code>fun SetDllDirectoryW(lpPathName: CPointer&lt;*&gt;?): Int<br>fun SetDllDirectoryW(lpPathName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setdlldirectoryw">Microsoft</a></div>
+<div class="d" id="GetDllDirectoryA"><code>fun GetDllDirectoryA(nBufferLength: UInt, lpBuffer: CPointer&lt;*&gt;?): UInt<br>fun GetDllDirectoryA(nBufferLength: UInt, lpBuffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getdlldirectorya">Microsoft</a></div>
+<div class="d" id="GetDllDirectoryW"><code>fun GetDllDirectoryW(nBufferLength: UInt, lpBuffer: CPointer&lt;*&gt;?): UInt<br>fun GetDllDirectoryW(nBufferLength: UInt, lpBuffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getdlldirectoryw">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="FIND_RESOURCE_DIRECTORY_TYPES"><code>const val FIND_RESOURCE_DIRECTORY_TYPES: UInt = 0x100u</code></div>
+<div class="d" id="FIND_RESOURCE_DIRECTORY_NAMES"><code>const val FIND_RESOURCE_DIRECTORY_NAMES: UInt = 0x200u</code></div>
+<div class="d" id="FIND_RESOURCE_DIRECTORY_LANGUAGES"><code>const val FIND_RESOURCE_DIRECTORY_LANGUAGES: UInt = 0x400u</code></div>
+<div class="d" id="RESOURCE_ENUM_LN"><code>const val RESOURCE_ENUM_LN: UInt = 0x1u</code></div>
+<div class="d" id="RESOURCE_ENUM_MUI"><code>const val RESOURCE_ENUM_MUI: UInt = 0x2u</code></div>
+<div class="d" id="RESOURCE_ENUM_MUI_SYSTEM"><code>const val RESOURCE_ENUM_MUI_SYSTEM: UInt = 0x4u</code></div>
+<div class="d" id="RESOURCE_ENUM_VALIDATE"><code>const val RESOURCE_ENUM_VALIDATE: UInt = 0x8u</code></div>
+<div class="d" id="RESOURCE_ENUM_MODULE_EXACT"><code>const val RESOURCE_ENUM_MODULE_EXACT: UInt = 0x10u</code></div>
+<div class="d" id="SUPPORT_LANG_NUMBER"><code>const val SUPPORT_LANG_NUMBER: UInt = 0x20u</code></div>
+<div class="d" id="GET_MODULE_HANDLE_EX_FLAG_PIN"><code>const val GET_MODULE_HANDLE_EX_FLAG_PIN: UInt = 0x1u</code></div>
+<div class="d" id="GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT"><code>const val GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT: UInt = 0x2u</code></div>
+<div class="d" id="GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS"><code>const val GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS: UInt = 0x4u</code></div>
+<div class="d" id="CURRENT_IMPORT_REDIRECTION_VERSION"><code>const val CURRENT_IMPORT_REDIRECTION_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="LOAD_LIBRARY_OS_INTEGRITY_CONTINUITY"><code>const val LOAD_LIBRARY_OS_INTEGRITY_CONTINUITY: UInt = 0x8000u</code></div>
+<div class="d" id="DONT_RESOLVE_DLL_REFERENCES"><code>const val DONT_RESOLVE_DLL_REFERENCES: UInt = 0x1u</code></div>
+<div class="d" id="LOAD_LIBRARY_AS_DATAFILE"><code>const val LOAD_LIBRARY_AS_DATAFILE: UInt = 0x2u</code></div>
+<div class="d" id="LOAD_WITH_ALTERED_SEARCH_PATH"><code>const val LOAD_WITH_ALTERED_SEARCH_PATH: UInt = 0x8u</code></div>
+<div class="d" id="LOAD_IGNORE_CODE_AUTHZ_LEVEL"><code>const val LOAD_IGNORE_CODE_AUTHZ_LEVEL: UInt = 0x10u</code></div>
+<div class="d" id="LOAD_LIBRARY_AS_IMAGE_RESOURCE"><code>const val LOAD_LIBRARY_AS_IMAGE_RESOURCE: UInt = 0x20u</code></div>
+<div class="d" id="LOAD_LIBRARY_AS_DATAFILE_EXCLUSIVE"><code>const val LOAD_LIBRARY_AS_DATAFILE_EXCLUSIVE: UInt = 0x40u</code></div>
+<div class="d" id="LOAD_LIBRARY_REQUIRE_SIGNED_TARGET"><code>const val LOAD_LIBRARY_REQUIRE_SIGNED_TARGET: UInt = 0x80u</code></div>
+<div class="d" id="LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR"><code>const val LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR: UInt = 0x100u</code></div>
+<div class="d" id="LOAD_LIBRARY_SEARCH_APPLICATION_DIR"><code>const val LOAD_LIBRARY_SEARCH_APPLICATION_DIR: UInt = 0x200u</code></div>
+<div class="d" id="LOAD_LIBRARY_SEARCH_USER_DIRS"><code>const val LOAD_LIBRARY_SEARCH_USER_DIRS: UInt = 0x400u</code></div>
+<div class="d" id="LOAD_LIBRARY_SEARCH_SYSTEM32"><code>const val LOAD_LIBRARY_SEARCH_SYSTEM32: UInt = 0x800u</code></div>
+<div class="d" id="LOAD_LIBRARY_SEARCH_DEFAULT_DIRS"><code>const val LOAD_LIBRARY_SEARCH_DEFAULT_DIRS: UInt = 0x1000u</code></div>
+<div class="d" id="LOAD_LIBRARY_SAFE_CURRENT_DIRS"><code>const val LOAD_LIBRARY_SAFE_CURRENT_DIRS: UInt = 0x2000u</code></div>
+<div class="d" id="LOAD_LIBRARY_SEARCH_SYSTEM32_NO_FORWARDER"><code>const val LOAD_LIBRARY_SEARCH_SYSTEM32_NO_FORWARDER: UInt = 0x4000u</code></div>
+</main>
+</body>
+</html>

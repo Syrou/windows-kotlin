@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Storage.FileHistory</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Storage.FileHistory</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-storage-filehistory:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.storage.filehistory.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="FH_BACKUP_STATUS"><code>typealias FH_BACKUP_STATUS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/ne-fhcfg-fh_backup_status">Microsoft</a></div>
+<div class="d" id="FH_DEVICE_VALIDATION_RESULT"><code>typealias FH_DEVICE_VALIDATION_RESULT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/ne-fhcfg-fh_device_validation_result">Microsoft</a></div>
+<div class="d" id="FH_LOCAL_POLICY_TYPE"><code>typealias FH_LOCAL_POLICY_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/ne-fhcfg-fh_local_policy_type">Microsoft</a></div>
+<div class="d" id="FH_PROTECTED_ITEM_CATEGORY"><code>typealias FH_PROTECTED_ITEM_CATEGORY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/ne-fhcfg-fh_protected_item_category">Microsoft</a></div>
+<div class="d" id="FH_RETENTION_TYPES"><code>typealias FH_RETENTION_TYPES = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/ne-fhcfg-fh_retention_types">Microsoft</a></div>
+<div class="d" id="FH_SERVICE_PIPE_HANDLE"><code>typealias FH_SERVICE_PIPE_HANDLE = COpaquePointer?</code></div>
+<div class="d" id="FH_TARGET_DRIVE_TYPES"><code>typealias FH_TARGET_DRIVE_TYPES = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/ne-fhcfg-fh_target_drive_types">Microsoft</a></div>
+<div class="d" id="FH_TARGET_PROPERTY_TYPE"><code>typealias FH_TARGET_PROPERTY_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/ne-fhcfg-fh_target_property_type">Microsoft</a></div>
+<div class="d" id="FhBackupStopReason"><code>typealias FhBackupStopReason = Int</code></div>
+<div class="d" id="IFhConfigMgr"><code>open class IFhConfigMgr(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/nn-fhcfg-ifhconfigmgr">Microsoft</a><ul><li><code>fun LoadConfiguration(): Int</code></li><li><code>fun CreateDefaultConfiguration(OverwriteIfExists: Int): Int</code></li><li><code>fun SaveConfiguration(): Int</code></li><li><code>fun AddRemoveExcludeRule(Add: Int, Category: Int, Item: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AddRemoveExcludeRule(Add: Int, Category: Int, Item: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetIncludeExcludeRules(Include: Int, Category: Int, Iterator: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetIncludeExcludeRules(Include: Int, Category: Int, Iterator: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetLocalPolicy(LocalPolicyType: Int, PolicyValue: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetLocalPolicy(LocalPolicyType: Int, PolicyValue: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetLocalPolicy(LocalPolicyType: Int, PolicyValue: ULong): Int</code></li><li><code>fun GetBackupStatus(BackupStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetBackupStatus(BackupStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetBackupStatus(BackupStatus: Int): Int</code></li><li><code>fun GetDefaultTarget(DefaultTarget: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetDefaultTarget(DefaultTarget: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ValidateTarget(TargetUrl: CPointer&lt;*&gt;?, ValidationResult: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ValidateTarget(TargetUrl: CValuesRef&lt;*&gt;?, ValidationResult: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ProvisionAndSetNewTarget(TargetUrl: CPointer&lt;*&gt;?, TargetName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProvisionAndSetNewTarget(TargetUrl: CValuesRef&lt;*&gt;?, TargetName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ChangeDefaultTargetRecommendation(Recommend: Int): Int</code></li><li><code>fun QueryProtectionStatus(ProtectionState: CPointer&lt;*&gt;?, ProtectedUntilTime: CPointer&lt;*&gt;?): Int</code></li><li><code>fun QueryProtectionStatus(ProtectionState: CValuesRef&lt;*&gt;?, ProtectedUntilTime: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFhConfigMgr.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFhConfigMgrImpl"><code>interface IFhConfigMgrImpl</code><ul><li><code>fun LoadConfiguration(): Int</code></li><li><code>fun CreateDefaultConfiguration(OverwriteIfExists: Int): Int</code></li><li><code>fun SaveConfiguration(): Int</code></li><li><code>fun AddRemoveExcludeRule(Add: Int, Category: Int, Item: COpaquePointer?): Int</code></li><li><code>fun GetIncludeExcludeRules(Include: Int, Category: Int, Iterator: COpaquePointer?): Int</code></li><li><code>fun GetLocalPolicy(LocalPolicyType: Int, PolicyValue: COpaquePointer?): Int</code></li><li><code>fun SetLocalPolicy(LocalPolicyType: Int, PolicyValue: ULong): Int</code></li><li><code>fun GetBackupStatus(BackupStatus: COpaquePointer?): Int</code></li><li><code>fun SetBackupStatus(BackupStatus: Int): Int</code></li><li><code>fun GetDefaultTarget(DefaultTarget: COpaquePointer?): Int</code></li><li><code>fun ValidateTarget(TargetUrl: COpaquePointer?, ValidationResult: COpaquePointer?): Int</code></li><li><code>fun ProvisionAndSetNewTarget(TargetUrl: COpaquePointer?, TargetName: COpaquePointer?): Int</code></li><li><code>fun ChangeDefaultTargetRecommendation(Recommend: Int): Int</code></li><li><code>fun QueryProtectionStatus(ProtectionState: COpaquePointer?, ProtectedUntilTime: COpaquePointer?): Int</code></li><li><code>IFhConfigMgrImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFhConfigMgrImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFhReassociation"><code>open class IFhReassociation(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/nn-fhcfg-ifhreassociation">Microsoft</a><ul><li><code>fun ValidateTarget(TargetUrl: CPointer&lt;*&gt;?, ValidationResult: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ValidateTarget(TargetUrl: CValuesRef&lt;*&gt;?, ValidationResult: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ScanTargetForConfigurations(TargetUrl: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ScanTargetForConfigurations(TargetUrl: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetConfigurationDetails(Index: UInt, UserName: CPointer&lt;*&gt;?, PcName: CPointer&lt;*&gt;?, BackupTime: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetConfigurationDetails(Index: UInt, UserName: CValuesRef&lt;*&gt;?, PcName: CValuesRef&lt;*&gt;?, BackupTime: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SelectConfiguration(Index: UInt): Int</code></li><li><code>fun PerformReassociation(OverwriteIfExists: Int): Int</code></li><li><code>IFhReassociation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFhReassociationImpl"><code>interface IFhReassociationImpl</code><ul><li><code>fun ValidateTarget(TargetUrl: COpaquePointer?, ValidationResult: COpaquePointer?): Int</code></li><li><code>fun ScanTargetForConfigurations(TargetUrl: COpaquePointer?): Int</code></li><li><code>fun GetConfigurationDetails(Index: UInt, UserName: COpaquePointer?, PcName: COpaquePointer?, BackupTime: COpaquePointer?): Int</code></li><li><code>fun SelectConfiguration(Index: UInt): Int</code></li><li><code>fun PerformReassociation(OverwriteIfExists: Int): Int</code></li><li><code>IFhReassociationImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFhReassociationImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFhScopeIterator"><code>open class IFhScopeIterator(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/nn-fhcfg-ifhscopeiterator">Microsoft</a><ul><li><code>fun MoveToNextItem(): Int</code></li><li><code>fun GetItem(Item: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetItem(Item: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFhScopeIterator.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFhScopeIteratorImpl"><code>interface IFhScopeIteratorImpl</code><ul><li><code>fun MoveToNextItem(): Int</code></li><li><code>fun GetItem(Item: COpaquePointer?): Int</code></li><li><code>IFhScopeIteratorImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFhScopeIteratorImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IFhTarget"><code>open class IFhTarget(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/fhcfg/nn-fhcfg-ifhtarget">Microsoft</a><ul><li><code>fun GetStringProperty(PropertyType: Int, PropertyValue: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetStringProperty(PropertyType: Int, PropertyValue: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetNumericalProperty(PropertyType: Int, PropertyValue: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetNumericalProperty(PropertyType: Int, PropertyValue: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IFhTarget.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IFhTargetImpl"><code>interface IFhTargetImpl</code><ul><li><code>fun GetStringProperty(PropertyType: Int, PropertyValue: COpaquePointer?): Int</code></li><li><code>fun GetNumericalProperty(PropertyType: Int, PropertyValue: COpaquePointer?): Int</code></li><li><code>IFhTargetImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IFhTargetImpl.face: ComFace</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="FhServiceOpenPipe"><code>fun FhServiceOpenPipe(StartServiceIfStopped: Int, Pipe: CPointer&lt;*&gt;?): Int<br>fun FhServiceOpenPipe(StartServiceIfStopped: Int, Pipe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhsvcctl/nf-fhsvcctl-fhserviceopenpipe">Microsoft</a></div>
+<div class="d" id="FhServiceClosePipe"><code>fun FhServiceClosePipe(Pipe: CPointer&lt;*&gt;?): Int<br>fun FhServiceClosePipe(Pipe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhsvcctl/nf-fhsvcctl-fhserviceclosepipe">Microsoft</a></div>
+<div class="d" id="FhServiceStartBackup"><code>fun FhServiceStartBackup(Pipe: CPointer&lt;*&gt;?, LowPriorityIo: Int): Int<br>fun FhServiceStartBackup(Pipe: CValuesRef&lt;*&gt;?, LowPriorityIo: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhsvcctl/nf-fhsvcctl-fhservicestartbackup">Microsoft</a></div>
+<div class="d" id="FhServiceStopBackup"><code>fun FhServiceStopBackup(Pipe: CPointer&lt;*&gt;?, StopTracking: Int): Int<br>fun FhServiceStopBackup(Pipe: CValuesRef&lt;*&gt;?, StopTracking: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhsvcctl/nf-fhsvcctl-fhservicestopbackup">Microsoft</a></div>
+<div class="d" id="FhServiceReloadConfiguration"><code>fun FhServiceReloadConfiguration(Pipe: CPointer&lt;*&gt;?): Int<br>fun FhServiceReloadConfiguration(Pipe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhsvcctl/nf-fhsvcctl-fhservicereloadconfiguration">Microsoft</a></div>
+<div class="d" id="FhServiceBlockBackup"><code>fun FhServiceBlockBackup(Pipe: CPointer&lt;*&gt;?): Int<br>fun FhServiceBlockBackup(Pipe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhsvcctl/nf-fhsvcctl-fhserviceblockbackup">Microsoft</a></div>
+<div class="d" id="FhServiceUnblockBackup"><code>fun FhServiceUnblockBackup(Pipe: CPointer&lt;*&gt;?): Int<br>fun FhServiceUnblockBackup(Pipe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fhsvcctl/nf-fhsvcctl-fhserviceunblockbackup">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="FHCFG_E_CORRUPT_CONFIG_FILE"><code>const val FHCFG_E_CORRUPT_CONFIG_FILE: Int = -2147220736</code></div>
+<div class="d" id="FHCFG_E_CONFIG_FILE_NOT_FOUND"><code>const val FHCFG_E_CONFIG_FILE_NOT_FOUND: Int = -2147220735</code></div>
+<div class="d" id="FHCFG_E_CONFIG_ALREADY_EXISTS"><code>const val FHCFG_E_CONFIG_ALREADY_EXISTS: Int = -2147220734</code></div>
+<div class="d" id="FHCFG_E_NO_VALID_CONFIGURATION_LOADED"><code>const val FHCFG_E_NO_VALID_CONFIGURATION_LOADED: Int = -2147220733</code></div>
+<div class="d" id="FHCFG_E_TARGET_NOT_CONNECTED"><code>const val FHCFG_E_TARGET_NOT_CONNECTED: Int = -2147220732</code></div>
+<div class="d" id="FHCFG_E_CONFIGURATION_PREVIOUSLY_LOADED"><code>const val FHCFG_E_CONFIGURATION_PREVIOUSLY_LOADED: Int = -2147220731</code></div>
+<div class="d" id="FHCFG_E_TARGET_VERIFICATION_FAILED"><code>const val FHCFG_E_TARGET_VERIFICATION_FAILED: Int = -2147220730</code></div>
+<div class="d" id="FHCFG_E_TARGET_NOT_CONFIGURED"><code>const val FHCFG_E_TARGET_NOT_CONFIGURED: Int = -2147220729</code></div>
+<div class="d" id="FHCFG_E_TARGET_NOT_ENOUGH_FREE_SPACE"><code>const val FHCFG_E_TARGET_NOT_ENOUGH_FREE_SPACE: Int = -2147220728</code></div>
+<div class="d" id="FHCFG_E_TARGET_CANNOT_BE_USED"><code>const val FHCFG_E_TARGET_CANNOT_BE_USED: Int = -2147220727</code></div>
+<div class="d" id="FHCFG_E_INVALID_REHYDRATION_STATE"><code>const val FHCFG_E_INVALID_REHYDRATION_STATE: Int = -2147220726</code></div>
+<div class="d" id="FHCFG_E_RECOMMENDATION_CHANGE_NOT_ALLOWED"><code>const val FHCFG_E_RECOMMENDATION_CHANGE_NOT_ALLOWED: Int = -2147220720</code></div>
+<div class="d" id="FHCFG_E_TARGET_REHYDRATED_ELSEWHERE"><code>const val FHCFG_E_TARGET_REHYDRATED_ELSEWHERE: Int = -2147220719</code></div>
+<div class="d" id="FHCFG_E_LEGACY_TARGET_UNSUPPORTED"><code>const val FHCFG_E_LEGACY_TARGET_UNSUPPORTED: Int = -2147220718</code></div>
+<div class="d" id="FHCFG_E_LEGACY_TARGET_VALIDATION_UNSUPPORTED"><code>const val FHCFG_E_LEGACY_TARGET_VALIDATION_UNSUPPORTED: Int = -2147220717</code></div>
+<div class="d" id="FHCFG_E_LEGACY_BACKUP_USER_EXCLUDED"><code>const val FHCFG_E_LEGACY_BACKUP_USER_EXCLUDED: Int = -2147220716</code></div>
+<div class="d" id="FHCFG_E_LEGACY_BACKUP_NOT_FOUND"><code>const val FHCFG_E_LEGACY_BACKUP_NOT_FOUND: Int = -2147220715</code></div>
+<div class="d" id="FHSVC_E_BACKUP_BLOCKED"><code>const val FHSVC_E_BACKUP_BLOCKED: Int = -2147219968</code></div>
+<div class="d" id="FHSVC_E_NOT_CONFIGURED"><code>const val FHSVC_E_NOT_CONFIGURED: Int = -2147219967</code></div>
+<div class="d" id="FHSVC_E_CONFIG_DISABLED"><code>const val FHSVC_E_CONFIG_DISABLED: Int = -2147219966</code></div>
+<div class="d" id="FHSVC_E_CONFIG_DISABLED_GP"><code>const val FHSVC_E_CONFIG_DISABLED_GP: Int = -2147219965</code></div>
+<div class="d" id="FHSVC_E_FATAL_CONFIG_ERROR"><code>const val FHSVC_E_FATAL_CONFIG_ERROR: Int = -2147219964</code></div>
+<div class="d" id="FHSVC_E_CONFIG_REHYDRATING"><code>const val FHSVC_E_CONFIG_REHYDRATING: Int = -2147219963</code></div>
+<div class="d" id="FH_STATE_NOT_TRACKED"><code>const val FH_STATE_NOT_TRACKED: UInt = 0x0u</code></div>
+<div class="d" id="FH_STATE_OFF"><code>const val FH_STATE_OFF: UInt = 0x1u</code></div>
+<div class="d" id="FH_STATE_DISABLED_BY_GP"><code>const val FH_STATE_DISABLED_BY_GP: UInt = 0x2u</code></div>
+<div class="d" id="FH_STATE_FATAL_CONFIG_ERROR"><code>const val FH_STATE_FATAL_CONFIG_ERROR: UInt = 0x3u</code></div>
+<div class="d" id="FH_STATE_MIGRATING"><code>const val FH_STATE_MIGRATING: UInt = 0x4u</code></div>
+<div class="d" id="FH_STATE_REHYDRATING"><code>const val FH_STATE_REHYDRATING: UInt = 0x5u</code></div>
+<div class="d" id="FH_STATE_TARGET_FS_LIMITATION"><code>const val FH_STATE_TARGET_FS_LIMITATION: UInt = 0xdu</code></div>
+<div class="d" id="FH_STATE_TARGET_ACCESS_DENIED"><code>const val FH_STATE_TARGET_ACCESS_DENIED: UInt = 0xeu</code></div>
+<div class="d" id="FH_STATE_TARGET_VOLUME_DIRTY"><code>const val FH_STATE_TARGET_VOLUME_DIRTY: UInt = 0xfu</code></div>
+<div class="d" id="FH_STATE_TARGET_FULL_RETENTION_MAX"><code>const val FH_STATE_TARGET_FULL_RETENTION_MAX: UInt = 0x10u</code></div>
+<div class="d" id="FH_STATE_TARGET_FULL"><code>const val FH_STATE_TARGET_FULL: UInt = 0x11u</code></div>
+<div class="d" id="FH_STATE_STAGING_FULL"><code>const val FH_STATE_STAGING_FULL: UInt = 0x12u</code></div>
+<div class="d" id="FH_STATE_TARGET_LOW_SPACE_RETENTION_MAX"><code>const val FH_STATE_TARGET_LOW_SPACE_RETENTION_MAX: UInt = 0x13u</code></div>
+<div class="d" id="FH_STATE_TARGET_LOW_SPACE"><code>const val FH_STATE_TARGET_LOW_SPACE: UInt = 0x14u</code></div>
+<div class="d" id="FH_STATE_TARGET_ABSENT"><code>const val FH_STATE_TARGET_ABSENT: UInt = 0x15u</code></div>
+<div class="d" id="FH_STATE_TOO_MUCH_BEHIND"><code>const val FH_STATE_TOO_MUCH_BEHIND: UInt = 0xf0u</code></div>
+<div class="d" id="FH_STATE_NO_ERROR"><code>const val FH_STATE_NO_ERROR: UInt = 0xffu</code></div>
+<div class="d" id="FH_STATE_BACKUP_NOT_SUPPORTED"><code>const val FH_STATE_BACKUP_NOT_SUPPORTED: UInt = 0x810u</code></div>
+<div class="d" id="FH_STATE_RUNNING"><code>const val FH_STATE_RUNNING: UInt = 0x100u</code></div>
+<div class="d" id="FH_STATUS_DISABLED"><code>const val FH_STATUS_DISABLED: Int = 0</code></div>
+<div class="d" id="FH_STATUS_DISABLED_BY_GP"><code>const val FH_STATUS_DISABLED_BY_GP: Int = 1</code></div>
+<div class="d" id="FH_STATUS_ENABLED"><code>const val FH_STATUS_ENABLED: Int = 2</code></div>
+<div class="d" id="FH_STATUS_REHYDRATING"><code>const val FH_STATUS_REHYDRATING: Int = 3</code></div>
+<div class="d" id="MAX_BACKUP_STATUS"><code>const val MAX_BACKUP_STATUS: Int = 4</code></div>
+<div class="d" id="FH_ACCESS_DENIED"><code>const val FH_ACCESS_DENIED: Int = 0</code></div>
+<div class="d" id="FH_INVALID_DRIVE_TYPE"><code>const val FH_INVALID_DRIVE_TYPE: Int = 1</code></div>
+<div class="d" id="FH_READ_ONLY_PERMISSION"><code>const val FH_READ_ONLY_PERMISSION: Int = 2</code></div>
+<div class="d" id="FH_CURRENT_DEFAULT"><code>const val FH_CURRENT_DEFAULT: Int = 3</code></div>
+<div class="d" id="FH_NAMESPACE_EXISTS"><code>const val FH_NAMESPACE_EXISTS: Int = 4</code></div>
+<div class="d" id="FH_TARGET_PART_OF_LIBRARY"><code>const val FH_TARGET_PART_OF_LIBRARY: Int = 5</code></div>
+<div class="d" id="FH_VALID_TARGET"><code>const val FH_VALID_TARGET: Int = 6</code></div>
+<div class="d" id="MAX_VALIDATION_RESULT"><code>const val MAX_VALIDATION_RESULT: Int = 7</code></div>
+<div class="d" id="FH_FREQUENCY"><code>const val FH_FREQUENCY: Int = 0</code></div>
+<div class="d" id="FH_RETENTION_TYPE"><code>const val FH_RETENTION_TYPE: Int = 1</code></div>
+<div class="d" id="FH_RETENTION_AGE"><code>const val FH_RETENTION_AGE: Int = 2</code></div>
+<div class="d" id="MAX_LOCAL_POLICY"><code>const val MAX_LOCAL_POLICY: Int = 3</code></div>
+<div class="d" id="FH_FOLDER"><code>const val FH_FOLDER: Int = 0</code></div>
+<div class="d" id="FH_LIBRARY"><code>const val FH_LIBRARY: Int = 1</code></div>
+<div class="d" id="MAX_PROTECTED_ITEM_CATEGORY"><code>const val MAX_PROTECTED_ITEM_CATEGORY: Int = 2</code></div>
+<div class="d" id="FH_RETENTION_DISABLED"><code>const val FH_RETENTION_DISABLED: Int = 0</code></div>
+<div class="d" id="FH_RETENTION_UNLIMITED"><code>const val FH_RETENTION_UNLIMITED: Int = 1</code></div>
+<div class="d" id="FH_RETENTION_AGE_BASED"><code>const val FH_RETENTION_AGE_BASED: Int = 2</code></div>
+<div class="d" id="MAX_RETENTION_TYPE"><code>const val MAX_RETENTION_TYPE: Int = 3</code></div>
+<div class="d" id="FH_DRIVE_UNKNOWN"><code>const val FH_DRIVE_UNKNOWN: Int = 0</code></div>
+<div class="d" id="FH_DRIVE_REMOVABLE"><code>const val FH_DRIVE_REMOVABLE: Int = 2</code></div>
+<div class="d" id="FH_DRIVE_FIXED"><code>const val FH_DRIVE_FIXED: Int = 3</code></div>
+<div class="d" id="FH_DRIVE_REMOTE"><code>const val FH_DRIVE_REMOTE: Int = 4</code></div>
+<div class="d" id="FH_TARGET_NAME"><code>const val FH_TARGET_NAME: Int = 0</code></div>
+<div class="d" id="FH_TARGET_URL"><code>const val FH_TARGET_URL: Int = 1</code></div>
+<div class="d" id="FH_TARGET_DRIVE_TYPE"><code>const val FH_TARGET_DRIVE_TYPE: Int = 2</code></div>
+<div class="d" id="MAX_TARGET_PROPERTY"><code>const val MAX_TARGET_PROPERTY: Int = 3</code></div>
+<div class="d" id="BackupInvalidStopReason"><code>const val BackupInvalidStopReason: Int = 0</code></div>
+<div class="d" id="BackupLimitUserBusyMachineOnAC"><code>const val BackupLimitUserBusyMachineOnAC: Int = 1</code></div>
+<div class="d" id="BackupLimitUserIdleMachineOnDC"><code>const val BackupLimitUserIdleMachineOnDC: Int = 2</code></div>
+<div class="d" id="BackupLimitUserBusyMachineOnDC"><code>const val BackupLimitUserBusyMachineOnDC: Int = 3</code></div>
+<div class="d" id="BackupCancelled"><code>const val BackupCancelled: Int = 4</code></div>
+<div class="d" id="FhConfigMgr"><code>val FhConfigMgr: CValue&lt;GUID&gt;</code> <a href="https://learn.microsoft.com/windows/win32/DevNotes/fhconfigmgr">Microsoft</a></div>
+<div class="d" id="FhReassociation"><code>val FhReassociation: CValue&lt;GUID&gt;</code> <a href="https://learn.microsoft.com/windows/win32/DevNotes/fhreassociation">Microsoft</a></div>
+</main>
+</body>
+</html>

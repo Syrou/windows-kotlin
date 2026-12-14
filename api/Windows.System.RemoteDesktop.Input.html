@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.System.RemoteDesktop.Input</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.System.RemoteDesktop.Input</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-system-remotedesktop-input:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.system.remotedesktop.input.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.system.remotedesktop.input">Microsoft's documentation of Windows.System.RemoteDesktop.Input</a></p>
+<h2>Types</h2>
+<div class="d" id="RemoteKeyEventAttributes"><code>object RemoteKeyEventAttributes</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.RemoteDesktop.Input.RemoteKeyEventAttributes">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val KeyUp: Int = 1</code></li><li><code>const val Repeat: Int = 2</code></li><li><code>const val Extended: Int = 4</code></li><li><code>const val Extended1: Int = 8</code></li></ul></div>
+<div class="d" id="RemoteTextConnection"><code>class RemoteTextConnection(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.RemoteDesktop.Input.RemoteTextConnection">Microsoft</a><ul><li><code>var isEnabled: Boolean</code></li><li><code>fun registerThread(threadId: UInt): Unit</code></li><li><code>fun unregisterThread(threadId: UInt): Unit</code></li><li><code>fun reportPredictedKeyEvent(scanCode: UShort, attributes: UInt): Unit</code></li><li><code>fun close(): Unit</code></li><li><code>RemoteTextConnection.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="RemoteTextConnectionOptions"><code>object RemoteTextConnectionOptions</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.RemoteDesktop.Input.RemoteTextConnectionOptions">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val EnablePredictedKeyReporting: Int = 1</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.NetworkManagement.WindowsConnectNow</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.NetworkManagement.WindowsConnectNow</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networkmanagement-windowsconnectnow:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networkmanagement.windowsconnectnow.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IWCNConnectNotify"><code>open class IWCNConnectNotify(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wcndevice/nn-wcndevice-iwcnconnectnotify">Microsoft</a><ul><li><code>fun ConnectSucceeded(): Int</code></li><li><code>fun ConnectFailed(hrFailure: Int): Int</code></li><li><code>IWCNConnectNotify.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWCNConnectNotifyImpl"><code>interface IWCNConnectNotifyImpl</code><ul><li><code>fun ConnectSucceeded(): Int</code></li><li><code>fun ConnectFailed(hrFailure: Int): Int</code></li><li><code>IWCNConnectNotifyImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWCNConnectNotifyImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWCNDevice"><code>open class IWCNDevice(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wcndevice/nn-wcndevice-iwcndevice">Microsoft</a><ul><li><code>fun SetPassword(Type: Int, dwPasswordLength: UInt, pbPassword: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetPassword(Type: Int, dwPasswordLength: UInt, pbPassword: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Connect(pNotify: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Connect(pNotify: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetAttribute(AttributeType: Int, dwMaxBufferSize: UInt, pbBuffer: CPointer&lt;*&gt;?, pdwBufferUsed: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetAttribute(AttributeType: Int, dwMaxBufferSize: UInt, pbBuffer: CValuesRef&lt;*&gt;?, pdwBufferUsed: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetIntegerAttribute(AttributeType: Int, puInteger: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetIntegerAttribute(AttributeType: Int, puInteger: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetStringAttribute(AttributeType: Int, cchMaxString: UInt, wszString: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetStringAttribute(AttributeType: Int, cchMaxString: UInt, wszString: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetNetworkProfile(cchMaxStringLength: UInt, wszProfile: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetNetworkProfile(cchMaxStringLength: UInt, wszProfile: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetNetworkProfile(pszProfileXml: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetNetworkProfile(pszProfileXml: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetVendorExtension(pVendorExtSpec: CPointer&lt;*&gt;?, dwMaxBufferSize: UInt, pbBuffer: CPointer&lt;*&gt;?, pdwBufferUsed: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetVendorExtension(pVendorExtSpec: CValuesRef&lt;*&gt;?, dwMaxBufferSize: UInt, pbBuffer: CValuesRef&lt;*&gt;?, pdwBufferUsed: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetVendorExtension(pVendorExtSpec: CPointer&lt;*&gt;?, cbBuffer: UInt, pbBuffer: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetVendorExtension(pVendorExtSpec: CValuesRef&lt;*&gt;?, cbBuffer: UInt, pbBuffer: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Unadvise(): Int</code></li><li><code>fun SetNFCPasswordParams(Type: Int, dwOOBPasswordID: UInt, dwPasswordLength: UInt, pbPassword: CPointer&lt;*&gt;?, dwRemotePublicKeyHashLength: UInt, pbRemotePublicKeyHash: CPointer&lt;*&gt;?, dwDHKeyBlobLength: UInt, pbDHKeyBlob: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetNFCPasswordParams(Type: Int, dwOOBPasswordID: UInt, dwPasswordLength: UInt, pbPassword: CValuesRef&lt;*&gt;?, dwRemotePublicKeyHashLength: UInt, pbRemotePublicKeyHash: CValuesRef&lt;*&gt;?, dwDHKeyBlobLength: UInt, pbDHKeyBlob: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWCNDevice.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWCNDeviceImpl"><code>interface IWCNDeviceImpl</code><ul><li><code>fun SetPassword(Type: Int, dwPasswordLength: UInt, pbPassword: COpaquePointer?): Int</code></li><li><code>fun Connect(pNotify: COpaquePointer?): Int</code></li><li><code>fun GetAttribute(AttributeType: Int, dwMaxBufferSize: UInt, pbBuffer: COpaquePointer?, pdwBufferUsed: COpaquePointer?): Int</code></li><li><code>fun GetIntegerAttribute(AttributeType: Int, puInteger: COpaquePointer?): Int</code></li><li><code>fun GetStringAttribute(AttributeType: Int, cchMaxString: UInt, wszString: COpaquePointer?): Int</code></li><li><code>fun GetNetworkProfile(cchMaxStringLength: UInt, wszProfile: COpaquePointer?): Int</code></li><li><code>fun SetNetworkProfile(pszProfileXml: COpaquePointer?): Int</code></li><li><code>fun GetVendorExtension(pVendorExtSpec: COpaquePointer?, dwMaxBufferSize: UInt, pbBuffer: COpaquePointer?, pdwBufferUsed: COpaquePointer?): Int</code></li><li><code>fun SetVendorExtension(pVendorExtSpec: COpaquePointer?, cbBuffer: UInt, pbBuffer: COpaquePointer?): Int</code></li><li><code>fun Unadvise(): Int</code></li><li><code>fun SetNFCPasswordParams(Type: Int, dwOOBPasswordID: UInt, dwPasswordLength: UInt, pbPassword: COpaquePointer?, dwRemotePublicKeyHashLength: UInt, pbRemotePublicKeyHash: COpaquePointer?, dwDHKeyBlobLength: UInt, pbDHKeyBlob: COpaquePointer?): Int</code></li><li><code>IWCNDeviceImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWCNDeviceImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="WCN_ATTRIBUTE_TYPE"><code>typealias WCN_ATTRIBUTE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_attribute_type">Microsoft</a></div>
+<div class="d" id="WCN_PASSWORD_TYPE"><code>typealias WCN_PASSWORD_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcndevice/ne-wcndevice-wcn_password_type">Microsoft</a></div>
+<div class="d" id="WCN_SESSION_STATUS"><code>typealias WCN_SESSION_STATUS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcndevice/ne-wcndevice-wcn_session_status">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_ASSOCIATION_STATE"><code>typealias WCN_VALUE_TYPE_ASSOCIATION_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_association_state">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_AUTHENTICATION_TYPE"><code>typealias WCN_VALUE_TYPE_AUTHENTICATION_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_authentication_type">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_BOOLEAN"><code>typealias WCN_VALUE_TYPE_BOOLEAN = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_boolean">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_CONFIGURATION_ERROR"><code>typealias WCN_VALUE_TYPE_CONFIGURATION_ERROR = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_configuration_error">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_CONFIG_METHODS"><code>typealias WCN_VALUE_TYPE_CONFIG_METHODS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_config_methods">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_CONNECTION_TYPE"><code>typealias WCN_VALUE_TYPE_CONNECTION_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_connection_type">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_DEVICE_PASSWORD_ID"><code>typealias WCN_VALUE_TYPE_DEVICE_PASSWORD_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_device_password_id">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_ENCRYPTION_TYPE"><code>typealias WCN_VALUE_TYPE_ENCRYPTION_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_encryption_type">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_MESSAGE_TYPE"><code>typealias WCN_VALUE_TYPE_MESSAGE_TYPE = Int</code></div>
+<div class="d" id="WCN_VALUE_TYPE_PRIMARY_DEVICE_TYPE"><code>class WCN_VALUE_TYPE_PRIMARY_DEVICE_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ns-wcntypes-wcn_value_type_primary_device_type">Microsoft</a><ul><li><code>var Category: UShort</code></li><li><code>var SubCategoryOUI: UInt</code></li><li><code>var SubCategory: UShort</code></li></ul></div>
+<div class="d" id="WCN_VALUE_TYPE_REQUEST_TYPE"><code>typealias WCN_VALUE_TYPE_REQUEST_TYPE = Int</code></div>
+<div class="d" id="WCN_VALUE_TYPE_RESPONSE_TYPE"><code>typealias WCN_VALUE_TYPE_RESPONSE_TYPE = Int</code></div>
+<div class="d" id="WCN_VALUE_TYPE_RF_BANDS"><code>typealias WCN_VALUE_TYPE_RF_BANDS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_rf_bands">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_VERSION"><code>typealias WCN_VALUE_TYPE_VERSION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_version">Microsoft</a></div>
+<div class="d" id="WCN_VALUE_TYPE_WI_FI_PROTECTED_SETUP_STATE"><code>typealias WCN_VALUE_TYPE_WI_FI_PROTECTED_SETUP_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wcntypes/ne-wcntypes-wcn_value_type_wi_fi_protected_setup_state">Microsoft</a></div>
+<div class="d" id="WCN_VENDOR_EXTENSION_SPEC"><code>class WCN_VENDOR_EXTENSION_SPEC(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wcndevice/ns-wcndevice-wcn_vendor_extension_spec">Microsoft</a><ul><li><code>var VendorId: UInt</code></li><li><code>var SubType: UInt</code></li><li><code>var Index: UInt</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="WCN_E_PEER_NOT_FOUND"><code>const val WCN_E_PEER_NOT_FOUND: Int = -2147206143</code></div>
+<div class="d" id="WCN_E_AUTHENTICATION_FAILED"><code>const val WCN_E_AUTHENTICATION_FAILED: Int = -2147206142</code></div>
+<div class="d" id="WCN_E_CONNECTION_REJECTED"><code>const val WCN_E_CONNECTION_REJECTED: Int = -2147206141</code></div>
+<div class="d" id="WCN_E_SESSION_TIMEDOUT"><code>const val WCN_E_SESSION_TIMEDOUT: Int = -2147206140</code></div>
+<div class="d" id="WCN_E_PROTOCOL_ERROR"><code>const val WCN_E_PROTOCOL_ERROR: Int = -2147206139</code></div>
+<div class="d" id="WCN_QUERY_CONSTRAINT_USE_SOFTAP"><code>const val WCN_QUERY_CONSTRAINT_USE_SOFTAP: String = &quot;WCN.Discovery.SoftAP&quot;</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_COMPUTER"><code>const val WCN_VALUE_DT_CATEGORY_COMPUTER: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_INPUT_DEVICE"><code>const val WCN_VALUE_DT_CATEGORY_INPUT_DEVICE: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_PRINTER"><code>const val WCN_VALUE_DT_CATEGORY_PRINTER: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_CAMERA"><code>const val WCN_VALUE_DT_CATEGORY_CAMERA: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_STORAGE"><code>const val WCN_VALUE_DT_CATEGORY_STORAGE: UInt = 0x5u</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_NETWORK_INFRASTRUCTURE"><code>const val WCN_VALUE_DT_CATEGORY_NETWORK_INFRASTRUCTURE: UInt = 0x6u</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_DISPLAY"><code>const val WCN_VALUE_DT_CATEGORY_DISPLAY: UInt = 0x7u</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_MULTIMEDIA_DEVICE"><code>const val WCN_VALUE_DT_CATEGORY_MULTIMEDIA_DEVICE: UInt = 0x8u</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_GAMING_DEVICE"><code>const val WCN_VALUE_DT_CATEGORY_GAMING_DEVICE: UInt = 0x9u</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_TELEPHONE"><code>const val WCN_VALUE_DT_CATEGORY_TELEPHONE: UInt = 0xau</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_AUDIO_DEVICE"><code>const val WCN_VALUE_DT_CATEGORY_AUDIO_DEVICE: UInt = 0xbu</code></div>
+<div class="d" id="WCN_VALUE_DT_CATEGORY_OTHER"><code>const val WCN_VALUE_DT_CATEGORY_OTHER: UInt = 0xffu</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_WIFI_OUI"><code>const val WCN_VALUE_DT_SUBTYPE_WIFI_OUI: UInt = 0x50f204u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_COMPUTER__PC"><code>const val WCN_VALUE_DT_SUBTYPE_COMPUTER__PC: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_COMPUTER__SERVER"><code>const val WCN_VALUE_DT_SUBTYPE_COMPUTER__SERVER: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_COMPUTER__MEDIACENTER"><code>const val WCN_VALUE_DT_SUBTYPE_COMPUTER__MEDIACENTER: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_COMPUTER__ULTRAMOBILEPC"><code>const val WCN_VALUE_DT_SUBTYPE_COMPUTER__ULTRAMOBILEPC: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_COMPUTER__NOTEBOOK"><code>const val WCN_VALUE_DT_SUBTYPE_COMPUTER__NOTEBOOK: UInt = 0x5u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_COMPUTER__DESKTOP"><code>const val WCN_VALUE_DT_SUBTYPE_COMPUTER__DESKTOP: UInt = 0x6u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_COMPUTER__MID"><code>const val WCN_VALUE_DT_SUBTYPE_COMPUTER__MID: UInt = 0x7u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_COMPUTER__NETBOOK"><code>const val WCN_VALUE_DT_SUBTYPE_COMPUTER__NETBOOK: UInt = 0x8u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__KEYBOARD"><code>const val WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__KEYBOARD: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__MOUSE"><code>const val WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__MOUSE: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__JOYSTICK"><code>const val WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__JOYSTICK: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__TRACKBALL"><code>const val WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__TRACKBALL: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__GAMECONTROLLER"><code>const val WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__GAMECONTROLLER: UInt = 0x5u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__REMOTE"><code>const val WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__REMOTE: UInt = 0x6u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__TOUCHSCREEN"><code>const val WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__TOUCHSCREEN: UInt = 0x7u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__BIOMETRICREADER"><code>const val WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__BIOMETRICREADER: UInt = 0x8u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__BARCODEREADER"><code>const val WCN_VALUE_DT_SUBTYPE_INPUT_DEVICE__BARCODEREADER: UInt = 0x9u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_PRINTER__PRINTER"><code>const val WCN_VALUE_DT_SUBTYPE_PRINTER__PRINTER: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_PRINTER__SCANNER"><code>const val WCN_VALUE_DT_SUBTYPE_PRINTER__SCANNER: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_PRINTER__FAX"><code>const val WCN_VALUE_DT_SUBTYPE_PRINTER__FAX: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_PRINTER__COPIER"><code>const val WCN_VALUE_DT_SUBTYPE_PRINTER__COPIER: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_PRINTER__ALLINONE"><code>const val WCN_VALUE_DT_SUBTYPE_PRINTER__ALLINONE: UInt = 0x5u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_CAMERA__STILL_CAMERA"><code>const val WCN_VALUE_DT_SUBTYPE_CAMERA__STILL_CAMERA: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_CAMERA__VIDEO_CAMERA"><code>const val WCN_VALUE_DT_SUBTYPE_CAMERA__VIDEO_CAMERA: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_CAMERA__WEB_CAMERA"><code>const val WCN_VALUE_DT_SUBTYPE_CAMERA__WEB_CAMERA: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_CAMERA__SECURITY_CAMERA"><code>const val WCN_VALUE_DT_SUBTYPE_CAMERA__SECURITY_CAMERA: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_STORAGE__NAS"><code>const val WCN_VALUE_DT_SUBTYPE_STORAGE__NAS: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_NETWORK_INFRASTRUCUTURE__AP"><code>const val WCN_VALUE_DT_SUBTYPE_NETWORK_INFRASTRUCUTURE__AP: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_NETWORK_INFRASTRUCUTURE__ROUTER"><code>const val WCN_VALUE_DT_SUBTYPE_NETWORK_INFRASTRUCUTURE__ROUTER: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_NETWORK_INFRASTRUCUTURE__SWITCH"><code>const val WCN_VALUE_DT_SUBTYPE_NETWORK_INFRASTRUCUTURE__SWITCH: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_NETWORK_INFRASTRUCUTURE__GATEWAY"><code>const val WCN_VALUE_DT_SUBTYPE_NETWORK_INFRASTRUCUTURE__GATEWAY: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_NETWORK_INFRASTRUCUTURE__BRIDGE"><code>const val WCN_VALUE_DT_SUBTYPE_NETWORK_INFRASTRUCUTURE__BRIDGE: UInt = 0x5u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_DISPLAY__TELEVISION"><code>const val WCN_VALUE_DT_SUBTYPE_DISPLAY__TELEVISION: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_DISPLAY__PICTURE_FRAME"><code>const val WCN_VALUE_DT_SUBTYPE_DISPLAY__PICTURE_FRAME: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_DISPLAY__PROJECTOR"><code>const val WCN_VALUE_DT_SUBTYPE_DISPLAY__PROJECTOR: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_DISPLAY__MONITOR"><code>const val WCN_VALUE_DT_SUBTYPE_DISPLAY__MONITOR: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__DAR"><code>const val WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__DAR: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__PVR"><code>const val WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__PVR: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__MCX"><code>const val WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__MCX: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__SETTOPBOX"><code>const val WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__SETTOPBOX: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__MEDIA_SERVER_ADAPT_EXT"><code>const val WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__MEDIA_SERVER_ADAPT_EXT: UInt = 0x5u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__PVP"><code>const val WCN_VALUE_DT_SUBTYPE_MULTIMEDIA_DEVICE__PVP: UInt = 0x6u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_GAMING_DEVICE__XBOX"><code>const val WCN_VALUE_DT_SUBTYPE_GAMING_DEVICE__XBOX: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_GAMING_DEVICE__XBOX360"><code>const val WCN_VALUE_DT_SUBTYPE_GAMING_DEVICE__XBOX360: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_GAMING_DEVICE__PLAYSTATION"><code>const val WCN_VALUE_DT_SUBTYPE_GAMING_DEVICE__PLAYSTATION: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_GAMING_DEVICE__CONSOLE_ADAPT"><code>const val WCN_VALUE_DT_SUBTYPE_GAMING_DEVICE__CONSOLE_ADAPT: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_GAMING_DEVICE__PORTABLE"><code>const val WCN_VALUE_DT_SUBTYPE_GAMING_DEVICE__PORTABLE: UInt = 0x5u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_TELEPHONE__WINDOWS_MOBILE"><code>const val WCN_VALUE_DT_SUBTYPE_TELEPHONE__WINDOWS_MOBILE: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_TELEPHONE__PHONE_SINGLEMODE"><code>const val WCN_VALUE_DT_SUBTYPE_TELEPHONE__PHONE_SINGLEMODE: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_TELEPHONE__PHONE_DUALMODE"><code>const val WCN_VALUE_DT_SUBTYPE_TELEPHONE__PHONE_DUALMODE: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_TELEPHONE__SMARTPHONE_SINGLEMODE"><code>const val WCN_VALUE_DT_SUBTYPE_TELEPHONE__SMARTPHONE_SINGLEMODE: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_TELEPHONE__SMARTPHONE_DUALMODE"><code>const val WCN_VALUE_DT_SUBTYPE_TELEPHONE__SMARTPHONE_DUALMODE: UInt = 0x5u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__TUNER_RECEIVER"><code>const val WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__TUNER_RECEIVER: UInt = 0x1u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__SPEAKERS"><code>const val WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__SPEAKERS: UInt = 0x2u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__PMP"><code>const val WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__PMP: UInt = 0x3u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__HEADSET"><code>const val WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__HEADSET: UInt = 0x4u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__HEADPHONES"><code>const val WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__HEADPHONES: UInt = 0x5u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__MICROPHONE"><code>const val WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__MICROPHONE: UInt = 0x6u</code></div>
+<div class="d" id="WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__HOMETHEATER"><code>const val WCN_VALUE_DT_SUBTYPE_AUDIO_DEVICE__HOMETHEATER: UInt = 0x7u</code></div>
+<div class="d" id="WCN_API_MAX_BUFFER_SIZE"><code>const val WCN_API_MAX_BUFFER_SIZE: UInt = 0x830u</code></div>
+<div class="d" id="WCN_MICROSOFT_VENDOR_ID"><code>const val WCN_MICROSOFT_VENDOR_ID: UInt = 0x137u</code></div>
+<div class="d" id="WCN_NO_SUBTYPE"><code>const val WCN_NO_SUBTYPE: UInt = 0xfffffffeu</code></div>
+<div class="d" id="WCN_FLAG_DISCOVERY_VE"><code>const val WCN_FLAG_DISCOVERY_VE: UInt = 0x1u</code></div>
+<div class="d" id="WCN_FLAG_AUTHENTICATED_VE"><code>const val WCN_FLAG_AUTHENTICATED_VE: UInt = 0x2u</code></div>
+<div class="d" id="WCN_FLAG_ENCRYPTED_VE"><code>const val WCN_FLAG_ENCRYPTED_VE: UInt = 0x4u</code></div>
+<div class="d" id="SID_WcnProvider"><code>val SID_WcnProvider: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PKEY_WCN_DeviceType_Category"><code>val PKEY_WCN_DeviceType_Category: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="PKEY_WCN_DeviceType_SubCategoryOUI"><code>val PKEY_WCN_DeviceType_SubCategoryOUI: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="PKEY_WCN_DeviceType_SubCategory"><code>val PKEY_WCN_DeviceType_SubCategory: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="PKEY_WCN_SSID"><code>val PKEY_WCN_SSID: CValue&lt;platform.windows.PROPERTYKEY&gt;</code></div>
+<div class="d" id="WCNDeviceObject"><code>val WCNDeviceObject: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WCN_TYPE_AP_CHANNEL"><code>const val WCN_TYPE_AP_CHANNEL: Int = 0</code></div>
+<div class="d" id="WCN_TYPE_ASSOCIATION_STATE"><code>const val WCN_TYPE_ASSOCIATION_STATE: Int = 1</code></div>
+<div class="d" id="WCN_TYPE_AUTHENTICATION_TYPE"><code>const val WCN_TYPE_AUTHENTICATION_TYPE: Int = 2</code></div>
+<div class="d" id="WCN_TYPE_AUTHENTICATION_TYPE_FLAGS"><code>const val WCN_TYPE_AUTHENTICATION_TYPE_FLAGS: Int = 3</code></div>
+<div class="d" id="WCN_TYPE_AUTHENTICATOR"><code>const val WCN_TYPE_AUTHENTICATOR: Int = 4</code></div>
+<div class="d" id="WCN_TYPE_CONFIG_METHODS"><code>const val WCN_TYPE_CONFIG_METHODS: Int = 5</code></div>
+<div class="d" id="WCN_TYPE_CONFIGURATION_ERROR"><code>const val WCN_TYPE_CONFIGURATION_ERROR: Int = 6</code></div>
+<div class="d" id="WCN_TYPE_CONFIRMATION_URL4"><code>const val WCN_TYPE_CONFIRMATION_URL4: Int = 7</code></div>
+<div class="d" id="WCN_TYPE_CONFIRMATION_URL6"><code>const val WCN_TYPE_CONFIRMATION_URL6: Int = 8</code></div>
+<div class="d" id="WCN_TYPE_CONNECTION_TYPE"><code>const val WCN_TYPE_CONNECTION_TYPE: Int = 9</code></div>
+<div class="d" id="WCN_TYPE_CONNECTION_TYPE_FLAGS"><code>const val WCN_TYPE_CONNECTION_TYPE_FLAGS: Int = 10</code></div>
+<div class="d" id="WCN_TYPE_CREDENTIAL"><code>const val WCN_TYPE_CREDENTIAL: Int = 11</code></div>
+<div class="d" id="WCN_TYPE_DEVICE_NAME"><code>const val WCN_TYPE_DEVICE_NAME: Int = 12</code></div>
+<div class="d" id="WCN_TYPE_DEVICE_PASSWORD_ID"><code>const val WCN_TYPE_DEVICE_PASSWORD_ID: Int = 13</code></div>
+<div class="d" id="WCN_TYPE_E_HASH1"><code>const val WCN_TYPE_E_HASH1: Int = 14</code></div>
+<div class="d" id="WCN_TYPE_E_HASH2"><code>const val WCN_TYPE_E_HASH2: Int = 15</code></div>
+<div class="d" id="WCN_TYPE_E_SNONCE1"><code>const val WCN_TYPE_E_SNONCE1: Int = 16</code></div>
+<div class="d" id="WCN_TYPE_E_SNONCE2"><code>const val WCN_TYPE_E_SNONCE2: Int = 17</code></div>
+<div class="d" id="WCN_TYPE_ENCRYPTED_SETTINGS"><code>const val WCN_TYPE_ENCRYPTED_SETTINGS: Int = 18</code></div>
+<div class="d" id="WCN_TYPE_ENCRYPTION_TYPE"><code>const val WCN_TYPE_ENCRYPTION_TYPE: Int = 19</code></div>
+<div class="d" id="WCN_TYPE_ENCRYPTION_TYPE_FLAGS"><code>const val WCN_TYPE_ENCRYPTION_TYPE_FLAGS: Int = 20</code></div>
+<div class="d" id="WCN_TYPE_ENROLLEE_NONCE"><code>const val WCN_TYPE_ENROLLEE_NONCE: Int = 21</code></div>
+<div class="d" id="WCN_TYPE_FEATURE_ID"><code>const val WCN_TYPE_FEATURE_ID: Int = 22</code></div>
+<div class="d" id="WCN_TYPE_IDENTITY"><code>const val WCN_TYPE_IDENTITY: Int = 23</code></div>
+<div class="d" id="WCN_TYPE_IDENTITY_PROOF"><code>const val WCN_TYPE_IDENTITY_PROOF: Int = 24</code></div>
+<div class="d" id="WCN_TYPE_KEY_WRAP_AUTHENTICATOR"><code>const val WCN_TYPE_KEY_WRAP_AUTHENTICATOR: Int = 25</code></div>
+<div class="d" id="WCN_TYPE_KEY_IDENTIFIER"><code>const val WCN_TYPE_KEY_IDENTIFIER: Int = 26</code></div>
+<div class="d" id="WCN_TYPE_MAC_ADDRESS"><code>const val WCN_TYPE_MAC_ADDRESS: Int = 27</code></div>
+<div class="d" id="WCN_TYPE_MANUFACTURER"><code>const val WCN_TYPE_MANUFACTURER: Int = 28</code></div>
+<div class="d" id="WCN_TYPE_MESSAGE_TYPE"><code>const val WCN_TYPE_MESSAGE_TYPE: Int = 29</code></div>
+<div class="d" id="WCN_TYPE_MODEL_NAME"><code>const val WCN_TYPE_MODEL_NAME: Int = 30</code></div>
+<div class="d" id="WCN_TYPE_MODEL_NUMBER"><code>const val WCN_TYPE_MODEL_NUMBER: Int = 31</code></div>
+<div class="d" id="WCN_TYPE_NETWORK_INDEX"><code>const val WCN_TYPE_NETWORK_INDEX: Int = 32</code></div>
+<div class="d" id="WCN_TYPE_NETWORK_KEY"><code>const val WCN_TYPE_NETWORK_KEY: Int = 33</code></div>
+<div class="d" id="WCN_TYPE_NETWORK_KEY_INDEX"><code>const val WCN_TYPE_NETWORK_KEY_INDEX: Int = 34</code></div>
+<div class="d" id="WCN_TYPE_NEW_DEVICE_NAME"><code>const val WCN_TYPE_NEW_DEVICE_NAME: Int = 35</code></div>
+<div class="d" id="WCN_TYPE_NEW_PASSWORD"><code>const val WCN_TYPE_NEW_PASSWORD: Int = 36</code></div>
+<div class="d" id="WCN_TYPE_OOB_DEVICE_PASSWORD"><code>const val WCN_TYPE_OOB_DEVICE_PASSWORD: Int = 37</code></div>
+<div class="d" id="WCN_TYPE_OS_VERSION"><code>const val WCN_TYPE_OS_VERSION: Int = 38</code></div>
+<div class="d" id="WCN_TYPE_POWER_LEVEL"><code>const val WCN_TYPE_POWER_LEVEL: Int = 39</code></div>
+<div class="d" id="WCN_TYPE_PSK_CURRENT"><code>const val WCN_TYPE_PSK_CURRENT: Int = 40</code></div>
+<div class="d" id="WCN_TYPE_PSK_MAX"><code>const val WCN_TYPE_PSK_MAX: Int = 41</code></div>
+<div class="d" id="WCN_TYPE_PUBLIC_KEY"><code>const val WCN_TYPE_PUBLIC_KEY: Int = 42</code></div>
+<div class="d" id="WCN_TYPE_RADIO_ENABLED"><code>const val WCN_TYPE_RADIO_ENABLED: Int = 43</code></div>
+<div class="d" id="WCN_TYPE_REBOOT"><code>const val WCN_TYPE_REBOOT: Int = 44</code></div>
+<div class="d" id="WCN_TYPE_REGISTRAR_CURRENT"><code>const val WCN_TYPE_REGISTRAR_CURRENT: Int = 45</code></div>
+<div class="d" id="WCN_TYPE_REGISTRAR_ESTABLISHED"><code>const val WCN_TYPE_REGISTRAR_ESTABLISHED: Int = 46</code></div>
+<div class="d" id="WCN_TYPE_REGISTRAR_LIST"><code>const val WCN_TYPE_REGISTRAR_LIST: Int = 47</code></div>
+<div class="d" id="WCN_TYPE_REGISTRAR_MAX"><code>const val WCN_TYPE_REGISTRAR_MAX: Int = 48</code></div>
+<div class="d" id="WCN_TYPE_REGISTRAR_NONCE"><code>const val WCN_TYPE_REGISTRAR_NONCE: Int = 49</code></div>
+<div class="d" id="WCN_TYPE_REQUEST_TYPE"><code>const val WCN_TYPE_REQUEST_TYPE: Int = 50</code></div>
+<div class="d" id="WCN_TYPE_RESPONSE_TYPE"><code>const val WCN_TYPE_RESPONSE_TYPE: Int = 51</code></div>
+<div class="d" id="WCN_TYPE_RF_BANDS"><code>const val WCN_TYPE_RF_BANDS: Int = 52</code></div>
+<div class="d" id="WCN_TYPE_R_HASH1"><code>const val WCN_TYPE_R_HASH1: Int = 53</code></div>
+<div class="d" id="WCN_TYPE_R_HASH2"><code>const val WCN_TYPE_R_HASH2: Int = 54</code></div>
+<div class="d" id="WCN_TYPE_R_SNONCE1"><code>const val WCN_TYPE_R_SNONCE1: Int = 55</code></div>
+<div class="d" id="WCN_TYPE_R_SNONCE2"><code>const val WCN_TYPE_R_SNONCE2: Int = 56</code></div>
+<div class="d" id="WCN_TYPE_SELECTED_REGISTRAR"><code>const val WCN_TYPE_SELECTED_REGISTRAR: Int = 57</code></div>
+<div class="d" id="WCN_TYPE_SERIAL_NUMBER"><code>const val WCN_TYPE_SERIAL_NUMBER: Int = 58</code></div>
+<div class="d" id="WCN_TYPE_WI_FI_PROTECTED_SETUP_STATE"><code>const val WCN_TYPE_WI_FI_PROTECTED_SETUP_STATE: Int = 59</code></div>
+<div class="d" id="WCN_TYPE_SSID"><code>const val WCN_TYPE_SSID: Int = 60</code></div>
+<div class="d" id="WCN_TYPE_TOTAL_NETWORKS"><code>const val WCN_TYPE_TOTAL_NETWORKS: Int = 61</code></div>
+<div class="d" id="WCN_TYPE_UUID_E"><code>const val WCN_TYPE_UUID_E: Int = 62</code></div>
+<div class="d" id="WCN_TYPE_UUID_R"><code>const val WCN_TYPE_UUID_R: Int = 63</code></div>
+<div class="d" id="WCN_TYPE_VENDOR_EXTENSION"><code>const val WCN_TYPE_VENDOR_EXTENSION: Int = 64</code></div>
+<div class="d" id="WCN_TYPE_VERSION"><code>const val WCN_TYPE_VERSION: Int = 65</code></div>
+<div class="d" id="WCN_TYPE_X_509_CERTIFICATE_REQUEST"><code>const val WCN_TYPE_X_509_CERTIFICATE_REQUEST: Int = 66</code></div>
+<div class="d" id="WCN_TYPE_X_509_CERTIFICATE"><code>const val WCN_TYPE_X_509_CERTIFICATE: Int = 67</code></div>
+<div class="d" id="WCN_TYPE_EAP_IDENTITY"><code>const val WCN_TYPE_EAP_IDENTITY: Int = 68</code></div>
+<div class="d" id="WCN_TYPE_MESSAGE_COUNTER"><code>const val WCN_TYPE_MESSAGE_COUNTER: Int = 69</code></div>
+<div class="d" id="WCN_TYPE_PUBLIC_KEY_HASH"><code>const val WCN_TYPE_PUBLIC_KEY_HASH: Int = 70</code></div>
+<div class="d" id="WCN_TYPE_REKEY_KEY"><code>const val WCN_TYPE_REKEY_KEY: Int = 71</code></div>
+<div class="d" id="WCN_TYPE_KEY_LIFETIME"><code>const val WCN_TYPE_KEY_LIFETIME: Int = 72</code></div>
+<div class="d" id="WCN_TYPE_PERMITTED_CONFIG_METHODS"><code>const val WCN_TYPE_PERMITTED_CONFIG_METHODS: Int = 73</code></div>
+<div class="d" id="WCN_TYPE_SELECTED_REGISTRAR_CONFIG_METHODS"><code>const val WCN_TYPE_SELECTED_REGISTRAR_CONFIG_METHODS: Int = 74</code></div>
+<div class="d" id="WCN_TYPE_PRIMARY_DEVICE_TYPE"><code>const val WCN_TYPE_PRIMARY_DEVICE_TYPE: Int = 75</code></div>
+<div class="d" id="WCN_TYPE_SECONDARY_DEVICE_TYPE_LIST"><code>const val WCN_TYPE_SECONDARY_DEVICE_TYPE_LIST: Int = 76</code></div>
+<div class="d" id="WCN_TYPE_PORTABLE_DEVICE"><code>const val WCN_TYPE_PORTABLE_DEVICE: Int = 77</code></div>
+<div class="d" id="WCN_TYPE_AP_SETUP_LOCKED"><code>const val WCN_TYPE_AP_SETUP_LOCKED: Int = 78</code></div>
+<div class="d" id="WCN_TYPE_APPLICATION_EXTENSION"><code>const val WCN_TYPE_APPLICATION_EXTENSION: Int = 79</code></div>
+<div class="d" id="WCN_TYPE_EAP_TYPE"><code>const val WCN_TYPE_EAP_TYPE: Int = 80</code></div>
+<div class="d" id="WCN_TYPE_INITIALIZATION_VECTOR"><code>const val WCN_TYPE_INITIALIZATION_VECTOR: Int = 81</code></div>
+<div class="d" id="WCN_TYPE_KEY_PROVIDED_AUTOMATICALLY"><code>const val WCN_TYPE_KEY_PROVIDED_AUTOMATICALLY: Int = 82</code></div>
+<div class="d" id="WCN_TYPE_802_1X_ENABLED"><code>const val WCN_TYPE_802_1X_ENABLED: Int = 83</code></div>
+<div class="d" id="WCN_TYPE_APPSESSIONKEY"><code>const val WCN_TYPE_APPSESSIONKEY: Int = 84</code></div>
+<div class="d" id="WCN_TYPE_WEPTRANSMITKEY"><code>const val WCN_TYPE_WEPTRANSMITKEY: Int = 85</code></div>
+<div class="d" id="WCN_TYPE_UUID"><code>const val WCN_TYPE_UUID: Int = 86</code></div>
+<div class="d" id="WCN_TYPE_PRIMARY_DEVICE_TYPE_CATEGORY"><code>const val WCN_TYPE_PRIMARY_DEVICE_TYPE_CATEGORY: Int = 87</code></div>
+<div class="d" id="WCN_TYPE_PRIMARY_DEVICE_TYPE_SUBCATEGORY_OUI"><code>const val WCN_TYPE_PRIMARY_DEVICE_TYPE_SUBCATEGORY_OUI: Int = 88</code></div>
+<div class="d" id="WCN_TYPE_PRIMARY_DEVICE_TYPE_SUBCATEGORY"><code>const val WCN_TYPE_PRIMARY_DEVICE_TYPE_SUBCATEGORY: Int = 89</code></div>
+<div class="d" id="WCN_TYPE_CURRENT_SSID"><code>const val WCN_TYPE_CURRENT_SSID: Int = 90</code></div>
+<div class="d" id="WCN_TYPE_BSSID"><code>const val WCN_TYPE_BSSID: Int = 91</code></div>
+<div class="d" id="WCN_TYPE_DOT11_MAC_ADDRESS"><code>const val WCN_TYPE_DOT11_MAC_ADDRESS: Int = 92</code></div>
+<div class="d" id="WCN_TYPE_AUTHORIZED_MACS"><code>const val WCN_TYPE_AUTHORIZED_MACS: Int = 93</code></div>
+<div class="d" id="WCN_TYPE_NETWORK_KEY_SHAREABLE"><code>const val WCN_TYPE_NETWORK_KEY_SHAREABLE: Int = 94</code></div>
+<div class="d" id="WCN_TYPE_REQUEST_TO_ENROLL"><code>const val WCN_TYPE_REQUEST_TO_ENROLL: Int = 95</code></div>
+<div class="d" id="WCN_TYPE_REQUESTED_DEVICE_TYPE"><code>const val WCN_TYPE_REQUESTED_DEVICE_TYPE: Int = 96</code></div>
+<div class="d" id="WCN_TYPE_SETTINGS_DELAY_TIME"><code>const val WCN_TYPE_SETTINGS_DELAY_TIME: Int = 97</code></div>
+<div class="d" id="WCN_TYPE_VERSION2"><code>const val WCN_TYPE_VERSION2: Int = 98</code></div>
+<div class="d" id="WCN_TYPE_VENDOR_EXTENSION_WFA"><code>const val WCN_TYPE_VENDOR_EXTENSION_WFA: Int = 99</code></div>
+<div class="d" id="WCN_NUM_ATTRIBUTE_TYPES"><code>const val WCN_NUM_ATTRIBUTE_TYPES: Int = 100</code></div>
+<div class="d" id="WCN_PASSWORD_TYPE_PUSH_BUTTON"><code>const val WCN_PASSWORD_TYPE_PUSH_BUTTON: Int = 0</code></div>
+<div class="d" id="WCN_PASSWORD_TYPE_PIN"><code>const val WCN_PASSWORD_TYPE_PIN: Int = 1</code></div>
+<div class="d" id="WCN_PASSWORD_TYPE_PIN_REGISTRAR_SPECIFIED"><code>const val WCN_PASSWORD_TYPE_PIN_REGISTRAR_SPECIFIED: Int = 2</code></div>
+<div class="d" id="WCN_PASSWORD_TYPE_OOB_SPECIFIED"><code>const val WCN_PASSWORD_TYPE_OOB_SPECIFIED: Int = 3</code></div>
+<div class="d" id="WCN_PASSWORD_TYPE_WFDS"><code>const val WCN_PASSWORD_TYPE_WFDS: Int = 4</code></div>
+<div class="d" id="WCN_SESSION_STATUS_SUCCESS"><code>const val WCN_SESSION_STATUS_SUCCESS: Int = 0</code></div>
+<div class="d" id="WCN_SESSION_STATUS_FAILURE_GENERIC"><code>const val WCN_SESSION_STATUS_FAILURE_GENERIC: Int = 1</code></div>
+<div class="d" id="WCN_SESSION_STATUS_FAILURE_TIMEOUT"><code>const val WCN_SESSION_STATUS_FAILURE_TIMEOUT: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_AS_NOT_ASSOCIATED"><code>const val WCN_VALUE_AS_NOT_ASSOCIATED: Int = 0</code></div>
+<div class="d" id="WCN_VALUE_AS_CONNECTION_SUCCESS"><code>const val WCN_VALUE_AS_CONNECTION_SUCCESS: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_AS_CONFIGURATION_FAILURE"><code>const val WCN_VALUE_AS_CONFIGURATION_FAILURE: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_AS_ASSOCIATION_FAILURE"><code>const val WCN_VALUE_AS_ASSOCIATION_FAILURE: Int = 3</code></div>
+<div class="d" id="WCN_VALUE_AS_IP_FAILURE"><code>const val WCN_VALUE_AS_IP_FAILURE: Int = 4</code></div>
+<div class="d" id="WCN_VALUE_AT_OPEN"><code>const val WCN_VALUE_AT_OPEN: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_AT_WPAPSK"><code>const val WCN_VALUE_AT_WPAPSK: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_AT_SHARED"><code>const val WCN_VALUE_AT_SHARED: Int = 4</code></div>
+<div class="d" id="WCN_VALUE_AT_WPA"><code>const val WCN_VALUE_AT_WPA: Int = 8</code></div>
+<div class="d" id="WCN_VALUE_AT_WPA2"><code>const val WCN_VALUE_AT_WPA2: Int = 16</code></div>
+<div class="d" id="WCN_VALUE_AT_WPA2PSK"><code>const val WCN_VALUE_AT_WPA2PSK: Int = 32</code></div>
+<div class="d" id="WCN_VALUE_AT_WPAWPA2PSK_MIXED"><code>const val WCN_VALUE_AT_WPAWPA2PSK_MIXED: Int = 34</code></div>
+<div class="d" id="WCN_VALUE_FALSE"><code>const val WCN_VALUE_FALSE: Int = 0</code></div>
+<div class="d" id="WCN_VALUE_TRUE"><code>const val WCN_VALUE_TRUE: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_CE_NO_ERROR"><code>const val WCN_VALUE_CE_NO_ERROR: Int = 0</code></div>
+<div class="d" id="WCN_VALUE_CE_OOB_INTERFACE_READ_ERROR"><code>const val WCN_VALUE_CE_OOB_INTERFACE_READ_ERROR: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_CE_DECRYPTION_CRC_FAILURE"><code>const val WCN_VALUE_CE_DECRYPTION_CRC_FAILURE: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_CE_2_4_CHANNEL_NOT_SUPPORTED"><code>const val WCN_VALUE_CE_2_4_CHANNEL_NOT_SUPPORTED: Int = 3</code></div>
+<div class="d" id="WCN_VALUE_CE_5_0_CHANNEL_NOT_SUPPORTED"><code>const val WCN_VALUE_CE_5_0_CHANNEL_NOT_SUPPORTED: Int = 4</code></div>
+<div class="d" id="WCN_VALUE_CE_SIGNAL_TOO_WEAK"><code>const val WCN_VALUE_CE_SIGNAL_TOO_WEAK: Int = 5</code></div>
+<div class="d" id="WCN_VALUE_CE_NETWORK_AUTHENTICATION_FAILURE"><code>const val WCN_VALUE_CE_NETWORK_AUTHENTICATION_FAILURE: Int = 6</code></div>
+<div class="d" id="WCN_VALUE_CE_NETWORK_ASSOCIATION_FAILURE"><code>const val WCN_VALUE_CE_NETWORK_ASSOCIATION_FAILURE: Int = 7</code></div>
+<div class="d" id="WCN_VALUE_CE_NO_DHCP_RESPONSE"><code>const val WCN_VALUE_CE_NO_DHCP_RESPONSE: Int = 8</code></div>
+<div class="d" id="WCN_VALUE_CE_FAILED_DHCP_CONFIG"><code>const val WCN_VALUE_CE_FAILED_DHCP_CONFIG: Int = 9</code></div>
+<div class="d" id="WCN_VALUE_CE_IP_ADDRESS_CONFLICT"><code>const val WCN_VALUE_CE_IP_ADDRESS_CONFLICT: Int = 10</code></div>
+<div class="d" id="WCN_VALUE_CE_COULD_NOT_CONNECT_TO_REGISTRAR"><code>const val WCN_VALUE_CE_COULD_NOT_CONNECT_TO_REGISTRAR: Int = 11</code></div>
+<div class="d" id="WCN_VALUE_CE_MULTIPLE_PBC_SESSIONS_DETECTED"><code>const val WCN_VALUE_CE_MULTIPLE_PBC_SESSIONS_DETECTED: Int = 12</code></div>
+<div class="d" id="WCN_VALUE_CE_ROGUE_ACTIVITY_SUSPECTED"><code>const val WCN_VALUE_CE_ROGUE_ACTIVITY_SUSPECTED: Int = 13</code></div>
+<div class="d" id="WCN_VALUE_CE_DEVICE_BUSY"><code>const val WCN_VALUE_CE_DEVICE_BUSY: Int = 14</code></div>
+<div class="d" id="WCN_VALUE_CE_SETUP_LOCKED"><code>const val WCN_VALUE_CE_SETUP_LOCKED: Int = 15</code></div>
+<div class="d" id="WCN_VALUE_CE_MESSAGE_TIMEOUT"><code>const val WCN_VALUE_CE_MESSAGE_TIMEOUT: Int = 16</code></div>
+<div class="d" id="WCN_VALUE_CE_REGISTRATION_SESSION_TIMEOUT"><code>const val WCN_VALUE_CE_REGISTRATION_SESSION_TIMEOUT: Int = 17</code></div>
+<div class="d" id="WCN_VALUE_CE_DEVICE_PASSWORD_AUTH_FAILURE"><code>const val WCN_VALUE_CE_DEVICE_PASSWORD_AUTH_FAILURE: Int = 18</code></div>
+<div class="d" id="WCN_VALUE_CM_USBA"><code>const val WCN_VALUE_CM_USBA: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_CM_ETHERNET"><code>const val WCN_VALUE_CM_ETHERNET: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_CM_LABEL"><code>const val WCN_VALUE_CM_LABEL: Int = 4</code></div>
+<div class="d" id="WCN_VALUE_CM_DISPLAY"><code>const val WCN_VALUE_CM_DISPLAY: Int = 8</code></div>
+<div class="d" id="WCN_VALUE_CM_EXTERNAL_NFC"><code>const val WCN_VALUE_CM_EXTERNAL_NFC: Int = 16</code></div>
+<div class="d" id="WCN_VALUE_CM_INTEGRATED_NFC"><code>const val WCN_VALUE_CM_INTEGRATED_NFC: Int = 32</code></div>
+<div class="d" id="WCN_VALUE_CM_NFC_INTERFACE"><code>const val WCN_VALUE_CM_NFC_INTERFACE: Int = 64</code></div>
+<div class="d" id="WCN_VALUE_CM_PUSHBUTTON"><code>const val WCN_VALUE_CM_PUSHBUTTON: Int = 128</code></div>
+<div class="d" id="WCN_VALUE_CM_KEYPAD"><code>const val WCN_VALUE_CM_KEYPAD: Int = 256</code></div>
+<div class="d" id="WCN_VALUE_CM_VIRT_PUSHBUTTON"><code>const val WCN_VALUE_CM_VIRT_PUSHBUTTON: Int = 640</code></div>
+<div class="d" id="WCN_VALUE_CM_PHYS_PUSHBUTTON"><code>const val WCN_VALUE_CM_PHYS_PUSHBUTTON: Int = 1152</code></div>
+<div class="d" id="WCN_VALUE_CM_VIRT_DISPLAY"><code>const val WCN_VALUE_CM_VIRT_DISPLAY: Int = 8200</code></div>
+<div class="d" id="WCN_VALUE_CM_PHYS_DISPLAY"><code>const val WCN_VALUE_CM_PHYS_DISPLAY: Int = 16392</code></div>
+<div class="d" id="WCN_VALUE_CT_ESS"><code>const val WCN_VALUE_CT_ESS: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_CT_IBSS"><code>const val WCN_VALUE_CT_IBSS: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_DP_DEFAULT"><code>const val WCN_VALUE_DP_DEFAULT: Int = 0</code></div>
+<div class="d" id="WCN_VALUE_DP_USER_SPECIFIED"><code>const val WCN_VALUE_DP_USER_SPECIFIED: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_DP_MACHINE_SPECIFIED"><code>const val WCN_VALUE_DP_MACHINE_SPECIFIED: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_DP_REKEY"><code>const val WCN_VALUE_DP_REKEY: Int = 3</code></div>
+<div class="d" id="WCN_VALUE_DP_PUSHBUTTON"><code>const val WCN_VALUE_DP_PUSHBUTTON: Int = 4</code></div>
+<div class="d" id="WCN_VALUE_DP_REGISTRAR_SPECIFIED"><code>const val WCN_VALUE_DP_REGISTRAR_SPECIFIED: Int = 5</code></div>
+<div class="d" id="WCN_VALUE_DP_NFC_CONNECTION_HANDOVER"><code>const val WCN_VALUE_DP_NFC_CONNECTION_HANDOVER: Int = 7</code></div>
+<div class="d" id="WCN_VALUE_DP_WFD_SERVICES"><code>const val WCN_VALUE_DP_WFD_SERVICES: Int = 8</code></div>
+<div class="d" id="WCN_VALUE_DP_OUTOFBAND_MIN"><code>const val WCN_VALUE_DP_OUTOFBAND_MIN: Int = 16</code></div>
+<div class="d" id="WCN_VALUE_DP_OUTOFBAND_MAX"><code>const val WCN_VALUE_DP_OUTOFBAND_MAX: Int = 65535</code></div>
+<div class="d" id="WCN_VALUE_ET_NONE"><code>const val WCN_VALUE_ET_NONE: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_ET_WEP"><code>const val WCN_VALUE_ET_WEP: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_ET_TKIP"><code>const val WCN_VALUE_ET_TKIP: Int = 4</code></div>
+<div class="d" id="WCN_VALUE_ET_AES"><code>const val WCN_VALUE_ET_AES: Int = 8</code></div>
+<div class="d" id="WCN_VALUE_ET_TKIP_AES_MIXED"><code>const val WCN_VALUE_ET_TKIP_AES_MIXED: Int = 12</code></div>
+<div class="d" id="WCN_VALUE_MT_BEACON"><code>const val WCN_VALUE_MT_BEACON: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_MT_PROBE_REQUEST"><code>const val WCN_VALUE_MT_PROBE_REQUEST: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_MT_PROBE_RESPONSE"><code>const val WCN_VALUE_MT_PROBE_RESPONSE: Int = 3</code></div>
+<div class="d" id="WCN_VALUE_MT_M1"><code>const val WCN_VALUE_MT_M1: Int = 4</code></div>
+<div class="d" id="WCN_VALUE_MT_M2"><code>const val WCN_VALUE_MT_M2: Int = 5</code></div>
+<div class="d" id="WCN_VALUE_MT_M2D"><code>const val WCN_VALUE_MT_M2D: Int = 6</code></div>
+<div class="d" id="WCN_VALUE_MT_M3"><code>const val WCN_VALUE_MT_M3: Int = 7</code></div>
+<div class="d" id="WCN_VALUE_MT_M4"><code>const val WCN_VALUE_MT_M4: Int = 8</code></div>
+<div class="d" id="WCN_VALUE_MT_M5"><code>const val WCN_VALUE_MT_M5: Int = 9</code></div>
+<div class="d" id="WCN_VALUE_MT_M6"><code>const val WCN_VALUE_MT_M6: Int = 10</code></div>
+<div class="d" id="WCN_VALUE_MT_M7"><code>const val WCN_VALUE_MT_M7: Int = 11</code></div>
+<div class="d" id="WCN_VALUE_MT_M8"><code>const val WCN_VALUE_MT_M8: Int = 12</code></div>
+<div class="d" id="WCN_VALUE_MT_ACK"><code>const val WCN_VALUE_MT_ACK: Int = 13</code></div>
+<div class="d" id="WCN_VALUE_MT_NACK"><code>const val WCN_VALUE_MT_NACK: Int = 14</code></div>
+<div class="d" id="WCN_VALUE_MT_DONE"><code>const val WCN_VALUE_MT_DONE: Int = 15</code></div>
+<div class="d" id="WCN_VALUE_ReqT_ENROLLEE_INFO"><code>const val WCN_VALUE_ReqT_ENROLLEE_INFO: Int = 0</code></div>
+<div class="d" id="WCN_VALUE_ReqT_ENROLLEE_OPEN_1X"><code>const val WCN_VALUE_ReqT_ENROLLEE_OPEN_1X: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_ReqT_REGISTRAR"><code>const val WCN_VALUE_ReqT_REGISTRAR: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_ReqT_MANAGER_REGISTRAR"><code>const val WCN_VALUE_ReqT_MANAGER_REGISTRAR: Int = 3</code></div>
+<div class="d" id="WCN_VALUE_RspT_ENROLLEE_INFO"><code>const val WCN_VALUE_RspT_ENROLLEE_INFO: Int = 0</code></div>
+<div class="d" id="WCN_VALUE_RspT_ENROLLEE_OPEN_1X"><code>const val WCN_VALUE_RspT_ENROLLEE_OPEN_1X: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_RspT_REGISTRAR"><code>const val WCN_VALUE_RspT_REGISTRAR: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_RspT_AP"><code>const val WCN_VALUE_RspT_AP: Int = 3</code></div>
+<div class="d" id="WCN_VALUE_RB_24GHZ"><code>const val WCN_VALUE_RB_24GHZ: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_RB_50GHZ"><code>const val WCN_VALUE_RB_50GHZ: Int = 2</code></div>
+<div class="d" id="WCN_VALUE_VERSION_1_0"><code>const val WCN_VALUE_VERSION_1_0: Int = 16</code></div>
+<div class="d" id="WCN_VALUE_VERSION_2_0"><code>const val WCN_VALUE_VERSION_2_0: Int = 32</code></div>
+<div class="d" id="WCN_VALUE_SS_RESERVED00"><code>const val WCN_VALUE_SS_RESERVED00: Int = 0</code></div>
+<div class="d" id="WCN_VALUE_SS_NOT_CONFIGURED"><code>const val WCN_VALUE_SS_NOT_CONFIGURED: Int = 1</code></div>
+<div class="d" id="WCN_VALUE_SS_CONFIGURED"><code>const val WCN_VALUE_SS_CONFIGURED: Int = 2</code></div>
+</main>
+</body>
+</html>

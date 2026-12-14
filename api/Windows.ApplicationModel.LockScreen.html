@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.LockScreen</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.LockScreen</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-lockscreen:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.lockscreen.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.lockscreen">Microsoft's documentation of Windows.ApplicationModel.LockScreen</a></p>
+<h2>Types</h2>
+<div class="d" id="LockApplicationHost"><code>class LockApplicationHost(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.LockScreen.LockApplicationHost">Microsoft</a><ul><li><code>fun requestUnlock(): Unit</code></li><li><code>fun onUnlocking(handler: (windows.applicationmodel.lockscreen.LockApplicationHost?, windows.applicationmodel.lockscreen.LockScreenUnlockingEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>LockApplicationHost.IID: CValue&lt;GUID&gt;</code></li><li><code>LockApplicationHost.getForCurrentView(): windows.applicationmodel.lockscreen.LockApplicationHost?</code></li></ul></div>
+<div class="d" id="IReference_UInt32"><code>class IReference_UInt32(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: UInt</code></li><li><code>IReference_UInt32.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LockScreenBadge"><code>class LockScreenBadge(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.LockScreen.LockScreenBadge">Microsoft</a><ul><li><code>val logo: windows.storage.streams.IRandomAccessStream?</code></li><li><code>val glyph: windows.storage.streams.IRandomAccessStream?</code></li><li><code>val number: windows.applicationmodel.lockscreen.IReference_UInt32?</code></li><li><code>val automationName: String</code></li><li><code>fun launchApp(): Unit</code></li><li><code>LockScreenBadge.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_LockScreenBadge"><code>class IVectorView_LockScreenBadge(ptr: COpaquePointer) : ComVector&lt;windows.applicationmodel.lockscreen.LockScreenBadge?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.applicationmodel.lockscreen.LockScreenBadge?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_LockScreenBadge.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_String"><code>class IVectorView_String(ptr: COpaquePointer) : ComVector&lt;String&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): String</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LockScreenInfo"><code>class LockScreenInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.LockScreen.LockScreenInfo">Microsoft</a><ul><li><code>fun onLockScreenImageChanged(handler: (windows.applicationmodel.lockscreen.LockScreenInfo?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>val lockScreenImage: windows.storage.streams.IRandomAccessStream?</code></li><li><code>fun onBadgesChanged(handler: (windows.applicationmodel.lockscreen.LockScreenInfo?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>val badges: windows.applicationmodel.lockscreen.IVectorView_LockScreenBadge?</code></li><li><code>fun onDetailTextChanged(handler: (windows.applicationmodel.lockscreen.LockScreenInfo?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>val detailText: windows.applicationmodel.lockscreen.IVectorView_String?</code></li><li><code>fun onAlarmIconChanged(handler: (windows.applicationmodel.lockscreen.LockScreenInfo?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>val alarmIcon: windows.storage.streams.IRandomAccessStream?</code></li><li><code>LockScreenInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LockScreenUnlockingDeferral"><code>class LockScreenUnlockingDeferral(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.LockScreen.LockScreenUnlockingDeferral">Microsoft</a><ul><li><code>fun complete(): Unit</code></li><li><code>LockScreenUnlockingDeferral.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LockScreenUnlockingEventArgs"><code>class LockScreenUnlockingEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.LockScreen.LockScreenUnlockingEventArgs">Microsoft</a><ul><li><code>fun getDeferral(): windows.applicationmodel.lockscreen.LockScreenUnlockingDeferral?</code></li><li><code>val deadline: windows.foundation.DateTime</code></li><li><code>LockScreenUnlockingEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IReference_UInt32"><code>val IID_IReference_UInt32: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_LockScreenBadge"><code>val IID_IVectorView_LockScreenBadge: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_String"><code>val IID_IVectorView_String: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

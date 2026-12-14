@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Mapi</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Mapi</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-mapi:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.mapi.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="MapiFileDesc"><code>class MapiFileDesc(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mapi/ns-mapi-mapifiledesc">Microsoft</a><ul><li><code>var ulReserved: UInt</code></li><li><code>var flFlags: UInt</code></li><li><code>var nPosition: UInt</code></li><li><code>var lpszPathName: COpaquePointer?</code></li><li><code>var lpszFileName: COpaquePointer?</code></li><li><code>var lpFileType: COpaquePointer?</code></li></ul></div>
+<div class="d" id="MapiFileDescW"><code>class MapiFileDescW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mapi/ns-mapi-mapifiledescw">Microsoft</a><ul><li><code>var ulReserved: UInt</code></li><li><code>var flFlags: UInt</code></li><li><code>var nPosition: UInt</code></li><li><code>var lpszPathName: COpaquePointer?</code></li><li><code>var lpszFileName: COpaquePointer?</code></li><li><code>var lpFileType: COpaquePointer?</code></li></ul></div>
+<div class="d" id="MapiFileTagExt"><code>class MapiFileTagExt(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mapi/ns-mapi-mapifiletagext">Microsoft</a><ul><li><code>var ulReserved: UInt</code></li><li><code>var cbTag: UInt</code></li><li><code>var lpTag: COpaquePointer?</code></li><li><code>var cbEncoding: UInt</code></li><li><code>var lpEncoding: COpaquePointer?</code></li></ul></div>
+<div class="d" id="MapiMessage"><code>class MapiMessage(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mapi/ns-mapi-mapimessage">Microsoft</a><ul><li><code>var ulReserved: UInt</code></li><li><code>var lpszSubject: COpaquePointer?</code></li><li><code>var lpszNoteText: COpaquePointer?</code></li><li><code>var lpszMessageType: COpaquePointer?</code></li><li><code>var lpszDateReceived: COpaquePointer?</code></li><li><code>var lpszConversationID: COpaquePointer?</code></li><li><code>var flFlags: UInt</code></li><li><code>var lpOriginator: COpaquePointer?</code></li><li><code>var nRecipCount: UInt</code></li><li><code>var lpRecips: COpaquePointer?</code></li><li><code>var nFileCount: UInt</code></li><li><code>var lpFiles: COpaquePointer?</code></li></ul></div>
+<div class="d" id="MapiMessageW"><code>class MapiMessageW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mapi/ns-mapi-mapimessagew">Microsoft</a><ul><li><code>var ulReserved: UInt</code></li><li><code>var lpszSubject: COpaquePointer?</code></li><li><code>var lpszNoteText: COpaquePointer?</code></li><li><code>var lpszMessageType: COpaquePointer?</code></li><li><code>var lpszDateReceived: COpaquePointer?</code></li><li><code>var lpszConversationID: COpaquePointer?</code></li><li><code>var flFlags: UInt</code></li><li><code>var lpOriginator: COpaquePointer?</code></li><li><code>var nRecipCount: UInt</code></li><li><code>var lpRecips: COpaquePointer?</code></li><li><code>var nFileCount: UInt</code></li><li><code>var lpFiles: COpaquePointer?</code></li></ul></div>
+<div class="d" id="MapiRecipDesc"><code>class MapiRecipDesc(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mapi/ns-mapi-mapirecipdesc">Microsoft</a><ul><li><code>var ulReserved: UInt</code></li><li><code>var ulRecipClass: UInt</code></li><li><code>var lpszName: COpaquePointer?</code></li><li><code>var lpszAddress: COpaquePointer?</code></li><li><code>var ulEIDSize: UInt</code></li><li><code>var lpEntryID: COpaquePointer?</code></li></ul></div>
+<div class="d" id="MapiRecipDescW"><code>class MapiRecipDescW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mapi/ns-mapi-mapirecipdescw">Microsoft</a><ul><li><code>var ulReserved: UInt</code></li><li><code>var ulRecipClass: UInt</code></li><li><code>var lpszName: COpaquePointer?</code></li><li><code>var lpszAddress: COpaquePointer?</code></li><li><code>var ulEIDSize: UInt</code></li><li><code>var lpEntryID: COpaquePointer?</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="MAPIFreeBuffer"><code>fun MAPIFreeBuffer(pv: CPointer&lt;*&gt;?): UInt<br>fun MAPIFreeBuffer(pv: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/office/client-developer/outlook/mapi/mapifreebuffer">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="MAPI_OLE"><code>const val MAPI_OLE: UInt = 0x1u</code></div>
+<div class="d" id="MAPI_OLE_STATIC"><code>const val MAPI_OLE_STATIC: UInt = 0x2u</code></div>
+<div class="d" id="MAPI_ORIG"><code>const val MAPI_ORIG: UInt = 0x0u</code></div>
+<div class="d" id="MAPI_TO"><code>const val MAPI_TO: UInt = 0x1u</code></div>
+<div class="d" id="MAPI_CC"><code>const val MAPI_CC: UInt = 0x2u</code></div>
+<div class="d" id="MAPI_BCC"><code>const val MAPI_BCC: UInt = 0x3u</code></div>
+<div class="d" id="MAPI_UNREAD"><code>const val MAPI_UNREAD: UInt = 0x1u</code></div>
+<div class="d" id="MAPI_RECEIPT_REQUESTED"><code>const val MAPI_RECEIPT_REQUESTED: UInt = 0x2u</code></div>
+<div class="d" id="MAPI_SENT"><code>const val MAPI_SENT: UInt = 0x4u</code></div>
+<div class="d" id="MAPI_LOGON_UI"><code>const val MAPI_LOGON_UI: UInt = 0x1u</code></div>
+<div class="d" id="MAPI_PASSWORD_UI"><code>const val MAPI_PASSWORD_UI: UInt = 0x20000u</code></div>
+<div class="d" id="MAPI_NEW_SESSION"><code>const val MAPI_NEW_SESSION: UInt = 0x2u</code></div>
+<div class="d" id="MAPI_FORCE_DOWNLOAD"><code>const val MAPI_FORCE_DOWNLOAD: UInt = 0x1000u</code></div>
+<div class="d" id="MAPI_EXTENDED"><code>const val MAPI_EXTENDED: UInt = 0x20u</code></div>
+<div class="d" id="MAPI_DIALOG"><code>const val MAPI_DIALOG: UInt = 0x8u</code></div>
+<div class="d" id="MAPI_FORCE_UNICODE"><code>const val MAPI_FORCE_UNICODE: UInt = 0x40000u</code></div>
+<div class="d" id="MAPI_UNREAD_ONLY"><code>const val MAPI_UNREAD_ONLY: UInt = 0x20u</code></div>
+<div class="d" id="MAPI_GUARANTEE_FIFO"><code>const val MAPI_GUARANTEE_FIFO: UInt = 0x100u</code></div>
+<div class="d" id="MAPI_LONG_MSGID"><code>const val MAPI_LONG_MSGID: UInt = 0x4000u</code></div>
+<div class="d" id="MAPI_PEEK"><code>const val MAPI_PEEK: UInt = 0x80u</code></div>
+<div class="d" id="MAPI_SUPPRESS_ATTACH"><code>const val MAPI_SUPPRESS_ATTACH: UInt = 0x800u</code></div>
+<div class="d" id="MAPI_ENVELOPE_ONLY"><code>const val MAPI_ENVELOPE_ONLY: UInt = 0x40u</code></div>
+<div class="d" id="MAPI_BODY_AS_FILE"><code>const val MAPI_BODY_AS_FILE: UInt = 0x200u</code></div>
+<div class="d" id="MAPI_AB_NOMODIFY"><code>const val MAPI_AB_NOMODIFY: UInt = 0x400u</code></div>
+<div class="d" id="SUCCESS_SUCCESS"><code>const val SUCCESS_SUCCESS: UInt = 0x0u</code></div>
+<div class="d" id="MAPI_USER_ABORT"><code>const val MAPI_USER_ABORT: UInt = 0x1u</code></div>
+<div class="d" id="MAPI_E_USER_ABORT"><code>const val MAPI_E_USER_ABORT: UInt = 0x1u</code></div>
+<div class="d" id="MAPI_E_FAILURE"><code>const val MAPI_E_FAILURE: UInt = 0x2u</code></div>
+<div class="d" id="MAPI_E_LOGON_FAILURE"><code>const val MAPI_E_LOGON_FAILURE: UInt = 0x3u</code></div>
+<div class="d" id="MAPI_E_LOGIN_FAILURE"><code>const val MAPI_E_LOGIN_FAILURE: UInt = 0x3u</code></div>
+<div class="d" id="MAPI_E_DISK_FULL"><code>const val MAPI_E_DISK_FULL: UInt = 0x4u</code></div>
+<div class="d" id="MAPI_E_INSUFFICIENT_MEMORY"><code>const val MAPI_E_INSUFFICIENT_MEMORY: UInt = 0x5u</code></div>
+<div class="d" id="MAPI_E_ACCESS_DENIED"><code>const val MAPI_E_ACCESS_DENIED: UInt = 0x6u</code></div>
+<div class="d" id="MAPI_E_TOO_MANY_SESSIONS"><code>const val MAPI_E_TOO_MANY_SESSIONS: UInt = 0x8u</code></div>
+<div class="d" id="MAPI_E_TOO_MANY_FILES"><code>const val MAPI_E_TOO_MANY_FILES: UInt = 0x9u</code></div>
+<div class="d" id="MAPI_E_TOO_MANY_RECIPIENTS"><code>const val MAPI_E_TOO_MANY_RECIPIENTS: UInt = 0xau</code></div>
+<div class="d" id="MAPI_E_ATTACHMENT_NOT_FOUND"><code>const val MAPI_E_ATTACHMENT_NOT_FOUND: UInt = 0xbu</code></div>
+<div class="d" id="MAPI_E_ATTACHMENT_OPEN_FAILURE"><code>const val MAPI_E_ATTACHMENT_OPEN_FAILURE: UInt = 0xcu</code></div>
+<div class="d" id="MAPI_E_ATTACHMENT_WRITE_FAILURE"><code>const val MAPI_E_ATTACHMENT_WRITE_FAILURE: UInt = 0xdu</code></div>
+<div class="d" id="MAPI_E_UNKNOWN_RECIPIENT"><code>const val MAPI_E_UNKNOWN_RECIPIENT: UInt = 0xeu</code></div>
+<div class="d" id="MAPI_E_BAD_RECIPTYPE"><code>const val MAPI_E_BAD_RECIPTYPE: UInt = 0xfu</code></div>
+<div class="d" id="MAPI_E_NO_MESSAGES"><code>const val MAPI_E_NO_MESSAGES: UInt = 0x10u</code></div>
+<div class="d" id="MAPI_E_INVALID_MESSAGE"><code>const val MAPI_E_INVALID_MESSAGE: UInt = 0x11u</code></div>
+<div class="d" id="MAPI_E_TEXT_TOO_LARGE"><code>const val MAPI_E_TEXT_TOO_LARGE: UInt = 0x12u</code></div>
+<div class="d" id="MAPI_E_INVALID_SESSION"><code>const val MAPI_E_INVALID_SESSION: UInt = 0x13u</code></div>
+<div class="d" id="MAPI_E_TYPE_NOT_SUPPORTED"><code>const val MAPI_E_TYPE_NOT_SUPPORTED: UInt = 0x14u</code></div>
+<div class="d" id="MAPI_E_AMBIGUOUS_RECIPIENT"><code>const val MAPI_E_AMBIGUOUS_RECIPIENT: UInt = 0x15u</code></div>
+<div class="d" id="MAPI_E_AMBIG_RECIP"><code>const val MAPI_E_AMBIG_RECIP: UInt = 0x15u</code></div>
+<div class="d" id="MAPI_E_MESSAGE_IN_USE"><code>const val MAPI_E_MESSAGE_IN_USE: UInt = 0x16u</code></div>
+<div class="d" id="MAPI_E_NETWORK_FAILURE"><code>const val MAPI_E_NETWORK_FAILURE: UInt = 0x17u</code></div>
+<div class="d" id="MAPI_E_INVALID_EDITFIELDS"><code>const val MAPI_E_INVALID_EDITFIELDS: UInt = 0x18u</code></div>
+<div class="d" id="MAPI_E_INVALID_RECIPS"><code>const val MAPI_E_INVALID_RECIPS: UInt = 0x19u</code></div>
+<div class="d" id="MAPI_E_NOT_SUPPORTED"><code>const val MAPI_E_NOT_SUPPORTED: UInt = 0x1au</code></div>
+<div class="d" id="MAPI_E_UNICODE_NOT_SUPPORTED"><code>const val MAPI_E_UNICODE_NOT_SUPPORTED: UInt = 0x1bu</code></div>
+<div class="d" id="MAPI_E_ATTACHMENT_TOO_LARGE"><code>const val MAPI_E_ATTACHMENT_TOO_LARGE: UInt = 0x1cu</code></div>
+</main>
+</body>
+</html>

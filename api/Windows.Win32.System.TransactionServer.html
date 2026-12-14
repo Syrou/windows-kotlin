@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.TransactionServer</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.TransactionServer</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-transactionserver:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.transactionserver.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="ICatalog"><code>open class ICatalog(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code><ul><li><code>fun GetCollection(bstrCollName: CPointer&lt;*&gt;?, ppCatalogCollection: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCollection(bstrCollName: CValuesRef&lt;*&gt;?, ppCatalogCollection: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Connect(bstrConnectString: CPointer&lt;*&gt;?, ppCatalogCollection: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Connect(bstrConnectString: CValuesRef&lt;*&gt;?, ppCatalogCollection: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_MajorVersion(retval: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_MajorVersion(retval: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_MinorVersion(retval: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_MinorVersion(retval: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ICatalog.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ICatalogImpl"><code>interface ICatalogImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun GetCollection(bstrCollName: COpaquePointer?, ppCatalogCollection: COpaquePointer?): Int</code></li><li><code>fun Connect(bstrConnectString: COpaquePointer?, ppCatalogCollection: COpaquePointer?): Int</code></li><li><code>fun get_MajorVersion(retval: COpaquePointer?): Int</code></li><li><code>fun get_MinorVersion(retval: COpaquePointer?): Int</code></li><li><code>ICatalogImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ICatalogImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IComponentUtil"><code>open class IComponentUtil(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code><ul><li><code>fun InstallComponent(bstrDLLFile: CPointer&lt;*&gt;?, bstrTypelibFile: CPointer&lt;*&gt;?, bstrProxyStubDLLFile: CPointer&lt;*&gt;?): Int</code></li><li><code>fun InstallComponent(bstrDLLFile: CValuesRef&lt;*&gt;?, bstrTypelibFile: CValuesRef&lt;*&gt;?, bstrProxyStubDLLFile: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ImportComponent(bstrCLSID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ImportComponent(bstrCLSID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ImportComponentByName(bstrProgID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ImportComponentByName(bstrProgID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetCLSIDs(bstrDLLFile: CPointer&lt;*&gt;?, bstrTypelibFile: CPointer&lt;*&gt;?, aCLSIDs: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCLSIDs(bstrDLLFile: CValuesRef&lt;*&gt;?, bstrTypelibFile: CValuesRef&lt;*&gt;?, aCLSIDs: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IComponentUtil.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IComponentUtilImpl"><code>interface IComponentUtilImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun InstallComponent(bstrDLLFile: COpaquePointer?, bstrTypelibFile: COpaquePointer?, bstrProxyStubDLLFile: COpaquePointer?): Int</code></li><li><code>fun ImportComponent(bstrCLSID: COpaquePointer?): Int</code></li><li><code>fun ImportComponentByName(bstrProgID: COpaquePointer?): Int</code></li><li><code>fun GetCLSIDs(bstrDLLFile: COpaquePointer?, bstrTypelibFile: COpaquePointer?, aCLSIDs: COpaquePointer?): Int</code></li><li><code>IComponentUtilImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IComponentUtilImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IPackageUtil"><code>open class IPackageUtil(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code><ul><li><code>fun InstallPackage(bstrPackageFile: CPointer&lt;*&gt;?, bstrInstallPath: CPointer&lt;*&gt;?, lOptions: Int): Int</code></li><li><code>fun InstallPackage(bstrPackageFile: CValuesRef&lt;*&gt;?, bstrInstallPath: CValuesRef&lt;*&gt;?, lOptions: Int): Int</code></li><li><code>fun ExportPackage(bstrPackageID: CPointer&lt;*&gt;?, bstrPackageFile: CPointer&lt;*&gt;?, lOptions: Int): Int</code></li><li><code>fun ExportPackage(bstrPackageID: CValuesRef&lt;*&gt;?, bstrPackageFile: CValuesRef&lt;*&gt;?, lOptions: Int): Int</code></li><li><code>fun ShutdownPackage(bstrPackageID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ShutdownPackage(bstrPackageID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IPackageUtil.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IPackageUtilImpl"><code>interface IPackageUtilImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun InstallPackage(bstrPackageFile: COpaquePointer?, bstrInstallPath: COpaquePointer?, lOptions: Int): Int</code></li><li><code>fun ExportPackage(bstrPackageID: COpaquePointer?, bstrPackageFile: COpaquePointer?, lOptions: Int): Int</code></li><li><code>fun ShutdownPackage(bstrPackageID: COpaquePointer?): Int</code></li><li><code>IPackageUtilImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IPackageUtilImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IRemoteComponentUtil"><code>open class IRemoteComponentUtil(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code><ul><li><code>fun InstallRemoteComponent(bstrServer: CPointer&lt;*&gt;?, bstrPackageID: CPointer&lt;*&gt;?, bstrCLSID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun InstallRemoteComponent(bstrServer: CValuesRef&lt;*&gt;?, bstrPackageID: CValuesRef&lt;*&gt;?, bstrCLSID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun InstallRemoteComponentByName(bstrServer: CPointer&lt;*&gt;?, bstrPackageName: CPointer&lt;*&gt;?, bstrProgID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun InstallRemoteComponentByName(bstrServer: CValuesRef&lt;*&gt;?, bstrPackageName: CValuesRef&lt;*&gt;?, bstrProgID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IRemoteComponentUtil.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IRemoteComponentUtilImpl"><code>interface IRemoteComponentUtilImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun InstallRemoteComponent(bstrServer: COpaquePointer?, bstrPackageID: COpaquePointer?, bstrCLSID: COpaquePointer?): Int</code></li><li><code>fun InstallRemoteComponentByName(bstrServer: COpaquePointer?, bstrPackageName: COpaquePointer?, bstrProgID: COpaquePointer?): Int</code></li><li><code>IRemoteComponentUtilImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IRemoteComponentUtilImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IRoleAssociationUtil"><code>open class IRoleAssociationUtil(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code><ul><li><code>fun AssociateRole(bstrRoleID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AssociateRole(bstrRoleID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun AssociateRoleByName(bstrRoleName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AssociateRoleByName(bstrRoleName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IRoleAssociationUtil.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IRoleAssociationUtilImpl"><code>interface IRoleAssociationUtilImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun AssociateRole(bstrRoleID: COpaquePointer?): Int</code></li><li><code>fun AssociateRoleByName(bstrRoleName: COpaquePointer?): Int</code></li><li><code>IRoleAssociationUtilImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IRoleAssociationUtilImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="MTSAdminErrorCodes"><code>typealias MTSAdminErrorCodes = Int</code></div>
+<div class="d" id="MTSPackageExportOptions"><code>typealias MTSPackageExportOptions = Int</code></div>
+<div class="d" id="MTSPackageInstallOptions"><code>typealias MTSPackageInstallOptions = Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="Catalog"><code>val Catalog: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CatalogCollection"><code>val CatalogCollection: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CatalogObject"><code>val CatalogObject: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="ComponentUtil"><code>val ComponentUtil: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="mtsErrObjectErrors"><code>const val mtsErrObjectErrors: Int = -2146368511</code></div>
+<div class="d" id="mtsErrObjectInvalid"><code>const val mtsErrObjectInvalid: Int = -2146368510</code></div>
+<div class="d" id="mtsErrKeyMissing"><code>const val mtsErrKeyMissing: Int = -2146368509</code></div>
+<div class="d" id="mtsErrAlreadyInstalled"><code>const val mtsErrAlreadyInstalled: Int = -2146368508</code></div>
+<div class="d" id="mtsErrDownloadFailed"><code>const val mtsErrDownloadFailed: Int = -2146368507</code></div>
+<div class="d" id="mtsErrPDFWriteFail"><code>const val mtsErrPDFWriteFail: Int = -2146368505</code></div>
+<div class="d" id="mtsErrPDFReadFail"><code>const val mtsErrPDFReadFail: Int = -2146368504</code></div>
+<div class="d" id="mtsErrPDFVersion"><code>const val mtsErrPDFVersion: Int = -2146368503</code></div>
+<div class="d" id="mtsErrCoReqCompInstalled"><code>const val mtsErrCoReqCompInstalled: Int = -2146368496</code></div>
+<div class="d" id="mtsErrBadPath"><code>const val mtsErrBadPath: Int = -2146368502</code></div>
+<div class="d" id="mtsErrPackageExists"><code>const val mtsErrPackageExists: Int = -2146368501</code></div>
+<div class="d" id="mtsErrRoleExists"><code>const val mtsErrRoleExists: Int = -2146368500</code></div>
+<div class="d" id="mtsErrCantCopyFile"><code>const val mtsErrCantCopyFile: Int = -2146368499</code></div>
+<div class="d" id="mtsErrNoTypeLib"><code>const val mtsErrNoTypeLib: Int = -2146368498</code></div>
+<div class="d" id="mtsErrNoUser"><code>const val mtsErrNoUser: Int = -2146368497</code></div>
+<div class="d" id="mtsErrInvalidUserids"><code>const val mtsErrInvalidUserids: Int = -2146368496</code></div>
+<div class="d" id="mtsErrNoRegistryCLSID"><code>const val mtsErrNoRegistryCLSID: Int = -2146368495</code></div>
+<div class="d" id="mtsErrBadRegistryProgID"><code>const val mtsErrBadRegistryProgID: Int = -2146368494</code></div>
+<div class="d" id="mtsErrAuthenticationLevel"><code>const val mtsErrAuthenticationLevel: Int = -2146368493</code></div>
+<div class="d" id="mtsErrUserPasswdNotValid"><code>const val mtsErrUserPasswdNotValid: Int = -2146368492</code></div>
+<div class="d" id="mtsErrNoRegistryRead"><code>const val mtsErrNoRegistryRead: Int = -2146368491</code></div>
+<div class="d" id="mtsErrNoRegistryWrite"><code>const val mtsErrNoRegistryWrite: Int = -2146368490</code></div>
+<div class="d" id="mtsErrNoRegistryRepair"><code>const val mtsErrNoRegistryRepair: Int = -2146368489</code></div>
+<div class="d" id="mtsErrCLSIDOrIIDMismatch"><code>const val mtsErrCLSIDOrIIDMismatch: Int = -2146368488</code></div>
+<div class="d" id="mtsErrRemoteInterface"><code>const val mtsErrRemoteInterface: Int = -2146368487</code></div>
+<div class="d" id="mtsErrDllRegisterServer"><code>const val mtsErrDllRegisterServer: Int = -2146368486</code></div>
+<div class="d" id="mtsErrNoServerShare"><code>const val mtsErrNoServerShare: Int = -2146368485</code></div>
+<div class="d" id="mtsErrNoAccessToUNC"><code>const val mtsErrNoAccessToUNC: Int = -2146368484</code></div>
+<div class="d" id="mtsErrDllLoadFailed"><code>const val mtsErrDllLoadFailed: Int = -2146368483</code></div>
+<div class="d" id="mtsErrBadRegistryLibID"><code>const val mtsErrBadRegistryLibID: Int = -2146368482</code></div>
+<div class="d" id="mtsErrPackDirNotFound"><code>const val mtsErrPackDirNotFound: Int = -2146368481</code></div>
+<div class="d" id="mtsErrTreatAs"><code>const val mtsErrTreatAs: Int = -2146368480</code></div>
+<div class="d" id="mtsErrBadForward"><code>const val mtsErrBadForward: Int = -2146368479</code></div>
+<div class="d" id="mtsErrBadIID"><code>const val mtsErrBadIID: Int = -2146368478</code></div>
+<div class="d" id="mtsErrRegistrarFailed"><code>const val mtsErrRegistrarFailed: Int = -2146368477</code></div>
+<div class="d" id="mtsErrCompFileDoesNotExist"><code>const val mtsErrCompFileDoesNotExist: Int = -2146368476</code></div>
+<div class="d" id="mtsErrCompFileLoadDLLFail"><code>const val mtsErrCompFileLoadDLLFail: Int = -2146368475</code></div>
+<div class="d" id="mtsErrCompFileGetClassObj"><code>const val mtsErrCompFileGetClassObj: Int = -2146368474</code></div>
+<div class="d" id="mtsErrCompFileClassNotAvail"><code>const val mtsErrCompFileClassNotAvail: Int = -2146368473</code></div>
+<div class="d" id="mtsErrCompFileBadTLB"><code>const val mtsErrCompFileBadTLB: Int = -2146368472</code></div>
+<div class="d" id="mtsErrCompFileNotInstallable"><code>const val mtsErrCompFileNotInstallable: Int = -2146368471</code></div>
+<div class="d" id="mtsErrNotChangeable"><code>const val mtsErrNotChangeable: Int = -2146368470</code></div>
+<div class="d" id="mtsErrNotDeletable"><code>const val mtsErrNotDeletable: Int = -2146368469</code></div>
+<div class="d" id="mtsErrSession"><code>const val mtsErrSession: Int = -2146368468</code></div>
+<div class="d" id="mtsErrCompFileNoRegistrar"><code>const val mtsErrCompFileNoRegistrar: Int = -2146368460</code></div>
+<div class="d" id="mtsExportUsers"><code>const val mtsExportUsers: Int = 1</code></div>
+<div class="d" id="mtsInstallUsers"><code>const val mtsInstallUsers: Int = 1</code></div>
+<div class="d" id="PackageUtil"><code>val PackageUtil: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="RemoteComponentUtil"><code>val RemoteComponentUtil: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="RoleAssociationUtil"><code>val RoleAssociationUtil: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

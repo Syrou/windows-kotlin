@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.EventCollector</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.EventCollector</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-eventcollector:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.eventcollector.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="EC_SUBSCRIPTION_CONFIGURATION_MODE"><code>typealias EC_SUBSCRIPTION_CONFIGURATION_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/ne-evcoll-ec_subscription_configuration_mode">Microsoft</a></div>
+<div class="d" id="EC_SUBSCRIPTION_CONTENT_FORMAT"><code>typealias EC_SUBSCRIPTION_CONTENT_FORMAT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/ne-evcoll-ec_subscription_content_format">Microsoft</a></div>
+<div class="d" id="EC_SUBSCRIPTION_CREDENTIALS_TYPE"><code>typealias EC_SUBSCRIPTION_CREDENTIALS_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/ne-evcoll-ec_subscription_credentials_type">Microsoft</a></div>
+<div class="d" id="EC_SUBSCRIPTION_DELIVERY_MODE"><code>typealias EC_SUBSCRIPTION_DELIVERY_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/ne-evcoll-ec_subscription_delivery_mode">Microsoft</a></div>
+<div class="d" id="EC_SUBSCRIPTION_PROPERTY_ID"><code>typealias EC_SUBSCRIPTION_PROPERTY_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/ne-evcoll-ec_subscription_property_id">Microsoft</a></div>
+<div class="d" id="EC_SUBSCRIPTION_RUNTIME_STATUS_ACTIVE_STATUS"><code>typealias EC_SUBSCRIPTION_RUNTIME_STATUS_ACTIVE_STATUS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/ne-evcoll-ec_subscription_runtime_status_active_status">Microsoft</a></div>
+<div class="d" id="EC_SUBSCRIPTION_RUNTIME_STATUS_INFO_ID"><code>typealias EC_SUBSCRIPTION_RUNTIME_STATUS_INFO_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/ne-evcoll-ec_subscription_runtime_status_info_id">Microsoft</a></div>
+<div class="d" id="EC_SUBSCRIPTION_TYPE"><code>typealias EC_SUBSCRIPTION_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/ne-evcoll-ec_subscription_type">Microsoft</a></div>
+<div class="d" id="EC_VARIANT"><code>class EC_VARIANT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/ns-evcoll-ec_variant">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var Count: UInt</code></li><li><code>var Type: UInt</code></li></ul></div>
+<div class="d" id="EC_VARIANT_TYPE"><code>typealias EC_VARIANT_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/ne-evcoll-ec_variant_type">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="EcOpenSubscriptionEnum"><code>fun EcOpenSubscriptionEnum(Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecopensubscriptionenum">Microsoft</a></div>
+<div class="d" id="EcEnumNextSubscription"><code>fun EcEnumNextSubscription(SubscriptionEnum: Long, SubscriptionNameBufferSize: UInt, SubscriptionNameBuffer: CPointer&lt;*&gt;?, SubscriptionNameBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EcEnumNextSubscription(SubscriptionEnum: Long, SubscriptionNameBufferSize: UInt, SubscriptionNameBuffer: CValuesRef&lt;*&gt;?, SubscriptionNameBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecenumnextsubscription">Microsoft</a></div>
+<div class="d" id="EcOpenSubscription"><code>fun EcOpenSubscription(SubscriptionName: CPointer&lt;*&gt;?, AccessMask: UInt, Flags: UInt): Long<br>fun EcOpenSubscription(SubscriptionName: CValuesRef&lt;*&gt;?, AccessMask: UInt, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecopensubscription">Microsoft</a></div>
+<div class="d" id="EcSetSubscriptionProperty"><code>fun EcSetSubscriptionProperty(Subscription: Long, PropertyId: Int, Flags: UInt, PropertyValue: CPointer&lt;*&gt;?): Int<br>fun EcSetSubscriptionProperty(Subscription: Long, PropertyId: Int, Flags: UInt, PropertyValue: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecsetsubscriptionproperty">Microsoft</a></div>
+<div class="d" id="EcGetSubscriptionProperty"><code>fun EcGetSubscriptionProperty(Subscription: Long, PropertyId: Int, Flags: UInt, PropertyValueBufferSize: UInt, PropertyValueBuffer: CPointer&lt;*&gt;?, PropertyValueBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EcGetSubscriptionProperty(Subscription: Long, PropertyId: Int, Flags: UInt, PropertyValueBufferSize: UInt, PropertyValueBuffer: CValuesRef&lt;*&gt;?, PropertyValueBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecgetsubscriptionproperty">Microsoft</a></div>
+<div class="d" id="EcSaveSubscription"><code>fun EcSaveSubscription(Subscription: Long, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecsavesubscription">Microsoft</a></div>
+<div class="d" id="EcDeleteSubscription"><code>fun EcDeleteSubscription(SubscriptionName: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun EcDeleteSubscription(SubscriptionName: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecdeletesubscription">Microsoft</a></div>
+<div class="d" id="EcGetObjectArraySize"><code>fun EcGetObjectArraySize(ObjectArray: Long, ObjectArraySize: CPointer&lt;*&gt;?): Int<br>fun EcGetObjectArraySize(ObjectArray: Long, ObjectArraySize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecgetobjectarraysize">Microsoft</a></div>
+<div class="d" id="EcSetObjectArrayProperty"><code>fun EcSetObjectArrayProperty(ObjectArray: Long, PropertyId: Int, ArrayIndex: UInt, Flags: UInt, PropertyValue: CPointer&lt;*&gt;?): Int<br>fun EcSetObjectArrayProperty(ObjectArray: Long, PropertyId: Int, ArrayIndex: UInt, Flags: UInt, PropertyValue: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecsetobjectarrayproperty">Microsoft</a></div>
+<div class="d" id="EcGetObjectArrayProperty"><code>fun EcGetObjectArrayProperty(ObjectArray: Long, PropertyId: Int, ArrayIndex: UInt, Flags: UInt, PropertyValueBufferSize: UInt, PropertyValueBuffer: CPointer&lt;*&gt;?, PropertyValueBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EcGetObjectArrayProperty(ObjectArray: Long, PropertyId: Int, ArrayIndex: UInt, Flags: UInt, PropertyValueBufferSize: UInt, PropertyValueBuffer: CValuesRef&lt;*&gt;?, PropertyValueBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecgetobjectarrayproperty">Microsoft</a></div>
+<div class="d" id="EcInsertObjectArrayElement"><code>fun EcInsertObjectArrayElement(ObjectArray: Long, ArrayIndex: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecinsertobjectarrayelement">Microsoft</a></div>
+<div class="d" id="EcRemoveObjectArrayElement"><code>fun EcRemoveObjectArrayElement(ObjectArray: Long, ArrayIndex: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecremoveobjectarrayelement">Microsoft</a></div>
+<div class="d" id="EcGetSubscriptionRunTimeStatus"><code>fun EcGetSubscriptionRunTimeStatus(SubscriptionName: CPointer&lt;*&gt;?, StatusInfoId: Int, EventSourceName: CPointer&lt;*&gt;?, Flags: UInt, StatusValueBufferSize: UInt, StatusValueBuffer: CPointer&lt;*&gt;?, StatusValueBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EcGetSubscriptionRunTimeStatus(SubscriptionName: CValuesRef&lt;*&gt;?, StatusInfoId: Int, EventSourceName: CValuesRef&lt;*&gt;?, Flags: UInt, StatusValueBufferSize: UInt, StatusValueBuffer: CValuesRef&lt;*&gt;?, StatusValueBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecgetsubscriptionruntimestatus">Microsoft</a></div>
+<div class="d" id="EcRetrySubscription"><code>fun EcRetrySubscription(SubscriptionName: CPointer&lt;*&gt;?, EventSourceName: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun EcRetrySubscription(SubscriptionName: CValuesRef&lt;*&gt;?, EventSourceName: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecretrysubscription">Microsoft</a></div>
+<div class="d" id="EcClose"><code>fun EcClose(Object: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/evcoll/nf-evcoll-ecclose">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="EC_VARIANT_TYPE_MASK"><code>const val EC_VARIANT_TYPE_MASK: UInt = 0x7fu</code></div>
+<div class="d" id="EC_VARIANT_TYPE_ARRAY"><code>const val EC_VARIANT_TYPE_ARRAY: UInt = 0x80u</code></div>
+<div class="d" id="EC_READ_ACCESS"><code>const val EC_READ_ACCESS: UInt = 0x1u</code></div>
+<div class="d" id="EC_WRITE_ACCESS"><code>const val EC_WRITE_ACCESS: UInt = 0x2u</code></div>
+<div class="d" id="EC_OPEN_ALWAYS"><code>const val EC_OPEN_ALWAYS: UInt = 0x0u</code></div>
+<div class="d" id="EC_CREATE_NEW"><code>const val EC_CREATE_NEW: UInt = 0x1u</code></div>
+<div class="d" id="EC_OPEN_EXISTING"><code>const val EC_OPEN_EXISTING: UInt = 0x2u</code></div>
+<div class="d" id="EcConfigurationModeNormal"><code>const val EcConfigurationModeNormal: Int = 0</code></div>
+<div class="d" id="EcConfigurationModeCustom"><code>const val EcConfigurationModeCustom: Int = 1</code></div>
+<div class="d" id="EcConfigurationModeMinLatency"><code>const val EcConfigurationModeMinLatency: Int = 2</code></div>
+<div class="d" id="EcConfigurationModeMinBandwidth"><code>const val EcConfigurationModeMinBandwidth: Int = 3</code></div>
+<div class="d" id="EcContentFormatEvents"><code>const val EcContentFormatEvents: Int = 1</code></div>
+<div class="d" id="EcContentFormatRenderedText"><code>const val EcContentFormatRenderedText: Int = 2</code></div>
+<div class="d" id="EcSubscriptionCredDefault"><code>const val EcSubscriptionCredDefault: Int = 0</code></div>
+<div class="d" id="EcSubscriptionCredNegotiate"><code>const val EcSubscriptionCredNegotiate: Int = 1</code></div>
+<div class="d" id="EcSubscriptionCredDigest"><code>const val EcSubscriptionCredDigest: Int = 2</code></div>
+<div class="d" id="EcSubscriptionCredBasic"><code>const val EcSubscriptionCredBasic: Int = 3</code></div>
+<div class="d" id="EcSubscriptionCredLocalMachine"><code>const val EcSubscriptionCredLocalMachine: Int = 4</code></div>
+<div class="d" id="EcDeliveryModePull"><code>const val EcDeliveryModePull: Int = 1</code></div>
+<div class="d" id="EcDeliveryModePush"><code>const val EcDeliveryModePush: Int = 2</code></div>
+<div class="d" id="EcSubscriptionEnabled"><code>const val EcSubscriptionEnabled: Int = 0</code></div>
+<div class="d" id="EcSubscriptionEventSources"><code>const val EcSubscriptionEventSources: Int = 1</code></div>
+<div class="d" id="EcSubscriptionEventSourceAddress"><code>const val EcSubscriptionEventSourceAddress: Int = 2</code></div>
+<div class="d" id="EcSubscriptionEventSourceEnabled"><code>const val EcSubscriptionEventSourceEnabled: Int = 3</code></div>
+<div class="d" id="EcSubscriptionEventSourceUserName"><code>const val EcSubscriptionEventSourceUserName: Int = 4</code></div>
+<div class="d" id="EcSubscriptionEventSourcePassword"><code>const val EcSubscriptionEventSourcePassword: Int = 5</code></div>
+<div class="d" id="EcSubscriptionDescription"><code>const val EcSubscriptionDescription: Int = 6</code></div>
+<div class="d" id="EcSubscriptionURI"><code>const val EcSubscriptionURI: Int = 7</code></div>
+<div class="d" id="EcSubscriptionConfigurationMode"><code>const val EcSubscriptionConfigurationMode: Int = 8</code></div>
+<div class="d" id="EcSubscriptionExpires"><code>const val EcSubscriptionExpires: Int = 9</code></div>
+<div class="d" id="EcSubscriptionQuery"><code>const val EcSubscriptionQuery: Int = 10</code></div>
+<div class="d" id="EcSubscriptionTransportName"><code>const val EcSubscriptionTransportName: Int = 11</code></div>
+<div class="d" id="EcSubscriptionTransportPort"><code>const val EcSubscriptionTransportPort: Int = 12</code></div>
+<div class="d" id="EcSubscriptionDeliveryMode"><code>const val EcSubscriptionDeliveryMode: Int = 13</code></div>
+<div class="d" id="EcSubscriptionDeliveryMaxItems"><code>const val EcSubscriptionDeliveryMaxItems: Int = 14</code></div>
+<div class="d" id="EcSubscriptionDeliveryMaxLatencyTime"><code>const val EcSubscriptionDeliveryMaxLatencyTime: Int = 15</code></div>
+<div class="d" id="EcSubscriptionHeartbeatInterval"><code>const val EcSubscriptionHeartbeatInterval: Int = 16</code></div>
+<div class="d" id="EcSubscriptionLocale"><code>const val EcSubscriptionLocale: Int = 17</code></div>
+<div class="d" id="EcSubscriptionContentFormat"><code>const val EcSubscriptionContentFormat: Int = 18</code></div>
+<div class="d" id="EcSubscriptionLogFile"><code>const val EcSubscriptionLogFile: Int = 19</code></div>
+<div class="d" id="EcSubscriptionPublisherName"><code>const val EcSubscriptionPublisherName: Int = 20</code></div>
+<div class="d" id="EcSubscriptionCredentialsType"><code>const val EcSubscriptionCredentialsType: Int = 21</code></div>
+<div class="d" id="EcSubscriptionCommonUserName"><code>const val EcSubscriptionCommonUserName: Int = 22</code></div>
+<div class="d" id="EcSubscriptionCommonPassword"><code>const val EcSubscriptionCommonPassword: Int = 23</code></div>
+<div class="d" id="EcSubscriptionHostName"><code>const val EcSubscriptionHostName: Int = 24</code></div>
+<div class="d" id="EcSubscriptionReadExistingEvents"><code>const val EcSubscriptionReadExistingEvents: Int = 25</code></div>
+<div class="d" id="EcSubscriptionDialect"><code>const val EcSubscriptionDialect: Int = 26</code></div>
+<div class="d" id="EcSubscriptionType"><code>const val EcSubscriptionType: Int = 27</code></div>
+<div class="d" id="EcSubscriptionAllowedIssuerCAs"><code>const val EcSubscriptionAllowedIssuerCAs: Int = 28</code></div>
+<div class="d" id="EcSubscriptionAllowedSubjects"><code>const val EcSubscriptionAllowedSubjects: Int = 29</code></div>
+<div class="d" id="EcSubscriptionDeniedSubjects"><code>const val EcSubscriptionDeniedSubjects: Int = 30</code></div>
+<div class="d" id="EcSubscriptionAllowedSourceDomainComputers"><code>const val EcSubscriptionAllowedSourceDomainComputers: Int = 31</code></div>
+<div class="d" id="EcSubscriptionPropertyIdEND"><code>const val EcSubscriptionPropertyIdEND: Int = 32</code></div>
+<div class="d" id="EcRuntimeStatusActiveStatusDisabled"><code>const val EcRuntimeStatusActiveStatusDisabled: Int = 1</code></div>
+<div class="d" id="EcRuntimeStatusActiveStatusActive"><code>const val EcRuntimeStatusActiveStatusActive: Int = 2</code></div>
+<div class="d" id="EcRuntimeStatusActiveStatusInactive"><code>const val EcRuntimeStatusActiveStatusInactive: Int = 3</code></div>
+<div class="d" id="EcRuntimeStatusActiveStatusTrying"><code>const val EcRuntimeStatusActiveStatusTrying: Int = 4</code></div>
+<div class="d" id="EcSubscriptionRunTimeStatusActive"><code>const val EcSubscriptionRunTimeStatusActive: Int = 0</code></div>
+<div class="d" id="EcSubscriptionRunTimeStatusLastError"><code>const val EcSubscriptionRunTimeStatusLastError: Int = 1</code></div>
+<div class="d" id="EcSubscriptionRunTimeStatusLastErrorMessage"><code>const val EcSubscriptionRunTimeStatusLastErrorMessage: Int = 2</code></div>
+<div class="d" id="EcSubscriptionRunTimeStatusLastErrorTime"><code>const val EcSubscriptionRunTimeStatusLastErrorTime: Int = 3</code></div>
+<div class="d" id="EcSubscriptionRunTimeStatusNextRetryTime"><code>const val EcSubscriptionRunTimeStatusNextRetryTime: Int = 4</code></div>
+<div class="d" id="EcSubscriptionRunTimeStatusEventSources"><code>const val EcSubscriptionRunTimeStatusEventSources: Int = 5</code></div>
+<div class="d" id="EcSubscriptionRunTimeStatusLastHeartbeatTime"><code>const val EcSubscriptionRunTimeStatusLastHeartbeatTime: Int = 6</code></div>
+<div class="d" id="EcSubscriptionRunTimeStatusInfoIdEND"><code>const val EcSubscriptionRunTimeStatusInfoIdEND: Int = 7</code></div>
+<div class="d" id="EcSubscriptionTypeSourceInitiated"><code>const val EcSubscriptionTypeSourceInitiated: Int = 0</code></div>
+<div class="d" id="EcSubscriptionTypeCollectorInitiated"><code>const val EcSubscriptionTypeCollectorInitiated: Int = 1</code></div>
+<div class="d" id="EcVarTypeNull"><code>const val EcVarTypeNull: Int = 0</code></div>
+<div class="d" id="EcVarTypeBoolean"><code>const val EcVarTypeBoolean: Int = 1</code></div>
+<div class="d" id="EcVarTypeUInt32"><code>const val EcVarTypeUInt32: Int = 2</code></div>
+<div class="d" id="EcVarTypeDateTime"><code>const val EcVarTypeDateTime: Int = 3</code></div>
+<div class="d" id="EcVarTypeString"><code>const val EcVarTypeString: Int = 4</code></div>
+<div class="d" id="EcVarObjectArrayPropertyHandle"><code>const val EcVarObjectArrayPropertyHandle: Int = 5</code></div>
+</main>
+</body>
+</html>

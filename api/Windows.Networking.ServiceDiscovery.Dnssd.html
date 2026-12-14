@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Networking.ServiceDiscovery.Dnssd</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Networking.ServiceDiscovery.Dnssd</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-networking-servicediscovery-dnssd:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.networking.servicediscovery.dnssd.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.networking.servicediscovery.dnssd">Microsoft's documentation of Windows.Networking.ServiceDiscovery.Dnssd</a></p>
+<h2>Types</h2>
+<div class="d" id="DnssdRegistrationResult"><code>class DnssdRegistrationResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.ServiceDiscovery.Dnssd.DnssdRegistrationResult">Microsoft</a><ul><li><code>constructor()</code></li><li><code>val status: Int</code></li><li><code>val iPAddress: windows.networking.HostName?</code></li><li><code>val hasInstanceNameChanged: Boolean</code></li><li><code>override fun toString(): String</code></li><li><code>DnssdRegistrationResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DnssdRegistrationStatus"><code>object DnssdRegistrationStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.ServiceDiscovery.Dnssd.DnssdRegistrationStatus">Microsoft</a><ul><li><code>const val Success: Int = 0</code></li><li><code>const val InvalidServiceName: Int = 1</code></li><li><code>const val ServerError: Int = 2</code></li><li><code>const val SecurityError: Int = 3</code></li></ul></div>
+<div class="d" id="IMapView_String_String"><code>class IMapView_String_String(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>fun lookup(key: String): String</code></li><li><code>val size: UInt</code></li><li><code>operator fun contains(key: String): Boolean</code></li><li><code>IMapView_String_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMap_String_String"><code>class IMap_String_String(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>fun lookup(key: String): String</code></li><li><code>val size: UInt</code></li><li><code>operator fun contains(key: String): Boolean</code></li><li><code>fun getView(): windows.networking.servicediscovery.dnssd.IMapView_String_String?</code></li><li><code>fun insert(key: String, value0: String): Boolean</code></li><li><code>fun remove(key: String): Unit</code></li><li><code>fun clear(): Unit</code></li><li><code>IMap_String_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DnssdServiceInstance"><code>class DnssdServiceInstance(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.ServiceDiscovery.Dnssd.DnssdServiceInstance">Microsoft</a><ul><li><code>constructor(dnssdServiceInstanceName: String, hostName: windows.networking.HostName?, port: UShort)</code></li><li><code>var dnssdServiceInstanceName: String</code></li><li><code>var hostName: windows.networking.HostName?</code></li><li><code>var port: UShort</code></li><li><code>var priority: UShort</code></li><li><code>var weight: UShort</code></li><li><code>val textAttributes: windows.networking.servicediscovery.dnssd.IMap_String_String?</code></li><li><code>override fun toString(): String</code></li><li><code>DnssdServiceInstance.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterator_DnssdServiceInstance"><code>class IIterator_DnssdServiceInstance(ptr: COpaquePointer) : ComIterator&lt;windows.networking.servicediscovery.dnssd.DnssdServiceInstance?&gt;(ptr)</code><ul><li><code>override val current: windows.networking.servicediscovery.dnssd.DnssdServiceInstance?</code></li><li><code>override val hasCurrent: Boolean</code></li><li><code>override fun moveNext(): Boolean</code></li><li><code>IIterator_DnssdServiceInstance.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DnssdServiceInstanceCollection"><code>class DnssdServiceInstanceCollection(ptr: COpaquePointer) : ComVector&lt;windows.networking.servicediscovery.dnssd.DnssdServiceInstance?&gt;(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.ServiceDiscovery.Dnssd.DnssdServiceInstanceCollection">Microsoft</a><ul><li><code>override operator fun get(index: UInt): windows.networking.servicediscovery.dnssd.DnssdServiceInstance?</code></li><li><code>override val size: UInt</code></li><li><code>fun first(): windows.networking.servicediscovery.dnssd.IIterator_DnssdServiceInstance?</code></li><li><code>DnssdServiceInstanceCollection.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DnssdServiceWatcher"><code>class DnssdServiceWatcher(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.ServiceDiscovery.Dnssd.DnssdServiceWatcher">Microsoft</a><ul><li><code>fun onAdded(handler: (windows.networking.servicediscovery.dnssd.DnssdServiceWatcher?, windows.networking.servicediscovery.dnssd.DnssdServiceInstance?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onEnumerationCompleted(handler: (windows.networking.servicediscovery.dnssd.DnssdServiceWatcher?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onStopped(handler: (windows.networking.servicediscovery.dnssd.DnssdServiceWatcher?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>val status: Int</code></li><li><code>fun start(): Unit</code></li><li><code>fun stop(): Unit</code></li><li><code>DnssdServiceWatcher.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DnssdServiceWatcherStatus"><code>object DnssdServiceWatcherStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Networking.ServiceDiscovery.Dnssd.DnssdServiceWatcherStatus">Microsoft</a><ul><li><code>const val Created: Int = 0</code></li><li><code>const val Started: Int = 1</code></li><li><code>const val EnumerationCompleted: Int = 2</code></li><li><code>const val Stopping: Int = 3</code></li><li><code>const val Stopped: Int = 4</code></li><li><code>const val Aborted: Int = 5</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IMap_String_String"><code>val IID_IMap_String_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IMapView_String_String"><code>val IID_IMapView_String_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_DnssdRegistrationResult"><code>val IID_IAsyncOperation_DnssdRegistrationResult: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterator_DnssdServiceInstance"><code>val IID_IIterator_DnssdServiceInstance: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.Payments.Provider</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.Payments.Provider</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-payments-provider:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.payments.provider.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.payments.provider">Microsoft's documentation of Windows.ApplicationModel.Payments.Provider</a></p>
+<h2>Types</h2>
+<div class="d" id="PaymentAppCanMakePaymentTriggerDetails"><code>class PaymentAppCanMakePaymentTriggerDetails(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Payments.Provider.PaymentAppCanMakePaymentTriggerDetails">Microsoft</a><ul><li><code>val request: windows.applicationmodel.payments.PaymentRequest?</code></li><li><code>fun reportCanMakePaymentResult(value0: windows.applicationmodel.payments.PaymentCanMakePaymentResult?): Unit</code></li><li><code>PaymentAppCanMakePaymentTriggerDetails.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterator_String"><code>class IIterator_String(ptr: COpaquePointer) : ComIterator&lt;String&gt;(ptr)</code><ul><li><code>override val current: String</code></li><li><code>override val hasCurrent: Boolean</code></li><li><code>override fun moveNext(): Boolean</code></li><li><code>IIterator_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterable_String"><code>class IIterable_String(ptr: COpaquePointer) : ComIterable&lt;String&gt;(ptr)</code><ul><li><code>override fun first(): windows.applicationmodel.payments.provider.IIterator_String?</code></li><li><code>IIterable_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PaymentAppManager"><code>class PaymentAppManager(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Payments.Provider.PaymentAppManager">Microsoft</a><ul><li><code>PaymentAppManager.IID: CValue&lt;GUID&gt;</code></li><li><code>PaymentAppManager.current: windows.applicationmodel.payments.provider.PaymentAppManager?</code></li></ul></div>
+<div class="d" id="PaymentTransaction"><code>class PaymentTransaction(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Payments.Provider.PaymentTransaction">Microsoft</a><ul><li><code>val paymentRequest: windows.applicationmodel.payments.PaymentRequest?</code></li><li><code>var payerEmail: String</code></li><li><code>var payerName: String</code></li><li><code>var payerPhoneNumber: String</code></li><li><code>fun reject(): Unit</code></li><li><code>PaymentTransaction.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PaymentTransactionAcceptResult"><code>class PaymentTransactionAcceptResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Payments.Provider.PaymentTransactionAcceptResult">Microsoft</a><ul><li><code>val status: Int</code></li><li><code>PaymentTransactionAcceptResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IIterable_String"><code>val IID_IIterable_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterator_String"><code>val IID_IIterator_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_PaymentRequestChangedResult"><code>val IID_IAsyncOperation_PaymentRequestChangedResult: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_PaymentTransactionAcceptResult"><code>val IID_IAsyncOperation_PaymentTransactionAcceptResult: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_PaymentTransaction"><code>val IID_IAsyncOperation_PaymentTransaction: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

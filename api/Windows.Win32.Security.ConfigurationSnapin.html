@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Security.ConfigurationSnapin</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Security.ConfigurationSnapin</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-security-configurationsnapin:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.security.configurationsnapin.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="ISceSvcAttachmentData"><code>open class ISceSvcAttachmentData(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/scesvc/nn-scesvc-iscesvcattachmentdata">Microsoft</a><ul><li><code>fun GetData(scesvcHandle: CPointer&lt;*&gt;?, sceType: Int, ppvData: CPointer&lt;*&gt;?, psceEnumHandle: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetData(scesvcHandle: CValuesRef&lt;*&gt;?, sceType: Int, ppvData: CValuesRef&lt;*&gt;?, psceEnumHandle: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Initialize(lpServiceName: CPointer&lt;*&gt;?, lpTemplateName: CPointer&lt;*&gt;?, lpSceSvcPersistInfo: CPointer&lt;*&gt;?, pscesvcHandle: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Initialize(lpServiceName: CValuesRef&lt;*&gt;?, lpTemplateName: CValuesRef&lt;*&gt;?, lpSceSvcPersistInfo: CValuesRef&lt;*&gt;?, pscesvcHandle: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun FreeBuffer(pvData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun FreeBuffer(pvData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CloseHandle(scesvcHandle: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CloseHandle(scesvcHandle: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ISceSvcAttachmentData.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISceSvcAttachmentDataImpl"><code>interface ISceSvcAttachmentDataImpl</code><ul><li><code>fun GetData(scesvcHandle: COpaquePointer?, sceType: Int, ppvData: COpaquePointer?, psceEnumHandle: COpaquePointer?): Int</code></li><li><code>fun Initialize(lpServiceName: COpaquePointer?, lpTemplateName: COpaquePointer?, lpSceSvcPersistInfo: COpaquePointer?, pscesvcHandle: COpaquePointer?): Int</code></li><li><code>fun FreeBuffer(pvData: COpaquePointer?): Int</code></li><li><code>fun CloseHandle(scesvcHandle: COpaquePointer?): Int</code></li><li><code>ISceSvcAttachmentDataImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISceSvcAttachmentDataImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ISceSvcAttachmentPersistInfo"><code>open class ISceSvcAttachmentPersistInfo(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/scesvc/nn-scesvc-iscesvcattachmentpersistinfo">Microsoft</a><ul><li><code>fun Save(lpTemplateName: CPointer&lt;*&gt;?, scesvcHandle: CPointer&lt;*&gt;?, ppvData: CPointer&lt;*&gt;?, pbOverwriteAll: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Save(lpTemplateName: CValuesRef&lt;*&gt;?, scesvcHandle: CValuesRef&lt;*&gt;?, ppvData: CValuesRef&lt;*&gt;?, pbOverwriteAll: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun IsDirty(lpTemplateName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun IsDirty(lpTemplateName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun FreeBuffer(pvData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun FreeBuffer(pvData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ISceSvcAttachmentPersistInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISceSvcAttachmentPersistInfoImpl"><code>interface ISceSvcAttachmentPersistInfoImpl</code><ul><li><code>fun Save(lpTemplateName: COpaquePointer?, scesvcHandle: COpaquePointer?, ppvData: COpaquePointer?, pbOverwriteAll: COpaquePointer?): Int</code></li><li><code>fun IsDirty(lpTemplateName: COpaquePointer?): Int</code></li><li><code>fun FreeBuffer(pvData: COpaquePointer?): Int</code></li><li><code>ISceSvcAttachmentPersistInfoImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISceSvcAttachmentPersistInfoImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="SCESVC_ANALYSIS_INFO"><code>class SCESVC_ANALYSIS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/scesvc/ns-scesvc-scesvc_analysis_info">Microsoft</a><ul><li><code>var Count: UInt</code></li><li><code>var Lines: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SCESVC_ANALYSIS_LINE"><code>class SCESVC_ANALYSIS_LINE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/scesvc/ns-scesvc-scesvc_analysis_line">Microsoft</a><ul><li><code>var Key: COpaquePointer?</code></li><li><code>var Value: COpaquePointer?</code></li><li><code>var ValueLen: UInt</code></li></ul></div>
+<div class="d" id="SCESVC_CALLBACK_INFO"><code>class SCESVC_CALLBACK_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/scesvc/ns-scesvc-scesvc_callback_info">Microsoft</a><ul><li><code>var sceHandle: COpaquePointer?</code></li><li><code>var pfQueryInfo: COpaquePointer?</code></li><li><code>var pfSetInfo: COpaquePointer?</code></li><li><code>var pfFreeInfo: COpaquePointer?</code></li><li><code>var pfLogInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SCESVC_CONFIGURATION_INFO"><code>class SCESVC_CONFIGURATION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/scesvc/ns-scesvc-scesvc_configuration_info">Microsoft</a><ul><li><code>var Count: UInt</code></li><li><code>var Lines: COpaquePointer?</code></li></ul></div>
+<div class="d" id="SCESVC_CONFIGURATION_LINE"><code>class SCESVC_CONFIGURATION_LINE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/scesvc/ns-scesvc-scesvc_configuration_line">Microsoft</a><ul><li><code>var Key: COpaquePointer?</code></li><li><code>var Value: COpaquePointer?</code></li><li><code>var ValueLen: UInt</code></li></ul></div>
+<div class="d" id="SCESVC_INFO_TYPE"><code>typealias SCESVC_INFO_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/scesvc/ne-scesvc-scesvc_info_type">Microsoft</a></div>
+<div class="d" id="SCE_LOG_ERR_LEVEL"><code>typealias SCE_LOG_ERR_LEVEL = Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="cNodetypeSceTemplateServices"><code>val cNodetypeSceTemplateServices: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="cNodetypeSceAnalysisServices"><code>val cNodetypeSceAnalysisServices: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="cNodetypeSceEventLog"><code>val cNodetypeSceEventLog: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="SCESTATUS_SUCCESS"><code>const val SCESTATUS_SUCCESS: Int = 0</code></div>
+<div class="d" id="SCESTATUS_INVALID_PARAMETER"><code>const val SCESTATUS_INVALID_PARAMETER: Int = 1</code></div>
+<div class="d" id="SCESTATUS_RECORD_NOT_FOUND"><code>const val SCESTATUS_RECORD_NOT_FOUND: Int = 2</code></div>
+<div class="d" id="SCESTATUS_INVALID_DATA"><code>const val SCESTATUS_INVALID_DATA: Int = 3</code></div>
+<div class="d" id="SCESTATUS_OBJECT_EXIST"><code>const val SCESTATUS_OBJECT_EXIST: Int = 4</code></div>
+<div class="d" id="SCESTATUS_BUFFER_TOO_SMALL"><code>const val SCESTATUS_BUFFER_TOO_SMALL: Int = 5</code></div>
+<div class="d" id="SCESTATUS_PROFILE_NOT_FOUND"><code>const val SCESTATUS_PROFILE_NOT_FOUND: Int = 6</code></div>
+<div class="d" id="SCESTATUS_BAD_FORMAT"><code>const val SCESTATUS_BAD_FORMAT: Int = 7</code></div>
+<div class="d" id="SCESTATUS_NOT_ENOUGH_RESOURCE"><code>const val SCESTATUS_NOT_ENOUGH_RESOURCE: Int = 8</code></div>
+<div class="d" id="SCESTATUS_ACCESS_DENIED"><code>const val SCESTATUS_ACCESS_DENIED: Int = 9</code></div>
+<div class="d" id="SCESTATUS_CANT_DELETE"><code>const val SCESTATUS_CANT_DELETE: Int = 10</code></div>
+<div class="d" id="SCESTATUS_PREFIX_OVERFLOW"><code>const val SCESTATUS_PREFIX_OVERFLOW: Int = 11</code></div>
+<div class="d" id="SCESTATUS_OTHER_ERROR"><code>const val SCESTATUS_OTHER_ERROR: Int = 12</code></div>
+<div class="d" id="SCESTATUS_ALREADY_RUNNING"><code>const val SCESTATUS_ALREADY_RUNNING: Int = 13</code></div>
+<div class="d" id="SCESTATUS_SERVICE_NOT_SUPPORT"><code>const val SCESTATUS_SERVICE_NOT_SUPPORT: Int = 14</code></div>
+<div class="d" id="SCESTATUS_MOD_NOT_FOUND"><code>const val SCESTATUS_MOD_NOT_FOUND: Int = 15</code></div>
+<div class="d" id="SCESTATUS_EXCEPTION_IN_SERVER"><code>const val SCESTATUS_EXCEPTION_IN_SERVER: Int = 16</code></div>
+<div class="d" id="SCESTATUS_NO_TEMPLATE_GIVEN"><code>const val SCESTATUS_NO_TEMPLATE_GIVEN: Int = 17</code></div>
+<div class="d" id="SCESTATUS_NO_MAPPING"><code>const val SCESTATUS_NO_MAPPING: Int = 18</code></div>
+<div class="d" id="SCESTATUS_TRUST_FAIL"><code>const val SCESTATUS_TRUST_FAIL: Int = 19</code></div>
+<div class="d" id="SCE_ROOT_PATH"><code>const val SCE_ROOT_PATH: String = &quot;Software\\Microsoft\\Windows NT\\CurrentVersion\\SeCEdit&quot;</code></div>
+<div class="d" id="SCESVC_ENUMERATION_MAX"><code>const val SCESVC_ENUMERATION_MAX: Int = 100</code></div>
+<div class="d" id="struuidNodetypeSceTemplateServices"><code>const val struuidNodetypeSceTemplateServices: String = &quot;{24a7f717-1f0c-11d1-affb-00c04fb984f9}&quot;</code></div>
+<div class="d" id="lstruuidNodetypeSceTemplateServices"><code>const val lstruuidNodetypeSceTemplateServices: String = &quot;{24a7f717-1f0c-11d1-affb-00c04fb984f9}&quot;</code></div>
+<div class="d" id="struuidNodetypeSceAnalysisServices"><code>const val struuidNodetypeSceAnalysisServices: String = &quot;{678050c7-1ff8-11d1-affb-00c04fb984f9}&quot;</code></div>
+<div class="d" id="lstruuidNodetypeSceAnalysisServices"><code>const val lstruuidNodetypeSceAnalysisServices: String = &quot;{678050c7-1ff8-11d1-affb-00c04fb984f9}&quot;</code></div>
+<div class="d" id="struuidNodetypeSceEventLog"><code>const val struuidNodetypeSceEventLog: String = &quot;{2ce06698-4bf3-11d1-8c30-00c04fb984f9}&quot;</code></div>
+<div class="d" id="lstruuidNodetypeSceEventLog"><code>const val lstruuidNodetypeSceEventLog: String = &quot;{2ce06698-4bf3-11d1-8c30-00c04fb984f9}&quot;</code></div>
+<div class="d" id="CCF_SCESVC_ATTACHMENT"><code>const val CCF_SCESVC_ATTACHMENT: String = &quot;CCF_SCESVC_ATTACHMENT&quot;</code></div>
+<div class="d" id="CCF_SCESVC_ATTACHMENT_DATA"><code>const val CCF_SCESVC_ATTACHMENT_DATA: String = &quot;CCF_SCESVC_ATTACHMENT_DATA&quot;</code></div>
+<div class="d" id="SceSvcConfigurationInfo"><code>const val SceSvcConfigurationInfo: Int = 0</code></div>
+<div class="d" id="SceSvcMergedPolicyInfo"><code>const val SceSvcMergedPolicyInfo: Int = 1</code></div>
+<div class="d" id="SceSvcAnalysisInfo"><code>const val SceSvcAnalysisInfo: Int = 2</code></div>
+<div class="d" id="SceSvcInternalUse"><code>const val SceSvcInternalUse: Int = 3</code></div>
+<div class="d" id="SCE_LOG_LEVEL_ALWAYS"><code>const val SCE_LOG_LEVEL_ALWAYS: Int = 0</code></div>
+<div class="d" id="SCE_LOG_LEVEL_ERROR"><code>const val SCE_LOG_LEVEL_ERROR: Int = 1</code></div>
+<div class="d" id="SCE_LOG_LEVEL_DETAIL"><code>const val SCE_LOG_LEVEL_DETAIL: Int = 2</code></div>
+<div class="d" id="SCE_LOG_LEVEL_DEBUG"><code>const val SCE_LOG_LEVEL_DEBUG: Int = 3</code></div>
+</main>
+</body>
+</html>

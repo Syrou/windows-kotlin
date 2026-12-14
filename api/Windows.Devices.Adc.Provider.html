@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Adc.Provider</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Adc.Provider</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-adc-provider:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.adc.provider.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.adc.provider">Microsoft's documentation of Windows.Devices.Adc.Provider</a></p>
+<h2>Types</h2>
+<div class="d" id="IAdcControllerProvider"><code>class IAdcControllerProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Adc.Provider.IAdcControllerProvider">Microsoft</a><ul><li><code>val channelCount: Int</code></li><li><code>val resolutionInBits: Int</code></li><li><code>val minValue: Int</code></li><li><code>val maxValue: Int</code></li><li><code>var channelMode: Int</code></li><li><code>fun isChannelModeSupported(channelMode: Int): Boolean</code></li><li><code>fun acquireChannel(channel: Int): Unit</code></li><li><code>fun releaseChannel(channel: Int): Unit</code></li><li><code>fun readValue(channelNumber: Int): Int</code></li><li><code>IAdcControllerProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_IAdcControllerProvider"><code>class IVectorView_IAdcControllerProvider(ptr: COpaquePointer) : ComVector&lt;windows.devices.adc.provider.IAdcControllerProvider?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.adc.provider.IAdcControllerProvider?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_IAdcControllerProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IAdcProvider"><code>class IAdcProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Adc.Provider.IAdcProvider">Microsoft</a><ul><li><code>fun getControllers(): windows.devices.adc.provider.IVectorView_IAdcControllerProvider?</code></li><li><code>IAdcProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ProviderAdcChannelMode"><code>object ProviderAdcChannelMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Adc.Provider.ProviderAdcChannelMode">Microsoft</a><ul><li><code>const val SingleEnded: Int = 0</code></li><li><code>const val Differential: Int = 1</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_IAdcControllerProvider"><code>val IID_IVectorView_IAdcControllerProvider: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

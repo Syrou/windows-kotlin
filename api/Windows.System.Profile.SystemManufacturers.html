@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.System.Profile.SystemManufacturers</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.System.Profile.SystemManufacturers</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-system-profile-systemmanufacturers:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.system.profile.systemmanufacturers.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.system.profile.systemmanufacturers">Microsoft's documentation of Windows.System.Profile.SystemManufacturers</a></p>
+<h2>Types</h2>
+<div class="d" id="OemSupportInfo"><code>class OemSupportInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Profile.SystemManufacturers.OemSupportInfo">Microsoft</a><ul><li><code>val supportLink: windows.foundation.Uri?</code></li><li><code>val supportAppLink: windows.foundation.Uri?</code></li><li><code>val supportProvider: String</code></li><li><code>OemSupportInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SmbiosInformation"><code>class SmbiosInformation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Profile.SystemManufacturers.SmbiosInformation">Microsoft</a><ul><li><code>SmbiosInformation.serialNumber: String</code></li></ul></div>
+<div class="d" id="SystemSupportDeviceInfo"><code>class SystemSupportDeviceInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Profile.SystemManufacturers.SystemSupportDeviceInfo">Microsoft</a><ul><li><code>val operatingSystem: String</code></li><li><code>val friendlyName: String</code></li><li><code>val systemManufacturer: String</code></li><li><code>val systemProductName: String</code></li><li><code>val systemSku: String</code></li><li><code>val systemHardwareVersion: String</code></li><li><code>val systemFirmwareVersion: String</code></li><li><code>SystemSupportDeviceInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SystemSupportInfo"><code>class SystemSupportInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Profile.SystemManufacturers.SystemSupportInfo">Microsoft</a><ul><li><code>SystemSupportInfo.localSystemEdition: String</code></li><li><code>SystemSupportInfo.oemSupportInfo: windows.system.profile.systemmanufacturers.OemSupportInfo?</code></li><li><code>SystemSupportInfo.localDeviceInfo: windows.system.profile.systemmanufacturers.SystemSupportDeviceInfo?</code></li></ul></div>
+</main>
+</body>
+</html>

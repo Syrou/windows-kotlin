@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Foundation.Numerics</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Foundation.Numerics</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-foundation-numerics:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.foundation.numerics.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.foundation.numerics">Microsoft's documentation of Windows.Foundation.Numerics</a></p>
+<h2>Types</h2>
+<div class="d" id="Matrix3x2"><code>data class Matrix3x2(val m11: Float, val m12: Float, val m21: Float, val m22: Float, val m31: Float, val m32: Float)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Numerics.Matrix3x2">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>Matrix3x2.read(memory: COpaquePointer): Matrix3x2</code></li></ul></div>
+<div class="d" id="Matrix4x4"><code>data class Matrix4x4(val m11: Float, val m12: Float, val m13: Float, val m14: Float, val m21: Float, val m22: Float, val m23: Float, val m24: Float, val m31: Float, val m32: Float, val m33: Float, val m34: Float, val m41: Float, val m42: Float, val m43: Float, val m44: Float)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Numerics.Matrix4x4">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>Matrix4x4.read(memory: COpaquePointer): Matrix4x4</code></li></ul></div>
+<div class="d" id="Vector3"><code>data class Vector3(val x: Float, val y: Float, val z: Float)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Numerics.Vector3">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>Vector3.read(memory: COpaquePointer): Vector3</code></li></ul></div>
+<div class="d" id="Plane"><code>data class Plane(val normal: windows.foundation.numerics.Vector3, val d: Float)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Numerics.Plane">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>Plane.read(memory: COpaquePointer): Plane</code></li></ul></div>
+<div class="d" id="Quaternion"><code>data class Quaternion(val x: Float, val y: Float, val z: Float, val w: Float)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Numerics.Quaternion">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>Quaternion.read(memory: COpaquePointer): Quaternion</code></li></ul></div>
+<div class="d" id="Rational"><code>data class Rational(val numerator: UInt, val denominator: UInt)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Numerics.Rational">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>Rational.read(memory: COpaquePointer): Rational</code></li></ul></div>
+<div class="d" id="Vector2"><code>data class Vector2(val x: Float, val y: Float)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Numerics.Vector2">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>Vector2.read(memory: COpaquePointer): Vector2</code></li></ul></div>
+<div class="d" id="Vector4"><code>data class Vector4(val x: Float, val y: Float, val z: Float, val w: Float)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Foundation.Numerics.Vector4">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>Vector4.read(memory: COpaquePointer): Vector4</code></li></ul></div>
+</main>
+</body>
+</html>

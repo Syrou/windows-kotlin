@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Recovery</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Recovery</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-recovery:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.recovery.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="REGISTER_APPLICATION_RESTART_FLAGS"><code>typealias REGISTER_APPLICATION_RESTART_FLAGS = UInt</code></div>
+<h2>Functions</h2>
+<div class="d" id="RegisterApplicationRecoveryCallback"><code>fun RegisterApplicationRecoveryCallback(pRecoveyCallback: CPointer&lt;*&gt;?, pvParameter: CPointer&lt;*&gt;?, dwPingInterval: UInt, dwFlags: UInt): Int<br>fun RegisterApplicationRecoveryCallback(pRecoveyCallback: CValuesRef&lt;*&gt;?, pvParameter: CValuesRef&lt;*&gt;?, dwPingInterval: UInt, dwFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-registerapplicationrecoverycallback">Microsoft</a></div>
+<div class="d" id="UnregisterApplicationRecoveryCallback"><code>fun UnregisterApplicationRecoveryCallback(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-unregisterapplicationrecoverycallback">Microsoft</a></div>
+<div class="d" id="RegisterApplicationRestart"><code>fun RegisterApplicationRestart(pwzCommandline: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun RegisterApplicationRestart(pwzCommandline: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-registerapplicationrestart">Microsoft</a></div>
+<div class="d" id="UnregisterApplicationRestart"><code>fun UnregisterApplicationRestart(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-unregisterapplicationrestart">Microsoft</a></div>
+<div class="d" id="GetApplicationRecoveryCallback"><code>fun GetApplicationRecoveryCallback(hProcess: CPointer&lt;*&gt;?, pRecoveryCallback: CPointer&lt;*&gt;?, ppvParameter: CPointer&lt;*&gt;?, pdwPingInterval: CPointer&lt;*&gt;?, pdwFlags: CPointer&lt;*&gt;?): Int<br>fun GetApplicationRecoveryCallback(hProcess: CValuesRef&lt;*&gt;?, pRecoveryCallback: CValuesRef&lt;*&gt;?, ppvParameter: CValuesRef&lt;*&gt;?, pdwPingInterval: CValuesRef&lt;*&gt;?, pdwFlags: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getapplicationrecoverycallback">Microsoft</a></div>
+<div class="d" id="GetApplicationRestartSettings"><code>fun GetApplicationRestartSettings(hProcess: CPointer&lt;*&gt;?, pwzCommandline: CPointer&lt;*&gt;?, pcchSize: CPointer&lt;*&gt;?, pdwFlags: CPointer&lt;*&gt;?): Int<br>fun GetApplicationRestartSettings(hProcess: CValuesRef&lt;*&gt;?, pwzCommandline: CValuesRef&lt;*&gt;?, pcchSize: CValuesRef&lt;*&gt;?, pdwFlags: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getapplicationrestartsettings">Microsoft</a></div>
+<div class="d" id="ApplicationRecoveryInProgress"><code>fun ApplicationRecoveryInProgress(pbCancelled: CPointer&lt;*&gt;?): Int<br>fun ApplicationRecoveryInProgress(pbCancelled: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-applicationrecoveryinprogress">Microsoft</a></div>
+<div class="d" id="ApplicationRecoveryFinished"><code>fun ApplicationRecoveryFinished(bSuccess: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-applicationrecoveryfinished">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="RESTART_NO_CRASH"><code>const val RESTART_NO_CRASH: UInt = 0x1u</code></div>
+<div class="d" id="RESTART_NO_HANG"><code>const val RESTART_NO_HANG: UInt = 0x2u</code></div>
+<div class="d" id="RESTART_NO_PATCH"><code>const val RESTART_NO_PATCH: UInt = 0x4u</code></div>
+<div class="d" id="RESTART_NO_REBOOT"><code>const val RESTART_NO_REBOOT: UInt = 0x8u</code></div>
+</main>
+</body>
+</html>

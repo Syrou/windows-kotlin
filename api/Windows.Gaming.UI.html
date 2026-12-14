@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Gaming.UI</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Gaming.UI</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-gaming-ui:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.gaming.ui.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.gaming.ui">Microsoft's documentation of Windows.Gaming.UI</a></p>
+<h2>Types</h2>
+<div class="d" id="GameBar"><code>class GameBar(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Gaming.UI.GameBar">Microsoft</a><ul><li><code>GameBar.onVisibilityChanged(handler: (Inspectable?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>GameBar.onIsInputRedirectedChanged(handler: (Inspectable?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>GameBar.visible: Boolean</code></li><li><code>GameBar.isInputRedirected: Boolean</code></li></ul></div>
+<div class="d" id="GameChatMessageOrigin"><code>object GameChatMessageOrigin</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Gaming.UI.GameChatMessageOrigin">Microsoft</a><ul><li><code>const val Voice: Int = 0</code></li><li><code>const val Text: Int = 1</code></li></ul></div>
+<div class="d" id="GameChatMessageReceivedEventArgs"><code>class GameChatMessageReceivedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Gaming.UI.GameChatMessageReceivedEventArgs">Microsoft</a><ul><li><code>val appId: String</code></li><li><code>val appDisplayName: String</code></li><li><code>val senderName: String</code></li><li><code>val message: String</code></li><li><code>val origin: Int</code></li><li><code>GameChatMessageReceivedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="GameChatOverlay"><code>class GameChatOverlay(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Gaming.UI.GameChatOverlay">Microsoft</a><ul><li><code>var desiredPosition: Int</code></li><li><code>fun addMessage(sender: String, message: String, origin: Int): Unit</code></li><li><code>GameChatOverlay.IID: CValue&lt;GUID&gt;</code></li><li><code>GameChatOverlay.getDefault(): windows.gaming.ui.GameChatOverlay?</code></li></ul></div>
+<div class="d" id="GameChatOverlayMessageSource"><code>class GameChatOverlayMessageSource(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Gaming.UI.GameChatOverlayMessageSource">Microsoft</a><ul><li><code>constructor()</code></li><li><code>fun onMessageReceived(handler: (windows.gaming.ui.GameChatOverlayMessageSource?, windows.gaming.ui.GameChatMessageReceivedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun setDelayBeforeClosingAfterMessageReceived(value0: windows.foundation.TimeSpan): Unit</code></li><li><code>GameChatOverlayMessageSource.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="GameChatOverlayPosition"><code>object GameChatOverlayPosition</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Gaming.UI.GameChatOverlayPosition">Microsoft</a><ul><li><code>const val BottomCenter: Int = 0</code></li><li><code>const val BottomLeft: Int = 1</code></li><li><code>const val BottomRight: Int = 2</code></li><li><code>const val MiddleRight: Int = 3</code></li><li><code>const val MiddleLeft: Int = 4</code></li><li><code>const val TopCenter: Int = 5</code></li><li><code>const val TopLeft: Int = 6</code></li><li><code>const val TopRight: Int = 7</code></li></ul></div>
+<div class="d" id="GameUIProviderActivatedEventArgs"><code>class GameUIProviderActivatedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Gaming.UI.GameUIProviderActivatedEventArgs">Microsoft</a><ul><li><code>val gameUIArgs: windows.foundation.collections.ValueSet?</code></li><li><code>fun reportCompleted(results: windows.foundation.collections.ValueSet?): Unit</code></li><li><code>val kind: Int</code></li><li><code>val previousExecutionState: Int</code></li><li><code>val splashScreen: windows.applicationmodel.activation.SplashScreen?</code></li><li><code>GameUIProviderActivatedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+</main>
+</body>
+</html>

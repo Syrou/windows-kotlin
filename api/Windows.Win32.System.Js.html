@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Js</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Js</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-js:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.js.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="JsErrorCode"><code>typealias JsErrorCode = UInt</code></div>
+<div class="d" id="JsMemoryEventType"><code>typealias JsMemoryEventType = Int</code></div>
+<div class="d" id="JsRuntimeAttributes"><code>typealias JsRuntimeAttributes = Int</code></div>
+<div class="d" id="JsRuntimeVersion"><code>typealias JsRuntimeVersion = Int</code></div>
+<div class="d" id="JsValueType"><code>typealias JsValueType = Int</code></div>
+<h2>Functions</h2>
+<div class="d" id="JsCreateContext"><code>fun JsCreateContext(runtime: CPointer&lt;*&gt;?, debugApplication: CPointer&lt;*&gt;?, newContext: CPointer&lt;*&gt;?): UInt<br>fun JsCreateContext(runtime: CValuesRef&lt;*&gt;?, debugApplication: CValuesRef&lt;*&gt;?, newContext: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsStartDebugging"><code>fun JsStartDebugging(debugApplication: CPointer&lt;*&gt;?): UInt<br>fun JsStartDebugging(debugApplication: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateRuntime"><code>fun JsCreateRuntime(attributes: Int, runtimeVersion: Int, threadService: CPointer&lt;*&gt;?, runtime: CPointer&lt;*&gt;?): UInt<br>fun JsCreateRuntime(attributes: Int, runtimeVersion: Int, threadService: CValuesRef&lt;*&gt;?, runtime: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCollectGarbage"><code>fun JsCollectGarbage(runtime: CPointer&lt;*&gt;?): UInt<br>fun JsCollectGarbage(runtime: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsDisposeRuntime"><code>fun JsDisposeRuntime(runtime: CPointer&lt;*&gt;?): UInt<br>fun JsDisposeRuntime(runtime: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetRuntimeMemoryUsage"><code>fun JsGetRuntimeMemoryUsage(runtime: CPointer&lt;*&gt;?, memoryUsage: CPointer&lt;*&gt;?): UInt<br>fun JsGetRuntimeMemoryUsage(runtime: CValuesRef&lt;*&gt;?, memoryUsage: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetRuntimeMemoryLimit"><code>fun JsGetRuntimeMemoryLimit(runtime: CPointer&lt;*&gt;?, memoryLimit: CPointer&lt;*&gt;?): UInt<br>fun JsGetRuntimeMemoryLimit(runtime: CValuesRef&lt;*&gt;?, memoryLimit: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsSetRuntimeMemoryLimit"><code>fun JsSetRuntimeMemoryLimit(runtime: CPointer&lt;*&gt;?, memoryLimit: ULong): UInt<br>fun JsSetRuntimeMemoryLimit(runtime: CValuesRef&lt;*&gt;?, memoryLimit: ULong): UInt</code></div>
+<div class="d" id="JsSetRuntimeMemoryAllocationCallback"><code>fun JsSetRuntimeMemoryAllocationCallback(runtime: CPointer&lt;*&gt;?, callbackState: CPointer&lt;*&gt;?, allocationCallback: CPointer&lt;*&gt;?): UInt<br>fun JsSetRuntimeMemoryAllocationCallback(runtime: CValuesRef&lt;*&gt;?, callbackState: CValuesRef&lt;*&gt;?, allocationCallback: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsSetRuntimeBeforeCollectCallback"><code>fun JsSetRuntimeBeforeCollectCallback(runtime: CPointer&lt;*&gt;?, callbackState: CPointer&lt;*&gt;?, beforeCollectCallback: CPointer&lt;*&gt;?): UInt<br>fun JsSetRuntimeBeforeCollectCallback(runtime: CValuesRef&lt;*&gt;?, callbackState: CValuesRef&lt;*&gt;?, beforeCollectCallback: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsAddRef"><code>fun JsAddRef(ref: CPointer&lt;*&gt;?, count: CPointer&lt;*&gt;?): UInt<br>fun JsAddRef(ref: CValuesRef&lt;*&gt;?, count: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsRelease"><code>fun JsRelease(ref: CPointer&lt;*&gt;?, count: CPointer&lt;*&gt;?): UInt<br>fun JsRelease(ref: CValuesRef&lt;*&gt;?, count: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetCurrentContext"><code>fun JsGetCurrentContext(currentContext: CPointer&lt;*&gt;?): UInt<br>fun JsGetCurrentContext(currentContext: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsSetCurrentContext"><code>fun JsSetCurrentContext(context: CPointer&lt;*&gt;?): UInt<br>fun JsSetCurrentContext(context: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetRuntime"><code>fun JsGetRuntime(context: CPointer&lt;*&gt;?, runtime: CPointer&lt;*&gt;?): UInt<br>fun JsGetRuntime(context: CValuesRef&lt;*&gt;?, runtime: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsIdle"><code>fun JsIdle(nextIdleTick: CPointer&lt;*&gt;?): UInt<br>fun JsIdle(nextIdleTick: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsParseScript"><code>fun JsParseScript(script: CPointer&lt;*&gt;?, sourceContext: ULong, sourceUrl: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): UInt<br>fun JsParseScript(script: CValuesRef&lt;*&gt;?, sourceContext: ULong, sourceUrl: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsRunScript"><code>fun JsRunScript(script: CPointer&lt;*&gt;?, sourceContext: ULong, sourceUrl: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): UInt<br>fun JsRunScript(script: CValuesRef&lt;*&gt;?, sourceContext: ULong, sourceUrl: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsSerializeScript"><code>fun JsSerializeScript(script: CPointer&lt;*&gt;?, buffer: CPointer&lt;*&gt;?, bufferSize: CPointer&lt;*&gt;?): UInt<br>fun JsSerializeScript(script: CValuesRef&lt;*&gt;?, buffer: CValuesRef&lt;*&gt;?, bufferSize: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsParseSerializedScript"><code>fun JsParseSerializedScript(script: CPointer&lt;*&gt;?, buffer: CPointer&lt;*&gt;?, sourceContext: ULong, sourceUrl: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): UInt<br>fun JsParseSerializedScript(script: CValuesRef&lt;*&gt;?, buffer: CValuesRef&lt;*&gt;?, sourceContext: ULong, sourceUrl: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsRunSerializedScript"><code>fun JsRunSerializedScript(script: CPointer&lt;*&gt;?, buffer: CPointer&lt;*&gt;?, sourceContext: ULong, sourceUrl: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): UInt<br>fun JsRunSerializedScript(script: CValuesRef&lt;*&gt;?, buffer: CValuesRef&lt;*&gt;?, sourceContext: ULong, sourceUrl: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetPropertyIdFromName"><code>fun JsGetPropertyIdFromName(name: CPointer&lt;*&gt;?, propertyId: CPointer&lt;*&gt;?): UInt<br>fun JsGetPropertyIdFromName(name: CValuesRef&lt;*&gt;?, propertyId: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetPropertyNameFromId"><code>fun JsGetPropertyNameFromId(propertyId: CPointer&lt;*&gt;?, name: CPointer&lt;*&gt;?): UInt<br>fun JsGetPropertyNameFromId(propertyId: CValuesRef&lt;*&gt;?, name: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetUndefinedValue"><code>fun JsGetUndefinedValue(undefinedValue: CPointer&lt;*&gt;?): UInt<br>fun JsGetUndefinedValue(undefinedValue: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetNullValue"><code>fun JsGetNullValue(nullValue: CPointer&lt;*&gt;?): UInt<br>fun JsGetNullValue(nullValue: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetTrueValue"><code>fun JsGetTrueValue(trueValue: CPointer&lt;*&gt;?): UInt<br>fun JsGetTrueValue(trueValue: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetFalseValue"><code>fun JsGetFalseValue(falseValue: CPointer&lt;*&gt;?): UInt<br>fun JsGetFalseValue(falseValue: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsBoolToBoolean"><code>fun JsBoolToBoolean(value0: UByte, booleanValue: CPointer&lt;*&gt;?): UInt<br>fun JsBoolToBoolean(value0: UByte, booleanValue: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsBooleanToBool"><code>fun JsBooleanToBool(value0: CPointer&lt;*&gt;?, boolValue: CPointer&lt;*&gt;?): UInt<br>fun JsBooleanToBool(value0: CValuesRef&lt;*&gt;?, boolValue: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsConvertValueToBoolean"><code>fun JsConvertValueToBoolean(value0: CPointer&lt;*&gt;?, booleanValue: CPointer&lt;*&gt;?): UInt<br>fun JsConvertValueToBoolean(value0: CValuesRef&lt;*&gt;?, booleanValue: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetValueType"><code>fun JsGetValueType(value0: CPointer&lt;*&gt;?, type: CPointer&lt;*&gt;?): UInt<br>fun JsGetValueType(value0: CValuesRef&lt;*&gt;?, type: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsDoubleToNumber"><code>fun JsDoubleToNumber(doubleValue: Double, value0: CPointer&lt;*&gt;?): UInt<br>fun JsDoubleToNumber(doubleValue: Double, value0: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsIntToNumber"><code>fun JsIntToNumber(intValue: Int, value0: CPointer&lt;*&gt;?): UInt<br>fun JsIntToNumber(intValue: Int, value0: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsNumberToDouble"><code>fun JsNumberToDouble(value0: CPointer&lt;*&gt;?, doubleValue: CPointer&lt;*&gt;?): UInt<br>fun JsNumberToDouble(value0: CValuesRef&lt;*&gt;?, doubleValue: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsConvertValueToNumber"><code>fun JsConvertValueToNumber(value0: CPointer&lt;*&gt;?, numberValue: CPointer&lt;*&gt;?): UInt<br>fun JsConvertValueToNumber(value0: CValuesRef&lt;*&gt;?, numberValue: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetStringLength"><code>fun JsGetStringLength(stringValue: CPointer&lt;*&gt;?, length: CPointer&lt;*&gt;?): UInt<br>fun JsGetStringLength(stringValue: CValuesRef&lt;*&gt;?, length: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsPointerToString"><code>fun JsPointerToString(stringValue: CPointer&lt;*&gt;?, stringLength: ULong, value0: CPointer&lt;*&gt;?): UInt<br>fun JsPointerToString(stringValue: CValuesRef&lt;*&gt;?, stringLength: ULong, value0: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsStringToPointer"><code>fun JsStringToPointer(value0: CPointer&lt;*&gt;?, stringValue: CPointer&lt;*&gt;?, stringLength: CPointer&lt;*&gt;?): UInt<br>fun JsStringToPointer(value0: CValuesRef&lt;*&gt;?, stringValue: CValuesRef&lt;*&gt;?, stringLength: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsConvertValueToString"><code>fun JsConvertValueToString(value0: CPointer&lt;*&gt;?, stringValue: CPointer&lt;*&gt;?): UInt<br>fun JsConvertValueToString(value0: CValuesRef&lt;*&gt;?, stringValue: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsVariantToValue"><code>fun JsVariantToValue(variant: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): UInt<br>fun JsVariantToValue(variant: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsValueToVariant"><code>fun JsValueToVariant(`object`: CPointer&lt;*&gt;?, variant: CPointer&lt;*&gt;?): UInt<br>fun JsValueToVariant(`object`: CValuesRef&lt;*&gt;?, variant: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetGlobalObject"><code>fun JsGetGlobalObject(globalObject: CPointer&lt;*&gt;?): UInt<br>fun JsGetGlobalObject(globalObject: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateObject"><code>fun JsCreateObject(`object`: CPointer&lt;*&gt;?): UInt<br>fun JsCreateObject(`object`: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateExternalObject"><code>fun JsCreateExternalObject(data: CPointer&lt;*&gt;?, finalizeCallback: CPointer&lt;*&gt;?, `object`: CPointer&lt;*&gt;?): UInt<br>fun JsCreateExternalObject(data: CValuesRef&lt;*&gt;?, finalizeCallback: CValuesRef&lt;*&gt;?, `object`: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsConvertValueToObject"><code>fun JsConvertValueToObject(value0: CPointer&lt;*&gt;?, `object`: CPointer&lt;*&gt;?): UInt<br>fun JsConvertValueToObject(value0: CValuesRef&lt;*&gt;?, `object`: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetPrototype"><code>fun JsGetPrototype(`object`: CPointer&lt;*&gt;?, prototypeObject: CPointer&lt;*&gt;?): UInt<br>fun JsGetPrototype(`object`: CValuesRef&lt;*&gt;?, prototypeObject: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsSetPrototype"><code>fun JsSetPrototype(`object`: CPointer&lt;*&gt;?, prototypeObject: CPointer&lt;*&gt;?): UInt<br>fun JsSetPrototype(`object`: CValuesRef&lt;*&gt;?, prototypeObject: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetExtensionAllowed"><code>fun JsGetExtensionAllowed(`object`: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): UInt<br>fun JsGetExtensionAllowed(`object`: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsPreventExtension"><code>fun JsPreventExtension(`object`: CPointer&lt;*&gt;?): UInt<br>fun JsPreventExtension(`object`: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetProperty"><code>fun JsGetProperty(`object`: CPointer&lt;*&gt;?, propertyId: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): UInt<br>fun JsGetProperty(`object`: CValuesRef&lt;*&gt;?, propertyId: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetOwnPropertyDescriptor"><code>fun JsGetOwnPropertyDescriptor(`object`: CPointer&lt;*&gt;?, propertyId: CPointer&lt;*&gt;?, propertyDescriptor: CPointer&lt;*&gt;?): UInt<br>fun JsGetOwnPropertyDescriptor(`object`: CValuesRef&lt;*&gt;?, propertyId: CValuesRef&lt;*&gt;?, propertyDescriptor: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetOwnPropertyNames"><code>fun JsGetOwnPropertyNames(`object`: CPointer&lt;*&gt;?, propertyNames: CPointer&lt;*&gt;?): UInt<br>fun JsGetOwnPropertyNames(`object`: CValuesRef&lt;*&gt;?, propertyNames: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsSetProperty"><code>fun JsSetProperty(`object`: CPointer&lt;*&gt;?, propertyId: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?, useStrictRules: UByte): UInt<br>fun JsSetProperty(`object`: CValuesRef&lt;*&gt;?, propertyId: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?, useStrictRules: UByte): UInt</code></div>
+<div class="d" id="JsHasProperty"><code>fun JsHasProperty(`object`: CPointer&lt;*&gt;?, propertyId: CPointer&lt;*&gt;?, hasProperty: CPointer&lt;*&gt;?): UInt<br>fun JsHasProperty(`object`: CValuesRef&lt;*&gt;?, propertyId: CValuesRef&lt;*&gt;?, hasProperty: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsDeleteProperty"><code>fun JsDeleteProperty(`object`: CPointer&lt;*&gt;?, propertyId: CPointer&lt;*&gt;?, useStrictRules: UByte, result: CPointer&lt;*&gt;?): UInt<br>fun JsDeleteProperty(`object`: CValuesRef&lt;*&gt;?, propertyId: CValuesRef&lt;*&gt;?, useStrictRules: UByte, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsDefineProperty"><code>fun JsDefineProperty(`object`: CPointer&lt;*&gt;?, propertyId: CPointer&lt;*&gt;?, propertyDescriptor: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): UInt<br>fun JsDefineProperty(`object`: CValuesRef&lt;*&gt;?, propertyId: CValuesRef&lt;*&gt;?, propertyDescriptor: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsHasIndexedProperty"><code>fun JsHasIndexedProperty(`object`: CPointer&lt;*&gt;?, index: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): UInt<br>fun JsHasIndexedProperty(`object`: CValuesRef&lt;*&gt;?, index: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetIndexedProperty"><code>fun JsGetIndexedProperty(`object`: CPointer&lt;*&gt;?, index: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): UInt<br>fun JsGetIndexedProperty(`object`: CValuesRef&lt;*&gt;?, index: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsSetIndexedProperty"><code>fun JsSetIndexedProperty(`object`: CPointer&lt;*&gt;?, index: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): UInt<br>fun JsSetIndexedProperty(`object`: CValuesRef&lt;*&gt;?, index: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsDeleteIndexedProperty"><code>fun JsDeleteIndexedProperty(`object`: CPointer&lt;*&gt;?, index: CPointer&lt;*&gt;?): UInt<br>fun JsDeleteIndexedProperty(`object`: CValuesRef&lt;*&gt;?, index: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsEquals"><code>fun JsEquals(object1: CPointer&lt;*&gt;?, object2: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): UInt<br>fun JsEquals(object1: CValuesRef&lt;*&gt;?, object2: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsStrictEquals"><code>fun JsStrictEquals(object1: CPointer&lt;*&gt;?, object2: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): UInt<br>fun JsStrictEquals(object1: CValuesRef&lt;*&gt;?, object2: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsHasExternalData"><code>fun JsHasExternalData(`object`: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): UInt<br>fun JsHasExternalData(`object`: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetExternalData"><code>fun JsGetExternalData(`object`: CPointer&lt;*&gt;?, externalData: CPointer&lt;*&gt;?): UInt<br>fun JsGetExternalData(`object`: CValuesRef&lt;*&gt;?, externalData: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsSetExternalData"><code>fun JsSetExternalData(`object`: CPointer&lt;*&gt;?, externalData: CPointer&lt;*&gt;?): UInt<br>fun JsSetExternalData(`object`: CValuesRef&lt;*&gt;?, externalData: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateArray"><code>fun JsCreateArray(length: UInt, result: CPointer&lt;*&gt;?): UInt<br>fun JsCreateArray(length: UInt, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCallFunction"><code>fun JsCallFunction(function: CPointer&lt;*&gt;?, arguments: CPointer&lt;*&gt;?, argumentCount: UShort, result: CPointer&lt;*&gt;?): UInt<br>fun JsCallFunction(function: CValuesRef&lt;*&gt;?, arguments: CValuesRef&lt;*&gt;?, argumentCount: UShort, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsConstructObject"><code>fun JsConstructObject(function: CPointer&lt;*&gt;?, arguments: CPointer&lt;*&gt;?, argumentCount: UShort, result: CPointer&lt;*&gt;?): UInt<br>fun JsConstructObject(function: CValuesRef&lt;*&gt;?, arguments: CValuesRef&lt;*&gt;?, argumentCount: UShort, result: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateFunction"><code>fun JsCreateFunction(nativeFunction: CPointer&lt;*&gt;?, callbackState: CPointer&lt;*&gt;?, function: CPointer&lt;*&gt;?): UInt<br>fun JsCreateFunction(nativeFunction: CValuesRef&lt;*&gt;?, callbackState: CValuesRef&lt;*&gt;?, function: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateError"><code>fun JsCreateError(message: CPointer&lt;*&gt;?, error: CPointer&lt;*&gt;?): UInt<br>fun JsCreateError(message: CValuesRef&lt;*&gt;?, error: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateRangeError"><code>fun JsCreateRangeError(message: CPointer&lt;*&gt;?, error: CPointer&lt;*&gt;?): UInt<br>fun JsCreateRangeError(message: CValuesRef&lt;*&gt;?, error: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateReferenceError"><code>fun JsCreateReferenceError(message: CPointer&lt;*&gt;?, error: CPointer&lt;*&gt;?): UInt<br>fun JsCreateReferenceError(message: CValuesRef&lt;*&gt;?, error: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateSyntaxError"><code>fun JsCreateSyntaxError(message: CPointer&lt;*&gt;?, error: CPointer&lt;*&gt;?): UInt<br>fun JsCreateSyntaxError(message: CValuesRef&lt;*&gt;?, error: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateTypeError"><code>fun JsCreateTypeError(message: CPointer&lt;*&gt;?, error: CPointer&lt;*&gt;?): UInt<br>fun JsCreateTypeError(message: CValuesRef&lt;*&gt;?, error: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsCreateURIError"><code>fun JsCreateURIError(message: CPointer&lt;*&gt;?, error: CPointer&lt;*&gt;?): UInt<br>fun JsCreateURIError(message: CValuesRef&lt;*&gt;?, error: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsHasException"><code>fun JsHasException(hasException: CPointer&lt;*&gt;?): UInt<br>fun JsHasException(hasException: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsGetAndClearException"><code>fun JsGetAndClearException(exception: CPointer&lt;*&gt;?): UInt<br>fun JsGetAndClearException(exception: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsSetException"><code>fun JsSetException(exception: CPointer&lt;*&gt;?): UInt<br>fun JsSetException(exception: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsDisableRuntimeExecution"><code>fun JsDisableRuntimeExecution(runtime: CPointer&lt;*&gt;?): UInt<br>fun JsDisableRuntimeExecution(runtime: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsEnableRuntimeExecution"><code>fun JsEnableRuntimeExecution(runtime: CPointer&lt;*&gt;?): UInt<br>fun JsEnableRuntimeExecution(runtime: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsIsRuntimeExecutionDisabled"><code>fun JsIsRuntimeExecutionDisabled(runtime: CPointer&lt;*&gt;?, isDisabled: CPointer&lt;*&gt;?): UInt<br>fun JsIsRuntimeExecutionDisabled(runtime: CValuesRef&lt;*&gt;?, isDisabled: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsStartProfiling"><code>fun JsStartProfiling(callback: CPointer&lt;*&gt;?, eventMask: Int, context: UInt): UInt<br>fun JsStartProfiling(callback: CValuesRef&lt;*&gt;?, eventMask: Int, context: UInt): UInt</code></div>
+<div class="d" id="JsStopProfiling"><code>fun JsStopProfiling(reason: Int): UInt</code></div>
+<div class="d" id="JsEnumerateHeap"><code>fun JsEnumerateHeap(enumerator: CPointer&lt;*&gt;?): UInt<br>fun JsEnumerateHeap(enumerator: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="JsIsEnumeratingHeap"><code>fun JsIsEnumeratingHeap(isEnumeratingHeap: CPointer&lt;*&gt;?): UInt<br>fun JsIsEnumeratingHeap(isEnumeratingHeap: CValuesRef&lt;*&gt;?): UInt</code></div>
+<h2>Constants</h2>
+<div class="d" id="JS_SOURCE_CONTEXT_NONE"><code>const val JS_SOURCE_CONTEXT_NONE: ULong = 0xffffffffffffffffuL</code></div>
+<div class="d" id="JsNoError"><code>const val JsNoError: UInt = 0x0u</code></div>
+<div class="d" id="JsErrorCategoryUsage"><code>const val JsErrorCategoryUsage: UInt = 0x10000u</code></div>
+<div class="d" id="JsErrorInvalidArgument"><code>const val JsErrorInvalidArgument: UInt = 0x10001u</code></div>
+<div class="d" id="JsErrorNullArgument"><code>const val JsErrorNullArgument: UInt = 0x10002u</code></div>
+<div class="d" id="JsErrorNoCurrentContext"><code>const val JsErrorNoCurrentContext: UInt = 0x10003u</code></div>
+<div class="d" id="JsErrorInExceptionState"><code>const val JsErrorInExceptionState: UInt = 0x10004u</code></div>
+<div class="d" id="JsErrorNotImplemented"><code>const val JsErrorNotImplemented: UInt = 0x10005u</code></div>
+<div class="d" id="JsErrorWrongThread"><code>const val JsErrorWrongThread: UInt = 0x10006u</code></div>
+<div class="d" id="JsErrorRuntimeInUse"><code>const val JsErrorRuntimeInUse: UInt = 0x10007u</code></div>
+<div class="d" id="JsErrorBadSerializedScript"><code>const val JsErrorBadSerializedScript: UInt = 0x10008u</code></div>
+<div class="d" id="JsErrorInDisabledState"><code>const val JsErrorInDisabledState: UInt = 0x10009u</code></div>
+<div class="d" id="JsErrorCannotDisableExecution"><code>const val JsErrorCannotDisableExecution: UInt = 0x1000au</code></div>
+<div class="d" id="JsErrorHeapEnumInProgress"><code>const val JsErrorHeapEnumInProgress: UInt = 0x1000bu</code></div>
+<div class="d" id="JsErrorArgumentNotObject"><code>const val JsErrorArgumentNotObject: UInt = 0x1000cu</code></div>
+<div class="d" id="JsErrorInProfileCallback"><code>const val JsErrorInProfileCallback: UInt = 0x1000du</code></div>
+<div class="d" id="JsErrorInThreadServiceCallback"><code>const val JsErrorInThreadServiceCallback: UInt = 0x1000eu</code></div>
+<div class="d" id="JsErrorCannotSerializeDebugScript"><code>const val JsErrorCannotSerializeDebugScript: UInt = 0x1000fu</code></div>
+<div class="d" id="JsErrorAlreadyDebuggingContext"><code>const val JsErrorAlreadyDebuggingContext: UInt = 0x10010u</code></div>
+<div class="d" id="JsErrorAlreadyProfilingContext"><code>const val JsErrorAlreadyProfilingContext: UInt = 0x10011u</code></div>
+<div class="d" id="JsErrorIdleNotEnabled"><code>const val JsErrorIdleNotEnabled: UInt = 0x10012u</code></div>
+<div class="d" id="JsErrorCategoryEngine"><code>const val JsErrorCategoryEngine: UInt = 0x20000u</code></div>
+<div class="d" id="JsErrorOutOfMemory"><code>const val JsErrorOutOfMemory: UInt = 0x20001u</code></div>
+<div class="d" id="JsErrorCategoryScript"><code>const val JsErrorCategoryScript: UInt = 0x30000u</code></div>
+<div class="d" id="JsErrorScriptException"><code>const val JsErrorScriptException: UInt = 0x30001u</code></div>
+<div class="d" id="JsErrorScriptCompile"><code>const val JsErrorScriptCompile: UInt = 0x30002u</code></div>
+<div class="d" id="JsErrorScriptTerminated"><code>const val JsErrorScriptTerminated: UInt = 0x30003u</code></div>
+<div class="d" id="JsErrorScriptEvalDisabled"><code>const val JsErrorScriptEvalDisabled: UInt = 0x30004u</code></div>
+<div class="d" id="JsErrorCategoryFatal"><code>const val JsErrorCategoryFatal: UInt = 0x40000u</code></div>
+<div class="d" id="JsErrorFatal"><code>const val JsErrorFatal: UInt = 0x40001u</code></div>
+<div class="d" id="JsMemoryAllocate"><code>const val JsMemoryAllocate: Int = 0</code></div>
+<div class="d" id="JsMemoryFree"><code>const val JsMemoryFree: Int = 1</code></div>
+<div class="d" id="JsMemoryFailure"><code>const val JsMemoryFailure: Int = 2</code></div>
+<div class="d" id="JsRuntimeAttributeNone"><code>const val JsRuntimeAttributeNone: Int = 0</code></div>
+<div class="d" id="JsRuntimeAttributeDisableBackgroundWork"><code>const val JsRuntimeAttributeDisableBackgroundWork: Int = 1</code></div>
+<div class="d" id="JsRuntimeAttributeAllowScriptInterrupt"><code>const val JsRuntimeAttributeAllowScriptInterrupt: Int = 2</code></div>
+<div class="d" id="JsRuntimeAttributeEnableIdleProcessing"><code>const val JsRuntimeAttributeEnableIdleProcessing: Int = 4</code></div>
+<div class="d" id="JsRuntimeAttributeDisableNativeCodeGeneration"><code>const val JsRuntimeAttributeDisableNativeCodeGeneration: Int = 8</code></div>
+<div class="d" id="JsRuntimeAttributeDisableEval"><code>const val JsRuntimeAttributeDisableEval: Int = 16</code></div>
+<div class="d" id="JsRuntimeVersion10"><code>const val JsRuntimeVersion10: Int = 0</code></div>
+<div class="d" id="JsRuntimeVersion11"><code>const val JsRuntimeVersion11: Int = 1</code></div>
+<div class="d" id="JsRuntimeVersionEdge"><code>const val JsRuntimeVersionEdge: Int = -1</code></div>
+<div class="d" id="JsUndefined"><code>const val JsUndefined: Int = 0</code></div>
+<div class="d" id="JsNull"><code>const val JsNull: Int = 1</code></div>
+<div class="d" id="JsNumber"><code>const val JsNumber: Int = 2</code></div>
+<div class="d" id="JsString"><code>const val JsString: Int = 3</code></div>
+<div class="d" id="JsBoolean"><code>const val JsBoolean: Int = 4</code></div>
+<div class="d" id="JsObject"><code>const val JsObject: Int = 5</code></div>
+<div class="d" id="JsFunction"><code>const val JsFunction: Int = 6</code></div>
+<div class="d" id="JsError"><code>const val JsError: Int = 7</code></div>
+<div class="d" id="JsArray"><code>const val JsArray: Int = 8</code></div>
+</main>
+</body>
+</html>

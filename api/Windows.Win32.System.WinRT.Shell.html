@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.Shell</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.Shell</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-shell:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.shell.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CreateProcessMethod"><code>typealias CreateProcessMethod = Int</code></div>
+<div class="d" id="IDDEInitializer"><code>open class IDDEInitializer(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Initialize(fileExtensionOrProtocol: CPointer&lt;*&gt;?, method0: Int, currentDirectory: CPointer&lt;*&gt;?, execTarget: CPointer&lt;*&gt;?, site: CPointer&lt;*&gt;?, application: CPointer&lt;*&gt;?, targetFile: CPointer&lt;*&gt;?, arguments: CPointer&lt;*&gt;?, verb: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Initialize(fileExtensionOrProtocol: CValuesRef&lt;*&gt;?, method0: Int, currentDirectory: CValuesRef&lt;*&gt;?, execTarget: CValuesRef&lt;*&gt;?, site: CValuesRef&lt;*&gt;?, application: CValuesRef&lt;*&gt;?, targetFile: CValuesRef&lt;*&gt;?, arguments: CValuesRef&lt;*&gt;?, verb: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IDDEInitializer.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDDEInitializerImpl"><code>interface IDDEInitializerImpl</code><ul><li><code>fun Initialize(fileExtensionOrProtocol: COpaquePointer?, method0: Int, currentDirectory: COpaquePointer?, execTarget: COpaquePointer?, site: COpaquePointer?, application: COpaquePointer?, targetFile: COpaquePointer?, arguments: COpaquePointer?, verb: COpaquePointer?): Int</code></li><li><code>IDDEInitializerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDDEInitializerImpl.face: ComFace</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="CpCreateProcess"><code>const val CpCreateProcess: Int = 0</code></div>
+<div class="d" id="CpCreateProcessAsUser"><code>const val CpCreateProcessAsUser: Int = 1</code></div>
+<div class="d" id="CpAicLaunchAdminProcess"><code>const val CpAicLaunchAdminProcess: Int = 2</code></div>
+</main>
+</body>
+</html>

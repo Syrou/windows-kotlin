@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Media.FaceAnalysis</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Media.FaceAnalysis</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-media-faceanalysis:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.media.faceanalysis.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.media.faceanalysis">Microsoft's documentation of Windows.Media.FaceAnalysis</a></p>
+<h2>Types</h2>
+<div class="d" id="DetectedFace"><code>class DetectedFace(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.FaceAnalysis.DetectedFace">Microsoft</a><ul><li><code>val faceBox: windows.graphics.imaging.BitmapBounds</code></li><li><code>DetectedFace.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_DetectedFace"><code>class IVectorView_DetectedFace(ptr: COpaquePointer) : ComVector&lt;windows.media.faceanalysis.DetectedFace?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.media.faceanalysis.DetectedFace?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_DetectedFace.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVector_DetectedFace"><code>class IVector_DetectedFace(ptr: COpaquePointer) : ComVector&lt;windows.media.faceanalysis.DetectedFace?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.media.faceanalysis.DetectedFace?</code></li><li><code>override val size: UInt</code></li><li><code>fun getView(): windows.media.faceanalysis.IVectorView_DetectedFace?</code></li><li><code>operator fun set(index: UInt, value0: windows.media.faceanalysis.DetectedFace?): Unit</code></li><li><code>fun insertAt(index: UInt, value0: windows.media.faceanalysis.DetectedFace?): Unit</code></li><li><code>fun removeAt(index: UInt): Unit</code></li><li><code>fun append(value0: windows.media.faceanalysis.DetectedFace?): Unit</code></li><li><code>fun removeAtEnd(): Unit</code></li><li><code>fun clear(): Unit</code></li><li><code>IVector_DetectedFace.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_BitmapPixelFormat"><code>class IVectorView_BitmapPixelFormat(ptr: COpaquePointer) : ComVector&lt;Int&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): Int</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_BitmapPixelFormat.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="FaceDetector"><code>class FaceDetector(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.FaceAnalysis.FaceDetector">Microsoft</a><ul><li><code>var minDetectableFaceSize: windows.graphics.imaging.BitmapSize</code></li><li><code>var maxDetectableFaceSize: windows.graphics.imaging.BitmapSize</code></li><li><code>FaceDetector.IID: CValue&lt;GUID&gt;</code></li><li><code>FaceDetector.getSupportedBitmapPixelFormats(): windows.media.faceanalysis.IVectorView_BitmapPixelFormat?</code></li><li><code>FaceDetector.isBitmapPixelFormatSupported(bitmapPixelFormat: Int): Boolean</code></li><li><code>FaceDetector.isSupported: Boolean</code></li></ul></div>
+<div class="d" id="FaceTracker"><code>class FaceTracker(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.FaceAnalysis.FaceTracker">Microsoft</a><ul><li><code>var minDetectableFaceSize: windows.graphics.imaging.BitmapSize</code></li><li><code>var maxDetectableFaceSize: windows.graphics.imaging.BitmapSize</code></li><li><code>FaceTracker.IID: CValue&lt;GUID&gt;</code></li><li><code>FaceTracker.getSupportedBitmapPixelFormats(): windows.media.faceanalysis.IVectorView_BitmapPixelFormat?</code></li><li><code>FaceTracker.isBitmapPixelFormatSupported(bitmapPixelFormat: Int): Boolean</code></li><li><code>FaceTracker.isSupported: Boolean</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_IVector_DetectedFace"><code>val IID_IAsyncOperation_IVector_DetectedFace: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_DetectedFace"><code>val IID_IVectorView_DetectedFace: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_FaceDetector"><code>val IID_IAsyncOperation_FaceDetector: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_BitmapPixelFormat"><code>val IID_IVectorView_BitmapPixelFormat: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_FaceTracker"><code>val IID_IAsyncOperation_FaceTracker: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

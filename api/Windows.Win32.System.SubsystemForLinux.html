@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.SubsystemForLinux</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.SubsystemForLinux</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-subsystemforlinux:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.subsystemforlinux.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="WSL_DISTRIBUTION_FLAGS"><code>typealias WSL_DISTRIBUTION_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wslapi/ne-wslapi-wsl_distribution_flags">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="WslIsDistributionRegistered"><code>fun WslIsDistributionRegistered(distributionName: CPointer&lt;*&gt;?): Int<br>fun WslIsDistributionRegistered(distributionName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wslapi/nf-wslapi-wslisdistributionregistered">Microsoft</a></div>
+<div class="d" id="WslRegisterDistribution"><code>fun WslRegisterDistribution(distributionName: CPointer&lt;*&gt;?, tarGzFilename: CPointer&lt;*&gt;?): Int<br>fun WslRegisterDistribution(distributionName: CValuesRef&lt;*&gt;?, tarGzFilename: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wslapi/nf-wslapi-wslregisterdistribution">Microsoft</a></div>
+<div class="d" id="WslUnregisterDistribution"><code>fun WslUnregisterDistribution(distributionName: CPointer&lt;*&gt;?): Int<br>fun WslUnregisterDistribution(distributionName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wslapi/nf-wslapi-wslunregisterdistribution">Microsoft</a></div>
+<div class="d" id="WslConfigureDistribution"><code>fun WslConfigureDistribution(distributionName: CPointer&lt;*&gt;?, defaultUID: UInt, wslDistributionFlags: Int): Int<br>fun WslConfigureDistribution(distributionName: CValuesRef&lt;*&gt;?, defaultUID: UInt, wslDistributionFlags: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wslapi/nf-wslapi-wslconfiguredistribution">Microsoft</a></div>
+<div class="d" id="WslGetDistributionConfiguration"><code>fun WslGetDistributionConfiguration(distributionName: CPointer&lt;*&gt;?, distributionVersion: CPointer&lt;*&gt;?, defaultUID: CPointer&lt;*&gt;?, wslDistributionFlags: CPointer&lt;*&gt;?, defaultEnvironmentVariables: CPointer&lt;*&gt;?, defaultEnvironmentVariableCount: CPointer&lt;*&gt;?): Int<br>fun WslGetDistributionConfiguration(distributionName: CValuesRef&lt;*&gt;?, distributionVersion: CValuesRef&lt;*&gt;?, defaultUID: CValuesRef&lt;*&gt;?, wslDistributionFlags: CValuesRef&lt;*&gt;?, defaultEnvironmentVariables: CValuesRef&lt;*&gt;?, defaultEnvironmentVariableCount: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wslapi/nf-wslapi-wslgetdistributionconfiguration">Microsoft</a></div>
+<div class="d" id="WslLaunchInteractive"><code>fun WslLaunchInteractive(distributionName: CPointer&lt;*&gt;?, command: CPointer&lt;*&gt;?, useCurrentWorkingDirectory: Int, exitCode: CPointer&lt;*&gt;?): Int<br>fun WslLaunchInteractive(distributionName: CValuesRef&lt;*&gt;?, command: CValuesRef&lt;*&gt;?, useCurrentWorkingDirectory: Int, exitCode: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wslapi/nf-wslapi-wsllaunchinteractive">Microsoft</a></div>
+<div class="d" id="WslLaunch"><code>fun WslLaunch(distributionName: CPointer&lt;*&gt;?, command: CPointer&lt;*&gt;?, useCurrentWorkingDirectory: Int, stdIn: CPointer&lt;*&gt;?, stdOut: CPointer&lt;*&gt;?, stdErr: CPointer&lt;*&gt;?, process: CPointer&lt;*&gt;?): Int<br>fun WslLaunch(distributionName: CValuesRef&lt;*&gt;?, command: CValuesRef&lt;*&gt;?, useCurrentWorkingDirectory: Int, stdIn: CValuesRef&lt;*&gt;?, stdOut: CValuesRef&lt;*&gt;?, stdErr: CValuesRef&lt;*&gt;?, process: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wslapi/nf-wslapi-wsllaunch">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="WSL_DISTRIBUTION_FLAGS_NONE"><code>const val WSL_DISTRIBUTION_FLAGS_NONE: Int = 0</code></div>
+<div class="d" id="WSL_DISTRIBUTION_FLAGS_ENABLE_INTEROP"><code>const val WSL_DISTRIBUTION_FLAGS_ENABLE_INTEROP: Int = 1</code></div>
+<div class="d" id="WSL_DISTRIBUTION_FLAGS_APPEND_NT_PATH"><code>const val WSL_DISTRIBUTION_FLAGS_APPEND_NT_PATH: Int = 2</code></div>
+<div class="d" id="WSL_DISTRIBUTION_FLAGS_ENABLE_DRIVE_MOUNTING"><code>const val WSL_DISTRIBUTION_FLAGS_ENABLE_DRIVE_MOUNTING: Int = 4</code></div>
+</main>
+</body>
+</html>

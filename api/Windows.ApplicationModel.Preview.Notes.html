@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.Preview.Notes</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.Preview.Notes</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-preview-notes:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.preview.notes.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.preview.notes">Microsoft's documentation of Windows.ApplicationModel.Preview.Notes</a></p>
+<h2>Types</h2>
+<div class="d" id="NotePlacementChangedPreviewEventArgs"><code>class NotePlacementChangedPreviewEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Preview.Notes.NotePlacementChangedPreviewEventArgs">Microsoft</a><ul><li><code>val viewId: Int</code></li><li><code>NotePlacementChangedPreviewEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="NoteVisibilityChangedPreviewEventArgs"><code>class NoteVisibilityChangedPreviewEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Preview.Notes.NoteVisibilityChangedPreviewEventArgs">Microsoft</a><ul><li><code>val viewId: Int</code></li><li><code>val isVisible: Boolean</code></li><li><code>NoteVisibilityChangedPreviewEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="NotesWindowManagerPreview"><code>class NotesWindowManagerPreview(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Preview.Notes.NotesWindowManagerPreview">Microsoft</a><ul><li><code>val isScreenLocked: Boolean</code></li><li><code>fun showNote(noteViewId: Int): Unit</code></li><li><code>fun showNoteRelativeTo(noteViewId: Int, anchorNoteViewId: Int): Unit</code></li><li><code>fun showNoteWithPlacement(noteViewId: Int, data: Inspectable?): Unit</code></li><li><code>fun hideNote(noteViewId: Int): Unit</code></li><li><code>fun getNotePlacement(noteViewId: Int): windows.storage.streams.IBuffer?</code></li><li><code>fun trySetNoteSize(noteViewId: Int, size: windows.foundation.Size): Boolean</code></li><li><code>fun setFocusToNextView(): Unit</code></li><li><code>fun onSystemLockStateChanged(handler: (windows.applicationmodel.preview.notes.NotesWindowManagerPreview?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onNotePlacementChanged(handler: (windows.applicationmodel.preview.notes.NotesWindowManagerPreview?, windows.applicationmodel.preview.notes.NotePlacementChangedPreviewEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onNoteVisibilityChanged(handler: (windows.applicationmodel.preview.notes.NotesWindowManagerPreview?, windows.applicationmodel.preview.notes.NoteVisibilityChangedPreviewEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun showNoteRelativeTo(noteViewId: Int, anchorNoteViewId: Int, options: windows.applicationmodel.preview.notes.NotesWindowManagerPreviewShowNoteOptions?): Unit</code></li><li><code>fun showNoteWithPlacement(noteViewId: Int, data: Inspectable?, options: windows.applicationmodel.preview.notes.NotesWindowManagerPreviewShowNoteOptions?): Unit</code></li><li><code>fun setFocusToPreviousView(): Unit</code></li><li><code>NotesWindowManagerPreview.IID: CValue&lt;GUID&gt;</code></li><li><code>NotesWindowManagerPreview.getForCurrentApp(): windows.applicationmodel.preview.notes.NotesWindowManagerPreview?</code></li></ul></div>
+<div class="d" id="NotesWindowManagerPreviewShowNoteOptions"><code>class NotesWindowManagerPreviewShowNoteOptions(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Preview.Notes.NotesWindowManagerPreviewShowNoteOptions">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var showWithFocus: Boolean</code></li><li><code>NotesWindowManagerPreviewShowNoteOptions.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+</main>
+</body>
+</html>

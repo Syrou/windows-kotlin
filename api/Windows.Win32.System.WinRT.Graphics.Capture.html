@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.Graphics.Capture</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.Graphics.Capture</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-graphics-capture:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.graphics.capture.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IGraphicsCaptureItemInterop"><code>open class IGraphicsCaptureItemInterop(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun CreateForWindow(window: CPointer&lt;*&gt;?, riid: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateForWindow(window: CValuesRef&lt;*&gt;?, riid: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CreateForMonitor(monitor: CPointer&lt;*&gt;?, riid: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateForMonitor(monitor: CValuesRef&lt;*&gt;?, riid: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IGraphicsCaptureItemInterop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGraphicsCaptureItemInteropImpl"><code>interface IGraphicsCaptureItemInteropImpl</code><ul><li><code>fun CreateForWindow(window: COpaquePointer?, riid: COpaquePointer?, result: COpaquePointer?): Int</code></li><li><code>fun CreateForMonitor(monitor: COpaquePointer?, riid: COpaquePointer?, result: COpaquePointer?): Int</code></li><li><code>IGraphicsCaptureItemInteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IGraphicsCaptureItemInteropImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IMonitorGraphicsCaptureItemInterop"><code>open class IMonitorGraphicsCaptureItemInterop(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetMonitor(monitor: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetMonitor(monitor: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IMonitorGraphicsCaptureItemInterop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMonitorGraphicsCaptureItemInteropImpl"><code>interface IMonitorGraphicsCaptureItemInteropImpl</code><ul><li><code>fun GetMonitor(monitor: COpaquePointer?): Int</code></li><li><code>IMonitorGraphicsCaptureItemInteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IMonitorGraphicsCaptureItemInteropImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWindowGraphicsCaptureItemInterop"><code>open class IWindowGraphicsCaptureItemInterop(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetWindow(window: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetWindow(window: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWindowGraphicsCaptureItemInterop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWindowGraphicsCaptureItemInteropImpl"><code>interface IWindowGraphicsCaptureItemInteropImpl</code><ul><li><code>fun GetWindow(window: COpaquePointer?): Int</code></li><li><code>IWindowGraphicsCaptureItemInteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWindowGraphicsCaptureItemInteropImpl.face: ComFace</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Security.AppLocker</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Security.AppLocker</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-security-applocker:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.security.applocker.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="SAFER_CODE_PROPERTIES_V1"><code>class SAFER_CODE_PROPERTIES_V1(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/ns-winsafer-safer_code_properties_v1">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>var dwCheckFlags: UInt</code></li><li><code>var ImagePath: COpaquePointer?</code></li><li><code>var hImageFileHandle: COpaquePointer?</code></li><li><code>var UrlZoneId: UInt</code></li><li><code>val ImageHash: CPointer&lt;UByteVar&gt;</code></li><li><code>var dwImageHashSize: UInt</code></li><li><code>var ImageSize: Long</code></li><li><code>var HashAlgorithm: UInt</code></li><li><code>var pByteBlock: COpaquePointer?</code></li><li><code>var hWndParent: COpaquePointer?</code></li><li><code>var dwWVTUIChoice: UInt</code></li></ul></div>
+<div class="d" id="SAFER_CODE_PROPERTIES_V2"><code>class SAFER_CODE_PROPERTIES_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/ns-winsafer-safer_code_properties_v2">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>var dwCheckFlags: UInt</code></li><li><code>var ImagePath: COpaquePointer?</code></li><li><code>var hImageFileHandle: COpaquePointer?</code></li><li><code>var UrlZoneId: UInt</code></li><li><code>val ImageHash: CPointer&lt;UByteVar&gt;</code></li><li><code>var dwImageHashSize: UInt</code></li><li><code>var ImageSize: Long</code></li><li><code>var HashAlgorithm: UInt</code></li><li><code>var pByteBlock: COpaquePointer?</code></li><li><code>var hWndParent: COpaquePointer?</code></li><li><code>var dwWVTUIChoice: UInt</code></li><li><code>var PackageMoniker: COpaquePointer?</code></li><li><code>var PackagePublisher: COpaquePointer?</code></li><li><code>var PackageName: COpaquePointer?</code></li><li><code>var PackageVersion: ULong</code></li><li><code>var PackageIsFramework: Int</code></li></ul></div>
+<div class="d" id="SAFER_COMPUTE_TOKEN_FROM_LEVEL_FLAGS"><code>typealias SAFER_COMPUTE_TOKEN_FROM_LEVEL_FLAGS = UInt</code></div>
+<div class="d" id="SAFER_HASH_IDENTIFICATION"><code>class SAFER_HASH_IDENTIFICATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/ns-winsafer-safer_hash_identification">Microsoft</a><ul><li><code>val header: SAFER_IDENTIFICATION_HEADER</code></li><li><code>val Description: CPointer&lt;UShortVar&gt;</code></li><li><code>val FriendlyName: CPointer&lt;UShortVar&gt;</code></li><li><code>var HashSize: UInt</code></li><li><code>val ImageHash: CPointer&lt;UByteVar&gt;</code></li><li><code>var HashAlgorithm: UInt</code></li><li><code>var ImageSize: Long</code></li><li><code>var dwSaferFlags: UInt</code></li></ul></div>
+<div class="d" id="SAFER_HASH_IDENTIFICATION2"><code>class SAFER_HASH_IDENTIFICATION2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val hashIdentification: SAFER_HASH_IDENTIFICATION</code></li><li><code>var HashSize: UInt</code></li><li><code>val ImageHash: CPointer&lt;UByteVar&gt;</code></li><li><code>var HashAlgorithm: UInt</code></li></ul></div>
+<div class="d" id="SAFER_IDENTIFICATION_HEADER"><code>class SAFER_IDENTIFICATION_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/ns-winsafer-safer_identification_header">Microsoft</a><ul><li><code>var dwIdentificationType: Int</code></li><li><code>var cbStructSize: UInt</code></li><li><code>val IdentificationGuid: GUID</code></li><li><code>val lastModified: platform.windows.FILETIME</code></li></ul></div>
+<div class="d" id="SAFER_IDENTIFICATION_TYPES"><code>typealias SAFER_IDENTIFICATION_TYPES = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/ne-winsafer-safer_identification_types">Microsoft</a></div>
+<div class="d" id="SAFER_OBJECT_INFO_CLASS"><code>typealias SAFER_OBJECT_INFO_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/ne-winsafer-safer_object_info_class">Microsoft</a></div>
+<div class="d" id="SAFER_PATHNAME_IDENTIFICATION"><code>class SAFER_PATHNAME_IDENTIFICATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/ns-winsafer-safer_pathname_identification">Microsoft</a><ul><li><code>val header: SAFER_IDENTIFICATION_HEADER</code></li><li><code>val Description: CPointer&lt;UShortVar&gt;</code></li><li><code>var ImageName: COpaquePointer?</code></li><li><code>var dwSaferFlags: UInt</code></li></ul></div>
+<div class="d" id="SAFER_POLICY_INFO_CLASS"><code>typealias SAFER_POLICY_INFO_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/ne-winsafer-safer_policy_info_class">Microsoft</a></div>
+<div class="d" id="SAFER_URLZONE_IDENTIFICATION"><code>class SAFER_URLZONE_IDENTIFICATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/ns-winsafer-safer_urlzone_identification">Microsoft</a><ul><li><code>val header: SAFER_IDENTIFICATION_HEADER</code></li><li><code>var UrlZoneId: UInt</code></li><li><code>var dwSaferFlags: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="SaferGetPolicyInformation"><code>fun SaferGetPolicyInformation(dwScopeId: UInt, SaferPolicyInfoClass: Int, InfoBufferSize: UInt, InfoBuffer: CPointer&lt;*&gt;?, InfoBufferRetSize: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?): Int<br>fun SaferGetPolicyInformation(dwScopeId: UInt, SaferPolicyInfoClass: Int, InfoBufferSize: UInt, InfoBuffer: CValuesRef&lt;*&gt;?, InfoBufferRetSize: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safergetpolicyinformation">Microsoft</a></div>
+<div class="d" id="SaferSetPolicyInformation"><code>fun SaferSetPolicyInformation(dwScopeId: UInt, SaferPolicyInfoClass: Int, InfoBufferSize: UInt, InfoBuffer: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?): Int<br>fun SaferSetPolicyInformation(dwScopeId: UInt, SaferPolicyInfoClass: Int, InfoBufferSize: UInt, InfoBuffer: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safersetpolicyinformation">Microsoft</a></div>
+<div class="d" id="SaferCreateLevel"><code>fun SaferCreateLevel(dwScopeId: UInt, dwLevelId: UInt, OpenFlags: UInt, pLevelHandle: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?): Int<br>fun SaferCreateLevel(dwScopeId: UInt, dwLevelId: UInt, OpenFlags: UInt, pLevelHandle: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercreatelevel">Microsoft</a></div>
+<div class="d" id="SaferCloseLevel"><code>fun SaferCloseLevel(hLevelHandle: CPointer&lt;*&gt;?): Int<br>fun SaferCloseLevel(hLevelHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercloselevel">Microsoft</a></div>
+<div class="d" id="SaferIdentifyLevel"><code>fun SaferIdentifyLevel(dwNumProperties: UInt, pCodeProperties: CPointer&lt;*&gt;?, pLevelHandle: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?): Int<br>fun SaferIdentifyLevel(dwNumProperties: UInt, pCodeProperties: CValuesRef&lt;*&gt;?, pLevelHandle: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferidentifylevel">Microsoft</a></div>
+<div class="d" id="SaferComputeTokenFromLevel"><code>fun SaferComputeTokenFromLevel(LevelHandle: CPointer&lt;*&gt;?, InAccessToken: CPointer&lt;*&gt;?, OutAccessToken: CPointer&lt;*&gt;?, dwFlags: UInt, lpReserved: CPointer&lt;*&gt;?): Int<br>fun SaferComputeTokenFromLevel(LevelHandle: CValuesRef&lt;*&gt;?, InAccessToken: CValuesRef&lt;*&gt;?, OutAccessToken: CValuesRef&lt;*&gt;?, dwFlags: UInt, lpReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safercomputetokenfromlevel">Microsoft</a></div>
+<div class="d" id="SaferGetLevelInformation"><code>fun SaferGetLevelInformation(LevelHandle: CPointer&lt;*&gt;?, dwInfoType: Int, lpQueryBuffer: CPointer&lt;*&gt;?, dwInBufferSize: UInt, lpdwOutBufferSize: CPointer&lt;*&gt;?): Int<br>fun SaferGetLevelInformation(LevelHandle: CValuesRef&lt;*&gt;?, dwInfoType: Int, lpQueryBuffer: CValuesRef&lt;*&gt;?, dwInBufferSize: UInt, lpdwOutBufferSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safergetlevelinformation">Microsoft</a></div>
+<div class="d" id="SaferSetLevelInformation"><code>fun SaferSetLevelInformation(LevelHandle: CPointer&lt;*&gt;?, dwInfoType: Int, lpQueryBuffer: CPointer&lt;*&gt;?, dwInBufferSize: UInt): Int<br>fun SaferSetLevelInformation(LevelHandle: CValuesRef&lt;*&gt;?, dwInfoType: Int, lpQueryBuffer: CValuesRef&lt;*&gt;?, dwInBufferSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-safersetlevelinformation">Microsoft</a></div>
+<div class="d" id="SaferRecordEventLogEntry"><code>fun SaferRecordEventLogEntry(hLevel: CPointer&lt;*&gt;?, szTargetPath: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?): Int<br>fun SaferRecordEventLogEntry(hLevel: CValuesRef&lt;*&gt;?, szTargetPath: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferrecordeventlogentry">Microsoft</a></div>
+<div class="d" id="SaferiIsExecutableFileType"><code>fun SaferiIsExecutableFileType(szFullPathname: CPointer&lt;*&gt;?, bFromShellExecute: UByte): Int<br>fun SaferiIsExecutableFileType(szFullPathname: CValuesRef&lt;*&gt;?, bFromShellExecute: UByte): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winsafer/nf-winsafer-saferiisexecutablefiletype">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="SAFER_SCOPEID_MACHINE"><code>const val SAFER_SCOPEID_MACHINE: UInt = 0x1u</code></div>
+<div class="d" id="SAFER_SCOPEID_USER"><code>const val SAFER_SCOPEID_USER: UInt = 0x2u</code></div>
+<div class="d" id="SAFER_LEVELID_FULLYTRUSTED"><code>const val SAFER_LEVELID_FULLYTRUSTED: UInt = 0x40000u</code></div>
+<div class="d" id="SAFER_LEVELID_NORMALUSER"><code>const val SAFER_LEVELID_NORMALUSER: UInt = 0x20000u</code></div>
+<div class="d" id="SAFER_LEVELID_CONSTRAINED"><code>const val SAFER_LEVELID_CONSTRAINED: UInt = 0x10000u</code></div>
+<div class="d" id="SAFER_LEVELID_UNTRUSTED"><code>const val SAFER_LEVELID_UNTRUSTED: UInt = 0x1000u</code></div>
+<div class="d" id="SAFER_LEVELID_DISALLOWED"><code>const val SAFER_LEVELID_DISALLOWED: UInt = 0x0u</code></div>
+<div class="d" id="SAFER_LEVEL_OPEN"><code>const val SAFER_LEVEL_OPEN: UInt = 0x1u</code></div>
+<div class="d" id="SAFER_MAX_FRIENDLYNAME_SIZE"><code>const val SAFER_MAX_FRIENDLYNAME_SIZE: UInt = 0x100u</code></div>
+<div class="d" id="SAFER_MAX_DESCRIPTION_SIZE"><code>const val SAFER_MAX_DESCRIPTION_SIZE: UInt = 0x100u</code></div>
+<div class="d" id="SAFER_MAX_HASH_SIZE"><code>const val SAFER_MAX_HASH_SIZE: UInt = 0x40u</code></div>
+<div class="d" id="SAFER_CRITERIA_IMAGEPATH"><code>const val SAFER_CRITERIA_IMAGEPATH: UInt = 0x1u</code></div>
+<div class="d" id="SAFER_CRITERIA_NOSIGNEDHASH"><code>const val SAFER_CRITERIA_NOSIGNEDHASH: UInt = 0x2u</code></div>
+<div class="d" id="SAFER_CRITERIA_IMAGEHASH"><code>const val SAFER_CRITERIA_IMAGEHASH: UInt = 0x4u</code></div>
+<div class="d" id="SAFER_CRITERIA_AUTHENTICODE"><code>const val SAFER_CRITERIA_AUTHENTICODE: UInt = 0x8u</code></div>
+<div class="d" id="SAFER_CRITERIA_URLZONE"><code>const val SAFER_CRITERIA_URLZONE: UInt = 0x10u</code></div>
+<div class="d" id="SAFER_CRITERIA_APPX_PACKAGE"><code>const val SAFER_CRITERIA_APPX_PACKAGE: UInt = 0x20u</code></div>
+<div class="d" id="SAFER_CRITERIA_IMAGEPATH_NT"><code>const val SAFER_CRITERIA_IMAGEPATH_NT: UInt = 0x1000u</code></div>
+<div class="d" id="SAFER_POLICY_JOBID_MASK"><code>const val SAFER_POLICY_JOBID_MASK: UInt = 0xff000000u</code></div>
+<div class="d" id="SAFER_POLICY_JOBID_CONSTRAINED"><code>const val SAFER_POLICY_JOBID_CONSTRAINED: UInt = 0x4000000u</code></div>
+<div class="d" id="SAFER_POLICY_JOBID_UNTRUSTED"><code>const val SAFER_POLICY_JOBID_UNTRUSTED: UInt = 0x3000000u</code></div>
+<div class="d" id="SAFER_POLICY_ONLY_EXES"><code>const val SAFER_POLICY_ONLY_EXES: UInt = 0x10000u</code></div>
+<div class="d" id="SAFER_POLICY_SANDBOX_INERT"><code>const val SAFER_POLICY_SANDBOX_INERT: UInt = 0x20000u</code></div>
+<div class="d" id="SAFER_POLICY_HASH_DUPLICATE"><code>const val SAFER_POLICY_HASH_DUPLICATE: UInt = 0x40000u</code></div>
+<div class="d" id="SAFER_POLICY_ONLY_AUDIT"><code>const val SAFER_POLICY_ONLY_AUDIT: UInt = 0x1000u</code></div>
+<div class="d" id="SAFER_POLICY_BLOCK_CLIENT_UI"><code>const val SAFER_POLICY_BLOCK_CLIENT_UI: UInt = 0x2000u</code></div>
+<div class="d" id="SAFER_POLICY_UIFLAGS_MASK"><code>const val SAFER_POLICY_UIFLAGS_MASK: UInt = 0xffu</code></div>
+<div class="d" id="SAFER_POLICY_UIFLAGS_INFORMATION_PROMPT"><code>const val SAFER_POLICY_UIFLAGS_INFORMATION_PROMPT: UInt = 0x1u</code></div>
+<div class="d" id="SAFER_POLICY_UIFLAGS_OPTION_PROMPT"><code>const val SAFER_POLICY_UIFLAGS_OPTION_PROMPT: UInt = 0x2u</code></div>
+<div class="d" id="SAFER_POLICY_UIFLAGS_HIDDEN"><code>const val SAFER_POLICY_UIFLAGS_HIDDEN: UInt = 0x4u</code></div>
+<div class="d" id="SRP_POLICY_EXE"><code>const val SRP_POLICY_EXE: String = &quot;EXE&quot;</code></div>
+<div class="d" id="SRP_POLICY_DLL"><code>const val SRP_POLICY_DLL: String = &quot;DLL&quot;</code></div>
+<div class="d" id="SRP_POLICY_MSI"><code>const val SRP_POLICY_MSI: String = &quot;MSI&quot;</code></div>
+<div class="d" id="SRP_POLICY_SCRIPT"><code>const val SRP_POLICY_SCRIPT: String = &quot;SCRIPT&quot;</code></div>
+<div class="d" id="SRP_POLICY_SHELL"><code>const val SRP_POLICY_SHELL: String = &quot;SHELL&quot;</code></div>
+<div class="d" id="SRP_POLICY_NOV2"><code>const val SRP_POLICY_NOV2: String = &quot;IGNORESRPV2&quot;</code></div>
+<div class="d" id="SRP_POLICY_APPX"><code>const val SRP_POLICY_APPX: String = &quot;APPX&quot;</code></div>
+<div class="d" id="SRP_POLICY_WLDPMSI"><code>const val SRP_POLICY_WLDPMSI: String = &quot;WLDPMSI&quot;</code></div>
+<div class="d" id="SRP_POLICY_WLDPSCRIPT"><code>const val SRP_POLICY_WLDPSCRIPT: String = &quot;WLDPSCRIPT&quot;</code></div>
+<div class="d" id="SRP_POLICY_WLDPCONFIGCI"><code>const val SRP_POLICY_WLDPCONFIGCI: String = &quot;WLDPCONFIGCI&quot;</code></div>
+<div class="d" id="SRP_POLICY_MANAGEDINSTALLER"><code>const val SRP_POLICY_MANAGEDINSTALLER: String = &quot;MANAGEDINSTALLER&quot;</code></div>
+<div class="d" id="SAFER_TOKEN_NULL_IF_EQUAL"><code>const val SAFER_TOKEN_NULL_IF_EQUAL: UInt = 0x1u</code></div>
+<div class="d" id="SAFER_TOKEN_COMPARE_ONLY"><code>const val SAFER_TOKEN_COMPARE_ONLY: UInt = 0x2u</code></div>
+<div class="d" id="SAFER_TOKEN_MAKE_INERT"><code>const val SAFER_TOKEN_MAKE_INERT: UInt = 0x4u</code></div>
+<div class="d" id="SAFER_TOKEN_WANT_FLAGS"><code>const val SAFER_TOKEN_WANT_FLAGS: UInt = 0x8u</code></div>
+<div class="d" id="SaferIdentityDefault"><code>const val SaferIdentityDefault: Int = 0</code></div>
+<div class="d" id="SaferIdentityTypeImageName"><code>const val SaferIdentityTypeImageName: Int = 1</code></div>
+<div class="d" id="SaferIdentityTypeImageHash"><code>const val SaferIdentityTypeImageHash: Int = 2</code></div>
+<div class="d" id="SaferIdentityTypeUrlZone"><code>const val SaferIdentityTypeUrlZone: Int = 3</code></div>
+<div class="d" id="SaferIdentityTypeCertificate"><code>const val SaferIdentityTypeCertificate: Int = 4</code></div>
+<div class="d" id="SaferObjectLevelId"><code>const val SaferObjectLevelId: Int = 1</code></div>
+<div class="d" id="SaferObjectScopeId"><code>const val SaferObjectScopeId: Int = 2</code></div>
+<div class="d" id="SaferObjectFriendlyName"><code>const val SaferObjectFriendlyName: Int = 3</code></div>
+<div class="d" id="SaferObjectDescription"><code>const val SaferObjectDescription: Int = 4</code></div>
+<div class="d" id="SaferObjectBuiltin"><code>const val SaferObjectBuiltin: Int = 5</code></div>
+<div class="d" id="SaferObjectDisallowed"><code>const val SaferObjectDisallowed: Int = 6</code></div>
+<div class="d" id="SaferObjectDisableMaxPrivilege"><code>const val SaferObjectDisableMaxPrivilege: Int = 7</code></div>
+<div class="d" id="SaferObjectInvertDeletedPrivileges"><code>const val SaferObjectInvertDeletedPrivileges: Int = 8</code></div>
+<div class="d" id="SaferObjectDeletedPrivileges"><code>const val SaferObjectDeletedPrivileges: Int = 9</code></div>
+<div class="d" id="SaferObjectDefaultOwner"><code>const val SaferObjectDefaultOwner: Int = 10</code></div>
+<div class="d" id="SaferObjectSidsToDisable"><code>const val SaferObjectSidsToDisable: Int = 11</code></div>
+<div class="d" id="SaferObjectRestrictedSidsInverted"><code>const val SaferObjectRestrictedSidsInverted: Int = 12</code></div>
+<div class="d" id="SaferObjectRestrictedSidsAdded"><code>const val SaferObjectRestrictedSidsAdded: Int = 13</code></div>
+<div class="d" id="SaferObjectAllIdentificationGuids"><code>const val SaferObjectAllIdentificationGuids: Int = 14</code></div>
+<div class="d" id="SaferObjectSingleIdentification"><code>const val SaferObjectSingleIdentification: Int = 15</code></div>
+<div class="d" id="SaferObjectExtendedError"><code>const val SaferObjectExtendedError: Int = 16</code></div>
+<div class="d" id="SaferPolicyLevelList"><code>const val SaferPolicyLevelList: Int = 1</code></div>
+<div class="d" id="SaferPolicyEnableTransparentEnforcement"><code>const val SaferPolicyEnableTransparentEnforcement: Int = 2</code></div>
+<div class="d" id="SaferPolicyDefaultLevel"><code>const val SaferPolicyDefaultLevel: Int = 3</code></div>
+<div class="d" id="SaferPolicyEvaluateUserScope"><code>const val SaferPolicyEvaluateUserScope: Int = 4</code></div>
+<div class="d" id="SaferPolicyScopeFlags"><code>const val SaferPolicyScopeFlags: Int = 5</code></div>
+<div class="d" id="SaferPolicyDefaultLevelFlags"><code>const val SaferPolicyDefaultLevelFlags: Int = 6</code></div>
+<div class="d" id="SaferPolicyAuthenticodeEnabled"><code>const val SaferPolicyAuthenticodeEnabled: Int = 7</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Graphics.Direct3D.Fxc</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Graphics.Direct3D.Fxc</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-graphics-direct3d-fxc:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.graphics.direct3d.fxc.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="D3DCOMPILER_STRIP_FLAGS"><code>typealias D3DCOMPILER_STRIP_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/ne-d3dcompiler-d3dcompiler_strip_flags">Microsoft</a></div>
+<div class="d" id="D3D_BLOB_PART"><code>typealias D3D_BLOB_PART = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/ne-d3dcompiler-d3d_blob_part">Microsoft</a></div>
+<div class="d" id="D3D_SHADER_DATA"><code>class D3D_SHADER_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/ns-d3dcompiler-d3d_shader_data">Microsoft</a><ul><li><code>var pBytecode: COpaquePointer?</code></li><li><code>var BytecodeLength: ULong</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="D3DReadFileToBlob"><code>fun D3DReadFileToBlob(pFileName: CPointer&lt;*&gt;?, ppContents: CPointer&lt;*&gt;?): Int<br>fun D3DReadFileToBlob(pFileName: CValuesRef&lt;*&gt;?, ppContents: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dreadfiletoblob">Microsoft</a></div>
+<div class="d" id="D3DWriteBlobToFile"><code>fun D3DWriteBlobToFile(pBlob: CPointer&lt;*&gt;?, pFileName: CPointer&lt;*&gt;?, bOverwrite: Int): Int<br>fun D3DWriteBlobToFile(pBlob: CValuesRef&lt;*&gt;?, pFileName: CValuesRef&lt;*&gt;?, bOverwrite: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dwriteblobtofile">Microsoft</a></div>
+<div class="d" id="D3DCompile"><code>fun D3DCompile(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, pSourceName: CPointer&lt;*&gt;?, pDefines: CPointer&lt;*&gt;?, pInclude: CPointer&lt;*&gt;?, pEntrypoint: CPointer&lt;*&gt;?, pTarget: CPointer&lt;*&gt;?, Flags1: UInt, Flags2: UInt, ppCode: CPointer&lt;*&gt;?, ppErrorMsgs: CPointer&lt;*&gt;?): Int<br>fun D3DCompile(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, pSourceName: CValuesRef&lt;*&gt;?, pDefines: CValuesRef&lt;*&gt;?, pInclude: CValuesRef&lt;*&gt;?, pEntrypoint: CValuesRef&lt;*&gt;?, pTarget: CValuesRef&lt;*&gt;?, Flags1: UInt, Flags2: UInt, ppCode: CValuesRef&lt;*&gt;?, ppErrorMsgs: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dcompile">Microsoft</a></div>
+<div class="d" id="D3DCompile2"><code>fun D3DCompile2(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, pSourceName: CPointer&lt;*&gt;?, pDefines: CPointer&lt;*&gt;?, pInclude: CPointer&lt;*&gt;?, pEntrypoint: CPointer&lt;*&gt;?, pTarget: CPointer&lt;*&gt;?, Flags1: UInt, Flags2: UInt, SecondaryDataFlags: UInt, pSecondaryData: CPointer&lt;*&gt;?, SecondaryDataSize: ULong, ppCode: CPointer&lt;*&gt;?, ppErrorMsgs: CPointer&lt;*&gt;?): Int<br>fun D3DCompile2(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, pSourceName: CValuesRef&lt;*&gt;?, pDefines: CValuesRef&lt;*&gt;?, pInclude: CValuesRef&lt;*&gt;?, pEntrypoint: CValuesRef&lt;*&gt;?, pTarget: CValuesRef&lt;*&gt;?, Flags1: UInt, Flags2: UInt, SecondaryDataFlags: UInt, pSecondaryData: CValuesRef&lt;*&gt;?, SecondaryDataSize: ULong, ppCode: CValuesRef&lt;*&gt;?, ppErrorMsgs: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dcompile2">Microsoft</a></div>
+<div class="d" id="D3DCompileFromFile"><code>fun D3DCompileFromFile(pFileName: CPointer&lt;*&gt;?, pDefines: CPointer&lt;*&gt;?, pInclude: CPointer&lt;*&gt;?, pEntrypoint: CPointer&lt;*&gt;?, pTarget: CPointer&lt;*&gt;?, Flags1: UInt, Flags2: UInt, ppCode: CPointer&lt;*&gt;?, ppErrorMsgs: CPointer&lt;*&gt;?): Int<br>fun D3DCompileFromFile(pFileName: CValuesRef&lt;*&gt;?, pDefines: CValuesRef&lt;*&gt;?, pInclude: CValuesRef&lt;*&gt;?, pEntrypoint: CValuesRef&lt;*&gt;?, pTarget: CValuesRef&lt;*&gt;?, Flags1: UInt, Flags2: UInt, ppCode: CValuesRef&lt;*&gt;?, ppErrorMsgs: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dcompilefromfile">Microsoft</a></div>
+<div class="d" id="D3DPreprocess"><code>fun D3DPreprocess(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, pSourceName: CPointer&lt;*&gt;?, pDefines: CPointer&lt;*&gt;?, pInclude: CPointer&lt;*&gt;?, ppCodeText: CPointer&lt;*&gt;?, ppErrorMsgs: CPointer&lt;*&gt;?): Int<br>fun D3DPreprocess(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, pSourceName: CValuesRef&lt;*&gt;?, pDefines: CValuesRef&lt;*&gt;?, pInclude: CValuesRef&lt;*&gt;?, ppCodeText: CValuesRef&lt;*&gt;?, ppErrorMsgs: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dpreprocess">Microsoft</a></div>
+<div class="d" id="D3DGetDebugInfo"><code>fun D3DGetDebugInfo(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, ppDebugInfo: CPointer&lt;*&gt;?): Int<br>fun D3DGetDebugInfo(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, ppDebugInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dgetdebuginfo">Microsoft</a></div>
+<div class="d" id="D3DReflect"><code>fun D3DReflect(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, pInterface: CPointer&lt;*&gt;?, ppReflector: CPointer&lt;*&gt;?): Int<br>fun D3DReflect(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, pInterface: CValuesRef&lt;*&gt;?, ppReflector: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dreflect">Microsoft</a></div>
+<div class="d" id="D3DReflectLibrary"><code>fun D3DReflectLibrary(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, riid: CPointer&lt;*&gt;?, ppReflector: CPointer&lt;*&gt;?): Int<br>fun D3DReflectLibrary(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, riid: CValuesRef&lt;*&gt;?, ppReflector: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dreflectlibrary">Microsoft</a></div>
+<div class="d" id="D3DDisassemble"><code>fun D3DDisassemble(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, Flags: UInt, szComments: CPointer&lt;*&gt;?, ppDisassembly: CPointer&lt;*&gt;?): Int<br>fun D3DDisassemble(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, Flags: UInt, szComments: CValuesRef&lt;*&gt;?, ppDisassembly: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3ddisassemble">Microsoft</a></div>
+<div class="d" id="D3DDisassembleRegion"><code>fun D3DDisassembleRegion(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, Flags: UInt, szComments: CPointer&lt;*&gt;?, StartByteOffset: ULong, NumInsts: ULong, pFinishByteOffset: CPointer&lt;*&gt;?, ppDisassembly: CPointer&lt;*&gt;?): Int<br>fun D3DDisassembleRegion(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, Flags: UInt, szComments: CValuesRef&lt;*&gt;?, StartByteOffset: ULong, NumInsts: ULong, pFinishByteOffset: CValuesRef&lt;*&gt;?, ppDisassembly: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3ddisassembleregion">Microsoft</a></div>
+<div class="d" id="D3DCreateLinker"><code>fun D3DCreateLinker(ppLinker: CPointer&lt;*&gt;?): Int<br>fun D3DCreateLinker(ppLinker: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dcreatelinker">Microsoft</a></div>
+<div class="d" id="D3DLoadModule"><code>fun D3DLoadModule(pSrcData: CPointer&lt;*&gt;?, cbSrcDataSize: ULong, ppModule: CPointer&lt;*&gt;?): Int<br>fun D3DLoadModule(pSrcData: CValuesRef&lt;*&gt;?, cbSrcDataSize: ULong, ppModule: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dloadmodule">Microsoft</a></div>
+<div class="d" id="D3DCreateFunctionLinkingGraph"><code>fun D3DCreateFunctionLinkingGraph(uFlags: UInt, ppFunctionLinkingGraph: CPointer&lt;*&gt;?): Int<br>fun D3DCreateFunctionLinkingGraph(uFlags: UInt, ppFunctionLinkingGraph: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dcreatefunctionlinkinggraph">Microsoft</a></div>
+<div class="d" id="D3DGetTraceInstructionOffsets"><code>fun D3DGetTraceInstructionOffsets(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, Flags: UInt, StartInstIndex: ULong, NumInsts: ULong, pOffsets: CPointer&lt;*&gt;?, pTotalInsts: CPointer&lt;*&gt;?): Int<br>fun D3DGetTraceInstructionOffsets(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, Flags: UInt, StartInstIndex: ULong, NumInsts: ULong, pOffsets: CValuesRef&lt;*&gt;?, pTotalInsts: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dgettraceinstructionoffsets">Microsoft</a></div>
+<div class="d" id="D3DGetInputSignatureBlob"><code>fun D3DGetInputSignatureBlob(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, ppSignatureBlob: CPointer&lt;*&gt;?): Int<br>fun D3DGetInputSignatureBlob(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, ppSignatureBlob: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dgetinputsignatureblob">Microsoft</a></div>
+<div class="d" id="D3DGetOutputSignatureBlob"><code>fun D3DGetOutputSignatureBlob(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, ppSignatureBlob: CPointer&lt;*&gt;?): Int<br>fun D3DGetOutputSignatureBlob(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, ppSignatureBlob: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dgetoutputsignatureblob">Microsoft</a></div>
+<div class="d" id="D3DGetInputAndOutputSignatureBlob"><code>fun D3DGetInputAndOutputSignatureBlob(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, ppSignatureBlob: CPointer&lt;*&gt;?): Int<br>fun D3DGetInputAndOutputSignatureBlob(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, ppSignatureBlob: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dgetinputandoutputsignatureblob">Microsoft</a></div>
+<div class="d" id="D3DStripShader"><code>fun D3DStripShader(pShaderBytecode: CPointer&lt;*&gt;?, BytecodeLength: ULong, uStripFlags: UInt, ppStrippedBlob: CPointer&lt;*&gt;?): Int<br>fun D3DStripShader(pShaderBytecode: CValuesRef&lt;*&gt;?, BytecodeLength: ULong, uStripFlags: UInt, ppStrippedBlob: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dstripshader">Microsoft</a></div>
+<div class="d" id="D3DGetBlobPart"><code>fun D3DGetBlobPart(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, Part: Int, Flags: UInt, ppPart: CPointer&lt;*&gt;?): Int<br>fun D3DGetBlobPart(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, Part: Int, Flags: UInt, ppPart: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dgetblobpart">Microsoft</a></div>
+<div class="d" id="D3DSetBlobPart"><code>fun D3DSetBlobPart(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, Part: Int, Flags: UInt, pPart: CPointer&lt;*&gt;?, PartSize: ULong, ppNewShader: CPointer&lt;*&gt;?): Int<br>fun D3DSetBlobPart(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, Part: Int, Flags: UInt, pPart: CValuesRef&lt;*&gt;?, PartSize: ULong, ppNewShader: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dsetblobpart">Microsoft</a></div>
+<div class="d" id="D3DCreateBlob"><code>fun D3DCreateBlob(Size: ULong, ppBlob: CPointer&lt;*&gt;?): Int<br>fun D3DCreateBlob(Size: ULong, ppBlob: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dcreateblob">Microsoft</a></div>
+<div class="d" id="D3DCompressShaders"><code>fun D3DCompressShaders(uNumShaders: UInt, pShaderData: CPointer&lt;*&gt;?, uFlags: UInt, ppCompressedData: CPointer&lt;*&gt;?): Int<br>fun D3DCompressShaders(uNumShaders: UInt, pShaderData: CValuesRef&lt;*&gt;?, uFlags: UInt, ppCompressedData: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3dcompressshaders">Microsoft</a></div>
+<div class="d" id="D3DDecompressShaders"><code>fun D3DDecompressShaders(pSrcData: CPointer&lt;*&gt;?, SrcDataSize: ULong, uNumShaders: UInt, uStartIndex: UInt, pIndices: CPointer&lt;*&gt;?, uFlags: UInt, ppShaders: CPointer&lt;*&gt;?, pTotalShaders: CPointer&lt;*&gt;?): Int<br>fun D3DDecompressShaders(pSrcData: CValuesRef&lt;*&gt;?, SrcDataSize: ULong, uNumShaders: UInt, uStartIndex: UInt, pIndices: CValuesRef&lt;*&gt;?, uFlags: UInt, ppShaders: CValuesRef&lt;*&gt;?, pTotalShaders: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3ddecompressshaders">Microsoft</a></div>
+<div class="d" id="D3DDisassemble10Effect"><code>fun D3DDisassemble10Effect(pEffect: CPointer&lt;*&gt;?, Flags: UInt, ppDisassembly: CPointer&lt;*&gt;?): Int<br>fun D3DDisassemble10Effect(pEffect: CValuesRef&lt;*&gt;?, Flags: UInt, ppDisassembly: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/d3dcompiler/nf-d3dcompiler-d3ddisassemble10effect">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="D3DCOMPILER_DLL_W"><code>const val D3DCOMPILER_DLL_W: String = &quot;d3dcompiler_47.dll&quot;</code></div>
+<div class="d" id="D3DCOMPILER_DLL_A"><code>const val D3DCOMPILER_DLL_A: String = &quot;d3dcompiler_47.dll&quot;</code></div>
+<div class="d" id="D3D_COMPILER_VERSION"><code>const val D3D_COMPILER_VERSION: UInt = 0x2fu</code></div>
+<div class="d" id="D3DCOMPILE_DEBUG"><code>const val D3DCOMPILE_DEBUG: UInt = 0x1u</code></div>
+<div class="d" id="D3DCOMPILE_SKIP_VALIDATION"><code>const val D3DCOMPILE_SKIP_VALIDATION: UInt = 0x2u</code></div>
+<div class="d" id="D3DCOMPILE_SKIP_OPTIMIZATION"><code>const val D3DCOMPILE_SKIP_OPTIMIZATION: UInt = 0x4u</code></div>
+<div class="d" id="D3DCOMPILE_PACK_MATRIX_ROW_MAJOR"><code>const val D3DCOMPILE_PACK_MATRIX_ROW_MAJOR: UInt = 0x8u</code></div>
+<div class="d" id="D3DCOMPILE_PACK_MATRIX_COLUMN_MAJOR"><code>const val D3DCOMPILE_PACK_MATRIX_COLUMN_MAJOR: UInt = 0x10u</code></div>
+<div class="d" id="D3DCOMPILE_PARTIAL_PRECISION"><code>const val D3DCOMPILE_PARTIAL_PRECISION: UInt = 0x20u</code></div>
+<div class="d" id="D3DCOMPILE_FORCE_VS_SOFTWARE_NO_OPT"><code>const val D3DCOMPILE_FORCE_VS_SOFTWARE_NO_OPT: UInt = 0x40u</code></div>
+<div class="d" id="D3DCOMPILE_FORCE_PS_SOFTWARE_NO_OPT"><code>const val D3DCOMPILE_FORCE_PS_SOFTWARE_NO_OPT: UInt = 0x80u</code></div>
+<div class="d" id="D3DCOMPILE_NO_PRESHADER"><code>const val D3DCOMPILE_NO_PRESHADER: UInt = 0x100u</code></div>
+<div class="d" id="D3DCOMPILE_AVOID_FLOW_CONTROL"><code>const val D3DCOMPILE_AVOID_FLOW_CONTROL: UInt = 0x200u</code></div>
+<div class="d" id="D3DCOMPILE_PREFER_FLOW_CONTROL"><code>const val D3DCOMPILE_PREFER_FLOW_CONTROL: UInt = 0x400u</code></div>
+<div class="d" id="D3DCOMPILE_ENABLE_STRICTNESS"><code>const val D3DCOMPILE_ENABLE_STRICTNESS: UInt = 0x800u</code></div>
+<div class="d" id="D3DCOMPILE_ENABLE_BACKWARDS_COMPATIBILITY"><code>const val D3DCOMPILE_ENABLE_BACKWARDS_COMPATIBILITY: UInt = 0x1000u</code></div>
+<div class="d" id="D3DCOMPILE_IEEE_STRICTNESS"><code>const val D3DCOMPILE_IEEE_STRICTNESS: UInt = 0x2000u</code></div>
+<div class="d" id="D3DCOMPILE_OPTIMIZATION_LEVEL0"><code>const val D3DCOMPILE_OPTIMIZATION_LEVEL0: UInt = 0x4000u</code></div>
+<div class="d" id="D3DCOMPILE_OPTIMIZATION_LEVEL1"><code>const val D3DCOMPILE_OPTIMIZATION_LEVEL1: UInt = 0x0u</code></div>
+<div class="d" id="D3DCOMPILE_OPTIMIZATION_LEVEL3"><code>const val D3DCOMPILE_OPTIMIZATION_LEVEL3: UInt = 0x8000u</code></div>
+<div class="d" id="D3DCOMPILE_RESERVED16"><code>const val D3DCOMPILE_RESERVED16: UInt = 0x10000u</code></div>
+<div class="d" id="D3DCOMPILE_RESERVED17"><code>const val D3DCOMPILE_RESERVED17: UInt = 0x20000u</code></div>
+<div class="d" id="D3DCOMPILE_WARNINGS_ARE_ERRORS"><code>const val D3DCOMPILE_WARNINGS_ARE_ERRORS: UInt = 0x40000u</code></div>
+<div class="d" id="D3DCOMPILE_RESOURCES_MAY_ALIAS"><code>const val D3DCOMPILE_RESOURCES_MAY_ALIAS: UInt = 0x80000u</code></div>
+<div class="d" id="D3DCOMPILE_ENABLE_UNBOUNDED_DESCRIPTOR_TABLES"><code>const val D3DCOMPILE_ENABLE_UNBOUNDED_DESCRIPTOR_TABLES: UInt = 0x100000u</code></div>
+<div class="d" id="D3DCOMPILE_ALL_RESOURCES_BOUND"><code>const val D3DCOMPILE_ALL_RESOURCES_BOUND: UInt = 0x200000u</code></div>
+<div class="d" id="D3DCOMPILE_DEBUG_NAME_FOR_SOURCE"><code>const val D3DCOMPILE_DEBUG_NAME_FOR_SOURCE: UInt = 0x400000u</code></div>
+<div class="d" id="D3DCOMPILE_DEBUG_NAME_FOR_BINARY"><code>const val D3DCOMPILE_DEBUG_NAME_FOR_BINARY: UInt = 0x800000u</code></div>
+<div class="d" id="D3DCOMPILE_EFFECT_CHILD_EFFECT"><code>const val D3DCOMPILE_EFFECT_CHILD_EFFECT: UInt = 0x1u</code></div>
+<div class="d" id="D3DCOMPILE_EFFECT_ALLOW_SLOW_OPS"><code>const val D3DCOMPILE_EFFECT_ALLOW_SLOW_OPS: UInt = 0x2u</code></div>
+<div class="d" id="D3DCOMPILE_FLAGS2_FORCE_ROOT_SIGNATURE_LATEST"><code>const val D3DCOMPILE_FLAGS2_FORCE_ROOT_SIGNATURE_LATEST: UInt = 0x0u</code></div>
+<div class="d" id="D3DCOMPILE_FLAGS2_FORCE_ROOT_SIGNATURE_1_0"><code>const val D3DCOMPILE_FLAGS2_FORCE_ROOT_SIGNATURE_1_0: UInt = 0x10u</code></div>
+<div class="d" id="D3DCOMPILE_FLAGS2_FORCE_ROOT_SIGNATURE_1_1"><code>const val D3DCOMPILE_FLAGS2_FORCE_ROOT_SIGNATURE_1_1: UInt = 0x20u</code></div>
+<div class="d" id="D3DCOMPILE_SECDATA_MERGE_UAV_SLOTS"><code>const val D3DCOMPILE_SECDATA_MERGE_UAV_SLOTS: UInt = 0x1u</code></div>
+<div class="d" id="D3DCOMPILE_SECDATA_PRESERVE_TEMPLATE_SLOTS"><code>const val D3DCOMPILE_SECDATA_PRESERVE_TEMPLATE_SLOTS: UInt = 0x2u</code></div>
+<div class="d" id="D3DCOMPILE_SECDATA_REQUIRE_TEMPLATE_MATCH"><code>const val D3DCOMPILE_SECDATA_REQUIRE_TEMPLATE_MATCH: UInt = 0x4u</code></div>
+<div class="d" id="D3D_DISASM_ENABLE_COLOR_CODE"><code>const val D3D_DISASM_ENABLE_COLOR_CODE: UInt = 0x1u</code></div>
+<div class="d" id="D3D_DISASM_ENABLE_DEFAULT_VALUE_PRINTS"><code>const val D3D_DISASM_ENABLE_DEFAULT_VALUE_PRINTS: UInt = 0x2u</code></div>
+<div class="d" id="D3D_DISASM_ENABLE_INSTRUCTION_NUMBERING"><code>const val D3D_DISASM_ENABLE_INSTRUCTION_NUMBERING: UInt = 0x4u</code></div>
+<div class="d" id="D3D_DISASM_ENABLE_INSTRUCTION_CYCLE"><code>const val D3D_DISASM_ENABLE_INSTRUCTION_CYCLE: UInt = 0x8u</code></div>
+<div class="d" id="D3D_DISASM_DISABLE_DEBUG_INFO"><code>const val D3D_DISASM_DISABLE_DEBUG_INFO: UInt = 0x10u</code></div>
+<div class="d" id="D3D_DISASM_ENABLE_INSTRUCTION_OFFSET"><code>const val D3D_DISASM_ENABLE_INSTRUCTION_OFFSET: UInt = 0x20u</code></div>
+<div class="d" id="D3D_DISASM_INSTRUCTION_ONLY"><code>const val D3D_DISASM_INSTRUCTION_ONLY: UInt = 0x40u</code></div>
+<div class="d" id="D3D_DISASM_PRINT_HEX_LITERALS"><code>const val D3D_DISASM_PRINT_HEX_LITERALS: UInt = 0x80u</code></div>
+<div class="d" id="D3D_GET_INST_OFFSETS_INCLUDE_NON_EXECUTABLE"><code>const val D3D_GET_INST_OFFSETS_INCLUDE_NON_EXECUTABLE: UInt = 0x1u</code></div>
+<div class="d" id="D3D_COMPRESS_SHADER_KEEP_ALL_PARTS"><code>const val D3D_COMPRESS_SHADER_KEEP_ALL_PARTS: UInt = 0x1u</code></div>
+<div class="d" id="D3DCOMPILER_STRIP_REFLECTION_DATA"><code>const val D3DCOMPILER_STRIP_REFLECTION_DATA: Int = 1</code></div>
+<div class="d" id="D3DCOMPILER_STRIP_DEBUG_INFO"><code>const val D3DCOMPILER_STRIP_DEBUG_INFO: Int = 2</code></div>
+<div class="d" id="D3DCOMPILER_STRIP_TEST_BLOBS"><code>const val D3DCOMPILER_STRIP_TEST_BLOBS: Int = 4</code></div>
+<div class="d" id="D3DCOMPILER_STRIP_PRIVATE_DATA"><code>const val D3DCOMPILER_STRIP_PRIVATE_DATA: Int = 8</code></div>
+<div class="d" id="D3DCOMPILER_STRIP_ROOT_SIGNATURE"><code>const val D3DCOMPILER_STRIP_ROOT_SIGNATURE: Int = 16</code></div>
+<div class="d" id="D3D_BLOB_INPUT_SIGNATURE_BLOB"><code>const val D3D_BLOB_INPUT_SIGNATURE_BLOB: Int = 0</code></div>
+<div class="d" id="D3D_BLOB_OUTPUT_SIGNATURE_BLOB"><code>const val D3D_BLOB_OUTPUT_SIGNATURE_BLOB: Int = 1</code></div>
+<div class="d" id="D3D_BLOB_INPUT_AND_OUTPUT_SIGNATURE_BLOB"><code>const val D3D_BLOB_INPUT_AND_OUTPUT_SIGNATURE_BLOB: Int = 2</code></div>
+<div class="d" id="D3D_BLOB_PATCH_CONSTANT_SIGNATURE_BLOB"><code>const val D3D_BLOB_PATCH_CONSTANT_SIGNATURE_BLOB: Int = 3</code></div>
+<div class="d" id="D3D_BLOB_ALL_SIGNATURE_BLOB"><code>const val D3D_BLOB_ALL_SIGNATURE_BLOB: Int = 4</code></div>
+<div class="d" id="D3D_BLOB_DEBUG_INFO"><code>const val D3D_BLOB_DEBUG_INFO: Int = 5</code></div>
+<div class="d" id="D3D_BLOB_LEGACY_SHADER"><code>const val D3D_BLOB_LEGACY_SHADER: Int = 6</code></div>
+<div class="d" id="D3D_BLOB_XNA_PREPASS_SHADER"><code>const val D3D_BLOB_XNA_PREPASS_SHADER: Int = 7</code></div>
+<div class="d" id="D3D_BLOB_XNA_SHADER"><code>const val D3D_BLOB_XNA_SHADER: Int = 8</code></div>
+<div class="d" id="D3D_BLOB_PDB"><code>const val D3D_BLOB_PDB: Int = 9</code></div>
+<div class="d" id="D3D_BLOB_PRIVATE_DATA"><code>const val D3D_BLOB_PRIVATE_DATA: Int = 10</code></div>
+<div class="d" id="D3D_BLOB_ROOT_SIGNATURE"><code>const val D3D_BLOB_ROOT_SIGNATURE: Int = 11</code></div>
+<div class="d" id="D3D_BLOB_DEBUG_NAME"><code>const val D3D_BLOB_DEBUG_NAME: Int = 12</code></div>
+<div class="d" id="D3D_BLOB_TEST_ALTERNATE_SHADER"><code>const val D3D_BLOB_TEST_ALTERNATE_SHADER: Int = 32768</code></div>
+<div class="d" id="D3D_BLOB_TEST_COMPILE_DETAILS"><code>const val D3D_BLOB_TEST_COMPILE_DETAILS: Int = 32769</code></div>
+<div class="d" id="D3D_BLOB_TEST_COMPILE_PERF"><code>const val D3D_BLOB_TEST_COMPILE_PERF: Int = 32770</code></div>
+<div class="d" id="D3D_BLOB_TEST_COMPILE_REPORT"><code>const val D3D_BLOB_TEST_COMPILE_REPORT: Int = 32771</code></div>
+</main>
+</body>
+</html>

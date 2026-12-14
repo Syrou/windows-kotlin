@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.InteractionContext</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.InteractionContext</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-interactioncontext:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.interactioncontext.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CROSS_SLIDE_FLAGS"><code>typealias CROSS_SLIDE_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ne-interactioncontext-cross_slide_flags">Microsoft</a></div>
+<div class="d" id="CROSS_SLIDE_PARAMETER"><code>class CROSS_SLIDE_PARAMETER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ns-interactioncontext-cross_slide_parameter">Microsoft</a><ul><li><code>var threshold: Int</code></li><li><code>var distance: Float</code></li></ul></div>
+<div class="d" id="CROSS_SLIDE_THRESHOLD"><code>typealias CROSS_SLIDE_THRESHOLD = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ne-interactioncontext-cross_slide_threshold">Microsoft</a></div>
+<div class="d" id="HINTERACTIONCONTEXT"><code>typealias HINTERACTIONCONTEXT = COpaquePointer?</code></div>
+<div class="d" id="HOLD_PARAMETER"><code>typealias HOLD_PARAMETER = Int</code></div>
+<div class="d" id="INERTIA_PARAMETER"><code>typealias INERTIA_PARAMETER = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ne-interactioncontext-inertia_parameter">Microsoft</a></div>
+<div class="d" id="INTERACTION_ARGUMENTS_CROSS_SLIDE"><code>class INTERACTION_ARGUMENTS_CROSS_SLIDE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ns-interactioncontext-interaction_arguments_cross_slide">Microsoft</a><ul><li><code>var flags: UInt</code></li></ul></div>
+<div class="d" id="INTERACTION_ARGUMENTS_MANIPULATION"><code>class INTERACTION_ARGUMENTS_MANIPULATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ns-interactioncontext-interaction_arguments_manipulation">Microsoft</a><ul><li><code>val delta: MANIPULATION_TRANSFORM</code></li><li><code>val cumulative: MANIPULATION_TRANSFORM</code></li><li><code>val velocity: MANIPULATION_VELOCITY</code></li><li><code>var railsState: Int</code></li></ul></div>
+<div class="d" id="INTERACTION_ARGUMENTS_TAP"><code>class INTERACTION_ARGUMENTS_TAP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ns-interactioncontext-interaction_arguments_tap">Microsoft</a><ul><li><code>var count: UInt</code></li></ul></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAGS"><code>typealias INTERACTION_CONFIGURATION_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ne-interactioncontext-interaction_configuration_flags">Microsoft</a></div>
+<div class="d" id="INTERACTION_CONTEXT_CONFIGURATION"><code>class INTERACTION_CONTEXT_CONFIGURATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ns-interactioncontext-interaction_context_configuration">Microsoft</a><ul><li><code>var interactionId: Int</code></li><li><code>var enable: UInt</code></li></ul></div>
+<div class="d" id="INTERACTION_CONTEXT_OUTPUT"><code>class INTERACTION_CONTEXT_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ns-interactioncontext-interaction_context_output">Microsoft</a><ul><li><code>class _arguments_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var interactionId: Int</code></li><li><code>var interactionFlags: UInt</code></li><li><code>var inputType: Int</code></li><li><code>var x: Float</code></li><li><code>var y: Float</code></li><li><code>val arguments: _arguments_e__Union</code></li></ul></div>
+<div class="d" id="INTERACTION_CONTEXT_OUTPUT2"><code>class INTERACTION_CONTEXT_OUTPUT2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _arguments_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var interactionId: Int</code></li><li><code>var interactionFlags: UInt</code></li><li><code>var inputType: Int</code></li><li><code>var contactCount: UInt</code></li><li><code>var currentContactCount: UInt</code></li><li><code>var x: Float</code></li><li><code>var y: Float</code></li><li><code>val arguments: _arguments_e__Union</code></li></ul></div>
+<div class="d" id="INTERACTION_CONTEXT_PROPERTY"><code>typealias INTERACTION_CONTEXT_PROPERTY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ne-interactioncontext-interaction_context_property">Microsoft</a></div>
+<div class="d" id="INTERACTION_FLAGS"><code>typealias INTERACTION_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ne-interactioncontext-interaction_flags">Microsoft</a></div>
+<div class="d" id="INTERACTION_ID"><code>typealias INTERACTION_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ne-interactioncontext-interaction_id">Microsoft</a></div>
+<div class="d" id="INTERACTION_STATE"><code>typealias INTERACTION_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ne-interactioncontext-interaction_state">Microsoft</a></div>
+<div class="d" id="MANIPULATION_RAILS_STATE"><code>typealias MANIPULATION_RAILS_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ne-interactioncontext-manipulation_rails_state">Microsoft</a></div>
+<div class="d" id="MANIPULATION_TRANSFORM"><code>class MANIPULATION_TRANSFORM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ns-interactioncontext-manipulation_transform">Microsoft</a><ul><li><code>var translationX: Float</code></li><li><code>var translationY: Float</code></li><li><code>var scale: Float</code></li><li><code>var expansion: Float</code></li><li><code>var rotation: Float</code></li></ul></div>
+<div class="d" id="MANIPULATION_VELOCITY"><code>class MANIPULATION_VELOCITY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ns-interactioncontext-manipulation_velocity">Microsoft</a><ul><li><code>var velocityX: Float</code></li><li><code>var velocityY: Float</code></li><li><code>var velocityExpansion: Float</code></li><li><code>var velocityAngular: Float</code></li></ul></div>
+<div class="d" id="MOUSE_WHEEL_PARAMETER"><code>typealias MOUSE_WHEEL_PARAMETER = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/ne-interactioncontext-mouse_wheel_parameter">Microsoft</a></div>
+<div class="d" id="TAP_PARAMETER"><code>typealias TAP_PARAMETER = Int</code></div>
+<div class="d" id="TRANSLATION_PARAMETER"><code>typealias TRANSLATION_PARAMETER = Int</code></div>
+<h2>Functions</h2>
+<div class="d" id="CreateInteractionContext"><code>fun CreateInteractionContext(interactionContext: CPointer&lt;*&gt;?): Int<br>fun CreateInteractionContext(interactionContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-createinteractioncontext">Microsoft</a></div>
+<div class="d" id="DestroyInteractionContext"><code>fun DestroyInteractionContext(interactionContext: CPointer&lt;*&gt;?): Int<br>fun DestroyInteractionContext(interactionContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-destroyinteractioncontext">Microsoft</a></div>
+<div class="d" id="RegisterOutputCallbackInteractionContext"><code>fun RegisterOutputCallbackInteractionContext(interactionContext: CPointer&lt;*&gt;?, outputCallback: CPointer&lt;*&gt;?, clientData: CPointer&lt;*&gt;?): Int<br>fun RegisterOutputCallbackInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, outputCallback: CValuesRef&lt;*&gt;?, clientData: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-registeroutputcallbackinteractioncontext">Microsoft</a></div>
+<div class="d" id="RegisterOutputCallbackInteractionContext2"><code>fun RegisterOutputCallbackInteractionContext2(interactionContext: CPointer&lt;*&gt;?, outputCallback: CPointer&lt;*&gt;?, clientData: CPointer&lt;*&gt;?): Int<br>fun RegisterOutputCallbackInteractionContext2(interactionContext: CValuesRef&lt;*&gt;?, outputCallback: CValuesRef&lt;*&gt;?, clientData: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetInteractionConfigurationInteractionContext"><code>fun SetInteractionConfigurationInteractionContext(interactionContext: CPointer&lt;*&gt;?, configurationCount: UInt, configuration: CPointer&lt;*&gt;?): Int<br>fun SetInteractionConfigurationInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, configurationCount: UInt, configuration: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-setinteractionconfigurationinteractioncontext">Microsoft</a></div>
+<div class="d" id="GetInteractionConfigurationInteractionContext"><code>fun GetInteractionConfigurationInteractionContext(interactionContext: CPointer&lt;*&gt;?, configurationCount: UInt, configuration: CPointer&lt;*&gt;?): Int<br>fun GetInteractionConfigurationInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, configurationCount: UInt, configuration: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-getinteractionconfigurationinteractioncontext">Microsoft</a></div>
+<div class="d" id="SetPropertyInteractionContext"><code>fun SetPropertyInteractionContext(interactionContext: CPointer&lt;*&gt;?, contextProperty: Int, value0: UInt): Int<br>fun SetPropertyInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, contextProperty: Int, value0: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-setpropertyinteractioncontext">Microsoft</a></div>
+<div class="d" id="GetPropertyInteractionContext"><code>fun GetPropertyInteractionContext(interactionContext: CPointer&lt;*&gt;?, contextProperty: Int, value0: CPointer&lt;*&gt;?): Int<br>fun GetPropertyInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, contextProperty: Int, value0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-getpropertyinteractioncontext">Microsoft</a></div>
+<div class="d" id="SetInertiaParameterInteractionContext"><code>fun SetInertiaParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, inertiaParameter: Int, value0: Float): Int<br>fun SetInertiaParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, inertiaParameter: Int, value0: Float): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-setinertiaparameterinteractioncontext">Microsoft</a></div>
+<div class="d" id="GetInertiaParameterInteractionContext"><code>fun GetInertiaParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, inertiaParameter: Int, value0: CPointer&lt;*&gt;?): Int<br>fun GetInertiaParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, inertiaParameter: Int, value0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-getinertiaparameterinteractioncontext">Microsoft</a></div>
+<div class="d" id="SetCrossSlideParametersInteractionContext"><code>fun SetCrossSlideParametersInteractionContext(interactionContext: CPointer&lt;*&gt;?, parameterCount: UInt, crossSlideParameters: CPointer&lt;*&gt;?): Int<br>fun SetCrossSlideParametersInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, parameterCount: UInt, crossSlideParameters: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-setcrossslideparametersinteractioncontext">Microsoft</a></div>
+<div class="d" id="GetCrossSlideParameterInteractionContext"><code>fun GetCrossSlideParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, threshold: Int, distance: CPointer&lt;*&gt;?): Int<br>fun GetCrossSlideParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, threshold: Int, distance: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-getcrossslideparameterinteractioncontext">Microsoft</a></div>
+<div class="d" id="SetTapParameterInteractionContext"><code>fun SetTapParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, parameter: Int, value0: Float): Int<br>fun SetTapParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, parameter: Int, value0: Float): Int</code></div>
+<div class="d" id="GetTapParameterInteractionContext"><code>fun GetTapParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, parameter: Int, value0: CPointer&lt;*&gt;?): Int<br>fun GetTapParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, parameter: Int, value0: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetHoldParameterInteractionContext"><code>fun SetHoldParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, parameter: Int, value0: Float): Int<br>fun SetHoldParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, parameter: Int, value0: Float): Int</code></div>
+<div class="d" id="GetHoldParameterInteractionContext"><code>fun GetHoldParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, parameter: Int, value0: CPointer&lt;*&gt;?): Int<br>fun GetHoldParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, parameter: Int, value0: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetTranslationParameterInteractionContext"><code>fun SetTranslationParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, parameter: Int, value0: Float): Int<br>fun SetTranslationParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, parameter: Int, value0: Float): Int</code></div>
+<div class="d" id="GetTranslationParameterInteractionContext"><code>fun GetTranslationParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, parameter: Int, value0: CPointer&lt;*&gt;?): Int<br>fun GetTranslationParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, parameter: Int, value0: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetMouseWheelParameterInteractionContext"><code>fun SetMouseWheelParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, parameter: Int, value0: Float): Int<br>fun SetMouseWheelParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, parameter: Int, value0: Float): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-setmousewheelparameterinteractioncontext">Microsoft</a></div>
+<div class="d" id="GetMouseWheelParameterInteractionContext"><code>fun GetMouseWheelParameterInteractionContext(interactionContext: CPointer&lt;*&gt;?, parameter: Int, value0: CPointer&lt;*&gt;?): Int<br>fun GetMouseWheelParameterInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, parameter: Int, value0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-getmousewheelparameterinteractioncontext">Microsoft</a></div>
+<div class="d" id="ResetInteractionContext"><code>fun ResetInteractionContext(interactionContext: CPointer&lt;*&gt;?): Int<br>fun ResetInteractionContext(interactionContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-resetinteractioncontext">Microsoft</a></div>
+<div class="d" id="GetStateInteractionContext"><code>fun GetStateInteractionContext(interactionContext: CPointer&lt;*&gt;?, pointerInfo: CPointer&lt;*&gt;?, state: CPointer&lt;*&gt;?): Int<br>fun GetStateInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, pointerInfo: CValuesRef&lt;*&gt;?, state: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-getstateinteractioncontext">Microsoft</a></div>
+<div class="d" id="AddPointerInteractionContext"><code>fun AddPointerInteractionContext(interactionContext: CPointer&lt;*&gt;?, pointerId: UInt): Int<br>fun AddPointerInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, pointerId: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-addpointerinteractioncontext">Microsoft</a></div>
+<div class="d" id="RemovePointerInteractionContext"><code>fun RemovePointerInteractionContext(interactionContext: CPointer&lt;*&gt;?, pointerId: UInt): Int<br>fun RemovePointerInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, pointerId: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-removepointerinteractioncontext">Microsoft</a></div>
+<div class="d" id="ProcessPointerFramesInteractionContext"><code>fun ProcessPointerFramesInteractionContext(interactionContext: CPointer&lt;*&gt;?, entriesCount: UInt, pointerCount: UInt, pointerInfo: CPointer&lt;*&gt;?): Int<br>fun ProcessPointerFramesInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, entriesCount: UInt, pointerCount: UInt, pointerInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-processpointerframesinteractioncontext">Microsoft</a></div>
+<div class="d" id="BufferPointerPacketsInteractionContext"><code>fun BufferPointerPacketsInteractionContext(interactionContext: CPointer&lt;*&gt;?, entriesCount: UInt, pointerInfo: CPointer&lt;*&gt;?): Int<br>fun BufferPointerPacketsInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, entriesCount: UInt, pointerInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-bufferpointerpacketsinteractioncontext">Microsoft</a></div>
+<div class="d" id="ProcessBufferedPacketsInteractionContext"><code>fun ProcessBufferedPacketsInteractionContext(interactionContext: CPointer&lt;*&gt;?): Int<br>fun ProcessBufferedPacketsInteractionContext(interactionContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-processbufferedpacketsinteractioncontext">Microsoft</a></div>
+<div class="d" id="ProcessInertiaInteractionContext"><code>fun ProcessInertiaInteractionContext(interactionContext: CPointer&lt;*&gt;?): Int<br>fun ProcessInertiaInteractionContext(interactionContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-processinertiainteractioncontext">Microsoft</a></div>
+<div class="d" id="StopInteractionContext"><code>fun StopInteractionContext(interactionContext: CPointer&lt;*&gt;?): Int<br>fun StopInteractionContext(interactionContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-stopinteractioncontext">Microsoft</a></div>
+<div class="d" id="SetPivotInteractionContext"><code>fun SetPivotInteractionContext(interactionContext: CPointer&lt;*&gt;?, x: Float, y: Float, radius: Float): Int<br>fun SetPivotInteractionContext(interactionContext: CValuesRef&lt;*&gt;?, x: Float, y: Float, radius: Float): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/interactioncontext/nf-interactioncontext-setpivotinteractioncontext">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="CROSS_SLIDE_FLAGS_NONE"><code>const val CROSS_SLIDE_FLAGS_NONE: UInt = 0x0u</code></div>
+<div class="d" id="CROSS_SLIDE_FLAGS_SELECT"><code>const val CROSS_SLIDE_FLAGS_SELECT: UInt = 0x1u</code></div>
+<div class="d" id="CROSS_SLIDE_FLAGS_SPEED_BUMP"><code>const val CROSS_SLIDE_FLAGS_SPEED_BUMP: UInt = 0x2u</code></div>
+<div class="d" id="CROSS_SLIDE_FLAGS_REARRANGE"><code>const val CROSS_SLIDE_FLAGS_REARRANGE: UInt = 0x4u</code></div>
+<div class="d" id="CROSS_SLIDE_FLAGS_MAX"><code>const val CROSS_SLIDE_FLAGS_MAX: UInt = 0xffffffffu</code></div>
+<div class="d" id="CROSS_SLIDE_THRESHOLD_SELECT_START"><code>const val CROSS_SLIDE_THRESHOLD_SELECT_START: Int = 0</code></div>
+<div class="d" id="CROSS_SLIDE_THRESHOLD_SPEED_BUMP_START"><code>const val CROSS_SLIDE_THRESHOLD_SPEED_BUMP_START: Int = 1</code></div>
+<div class="d" id="CROSS_SLIDE_THRESHOLD_SPEED_BUMP_END"><code>const val CROSS_SLIDE_THRESHOLD_SPEED_BUMP_END: Int = 2</code></div>
+<div class="d" id="CROSS_SLIDE_THRESHOLD_REARRANGE_START"><code>const val CROSS_SLIDE_THRESHOLD_REARRANGE_START: Int = 3</code></div>
+<div class="d" id="CROSS_SLIDE_THRESHOLD_COUNT"><code>const val CROSS_SLIDE_THRESHOLD_COUNT: Int = 4</code></div>
+<div class="d" id="CROSS_SLIDE_THRESHOLD_MAX"><code>const val CROSS_SLIDE_THRESHOLD_MAX: Int = -1</code></div>
+<div class="d" id="HOLD_PARAMETER_MIN_CONTACT_COUNT"><code>const val HOLD_PARAMETER_MIN_CONTACT_COUNT: Int = 0</code></div>
+<div class="d" id="HOLD_PARAMETER_MAX_CONTACT_COUNT"><code>const val HOLD_PARAMETER_MAX_CONTACT_COUNT: Int = 1</code></div>
+<div class="d" id="HOLD_PARAMETER_THRESHOLD_RADIUS"><code>const val HOLD_PARAMETER_THRESHOLD_RADIUS: Int = 2</code></div>
+<div class="d" id="HOLD_PARAMETER_THRESHOLD_START_DELAY"><code>const val HOLD_PARAMETER_THRESHOLD_START_DELAY: Int = 3</code></div>
+<div class="d" id="HOLD_PARAMETER_MAX"><code>const val HOLD_PARAMETER_MAX: Int = -1</code></div>
+<div class="d" id="INERTIA_PARAMETER_TRANSLATION_DECELERATION"><code>const val INERTIA_PARAMETER_TRANSLATION_DECELERATION: Int = 1</code></div>
+<div class="d" id="INERTIA_PARAMETER_TRANSLATION_DISPLACEMENT"><code>const val INERTIA_PARAMETER_TRANSLATION_DISPLACEMENT: Int = 2</code></div>
+<div class="d" id="INERTIA_PARAMETER_ROTATION_DECELERATION"><code>const val INERTIA_PARAMETER_ROTATION_DECELERATION: Int = 3</code></div>
+<div class="d" id="INERTIA_PARAMETER_ROTATION_ANGLE"><code>const val INERTIA_PARAMETER_ROTATION_ANGLE: Int = 4</code></div>
+<div class="d" id="INERTIA_PARAMETER_EXPANSION_DECELERATION"><code>const val INERTIA_PARAMETER_EXPANSION_DECELERATION: Int = 5</code></div>
+<div class="d" id="INERTIA_PARAMETER_EXPANSION_EXPANSION"><code>const val INERTIA_PARAMETER_EXPANSION_EXPANSION: Int = 6</code></div>
+<div class="d" id="INERTIA_PARAMETER_MAX"><code>const val INERTIA_PARAMETER_MAX: Int = -1</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_NONE"><code>const val INTERACTION_CONFIGURATION_FLAG_NONE: UInt = 0x0u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION: UInt = 0x1u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_TRANSLATION_X"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_TRANSLATION_X: UInt = 0x2u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_TRANSLATION_Y"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_TRANSLATION_Y: UInt = 0x4u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_ROTATION"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_ROTATION: UInt = 0x8u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_SCALING"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_SCALING: UInt = 0x10u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_TRANSLATION_INERTIA"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_TRANSLATION_INERTIA: UInt = 0x20u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_ROTATION_INERTIA"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_ROTATION_INERTIA: UInt = 0x40u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_SCALING_INERTIA"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_SCALING_INERTIA: UInt = 0x80u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_RAILS_X"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_RAILS_X: UInt = 0x100u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_RAILS_Y"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_RAILS_Y: UInt = 0x200u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_EXACT"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_EXACT: UInt = 0x400u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MANIPULATION_MULTIPLE_FINGER_PANNING"><code>const val INTERACTION_CONFIGURATION_FLAG_MANIPULATION_MULTIPLE_FINGER_PANNING: UInt = 0x800u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE"><code>const val INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE: UInt = 0x1u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE_HORIZONTAL"><code>const val INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE_HORIZONTAL: UInt = 0x2u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE_SELECT"><code>const val INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE_SELECT: UInt = 0x4u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE_SPEED_BUMP"><code>const val INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE_SPEED_BUMP: UInt = 0x8u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE_REARRANGE"><code>const val INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE_REARRANGE: UInt = 0x10u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE_EXACT"><code>const val INTERACTION_CONFIGURATION_FLAG_CROSS_SLIDE_EXACT: UInt = 0x20u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_TAP"><code>const val INTERACTION_CONFIGURATION_FLAG_TAP: UInt = 0x1u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_TAP_DOUBLE"><code>const val INTERACTION_CONFIGURATION_FLAG_TAP_DOUBLE: UInt = 0x2u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_TAP_MULTIPLE_FINGER"><code>const val INTERACTION_CONFIGURATION_FLAG_TAP_MULTIPLE_FINGER: UInt = 0x4u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_SECONDARY_TAP"><code>const val INTERACTION_CONFIGURATION_FLAG_SECONDARY_TAP: UInt = 0x1u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_HOLD"><code>const val INTERACTION_CONFIGURATION_FLAG_HOLD: UInt = 0x1u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_HOLD_MOUSE"><code>const val INTERACTION_CONFIGURATION_FLAG_HOLD_MOUSE: UInt = 0x2u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_HOLD_MULTIPLE_FINGER"><code>const val INTERACTION_CONFIGURATION_FLAG_HOLD_MULTIPLE_FINGER: UInt = 0x4u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_DRAG"><code>const val INTERACTION_CONFIGURATION_FLAG_DRAG: UInt = 0x1u</code></div>
+<div class="d" id="INTERACTION_CONFIGURATION_FLAG_MAX"><code>const val INTERACTION_CONFIGURATION_FLAG_MAX: UInt = 0xffffffffu</code></div>
+<div class="d" id="INTERACTION_CONTEXT_PROPERTY_MEASUREMENT_UNITS"><code>const val INTERACTION_CONTEXT_PROPERTY_MEASUREMENT_UNITS: Int = 1</code></div>
+<div class="d" id="INTERACTION_CONTEXT_PROPERTY_INTERACTION_UI_FEEDBACK"><code>const val INTERACTION_CONTEXT_PROPERTY_INTERACTION_UI_FEEDBACK: Int = 2</code></div>
+<div class="d" id="INTERACTION_CONTEXT_PROPERTY_FILTER_POINTERS"><code>const val INTERACTION_CONTEXT_PROPERTY_FILTER_POINTERS: Int = 3</code></div>
+<div class="d" id="INTERACTION_CONTEXT_PROPERTY_MAX"><code>const val INTERACTION_CONTEXT_PROPERTY_MAX: Int = -1</code></div>
+<div class="d" id="INTERACTION_FLAG_NONE"><code>const val INTERACTION_FLAG_NONE: UInt = 0x0u</code></div>
+<div class="d" id="INTERACTION_FLAG_BEGIN"><code>const val INTERACTION_FLAG_BEGIN: UInt = 0x1u</code></div>
+<div class="d" id="INTERACTION_FLAG_END"><code>const val INTERACTION_FLAG_END: UInt = 0x2u</code></div>
+<div class="d" id="INTERACTION_FLAG_CANCEL"><code>const val INTERACTION_FLAG_CANCEL: UInt = 0x4u</code></div>
+<div class="d" id="INTERACTION_FLAG_INERTIA"><code>const val INTERACTION_FLAG_INERTIA: UInt = 0x8u</code></div>
+<div class="d" id="INTERACTION_FLAG_MAX"><code>const val INTERACTION_FLAG_MAX: UInt = 0xffffffffu</code></div>
+<div class="d" id="INTERACTION_ID_NONE"><code>const val INTERACTION_ID_NONE: Int = 0</code></div>
+<div class="d" id="INTERACTION_ID_MANIPULATION"><code>const val INTERACTION_ID_MANIPULATION: Int = 1</code></div>
+<div class="d" id="INTERACTION_ID_TAP"><code>const val INTERACTION_ID_TAP: Int = 2</code></div>
+<div class="d" id="INTERACTION_ID_SECONDARY_TAP"><code>const val INTERACTION_ID_SECONDARY_TAP: Int = 3</code></div>
+<div class="d" id="INTERACTION_ID_HOLD"><code>const val INTERACTION_ID_HOLD: Int = 4</code></div>
+<div class="d" id="INTERACTION_ID_DRAG"><code>const val INTERACTION_ID_DRAG: Int = 5</code></div>
+<div class="d" id="INTERACTION_ID_CROSS_SLIDE"><code>const val INTERACTION_ID_CROSS_SLIDE: Int = 6</code></div>
+<div class="d" id="INTERACTION_ID_MAX"><code>const val INTERACTION_ID_MAX: Int = -1</code></div>
+<div class="d" id="INTERACTION_STATE_IDLE"><code>const val INTERACTION_STATE_IDLE: Int = 0</code></div>
+<div class="d" id="INTERACTION_STATE_IN_INTERACTION"><code>const val INTERACTION_STATE_IN_INTERACTION: Int = 1</code></div>
+<div class="d" id="INTERACTION_STATE_POSSIBLE_DOUBLE_TAP"><code>const val INTERACTION_STATE_POSSIBLE_DOUBLE_TAP: Int = 2</code></div>
+<div class="d" id="INTERACTION_STATE_MAX"><code>const val INTERACTION_STATE_MAX: Int = -1</code></div>
+<div class="d" id="MANIPULATION_RAILS_STATE_UNDECIDED"><code>const val MANIPULATION_RAILS_STATE_UNDECIDED: Int = 0</code></div>
+<div class="d" id="MANIPULATION_RAILS_STATE_FREE"><code>const val MANIPULATION_RAILS_STATE_FREE: Int = 1</code></div>
+<div class="d" id="MANIPULATION_RAILS_STATE_RAILED"><code>const val MANIPULATION_RAILS_STATE_RAILED: Int = 2</code></div>
+<div class="d" id="MANIPULATION_RAILS_STATE_MAX"><code>const val MANIPULATION_RAILS_STATE_MAX: Int = -1</code></div>
+<div class="d" id="MOUSE_WHEEL_PARAMETER_CHAR_TRANSLATION_X"><code>const val MOUSE_WHEEL_PARAMETER_CHAR_TRANSLATION_X: Int = 1</code></div>
+<div class="d" id="MOUSE_WHEEL_PARAMETER_CHAR_TRANSLATION_Y"><code>const val MOUSE_WHEEL_PARAMETER_CHAR_TRANSLATION_Y: Int = 2</code></div>
+<div class="d" id="MOUSE_WHEEL_PARAMETER_DELTA_SCALE"><code>const val MOUSE_WHEEL_PARAMETER_DELTA_SCALE: Int = 3</code></div>
+<div class="d" id="MOUSE_WHEEL_PARAMETER_DELTA_ROTATION"><code>const val MOUSE_WHEEL_PARAMETER_DELTA_ROTATION: Int = 4</code></div>
+<div class="d" id="MOUSE_WHEEL_PARAMETER_PAGE_TRANSLATION_X"><code>const val MOUSE_WHEEL_PARAMETER_PAGE_TRANSLATION_X: Int = 5</code></div>
+<div class="d" id="MOUSE_WHEEL_PARAMETER_PAGE_TRANSLATION_Y"><code>const val MOUSE_WHEEL_PARAMETER_PAGE_TRANSLATION_Y: Int = 6</code></div>
+<div class="d" id="MOUSE_WHEEL_PARAMETER_MAX"><code>const val MOUSE_WHEEL_PARAMETER_MAX: Int = -1</code></div>
+<div class="d" id="TAP_PARAMETER_MIN_CONTACT_COUNT"><code>const val TAP_PARAMETER_MIN_CONTACT_COUNT: Int = 0</code></div>
+<div class="d" id="TAP_PARAMETER_MAX_CONTACT_COUNT"><code>const val TAP_PARAMETER_MAX_CONTACT_COUNT: Int = 1</code></div>
+<div class="d" id="TAP_PARAMETER_MAX"><code>const val TAP_PARAMETER_MAX: Int = -1</code></div>
+<div class="d" id="TRANSLATION_PARAMETER_MIN_CONTACT_COUNT"><code>const val TRANSLATION_PARAMETER_MIN_CONTACT_COUNT: Int = 0</code></div>
+<div class="d" id="TRANSLATION_PARAMETER_MAX_CONTACT_COUNT"><code>const val TRANSLATION_PARAMETER_MAX_CONTACT_COUNT: Int = 1</code></div>
+<div class="d" id="TRANSLATION_PARAMETER_MAX"><code>const val TRANSLATION_PARAMETER_MAX: Int = -1</code></div>
+</main>
+</body>
+</html>

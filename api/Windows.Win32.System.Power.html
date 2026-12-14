@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Power</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Power</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-power:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.power.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.system.power.GetSystemPowerStatus
+import windows.win32.system.power.SYSTEM_POWER_STATUS
+
+fun main() = memScoped {
+    val power = alloc&lt;SYSTEM_POWER_STATUS&gt;()
+    if (GetSystemPowerStatus(power.ptr) == 0) {
+        println(&quot;cannot read the power status&quot;)
+        return@memScoped
+    }
+    val source = when (power.ACLineStatus.toInt()) {
+        0 -&gt; &quot;battery&quot;
+        1 -&gt; &quot;mains power&quot;
+        else -&gt; &quot;an unknown power source&quot;
+    }
+    val battery = when {
+        power.BatteryFlag.toInt() and 128 != 0 -&gt; &quot;no battery&quot;
+        power.BatteryLifePercent.toInt() == 255 -&gt; &quot;battery charge unknown&quot;
+        else -&gt; &quot;battery at ${power.BatteryLifePercent}%&quot;
+    }
+    println(&quot;running on $source, $battery&quot;)
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="ACPI_REAL_TIME"><code>class ACPI_REAL_TIME(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Year: UShort</code></li><li><code>var Month: UByte</code></li><li><code>var Day: UByte</code></li><li><code>var Hour: UByte</code></li><li><code>var Minute: UByte</code></li><li><code>var Second: UByte</code></li><li><code>var Valid: UByte</code></li><li><code>var Milliseconds: UShort</code></li><li><code>var TimeZone: Short</code></li><li><code>var DayLight: UByte</code></li><li><code>val Reserved1: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="ACPI_TIME_AND_ALARM_CAPABILITIES"><code>class ACPI_TIME_AND_ALARM_CAPABILITIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var AcWakeSupported: UByte</code></li><li><code>var DcWakeSupported: UByte</code></li><li><code>var S4AcWakeSupported: UByte</code></li><li><code>var S4DcWakeSupported: UByte</code></li><li><code>var S5AcWakeSupported: UByte</code></li><li><code>var S5DcWakeSupported: UByte</code></li><li><code>var S4S5WakeStatusSupported: UByte</code></li><li><code>var DeepestWakeSystemState: UInt</code></li><li><code>var RealTimeFeaturesSupported: UByte</code></li><li><code>var RealTimeResolution: Int</code></li></ul></div>
+<div class="d" id="ACPI_TIME_RESOLUTION"><code>typealias ACPI_TIME_RESOLUTION = Int</code></div>
+<div class="d" id="ADMINISTRATOR_POWER_POLICY"><code>class ADMINISTRATOR_POWER_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-administrator_power_policy">Microsoft</a><ul><li><code>var MinSleep: Int</code></li><li><code>var MaxSleep: Int</code></li><li><code>var MinVideoTimeout: UInt</code></li><li><code>var MaxVideoTimeout: UInt</code></li><li><code>var MinSpindownTimeout: UInt</code></li><li><code>var MaxSpindownTimeout: UInt</code></li></ul></div>
+<div class="d" id="BATTERY_CHARGER_STATUS"><code>class BATTERY_CHARGER_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Type: Int</code></li><li><code>val VaData: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="BATTERY_CHARGING_SOURCE"><code>class BATTERY_CHARGING_SOURCE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Type: Int</code></li><li><code>var MaxCurrent: UInt</code></li></ul></div>
+<div class="d" id="BATTERY_CHARGING_SOURCE_INFORMATION"><code>class BATTERY_CHARGING_SOURCE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Type: Int</code></li><li><code>var SourceOnline: UByte</code></li></ul></div>
+<div class="d" id="BATTERY_CHARGING_SOURCE_TYPE"><code>typealias BATTERY_CHARGING_SOURCE_TYPE = Int</code></div>
+<div class="d" id="BATTERY_INFORMATION"><code>class BATTERY_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/Power/battery-information-str">Microsoft</a><ul><li><code>var Capabilities: UInt</code></li><li><code>var Technology: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>val Chemistry: CPointer&lt;UByteVar&gt;</code></li><li><code>var DesignedCapacity: UInt</code></li><li><code>var FullChargedCapacity: UInt</code></li><li><code>var DefaultAlert1: UInt</code></li><li><code>var DefaultAlert2: UInt</code></li><li><code>var CriticalBias: UInt</code></li><li><code>var CycleCount: UInt</code></li></ul></div>
+<div class="d" id="BATTERY_MANUFACTURE_DATE"><code>class BATTERY_MANUFACTURE_DATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/Power/battery-manufacture-date-str">Microsoft</a><ul><li><code>var Day: UByte</code></li><li><code>var Month: UByte</code></li><li><code>var Year: UShort</code></li></ul></div>
+<div class="d" id="BATTERY_QUERY_INFORMATION"><code>class BATTERY_QUERY_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/Power/battery-query-information-str">Microsoft</a><ul><li><code>var BatteryTag: UInt</code></li><li><code>var InformationLevel: Int</code></li><li><code>var AtRate: UInt</code></li></ul></div>
+<div class="d" id="BATTERY_QUERY_INFORMATION_LEVEL"><code>typealias BATTERY_QUERY_INFORMATION_LEVEL = Int</code></div>
+<div class="d" id="BATTERY_REPORTING_SCALE"><code>class BATTERY_REPORTING_SCALE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-battery_reporting_scale">Microsoft</a><ul><li><code>var Granularity: UInt</code></li><li><code>var Capacity: UInt</code></li></ul></div>
+<div class="d" id="BATTERY_SET_INFORMATION"><code>class BATTERY_SET_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/Power/battery-set-information-str">Microsoft</a><ul><li><code>var BatteryTag: UInt</code></li><li><code>var InformationLevel: Int</code></li><li><code>val Buffer: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="BATTERY_SET_INFORMATION_LEVEL"><code>typealias BATTERY_SET_INFORMATION_LEVEL = Int</code></div>
+<div class="d" id="BATTERY_STATUS"><code>class BATTERY_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/Power/battery-status-str">Microsoft</a><ul><li><code>var PowerState: UInt</code></li><li><code>var Capacity: UInt</code></li><li><code>var Voltage: UInt</code></li><li><code>var Rate: Int</code></li></ul></div>
+<div class="d" id="BATTERY_USB_CHARGER_STATUS"><code>class BATTERY_USB_CHARGER_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Type: Int</code></li><li><code>var Reserved: UInt</code></li><li><code>var Flags: UInt</code></li><li><code>var MaxCurrent: UInt</code></li><li><code>var Voltage: UInt</code></li><li><code>var PortType: Int</code></li><li><code>var PortId: ULong</code></li><li><code>var PowerSourceInformation: COpaquePointer?</code></li><li><code>val OemCharger: GUID</code></li></ul></div>
+<div class="d" id="BATTERY_WAIT_STATUS"><code>class BATTERY_WAIT_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/Power/battery-wait-status-str">Microsoft</a><ul><li><code>var BatteryTag: UInt</code></li><li><code>var Timeout: UInt</code></li><li><code>var PowerState: UInt</code></li><li><code>var LowCapacity: UInt</code></li><li><code>var HighCapacity: UInt</code></li></ul></div>
+<div class="d" id="CM_POWER_DATA"><code>class CM_POWER_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PD_Size: UInt</code></li><li><code>var PD_MostRecentPowerState: Int</code></li><li><code>var PD_Capabilities: UInt</code></li><li><code>var PD_D1Latency: UInt</code></li><li><code>var PD_D2Latency: UInt</code></li><li><code>var PD_D3Latency: UInt</code></li><li><code>val PD_PowerStateMapping: CPointer&lt;IntVar&gt;</code></li><li><code>var PD_DeepestSystemWake: Int</code></li></ul></div>
+<div class="d" id="CUSTOMIZED_IO_CAPABILITIES"><code>class CUSTOMIZED_IO_CAPABILITIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var SupportedInputs: UInt</code></li><li><code>var SupportedOutputs: UInt</code></li></ul></div>
+<div class="d" id="CUSTOMIZED_IO_QUERY_INPUT_RETURN"><code>class CUSTOMIZED_IO_QUERY_INPUT_RETURN(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var FunctionId: UInt</code></li><li><code>var ErrorCode: UInt</code></li><li><code>var Value: UInt</code></li></ul></div>
+<div class="d" id="CUSTOMIZED_IO_SEND_OUTPUT_BUFFER"><code>class CUSTOMIZED_IO_SEND_OUTPUT_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var FunctionId: UInt</code></li><li><code>var Value: UInt</code></li></ul></div>
+<div class="d" id="DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS"><code>class DEVICE_NOTIFY_SUBSCRIBE_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-device_notify_subscribe_parameters">Microsoft</a><ul><li><code>var Callback: COpaquePointer?</code></li><li><code>var Context: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DEVICE_POWER_CAPABILITIES"><code>typealias DEVICE_POWER_CAPABILITIES = UInt</code></div>
+<div class="d" id="DEVICE_POWER_STATE"><code>typealias DEVICE_POWER_STATE = Int</code></div>
+<div class="d" id="EFFECTIVE_POWER_MODE"><code>typealias EFFECTIVE_POWER_MODE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/ne-powersetting-effective_power_mode">Microsoft</a></div>
+<div class="d" id="EMI_CHANNEL_MEASUREMENT_DATA"><code>class EMI_CHANNEL_MEASUREMENT_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ns-emi-emi_channel_measurement_data">Microsoft</a><ul><li><code>var AbsoluteEnergy: ULong</code></li><li><code>var AbsoluteTime: ULong</code></li></ul></div>
+<div class="d" id="EMI_CHANNEL_V2"><code>class EMI_CHANNEL_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ns-emi-emi_channel_v2">Microsoft</a><ul><li><code>var MeasurementUnit: Int</code></li><li><code>var ChannelNameSize: UShort</code></li><li><code>val ChannelName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="EMI_MEASUREMENT_DATA_V2"><code>class EMI_MEASUREMENT_DATA_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ns-emi-emi_measurement_data_v2">Microsoft</a><ul><li><code>val ChannelData: CPointer&lt;EMI_CHANNEL_MEASUREMENT_DATA&gt;</code></li></ul></div>
+<div class="d" id="EMI_MEASUREMENT_UNIT"><code>typealias EMI_MEASUREMENT_UNIT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ne-emi-emi_measurement_unit">Microsoft</a></div>
+<div class="d" id="EMI_METADATA_SIZE"><code>class EMI_METADATA_SIZE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ns-emi-emi_metadata_size">Microsoft</a><ul><li><code>var MetadataSize: UInt</code></li></ul></div>
+<div class="d" id="EMI_METADATA_V1"><code>class EMI_METADATA_V1(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ns-emi-emi_metadata_v1">Microsoft</a><ul><li><code>var MeasurementUnit: Int</code></li><li><code>val HardwareOEM: CPointer&lt;UShortVar&gt;</code></li><li><code>val HardwareModel: CPointer&lt;UShortVar&gt;</code></li><li><code>var HardwareRevision: UShort</code></li><li><code>var MeteredHardwareNameSize: UShort</code></li><li><code>val MeteredHardwareName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="EMI_METADATA_V2"><code>class EMI_METADATA_V2(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ns-emi-emi_metadata_v2">Microsoft</a><ul><li><code>val HardwareOEM: CPointer&lt;UShortVar&gt;</code></li><li><code>val HardwareModel: CPointer&lt;UShortVar&gt;</code></li><li><code>var HardwareRevision: UShort</code></li><li><code>var ChannelCount: UShort</code></li><li><code>val Channels: CPointer&lt;EMI_CHANNEL_V2&gt;</code></li></ul></div>
+<div class="d" id="EMI_VERSION"><code>class EMI_VERSION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ns-emi-emi_version">Microsoft</a><ul><li><code>var EmiVersion: UShort</code></li></ul></div>
+<div class="d" id="EXECUTION_STATE"><code>typealias EXECUTION_STATE = UInt</code></div>
+<div class="d" id="GLOBAL_MACHINE_POWER_POLICY"><code>class GLOBAL_MACHINE_POWER_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-global_machine_power_policy">Microsoft</a><ul><li><code>var Revision: UInt</code></li><li><code>var LidOpenWakeAc: Int</code></li><li><code>var LidOpenWakeDc: Int</code></li><li><code>var BroadcastCapacityResolution: UInt</code></li></ul></div>
+<div class="d" id="GLOBAL_POWER_POLICY"><code>class GLOBAL_POWER_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-global_power_policy">Microsoft</a><ul><li><code>val user: GLOBAL_USER_POWER_POLICY</code></li><li><code>val mach: GLOBAL_MACHINE_POWER_POLICY</code></li></ul></div>
+<div class="d" id="GLOBAL_USER_POWER_POLICY"><code>class GLOBAL_USER_POWER_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-global_user_power_policy">Microsoft</a><ul><li><code>var Revision: UInt</code></li><li><code>val PowerButtonAc: POWER_ACTION_POLICY</code></li><li><code>val PowerButtonDc: POWER_ACTION_POLICY</code></li><li><code>val SleepButtonAc: POWER_ACTION_POLICY</code></li><li><code>val SleepButtonDc: POWER_ACTION_POLICY</code></li><li><code>val LidCloseAc: POWER_ACTION_POLICY</code></li><li><code>val LidCloseDc: POWER_ACTION_POLICY</code></li><li><code>val DischargePolicy: CPointer&lt;SYSTEM_POWER_LEVEL&gt;</code></li><li><code>var GlobalFlags: UInt</code></li></ul></div>
+<div class="d" id="HPOWERNOTIFY"><code>typealias HPOWERNOTIFY = Long</code></div>
+<div class="d" id="LATENCY_TIME"><code>typealias LATENCY_TIME = Int</code></div>
+<div class="d" id="MACHINE_POWER_POLICY"><code>class MACHINE_POWER_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-machine_power_policy">Microsoft</a><ul><li><code>var Revision: UInt</code></li><li><code>var MinSleepAc: Int</code></li><li><code>var MinSleepDc: Int</code></li><li><code>var ReducedLatencySleepAc: Int</code></li><li><code>var ReducedLatencySleepDc: Int</code></li><li><code>var DozeTimeoutAc: UInt</code></li><li><code>var DozeTimeoutDc: UInt</code></li><li><code>var DozeS4TimeoutAc: UInt</code></li><li><code>var DozeS4TimeoutDc: UInt</code></li><li><code>var MinThrottleAc: UByte</code></li><li><code>var MinThrottleDc: UByte</code></li><li><code>val pad1: CPointer&lt;UByteVar&gt;</code></li><li><code>val OverThrottledAc: POWER_ACTION_POLICY</code></li><li><code>val OverThrottledDc: POWER_ACTION_POLICY</code></li></ul></div>
+<div class="d" id="MACHINE_PROCESSOR_POWER_POLICY"><code>class MACHINE_PROCESSOR_POWER_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-machine_processor_power_policy">Microsoft</a><ul><li><code>var Revision: UInt</code></li><li><code>val ProcessorPolicyAc: PROCESSOR_POWER_POLICY</code></li><li><code>val ProcessorPolicyDc: PROCESSOR_POWER_POLICY</code></li></ul></div>
+<div class="d" id="POWERBROADCAST_SETTING"><code>class POWERBROADCAST_SETTING(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-powerbroadcast_setting">Microsoft</a><ul><li><code>val PowerSetting: GUID</code></li><li><code>var DataLength: UInt</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="POWER_ACTION"><code>typealias POWER_ACTION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-power_action">Microsoft</a></div>
+<div class="d" id="POWER_ACTION_POLICY"><code>class POWER_ACTION_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-power_action_policy">Microsoft</a><ul><li><code>var Action: Int</code></li><li><code>var Flags: UInt</code></li><li><code>var EventCode: UInt</code></li></ul></div>
+<div class="d" id="POWER_ACTION_POLICY_EVENT_CODE"><code>typealias POWER_ACTION_POLICY_EVENT_CODE = UInt</code></div>
+<div class="d" id="POWER_ADAPTER_CHARGE_REQUIREMENT"><code>class POWER_ADAPTER_CHARGE_REQUIREMENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var AcAdapterType: UInt</code></li><li><code>var MinimumPower: UInt</code></li><li><code>var NominalPower: UInt</code></li><li><code>var MaximumPower: UInt</code></li></ul></div>
+<div class="d" id="POWER_ADAPTER_POWER_STATES"><code>class POWER_ADAPTER_POWER_STATES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _States_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val States: _States_e__Struct</code></li><li><code>var AsUlong: UInt</code></li></ul></div>
+<div class="d" id="POWER_ADAPTER_SET_STATUS_BUFFER"><code>class POWER_ADAPTER_SET_STATUS_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: UByte</code></li><li><code>var RecOverride: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="POWER_ADAPTER_STATUS"><code>class POWER_ADAPTER_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>val PowerState: POWER_ADAPTER_POWER_STATES</code></li><li><code>var PeakPower: UInt</code></li><li><code>var MaxOutputPower: UInt</code></li><li><code>var MaxInputPower: UInt</code></li><li><code>var RecStartTime: ULong</code></li><li><code>var RecEndTime: ULong</code></li></ul></div>
+<div class="d" id="POWER_COOLING_MODE"><code>typealias POWER_COOLING_MODE = UShort</code></div>
+<div class="d" id="POWER_DATA_ACCESSOR"><code>typealias POWER_DATA_ACCESSOR = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/ne-powrprof-power_data_accessor">Microsoft</a></div>
+<div class="d" id="POWER_IDLE_RESILIENCY"><code>class POWER_IDLE_RESILIENCY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var CoalescingTimeout: UInt</code></li><li><code>var IdleResiliencyPeriod: UInt</code></li></ul></div>
+<div class="d" id="POWER_INFORMATION_LEVEL"><code>typealias POWER_INFORMATION_LEVEL = Int</code></div>
+<div class="d" id="POWER_MONITOR_INVOCATION"><code>class POWER_MONITOR_INVOCATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Console: UByte</code></li><li><code>var RequestReason: Int</code></li></ul></div>
+<div class="d" id="POWER_MONITOR_REQUEST_REASON"><code>typealias POWER_MONITOR_REQUEST_REASON = Int</code></div>
+<div class="d" id="POWER_MONITOR_REQUEST_TYPE"><code>typealias POWER_MONITOR_REQUEST_TYPE = Int</code></div>
+<div class="d" id="POWER_PLATFORM_INFORMATION"><code>class POWER_PLATFORM_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var AoAc: UByte</code></li></ul></div>
+<div class="d" id="POWER_PLATFORM_ROLE"><code>typealias POWER_PLATFORM_ROLE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-power_platform_role">Microsoft</a></div>
+<div class="d" id="POWER_PLATFORM_ROLE_VERSION"><code>typealias POWER_PLATFORM_ROLE_VERSION = UInt</code></div>
+<div class="d" id="POWER_POLICY"><code>class POWER_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-power_policy">Microsoft</a><ul><li><code>val user: USER_POWER_POLICY</code></li><li><code>val mach: MACHINE_POWER_POLICY</code></li></ul></div>
+<div class="d" id="POWER_REQUEST_TYPE"><code>typealias POWER_REQUEST_TYPE = Int</code></div>
+<div class="d" id="POWER_SESSION_ALLOW_EXTERNAL_DMA_DEVICES"><code>class POWER_SESSION_ALLOW_EXTERNAL_DMA_DEVICES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var IsAllowed: UByte</code></li></ul></div>
+<div class="d" id="POWER_SESSION_CONNECT"><code>class POWER_SESSION_CONNECT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Connected: UByte</code></li><li><code>var Console: UByte</code></li></ul></div>
+<div class="d" id="POWER_SESSION_RIT_STATE"><code>class POWER_SESSION_RIT_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Active: UByte</code></li><li><code>var LastInputTime: ULong</code></li></ul></div>
+<div class="d" id="POWER_SESSION_TIMEOUTS"><code>class POWER_SESSION_TIMEOUTS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var InputTimeout: UInt</code></li><li><code>var DisplayTimeout: UInt</code></li></ul></div>
+<div class="d" id="POWER_SESSION_WINLOGON"><code>class POWER_SESSION_WINLOGON(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var SessionId: UInt</code></li><li><code>var Console: UByte</code></li><li><code>var Locked: UByte</code></li></ul></div>
+<div class="d" id="POWER_SETTING_ALTITUDE"><code>typealias POWER_SETTING_ALTITUDE = Int</code></div>
+<div class="d" id="POWER_USER_PRESENCE"><code>class POWER_USER_PRESENCE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var UserPresence: Int</code></li></ul></div>
+<div class="d" id="POWER_USER_PRESENCE_TYPE"><code>typealias POWER_USER_PRESENCE_TYPE = Int</code></div>
+<div class="d" id="PPM_IDLESTATE_EVENT"><code>class PPM_IDLESTATE_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var NewState: UInt</code></li><li><code>var OldState: UInt</code></li><li><code>var Processors: ULong</code></li></ul></div>
+<div class="d" id="PPM_IDLE_ACCOUNTING"><code>class PPM_IDLE_ACCOUNTING(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var StateCount: UInt</code></li><li><code>var TotalTransitions: UInt</code></li><li><code>var ResetCount: UInt</code></li><li><code>var StartTime: ULong</code></li><li><code>val State: CPointer&lt;PPM_IDLE_STATE_ACCOUNTING&gt;</code></li></ul></div>
+<div class="d" id="PPM_IDLE_ACCOUNTING_EX"><code>class PPM_IDLE_ACCOUNTING_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var StateCount: UInt</code></li><li><code>var TotalTransitions: UInt</code></li><li><code>var ResetCount: UInt</code></li><li><code>var AbortCount: UInt</code></li><li><code>var StartTime: ULong</code></li><li><code>val State: CPointer&lt;PPM_IDLE_STATE_ACCOUNTING_EX&gt;</code></li></ul></div>
+<div class="d" id="PPM_IDLE_STATE_ACCOUNTING"><code>class PPM_IDLE_STATE_ACCOUNTING(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var IdleTransitions: UInt</code></li><li><code>var FailedTransitions: UInt</code></li><li><code>var InvalidBucketIndex: UInt</code></li><li><code>var TotalTime: ULong</code></li><li><code>val IdleTimeBuckets: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="PPM_IDLE_STATE_ACCOUNTING_EX"><code>class PPM_IDLE_STATE_ACCOUNTING_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var TotalTime: ULong</code></li><li><code>var IdleTransitions: UInt</code></li><li><code>var FailedTransitions: UInt</code></li><li><code>var InvalidBucketIndex: UInt</code></li><li><code>var MinTimeUs: UInt</code></li><li><code>var MaxTimeUs: UInt</code></li><li><code>var CancelledTransitions: UInt</code></li><li><code>val IdleTimeBuckets: CPointer&lt;PPM_IDLE_STATE_BUCKET_EX&gt;</code></li></ul></div>
+<div class="d" id="PPM_IDLE_STATE_BUCKET_EX"><code>class PPM_IDLE_STATE_BUCKET_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var TotalTimeUs: ULong</code></li><li><code>var MinTimeUs: UInt</code></li><li><code>var MaxTimeUs: UInt</code></li><li><code>var Count: UInt</code></li></ul></div>
+<div class="d" id="PPM_PERFSTATE_DOMAIN_EVENT"><code>class PPM_PERFSTATE_DOMAIN_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var State: UInt</code></li><li><code>var Latency: UInt</code></li><li><code>var Speed: UInt</code></li><li><code>var Processors: ULong</code></li></ul></div>
+<div class="d" id="PPM_PERFSTATE_EVENT"><code>class PPM_PERFSTATE_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var State: UInt</code></li><li><code>var Status: UInt</code></li><li><code>var Latency: UInt</code></li><li><code>var Speed: UInt</code></li><li><code>var Processor: UInt</code></li></ul></div>
+<div class="d" id="PPM_THERMALCHANGE_EVENT"><code>class PPM_THERMALCHANGE_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ThermalConstraint: UInt</code></li><li><code>var Processors: ULong</code></li></ul></div>
+<div class="d" id="PPM_THERMAL_POLICY_EVENT"><code>class PPM_THERMAL_POLICY_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Mode: UByte</code></li><li><code>var Processors: ULong</code></li></ul></div>
+<div class="d" id="PPM_WMI_IDLE_STATE"><code>class PPM_WMI_IDLE_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Latency: UInt</code></li><li><code>var Power: UInt</code></li><li><code>var TimeCheck: UInt</code></li><li><code>var PromotePercent: UByte</code></li><li><code>var DemotePercent: UByte</code></li><li><code>var StateType: UByte</code></li><li><code>var Reserved: UByte</code></li><li><code>var StateFlags: UInt</code></li><li><code>var Context: UInt</code></li><li><code>var IdleHandler: UInt</code></li><li><code>var Reserved1: UInt</code></li></ul></div>
+<div class="d" id="PPM_WMI_IDLE_STATES"><code>class PPM_WMI_IDLE_STATES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Type: UInt</code></li><li><code>var Count: UInt</code></li><li><code>var TargetState: UInt</code></li><li><code>var OldState: UInt</code></li><li><code>var TargetProcessors: ULong</code></li><li><code>val State: CPointer&lt;PPM_WMI_IDLE_STATE&gt;</code></li></ul></div>
+<div class="d" id="PPM_WMI_IDLE_STATES_EX"><code>class PPM_WMI_IDLE_STATES_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Type: UInt</code></li><li><code>var Count: UInt</code></li><li><code>var TargetState: UInt</code></li><li><code>var OldState: UInt</code></li><li><code>var TargetProcessors: COpaquePointer?</code></li><li><code>val State: CPointer&lt;PPM_WMI_IDLE_STATE&gt;</code></li></ul></div>
+<div class="d" id="PPM_WMI_LEGACY_PERFSTATE"><code>class PPM_WMI_LEGACY_PERFSTATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Frequency: UInt</code></li><li><code>var Flags: UInt</code></li><li><code>var PercentFrequency: UInt</code></li></ul></div>
+<div class="d" id="PPM_WMI_PERF_STATE"><code>class PPM_WMI_PERF_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Frequency: UInt</code></li><li><code>var Power: UInt</code></li><li><code>var PercentFrequency: UByte</code></li><li><code>var IncreaseLevel: UByte</code></li><li><code>var DecreaseLevel: UByte</code></li><li><code>var Type: UByte</code></li><li><code>var IncreaseTime: UInt</code></li><li><code>var DecreaseTime: UInt</code></li><li><code>var Control: ULong</code></li><li><code>var Status: ULong</code></li><li><code>var HitCount: UInt</code></li><li><code>var Reserved1: UInt</code></li><li><code>var Reserved2: ULong</code></li><li><code>var Reserved3: ULong</code></li></ul></div>
+<div class="d" id="PPM_WMI_PERF_STATES"><code>class PPM_WMI_PERF_STATES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Count: UInt</code></li><li><code>var MaxFrequency: UInt</code></li><li><code>var CurrentState: UInt</code></li><li><code>var MaxPerfState: UInt</code></li><li><code>var MinPerfState: UInt</code></li><li><code>var LowestPerfState: UInt</code></li><li><code>var ThermalConstraint: UInt</code></li><li><code>var BusyAdjThreshold: UByte</code></li><li><code>var PolicyType: UByte</code></li><li><code>var Type: UByte</code></li><li><code>var Reserved: UByte</code></li><li><code>var TimerInterval: UInt</code></li><li><code>var TargetProcessors: ULong</code></li><li><code>var PStateHandler: UInt</code></li><li><code>var PStateContext: UInt</code></li><li><code>var TStateHandler: UInt</code></li><li><code>var TStateContext: UInt</code></li><li><code>var FeedbackHandler: UInt</code></li><li><code>var Reserved1: UInt</code></li><li><code>var Reserved2: ULong</code></li><li><code>val State: CPointer&lt;PPM_WMI_PERF_STATE&gt;</code></li></ul></div>
+<div class="d" id="PPM_WMI_PERF_STATES_EX"><code>class PPM_WMI_PERF_STATES_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Count: UInt</code></li><li><code>var MaxFrequency: UInt</code></li><li><code>var CurrentState: UInt</code></li><li><code>var MaxPerfState: UInt</code></li><li><code>var MinPerfState: UInt</code></li><li><code>var LowestPerfState: UInt</code></li><li><code>var ThermalConstraint: UInt</code></li><li><code>var BusyAdjThreshold: UByte</code></li><li><code>var PolicyType: UByte</code></li><li><code>var Type: UByte</code></li><li><code>var Reserved: UByte</code></li><li><code>var TimerInterval: UInt</code></li><li><code>var TargetProcessors: COpaquePointer?</code></li><li><code>var PStateHandler: UInt</code></li><li><code>var PStateContext: UInt</code></li><li><code>var TStateHandler: UInt</code></li><li><code>var TStateContext: UInt</code></li><li><code>var FeedbackHandler: UInt</code></li><li><code>var Reserved1: UInt</code></li><li><code>var Reserved2: ULong</code></li><li><code>val State: CPointer&lt;PPM_WMI_PERF_STATE&gt;</code></li></ul></div>
+<div class="d" id="PROCESSOR_OBJECT_INFO"><code>class PROCESSOR_OBJECT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PhysicalID: UInt</code></li><li><code>var PBlkAddress: UInt</code></li><li><code>var PBlkLength: UByte</code></li></ul></div>
+<div class="d" id="PROCESSOR_OBJECT_INFO_EX"><code>class PROCESSOR_OBJECT_INFO_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PhysicalID: UInt</code></li><li><code>var PBlkAddress: UInt</code></li><li><code>var PBlkLength: UByte</code></li><li><code>var InitialApicId: UInt</code></li></ul></div>
+<div class="d" id="PROCESSOR_POWER_INFORMATION"><code>class PROCESSOR_POWER_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/Power/processor-power-information-str">Microsoft</a><ul><li><code>var Number: UInt</code></li><li><code>var MaxMhz: UInt</code></li><li><code>var CurrentMhz: UInt</code></li><li><code>var MhzLimit: UInt</code></li><li><code>var MaxIdleState: UInt</code></li><li><code>var CurrentIdleState: UInt</code></li></ul></div>
+<div class="d" id="PROCESSOR_POWER_POLICY"><code>class PROCESSOR_POWER_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-processor_power_policy">Microsoft</a><ul><li><code>var Revision: UInt</code></li><li><code>var DynamicThrottle: UByte</code></li><li><code>val Spare: CPointer&lt;UByteVar&gt;</code></li><li><code>var _bitfield: UInt</code></li><li><code>var PolicyCount: UInt</code></li><li><code>val Policy: CPointer&lt;PROCESSOR_POWER_POLICY_INFO&gt;</code></li></ul></div>
+<div class="d" id="PROCESSOR_POWER_POLICY_INFO"><code>class PROCESSOR_POWER_POLICY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-processor_power_policy_info">Microsoft</a><ul><li><code>var TimeCheck: UInt</code></li><li><code>var DemoteLimit: UInt</code></li><li><code>var PromoteLimit: UInt</code></li><li><code>var DemotePercent: UByte</code></li><li><code>var PromotePercent: UByte</code></li><li><code>val Spare: CPointer&lt;UByteVar&gt;</code></li><li><code>var _bitfield: UInt</code></li></ul></div>
+<div class="d" id="RESUME_PERFORMANCE"><code>class RESUME_PERFORMANCE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PostTimeMs: UInt</code></li><li><code>var TotalResumeTimeMs: ULong</code></li><li><code>var ResumeCompleteTimestamp: ULong</code></li></ul></div>
+<div class="d" id="SET_POWER_SETTING_VALUE"><code>class SET_POWER_SETTING_VALUE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: UInt</code></li><li><code>val Guid: GUID</code></li><li><code>var PowerCondition: Int</code></li><li><code>var DataLength: UInt</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SYSTEM_BATTERY_STATE"><code>class SYSTEM_BATTERY_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_battery_state">Microsoft</a><ul><li><code>var AcOnLine: UByte</code></li><li><code>var BatteryPresent: UByte</code></li><li><code>var Charging: UByte</code></li><li><code>var Discharging: UByte</code></li><li><code>val Spare1: CPointer&lt;UByteVar&gt;</code></li><li><code>var Tag: UByte</code></li><li><code>var MaxCapacity: UInt</code></li><li><code>var RemainingCapacity: UInt</code></li><li><code>var Rate: UInt</code></li><li><code>var EstimatedTime: UInt</code></li><li><code>var DefaultAlert1: UInt</code></li><li><code>var DefaultAlert2: UInt</code></li></ul></div>
+<div class="d" id="SYSTEM_POWER_CAPABILITIES"><code>class SYSTEM_POWER_CAPABILITIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_power_capabilities">Microsoft</a><ul><li><code>var PowerButtonPresent: UByte</code></li><li><code>var SleepButtonPresent: UByte</code></li><li><code>var LidPresent: UByte</code></li><li><code>var SystemS1: UByte</code></li><li><code>var SystemS2: UByte</code></li><li><code>var SystemS3: UByte</code></li><li><code>var SystemS4: UByte</code></li><li><code>var SystemS5: UByte</code></li><li><code>var HiberFilePresent: UByte</code></li><li><code>var FullWake: UByte</code></li><li><code>var VideoDimPresent: UByte</code></li><li><code>var ApmPresent: UByte</code></li><li><code>var UpsPresent: UByte</code></li><li><code>var ThermalControl: UByte</code></li><li><code>var ProcessorThrottle: UByte</code></li><li><code>var ProcessorMinThrottle: UByte</code></li><li><code>var ProcessorMaxThrottle: UByte</code></li><li><code>var FastSystemS4: UByte</code></li><li><code>var Hiberboot: UByte</code></li><li><code>var WakeAlarmPresent: UByte</code></li><li><code>var AoAc: UByte</code></li><li><code>var DiskSpinDown: UByte</code></li><li><code>var HiberFileType: UByte</code></li><li><code>var AoAcConnectivitySupported: UByte</code></li><li><code>val spare3: CPointer&lt;UByteVar&gt;</code></li><li><code>var SystemBatteriesPresent: UByte</code></li><li><code>var BatteriesAreShortTerm: UByte</code></li><li><code>val BatteryScale: CPointer&lt;BATTERY_REPORTING_SCALE&gt;</code></li><li><code>var AcOnLineWake: Int</code></li><li><code>var SoftLidWake: Int</code></li><li><code>var RtcWake: Int</code></li><li><code>var MinDeviceWakeState: Int</code></li><li><code>var DefaultLowLatencyWake: Int</code></li></ul></div>
+<div class="d" id="SYSTEM_POWER_CONDITION"><code>typealias SYSTEM_POWER_CONDITION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-system_power_condition">Microsoft</a></div>
+<div class="d" id="SYSTEM_POWER_INFORMATION"><code>class SYSTEM_POWER_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/Power/system-power-information-str">Microsoft</a><ul><li><code>var MaxIdlenessAllowed: UInt</code></li><li><code>var Idleness: UInt</code></li><li><code>var TimeRemaining: UInt</code></li><li><code>var CoolingMode: UShort</code></li></ul></div>
+<div class="d" id="SYSTEM_POWER_LEVEL"><code>class SYSTEM_POWER_LEVEL(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_power_level">Microsoft</a><ul><li><code>var Enable: UByte</code></li><li><code>val Spare: CPointer&lt;UByteVar&gt;</code></li><li><code>var BatteryLevel: UInt</code></li><li><code>val PowerPolicy: POWER_ACTION_POLICY</code></li><li><code>var MinSystemState: Int</code></li></ul></div>
+<div class="d" id="SYSTEM_POWER_POLICY"><code>class SYSTEM_POWER_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_power_policy">Microsoft</a><ul><li><code>var Revision: UInt</code></li><li><code>val PowerButton: POWER_ACTION_POLICY</code></li><li><code>val SleepButton: POWER_ACTION_POLICY</code></li><li><code>val LidClose: POWER_ACTION_POLICY</code></li><li><code>var LidOpenWake: Int</code></li><li><code>var Reserved: UInt</code></li><li><code>val Idle: POWER_ACTION_POLICY</code></li><li><code>var IdleTimeout: UInt</code></li><li><code>var IdleSensitivity: UByte</code></li><li><code>var DynamicThrottle: UByte</code></li><li><code>val Spare2: CPointer&lt;UByteVar&gt;</code></li><li><code>var MinSleep: Int</code></li><li><code>var MaxSleep: Int</code></li><li><code>var ReducedLatencySleep: Int</code></li><li><code>var WinLogonFlags: UInt</code></li><li><code>var Spare3: UInt</code></li><li><code>var DozeS4Timeout: UInt</code></li><li><code>var BroadcastCapacityResolution: UInt</code></li><li><code>val DischargePolicy: CPointer&lt;SYSTEM_POWER_LEVEL&gt;</code></li><li><code>var VideoTimeout: UInt</code></li><li><code>var VideoDimDisplay: UByte</code></li><li><code>val VideoReserved: CPointer&lt;UIntVar&gt;</code></li><li><code>var SpindownTimeout: UInt</code></li><li><code>var OptimizeForPower: UByte</code></li><li><code>var FanThrottleTolerance: UByte</code></li><li><code>var ForcedThrottle: UByte</code></li><li><code>var MinThrottle: UByte</code></li><li><code>val OverThrottled: POWER_ACTION_POLICY</code></li></ul></div>
+<div class="d" id="SYSTEM_POWER_STATE"><code>typealias SYSTEM_POWER_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-system_power_state">Microsoft</a></div>
+<div class="d" id="SYSTEM_POWER_STATUS"><code>class SYSTEM_POWER_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-system_power_status">Microsoft</a><ul><li><code>var ACLineStatus: UByte</code></li><li><code>var BatteryFlag: UByte</code></li><li><code>var BatteryLifePercent: UByte</code></li><li><code>var SystemStatusFlag: UByte</code></li><li><code>var BatteryLifeTime: UInt</code></li><li><code>var BatteryFullLifeTime: UInt</code></li></ul></div>
+<div class="d" id="THERMAL_EVENT"><code>class THERMAL_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-thermal_event">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var Size: UInt</code></li><li><code>var Type: UInt</code></li><li><code>var Temperature: UInt</code></li><li><code>var TripPointTemperature: UInt</code></li><li><code>var Initiator: COpaquePointer?</code></li></ul></div>
+<div class="d" id="THERMAL_INFORMATION"><code>class THERMAL_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ThermalStamp: UInt</code></li><li><code>var ThermalConstant1: UInt</code></li><li><code>var ThermalConstant2: UInt</code></li><li><code>var Processors: ULong</code></li><li><code>var SamplingPeriod: UInt</code></li><li><code>var CurrentTemperature: UInt</code></li><li><code>var PassiveTripPoint: UInt</code></li><li><code>var CriticalTripPoint: UInt</code></li><li><code>var ActiveTripPointCount: UByte</code></li><li><code>val ActiveTripPoint: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="THERMAL_POLICY"><code>class THERMAL_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: UInt</code></li><li><code>var WaitForUpdate: UByte</code></li><li><code>var Hibernate: UByte</code></li><li><code>var Critical: UByte</code></li><li><code>var ThermalStandby: UByte</code></li><li><code>var ActivationReasons: UInt</code></li><li><code>var PassiveLimit: UInt</code></li><li><code>var ActiveLevel: UInt</code></li><li><code>var OverThrottled: UByte</code></li></ul></div>
+<div class="d" id="THERMAL_WAIT_READ"><code>class THERMAL_WAIT_READ(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Timeout: UInt</code></li><li><code>var LowTemperature: UInt</code></li><li><code>var HighTemperature: UInt</code></li></ul></div>
+<div class="d" id="USB_CHARGER_PORT"><code>typealias USB_CHARGER_PORT = Int</code></div>
+<div class="d" id="USER_ACTIVITY_PRESENCE"><code>typealias USER_ACTIVITY_PRESENCE = Int</code></div>
+<div class="d" id="USER_POWER_POLICY"><code>class USER_POWER_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/ns-powrprof-user_power_policy">Microsoft</a><ul><li><code>var Revision: UInt</code></li><li><code>val IdleAc: POWER_ACTION_POLICY</code></li><li><code>val IdleDc: POWER_ACTION_POLICY</code></li><li><code>var IdleTimeoutAc: UInt</code></li><li><code>var IdleTimeoutDc: UInt</code></li><li><code>var IdleSensitivityAc: UByte</code></li><li><code>var IdleSensitivityDc: UByte</code></li><li><code>var ThrottlePolicyAc: UByte</code></li><li><code>var ThrottlePolicyDc: UByte</code></li><li><code>var MaxSleepAc: Int</code></li><li><code>var MaxSleepDc: Int</code></li><li><code>val Reserved: CPointer&lt;UIntVar&gt;</code></li><li><code>var VideoTimeoutAc: UInt</code></li><li><code>var VideoTimeoutDc: UInt</code></li><li><code>var SpindownTimeoutAc: UInt</code></li><li><code>var SpindownTimeoutDc: UInt</code></li><li><code>var OptimizeForPowerAc: UByte</code></li><li><code>var OptimizeForPowerDc: UByte</code></li><li><code>var FanThrottleToleranceAc: UByte</code></li><li><code>var FanThrottleToleranceDc: UByte</code></li><li><code>var ForcedThrottleAc: UByte</code></li><li><code>var ForcedThrottleDc: UByte</code></li></ul></div>
+<div class="d" id="WAKE_ALARM_INFORMATION"><code>class WAKE_ALARM_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var TimerIdentifier: UInt</code></li><li><code>var Timeout: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="CallNtPowerInformation"><code>fun CallNtPowerInformation(InformationLevel: Int, InputBuffer: CPointer&lt;*&gt;?, InputBufferLength: UInt, OutputBuffer: CPointer&lt;*&gt;?, OutputBufferLength: UInt): Int<br>fun CallNtPowerInformation(InformationLevel: Int, InputBuffer: CValuesRef&lt;*&gt;?, InputBufferLength: UInt, OutputBuffer: CValuesRef&lt;*&gt;?, OutputBufferLength: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-callntpowerinformation">Microsoft</a></div>
+<div class="d" id="GetPwrCapabilities"><code>fun GetPwrCapabilities(lpspc: CPointer&lt;*&gt;?): UByte<br>fun GetPwrCapabilities(lpspc: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-getpwrcapabilities">Microsoft</a></div>
+<div class="d" id="PowerDeterminePlatformRoleEx"><code>fun PowerDeterminePlatformRoleEx(Version: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-powerdetermineplatformroleex">Microsoft</a></div>
+<div class="d" id="PowerRegisterSuspendResumeNotification"><code>fun PowerRegisterSuspendResumeNotification(Flags: UInt, Recipient: CPointer&lt;*&gt;?, RegistrationHandle: CPointer&lt;*&gt;?): UInt<br>fun PowerRegisterSuspendResumeNotification(Flags: UInt, Recipient: CValuesRef&lt;*&gt;?, RegistrationHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-powerregistersuspendresumenotification">Microsoft</a></div>
+<div class="d" id="PowerUnregisterSuspendResumeNotification"><code>fun PowerUnregisterSuspendResumeNotification(RegistrationHandle: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powerbase/nf-powerbase-powerunregistersuspendresumenotification">Microsoft</a></div>
+<div class="d" id="PowerReadACValue"><code>fun PowerReadACValue(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Type: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun PowerReadACValue(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Type: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerreadacvalue">Microsoft</a></div>
+<div class="d" id="PowerReadDCValue"><code>fun PowerReadDCValue(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Type: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun PowerReadDCValue(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Type: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerreaddcvalue">Microsoft</a></div>
+<div class="d" id="PowerWriteACValueIndex"><code>fun PowerWriteACValueIndex(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, AcValueIndex: UInt): UInt<br>fun PowerWriteACValueIndex(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, AcValueIndex: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerwriteacvalueindex">Microsoft</a></div>
+<div class="d" id="PowerWriteDCValueIndex"><code>fun PowerWriteDCValueIndex(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, DcValueIndex: UInt): UInt<br>fun PowerWriteDCValueIndex(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, DcValueIndex: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerwritedcvalueindex">Microsoft</a></div>
+<div class="d" id="PowerGetActiveScheme"><code>fun PowerGetActiveScheme(UserRootPowerKey: CPointer&lt;*&gt;?, ActivePolicyGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerGetActiveScheme(UserRootPowerKey: CValuesRef&lt;*&gt;?, ActivePolicyGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powergetactivescheme">Microsoft</a></div>
+<div class="d" id="PowerSetActiveScheme"><code>fun PowerSetActiveScheme(UserRootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerSetActiveScheme(UserRootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powersetactivescheme">Microsoft</a></div>
+<div class="d" id="PowerSettingRegisterNotification"><code>fun PowerSettingRegisterNotification(SettingGuid: CPointer&lt;*&gt;?, Flags: UInt, Recipient: CPointer&lt;*&gt;?, RegistrationHandle: CPointer&lt;*&gt;?): UInt<br>fun PowerSettingRegisterNotification(SettingGuid: CValuesRef&lt;*&gt;?, Flags: UInt, Recipient: CValuesRef&lt;*&gt;?, RegistrationHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powersettingregisternotification">Microsoft</a></div>
+<div class="d" id="PowerSettingUnregisterNotification"><code>fun PowerSettingUnregisterNotification(RegistrationHandle: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powersettingunregisternotification">Microsoft</a></div>
+<div class="d" id="PowerRegisterForEffectivePowerModeNotifications"><code>fun PowerRegisterForEffectivePowerModeNotifications(Version: UInt, Callback: CPointer&lt;*&gt;?, Context: CPointer&lt;*&gt;?, RegistrationHandle: CPointer&lt;*&gt;?): Int<br>fun PowerRegisterForEffectivePowerModeNotifications(Version: UInt, Callback: CValuesRef&lt;*&gt;?, Context: CValuesRef&lt;*&gt;?, RegistrationHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerregisterforeffectivepowermodenotifications">Microsoft</a></div>
+<div class="d" id="PowerUnregisterFromEffectivePowerModeNotifications"><code>fun PowerUnregisterFromEffectivePowerModeNotifications(RegistrationHandle: CPointer&lt;*&gt;?): Int<br>fun PowerUnregisterFromEffectivePowerModeNotifications(RegistrationHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/powersetting/nf-powersetting-powerunregisterfromeffectivepowermodenotifications">Microsoft</a></div>
+<div class="d" id="GetPwrDiskSpindownRange"><code>fun GetPwrDiskSpindownRange(puiMax: CPointer&lt;*&gt;?, puiMin: CPointer&lt;*&gt;?): UByte<br>fun GetPwrDiskSpindownRange(puiMax: CValuesRef&lt;*&gt;?, puiMin: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getpwrdiskspindownrange">Microsoft</a></div>
+<div class="d" id="EnumPwrSchemes"><code>fun EnumPwrSchemes(lpfn: CPointer&lt;*&gt;?, lParam: Long): UByte<br>fun EnumPwrSchemes(lpfn: CValuesRef&lt;*&gt;?, lParam: Long): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-enumpwrschemes">Microsoft</a></div>
+<div class="d" id="ReadGlobalPwrPolicy"><code>fun ReadGlobalPwrPolicy(pGlobalPowerPolicy: CPointer&lt;*&gt;?): UByte<br>fun ReadGlobalPwrPolicy(pGlobalPowerPolicy: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-readglobalpwrpolicy">Microsoft</a></div>
+<div class="d" id="ReadPwrScheme"><code>fun ReadPwrScheme(uiID: UInt, pPowerPolicy: CPointer&lt;*&gt;?): UByte<br>fun ReadPwrScheme(uiID: UInt, pPowerPolicy: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-readpwrscheme">Microsoft</a></div>
+<div class="d" id="WritePwrScheme"><code>fun WritePwrScheme(puiID: CPointer&lt;*&gt;?, lpszSchemeName: CPointer&lt;*&gt;?, lpszDescription: CPointer&lt;*&gt;?, lpScheme: CPointer&lt;*&gt;?): UByte<br>fun WritePwrScheme(puiID: CValuesRef&lt;*&gt;?, lpszSchemeName: CValuesRef&lt;*&gt;?, lpszDescription: CValuesRef&lt;*&gt;?, lpScheme: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-writepwrscheme">Microsoft</a></div>
+<div class="d" id="WriteGlobalPwrPolicy"><code>fun WriteGlobalPwrPolicy(pGlobalPowerPolicy: CPointer&lt;*&gt;?): UByte<br>fun WriteGlobalPwrPolicy(pGlobalPowerPolicy: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-writeglobalpwrpolicy">Microsoft</a></div>
+<div class="d" id="DeletePwrScheme"><code>fun DeletePwrScheme(uiID: UInt): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-deletepwrscheme">Microsoft</a></div>
+<div class="d" id="GetActivePwrScheme"><code>fun GetActivePwrScheme(puiID: CPointer&lt;*&gt;?): UByte<br>fun GetActivePwrScheme(puiID: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getactivepwrscheme">Microsoft</a></div>
+<div class="d" id="SetActivePwrScheme"><code>fun SetActivePwrScheme(uiID: UInt, pGlobalPowerPolicy: CPointer&lt;*&gt;?, pPowerPolicy: CPointer&lt;*&gt;?): UByte<br>fun SetActivePwrScheme(uiID: UInt, pGlobalPowerPolicy: CValuesRef&lt;*&gt;?, pPowerPolicy: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-setactivepwrscheme">Microsoft</a></div>
+<div class="d" id="IsPwrSuspendAllowed"><code>fun IsPwrSuspendAllowed(): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-ispwrsuspendallowed">Microsoft</a></div>
+<div class="d" id="IsPwrHibernateAllowed"><code>fun IsPwrHibernateAllowed(): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-ispwrhibernateallowed">Microsoft</a></div>
+<div class="d" id="IsPwrShutdownAllowed"><code>fun IsPwrShutdownAllowed(): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-ispwrshutdownallowed">Microsoft</a></div>
+<div class="d" id="IsAdminOverrideActive"><code>fun IsAdminOverrideActive(papp: CPointer&lt;*&gt;?): UByte<br>fun IsAdminOverrideActive(papp: CValuesRef&lt;*&gt;?): UByte</code></div>
+<div class="d" id="SetSuspendState"><code>fun SetSuspendState(bHibernate: UByte, bForce: UByte, bWakeupEventsDisabled: UByte): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-setsuspendstate">Microsoft</a></div>
+<div class="d" id="GetCurrentPowerPolicies"><code>fun GetCurrentPowerPolicies(pGlobalPowerPolicy: CPointer&lt;*&gt;?, pPowerPolicy: CPointer&lt;*&gt;?): UByte<br>fun GetCurrentPowerPolicies(pGlobalPowerPolicy: CValuesRef&lt;*&gt;?, pPowerPolicy: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-getcurrentpowerpolicies">Microsoft</a></div>
+<div class="d" id="CanUserWritePwrScheme"><code>fun CanUserWritePwrScheme(): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-canuserwritepwrscheme">Microsoft</a></div>
+<div class="d" id="ReadProcessorPwrScheme"><code>fun ReadProcessorPwrScheme(uiID: UInt, pMachineProcessorPowerPolicy: CPointer&lt;*&gt;?): UByte<br>fun ReadProcessorPwrScheme(uiID: UInt, pMachineProcessorPowerPolicy: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-readprocessorpwrscheme">Microsoft</a></div>
+<div class="d" id="WriteProcessorPwrScheme"><code>fun WriteProcessorPwrScheme(uiID: UInt, pMachineProcessorPowerPolicy: CPointer&lt;*&gt;?): UByte<br>fun WriteProcessorPwrScheme(uiID: UInt, pMachineProcessorPowerPolicy: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-writeprocessorpwrscheme">Microsoft</a></div>
+<div class="d" id="ValidatePowerPolicies"><code>fun ValidatePowerPolicies(pGlobalPowerPolicy: CPointer&lt;*&gt;?, pPowerPolicy: CPointer&lt;*&gt;?): UByte<br>fun ValidatePowerPolicies(pGlobalPowerPolicy: CValuesRef&lt;*&gt;?, pPowerPolicy: CValuesRef&lt;*&gt;?): UByte</code></div>
+<div class="d" id="PowerIsSettingRangeDefined"><code>fun PowerIsSettingRangeDefined(SubKeyGuid: CPointer&lt;*&gt;?, SettingGuid: CPointer&lt;*&gt;?): UByte<br>fun PowerIsSettingRangeDefined(SubKeyGuid: CValuesRef&lt;*&gt;?, SettingGuid: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerissettingrangedefined">Microsoft</a></div>
+<div class="d" id="PowerSettingAccessCheckEx"><code>fun PowerSettingAccessCheckEx(AccessFlags: Int, PowerGuid: CPointer&lt;*&gt;?, AccessType: UInt): UInt<br>fun PowerSettingAccessCheckEx(AccessFlags: Int, PowerGuid: CValuesRef&lt;*&gt;?, AccessType: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powersettingaccesscheckex">Microsoft</a></div>
+<div class="d" id="PowerSettingAccessCheck"><code>fun PowerSettingAccessCheck(AccessFlags: Int, PowerGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerSettingAccessCheck(AccessFlags: Int, PowerGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powersettingaccesscheck">Microsoft</a></div>
+<div class="d" id="PowerGetUserConfiguredACPowerMode"><code>fun PowerGetUserConfiguredACPowerMode(PowerModeGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerGetUserConfiguredACPowerMode(PowerModeGuid: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="PowerGetUserConfiguredDCPowerMode"><code>fun PowerGetUserConfiguredDCPowerMode(PowerModeGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerGetUserConfiguredDCPowerMode(PowerModeGuid: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="PowerSetUserConfiguredACPowerMode"><code>fun PowerSetUserConfiguredACPowerMode(PowerModeGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerSetUserConfiguredACPowerMode(PowerModeGuid: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="PowerSetUserConfiguredDCPowerMode"><code>fun PowerSetUserConfiguredDCPowerMode(PowerModeGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerSetUserConfiguredDCPowerMode(PowerModeGuid: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="PowerReadACValueIndex"><code>fun PowerReadACValueIndex(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, AcValueIndex: CPointer&lt;*&gt;?): UInt<br>fun PowerReadACValueIndex(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, AcValueIndex: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadacvalueindex">Microsoft</a></div>
+<div class="d" id="PowerReadDCValueIndex"><code>fun PowerReadDCValueIndex(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, DcValueIndex: CPointer&lt;*&gt;?): UInt<br>fun PowerReadDCValueIndex(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, DcValueIndex: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddcvalueindex">Microsoft</a></div>
+<div class="d" id="PowerReadFriendlyName"><code>fun PowerReadFriendlyName(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun PowerReadFriendlyName(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadfriendlyname">Microsoft</a></div>
+<div class="d" id="PowerReadDescription"><code>fun PowerReadDescription(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun PowerReadDescription(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddescription">Microsoft</a></div>
+<div class="d" id="PowerReadPossibleValue"><code>fun PowerReadPossibleValue(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Type: CPointer&lt;*&gt;?, PossibleSettingIndex: UInt, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun PowerReadPossibleValue(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Type: CValuesRef&lt;*&gt;?, PossibleSettingIndex: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadpossiblevalue">Microsoft</a></div>
+<div class="d" id="PowerReadPossibleFriendlyName"><code>fun PowerReadPossibleFriendlyName(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, PossibleSettingIndex: UInt, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun PowerReadPossibleFriendlyName(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, PossibleSettingIndex: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadpossiblefriendlyname">Microsoft</a></div>
+<div class="d" id="PowerReadPossibleDescription"><code>fun PowerReadPossibleDescription(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, PossibleSettingIndex: UInt, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun PowerReadPossibleDescription(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, PossibleSettingIndex: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadpossibledescription">Microsoft</a></div>
+<div class="d" id="PowerReadValueMin"><code>fun PowerReadValueMin(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, ValueMinimum: CPointer&lt;*&gt;?): UInt<br>fun PowerReadValueMin(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, ValueMinimum: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadvaluemin">Microsoft</a></div>
+<div class="d" id="PowerReadValueMax"><code>fun PowerReadValueMax(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, ValueMaximum: CPointer&lt;*&gt;?): UInt<br>fun PowerReadValueMax(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, ValueMaximum: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadvaluemax">Microsoft</a></div>
+<div class="d" id="PowerReadValueIncrement"><code>fun PowerReadValueIncrement(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, ValueIncrement: CPointer&lt;*&gt;?): UInt<br>fun PowerReadValueIncrement(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, ValueIncrement: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadvalueincrement">Microsoft</a></div>
+<div class="d" id="PowerReadValueUnitsSpecifier"><code>fun PowerReadValueUnitsSpecifier(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun PowerReadValueUnitsSpecifier(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadvalueunitsspecifier">Microsoft</a></div>
+<div class="d" id="PowerReadACDefaultIndex"><code>fun PowerReadACDefaultIndex(RootPowerKey: CPointer&lt;*&gt;?, SchemePersonalityGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, AcDefaultIndex: CPointer&lt;*&gt;?): UInt<br>fun PowerReadACDefaultIndex(RootPowerKey: CValuesRef&lt;*&gt;?, SchemePersonalityGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, AcDefaultIndex: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadacdefaultindex">Microsoft</a></div>
+<div class="d" id="PowerReadDCDefaultIndex"><code>fun PowerReadDCDefaultIndex(RootPowerKey: CPointer&lt;*&gt;?, SchemePersonalityGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, DcDefaultIndex: CPointer&lt;*&gt;?): UInt<br>fun PowerReadDCDefaultIndex(RootPowerKey: CValuesRef&lt;*&gt;?, SchemePersonalityGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, DcDefaultIndex: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreaddcdefaultindex">Microsoft</a></div>
+<div class="d" id="PowerReadIconResourceSpecifier"><code>fun PowerReadIconResourceSpecifier(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun PowerReadIconResourceSpecifier(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadiconresourcespecifier">Microsoft</a></div>
+<div class="d" id="PowerReadSettingAttributes"><code>fun PowerReadSettingAttributes(SubGroupGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerReadSettingAttributes(SubGroupGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreadsettingattributes">Microsoft</a></div>
+<div class="d" id="PowerWriteFriendlyName"><code>fun PowerWriteFriendlyName(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun PowerWriteFriendlyName(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritefriendlyname">Microsoft</a></div>
+<div class="d" id="PowerWriteDescription"><code>fun PowerWriteDescription(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun PowerWriteDescription(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritedescription">Microsoft</a></div>
+<div class="d" id="PowerWritePossibleValue"><code>fun PowerWritePossibleValue(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Type: UInt, PossibleSettingIndex: UInt, Buffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun PowerWritePossibleValue(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Type: UInt, PossibleSettingIndex: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritepossiblevalue">Microsoft</a></div>
+<div class="d" id="PowerWritePossibleFriendlyName"><code>fun PowerWritePossibleFriendlyName(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, PossibleSettingIndex: UInt, Buffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun PowerWritePossibleFriendlyName(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, PossibleSettingIndex: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritepossiblefriendlyname">Microsoft</a></div>
+<div class="d" id="PowerWritePossibleDescription"><code>fun PowerWritePossibleDescription(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, PossibleSettingIndex: UInt, Buffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun PowerWritePossibleDescription(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, PossibleSettingIndex: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritepossibledescription">Microsoft</a></div>
+<div class="d" id="PowerWriteValueMin"><code>fun PowerWriteValueMin(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, ValueMinimum: UInt): UInt<br>fun PowerWriteValueMin(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, ValueMinimum: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritevaluemin">Microsoft</a></div>
+<div class="d" id="PowerWriteValueMax"><code>fun PowerWriteValueMax(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, ValueMaximum: UInt): UInt<br>fun PowerWriteValueMax(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, ValueMaximum: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritevaluemax">Microsoft</a></div>
+<div class="d" id="PowerWriteValueIncrement"><code>fun PowerWriteValueIncrement(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, ValueIncrement: UInt): UInt<br>fun PowerWriteValueIncrement(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, ValueIncrement: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritevalueincrement">Microsoft</a></div>
+<div class="d" id="PowerWriteValueUnitsSpecifier"><code>fun PowerWriteValueUnitsSpecifier(RootPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun PowerWriteValueUnitsSpecifier(RootPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritevalueunitsspecifier">Microsoft</a></div>
+<div class="d" id="PowerWriteACDefaultIndex"><code>fun PowerWriteACDefaultIndex(RootSystemPowerKey: CPointer&lt;*&gt;?, SchemePersonalityGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, DefaultAcIndex: UInt): UInt<br>fun PowerWriteACDefaultIndex(RootSystemPowerKey: CValuesRef&lt;*&gt;?, SchemePersonalityGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, DefaultAcIndex: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwriteacdefaultindex">Microsoft</a></div>
+<div class="d" id="PowerWriteDCDefaultIndex"><code>fun PowerWriteDCDefaultIndex(RootSystemPowerKey: CPointer&lt;*&gt;?, SchemePersonalityGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, DefaultDcIndex: UInt): UInt<br>fun PowerWriteDCDefaultIndex(RootSystemPowerKey: CValuesRef&lt;*&gt;?, SchemePersonalityGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, DefaultDcIndex: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritedcdefaultindex">Microsoft</a></div>
+<div class="d" id="PowerWriteIconResourceSpecifier"><code>fun PowerWriteIconResourceSpecifier(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun PowerWriteIconResourceSpecifier(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwriteiconresourcespecifier">Microsoft</a></div>
+<div class="d" id="PowerWriteSettingAttributes"><code>fun PowerWriteSettingAttributes(SubGroupGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Attributes: UInt): UInt<br>fun PowerWriteSettingAttributes(SubGroupGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Attributes: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerwritesettingattributes">Microsoft</a></div>
+<div class="d" id="PowerDuplicateScheme"><code>fun PowerDuplicateScheme(RootPowerKey: CPointer&lt;*&gt;?, SourceSchemeGuid: CPointer&lt;*&gt;?, DestinationSchemeGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerDuplicateScheme(RootPowerKey: CValuesRef&lt;*&gt;?, SourceSchemeGuid: CValuesRef&lt;*&gt;?, DestinationSchemeGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerduplicatescheme">Microsoft</a></div>
+<div class="d" id="PowerImportPowerScheme"><code>fun PowerImportPowerScheme(RootPowerKey: CPointer&lt;*&gt;?, ImportFileNamePath: CPointer&lt;*&gt;?, DestinationSchemeGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerImportPowerScheme(RootPowerKey: CValuesRef&lt;*&gt;?, ImportFileNamePath: CValuesRef&lt;*&gt;?, DestinationSchemeGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerimportpowerscheme">Microsoft</a></div>
+<div class="d" id="PowerDeleteScheme"><code>fun PowerDeleteScheme(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerDeleteScheme(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerdeletescheme">Microsoft</a></div>
+<div class="d" id="PowerRemovePowerSetting"><code>fun PowerRemovePowerSetting(PowerSettingSubKeyGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerRemovePowerSetting(PowerSettingSubKeyGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerremovepowersetting">Microsoft</a></div>
+<div class="d" id="PowerCreateSetting"><code>fun PowerCreateSetting(RootSystemPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerCreateSetting(RootSystemPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powercreatesetting">Microsoft</a></div>
+<div class="d" id="PowerCreatePossibleSetting"><code>fun PowerCreatePossibleSetting(RootSystemPowerKey: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, PossibleSettingIndex: UInt): UInt<br>fun PowerCreatePossibleSetting(RootSystemPowerKey: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, PossibleSettingIndex: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powercreatepossiblesetting">Microsoft</a></div>
+<div class="d" id="PowerEnumerate"><code>fun PowerEnumerate(RootPowerKey: CPointer&lt;*&gt;?, SchemeGuid: CPointer&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CPointer&lt;*&gt;?, AccessFlags: Int, Index: UInt, Buffer: CPointer&lt;*&gt;?, BufferSize: CPointer&lt;*&gt;?): UInt<br>fun PowerEnumerate(RootPowerKey: CValuesRef&lt;*&gt;?, SchemeGuid: CValuesRef&lt;*&gt;?, SubGroupOfPowerSettingsGuid: CValuesRef&lt;*&gt;?, AccessFlags: Int, Index: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferSize: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerenumerate">Microsoft</a></div>
+<div class="d" id="PowerOpenUserPowerKey"><code>fun PowerOpenUserPowerKey(phUserPowerKey: CPointer&lt;*&gt;?, Access: UInt, OpenExisting: Int): UInt<br>fun PowerOpenUserPowerKey(phUserPowerKey: CValuesRef&lt;*&gt;?, Access: UInt, OpenExisting: Int): UInt</code></div>
+<div class="d" id="PowerOpenSystemPowerKey"><code>fun PowerOpenSystemPowerKey(phSystemPowerKey: CPointer&lt;*&gt;?, Access: UInt, OpenExisting: Int): UInt<br>fun PowerOpenSystemPowerKey(phSystemPowerKey: CValuesRef&lt;*&gt;?, Access: UInt, OpenExisting: Int): UInt</code></div>
+<div class="d" id="PowerCanRestoreIndividualDefaultPowerScheme"><code>fun PowerCanRestoreIndividualDefaultPowerScheme(SchemeGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerCanRestoreIndividualDefaultPowerScheme(SchemeGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powercanrestoreindividualdefaultpowerscheme">Microsoft</a></div>
+<div class="d" id="PowerRestoreIndividualDefaultPowerScheme"><code>fun PowerRestoreIndividualDefaultPowerScheme(SchemeGuid: CPointer&lt;*&gt;?): UInt<br>fun PowerRestoreIndividualDefaultPowerScheme(SchemeGuid: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerrestoreindividualdefaultpowerscheme">Microsoft</a></div>
+<div class="d" id="PowerRestoreDefaultPowerSchemes"><code>fun PowerRestoreDefaultPowerSchemes(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerrestoredefaultpowerschemes">Microsoft</a></div>
+<div class="d" id="PowerReplaceDefaultPowerSchemes"><code>fun PowerReplaceDefaultPowerSchemes(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreplacedefaultpowerschemes">Microsoft</a></div>
+<div class="d" id="PowerDeterminePlatformRole"><code>fun PowerDeterminePlatformRole(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerdetermineplatformrole">Microsoft</a></div>
+<div class="d" id="DevicePowerEnumDevices"><code>fun DevicePowerEnumDevices(QueryIndex: UInt, QueryInterpretationFlags: UInt, QueryFlags: UInt, pReturnBuffer: CPointer&lt;*&gt;?, pBufferSize: CPointer&lt;*&gt;?): UByte<br>fun DevicePowerEnumDevices(QueryIndex: UInt, QueryInterpretationFlags: UInt, QueryFlags: UInt, pReturnBuffer: CValuesRef&lt;*&gt;?, pBufferSize: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-devicepowerenumdevices">Microsoft</a></div>
+<div class="d" id="DevicePowerSetDeviceState"><code>fun DevicePowerSetDeviceState(DeviceDescription: CPointer&lt;*&gt;?, SetFlags: UInt, SetData: CPointer&lt;*&gt;?): UInt<br>fun DevicePowerSetDeviceState(DeviceDescription: CValuesRef&lt;*&gt;?, SetFlags: UInt, SetData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-devicepowersetdevicestate">Microsoft</a></div>
+<div class="d" id="DevicePowerOpen"><code>fun DevicePowerOpen(DebugMask: UInt): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-devicepoweropen">Microsoft</a></div>
+<div class="d" id="DevicePowerClose"><code>fun DevicePowerClose(): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-devicepowerclose">Microsoft</a></div>
+<div class="d" id="PowerReportThermalEvent"><code>fun PowerReportThermalEvent(Event: CPointer&lt;*&gt;?): UInt<br>fun PowerReportThermalEvent(Event: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerreportthermalevent">Microsoft</a></div>
+<div class="d" id="RegisterPowerSettingNotification"><code>fun RegisterPowerSettingNotification(hRecipient: CPointer&lt;*&gt;?, PowerSettingGuid: CPointer&lt;*&gt;?, Flags: UInt): Long<br>fun RegisterPowerSettingNotification(hRecipient: CValuesRef&lt;*&gt;?, PowerSettingGuid: CValuesRef&lt;*&gt;?, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerpowersettingnotification">Microsoft</a></div>
+<div class="d" id="UnregisterPowerSettingNotification"><code>fun UnregisterPowerSettingNotification(Handle: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-unregisterpowersettingnotification">Microsoft</a></div>
+<div class="d" id="RegisterSuspendResumeNotification"><code>fun RegisterSuspendResumeNotification(hRecipient: CPointer&lt;*&gt;?, Flags: UInt): Long<br>fun RegisterSuspendResumeNotification(hRecipient: CValuesRef&lt;*&gt;?, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registersuspendresumenotification">Microsoft</a></div>
+<div class="d" id="UnregisterSuspendResumeNotification"><code>fun UnregisterSuspendResumeNotification(Handle: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-unregistersuspendresumenotification">Microsoft</a></div>
+<div class="d" id="RequestWakeupLatency"><code>fun RequestWakeupLatency(latency: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-requestwakeuplatency">Microsoft</a></div>
+<div class="d" id="IsSystemResumeAutomatic"><code>fun IsSystemResumeAutomatic(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-issystemresumeautomatic">Microsoft</a></div>
+<div class="d" id="SetThreadExecutionState"><code>fun SetThreadExecutionState(esFlags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate">Microsoft</a></div>
+<div class="d" id="PowerCreateRequest"><code>fun PowerCreateRequest(Context: CPointer&lt;*&gt;?): COpaquePointer?<br>fun PowerCreateRequest(Context: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-powercreaterequest">Microsoft</a></div>
+<div class="d" id="PowerSetRequest"><code>fun PowerSetRequest(PowerRequest: CPointer&lt;*&gt;?, RequestType: Int): Int<br>fun PowerSetRequest(PowerRequest: CValuesRef&lt;*&gt;?, RequestType: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-powersetrequest">Microsoft</a></div>
+<div class="d" id="PowerClearRequest"><code>fun PowerClearRequest(PowerRequest: CPointer&lt;*&gt;?, RequestType: Int): Int<br>fun PowerClearRequest(PowerRequest: CValuesRef&lt;*&gt;?, RequestType: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-powerclearrequest">Microsoft</a></div>
+<div class="d" id="GetDevicePowerState"><code>fun GetDevicePowerState(hDevice: CPointer&lt;*&gt;?, pfOn: CPointer&lt;*&gt;?): Int<br>fun GetDevicePowerState(hDevice: CValuesRef&lt;*&gt;?, pfOn: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getdevicepowerstate">Microsoft</a></div>
+<div class="d" id="SetSystemPowerState"><code>fun SetSystemPowerState(fSuspend: Int, fForce: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setsystempowerstate">Microsoft</a></div>
+<div class="d" id="GetSystemPowerStatus"><code>fun GetSystemPowerStatus(lpSystemPowerStatus: CPointer&lt;*&gt;?): Int<br>fun GetSystemPowerStatus(lpSystemPowerStatus: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getsystempowerstatus">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="AcpiTimeResolutionMilliseconds"><code>const val AcpiTimeResolutionMilliseconds: Int = 0</code></div>
+<div class="d" id="AcpiTimeResolutionSeconds"><code>const val AcpiTimeResolutionSeconds: Int = 1</code></div>
+<div class="d" id="AcpiTimeResolutionMax"><code>const val AcpiTimeResolutionMax: Int = 2</code></div>
+<div class="d" id="PPM_FIRMWARE_ACPI1C2"><code>const val PPM_FIRMWARE_ACPI1C2: UInt = 0x1u</code></div>
+<div class="d" id="PPM_FIRMWARE_ACPI1C3"><code>const val PPM_FIRMWARE_ACPI1C3: UInt = 0x2u</code></div>
+<div class="d" id="PPM_FIRMWARE_ACPI1TSTATES"><code>const val PPM_FIRMWARE_ACPI1TSTATES: UInt = 0x4u</code></div>
+<div class="d" id="PPM_FIRMWARE_CST"><code>const val PPM_FIRMWARE_CST: UInt = 0x8u</code></div>
+<div class="d" id="PPM_FIRMWARE_CSD"><code>const val PPM_FIRMWARE_CSD: UInt = 0x10u</code></div>
+<div class="d" id="PPM_FIRMWARE_PCT"><code>const val PPM_FIRMWARE_PCT: UInt = 0x20u</code></div>
+<div class="d" id="PPM_FIRMWARE_PSS"><code>const val PPM_FIRMWARE_PSS: UInt = 0x40u</code></div>
+<div class="d" id="PPM_FIRMWARE_XPSS"><code>const val PPM_FIRMWARE_XPSS: UInt = 0x80u</code></div>
+<div class="d" id="PPM_FIRMWARE_PPC"><code>const val PPM_FIRMWARE_PPC: UInt = 0x100u</code></div>
+<div class="d" id="PPM_FIRMWARE_PSD"><code>const val PPM_FIRMWARE_PSD: UInt = 0x200u</code></div>
+<div class="d" id="PPM_FIRMWARE_PTC"><code>const val PPM_FIRMWARE_PTC: UInt = 0x400u</code></div>
+<div class="d" id="PPM_FIRMWARE_TSS"><code>const val PPM_FIRMWARE_TSS: UInt = 0x800u</code></div>
+<div class="d" id="PPM_FIRMWARE_TPC"><code>const val PPM_FIRMWARE_TPC: UInt = 0x1000u</code></div>
+<div class="d" id="PPM_FIRMWARE_TSD"><code>const val PPM_FIRMWARE_TSD: UInt = 0x2000u</code></div>
+<div class="d" id="PPM_FIRMWARE_PCCH"><code>const val PPM_FIRMWARE_PCCH: UInt = 0x4000u</code></div>
+<div class="d" id="PPM_FIRMWARE_PCCP"><code>const val PPM_FIRMWARE_PCCP: UInt = 0x8000u</code></div>
+<div class="d" id="PPM_FIRMWARE_OSC"><code>const val PPM_FIRMWARE_OSC: UInt = 0x10000u</code></div>
+<div class="d" id="PPM_FIRMWARE_PDC"><code>const val PPM_FIRMWARE_PDC: UInt = 0x20000u</code></div>
+<div class="d" id="PPM_FIRMWARE_CPC"><code>const val PPM_FIRMWARE_CPC: UInt = 0x40000u</code></div>
+<div class="d" id="PPM_FIRMWARE_LPI"><code>const val PPM_FIRMWARE_LPI: UInt = 0x80000u</code></div>
+<div class="d" id="PPM_PERFORMANCE_IMPLEMENTATION_NONE"><code>const val PPM_PERFORMANCE_IMPLEMENTATION_NONE: UInt = 0x0u</code></div>
+<div class="d" id="PPM_PERFORMANCE_IMPLEMENTATION_PSTATES"><code>const val PPM_PERFORMANCE_IMPLEMENTATION_PSTATES: UInt = 0x1u</code></div>
+<div class="d" id="PPM_PERFORMANCE_IMPLEMENTATION_PCCV1"><code>const val PPM_PERFORMANCE_IMPLEMENTATION_PCCV1: UInt = 0x2u</code></div>
+<div class="d" id="PPM_PERFORMANCE_IMPLEMENTATION_CPPC"><code>const val PPM_PERFORMANCE_IMPLEMENTATION_CPPC: UInt = 0x3u</code></div>
+<div class="d" id="PPM_PERFORMANCE_IMPLEMENTATION_PEP"><code>const val PPM_PERFORMANCE_IMPLEMENTATION_PEP: UInt = 0x4u</code></div>
+<div class="d" id="PPM_IDLE_IMPLEMENTATION_NONE"><code>const val PPM_IDLE_IMPLEMENTATION_NONE: UInt = 0x0u</code></div>
+<div class="d" id="PPM_IDLE_IMPLEMENTATION_CSTATES"><code>const val PPM_IDLE_IMPLEMENTATION_CSTATES: UInt = 0x1u</code></div>
+<div class="d" id="PPM_IDLE_IMPLEMENTATION_PEP"><code>const val PPM_IDLE_IMPLEMENTATION_PEP: UInt = 0x2u</code></div>
+<div class="d" id="PPM_IDLE_IMPLEMENTATION_MICROPEP"><code>const val PPM_IDLE_IMPLEMENTATION_MICROPEP: UInt = 0x3u</code></div>
+<div class="d" id="PPM_IDLE_IMPLEMENTATION_LPISTATES"><code>const val PPM_IDLE_IMPLEMENTATION_LPISTATES: UInt = 0x4u</code></div>
+<div class="d" id="PPM_PERFSTATE_CHANGE_GUID"><code>val PPM_PERFSTATE_CHANGE_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PPM_PERFSTATE_DOMAIN_CHANGE_GUID"><code>val PPM_PERFSTATE_DOMAIN_CHANGE_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PPM_IDLESTATE_CHANGE_GUID"><code>val PPM_IDLESTATE_CHANGE_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PPM_PERFSTATES_DATA_GUID"><code>val PPM_PERFSTATES_DATA_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PPM_IDLESTATES_DATA_GUID"><code>val PPM_IDLESTATES_DATA_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PPM_IDLE_ACCOUNTING_GUID"><code>val PPM_IDLE_ACCOUNTING_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PPM_IDLE_ACCOUNTING_EX_GUID"><code>val PPM_IDLE_ACCOUNTING_EX_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PPM_THERMALCONSTRAINT_GUID"><code>val PPM_THERMALCONSTRAINT_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PPM_PERFMON_PERFSTATE_GUID"><code>val PPM_PERFMON_PERFSTATE_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PPM_THERMAL_POLICY_CHANGE_GUID"><code>val PPM_THERMAL_POLICY_CHANGE_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PROCESSOR_NUMBER_PKEY"><code>val PROCESSOR_NUMBER_PKEY: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="GUID_DEVICE_BATTERY"><code>val GUID_DEVICE_BATTERY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVICE_APPLICATIONLAUNCH_BUTTON"><code>val GUID_DEVICE_APPLICATIONLAUNCH_BUTTON: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVICE_SYS_BUTTON"><code>val GUID_DEVICE_SYS_BUTTON: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVICE_LID"><code>val GUID_DEVICE_LID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVICE_THERMAL_ZONE"><code>val GUID_DEVICE_THERMAL_ZONE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVICE_FAN"><code>val GUID_DEVICE_FAN: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVICE_PROCESSOR"><code>val GUID_DEVICE_PROCESSOR: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVICE_MEMORY"><code>val GUID_DEVICE_MEMORY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVICE_ACPI_TIME"><code>val GUID_DEVICE_ACPI_TIME: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVICE_MESSAGE_INDICATOR"><code>val GUID_DEVICE_MESSAGE_INDICATOR: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVICE_POWER_ADAPTER"><code>val GUID_DEVICE_POWER_ADAPTER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_CLASS_INPUT"><code>val GUID_CLASS_INPUT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVINTERFACE_THERMAL_COOLING"><code>val GUID_DEVINTERFACE_THERMAL_COOLING: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVINTERFACE_THERMAL_MANAGER"><code>val GUID_DEVINTERFACE_THERMAL_MANAGER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVINTERFACE_POWER_LIMIT"><code>val GUID_DEVINTERFACE_POWER_LIMIT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVINTERFACE_TEMPERATURE_SENSOR"><code>val GUID_DEVINTERFACE_TEMPERATURE_SENSOR: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVINTERFACE_CUSTOMIZED_IO"><code>val GUID_DEVINTERFACE_CUSTOMIZED_IO: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BATTERY_UNKNOWN_CAPACITY"><code>const val BATTERY_UNKNOWN_CAPACITY: UInt = 0xffffffffu</code></div>
+<div class="d" id="UNKNOWN_CAPACITY"><code>const val UNKNOWN_CAPACITY: UInt = 0xffffffffu</code></div>
+<div class="d" id="BATTERY_SYSTEM_BATTERY"><code>const val BATTERY_SYSTEM_BATTERY: UInt = 0x80000000u</code></div>
+<div class="d" id="BATTERY_CAPACITY_RELATIVE"><code>const val BATTERY_CAPACITY_RELATIVE: UInt = 0x40000000u</code></div>
+<div class="d" id="BATTERY_IS_SHORT_TERM"><code>const val BATTERY_IS_SHORT_TERM: UInt = 0x20000000u</code></div>
+<div class="d" id="BATTERY_SEALED"><code>const val BATTERY_SEALED: UInt = 0x10000000u</code></div>
+<div class="d" id="BATTERY_SET_CHARGE_SUPPORTED"><code>const val BATTERY_SET_CHARGE_SUPPORTED: UInt = 0x1u</code></div>
+<div class="d" id="BATTERY_SET_DISCHARGE_SUPPORTED"><code>const val BATTERY_SET_DISCHARGE_SUPPORTED: UInt = 0x2u</code></div>
+<div class="d" id="BATTERY_SET_CHARGINGSOURCE_SUPPORTED"><code>const val BATTERY_SET_CHARGINGSOURCE_SUPPORTED: UInt = 0x4u</code></div>
+<div class="d" id="BATTERY_SET_CHARGER_ID_SUPPORTED"><code>const val BATTERY_SET_CHARGER_ID_SUPPORTED: UInt = 0x8u</code></div>
+<div class="d" id="BATTERY_TEST_EXEMPT"><code>const val BATTERY_TEST_EXEMPT: UInt = 0x10u</code></div>
+<div class="d" id="BATTERY_UNKNOWN_TIME"><code>const val BATTERY_UNKNOWN_TIME: UInt = 0xffffffffu</code></div>
+<div class="d" id="BATTERY_UNKNOWN_CURRENT"><code>const val BATTERY_UNKNOWN_CURRENT: UInt = 0xffffffffu</code></div>
+<div class="d" id="UNKNOWN_CURRENT"><code>const val UNKNOWN_CURRENT: UInt = 0xffffffffu</code></div>
+<div class="d" id="BATTERY_USB_CHARGER_STATUS_FN_DEFAULT_USB"><code>const val BATTERY_USB_CHARGER_STATUS_FN_DEFAULT_USB: UInt = 0x1u</code></div>
+<div class="d" id="BATTERY_USB_CHARGER_STATUS_UCM_PD"><code>const val BATTERY_USB_CHARGER_STATUS_UCM_PD: UInt = 0x2u</code></div>
+<div class="d" id="BATTERY_UNKNOWN_VOLTAGE"><code>const val BATTERY_UNKNOWN_VOLTAGE: UInt = 0xffffffffu</code></div>
+<div class="d" id="BATTERY_UNKNOWN_RATE"><code>const val BATTERY_UNKNOWN_RATE: UInt = 0x80000000u</code></div>
+<div class="d" id="UNKNOWN_RATE"><code>const val UNKNOWN_RATE: UInt = 0x80000000u</code></div>
+<div class="d" id="UNKNOWN_VOLTAGE"><code>const val UNKNOWN_VOLTAGE: UInt = 0xffffffffu</code></div>
+<div class="d" id="BATTERY_POWER_ON_LINE"><code>const val BATTERY_POWER_ON_LINE: UInt = 0x1u</code></div>
+<div class="d" id="BATTERY_DISCHARGING"><code>const val BATTERY_DISCHARGING: UInt = 0x2u</code></div>
+<div class="d" id="BATTERY_CHARGING"><code>const val BATTERY_CHARGING: UInt = 0x4u</code></div>
+<div class="d" id="BATTERY_CRITICAL"><code>const val BATTERY_CRITICAL: UInt = 0x8u</code></div>
+<div class="d" id="MAX_BATTERY_STRING_SIZE"><code>const val MAX_BATTERY_STRING_SIZE: UInt = 0x80u</code></div>
+<div class="d" id="IOCTL_BATTERY_QUERY_TAG"><code>const val IOCTL_BATTERY_QUERY_TAG: UInt = 0x294040u</code> <a href="https://learn.microsoft.com/windows/win32/Power/ioctl-battery-query-tag">Microsoft</a></div>
+<div class="d" id="IOCTL_BATTERY_QUERY_INFORMATION"><code>const val IOCTL_BATTERY_QUERY_INFORMATION: UInt = 0x294044u</code> <a href="https://learn.microsoft.com/windows/win32/Power/ioctl-battery-query-information">Microsoft</a></div>
+<div class="d" id="IOCTL_BATTERY_SET_INFORMATION"><code>const val IOCTL_BATTERY_SET_INFORMATION: UInt = 0x298048u</code> <a href="https://learn.microsoft.com/windows/win32/Power/ioctl-battery-set-information">Microsoft</a></div>
+<div class="d" id="IOCTL_BATTERY_QUERY_STATUS"><code>const val IOCTL_BATTERY_QUERY_STATUS: UInt = 0x29404cu</code> <a href="https://learn.microsoft.com/windows/win32/Power/ioctl-battery-query-status">Microsoft</a></div>
+<div class="d" id="IOCTL_BATTERY_CHARGING_SOURCE_CHANGE"><code>const val IOCTL_BATTERY_CHARGING_SOURCE_CHANGE: UInt = 0x294050u</code></div>
+<div class="d" id="BATTERY_TAG_INVALID"><code>const val BATTERY_TAG_INVALID: UInt = 0x0u</code></div>
+<div class="d" id="IOCTL_QUERY_CUSTOMIZED_IO_CAPABILITIES"><code>const val IOCTL_QUERY_CUSTOMIZED_IO_CAPABILITIES: UInt = 0x294280u</code></div>
+<div class="d" id="IOCTL_QUERY_CUSTOMIZED_INPUT_FROM_PLATFORM"><code>const val IOCTL_QUERY_CUSTOMIZED_INPUT_FROM_PLATFORM: UInt = 0x294284u</code></div>
+<div class="d" id="IOCTL_SEND_CUSTOMIZED_OUTPUT_TO_PLATFORM"><code>const val IOCTL_SEND_CUSTOMIZED_OUTPUT_TO_PLATFORM: UInt = 0x298288u</code></div>
+<div class="d" id="MAX_ACTIVE_COOLING_LEVELS"><code>const val MAX_ACTIVE_COOLING_LEVELS: UInt = 0xau</code></div>
+<div class="d" id="ACTIVE_COOLING"><code>const val ACTIVE_COOLING: UInt = 0x0u</code></div>
+<div class="d" id="PASSIVE_COOLING"><code>const val PASSIVE_COOLING: UInt = 0x1u</code></div>
+<div class="d" id="THERMAL_WAIT_READ_TIMEOUT_IMMEDIATE"><code>const val THERMAL_WAIT_READ_TIMEOUT_IMMEDIATE: UInt = 0x0u</code></div>
+<div class="d" id="THERMAL_WAIT_READ_TIMEOUT_NONE"><code>const val THERMAL_WAIT_READ_TIMEOUT_NONE: UInt = 0xffffffffu</code></div>
+<div class="d" id="TZ_ACTIVATION_REASON_THERMAL"><code>const val TZ_ACTIVATION_REASON_THERMAL: UInt = 0x1u</code></div>
+<div class="d" id="TZ_ACTIVATION_REASON_CURRENT"><code>const val TZ_ACTIVATION_REASON_CURRENT: UInt = 0x2u</code></div>
+<div class="d" id="THERMAL_POLICY_VERSION_1"><code>const val THERMAL_POLICY_VERSION_1: UInt = 0x1u</code></div>
+<div class="d" id="THERMAL_POLICY_VERSION_2"><code>const val THERMAL_POLICY_VERSION_2: UInt = 0x2u</code></div>
+<div class="d" id="IOCTL_THERMAL_QUERY_INFORMATION"><code>const val IOCTL_THERMAL_QUERY_INFORMATION: UInt = 0x294080u</code></div>
+<div class="d" id="IOCTL_THERMAL_SET_COOLING_POLICY"><code>const val IOCTL_THERMAL_SET_COOLING_POLICY: UInt = 0x298084u</code></div>
+<div class="d" id="IOCTL_RUN_ACTIVE_COOLING_METHOD"><code>const val IOCTL_RUN_ACTIVE_COOLING_METHOD: UInt = 0x298088u</code></div>
+<div class="d" id="IOCTL_THERMAL_SET_PASSIVE_LIMIT"><code>const val IOCTL_THERMAL_SET_PASSIVE_LIMIT: UInt = 0x29808cu</code></div>
+<div class="d" id="IOCTL_THERMAL_READ_TEMPERATURE"><code>const val IOCTL_THERMAL_READ_TEMPERATURE: UInt = 0x294090u</code></div>
+<div class="d" id="IOCTL_THERMAL_READ_POLICY"><code>const val IOCTL_THERMAL_READ_POLICY: UInt = 0x294094u</code></div>
+<div class="d" id="IOCTL_QUERY_LID"><code>const val IOCTL_QUERY_LID: UInt = 0x2940c0u</code></div>
+<div class="d" id="IOCTL_NOTIFY_SWITCH_EVENT"><code>const val IOCTL_NOTIFY_SWITCH_EVENT: UInt = 0x294100u</code></div>
+<div class="d" id="IOCTL_GET_SYS_BUTTON_CAPS"><code>const val IOCTL_GET_SYS_BUTTON_CAPS: UInt = 0x294140u</code></div>
+<div class="d" id="IOCTL_GET_SYS_BUTTON_EVENT"><code>const val IOCTL_GET_SYS_BUTTON_EVENT: UInt = 0x294144u</code></div>
+<div class="d" id="SYS_BUTTON_POWER"><code>const val SYS_BUTTON_POWER: UInt = 0x1u</code></div>
+<div class="d" id="SYS_BUTTON_SLEEP"><code>const val SYS_BUTTON_SLEEP: UInt = 0x2u</code></div>
+<div class="d" id="SYS_BUTTON_LID"><code>const val SYS_BUTTON_LID: UInt = 0x4u</code></div>
+<div class="d" id="SYS_BUTTON_WAKE"><code>const val SYS_BUTTON_WAKE: UInt = 0x80000000u</code></div>
+<div class="d" id="SYS_BUTTON_LID_STATE_MASK"><code>const val SYS_BUTTON_LID_STATE_MASK: UInt = 0x30000u</code></div>
+<div class="d" id="SYS_BUTTON_LID_OPEN"><code>const val SYS_BUTTON_LID_OPEN: UInt = 0x10000u</code></div>
+<div class="d" id="SYS_BUTTON_LID_CLOSED"><code>const val SYS_BUTTON_LID_CLOSED: UInt = 0x20000u</code></div>
+<div class="d" id="SYS_BUTTON_LID_INITIAL"><code>const val SYS_BUTTON_LID_INITIAL: UInt = 0x40000u</code></div>
+<div class="d" id="SYS_BUTTON_LID_CHANGED"><code>const val SYS_BUTTON_LID_CHANGED: UInt = 0x80000u</code></div>
+<div class="d" id="IOCTL_GET_PROCESSOR_OBJ_INFO"><code>const val IOCTL_GET_PROCESSOR_OBJ_INFO: UInt = 0x294180u</code></div>
+<div class="d" id="THERMAL_COOLING_INTERFACE_VERSION"><code>const val THERMAL_COOLING_INTERFACE_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="THERMAL_DEVICE_INTERFACE_VERSION"><code>const val THERMAL_DEVICE_INTERFACE_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="POWER_LIMIT_INTERFACE_VERSION"><code>const val POWER_LIMIT_INTERFACE_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="IOCTL_SET_SYS_MESSAGE_INDICATOR"><code>const val IOCTL_SET_SYS_MESSAGE_INDICATOR: UInt = 0x2981c0u</code></div>
+<div class="d" id="IOCTL_SET_WAKE_ALARM_VALUE"><code>const val IOCTL_SET_WAKE_ALARM_VALUE: UInt = 0x298200u</code></div>
+<div class="d" id="IOCTL_SET_WAKE_ALARM_POLICY"><code>const val IOCTL_SET_WAKE_ALARM_POLICY: UInt = 0x298204u</code></div>
+<div class="d" id="IOCTL_GET_WAKE_ALARM_VALUE"><code>const val IOCTL_GET_WAKE_ALARM_VALUE: UInt = 0x29c208u</code></div>
+<div class="d" id="IOCTL_GET_WAKE_ALARM_POLICY"><code>const val IOCTL_GET_WAKE_ALARM_POLICY: UInt = 0x29c20cu</code></div>
+<div class="d" id="ACPI_TIME_ADJUST_DAYLIGHT"><code>const val ACPI_TIME_ADJUST_DAYLIGHT: UInt = 0x1u</code></div>
+<div class="d" id="ACPI_TIME_IN_DAYLIGHT"><code>const val ACPI_TIME_IN_DAYLIGHT: UInt = 0x2u</code></div>
+<div class="d" id="ACPI_TIME_ZONE_UNKNOWN"><code>const val ACPI_TIME_ZONE_UNKNOWN: UInt = 0x7ffu</code></div>
+<div class="d" id="IOCTL_ACPI_GET_REAL_TIME"><code>const val IOCTL_ACPI_GET_REAL_TIME: UInt = 0x294210u</code></div>
+<div class="d" id="IOCTL_ACPI_SET_REAL_TIME"><code>const val IOCTL_ACPI_SET_REAL_TIME: UInt = 0x298214u</code></div>
+<div class="d" id="IOCTL_GET_WAKE_ALARM_SYSTEM_POWERSTATE"><code>const val IOCTL_GET_WAKE_ALARM_SYSTEM_POWERSTATE: UInt = 0x294218u</code></div>
+<div class="d" id="IOCTL_GET_ACPI_TIME_AND_ALARM_CAPABILITIES"><code>const val IOCTL_GET_ACPI_TIME_AND_ALARM_CAPABILITIES: UInt = 0x29421cu</code></div>
+<div class="d" id="BATTERY_STATUS_WMI_GUID"><code>val BATTERY_STATUS_WMI_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BATTERY_RUNTIME_WMI_GUID"><code>val BATTERY_RUNTIME_WMI_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BATTERY_TEMPERATURE_WMI_GUID"><code>val BATTERY_TEMPERATURE_WMI_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BATTERY_FULL_CHARGED_CAPACITY_WMI_GUID"><code>val BATTERY_FULL_CHARGED_CAPACITY_WMI_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BATTERY_CYCLE_COUNT_WMI_GUID"><code>val BATTERY_CYCLE_COUNT_WMI_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BATTERY_STATIC_DATA_WMI_GUID"><code>val BATTERY_STATIC_DATA_WMI_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BATTERY_STATUS_CHANGE_WMI_GUID"><code>val BATTERY_STATUS_CHANGE_WMI_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BATTERY_TAG_CHANGE_WMI_GUID"><code>val BATTERY_TAG_CHANGE_WMI_GUID: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="BATTERY_NOTIFY_VERSION_1"><code>const val BATTERY_NOTIFY_VERSION_1: UInt = 0x1u</code></div>
+<div class="d" id="BATTERY_NOTIFY_VERSION_2"><code>const val BATTERY_NOTIFY_VERSION_2: UInt = 0x2u</code></div>
+<div class="d" id="CHARGE_REQUIREMENT_MAX_POWER_SOURCE_TYPES"><code>const val CHARGE_REQUIREMENT_MAX_POWER_SOURCE_TYPES: UInt = 0x2u</code></div>
+<div class="d" id="BATTERY_MINIPORT_UPDATE_DATA_VER_1"><code>const val BATTERY_MINIPORT_UPDATE_DATA_VER_1: UInt = 0x1u</code></div>
+<div class="d" id="BATTERY_MINIPORT_UPDATE_DATA_VER_2"><code>const val BATTERY_MINIPORT_UPDATE_DATA_VER_2: UInt = 0x2u</code></div>
+<div class="d" id="BATTERY_CLASS_MAJOR_VERSION"><code>const val BATTERY_CLASS_MAJOR_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="BATTERY_CLASS_MINOR_VERSION"><code>const val BATTERY_CLASS_MINOR_VERSION: UInt = 0x0u</code></div>
+<div class="d" id="BATTERY_CLASS_MINOR_VERSION_1"><code>const val BATTERY_CLASS_MINOR_VERSION_1: UInt = 0x1u</code></div>
+<div class="d" id="BATTERY_CLASS_MINOR_VERSION_2"><code>const val BATTERY_CLASS_MINOR_VERSION_2: UInt = 0x2u</code></div>
+<div class="d" id="ADAPTER_CLASS_MAJOR_VERSION"><code>const val ADAPTER_CLASS_MAJOR_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="ADAPTER_CLASS_MINOR_VERSION"><code>const val ADAPTER_CLASS_MINOR_VERSION: UInt = 0x0u</code></div>
+<div class="d" id="GUID_DEVICE_ENERGY_METER"><code>val GUID_DEVICE_ENERGY_METER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IOCTL_EMI_GET_VERSION"><code>const val IOCTL_EMI_GET_VERSION: UInt = 0x224000u</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ni-emi-ioctl_emi_get_version">Microsoft</a></div>
+<div class="d" id="IOCTL_EMI_GET_METADATA_SIZE"><code>const val IOCTL_EMI_GET_METADATA_SIZE: UInt = 0x224004u</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ni-emi-ioctl_emi_get_metadata_size">Microsoft</a></div>
+<div class="d" id="IOCTL_EMI_GET_METADATA"><code>const val IOCTL_EMI_GET_METADATA: UInt = 0x224008u</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ni-emi-ioctl_emi_get_metadata">Microsoft</a></div>
+<div class="d" id="IOCTL_EMI_GET_MEASUREMENT"><code>const val IOCTL_EMI_GET_MEASUREMENT: UInt = 0x22400cu</code> <a href="https://learn.microsoft.com/windows/win32/api/emi/ni-emi-ioctl_emi_get_measurement">Microsoft</a></div>
+<div class="d" id="EMI_NAME_MAX"><code>const val EMI_NAME_MAX: UInt = 0x10u</code></div>
+<div class="d" id="EMI_VERSION_V1"><code>const val EMI_VERSION_V1: UInt = 0x1u</code></div>
+<div class="d" id="EMI_VERSION_V2"><code>const val EMI_VERSION_V2: UInt = 0x2u</code></div>
+<div class="d" id="EFFECTIVE_POWER_MODE_V1"><code>const val EFFECTIVE_POWER_MODE_V1: UInt = 0x1u</code></div>
+<div class="d" id="EFFECTIVE_POWER_MODE_V2"><code>const val EFFECTIVE_POWER_MODE_V2: UInt = 0x2u</code></div>
+<div class="d" id="EnableSysTrayBatteryMeter"><code>const val EnableSysTrayBatteryMeter: UInt = 0x1u</code></div>
+<div class="d" id="EnableMultiBatteryDisplay"><code>const val EnableMultiBatteryDisplay: UInt = 0x2u</code></div>
+<div class="d" id="EnablePasswordLogon"><code>const val EnablePasswordLogon: UInt = 0x4u</code></div>
+<div class="d" id="EnableWakeOnRing"><code>const val EnableWakeOnRing: UInt = 0x8u</code></div>
+<div class="d" id="EnableVideoDimDisplay"><code>const val EnableVideoDimDisplay: UInt = 0x10u</code></div>
+<div class="d" id="POWER_ATTRIBUTE_HIDE"><code>const val POWER_ATTRIBUTE_HIDE: UInt = 0x1u</code></div>
+<div class="d" id="POWER_ATTRIBUTE_SHOW_AOAC"><code>const val POWER_ATTRIBUTE_SHOW_AOAC: UInt = 0x2u</code></div>
+<div class="d" id="DEVICEPOWER_HARDWAREID"><code>const val DEVICEPOWER_HARDWAREID: UInt = 0x80000000u</code></div>
+<div class="d" id="DEVICEPOWER_AND_OPERATION"><code>const val DEVICEPOWER_AND_OPERATION: UInt = 0x40000000u</code></div>
+<div class="d" id="DEVICEPOWER_FILTER_DEVICES_PRESENT"><code>const val DEVICEPOWER_FILTER_DEVICES_PRESENT: UInt = 0x20000000u</code></div>
+<div class="d" id="DEVICEPOWER_FILTER_HARDWARE"><code>const val DEVICEPOWER_FILTER_HARDWARE: UInt = 0x10000000u</code></div>
+<div class="d" id="DEVICEPOWER_FILTER_WAKEENABLED"><code>const val DEVICEPOWER_FILTER_WAKEENABLED: UInt = 0x8000000u</code></div>
+<div class="d" id="DEVICEPOWER_FILTER_WAKEPROGRAMMABLE"><code>const val DEVICEPOWER_FILTER_WAKEPROGRAMMABLE: UInt = 0x4000000u</code></div>
+<div class="d" id="DEVICEPOWER_FILTER_ON_NAME"><code>const val DEVICEPOWER_FILTER_ON_NAME: UInt = 0x2000000u</code></div>
+<div class="d" id="DEVICEPOWER_SET_WAKEENABLED"><code>const val DEVICEPOWER_SET_WAKEENABLED: UInt = 0x1u</code></div>
+<div class="d" id="DEVICEPOWER_CLEAR_WAKEENABLED"><code>const val DEVICEPOWER_CLEAR_WAKEENABLED: UInt = 0x2u</code></div>
+<div class="d" id="THERMAL_EVENT_VERSION"><code>const val THERMAL_EVENT_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="BatteryChargingSourceType_AC"><code>const val BatteryChargingSourceType_AC: Int = 1</code></div>
+<div class="d" id="BatteryChargingSourceType_USB"><code>const val BatteryChargingSourceType_USB: Int = 2</code></div>
+<div class="d" id="BatteryChargingSourceType_Wireless"><code>const val BatteryChargingSourceType_Wireless: Int = 3</code></div>
+<div class="d" id="BatteryChargingSourceType_Max"><code>const val BatteryChargingSourceType_Max: Int = 4</code></div>
+<div class="d" id="BatteryInformation"><code>const val BatteryInformation: Int = 0</code></div>
+<div class="d" id="BatteryGranularityInformation"><code>const val BatteryGranularityInformation: Int = 1</code></div>
+<div class="d" id="BatteryTemperature"><code>const val BatteryTemperature: Int = 2</code></div>
+<div class="d" id="BatteryEstimatedTime"><code>const val BatteryEstimatedTime: Int = 3</code></div>
+<div class="d" id="BatteryDeviceName"><code>const val BatteryDeviceName: Int = 4</code></div>
+<div class="d" id="BatteryManufactureDate"><code>const val BatteryManufactureDate: Int = 5</code></div>
+<div class="d" id="BatteryManufactureName"><code>const val BatteryManufactureName: Int = 6</code></div>
+<div class="d" id="BatteryUniqueID"><code>const val BatteryUniqueID: Int = 7</code></div>
+<div class="d" id="BatterySerialNumber"><code>const val BatterySerialNumber: Int = 8</code></div>
+<div class="d" id="BatteryCriticalBias"><code>const val BatteryCriticalBias: Int = 0</code></div>
+<div class="d" id="BatteryCharge"><code>const val BatteryCharge: Int = 1</code></div>
+<div class="d" id="BatteryDischarge"><code>const val BatteryDischarge: Int = 2</code></div>
+<div class="d" id="BatteryChargingSource"><code>const val BatteryChargingSource: Int = 3</code></div>
+<div class="d" id="BatteryChargerId"><code>const val BatteryChargerId: Int = 4</code></div>
+<div class="d" id="BatteryChargerStatus"><code>const val BatteryChargerStatus: Int = 5</code></div>
+<div class="d" id="PDCAP_D0_SUPPORTED"><code>const val PDCAP_D0_SUPPORTED: UInt = 0x1u</code></div>
+<div class="d" id="PDCAP_D1_SUPPORTED"><code>const val PDCAP_D1_SUPPORTED: UInt = 0x2u</code></div>
+<div class="d" id="PDCAP_D2_SUPPORTED"><code>const val PDCAP_D2_SUPPORTED: UInt = 0x4u</code></div>
+<div class="d" id="PDCAP_D3_SUPPORTED"><code>const val PDCAP_D3_SUPPORTED: UInt = 0x8u</code></div>
+<div class="d" id="PDCAP_WAKE_FROM_D0_SUPPORTED"><code>const val PDCAP_WAKE_FROM_D0_SUPPORTED: UInt = 0x10u</code></div>
+<div class="d" id="PDCAP_WAKE_FROM_D1_SUPPORTED"><code>const val PDCAP_WAKE_FROM_D1_SUPPORTED: UInt = 0x20u</code></div>
+<div class="d" id="PDCAP_WAKE_FROM_D2_SUPPORTED"><code>const val PDCAP_WAKE_FROM_D2_SUPPORTED: UInt = 0x40u</code></div>
+<div class="d" id="PDCAP_WAKE_FROM_D3_SUPPORTED"><code>const val PDCAP_WAKE_FROM_D3_SUPPORTED: UInt = 0x80u</code></div>
+<div class="d" id="PDCAP_WARM_EJECT_SUPPORTED"><code>const val PDCAP_WARM_EJECT_SUPPORTED: UInt = 0x100u</code></div>
+<div class="d" id="PDCAP_S0_SUPPORTED"><code>const val PDCAP_S0_SUPPORTED: UInt = 0x10000u</code></div>
+<div class="d" id="PDCAP_S1_SUPPORTED"><code>const val PDCAP_S1_SUPPORTED: UInt = 0x20000u</code></div>
+<div class="d" id="PDCAP_S2_SUPPORTED"><code>const val PDCAP_S2_SUPPORTED: UInt = 0x40000u</code></div>
+<div class="d" id="PDCAP_S3_SUPPORTED"><code>const val PDCAP_S3_SUPPORTED: UInt = 0x80000u</code></div>
+<div class="d" id="PDCAP_WAKE_FROM_S0_SUPPORTED"><code>const val PDCAP_WAKE_FROM_S0_SUPPORTED: UInt = 0x100000u</code></div>
+<div class="d" id="PDCAP_WAKE_FROM_S1_SUPPORTED"><code>const val PDCAP_WAKE_FROM_S1_SUPPORTED: UInt = 0x200000u</code></div>
+<div class="d" id="PDCAP_WAKE_FROM_S2_SUPPORTED"><code>const val PDCAP_WAKE_FROM_S2_SUPPORTED: UInt = 0x400000u</code></div>
+<div class="d" id="PDCAP_WAKE_FROM_S3_SUPPORTED"><code>const val PDCAP_WAKE_FROM_S3_SUPPORTED: UInt = 0x800000u</code></div>
+<div class="d" id="PDCAP_S4_SUPPORTED"><code>const val PDCAP_S4_SUPPORTED: UInt = 0x1000000u</code></div>
+<div class="d" id="PDCAP_S5_SUPPORTED"><code>const val PDCAP_S5_SUPPORTED: UInt = 0x2000000u</code></div>
+<div class="d" id="PowerDeviceUnspecified"><code>const val PowerDeviceUnspecified: Int = 0</code></div>
+<div class="d" id="PowerDeviceD0"><code>const val PowerDeviceD0: Int = 1</code></div>
+<div class="d" id="PowerDeviceD1"><code>const val PowerDeviceD1: Int = 2</code></div>
+<div class="d" id="PowerDeviceD2"><code>const val PowerDeviceD2: Int = 3</code></div>
+<div class="d" id="PowerDeviceD3"><code>const val PowerDeviceD3: Int = 4</code></div>
+<div class="d" id="PowerDeviceMaximum"><code>const val PowerDeviceMaximum: Int = 5</code></div>
+<div class="d" id="EffectivePowerModeBatterySaver"><code>const val EffectivePowerModeBatterySaver: Int = 0</code></div>
+<div class="d" id="EffectivePowerModeEnergySaverHighSavings"><code>const val EffectivePowerModeEnergySaverHighSavings: Int = 0</code></div>
+<div class="d" id="EffectivePowerModeBetterBattery"><code>const val EffectivePowerModeBetterBattery: Int = 1</code></div>
+<div class="d" id="EffectivePowerModeEnergySaverStandard"><code>const val EffectivePowerModeEnergySaverStandard: Int = 1</code></div>
+<div class="d" id="EffectivePowerModeBalanced"><code>const val EffectivePowerModeBalanced: Int = 2</code></div>
+<div class="d" id="EffectivePowerModeHighPerformance"><code>const val EffectivePowerModeHighPerformance: Int = 3</code></div>
+<div class="d" id="EffectivePowerModeMaxPerformance"><code>const val EffectivePowerModeMaxPerformance: Int = 4</code></div>
+<div class="d" id="EffectivePowerModeGameMode"><code>const val EffectivePowerModeGameMode: Int = 5</code></div>
+<div class="d" id="EffectivePowerModeMixedReality"><code>const val EffectivePowerModeMixedReality: Int = 6</code></div>
+<div class="d" id="EmiMeasurementUnitPicowattHours"><code>const val EmiMeasurementUnitPicowattHours: Int = 0</code></div>
+<div class="d" id="ES_AWAYMODE_REQUIRED"><code>const val ES_AWAYMODE_REQUIRED: UInt = 0x40u</code></div>
+<div class="d" id="ES_CONTINUOUS"><code>const val ES_CONTINUOUS: UInt = 0x80000000u</code></div>
+<div class="d" id="ES_DISPLAY_REQUIRED"><code>const val ES_DISPLAY_REQUIRED: UInt = 0x2u</code></div>
+<div class="d" id="ES_SYSTEM_REQUIRED"><code>const val ES_SYSTEM_REQUIRED: UInt = 0x1u</code></div>
+<div class="d" id="ES_USER_PRESENT"><code>const val ES_USER_PRESENT: UInt = 0x4u</code></div>
+<div class="d" id="LT_DONT_CARE"><code>const val LT_DONT_CARE: Int = 0</code></div>
+<div class="d" id="LT_LOWEST_LATENCY"><code>const val LT_LOWEST_LATENCY: Int = 1</code></div>
+<div class="d" id="PowerActionNone"><code>const val PowerActionNone: Int = 0</code></div>
+<div class="d" id="PowerActionReserved"><code>const val PowerActionReserved: Int = 1</code></div>
+<div class="d" id="PowerActionSleep"><code>const val PowerActionSleep: Int = 2</code></div>
+<div class="d" id="PowerActionHibernate"><code>const val PowerActionHibernate: Int = 3</code></div>
+<div class="d" id="PowerActionShutdown"><code>const val PowerActionShutdown: Int = 4</code></div>
+<div class="d" id="PowerActionShutdownReset"><code>const val PowerActionShutdownReset: Int = 5</code></div>
+<div class="d" id="PowerActionShutdownOff"><code>const val PowerActionShutdownOff: Int = 6</code></div>
+<div class="d" id="PowerActionWarmEject"><code>const val PowerActionWarmEject: Int = 7</code></div>
+<div class="d" id="PowerActionDisplayOff"><code>const val PowerActionDisplayOff: Int = 8</code></div>
+<div class="d" id="POWER_FORCE_TRIGGER_RESET"><code>const val POWER_FORCE_TRIGGER_RESET: UInt = 0x80000000u</code></div>
+<div class="d" id="POWER_LEVEL_USER_NOTIFY_EXEC"><code>const val POWER_LEVEL_USER_NOTIFY_EXEC: UInt = 0x4u</code></div>
+<div class="d" id="POWER_LEVEL_USER_NOTIFY_SOUND"><code>const val POWER_LEVEL_USER_NOTIFY_SOUND: UInt = 0x2u</code></div>
+<div class="d" id="POWER_LEVEL_USER_NOTIFY_TEXT"><code>const val POWER_LEVEL_USER_NOTIFY_TEXT: UInt = 0x1u</code></div>
+<div class="d" id="POWER_USER_NOTIFY_BUTTON"><code>const val POWER_USER_NOTIFY_BUTTON: UInt = 0x8u</code></div>
+<div class="d" id="POWER_USER_NOTIFY_SHUTDOWN"><code>const val POWER_USER_NOTIFY_SHUTDOWN: UInt = 0x10u</code></div>
+<div class="d" id="PO_TZ_ACTIVE"><code>const val PO_TZ_ACTIVE: UShort = 0u</code></div>
+<div class="d" id="PO_TZ_PASSIVE"><code>const val PO_TZ_PASSIVE: UShort = 1u</code></div>
+<div class="d" id="PO_TZ_INVALID_MODE"><code>const val PO_TZ_INVALID_MODE: UShort = 2u</code></div>
+<div class="d" id="ACCESS_AC_POWER_SETTING_INDEX"><code>const val ACCESS_AC_POWER_SETTING_INDEX: Int = 0</code></div>
+<div class="d" id="ACCESS_DC_POWER_SETTING_INDEX"><code>const val ACCESS_DC_POWER_SETTING_INDEX: Int = 1</code></div>
+<div class="d" id="ACCESS_FRIENDLY_NAME"><code>const val ACCESS_FRIENDLY_NAME: Int = 2</code></div>
+<div class="d" id="ACCESS_DESCRIPTION"><code>const val ACCESS_DESCRIPTION: Int = 3</code></div>
+<div class="d" id="ACCESS_POSSIBLE_POWER_SETTING"><code>const val ACCESS_POSSIBLE_POWER_SETTING: Int = 4</code></div>
+<div class="d" id="ACCESS_POSSIBLE_POWER_SETTING_FRIENDLY_NAME"><code>const val ACCESS_POSSIBLE_POWER_SETTING_FRIENDLY_NAME: Int = 5</code></div>
+<div class="d" id="ACCESS_POSSIBLE_POWER_SETTING_DESCRIPTION"><code>const val ACCESS_POSSIBLE_POWER_SETTING_DESCRIPTION: Int = 6</code></div>
+<div class="d" id="ACCESS_DEFAULT_AC_POWER_SETTING"><code>const val ACCESS_DEFAULT_AC_POWER_SETTING: Int = 7</code></div>
+<div class="d" id="ACCESS_DEFAULT_DC_POWER_SETTING"><code>const val ACCESS_DEFAULT_DC_POWER_SETTING: Int = 8</code></div>
+<div class="d" id="ACCESS_POSSIBLE_VALUE_MIN"><code>const val ACCESS_POSSIBLE_VALUE_MIN: Int = 9</code></div>
+<div class="d" id="ACCESS_POSSIBLE_VALUE_MAX"><code>const val ACCESS_POSSIBLE_VALUE_MAX: Int = 10</code></div>
+<div class="d" id="ACCESS_POSSIBLE_VALUE_INCREMENT"><code>const val ACCESS_POSSIBLE_VALUE_INCREMENT: Int = 11</code></div>
+<div class="d" id="ACCESS_POSSIBLE_VALUE_UNITS"><code>const val ACCESS_POSSIBLE_VALUE_UNITS: Int = 12</code></div>
+<div class="d" id="ACCESS_ICON_RESOURCE"><code>const val ACCESS_ICON_RESOURCE: Int = 13</code></div>
+<div class="d" id="ACCESS_DEFAULT_SECURITY_DESCRIPTOR"><code>const val ACCESS_DEFAULT_SECURITY_DESCRIPTOR: Int = 14</code></div>
+<div class="d" id="ACCESS_ATTRIBUTES"><code>const val ACCESS_ATTRIBUTES: Int = 15</code></div>
+<div class="d" id="ACCESS_SCHEME"><code>const val ACCESS_SCHEME: Int = 16</code></div>
+<div class="d" id="ACCESS_SUBGROUP"><code>const val ACCESS_SUBGROUP: Int = 17</code></div>
+<div class="d" id="ACCESS_INDIVIDUAL_SETTING"><code>const val ACCESS_INDIVIDUAL_SETTING: Int = 18</code></div>
+<div class="d" id="ACCESS_ACTIVE_SCHEME"><code>const val ACCESS_ACTIVE_SCHEME: Int = 19</code></div>
+<div class="d" id="ACCESS_CREATE_SCHEME"><code>const val ACCESS_CREATE_SCHEME: Int = 20</code></div>
+<div class="d" id="ACCESS_AC_POWER_SETTING_MAX"><code>const val ACCESS_AC_POWER_SETTING_MAX: Int = 21</code></div>
+<div class="d" id="ACCESS_DC_POWER_SETTING_MAX"><code>const val ACCESS_DC_POWER_SETTING_MAX: Int = 22</code></div>
+<div class="d" id="ACCESS_AC_POWER_SETTING_MIN"><code>const val ACCESS_AC_POWER_SETTING_MIN: Int = 23</code></div>
+<div class="d" id="ACCESS_DC_POWER_SETTING_MIN"><code>const val ACCESS_DC_POWER_SETTING_MIN: Int = 24</code></div>
+<div class="d" id="ACCESS_PROFILE"><code>const val ACCESS_PROFILE: Int = 25</code></div>
+<div class="d" id="ACCESS_OVERLAY_SCHEME"><code>const val ACCESS_OVERLAY_SCHEME: Int = 26</code></div>
+<div class="d" id="ACCESS_POWER_MODE"><code>const val ACCESS_POWER_MODE: Int = 26</code></div>
+<div class="d" id="ACCESS_ACTIVE_OVERLAY_SCHEME"><code>const val ACCESS_ACTIVE_OVERLAY_SCHEME: Int = 27</code></div>
+<div class="d" id="SystemPowerPolicyAc"><code>const val SystemPowerPolicyAc: Int = 0</code></div>
+<div class="d" id="SystemPowerPolicyDc"><code>const val SystemPowerPolicyDc: Int = 1</code></div>
+<div class="d" id="VerifySystemPolicyAc"><code>const val VerifySystemPolicyAc: Int = 2</code></div>
+<div class="d" id="VerifySystemPolicyDc"><code>const val VerifySystemPolicyDc: Int = 3</code></div>
+<div class="d" id="SystemPowerCapabilities"><code>const val SystemPowerCapabilities: Int = 4</code></div>
+<div class="d" id="SystemBatteryState"><code>const val SystemBatteryState: Int = 5</code></div>
+<div class="d" id="SystemPowerStateHandler"><code>const val SystemPowerStateHandler: Int = 6</code></div>
+<div class="d" id="ProcessorStateHandler"><code>const val ProcessorStateHandler: Int = 7</code></div>
+<div class="d" id="SystemPowerPolicyCurrent"><code>const val SystemPowerPolicyCurrent: Int = 8</code></div>
+<div class="d" id="AdministratorPowerPolicy"><code>const val AdministratorPowerPolicy: Int = 9</code></div>
+<div class="d" id="SystemReserveHiberFile"><code>const val SystemReserveHiberFile: Int = 10</code></div>
+<div class="d" id="ProcessorInformation"><code>const val ProcessorInformation: Int = 11</code></div>
+<div class="d" id="SystemPowerInformation"><code>const val SystemPowerInformation: Int = 12</code></div>
+<div class="d" id="ProcessorStateHandler2"><code>const val ProcessorStateHandler2: Int = 13</code></div>
+<div class="d" id="LastWakeTime"><code>const val LastWakeTime: Int = 14</code></div>
+<div class="d" id="LastSleepTime"><code>const val LastSleepTime: Int = 15</code></div>
+<div class="d" id="SystemExecutionState"><code>const val SystemExecutionState: Int = 16</code></div>
+<div class="d" id="SystemPowerStateNotifyHandler"><code>const val SystemPowerStateNotifyHandler: Int = 17</code></div>
+<div class="d" id="ProcessorPowerPolicyAc"><code>const val ProcessorPowerPolicyAc: Int = 18</code></div>
+<div class="d" id="ProcessorPowerPolicyDc"><code>const val ProcessorPowerPolicyDc: Int = 19</code></div>
+<div class="d" id="VerifyProcessorPowerPolicyAc"><code>const val VerifyProcessorPowerPolicyAc: Int = 20</code></div>
+<div class="d" id="VerifyProcessorPowerPolicyDc"><code>const val VerifyProcessorPowerPolicyDc: Int = 21</code></div>
+<div class="d" id="ProcessorPowerPolicyCurrent"><code>const val ProcessorPowerPolicyCurrent: Int = 22</code></div>
+<div class="d" id="SystemPowerStateLogging"><code>const val SystemPowerStateLogging: Int = 23</code></div>
+<div class="d" id="SystemPowerLoggingEntry"><code>const val SystemPowerLoggingEntry: Int = 24</code></div>
+<div class="d" id="SetPowerSettingValue"><code>const val SetPowerSettingValue: Int = 25</code></div>
+<div class="d" id="NotifyUserPowerSetting"><code>const val NotifyUserPowerSetting: Int = 26</code></div>
+<div class="d" id="PowerInformationLevelUnused0"><code>const val PowerInformationLevelUnused0: Int = 27</code></div>
+<div class="d" id="SystemMonitorHiberBootPowerOff"><code>const val SystemMonitorHiberBootPowerOff: Int = 28</code></div>
+<div class="d" id="SystemVideoState"><code>const val SystemVideoState: Int = 29</code></div>
+<div class="d" id="TraceApplicationPowerMessage"><code>const val TraceApplicationPowerMessage: Int = 30</code></div>
+<div class="d" id="TraceApplicationPowerMessageEnd"><code>const val TraceApplicationPowerMessageEnd: Int = 31</code></div>
+<div class="d" id="ProcessorPerfStates"><code>const val ProcessorPerfStates: Int = 32</code></div>
+<div class="d" id="ProcessorIdleStates"><code>const val ProcessorIdleStates: Int = 33</code></div>
+<div class="d" id="ProcessorCap"><code>const val ProcessorCap: Int = 34</code></div>
+<div class="d" id="SystemWakeSource"><code>const val SystemWakeSource: Int = 35</code></div>
+<div class="d" id="SystemHiberFileInformation"><code>const val SystemHiberFileInformation: Int = 36</code></div>
+<div class="d" id="TraceServicePowerMessage"><code>const val TraceServicePowerMessage: Int = 37</code></div>
+<div class="d" id="ProcessorLoad"><code>const val ProcessorLoad: Int = 38</code></div>
+<div class="d" id="PowerShutdownNotification"><code>const val PowerShutdownNotification: Int = 39</code></div>
+<div class="d" id="MonitorCapabilities"><code>const val MonitorCapabilities: Int = 40</code></div>
+<div class="d" id="SessionPowerInit"><code>const val SessionPowerInit: Int = 41</code></div>
+<div class="d" id="SessionDisplayState"><code>const val SessionDisplayState: Int = 42</code></div>
+<div class="d" id="PowerRequestCreate"><code>const val PowerRequestCreate: Int = 43</code></div>
+<div class="d" id="PowerRequestAction"><code>const val PowerRequestAction: Int = 44</code></div>
+<div class="d" id="GetPowerRequestList"><code>const val GetPowerRequestList: Int = 45</code></div>
+<div class="d" id="ProcessorInformationEx"><code>const val ProcessorInformationEx: Int = 46</code></div>
+<div class="d" id="NotifyUserModeLegacyPowerEvent"><code>const val NotifyUserModeLegacyPowerEvent: Int = 47</code></div>
+<div class="d" id="GroupPark"><code>const val GroupPark: Int = 48</code></div>
+<div class="d" id="ProcessorIdleDomains"><code>const val ProcessorIdleDomains: Int = 49</code></div>
+<div class="d" id="WakeTimerList"><code>const val WakeTimerList: Int = 50</code></div>
+<div class="d" id="SystemHiberFileSize"><code>const val SystemHiberFileSize: Int = 51</code></div>
+<div class="d" id="ProcessorIdleStatesHv"><code>const val ProcessorIdleStatesHv: Int = 52</code></div>
+<div class="d" id="ProcessorPerfStatesHv"><code>const val ProcessorPerfStatesHv: Int = 53</code></div>
+<div class="d" id="ProcessorPerfCapHv"><code>const val ProcessorPerfCapHv: Int = 54</code></div>
+<div class="d" id="ProcessorSetIdle"><code>const val ProcessorSetIdle: Int = 55</code></div>
+<div class="d" id="LogicalProcessorIdling"><code>const val LogicalProcessorIdling: Int = 56</code></div>
+<div class="d" id="UserPresence"><code>const val UserPresence: Int = 57</code></div>
+<div class="d" id="PowerSettingNotificationName"><code>const val PowerSettingNotificationName: Int = 58</code></div>
+<div class="d" id="GetPowerSettingValue"><code>const val GetPowerSettingValue: Int = 59</code></div>
+<div class="d" id="IdleResiliency"><code>const val IdleResiliency: Int = 60</code></div>
+<div class="d" id="SessionRITState"><code>const val SessionRITState: Int = 61</code></div>
+<div class="d" id="SessionConnectNotification"><code>const val SessionConnectNotification: Int = 62</code></div>
+<div class="d" id="SessionPowerCleanup"><code>const val SessionPowerCleanup: Int = 63</code></div>
+<div class="d" id="SessionLockState"><code>const val SessionLockState: Int = 64</code></div>
+<div class="d" id="SystemHiberbootState"><code>const val SystemHiberbootState: Int = 65</code></div>
+<div class="d" id="PlatformInformation"><code>const val PlatformInformation: Int = 66</code></div>
+<div class="d" id="PdcInvocation"><code>const val PdcInvocation: Int = 67</code></div>
+<div class="d" id="MonitorInvocation"><code>const val MonitorInvocation: Int = 68</code></div>
+<div class="d" id="FirmwareTableInformationRegistered"><code>const val FirmwareTableInformationRegistered: Int = 69</code></div>
+<div class="d" id="SetShutdownSelectedTime"><code>const val SetShutdownSelectedTime: Int = 70</code></div>
+<div class="d" id="SuspendResumeInvocation"><code>const val SuspendResumeInvocation: Int = 71</code></div>
+<div class="d" id="PlmPowerRequestCreate"><code>const val PlmPowerRequestCreate: Int = 72</code></div>
+<div class="d" id="ScreenOff"><code>const val ScreenOff: Int = 73</code></div>
+<div class="d" id="CsDeviceNotification"><code>const val CsDeviceNotification: Int = 74</code></div>
+<div class="d" id="PlatformRole"><code>const val PlatformRole: Int = 75</code></div>
+<div class="d" id="LastResumePerformance"><code>const val LastResumePerformance: Int = 76</code></div>
+<div class="d" id="DisplayBurst"><code>const val DisplayBurst: Int = 77</code></div>
+<div class="d" id="ExitLatencySamplingPercentage"><code>const val ExitLatencySamplingPercentage: Int = 78</code></div>
+<div class="d" id="RegisterSpmPowerSettings"><code>const val RegisterSpmPowerSettings: Int = 79</code></div>
+<div class="d" id="PlatformIdleStates"><code>const val PlatformIdleStates: Int = 80</code></div>
+<div class="d" id="ProcessorIdleVeto"><code>const val ProcessorIdleVeto: Int = 81</code></div>
+<div class="d" id="PlatformIdleVeto"><code>const val PlatformIdleVeto: Int = 82</code></div>
+<div class="d" id="SystemBatteryStatePrecise"><code>const val SystemBatteryStatePrecise: Int = 83</code></div>
+<div class="d" id="ThermalEvent"><code>const val ThermalEvent: Int = 84</code></div>
+<div class="d" id="PowerRequestActionInternal"><code>const val PowerRequestActionInternal: Int = 85</code></div>
+<div class="d" id="BatteryDeviceState"><code>const val BatteryDeviceState: Int = 86</code></div>
+<div class="d" id="PowerInformationInternal"><code>const val PowerInformationInternal: Int = 87</code></div>
+<div class="d" id="ThermalStandby"><code>const val ThermalStandby: Int = 88</code></div>
+<div class="d" id="SystemHiberFileType"><code>const val SystemHiberFileType: Int = 89</code></div>
+<div class="d" id="PhysicalPowerButtonPress"><code>const val PhysicalPowerButtonPress: Int = 90</code></div>
+<div class="d" id="QueryPotentialDripsConstraint"><code>const val QueryPotentialDripsConstraint: Int = 91</code></div>
+<div class="d" id="EnergyTrackerCreate"><code>const val EnergyTrackerCreate: Int = 92</code></div>
+<div class="d" id="EnergyTrackerQuery"><code>const val EnergyTrackerQuery: Int = 93</code></div>
+<div class="d" id="UpdateBlackBoxRecorder"><code>const val UpdateBlackBoxRecorder: Int = 94</code></div>
+<div class="d" id="SessionAllowExternalDmaDevices"><code>const val SessionAllowExternalDmaDevices: Int = 95</code></div>
+<div class="d" id="SendSuspendResumeNotification"><code>const val SendSuspendResumeNotification: Int = 96</code></div>
+<div class="d" id="BlackBoxRecorderDirectAccessBuffer"><code>const val BlackBoxRecorderDirectAccessBuffer: Int = 97</code></div>
+<div class="d" id="SystemPowerSourceState"><code>const val SystemPowerSourceState: Int = 98</code></div>
+<div class="d" id="PowerInformationLevelMaximum"><code>const val PowerInformationLevelMaximum: Int = 99</code></div>
+<div class="d" id="MonitorRequestReasonUnknown"><code>const val MonitorRequestReasonUnknown: Int = 0</code></div>
+<div class="d" id="MonitorRequestReasonPowerButton"><code>const val MonitorRequestReasonPowerButton: Int = 1</code></div>
+<div class="d" id="MonitorRequestReasonRemoteConnection"><code>const val MonitorRequestReasonRemoteConnection: Int = 2</code></div>
+<div class="d" id="MonitorRequestReasonScMonitorpower"><code>const val MonitorRequestReasonScMonitorpower: Int = 3</code></div>
+<div class="d" id="MonitorRequestReasonUserInput"><code>const val MonitorRequestReasonUserInput: Int = 4</code></div>
+<div class="d" id="MonitorRequestReasonAcDcDisplayBurst"><code>const val MonitorRequestReasonAcDcDisplayBurst: Int = 5</code></div>
+<div class="d" id="MonitorRequestReasonUserDisplayBurst"><code>const val MonitorRequestReasonUserDisplayBurst: Int = 6</code></div>
+<div class="d" id="MonitorRequestReasonPoSetSystemState"><code>const val MonitorRequestReasonPoSetSystemState: Int = 7</code></div>
+<div class="d" id="MonitorRequestReasonSetThreadExecutionState"><code>const val MonitorRequestReasonSetThreadExecutionState: Int = 8</code></div>
+<div class="d" id="MonitorRequestReasonFullWake"><code>const val MonitorRequestReasonFullWake: Int = 9</code></div>
+<div class="d" id="MonitorRequestReasonSessionUnlock"><code>const val MonitorRequestReasonSessionUnlock: Int = 10</code></div>
+<div class="d" id="MonitorRequestReasonScreenOffRequest"><code>const val MonitorRequestReasonScreenOffRequest: Int = 11</code></div>
+<div class="d" id="MonitorRequestReasonIdleTimeout"><code>const val MonitorRequestReasonIdleTimeout: Int = 12</code></div>
+<div class="d" id="MonitorRequestReasonPolicyChange"><code>const val MonitorRequestReasonPolicyChange: Int = 13</code></div>
+<div class="d" id="MonitorRequestReasonSleepButton"><code>const val MonitorRequestReasonSleepButton: Int = 14</code></div>
+<div class="d" id="MonitorRequestReasonLid"><code>const val MonitorRequestReasonLid: Int = 15</code></div>
+<div class="d" id="MonitorRequestReasonBatteryCountChange"><code>const val MonitorRequestReasonBatteryCountChange: Int = 16</code></div>
+<div class="d" id="MonitorRequestReasonGracePeriod"><code>const val MonitorRequestReasonGracePeriod: Int = 17</code></div>
+<div class="d" id="MonitorRequestReasonPnP"><code>const val MonitorRequestReasonPnP: Int = 18</code></div>
+<div class="d" id="MonitorRequestReasonDP"><code>const val MonitorRequestReasonDP: Int = 19</code></div>
+<div class="d" id="MonitorRequestReasonSxTransition"><code>const val MonitorRequestReasonSxTransition: Int = 20</code></div>
+<div class="d" id="MonitorRequestReasonSystemIdle"><code>const val MonitorRequestReasonSystemIdle: Int = 21</code></div>
+<div class="d" id="MonitorRequestReasonNearProximity"><code>const val MonitorRequestReasonNearProximity: Int = 22</code></div>
+<div class="d" id="MonitorRequestReasonThermalStandby"><code>const val MonitorRequestReasonThermalStandby: Int = 23</code></div>
+<div class="d" id="MonitorRequestReasonResumePdc"><code>const val MonitorRequestReasonResumePdc: Int = 24</code></div>
+<div class="d" id="MonitorRequestReasonResumeS4"><code>const val MonitorRequestReasonResumeS4: Int = 25</code></div>
+<div class="d" id="MonitorRequestReasonTerminal"><code>const val MonitorRequestReasonTerminal: Int = 26</code></div>
+<div class="d" id="MonitorRequestReasonPdcSignal"><code>const val MonitorRequestReasonPdcSignal: Int = 27</code></div>
+<div class="d" id="MonitorRequestReasonAcDcDisplayBurstSuppressed"><code>const val MonitorRequestReasonAcDcDisplayBurstSuppressed: Int = 28</code></div>
+<div class="d" id="MonitorRequestReasonSystemStateEntered"><code>const val MonitorRequestReasonSystemStateEntered: Int = 29</code></div>
+<div class="d" id="MonitorRequestReasonWinrt"><code>const val MonitorRequestReasonWinrt: Int = 30</code></div>
+<div class="d" id="MonitorRequestReasonUserInputKeyboard"><code>const val MonitorRequestReasonUserInputKeyboard: Int = 31</code></div>
+<div class="d" id="MonitorRequestReasonUserInputMouse"><code>const val MonitorRequestReasonUserInputMouse: Int = 32</code></div>
+<div class="d" id="MonitorRequestReasonUserInputTouchpad"><code>const val MonitorRequestReasonUserInputTouchpad: Int = 33</code></div>
+<div class="d" id="MonitorRequestReasonUserInputPen"><code>const val MonitorRequestReasonUserInputPen: Int = 34</code></div>
+<div class="d" id="MonitorRequestReasonUserInputAccelerometer"><code>const val MonitorRequestReasonUserInputAccelerometer: Int = 35</code></div>
+<div class="d" id="MonitorRequestReasonUserInputHid"><code>const val MonitorRequestReasonUserInputHid: Int = 36</code></div>
+<div class="d" id="MonitorRequestReasonUserInputPoUserPresent"><code>const val MonitorRequestReasonUserInputPoUserPresent: Int = 37</code></div>
+<div class="d" id="MonitorRequestReasonUserInputSessionSwitch"><code>const val MonitorRequestReasonUserInputSessionSwitch: Int = 38</code></div>
+<div class="d" id="MonitorRequestReasonUserInputInitialization"><code>const val MonitorRequestReasonUserInputInitialization: Int = 39</code></div>
+<div class="d" id="MonitorRequestReasonPdcSignalWindowsMobilePwrNotif"><code>const val MonitorRequestReasonPdcSignalWindowsMobilePwrNotif: Int = 40</code></div>
+<div class="d" id="MonitorRequestReasonPdcSignalWindowsMobileShell"><code>const val MonitorRequestReasonPdcSignalWindowsMobileShell: Int = 41</code></div>
+<div class="d" id="MonitorRequestReasonPdcSignalHeyCortana"><code>const val MonitorRequestReasonPdcSignalHeyCortana: Int = 42</code></div>
+<div class="d" id="MonitorRequestReasonPdcSignalHolographicShell"><code>const val MonitorRequestReasonPdcSignalHolographicShell: Int = 43</code></div>
+<div class="d" id="MonitorRequestReasonPdcSignalFingerprint"><code>const val MonitorRequestReasonPdcSignalFingerprint: Int = 44</code></div>
+<div class="d" id="MonitorRequestReasonDirectedDrips"><code>const val MonitorRequestReasonDirectedDrips: Int = 45</code></div>
+<div class="d" id="MonitorRequestReasonDim"><code>const val MonitorRequestReasonDim: Int = 46</code></div>
+<div class="d" id="MonitorRequestReasonBuiltinPanel"><code>const val MonitorRequestReasonBuiltinPanel: Int = 47</code></div>
+<div class="d" id="MonitorRequestReasonDisplayRequiredUnDim"><code>const val MonitorRequestReasonDisplayRequiredUnDim: Int = 48</code></div>
+<div class="d" id="MonitorRequestReasonBatteryCountChangeSuppressed"><code>const val MonitorRequestReasonBatteryCountChangeSuppressed: Int = 49</code></div>
+<div class="d" id="MonitorRequestReasonResumeModernStandby"><code>const val MonitorRequestReasonResumeModernStandby: Int = 50</code></div>
+<div class="d" id="MonitorRequestReasonTerminalInit"><code>const val MonitorRequestReasonTerminalInit: Int = 51</code></div>
+<div class="d" id="MonitorRequestReasonPdcSignalSensorsHumanPresence"><code>const val MonitorRequestReasonPdcSignalSensorsHumanPresence: Int = 52</code></div>
+<div class="d" id="MonitorRequestReasonBatteryPreCritical"><code>const val MonitorRequestReasonBatteryPreCritical: Int = 53</code></div>
+<div class="d" id="MonitorRequestReasonUserInputTouch"><code>const val MonitorRequestReasonUserInputTouch: Int = 54</code></div>
+<div class="d" id="MonitorRequestReasonRestrictedStandbyBatteryDrain"><code>const val MonitorRequestReasonRestrictedStandbyBatteryDrain: Int = 55</code></div>
+<div class="d" id="MonitorRequestReasonDozeRestrictedStandby"><code>const val MonitorRequestReasonDozeRestrictedStandby: Int = 56</code></div>
+<div class="d" id="MonitorRequestReasonSmartRestrictedStandby"><code>const val MonitorRequestReasonSmartRestrictedStandby: Int = 57</code></div>
+<div class="d" id="MonitorRequestReasonMax"><code>const val MonitorRequestReasonMax: Int = 58</code></div>
+<div class="d" id="MonitorRequestTypeOff"><code>const val MonitorRequestTypeOff: Int = 0</code></div>
+<div class="d" id="MonitorRequestTypeOnAndPresent"><code>const val MonitorRequestTypeOnAndPresent: Int = 1</code></div>
+<div class="d" id="MonitorRequestTypeToggleOn"><code>const val MonitorRequestTypeToggleOn: Int = 2</code></div>
+<div class="d" id="PlatformRoleUnspecified"><code>const val PlatformRoleUnspecified: Int = 0</code></div>
+<div class="d" id="PlatformRoleDesktop"><code>const val PlatformRoleDesktop: Int = 1</code></div>
+<div class="d" id="PlatformRoleMobile"><code>const val PlatformRoleMobile: Int = 2</code></div>
+<div class="d" id="PlatformRoleWorkstation"><code>const val PlatformRoleWorkstation: Int = 3</code></div>
+<div class="d" id="PlatformRoleEnterpriseServer"><code>const val PlatformRoleEnterpriseServer: Int = 4</code></div>
+<div class="d" id="PlatformRoleSOHOServer"><code>const val PlatformRoleSOHOServer: Int = 5</code></div>
+<div class="d" id="PlatformRoleAppliancePC"><code>const val PlatformRoleAppliancePC: Int = 6</code></div>
+<div class="d" id="PlatformRolePerformanceServer"><code>const val PlatformRolePerformanceServer: Int = 7</code></div>
+<div class="d" id="PlatformRoleSlate"><code>const val PlatformRoleSlate: Int = 8</code></div>
+<div class="d" id="PlatformRoleMaximum"><code>const val PlatformRoleMaximum: Int = 9</code></div>
+<div class="d" id="POWER_PLATFORM_ROLE_V1"><code>const val POWER_PLATFORM_ROLE_V1: UInt = 0x1u</code></div>
+<div class="d" id="POWER_PLATFORM_ROLE_V2"><code>const val POWER_PLATFORM_ROLE_V2: UInt = 0x2u</code></div>
+<div class="d" id="PowerRequestDisplayRequired"><code>const val PowerRequestDisplayRequired: Int = 0</code></div>
+<div class="d" id="PowerRequestSystemRequired"><code>const val PowerRequestSystemRequired: Int = 1</code></div>
+<div class="d" id="PowerRequestAwayModeRequired"><code>const val PowerRequestAwayModeRequired: Int = 2</code></div>
+<div class="d" id="PowerRequestExecutionRequired"><code>const val PowerRequestExecutionRequired: Int = 3</code></div>
+<div class="d" id="ALTITUDE_GROUP_POLICY"><code>const val ALTITUDE_GROUP_POLICY: Int = 0</code></div>
+<div class="d" id="ALTITUDE_USER"><code>const val ALTITUDE_USER: Int = 1</code></div>
+<div class="d" id="ALTITUDE_RUNTIME_OVERRIDE"><code>const val ALTITUDE_RUNTIME_OVERRIDE: Int = 2</code></div>
+<div class="d" id="ALTITUDE_PROVISIONING"><code>const val ALTITUDE_PROVISIONING: Int = 3</code></div>
+<div class="d" id="ALTITUDE_OEM_CUSTOMIZATION"><code>const val ALTITUDE_OEM_CUSTOMIZATION: Int = 4</code></div>
+<div class="d" id="ALTITUDE_INTERNAL_OVERRIDE"><code>const val ALTITUDE_INTERNAL_OVERRIDE: Int = 5</code></div>
+<div class="d" id="ALTITUDE_OS_DEFAULT"><code>const val ALTITUDE_OS_DEFAULT: Int = 6</code></div>
+<div class="d" id="UserNotPresent"><code>const val UserNotPresent: Int = 0</code></div>
+<div class="d" id="UserPresent"><code>const val UserPresent: Int = 1</code></div>
+<div class="d" id="UserUnknown"><code>const val UserUnknown: Int = 255</code></div>
+<div class="d" id="PoAc"><code>const val PoAc: Int = 0</code></div>
+<div class="d" id="PoDc"><code>const val PoDc: Int = 1</code></div>
+<div class="d" id="PoHot"><code>const val PoHot: Int = 2</code></div>
+<div class="d" id="PoConditionMaximum"><code>const val PoConditionMaximum: Int = 3</code></div>
+<div class="d" id="PowerSystemUnspecified"><code>const val PowerSystemUnspecified: Int = 0</code></div>
+<div class="d" id="PowerSystemWorking"><code>const val PowerSystemWorking: Int = 1</code></div>
+<div class="d" id="PowerSystemSleeping1"><code>const val PowerSystemSleeping1: Int = 2</code></div>
+<div class="d" id="PowerSystemSleeping2"><code>const val PowerSystemSleeping2: Int = 3</code></div>
+<div class="d" id="PowerSystemSleeping3"><code>const val PowerSystemSleeping3: Int = 4</code></div>
+<div class="d" id="PowerSystemHibernate"><code>const val PowerSystemHibernate: Int = 5</code></div>
+<div class="d" id="PowerSystemShutdown"><code>const val PowerSystemShutdown: Int = 6</code></div>
+<div class="d" id="PowerSystemMaximum"><code>const val PowerSystemMaximum: Int = 7</code></div>
+<div class="d" id="UsbChargerPort_Legacy"><code>const val UsbChargerPort_Legacy: Int = 0</code></div>
+<div class="d" id="UsbChargerPort_TypeC"><code>const val UsbChargerPort_TypeC: Int = 1</code></div>
+<div class="d" id="UsbChargerPort_Max"><code>const val UsbChargerPort_Max: Int = 2</code></div>
+<div class="d" id="PowerUserPresent"><code>const val PowerUserPresent: Int = 0</code></div>
+<div class="d" id="PowerUserNotPresent"><code>const val PowerUserNotPresent: Int = 1</code></div>
+<div class="d" id="PowerUserInactive"><code>const val PowerUserInactive: Int = 2</code></div>
+<div class="d" id="PowerUserMaximum"><code>const val PowerUserMaximum: Int = 3</code></div>
+<div class="d" id="PowerUserInvalid"><code>const val PowerUserInvalid: Int = 3</code></div>
+</main>
+</body>
+</html>

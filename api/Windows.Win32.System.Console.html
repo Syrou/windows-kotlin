@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Console</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Console</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-console:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.console.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.system.console.ENABLE_ECHO_INPUT
+import windows.win32.system.console.GetConsoleMode
+import windows.win32.system.console.GetStdHandle
+import windows.win32.system.console.STD_INPUT_HANDLE
+import windows.win32.system.console.SetConsoleMode
+
+fun main() {
+    print(&quot;password: &quot;)
+    val password = readHidden()
+    println()
+    println(if (password.length &lt; 12) &quot;too short, use at least 12 characters&quot; else &quot;long enough&quot;)
+}
+
+fun readHidden(): String = memScoped {
+    val input = GetStdHandle(STD_INPUT_HANDLE)
+    val mode = alloc&lt;UIntVar&gt;()
+    if (GetConsoleMode(input, mode.ptr) == 0) return readlnOrNull().orEmpty()
+    SetConsoleMode(input, mode.value and ENABLE_ECHO_INPUT.inv())
+    try {
+        readlnOrNull().orEmpty()
+    } finally {
+        SetConsoleMode(input, mode.value)
+    }
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="ALLOC_CONSOLE_MODE"><code>typealias ALLOC_CONSOLE_MODE = Int</code></div>
+<div class="d" id="ALLOC_CONSOLE_OPTIONS"><code>class ALLOC_CONSOLE_OPTIONS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var mode: Int</code></li><li><code>var useShowWindow: Int</code></li><li><code>var showWindow: UShort</code></li></ul></div>
+<div class="d" id="ALLOC_CONSOLE_RESULT"><code>typealias ALLOC_CONSOLE_RESULT = Int</code></div>
+<div class="d" id="APPKEY"><code>class APPKEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Modifier: UShort</code></li><li><code>var ScanCode: UShort</code></li></ul></div>
+<div class="d" id="CHAR_INFO"><code>class CHAR_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/char-info-str">Microsoft</a><ul><li><code>class _Char_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Char: _Char_e__Union</code></li><li><code>var Attributes: UShort</code></li></ul></div>
+<div class="d" id="CONSOLECONTROL"><code>typealias CONSOLECONTROL = Int</code></div>
+<div class="d" id="CONSOLEENDTASK"><code>class CONSOLEENDTASK(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ProcessId: COpaquePointer?</code></li><li><code>var hwnd: COpaquePointer?</code></li><li><code>var ConsoleEventCode: UInt</code></li><li><code>var ConsoleFlags: UInt</code></li></ul></div>
+<div class="d" id="CONSOLESETFOREGROUND"><code>class CONSOLESETFOREGROUND(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hProcess: COpaquePointer?</code></li><li><code>var bForeground: Int</code></li></ul></div>
+<div class="d" id="CONSOLEWINDOWOWNER"><code>class CONSOLEWINDOWOWNER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hwnd: COpaquePointer?</code></li><li><code>var ProcessId: UInt</code></li><li><code>var ThreadId: UInt</code></li></ul></div>
+<div class="d" id="CONSOLE_CARET_INFO"><code>class CONSOLE_CARET_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hwnd: COpaquePointer?</code></li><li><code>val rc: platform.windows.RECT</code></li></ul></div>
+<div class="d" id="CONSOLE_CHARACTER_ATTRIBUTES"><code>typealias CONSOLE_CHARACTER_ATTRIBUTES = UShort</code></div>
+<div class="d" id="CONSOLE_CURSOR_INFO"><code>class CONSOLE_CURSOR_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/console-cursor-info-str">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var bVisible: Int</code></li></ul></div>
+<div class="d" id="CONSOLE_FONT_INFO"><code>class CONSOLE_FONT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/console-font-info-str">Microsoft</a><ul><li><code>var nFont: UInt</code></li><li><code>val dwFontSize: COORD</code></li></ul></div>
+<div class="d" id="CONSOLE_FONT_INFOEX"><code>class CONSOLE_FONT_INFOEX(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/console-font-infoex">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>var nFont: UInt</code></li><li><code>val dwFontSize: COORD</code></li><li><code>var FontFamily: UInt</code></li><li><code>var FontWeight: UInt</code></li><li><code>val FaceName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="CONSOLE_GRAPHICS_BUFFER_INFO"><code>class CONSOLE_GRAPHICS_BUFFER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwBitMapInfoLength: UInt</code></li><li><code>var lpBitMapInfo: COpaquePointer?</code></li><li><code>var dwUsage: UInt</code></li><li><code>var hMutex: COpaquePointer?</code></li><li><code>var lpBitMap: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CONSOLE_HISTORY_INFO"><code>class CONSOLE_HISTORY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/console-history-info">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>var HistoryBufferSize: UInt</code></li><li><code>var NumberOfHistoryBuffers: UInt</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="CONSOLE_MODE"><code>typealias CONSOLE_MODE = UInt</code></div>
+<div class="d" id="CONSOLE_PROCESS_INFO"><code>class CONSOLE_PROCESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwProcessID: UInt</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="CONSOLE_READCONSOLE_CONTROL"><code>class CONSOLE_READCONSOLE_CONTROL(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/console-readconsole-control">Microsoft</a><ul><li><code>var nLength: UInt</code></li><li><code>var nInitialChars: UInt</code></li><li><code>var dwCtrlWakeupMask: UInt</code></li><li><code>var dwControlKeyState: UInt</code></li></ul></div>
+<div class="d" id="CONSOLE_SCREEN_BUFFER_INFO"><code>class CONSOLE_SCREEN_BUFFER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/console-screen-buffer-info-str">Microsoft</a><ul><li><code>val dwSize: COORD</code></li><li><code>val dwCursorPosition: COORD</code></li><li><code>var wAttributes: UShort</code></li><li><code>val srWindow: SMALL_RECT</code></li><li><code>val dwMaximumWindowSize: COORD</code></li></ul></div>
+<div class="d" id="CONSOLE_SCREEN_BUFFER_INFOEX"><code>class CONSOLE_SCREEN_BUFFER_INFOEX(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/console-screen-buffer-infoex">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>val dwSize: COORD</code></li><li><code>val dwCursorPosition: COORD</code></li><li><code>var wAttributes: UShort</code></li><li><code>val srWindow: SMALL_RECT</code></li><li><code>val dwMaximumWindowSize: COORD</code></li><li><code>var wPopupAttributes: UShort</code></li><li><code>var bFullscreenSupported: Int</code></li><li><code>val ColorTable: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="CONSOLE_SELECTION_INFO"><code>class CONSOLE_SELECTION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/console-selection-info-str">Microsoft</a><ul><li><code>var dwFlags: UInt</code></li><li><code>val dwSelectionAnchor: COORD</code></li><li><code>val srSelection: SMALL_RECT</code></li></ul></div>
+<div class="d" id="COORD"><code>class COORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/coord-str">Microsoft</a><ul><li><code>var X: Short</code></li><li><code>var Y: Short</code></li></ul></div>
+<div class="d" id="ExtKeyDef"><code>class ExtKeyDef(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val keys: CPointer&lt;ExtKeySubst&gt;</code></li></ul></div>
+<div class="d" id="ExtKeyDefBuf"><code>class ExtKeyDefBuf(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwVersion: UInt</code></li><li><code>var dwCheckSum: UInt</code></li><li><code>val table: CPointer&lt;ExtKeyDef&gt;</code></li></ul></div>
+<div class="d" id="ExtKeySubst"><code>class ExtKeySubst(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var wMod: UShort</code></li><li><code>var wVirKey: UShort</code></li><li><code>var wUnicodeChar: UShort</code></li></ul></div>
+<div class="d" id="FOCUS_EVENT_RECORD"><code>class FOCUS_EVENT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/focus-event-record-str">Microsoft</a><ul><li><code>var bSetFocus: Int</code></li></ul></div>
+<div class="d" id="HPCON"><code>typealias HPCON = Long</code></div>
+<div class="d" id="INPUT_RECORD"><code>class INPUT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/input-record-str">Microsoft</a><ul><li><code>class _Event_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var EventType: UShort</code></li><li><code>val Event: _Event_e__Union</code></li></ul></div>
+<div class="d" id="KEY_EVENT_RECORD"><code>class KEY_EVENT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/key-event-record-str">Microsoft</a><ul><li><code>class _uChar_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var bKeyDown: Int</code></li><li><code>var wRepeatCount: UShort</code></li><li><code>var wVirtualKeyCode: UShort</code></li><li><code>var wVirtualScanCode: UShort</code></li><li><code>val uChar: _uChar_e__Union</code></li><li><code>var dwControlKeyState: UInt</code></li></ul></div>
+<div class="d" id="MENU_EVENT_RECORD"><code>class MENU_EVENT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/menu-event-record-str">Microsoft</a><ul><li><code>var dwCommandId: UInt</code></li></ul></div>
+<div class="d" id="MOUSE_EVENT_RECORD"><code>class MOUSE_EVENT_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/mouse-event-record-str">Microsoft</a><ul><li><code>val dwMousePosition: COORD</code></li><li><code>var dwButtonState: UInt</code></li><li><code>var dwControlKeyState: UInt</code></li><li><code>var dwEventFlags: UInt</code></li></ul></div>
+<div class="d" id="SMALL_RECT"><code>class SMALL_RECT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/small-rect-str">Microsoft</a><ul><li><code>var Left: Short</code></li><li><code>var Top: Short</code></li><li><code>var Right: Short</code></li><li><code>var Bottom: Short</code></li></ul></div>
+<div class="d" id="STD_HANDLE"><code>typealias STD_HANDLE = UInt</code></div>
+<div class="d" id="WINDOW_BUFFER_SIZE_RECORD"><code>class WINDOW_BUFFER_SIZE_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/console/window-buffer-size-record-str">Microsoft</a><ul><li><code>val dwSize: COORD</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="AllocConsole"><code>fun AllocConsole(): Int</code> <a href="https://learn.microsoft.com/windows/console/allocconsole">Microsoft</a></div>
+<div class="d" id="AllocConsoleWithOptions"><code>fun AllocConsoleWithOptions(options: CPointer&lt;*&gt;?, result: CPointer&lt;*&gt;?): Int<br>fun AllocConsoleWithOptions(options: CValuesRef&lt;*&gt;?, result: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="FreeConsole"><code>fun FreeConsole(): Int</code> <a href="https://learn.microsoft.com/windows/console/freeconsole">Microsoft</a></div>
+<div class="d" id="AttachConsole"><code>fun AttachConsole(dwProcessId: UInt): Int</code> <a href="https://learn.microsoft.com/windows/console/attachconsole">Microsoft</a></div>
+<div class="d" id="GetConsoleCP"><code>fun GetConsoleCP(): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolecp">Microsoft</a></div>
+<div class="d" id="GetConsoleOutputCP"><code>fun GetConsoleOutputCP(): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsoleoutputcp">Microsoft</a></div>
+<div class="d" id="GetConsoleMode"><code>fun GetConsoleMode(hConsoleHandle: CPointer&lt;*&gt;?, lpMode: CPointer&lt;*&gt;?): Int<br>fun GetConsoleMode(hConsoleHandle: CValuesRef&lt;*&gt;?, lpMode: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getconsolemode">Microsoft</a></div>
+<div class="d" id="SetConsoleMode"><code>fun SetConsoleMode(hConsoleHandle: CPointer&lt;*&gt;?, dwMode: UInt): Int<br>fun SetConsoleMode(hConsoleHandle: CValuesRef&lt;*&gt;?, dwMode: UInt): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsolemode">Microsoft</a></div>
+<div class="d" id="GetNumberOfConsoleInputEvents"><code>fun GetNumberOfConsoleInputEvents(hConsoleInput: CPointer&lt;*&gt;?, lpNumberOfEvents: CPointer&lt;*&gt;?): Int<br>fun GetNumberOfConsoleInputEvents(hConsoleInput: CValuesRef&lt;*&gt;?, lpNumberOfEvents: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getnumberofconsoleinputevents">Microsoft</a></div>
+<div class="d" id="ReadConsoleInputA"><code>fun ReadConsoleInputA(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CPointer&lt;*&gt;?): Int<br>fun ReadConsoleInputA(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsoleinput">Microsoft</a></div>
+<div class="d" id="ReadConsoleInputW"><code>fun ReadConsoleInputW(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CPointer&lt;*&gt;?): Int<br>fun ReadConsoleInputW(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsoleinput">Microsoft</a></div>
+<div class="d" id="PeekConsoleInputA"><code>fun PeekConsoleInputA(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CPointer&lt;*&gt;?): Int<br>fun PeekConsoleInputA(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/peekconsoleinput">Microsoft</a></div>
+<div class="d" id="PeekConsoleInputW"><code>fun PeekConsoleInputW(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CPointer&lt;*&gt;?): Int<br>fun PeekConsoleInputW(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/peekconsoleinput">Microsoft</a></div>
+<div class="d" id="ReadConsoleA"><code>fun ReadConsoleA(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nNumberOfCharsToRead: UInt, lpNumberOfCharsRead: CPointer&lt;*&gt;?, pInputControl: CPointer&lt;*&gt;?): Int<br>fun ReadConsoleA(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nNumberOfCharsToRead: UInt, lpNumberOfCharsRead: CValuesRef&lt;*&gt;?, pInputControl: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsole">Microsoft</a></div>
+<div class="d" id="ReadConsoleW"><code>fun ReadConsoleW(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nNumberOfCharsToRead: UInt, lpNumberOfCharsRead: CPointer&lt;*&gt;?, pInputControl: CPointer&lt;*&gt;?): Int<br>fun ReadConsoleW(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nNumberOfCharsToRead: UInt, lpNumberOfCharsRead: CValuesRef&lt;*&gt;?, pInputControl: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsole">Microsoft</a></div>
+<div class="d" id="WriteConsoleA"><code>fun WriteConsoleA(hConsoleOutput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nNumberOfCharsToWrite: UInt, lpNumberOfCharsWritten: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleA(hConsoleOutput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nNumberOfCharsToWrite: UInt, lpNumberOfCharsWritten: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/writeconsole">Microsoft</a></div>
+<div class="d" id="WriteConsoleW"><code>fun WriteConsoleW(hConsoleOutput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nNumberOfCharsToWrite: UInt, lpNumberOfCharsWritten: CPointer&lt;*&gt;?, lpReserved: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleW(hConsoleOutput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nNumberOfCharsToWrite: UInt, lpNumberOfCharsWritten: CValuesRef&lt;*&gt;?, lpReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/writeconsole">Microsoft</a></div>
+<div class="d" id="SetConsoleCtrlHandler"><code>fun SetConsoleCtrlHandler(HandlerRoutine: CPointer&lt;*&gt;?, Add: Int): Int<br>fun SetConsoleCtrlHandler(HandlerRoutine: CValuesRef&lt;*&gt;?, Add: Int): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsolectrlhandler">Microsoft</a></div>
+<div class="d" id="CreatePseudoConsole"><code>fun CreatePseudoConsole(size: CValue&lt;COORD&gt;, hInput: CPointer&lt;*&gt;?, hOutput: CPointer&lt;*&gt;?, dwFlags: UInt, phPC: CPointer&lt;*&gt;?): Int<br>fun CreatePseudoConsole(size: CValue&lt;COORD&gt;, hInput: CValuesRef&lt;*&gt;?, hOutput: CValuesRef&lt;*&gt;?, dwFlags: UInt, phPC: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/createpseudoconsole">Microsoft</a></div>
+<div class="d" id="ResizePseudoConsole"><code>fun ResizePseudoConsole(hPC: Long, size: CValue&lt;COORD&gt;): Int</code> <a href="https://learn.microsoft.com/windows/console/resizepseudoconsole">Microsoft</a></div>
+<div class="d" id="ClosePseudoConsole"><code>fun ClosePseudoConsole(hPC: Long): Unit</code> <a href="https://learn.microsoft.com/windows/console/closepseudoconsole">Microsoft</a></div>
+<div class="d" id="ReleasePseudoConsole"><code>fun ReleasePseudoConsole(hPC: Long): Int</code></div>
+<div class="d" id="FillConsoleOutputCharacterA"><code>fun FillConsoleOutputCharacterA(hConsoleOutput: CPointer&lt;*&gt;?, cCharacter: Byte, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfCharsWritten: CPointer&lt;*&gt;?): Int<br>fun FillConsoleOutputCharacterA(hConsoleOutput: CValuesRef&lt;*&gt;?, cCharacter: Byte, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfCharsWritten: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/fillconsoleoutputcharacter">Microsoft</a></div>
+<div class="d" id="FillConsoleOutputCharacterW"><code>fun FillConsoleOutputCharacterW(hConsoleOutput: CPointer&lt;*&gt;?, cCharacter: UShort, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfCharsWritten: CPointer&lt;*&gt;?): Int<br>fun FillConsoleOutputCharacterW(hConsoleOutput: CValuesRef&lt;*&gt;?, cCharacter: UShort, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfCharsWritten: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/fillconsoleoutputcharacter">Microsoft</a></div>
+<div class="d" id="FillConsoleOutputAttribute"><code>fun FillConsoleOutputAttribute(hConsoleOutput: CPointer&lt;*&gt;?, wAttribute: UShort, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfAttrsWritten: CPointer&lt;*&gt;?): Int<br>fun FillConsoleOutputAttribute(hConsoleOutput: CValuesRef&lt;*&gt;?, wAttribute: UShort, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfAttrsWritten: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/fillconsoleoutputattribute">Microsoft</a></div>
+<div class="d" id="GenerateConsoleCtrlEvent"><code>fun GenerateConsoleCtrlEvent(dwCtrlEvent: UInt, dwProcessGroupId: UInt): Int</code> <a href="https://learn.microsoft.com/windows/console/generateconsolectrlevent">Microsoft</a></div>
+<div class="d" id="CreateConsoleScreenBuffer"><code>fun CreateConsoleScreenBuffer(dwDesiredAccess: UInt, dwShareMode: UInt, lpSecurityAttributes: CPointer&lt;*&gt;?, dwFlags: UInt, lpScreenBufferData: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateConsoleScreenBuffer(dwDesiredAccess: UInt, dwShareMode: UInt, lpSecurityAttributes: CValuesRef&lt;*&gt;?, dwFlags: UInt, lpScreenBufferData: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/console/createconsolescreenbuffer">Microsoft</a></div>
+<div class="d" id="SetConsoleActiveScreenBuffer"><code>fun SetConsoleActiveScreenBuffer(hConsoleOutput: CPointer&lt;*&gt;?): Int<br>fun SetConsoleActiveScreenBuffer(hConsoleOutput: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsoleactivescreenbuffer">Microsoft</a></div>
+<div class="d" id="FlushConsoleInputBuffer"><code>fun FlushConsoleInputBuffer(hConsoleInput: CPointer&lt;*&gt;?): Int<br>fun FlushConsoleInputBuffer(hConsoleInput: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/flushconsoleinputbuffer">Microsoft</a></div>
+<div class="d" id="SetConsoleCP"><code>fun SetConsoleCP(wCodePageID: UInt): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsolecp">Microsoft</a></div>
+<div class="d" id="SetConsoleOutputCP"><code>fun SetConsoleOutputCP(wCodePageID: UInt): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsoleoutputcp">Microsoft</a></div>
+<div class="d" id="GetConsoleCursorInfo"><code>fun GetConsoleCursorInfo(hConsoleOutput: CPointer&lt;*&gt;?, lpConsoleCursorInfo: CPointer&lt;*&gt;?): Int<br>fun GetConsoleCursorInfo(hConsoleOutput: CValuesRef&lt;*&gt;?, lpConsoleCursorInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getconsolecursorinfo">Microsoft</a></div>
+<div class="d" id="SetConsoleCursorInfo"><code>fun SetConsoleCursorInfo(hConsoleOutput: CPointer&lt;*&gt;?, lpConsoleCursorInfo: CPointer&lt;*&gt;?): Int<br>fun SetConsoleCursorInfo(hConsoleOutput: CValuesRef&lt;*&gt;?, lpConsoleCursorInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsolecursorinfo">Microsoft</a></div>
+<div class="d" id="GetConsoleScreenBufferInfo"><code>fun GetConsoleScreenBufferInfo(hConsoleOutput: CPointer&lt;*&gt;?, lpConsoleScreenBufferInfo: CPointer&lt;*&gt;?): Int<br>fun GetConsoleScreenBufferInfo(hConsoleOutput: CValuesRef&lt;*&gt;?, lpConsoleScreenBufferInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getconsolescreenbufferinfo">Microsoft</a></div>
+<div class="d" id="GetConsoleScreenBufferInfoEx"><code>fun GetConsoleScreenBufferInfoEx(hConsoleOutput: CPointer&lt;*&gt;?, lpConsoleScreenBufferInfoEx: CPointer&lt;*&gt;?): Int<br>fun GetConsoleScreenBufferInfoEx(hConsoleOutput: CValuesRef&lt;*&gt;?, lpConsoleScreenBufferInfoEx: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getconsolescreenbufferinfoex">Microsoft</a></div>
+<div class="d" id="SetConsoleScreenBufferInfoEx"><code>fun SetConsoleScreenBufferInfoEx(hConsoleOutput: CPointer&lt;*&gt;?, lpConsoleScreenBufferInfoEx: CPointer&lt;*&gt;?): Int<br>fun SetConsoleScreenBufferInfoEx(hConsoleOutput: CValuesRef&lt;*&gt;?, lpConsoleScreenBufferInfoEx: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsolescreenbufferinfoex">Microsoft</a></div>
+<div class="d" id="SetConsoleScreenBufferSize"><code>fun SetConsoleScreenBufferSize(hConsoleOutput: CPointer&lt;*&gt;?, dwSize: CValue&lt;COORD&gt;): Int<br>fun SetConsoleScreenBufferSize(hConsoleOutput: CValuesRef&lt;*&gt;?, dwSize: CValue&lt;COORD&gt;): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsolescreenbuffersize">Microsoft</a></div>
+<div class="d" id="SetConsoleCursorPosition"><code>fun SetConsoleCursorPosition(hConsoleOutput: CPointer&lt;*&gt;?, dwCursorPosition: CValue&lt;COORD&gt;): Int<br>fun SetConsoleCursorPosition(hConsoleOutput: CValuesRef&lt;*&gt;?, dwCursorPosition: CValue&lt;COORD&gt;): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsolecursorposition">Microsoft</a></div>
+<div class="d" id="SetConsoleTextAttribute"><code>fun SetConsoleTextAttribute(hConsoleOutput: CPointer&lt;*&gt;?, wAttributes: UShort): Int<br>fun SetConsoleTextAttribute(hConsoleOutput: CValuesRef&lt;*&gt;?, wAttributes: UShort): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsoletextattribute">Microsoft</a></div>
+<div class="d" id="SetConsoleWindowInfo"><code>fun SetConsoleWindowInfo(hConsoleOutput: CPointer&lt;*&gt;?, bAbsolute: Int, lpConsoleWindow: CPointer&lt;*&gt;?): Int<br>fun SetConsoleWindowInfo(hConsoleOutput: CValuesRef&lt;*&gt;?, bAbsolute: Int, lpConsoleWindow: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsolewindowinfo">Microsoft</a></div>
+<div class="d" id="WriteConsoleOutputCharacterA"><code>fun WriteConsoleOutputCharacterA(hConsoleOutput: CPointer&lt;*&gt;?, lpCharacter: CPointer&lt;*&gt;?, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfCharsWritten: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleOutputCharacterA(hConsoleOutput: CValuesRef&lt;*&gt;?, lpCharacter: CValuesRef&lt;*&gt;?, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfCharsWritten: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/writeconsoleoutputcharacter">Microsoft</a></div>
+<div class="d" id="WriteConsoleOutputCharacterW"><code>fun WriteConsoleOutputCharacterW(hConsoleOutput: CPointer&lt;*&gt;?, lpCharacter: CPointer&lt;*&gt;?, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfCharsWritten: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleOutputCharacterW(hConsoleOutput: CValuesRef&lt;*&gt;?, lpCharacter: CValuesRef&lt;*&gt;?, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfCharsWritten: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/writeconsoleoutputcharacter">Microsoft</a></div>
+<div class="d" id="WriteConsoleOutputAttribute"><code>fun WriteConsoleOutputAttribute(hConsoleOutput: CPointer&lt;*&gt;?, lpAttribute: CPointer&lt;*&gt;?, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfAttrsWritten: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleOutputAttribute(hConsoleOutput: CValuesRef&lt;*&gt;?, lpAttribute: CValuesRef&lt;*&gt;?, nLength: UInt, dwWriteCoord: CValue&lt;COORD&gt;, lpNumberOfAttrsWritten: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/writeconsoleoutputattribute">Microsoft</a></div>
+<div class="d" id="ReadConsoleOutputCharacterA"><code>fun ReadConsoleOutputCharacterA(hConsoleOutput: CPointer&lt;*&gt;?, lpCharacter: CPointer&lt;*&gt;?, nLength: UInt, dwReadCoord: CValue&lt;COORD&gt;, lpNumberOfCharsRead: CPointer&lt;*&gt;?): Int<br>fun ReadConsoleOutputCharacterA(hConsoleOutput: CValuesRef&lt;*&gt;?, lpCharacter: CValuesRef&lt;*&gt;?, nLength: UInt, dwReadCoord: CValue&lt;COORD&gt;, lpNumberOfCharsRead: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsoleoutputcharacter">Microsoft</a></div>
+<div class="d" id="ReadConsoleOutputCharacterW"><code>fun ReadConsoleOutputCharacterW(hConsoleOutput: CPointer&lt;*&gt;?, lpCharacter: CPointer&lt;*&gt;?, nLength: UInt, dwReadCoord: CValue&lt;COORD&gt;, lpNumberOfCharsRead: CPointer&lt;*&gt;?): Int<br>fun ReadConsoleOutputCharacterW(hConsoleOutput: CValuesRef&lt;*&gt;?, lpCharacter: CValuesRef&lt;*&gt;?, nLength: UInt, dwReadCoord: CValue&lt;COORD&gt;, lpNumberOfCharsRead: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsoleoutputcharacter">Microsoft</a></div>
+<div class="d" id="ReadConsoleOutputAttribute"><code>fun ReadConsoleOutputAttribute(hConsoleOutput: CPointer&lt;*&gt;?, lpAttribute: CPointer&lt;*&gt;?, nLength: UInt, dwReadCoord: CValue&lt;COORD&gt;, lpNumberOfAttrsRead: CPointer&lt;*&gt;?): Int<br>fun ReadConsoleOutputAttribute(hConsoleOutput: CValuesRef&lt;*&gt;?, lpAttribute: CValuesRef&lt;*&gt;?, nLength: UInt, dwReadCoord: CValue&lt;COORD&gt;, lpNumberOfAttrsRead: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsoleoutputattribute">Microsoft</a></div>
+<div class="d" id="WriteConsoleInputA"><code>fun WriteConsoleInputA(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nLength: UInt, lpNumberOfEventsWritten: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleInputA(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nLength: UInt, lpNumberOfEventsWritten: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/writeconsoleinput">Microsoft</a></div>
+<div class="d" id="WriteConsoleInputW"><code>fun WriteConsoleInputW(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nLength: UInt, lpNumberOfEventsWritten: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleInputW(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nLength: UInt, lpNumberOfEventsWritten: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/writeconsoleinput">Microsoft</a></div>
+<div class="d" id="ScrollConsoleScreenBufferA"><code>fun ScrollConsoleScreenBufferA(hConsoleOutput: CPointer&lt;*&gt;?, lpScrollRectangle: CPointer&lt;*&gt;?, lpClipRectangle: CPointer&lt;*&gt;?, dwDestinationOrigin: CValue&lt;COORD&gt;, lpFill: CPointer&lt;*&gt;?): Int<br>fun ScrollConsoleScreenBufferA(hConsoleOutput: CValuesRef&lt;*&gt;?, lpScrollRectangle: CValuesRef&lt;*&gt;?, lpClipRectangle: CValuesRef&lt;*&gt;?, dwDestinationOrigin: CValue&lt;COORD&gt;, lpFill: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/scrollconsolescreenbuffer">Microsoft</a></div>
+<div class="d" id="ScrollConsoleScreenBufferW"><code>fun ScrollConsoleScreenBufferW(hConsoleOutput: CPointer&lt;*&gt;?, lpScrollRectangle: CPointer&lt;*&gt;?, lpClipRectangle: CPointer&lt;*&gt;?, dwDestinationOrigin: CValue&lt;COORD&gt;, lpFill: CPointer&lt;*&gt;?): Int<br>fun ScrollConsoleScreenBufferW(hConsoleOutput: CValuesRef&lt;*&gt;?, lpScrollRectangle: CValuesRef&lt;*&gt;?, lpClipRectangle: CValuesRef&lt;*&gt;?, dwDestinationOrigin: CValue&lt;COORD&gt;, lpFill: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/scrollconsolescreenbuffer">Microsoft</a></div>
+<div class="d" id="WriteConsoleOutputA"><code>fun WriteConsoleOutputA(hConsoleOutput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, dwBufferSize: CValue&lt;COORD&gt;, dwBufferCoord: CValue&lt;COORD&gt;, lpWriteRegion: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleOutputA(hConsoleOutput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, dwBufferSize: CValue&lt;COORD&gt;, dwBufferCoord: CValue&lt;COORD&gt;, lpWriteRegion: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/writeconsoleoutput">Microsoft</a></div>
+<div class="d" id="WriteConsoleOutputW"><code>fun WriteConsoleOutputW(hConsoleOutput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, dwBufferSize: CValue&lt;COORD&gt;, dwBufferCoord: CValue&lt;COORD&gt;, lpWriteRegion: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleOutputW(hConsoleOutput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, dwBufferSize: CValue&lt;COORD&gt;, dwBufferCoord: CValue&lt;COORD&gt;, lpWriteRegion: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/writeconsoleoutput">Microsoft</a></div>
+<div class="d" id="ReadConsoleOutputA"><code>fun ReadConsoleOutputA(hConsoleOutput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, dwBufferSize: CValue&lt;COORD&gt;, dwBufferCoord: CValue&lt;COORD&gt;, lpReadRegion: CPointer&lt;*&gt;?): Int<br>fun ReadConsoleOutputA(hConsoleOutput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, dwBufferSize: CValue&lt;COORD&gt;, dwBufferCoord: CValue&lt;COORD&gt;, lpReadRegion: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsoleoutput">Microsoft</a></div>
+<div class="d" id="ReadConsoleOutputW"><code>fun ReadConsoleOutputW(hConsoleOutput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, dwBufferSize: CValue&lt;COORD&gt;, dwBufferCoord: CValue&lt;COORD&gt;, lpReadRegion: CPointer&lt;*&gt;?): Int<br>fun ReadConsoleOutputW(hConsoleOutput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, dwBufferSize: CValue&lt;COORD&gt;, dwBufferCoord: CValue&lt;COORD&gt;, lpReadRegion: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsoleoutput">Microsoft</a></div>
+<div class="d" id="GetConsoleTitleA"><code>fun GetConsoleTitleA(lpConsoleTitle: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetConsoleTitleA(lpConsoleTitle: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsoletitle">Microsoft</a></div>
+<div class="d" id="GetConsoleTitleW"><code>fun GetConsoleTitleW(lpConsoleTitle: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetConsoleTitleW(lpConsoleTitle: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsoletitle">Microsoft</a></div>
+<div class="d" id="GetConsoleOriginalTitleA"><code>fun GetConsoleOriginalTitleA(lpConsoleTitle: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetConsoleOriginalTitleA(lpConsoleTitle: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsoleoriginaltitle">Microsoft</a></div>
+<div class="d" id="GetConsoleOriginalTitleW"><code>fun GetConsoleOriginalTitleW(lpConsoleTitle: CPointer&lt;*&gt;?, nSize: UInt): UInt<br>fun GetConsoleOriginalTitleW(lpConsoleTitle: CValuesRef&lt;*&gt;?, nSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsoleoriginaltitle">Microsoft</a></div>
+<div class="d" id="SetConsoleTitleA"><code>fun SetConsoleTitleA(lpConsoleTitle: CPointer&lt;*&gt;?): Int<br>fun SetConsoleTitleA(lpConsoleTitle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsoletitle">Microsoft</a></div>
+<div class="d" id="SetConsoleTitleW"><code>fun SetConsoleTitleW(lpConsoleTitle: CPointer&lt;*&gt;?): Int<br>fun SetConsoleTitleW(lpConsoleTitle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsoletitle">Microsoft</a></div>
+<div class="d" id="GetNumberOfConsoleMouseButtons"><code>fun GetNumberOfConsoleMouseButtons(lpNumberOfMouseButtons: CPointer&lt;*&gt;?): Int<br>fun GetNumberOfConsoleMouseButtons(lpNumberOfMouseButtons: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getnumberofconsolemousebuttons">Microsoft</a></div>
+<div class="d" id="GetCurrentConsoleFont"><code>fun GetCurrentConsoleFont(hConsoleOutput: CPointer&lt;*&gt;?, bMaximumWindow: Int, lpConsoleCurrentFont: CPointer&lt;*&gt;?): Int<br>fun GetCurrentConsoleFont(hConsoleOutput: CValuesRef&lt;*&gt;?, bMaximumWindow: Int, lpConsoleCurrentFont: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getcurrentconsolefont">Microsoft</a></div>
+<div class="d" id="GetCurrentConsoleFontEx"><code>fun GetCurrentConsoleFontEx(hConsoleOutput: CPointer&lt;*&gt;?, bMaximumWindow: Int, lpConsoleCurrentFontEx: CPointer&lt;*&gt;?): Int<br>fun GetCurrentConsoleFontEx(hConsoleOutput: CValuesRef&lt;*&gt;?, bMaximumWindow: Int, lpConsoleCurrentFontEx: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getcurrentconsolefontex">Microsoft</a></div>
+<div class="d" id="SetCurrentConsoleFontEx"><code>fun SetCurrentConsoleFontEx(hConsoleOutput: CPointer&lt;*&gt;?, bMaximumWindow: Int, lpConsoleCurrentFontEx: CPointer&lt;*&gt;?): Int<br>fun SetCurrentConsoleFontEx(hConsoleOutput: CValuesRef&lt;*&gt;?, bMaximumWindow: Int, lpConsoleCurrentFontEx: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/setcurrentconsolefontex">Microsoft</a></div>
+<div class="d" id="GetConsoleSelectionInfo"><code>fun GetConsoleSelectionInfo(lpConsoleSelectionInfo: CPointer&lt;*&gt;?): Int<br>fun GetConsoleSelectionInfo(lpConsoleSelectionInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getconsoleselectioninfo">Microsoft</a></div>
+<div class="d" id="GetConsoleHistoryInfo"><code>fun GetConsoleHistoryInfo(lpConsoleHistoryInfo: CPointer&lt;*&gt;?): Int<br>fun GetConsoleHistoryInfo(lpConsoleHistoryInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getconsolehistoryinfo">Microsoft</a></div>
+<div class="d" id="SetConsoleHistoryInfo"><code>fun SetConsoleHistoryInfo(lpConsoleHistoryInfo: CPointer&lt;*&gt;?): Int<br>fun SetConsoleHistoryInfo(lpConsoleHistoryInfo: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsolehistoryinfo">Microsoft</a></div>
+<div class="d" id="GetConsoleDisplayMode"><code>fun GetConsoleDisplayMode(lpModeFlags: CPointer&lt;*&gt;?): Int<br>fun GetConsoleDisplayMode(lpModeFlags: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/getconsoledisplaymode">Microsoft</a></div>
+<div class="d" id="SetConsoleDisplayMode"><code>fun SetConsoleDisplayMode(hConsoleOutput: CPointer&lt;*&gt;?, dwFlags: UInt, lpNewScreenBufferDimensions: CPointer&lt;*&gt;?): Int<br>fun SetConsoleDisplayMode(hConsoleOutput: CValuesRef&lt;*&gt;?, dwFlags: UInt, lpNewScreenBufferDimensions: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/setconsoledisplaymode">Microsoft</a></div>
+<div class="d" id="GetConsoleWindow"><code>fun GetConsoleWindow(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/console/getconsolewindow">Microsoft</a></div>
+<div class="d" id="AddConsoleAliasA"><code>fun AddConsoleAliasA(Source: CPointer&lt;*&gt;?, Target: CPointer&lt;*&gt;?, ExeName: CPointer&lt;*&gt;?): Int<br>fun AddConsoleAliasA(Source: CValuesRef&lt;*&gt;?, Target: CValuesRef&lt;*&gt;?, ExeName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/addconsolealias">Microsoft</a></div>
+<div class="d" id="AddConsoleAliasW"><code>fun AddConsoleAliasW(Source: CPointer&lt;*&gt;?, Target: CPointer&lt;*&gt;?, ExeName: CPointer&lt;*&gt;?): Int<br>fun AddConsoleAliasW(Source: CValuesRef&lt;*&gt;?, Target: CValuesRef&lt;*&gt;?, ExeName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/addconsolealias">Microsoft</a></div>
+<div class="d" id="GetConsoleAliasA"><code>fun GetConsoleAliasA(Source: CPointer&lt;*&gt;?, TargetBuffer: CPointer&lt;*&gt;?, TargetBufferLength: UInt, ExeName: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleAliasA(Source: CValuesRef&lt;*&gt;?, TargetBuffer: CValuesRef&lt;*&gt;?, TargetBufferLength: UInt, ExeName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolealias">Microsoft</a></div>
+<div class="d" id="GetConsoleAliasW"><code>fun GetConsoleAliasW(Source: CPointer&lt;*&gt;?, TargetBuffer: CPointer&lt;*&gt;?, TargetBufferLength: UInt, ExeName: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleAliasW(Source: CValuesRef&lt;*&gt;?, TargetBuffer: CValuesRef&lt;*&gt;?, TargetBufferLength: UInt, ExeName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolealias">Microsoft</a></div>
+<div class="d" id="GetConsoleAliasesLengthA"><code>fun GetConsoleAliasesLengthA(ExeName: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleAliasesLengthA(ExeName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolealiaseslength">Microsoft</a></div>
+<div class="d" id="GetConsoleAliasesLengthW"><code>fun GetConsoleAliasesLengthW(ExeName: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleAliasesLengthW(ExeName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolealiaseslength">Microsoft</a></div>
+<div class="d" id="GetConsoleAliasExesLengthA"><code>fun GetConsoleAliasExesLengthA(): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolealiasexeslength">Microsoft</a></div>
+<div class="d" id="GetConsoleAliasExesLengthW"><code>fun GetConsoleAliasExesLengthW(): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolealiasexeslength">Microsoft</a></div>
+<div class="d" id="GetConsoleAliasesA"><code>fun GetConsoleAliasesA(AliasBuffer: CPointer&lt;*&gt;?, AliasBufferLength: UInt, ExeName: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleAliasesA(AliasBuffer: CValuesRef&lt;*&gt;?, AliasBufferLength: UInt, ExeName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolealiases">Microsoft</a></div>
+<div class="d" id="GetConsoleAliasesW"><code>fun GetConsoleAliasesW(AliasBuffer: CPointer&lt;*&gt;?, AliasBufferLength: UInt, ExeName: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleAliasesW(AliasBuffer: CValuesRef&lt;*&gt;?, AliasBufferLength: UInt, ExeName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolealiases">Microsoft</a></div>
+<div class="d" id="GetConsoleAliasExesA"><code>fun GetConsoleAliasExesA(ExeNameBuffer: CPointer&lt;*&gt;?, ExeNameBufferLength: UInt): UInt<br>fun GetConsoleAliasExesA(ExeNameBuffer: CValuesRef&lt;*&gt;?, ExeNameBufferLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolealiasexes">Microsoft</a></div>
+<div class="d" id="GetConsoleAliasExesW"><code>fun GetConsoleAliasExesW(ExeNameBuffer: CPointer&lt;*&gt;?, ExeNameBufferLength: UInt): UInt<br>fun GetConsoleAliasExesW(ExeNameBuffer: CValuesRef&lt;*&gt;?, ExeNameBufferLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsolealiasexes">Microsoft</a></div>
+<div class="d" id="ExpungeConsoleCommandHistoryA"><code>fun ExpungeConsoleCommandHistoryA(ExeName: CPointer&lt;*&gt;?): Unit<br>fun ExpungeConsoleCommandHistoryA(ExeName: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="ExpungeConsoleCommandHistoryW"><code>fun ExpungeConsoleCommandHistoryW(ExeName: CPointer&lt;*&gt;?): Unit<br>fun ExpungeConsoleCommandHistoryW(ExeName: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="SetConsoleNumberOfCommandsA"><code>fun SetConsoleNumberOfCommandsA(Number: UInt, ExeName: CPointer&lt;*&gt;?): Int<br>fun SetConsoleNumberOfCommandsA(Number: UInt, ExeName: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetConsoleNumberOfCommandsW"><code>fun SetConsoleNumberOfCommandsW(Number: UInt, ExeName: CPointer&lt;*&gt;?): Int<br>fun SetConsoleNumberOfCommandsW(Number: UInt, ExeName: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetConsoleCommandHistoryLengthA"><code>fun GetConsoleCommandHistoryLengthA(ExeName: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleCommandHistoryLengthA(ExeName: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="GetConsoleCommandHistoryLengthW"><code>fun GetConsoleCommandHistoryLengthW(ExeName: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleCommandHistoryLengthW(ExeName: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="GetConsoleCommandHistoryA"><code>fun GetConsoleCommandHistoryA(Commands: CPointer&lt;*&gt;?, CommandBufferLength: UInt, ExeName: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleCommandHistoryA(Commands: CValuesRef&lt;*&gt;?, CommandBufferLength: UInt, ExeName: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="GetConsoleCommandHistoryW"><code>fun GetConsoleCommandHistoryW(Commands: CPointer&lt;*&gt;?, CommandBufferLength: UInt, ExeName: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleCommandHistoryW(Commands: CValuesRef&lt;*&gt;?, CommandBufferLength: UInt, ExeName: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="GetConsoleProcessList"><code>fun GetConsoleProcessList(lpdwProcessList: CPointer&lt;*&gt;?, dwProcessCount: UInt): UInt<br>fun GetConsoleProcessList(lpdwProcessList: CValuesRef&lt;*&gt;?, dwProcessCount: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/console/getconsoleprocesslist">Microsoft</a></div>
+<div class="d" id="GetConsoleKeyboardLayoutNameA"><code>fun GetConsoleKeyboardLayoutNameA(pszLayout: CPointer&lt;*&gt;?): Int<br>fun GetConsoleKeyboardLayoutNameA(pszLayout: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetConsoleKeyboardLayoutNameW"><code>fun GetConsoleKeyboardLayoutNameW(pszLayout: CPointer&lt;*&gt;?): Int<br>fun GetConsoleKeyboardLayoutNameW(pszLayout: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="InvalidateConsoleDIBits"><code>fun InvalidateConsoleDIBits(hConsoleOutput: CPointer&lt;*&gt;?, lpRect: CPointer&lt;*&gt;?): Int<br>fun InvalidateConsoleDIBits(hConsoleOutput: CValuesRef&lt;*&gt;?, lpRect: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetLastConsoleEventActive"><code>fun SetLastConsoleEventActive(): Unit</code></div>
+<div class="d" id="VDMConsoleOperation"><code>fun VDMConsoleOperation(iFunction: UInt, lpData: CPointer&lt;*&gt;?): Int<br>fun VDMConsoleOperation(iFunction: UInt, lpData: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetConsoleIcon"><code>fun SetConsoleIcon(hIcon: CPointer&lt;*&gt;?): Int<br>fun SetConsoleIcon(hIcon: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetConsoleFont"><code>fun SetConsoleFont(hConsoleOutput: CPointer&lt;*&gt;?, nFont: UInt): Int<br>fun SetConsoleFont(hConsoleOutput: CValuesRef&lt;*&gt;?, nFont: UInt): Int</code></div>
+<div class="d" id="GetConsoleFontInfo"><code>fun GetConsoleFontInfo(hConsoleOutput: CPointer&lt;*&gt;?, bMaximumWindow: Int, nLength: UInt, lpConsoleFontInfo: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleFontInfo(hConsoleOutput: CValuesRef&lt;*&gt;?, bMaximumWindow: Int, nLength: UInt, lpConsoleFontInfo: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="GetNumberOfConsoleFonts"><code>fun GetNumberOfConsoleFonts(): UInt</code></div>
+<div class="d" id="SetConsoleCursor"><code>fun SetConsoleCursor(hConsoleOutput: CPointer&lt;*&gt;?, hCursor: CPointer&lt;*&gt;?): Int<br>fun SetConsoleCursor(hConsoleOutput: CValuesRef&lt;*&gt;?, hCursor: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ShowConsoleCursor"><code>fun ShowConsoleCursor(hConsoleOutput: CPointer&lt;*&gt;?, bShow: Int): Int<br>fun ShowConsoleCursor(hConsoleOutput: CValuesRef&lt;*&gt;?, bShow: Int): Int</code></div>
+<div class="d" id="ConsoleMenuControl"><code>fun ConsoleMenuControl(hConsoleOutput: CPointer&lt;*&gt;?, dwCommandIdLow: UInt, dwCommandIdHigh: UInt): COpaquePointer?<br>fun ConsoleMenuControl(hConsoleOutput: CValuesRef&lt;*&gt;?, dwCommandIdLow: UInt, dwCommandIdHigh: UInt): COpaquePointer?</code></div>
+<div class="d" id="SetConsolePalette"><code>fun SetConsolePalette(hConsoleOutput: CPointer&lt;*&gt;?, hPalette: CPointer&lt;*&gt;?, dwUsage: UInt): Int<br>fun SetConsolePalette(hConsoleOutput: CValuesRef&lt;*&gt;?, hPalette: CValuesRef&lt;*&gt;?, dwUsage: UInt): Int</code></div>
+<div class="d" id="RegisterConsoleVDM"><code>fun RegisterConsoleVDM(dwRegisterFlags: UInt, hStartHardwareEvent: CPointer&lt;*&gt;?, hEndHardwareEvent: CPointer&lt;*&gt;?, hErrorhardwareEvent: CPointer&lt;*&gt;?, Reserved: UInt, lpStateLength: CPointer&lt;*&gt;?, lpState: CPointer&lt;*&gt;?, VDMBufferSize: CValue&lt;COORD&gt;, lpVDMBuffer: CPointer&lt;*&gt;?): Int<br>fun RegisterConsoleVDM(dwRegisterFlags: UInt, hStartHardwareEvent: CValuesRef&lt;*&gt;?, hEndHardwareEvent: CValuesRef&lt;*&gt;?, hErrorhardwareEvent: CValuesRef&lt;*&gt;?, Reserved: UInt, lpStateLength: CValuesRef&lt;*&gt;?, lpState: CValuesRef&lt;*&gt;?, VDMBufferSize: CValue&lt;COORD&gt;, lpVDMBuffer: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetConsoleHardwareState"><code>fun GetConsoleHardwareState(hConsoleOutput: CPointer&lt;*&gt;?, lpResolution: CPointer&lt;*&gt;?, lpFontSize: CPointer&lt;*&gt;?): Int<br>fun GetConsoleHardwareState(hConsoleOutput: CValuesRef&lt;*&gt;?, lpResolution: CValuesRef&lt;*&gt;?, lpFontSize: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetConsoleHardwareState"><code>fun SetConsoleHardwareState(hConsoleOutput: CPointer&lt;*&gt;?, dwResolution: CValue&lt;COORD&gt;, dwFontSize: CValue&lt;COORD&gt;): Int<br>fun SetConsoleHardwareState(hConsoleOutput: CValuesRef&lt;*&gt;?, dwResolution: CValue&lt;COORD&gt;, dwFontSize: CValue&lt;COORD&gt;): Int</code></div>
+<div class="d" id="SetConsoleKeyShortcuts"><code>fun SetConsoleKeyShortcuts(bSet: Int, bReserveKeys: UByte, lpAppKeys: CPointer&lt;*&gt;?, dwNumAppKeys: UInt): Int<br>fun SetConsoleKeyShortcuts(bSet: Int, bReserveKeys: UByte, lpAppKeys: CValuesRef&lt;*&gt;?, dwNumAppKeys: UInt): Int</code></div>
+<div class="d" id="SetConsoleMenuClose"><code>fun SetConsoleMenuClose(bEnable: Int): Int</code></div>
+<div class="d" id="GetConsoleInputExeNameA"><code>fun GetConsoleInputExeNameA(nBufferLength: UInt, lpBuffer: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleInputExeNameA(nBufferLength: UInt, lpBuffer: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="GetConsoleInputExeNameW"><code>fun GetConsoleInputExeNameW(nBufferLength: UInt, lpBuffer: CPointer&lt;*&gt;?): UInt<br>fun GetConsoleInputExeNameW(nBufferLength: UInt, lpBuffer: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="SetConsoleInputExeNameA"><code>fun SetConsoleInputExeNameA(lpExeName: CPointer&lt;*&gt;?): Int<br>fun SetConsoleInputExeNameA(lpExeName: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetConsoleInputExeNameW"><code>fun SetConsoleInputExeNameW(lpExeName: CPointer&lt;*&gt;?): Int<br>fun SetConsoleInputExeNameW(lpExeName: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ReadConsoleInputExA"><code>fun ReadConsoleInputExA(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CPointer&lt;*&gt;?, wFlags: UShort): Int<br>fun ReadConsoleInputExA(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CValuesRef&lt;*&gt;?, wFlags: UShort): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsoleinputex">Microsoft</a></div>
+<div class="d" id="ReadConsoleInputExW"><code>fun ReadConsoleInputExW(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CPointer&lt;*&gt;?, wFlags: UShort): Int<br>fun ReadConsoleInputExW(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nLength: UInt, lpNumberOfEventsRead: CValuesRef&lt;*&gt;?, wFlags: UShort): Int</code> <a href="https://learn.microsoft.com/windows/console/readconsoleinputex">Microsoft</a></div>
+<div class="d" id="WriteConsoleInputVDMA"><code>fun WriteConsoleInputVDMA(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nLength: UInt, lpNumberOfEventsWritten: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleInputVDMA(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nLength: UInt, lpNumberOfEventsWritten: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WriteConsoleInputVDMW"><code>fun WriteConsoleInputVDMW(hConsoleInput: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nLength: UInt, lpNumberOfEventsWritten: CPointer&lt;*&gt;?): Int<br>fun WriteConsoleInputVDMW(hConsoleInput: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nLength: UInt, lpNumberOfEventsWritten: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetConsoleNlsMode"><code>fun GetConsoleNlsMode(hConsole: CPointer&lt;*&gt;?, lpdwNlsMode: CPointer&lt;*&gt;?): Int<br>fun GetConsoleNlsMode(hConsole: CValuesRef&lt;*&gt;?, lpdwNlsMode: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetConsoleNlsMode"><code>fun SetConsoleNlsMode(hConsole: CPointer&lt;*&gt;?, fdwNlsMode: UInt): Int<br>fun SetConsoleNlsMode(hConsole: CValuesRef&lt;*&gt;?, fdwNlsMode: UInt): Int</code></div>
+<div class="d" id="GetConsoleCharType"><code>fun GetConsoleCharType(hConsole: CPointer&lt;*&gt;?, coordCheck: CValue&lt;COORD&gt;, pdwType: CPointer&lt;*&gt;?): Int<br>fun GetConsoleCharType(hConsole: CValuesRef&lt;*&gt;?, coordCheck: CValue&lt;COORD&gt;, pdwType: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetConsoleLocalEUDC"><code>fun SetConsoleLocalEUDC(hConsoleHandle: CPointer&lt;*&gt;?, wCodePoint: UShort, cFontSize: CValue&lt;COORD&gt;, lpSB: CPointer&lt;*&gt;?): Int<br>fun SetConsoleLocalEUDC(hConsoleHandle: CValuesRef&lt;*&gt;?, wCodePoint: UShort, cFontSize: CValue&lt;COORD&gt;, lpSB: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetConsoleCursorMode"><code>fun SetConsoleCursorMode(hConsoleHandle: CPointer&lt;*&gt;?, Blink: Int, DBEnable: Int): Int<br>fun SetConsoleCursorMode(hConsoleHandle: CValuesRef&lt;*&gt;?, Blink: Int, DBEnable: Int): Int</code></div>
+<div class="d" id="GetConsoleCursorMode"><code>fun GetConsoleCursorMode(hConsoleHandle: CPointer&lt;*&gt;?, pbBlink: CPointer&lt;*&gt;?, pbDBEnable: CPointer&lt;*&gt;?): Int<br>fun GetConsoleCursorMode(hConsoleHandle: CValuesRef&lt;*&gt;?, pbBlink: CValuesRef&lt;*&gt;?, pbDBEnable: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RegisterConsoleOS2"><code>fun RegisterConsoleOS2(fOs2Register: Int): Int</code></div>
+<div class="d" id="SetConsoleOS2OemFormat"><code>fun SetConsoleOS2OemFormat(fOs2OemFormat: Int): Int</code></div>
+<div class="d" id="RegisterConsoleIME"><code>fun RegisterConsoleIME(hWndConsoleIME: CPointer&lt;*&gt;?, lpdwConsoleThreadId: CPointer&lt;*&gt;?): Int<br>fun RegisterConsoleIME(hWndConsoleIME: CValuesRef&lt;*&gt;?, lpdwConsoleThreadId: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="UnregisterConsoleIME"><code>fun UnregisterConsoleIME(): Int</code></div>
+<div class="d" id="OpenConsoleW"><code>fun OpenConsoleW(lpConsoleDevice: CPointer&lt;*&gt;?, dwDesiredAccess: UInt, bInheritHandle: Int, dwShareMode: UInt): COpaquePointer?<br>fun OpenConsoleW(lpConsoleDevice: CValuesRef&lt;*&gt;?, dwDesiredAccess: UInt, bInheritHandle: Int, dwShareMode: UInt): COpaquePointer?</code></div>
+<div class="d" id="DuplicateConsoleHandle"><code>fun DuplicateConsoleHandle(hSourceHandle: CPointer&lt;*&gt;?, dwDesiredAccess: UInt, bInheritHandle: Int, dwOptions: UInt): COpaquePointer?<br>fun DuplicateConsoleHandle(hSourceHandle: CValuesRef&lt;*&gt;?, dwDesiredAccess: UInt, bInheritHandle: Int, dwOptions: UInt): COpaquePointer?</code></div>
+<div class="d" id="CloseConsoleHandle"><code>fun CloseConsoleHandle(hConsole: CPointer&lt;*&gt;?): Int<br>fun CloseConsoleHandle(hConsole: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="VerifyConsoleIoHandle"><code>fun VerifyConsoleIoHandle(hIoHandle: CPointer&lt;*&gt;?): Int<br>fun VerifyConsoleIoHandle(hIoHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetConsoleInputWaitHandle"><code>fun GetConsoleInputWaitHandle(): COpaquePointer?</code></div>
+<div class="d" id="ConsoleControl"><code>fun ConsoleControl(Command: Int, ConsoleInformation: CPointer&lt;*&gt;?, ConsoleInformationLength: UInt): Int<br>fun ConsoleControl(Command: Int, ConsoleInformation: CValuesRef&lt;*&gt;?, ConsoleInformationLength: UInt): Int</code></div>
+<div class="d" id="GetStdHandle"><code>fun GetStdHandle(nStdHandle: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/console/getstdhandle">Microsoft</a></div>
+<div class="d" id="SetStdHandle"><code>fun SetStdHandle(nStdHandle: UInt, hHandle: CPointer&lt;*&gt;?): Int<br>fun SetStdHandle(nStdHandle: UInt, hHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/console/setstdhandle">Microsoft</a></div>
+<div class="d" id="SetStdHandleEx"><code>fun SetStdHandleEx(nStdHandle: UInt, hHandle: CPointer&lt;*&gt;?, phPrevValue: CPointer&lt;*&gt;?): Int<br>fun SetStdHandleEx(nStdHandle: UInt, hHandle: CValuesRef&lt;*&gt;?, phPrevValue: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setstdhandleex">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="ALLOC_CONSOLE_MODE_DEFAULT"><code>const val ALLOC_CONSOLE_MODE_DEFAULT: Int = 0</code></div>
+<div class="d" id="ALLOC_CONSOLE_MODE_NEW_WINDOW"><code>const val ALLOC_CONSOLE_MODE_NEW_WINDOW: Int = 1</code></div>
+<div class="d" id="ALLOC_CONSOLE_MODE_NO_WINDOW"><code>const val ALLOC_CONSOLE_MODE_NO_WINDOW: Int = 2</code></div>
+<div class="d" id="ALLOC_CONSOLE_RESULT_NO_CONSOLE"><code>const val ALLOC_CONSOLE_RESULT_NO_CONSOLE: Int = 0</code></div>
+<div class="d" id="ALLOC_CONSOLE_RESULT_NEW_CONSOLE"><code>const val ALLOC_CONSOLE_RESULT_NEW_CONSOLE: Int = 1</code></div>
+<div class="d" id="ALLOC_CONSOLE_RESULT_EXISTING_CONSOLE"><code>const val ALLOC_CONSOLE_RESULT_EXISTING_CONSOLE: Int = 2</code></div>
+<div class="d" id="CONSOLE_TEXTMODE_BUFFER"><code>const val CONSOLE_TEXTMODE_BUFFER: UInt = 0x1u</code></div>
+<div class="d" id="CONSOLE_SELECTION_INVERTED"><code>const val CONSOLE_SELECTION_INVERTED: UInt = 0x10u</code></div>
+<div class="d" id="VDM_HIDE_WINDOW"><code>const val VDM_HIDE_WINDOW: UInt = 0x1u</code></div>
+<div class="d" id="VDM_IS_ICONIC"><code>const val VDM_IS_ICONIC: UInt = 0x2u</code></div>
+<div class="d" id="VDM_CLIENT_RECT"><code>const val VDM_CLIENT_RECT: UInt = 0x3u</code></div>
+<div class="d" id="VDM_CLIENT_TO_SCREEN"><code>const val VDM_CLIENT_TO_SCREEN: UInt = 0x4u</code></div>
+<div class="d" id="VDM_SCREEN_TO_CLIENT"><code>const val VDM_SCREEN_TO_CLIENT: UInt = 0x5u</code></div>
+<div class="d" id="VDM_IS_HIDDEN"><code>const val VDM_IS_HIDDEN: UInt = 0x6u</code></div>
+<div class="d" id="VDM_FULLSCREEN_NOPAINT"><code>const val VDM_FULLSCREEN_NOPAINT: UInt = 0x7u</code></div>
+<div class="d" id="VDM_SET_VIDEO_MODE"><code>const val VDM_SET_VIDEO_MODE: UInt = 0x8u</code></div>
+<div class="d" id="CONSOLE_UNREGISTER_VDM"><code>const val CONSOLE_UNREGISTER_VDM: UInt = 0x0u</code></div>
+<div class="d" id="CONSOLE_REGISTER_VDM"><code>const val CONSOLE_REGISTER_VDM: UInt = 0x1u</code></div>
+<div class="d" id="CONSOLE_REGISTER_WOW"><code>const val CONSOLE_REGISTER_WOW: UInt = 0x2u</code></div>
+<div class="d" id="CONSOLE_NOSHORTCUTKEY"><code>const val CONSOLE_NOSHORTCUTKEY: UInt = 0x0u</code></div>
+<div class="d" id="CONSOLE_ALTTAB"><code>const val CONSOLE_ALTTAB: UInt = 0x1u</code></div>
+<div class="d" id="CONSOLE_ALTESC"><code>const val CONSOLE_ALTESC: UInt = 0x2u</code></div>
+<div class="d" id="CONSOLE_ALTSPACE"><code>const val CONSOLE_ALTSPACE: UInt = 0x4u</code></div>
+<div class="d" id="CONSOLE_ALTENTER"><code>const val CONSOLE_ALTENTER: UInt = 0x8u</code></div>
+<div class="d" id="CONSOLE_ALTPRTSC"><code>const val CONSOLE_ALTPRTSC: UInt = 0x10u</code></div>
+<div class="d" id="CONSOLE_PRTSC"><code>const val CONSOLE_PRTSC: UInt = 0x20u</code></div>
+<div class="d" id="CONSOLE_CTRLESC"><code>const val CONSOLE_CTRLESC: UInt = 0x40u</code></div>
+<div class="d" id="CONSOLE_MODIFIER_SHIFT"><code>const val CONSOLE_MODIFIER_SHIFT: UInt = 0x3u</code></div>
+<div class="d" id="CONSOLE_MODIFIER_CONTROL"><code>const val CONSOLE_MODIFIER_CONTROL: UInt = 0x4u</code></div>
+<div class="d" id="CONSOLE_MODIFIER_ALT"><code>const val CONSOLE_MODIFIER_ALT: UInt = 0x8u</code></div>
+<div class="d" id="CHAR_TYPE_SBCS"><code>const val CHAR_TYPE_SBCS: UInt = 0x0u</code></div>
+<div class="d" id="CHAR_TYPE_LEADING"><code>const val CHAR_TYPE_LEADING: UInt = 0x2u</code></div>
+<div class="d" id="CHAR_TYPE_TRAILING"><code>const val CHAR_TYPE_TRAILING: UInt = 0x3u</code></div>
+<div class="d" id="CONSOLE_HANDLE_SIGNATURE"><code>const val CONSOLE_HANDLE_SIGNATURE: UInt = 0x3u</code></div>
+<div class="d" id="CONSOLE_HANDLE_NEVERSET"><code>const val CONSOLE_HANDLE_NEVERSET: UInt = 0x10000000u</code></div>
+<div class="d" id="CONSOLE_INPUT_STRING"><code>const val CONSOLE_INPUT_STRING: String = &quot;CONIN\$&quot;</code></div>
+<div class="d" id="CONSOLE_OUTPUT_STRING"><code>const val CONSOLE_OUTPUT_STRING: String = &quot;CONOUT\$&quot;</code></div>
+<div class="d" id="CONSOLE_GENERIC"><code>const val CONSOLE_GENERIC: String = &quot;CON&quot;</code></div>
+<div class="d" id="PID_CONSOLE_FORCEV2"><code>const val PID_CONSOLE_FORCEV2: UInt = 0x1u</code></div>
+<div class="d" id="PID_CONSOLE_WRAPTEXT"><code>const val PID_CONSOLE_WRAPTEXT: UInt = 0x2u</code></div>
+<div class="d" id="PID_CONSOLE_FILTERONPASTE"><code>const val PID_CONSOLE_FILTERONPASTE: UInt = 0x3u</code></div>
+<div class="d" id="PID_CONSOLE_CTRLKEYSDISABLED"><code>const val PID_CONSOLE_CTRLKEYSDISABLED: UInt = 0x4u</code></div>
+<div class="d" id="PID_CONSOLE_LINESELECTION"><code>const val PID_CONSOLE_LINESELECTION: UInt = 0x5u</code></div>
+<div class="d" id="PID_CONSOLE_WINDOWTRANSPARENCY"><code>const val PID_CONSOLE_WINDOWTRANSPARENCY: UInt = 0x6u</code></div>
+<div class="d" id="PID_CONSOLE_WINDOWMAXIMIZED"><code>const val PID_CONSOLE_WINDOWMAXIMIZED: UInt = 0x7u</code></div>
+<div class="d" id="PID_CONSOLE_CURSOR_TYPE"><code>const val PID_CONSOLE_CURSOR_TYPE: UInt = 0x8u</code></div>
+<div class="d" id="PID_CONSOLE_CURSOR_COLOR"><code>const val PID_CONSOLE_CURSOR_COLOR: UInt = 0x9u</code></div>
+<div class="d" id="PID_CONSOLE_INTERCEPT_COPY_PASTE"><code>const val PID_CONSOLE_INTERCEPT_COPY_PASTE: UInt = 0xau</code></div>
+<div class="d" id="PID_CONSOLE_DEFAULTFOREGROUND"><code>const val PID_CONSOLE_DEFAULTFOREGROUND: UInt = 0xbu</code></div>
+<div class="d" id="PID_CONSOLE_DEFAULTBACKGROUND"><code>const val PID_CONSOLE_DEFAULTBACKGROUND: UInt = 0xcu</code></div>
+<div class="d" id="PID_CONSOLE_TERMINALSCROLLING"><code>const val PID_CONSOLE_TERMINALSCROLLING: UInt = 0xdu</code></div>
+<div class="d" id="ATTACH_PARENT_PROCESS"><code>const val ATTACH_PARENT_PROCESS: UInt = 0xffffffffu</code></div>
+<div class="d" id="CTRL_C_EVENT"><code>const val CTRL_C_EVENT: UInt = 0x0u</code></div>
+<div class="d" id="CTRL_BREAK_EVENT"><code>const val CTRL_BREAK_EVENT: UInt = 0x1u</code></div>
+<div class="d" id="CTRL_CLOSE_EVENT"><code>const val CTRL_CLOSE_EVENT: UInt = 0x2u</code></div>
+<div class="d" id="CTRL_LOGOFF_EVENT"><code>const val CTRL_LOGOFF_EVENT: UInt = 0x5u</code></div>
+<div class="d" id="CTRL_SHUTDOWN_EVENT"><code>const val CTRL_SHUTDOWN_EVENT: UInt = 0x6u</code></div>
+<div class="d" id="PSEUDOCONSOLE_INHERIT_CURSOR"><code>const val PSEUDOCONSOLE_INHERIT_CURSOR: UInt = 0x1u</code></div>
+<div class="d" id="CONSOLE_NO_SELECTION"><code>const val CONSOLE_NO_SELECTION: UInt = 0x0u</code></div>
+<div class="d" id="CONSOLE_SELECTION_IN_PROGRESS"><code>const val CONSOLE_SELECTION_IN_PROGRESS: UInt = 0x1u</code></div>
+<div class="d" id="CONSOLE_SELECTION_NOT_EMPTY"><code>const val CONSOLE_SELECTION_NOT_EMPTY: UInt = 0x2u</code></div>
+<div class="d" id="CONSOLE_MOUSE_SELECTION"><code>const val CONSOLE_MOUSE_SELECTION: UInt = 0x4u</code></div>
+<div class="d" id="CONSOLE_MOUSE_DOWN"><code>const val CONSOLE_MOUSE_DOWN: UInt = 0x8u</code></div>
+<div class="d" id="HISTORY_NO_DUP_FLAG"><code>const val HISTORY_NO_DUP_FLAG: UInt = 0x1u</code></div>
+<div class="d" id="CONSOLE_FULLSCREEN"><code>const val CONSOLE_FULLSCREEN: UInt = 0x1u</code></div>
+<div class="d" id="CONSOLE_FULLSCREEN_HARDWARE"><code>const val CONSOLE_FULLSCREEN_HARDWARE: UInt = 0x2u</code></div>
+<div class="d" id="CONSOLE_FULLSCREEN_MODE"><code>const val CONSOLE_FULLSCREEN_MODE: UInt = 0x1u</code></div>
+<div class="d" id="CONSOLE_WINDOWED_MODE"><code>const val CONSOLE_WINDOWED_MODE: UInt = 0x2u</code></div>
+<div class="d" id="RIGHT_ALT_PRESSED"><code>const val RIGHT_ALT_PRESSED: UInt = 0x1u</code></div>
+<div class="d" id="LEFT_ALT_PRESSED"><code>const val LEFT_ALT_PRESSED: UInt = 0x2u</code></div>
+<div class="d" id="RIGHT_CTRL_PRESSED"><code>const val RIGHT_CTRL_PRESSED: UInt = 0x4u</code></div>
+<div class="d" id="LEFT_CTRL_PRESSED"><code>const val LEFT_CTRL_PRESSED: UInt = 0x8u</code></div>
+<div class="d" id="SHIFT_PRESSED"><code>const val SHIFT_PRESSED: UInt = 0x10u</code></div>
+<div class="d" id="NUMLOCK_ON"><code>const val NUMLOCK_ON: UInt = 0x20u</code></div>
+<div class="d" id="SCROLLLOCK_ON"><code>const val SCROLLLOCK_ON: UInt = 0x40u</code></div>
+<div class="d" id="CAPSLOCK_ON"><code>const val CAPSLOCK_ON: UInt = 0x80u</code></div>
+<div class="d" id="ENHANCED_KEY"><code>const val ENHANCED_KEY: UInt = 0x100u</code></div>
+<div class="d" id="NLS_DBCSCHAR"><code>const val NLS_DBCSCHAR: UInt = 0x10000u</code></div>
+<div class="d" id="NLS_ALPHANUMERIC"><code>const val NLS_ALPHANUMERIC: UInt = 0x0u</code></div>
+<div class="d" id="NLS_KATAKANA"><code>const val NLS_KATAKANA: UInt = 0x20000u</code></div>
+<div class="d" id="NLS_HIRAGANA"><code>const val NLS_HIRAGANA: UInt = 0x40000u</code></div>
+<div class="d" id="NLS_ROMAN"><code>const val NLS_ROMAN: UInt = 0x400000u</code></div>
+<div class="d" id="NLS_IME_CONVERSION"><code>const val NLS_IME_CONVERSION: UInt = 0x800000u</code></div>
+<div class="d" id="ALTNUMPAD_BIT"><code>const val ALTNUMPAD_BIT: UInt = 0x4000000u</code></div>
+<div class="d" id="NLS_IME_DISABLE"><code>const val NLS_IME_DISABLE: UInt = 0x20000000u</code></div>
+<div class="d" id="FROM_LEFT_1ST_BUTTON_PRESSED"><code>const val FROM_LEFT_1ST_BUTTON_PRESSED: UInt = 0x1u</code></div>
+<div class="d" id="RIGHTMOST_BUTTON_PRESSED"><code>const val RIGHTMOST_BUTTON_PRESSED: UInt = 0x2u</code></div>
+<div class="d" id="FROM_LEFT_2ND_BUTTON_PRESSED"><code>const val FROM_LEFT_2ND_BUTTON_PRESSED: UInt = 0x4u</code></div>
+<div class="d" id="FROM_LEFT_3RD_BUTTON_PRESSED"><code>const val FROM_LEFT_3RD_BUTTON_PRESSED: UInt = 0x8u</code></div>
+<div class="d" id="FROM_LEFT_4TH_BUTTON_PRESSED"><code>const val FROM_LEFT_4TH_BUTTON_PRESSED: UInt = 0x10u</code></div>
+<div class="d" id="MOUSE_MOVED"><code>const val MOUSE_MOVED: UInt = 0x1u</code></div>
+<div class="d" id="DOUBLE_CLICK"><code>const val DOUBLE_CLICK: UInt = 0x2u</code></div>
+<div class="d" id="MOUSE_WHEELED"><code>const val MOUSE_WHEELED: UInt = 0x4u</code></div>
+<div class="d" id="MOUSE_HWHEELED"><code>const val MOUSE_HWHEELED: UInt = 0x8u</code></div>
+<div class="d" id="KEY_EVENT"><code>const val KEY_EVENT: UInt = 0x1u</code></div>
+<div class="d" id="MOUSE_EVENT"><code>const val MOUSE_EVENT: UInt = 0x2u</code></div>
+<div class="d" id="WINDOW_BUFFER_SIZE_EVENT"><code>const val WINDOW_BUFFER_SIZE_EVENT: UInt = 0x4u</code></div>
+<div class="d" id="MENU_EVENT"><code>const val MENU_EVENT: UInt = 0x8u</code></div>
+<div class="d" id="FOCUS_EVENT"><code>const val FOCUS_EVENT: UInt = 0x10u</code></div>
+<div class="d" id="Reserved1"><code>const val Reserved1: Int = 0</code></div>
+<div class="d" id="ConsoleNotifyConsoleApplication"><code>const val ConsoleNotifyConsoleApplication: Int = 1</code></div>
+<div class="d" id="Reserved2"><code>const val Reserved2: Int = 2</code></div>
+<div class="d" id="ConsoleSetCaretInfo"><code>const val ConsoleSetCaretInfo: Int = 3</code></div>
+<div class="d" id="Reserved3"><code>const val Reserved3: Int = 4</code></div>
+<div class="d" id="ConsoleSetForeground"><code>const val ConsoleSetForeground: Int = 5</code></div>
+<div class="d" id="ConsoleSetWindowOwner"><code>const val ConsoleSetWindowOwner: Int = 6</code></div>
+<div class="d" id="ConsoleEndTask"><code>const val ConsoleEndTask: Int = 7</code></div>
+<div class="d" id="FOREGROUND_BLUE"><code>const val FOREGROUND_BLUE: UShort = 1u</code></div>
+<div class="d" id="FOREGROUND_GREEN"><code>const val FOREGROUND_GREEN: UShort = 2u</code></div>
+<div class="d" id="FOREGROUND_RED"><code>const val FOREGROUND_RED: UShort = 4u</code></div>
+<div class="d" id="FOREGROUND_INTENSITY"><code>const val FOREGROUND_INTENSITY: UShort = 8u</code></div>
+<div class="d" id="BACKGROUND_BLUE"><code>const val BACKGROUND_BLUE: UShort = 16u</code></div>
+<div class="d" id="BACKGROUND_GREEN"><code>const val BACKGROUND_GREEN: UShort = 32u</code></div>
+<div class="d" id="BACKGROUND_RED"><code>const val BACKGROUND_RED: UShort = 64u</code></div>
+<div class="d" id="BACKGROUND_INTENSITY"><code>const val BACKGROUND_INTENSITY: UShort = 128u</code></div>
+<div class="d" id="COMMON_LVB_LEADING_BYTE"><code>const val COMMON_LVB_LEADING_BYTE: UShort = 256u</code></div>
+<div class="d" id="COMMON_LVB_TRAILING_BYTE"><code>const val COMMON_LVB_TRAILING_BYTE: UShort = 512u</code></div>
+<div class="d" id="COMMON_LVB_GRID_HORIZONTAL"><code>const val COMMON_LVB_GRID_HORIZONTAL: UShort = 1024u</code></div>
+<div class="d" id="COMMON_LVB_GRID_LVERTICAL"><code>const val COMMON_LVB_GRID_LVERTICAL: UShort = 2048u</code></div>
+<div class="d" id="COMMON_LVB_GRID_RVERTICAL"><code>const val COMMON_LVB_GRID_RVERTICAL: UShort = 4096u</code></div>
+<div class="d" id="COMMON_LVB_REVERSE_VIDEO"><code>const val COMMON_LVB_REVERSE_VIDEO: UShort = 16384u</code></div>
+<div class="d" id="COMMON_LVB_UNDERSCORE"><code>const val COMMON_LVB_UNDERSCORE: UShort = 32768u</code></div>
+<div class="d" id="COMMON_LVB_SBCSDBCS"><code>const val COMMON_LVB_SBCSDBCS: UShort = 768u</code></div>
+<div class="d" id="ENABLE_PROCESSED_INPUT"><code>const val ENABLE_PROCESSED_INPUT: UInt = 0x1u</code></div>
+<div class="d" id="ENABLE_LINE_INPUT"><code>const val ENABLE_LINE_INPUT: UInt = 0x2u</code></div>
+<div class="d" id="ENABLE_ECHO_INPUT"><code>const val ENABLE_ECHO_INPUT: UInt = 0x4u</code></div>
+<div class="d" id="ENABLE_WINDOW_INPUT"><code>const val ENABLE_WINDOW_INPUT: UInt = 0x8u</code></div>
+<div class="d" id="ENABLE_MOUSE_INPUT"><code>const val ENABLE_MOUSE_INPUT: UInt = 0x10u</code></div>
+<div class="d" id="ENABLE_INSERT_MODE"><code>const val ENABLE_INSERT_MODE: UInt = 0x20u</code></div>
+<div class="d" id="ENABLE_QUICK_EDIT_MODE"><code>const val ENABLE_QUICK_EDIT_MODE: UInt = 0x40u</code></div>
+<div class="d" id="ENABLE_EXTENDED_FLAGS"><code>const val ENABLE_EXTENDED_FLAGS: UInt = 0x80u</code></div>
+<div class="d" id="ENABLE_AUTO_POSITION"><code>const val ENABLE_AUTO_POSITION: UInt = 0x100u</code></div>
+<div class="d" id="ENABLE_VIRTUAL_TERMINAL_INPUT"><code>const val ENABLE_VIRTUAL_TERMINAL_INPUT: UInt = 0x200u</code></div>
+<div class="d" id="ENABLE_PROCESSED_OUTPUT"><code>const val ENABLE_PROCESSED_OUTPUT: UInt = 0x1u</code></div>
+<div class="d" id="ENABLE_WRAP_AT_EOL_OUTPUT"><code>const val ENABLE_WRAP_AT_EOL_OUTPUT: UInt = 0x2u</code></div>
+<div class="d" id="ENABLE_VIRTUAL_TERMINAL_PROCESSING"><code>const val ENABLE_VIRTUAL_TERMINAL_PROCESSING: UInt = 0x4u</code></div>
+<div class="d" id="DISABLE_NEWLINE_AUTO_RETURN"><code>const val DISABLE_NEWLINE_AUTO_RETURN: UInt = 0x8u</code></div>
+<div class="d" id="ENABLE_LVB_GRID_WORLDWIDE"><code>const val ENABLE_LVB_GRID_WORLDWIDE: UInt = 0x10u</code></div>
+<div class="d" id="STD_INPUT_HANDLE"><code>const val STD_INPUT_HANDLE: UInt = 0xfffffff6u</code></div>
+<div class="d" id="STD_OUTPUT_HANDLE"><code>const val STD_OUTPUT_HANDLE: UInt = 0xfffffff5u</code></div>
+<div class="d" id="STD_ERROR_HANDLE"><code>const val STD_ERROR_HANDLE: UInt = 0xfffffff4u</code></div>
+</main>
+</body>
+</html>

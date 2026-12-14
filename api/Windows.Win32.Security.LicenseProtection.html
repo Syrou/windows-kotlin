@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Security.LicenseProtection</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Security.LicenseProtection</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-security-licenseprotection:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.security.licenseprotection.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="LicenseProtectionStatus"><code>typealias LicenseProtectionStatus = Int</code></div>
+<h2>Functions</h2>
+<div class="d" id="RegisterLicenseKeyWithExpiration"><code>fun RegisterLicenseKeyWithExpiration(licenseKey: CPointer&lt;*&gt;?, validityInDays: UInt, status: CPointer&lt;*&gt;?): Int<br>fun RegisterLicenseKeyWithExpiration(licenseKey: CValuesRef&lt;*&gt;?, validityInDays: UInt, status: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ValidateLicenseKeyProtection"><code>fun ValidateLicenseKeyProtection(licenseKey: CPointer&lt;*&gt;?, notValidBefore: CPointer&lt;*&gt;?, notValidAfter: CPointer&lt;*&gt;?, status: CPointer&lt;*&gt;?): Int<br>fun ValidateLicenseKeyProtection(licenseKey: CValuesRef&lt;*&gt;?, notValidBefore: CValuesRef&lt;*&gt;?, notValidAfter: CValuesRef&lt;*&gt;?, status: CValuesRef&lt;*&gt;?): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="Success"><code>const val Success: Int = 0</code></div>
+<div class="d" id="LicenseKeyNotFound"><code>const val LicenseKeyNotFound: Int = 1</code></div>
+<div class="d" id="LicenseKeyUnprotected"><code>const val LicenseKeyUnprotected: Int = 2</code></div>
+<div class="d" id="LicenseKeyCorrupted"><code>const val LicenseKeyCorrupted: Int = 3</code></div>
+<div class="d" id="LicenseKeyAlreadyExists"><code>const val LicenseKeyAlreadyExists: Int = 4</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.MixedReality</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.MixedReality</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-mixedreality:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.mixedreality.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="PERCEPTION_PAYLOAD_FIELD"><code>class PERCEPTION_PAYLOAD_FIELD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val FieldId: GUID</code></li><li><code>var OffsetInBytes: UInt</code></li><li><code>var SizeInBytes: UInt</code></li></ul></div>
+<div class="d" id="PERCEPTION_STATE_STREAM_TIMESTAMPS"><code>class PERCEPTION_STATE_STREAM_TIMESTAMPS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var InputTimestampInQpcCounts: Long</code></li><li><code>var AvailableTimestampInQpcCounts: Long</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="PERCEPTIONFIELD_StateStream_TimeStamps"><code>val PERCEPTIONFIELD_StateStream_TimeStamps: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.CorrelationVector</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.CorrelationVector</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-correlationvector:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.correlationvector.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CORRELATION_VECTOR"><code>class CORRELATION_VECTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: Byte</code></li><li><code>val Vector: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="RtlInitializeCorrelationVector"><code>fun RtlInitializeCorrelationVector(CorrelationVector: CPointer&lt;*&gt;?, Version: Int, Guid: CPointer&lt;*&gt;?): UInt<br>fun RtlInitializeCorrelationVector(CorrelationVector: CValuesRef&lt;*&gt;?, Version: Int, Guid: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="RtlIncrementCorrelationVector"><code>fun RtlIncrementCorrelationVector(CorrelationVector: CPointer&lt;*&gt;?): UInt<br>fun RtlIncrementCorrelationVector(CorrelationVector: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="RtlExtendCorrelationVector"><code>fun RtlExtendCorrelationVector(CorrelationVector: CPointer&lt;*&gt;?): UInt<br>fun RtlExtendCorrelationVector(CorrelationVector: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="RtlValidateCorrelationVector"><code>fun RtlValidateCorrelationVector(Vector: CPointer&lt;*&gt;?): UInt<br>fun RtlValidateCorrelationVector(Vector: CValuesRef&lt;*&gt;?): UInt</code></div>
+<h2>Constants</h2>
+<div class="d" id="RTL_CORRELATION_VECTOR_STRING_LENGTH"><code>const val RTL_CORRELATION_VECTOR_STRING_LENGTH: UInt = 0x81u</code></div>
+<div class="d" id="RTL_CORRELATION_VECTOR_V1_PREFIX_LENGTH"><code>const val RTL_CORRELATION_VECTOR_V1_PREFIX_LENGTH: UInt = 0x10u</code></div>
+<div class="d" id="RTL_CORRELATION_VECTOR_V1_LENGTH"><code>const val RTL_CORRELATION_VECTOR_V1_LENGTH: UInt = 0x40u</code></div>
+<div class="d" id="RTL_CORRELATION_VECTOR_V2_PREFIX_LENGTH"><code>const val RTL_CORRELATION_VECTOR_V2_PREFIX_LENGTH: UInt = 0x16u</code></div>
+<div class="d" id="RTL_CORRELATION_VECTOR_V2_LENGTH"><code>const val RTL_CORRELATION_VECTOR_V2_LENGTH: UInt = 0x80u</code></div>
+</main>
+</body>
+</html>

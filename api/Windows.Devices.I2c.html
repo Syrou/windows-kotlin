@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.I2c</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.I2c</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-i2c:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.i2c.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.i2c">Microsoft's documentation of Windows.Devices.I2c</a></p>
+<h2>Types</h2>
+<div class="d" id="I2cBusSpeed"><code>object I2cBusSpeed</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.I2cBusSpeed">Microsoft</a><ul><li><code>const val StandardMode: Int = 0</code></li><li><code>const val FastMode: Int = 1</code></li></ul></div>
+<div class="d" id="I2cConnectionSettings"><code>class I2cConnectionSettings(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.I2cConnectionSettings">Microsoft</a><ul><li><code>constructor(slaveAddress: Int)</code></li><li><code>var slaveAddress: Int</code></li><li><code>var busSpeed: Int</code></li><li><code>var sharingMode: Int</code></li><li><code>I2cConnectionSettings.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_I2cController"><code>class IVectorView_I2cController(ptr: COpaquePointer) : ComVector&lt;windows.devices.i2c.I2cController?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.i2c.I2cController?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_I2cController.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="I2cController"><code>class I2cController(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.I2cController">Microsoft</a><ul><li><code>fun getDevice(settings: windows.devices.i2c.I2cConnectionSettings?): windows.devices.i2c.I2cDevice?</code></li><li><code>I2cController.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="I2cDevice"><code>class I2cDevice(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.I2cDevice">Microsoft</a><ul><li><code>val deviceId: String</code></li><li><code>val connectionSettings: windows.devices.i2c.I2cConnectionSettings?</code></li><li><code>fun close(): Unit</code></li><li><code>I2cDevice.IID: CValue&lt;GUID&gt;</code></li><li><code>I2cDevice.getDeviceSelector(): String</code></li><li><code>I2cDevice.getDeviceSelector(friendlyName: String): String</code></li></ul></div>
+<div class="d" id="I2cSharingMode"><code>object I2cSharingMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.I2cSharingMode">Microsoft</a><ul><li><code>const val Exclusive: Int = 0</code></li><li><code>const val Shared: Int = 1</code></li></ul></div>
+<div class="d" id="I2cTransferResult"><code>data class I2cTransferResult(val status: Int, val bytesTransferred: UInt)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.I2cTransferResult">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>I2cTransferResult.read(memory: COpaquePointer): I2cTransferResult</code></li></ul></div>
+<div class="d" id="I2cTransferStatus"><code>object I2cTransferStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.I2cTransferStatus">Microsoft</a><ul><li><code>const val FullTransfer: Int = 0</code></li><li><code>const val PartialTransfer: Int = 1</code></li><li><code>const val SlaveAddressNotAcknowledged: Int = 2</code></li><li><code>const val ClockStretchTimeout: Int = 3</code></li><li><code>const val UnknownError: Int = 4</code></li></ul></div>
+<div class="d" id="II2cDeviceStatics"><code>class II2cDeviceStatics(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.I2c.II2cDeviceStatics">Microsoft</a><ul><li><code>fun getDeviceSelector(): String</code></li><li><code>fun getDeviceSelector(friendlyName: String): String</code></li><li><code>II2cDeviceStatics.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_IVectorView_I2cController"><code>val IID_IAsyncOperation_IVectorView_I2cController: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_I2cController"><code>val IID_IAsyncOperation_I2cController: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_I2cDevice"><code>val IID_IAsyncOperation_I2cDevice: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

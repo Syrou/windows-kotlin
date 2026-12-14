@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Media.Ocr</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Media.Ocr</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-media-ocr:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.media.ocr.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.media.ocr">Microsoft's documentation of Windows.Media.Ocr</a></p>
+<h2>Types</h2>
+<div class="d" id="IVectorView_Language"><code>class IVectorView_Language(ptr: COpaquePointer) : ComVector&lt;windows.globalization.Language?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.globalization.Language?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_Language.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="OcrEngine"><code>class OcrEngine(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Ocr.OcrEngine">Microsoft</a><ul><li><code>val recognizerLanguage: windows.globalization.Language?</code></li><li><code>OcrEngine.IID: CValue&lt;GUID&gt;</code></li><li><code>OcrEngine.maxImageDimension: UInt</code></li><li><code>OcrEngine.availableRecognizerLanguages: windows.media.ocr.IVectorView_Language?</code></li><li><code>OcrEngine.isLanguageSupported(language: windows.globalization.Language?): Boolean</code></li><li><code>OcrEngine.tryCreateFromLanguage(language: windows.globalization.Language?): windows.media.ocr.OcrEngine?</code></li><li><code>OcrEngine.tryCreateFromUserProfileLanguages(): windows.media.ocr.OcrEngine?</code></li></ul></div>
+<div class="d" id="IVectorView_OcrWord"><code>class IVectorView_OcrWord(ptr: COpaquePointer) : ComVector&lt;windows.media.ocr.OcrWord?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.media.ocr.OcrWord?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_OcrWord.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="OcrLine"><code>class OcrLine(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Ocr.OcrLine">Microsoft</a><ul><li><code>val words: windows.media.ocr.IVectorView_OcrWord?</code></li><li><code>val text: String</code></li><li><code>OcrLine.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_OcrLine"><code>class IVectorView_OcrLine(ptr: COpaquePointer) : ComVector&lt;windows.media.ocr.OcrLine?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.media.ocr.OcrLine?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_OcrLine.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IReference_Double"><code>class IReference_Double(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: Double</code></li><li><code>IReference_Double.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="OcrResult"><code>class OcrResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Ocr.OcrResult">Microsoft</a><ul><li><code>val lines: windows.media.ocr.IVectorView_OcrLine?</code></li><li><code>val textAngle: windows.media.ocr.IReference_Double?</code></li><li><code>val text: String</code></li><li><code>OcrResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="OcrWord"><code>class OcrWord(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Ocr.OcrWord">Microsoft</a><ul><li><code>val boundingRect: windows.foundation.Rect</code></li><li><code>val text: String</code></li><li><code>OcrWord.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_OcrResult"><code>val IID_IAsyncOperation_OcrResult: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_Language"><code>val IID_IVectorView_Language: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_OcrWord"><code>val IID_IVectorView_OcrWord: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_OcrLine"><code>val IID_IVectorView_OcrLine: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IReference_Double"><code>val IID_IReference_Double: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

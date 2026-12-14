@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Graphics.Imaging.D2D</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Graphics.Imaging.D2D</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-graphics-imaging-d2d:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.graphics.imaging.d2d.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IWICImageEncoder"><code>open class IWICImageEncoder(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicimageencoder">Microsoft</a><ul><li><code>fun WriteFrame(pImage: CPointer&lt;*&gt;?, pFrameEncode: CPointer&lt;*&gt;?, pImageParameters: CPointer&lt;*&gt;?): Int</code></li><li><code>fun WriteFrame(pImage: CValuesRef&lt;*&gt;?, pFrameEncode: CValuesRef&lt;*&gt;?, pImageParameters: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun WriteFrameThumbnail(pImage: CPointer&lt;*&gt;?, pFrameEncode: CPointer&lt;*&gt;?, pImageParameters: CPointer&lt;*&gt;?): Int</code></li><li><code>fun WriteFrameThumbnail(pImage: CValuesRef&lt;*&gt;?, pFrameEncode: CValuesRef&lt;*&gt;?, pImageParameters: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun WriteThumbnail(pImage: CPointer&lt;*&gt;?, pEncoder: CPointer&lt;*&gt;?, pImageParameters: CPointer&lt;*&gt;?): Int</code></li><li><code>fun WriteThumbnail(pImage: CValuesRef&lt;*&gt;?, pEncoder: CValuesRef&lt;*&gt;?, pImageParameters: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWICImageEncoder.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWICImageEncoderImpl"><code>interface IWICImageEncoderImpl</code><ul><li><code>fun WriteFrame(pImage: COpaquePointer?, pFrameEncode: COpaquePointer?, pImageParameters: COpaquePointer?): Int</code></li><li><code>fun WriteFrameThumbnail(pImage: COpaquePointer?, pFrameEncode: COpaquePointer?, pImageParameters: COpaquePointer?): Int</code></li><li><code>fun WriteThumbnail(pImage: COpaquePointer?, pEncoder: COpaquePointer?, pImageParameters: COpaquePointer?): Int</code></li><li><code>IWICImageEncoderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWICImageEncoderImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWICImagingFactory2"><code>open class IWICImagingFactory2(ptr: COpaquePointer) : windows.win32.graphics.imaging.IWICImagingFactory(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wincodec/nn-wincodec-iwicimagingfactory2">Microsoft</a><ul><li><code>fun CreateImageEncoder(pD2DDevice: CPointer&lt;*&gt;?, ppWICImageEncoder: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateImageEncoder(pD2DDevice: CValuesRef&lt;*&gt;?, ppWICImageEncoder: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWICImagingFactory2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWICImagingFactory2Impl"><code>interface IWICImagingFactory2Impl : windows.win32.graphics.imaging.IWICImagingFactoryImpl</code><ul><li><code>fun CreateImageEncoder(pD2DDevice: COpaquePointer?, ppWICImageEncoder: COpaquePointer?): Int</code></li><li><code>IWICImagingFactory2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWICImagingFactory2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWICImagingFactory3"><code>open class IWICImagingFactory3(ptr: COpaquePointer) : IWICImagingFactory2(ptr)</code><ul><li><code>fun CreateBitmapToneMapper(ppToneMapper: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateBitmapToneMapper(ppToneMapper: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWICImagingFactory3.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWICImagingFactory3Impl"><code>interface IWICImagingFactory3Impl : IWICImagingFactory2Impl</code><ul><li><code>fun CreateBitmapToneMapper(ppToneMapper: COpaquePointer?): Int</code></li><li><code>IWICImagingFactory3Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWICImagingFactory3Impl.face: ComFace</code></li></ul></div>
+</main>
+</body>
+</html>

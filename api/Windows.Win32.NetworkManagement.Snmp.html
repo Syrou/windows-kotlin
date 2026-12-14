@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.NetworkManagement.Snmp</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.NetworkManagement.Snmp</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networkmanagement-snmp:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networkmanagement.snmp.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="AsnAny"><code>class AsnAny(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnany">Microsoft</a><ul><li><code>class _asnValue_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var asnType: UByte</code></li><li><code>val asnValue: _asnValue_e__Union</code></li></ul></div>
+<div class="d" id="AsnObjectIdentifier"><code>class AsnObjectIdentifier(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnobjectidentifier">Microsoft</a><ul><li><code>var idLength: UInt</code></li><li><code>var ids: COpaquePointer?</code></li></ul></div>
+<div class="d" id="AsnOctetString"><code>class AsnOctetString(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-asnoctetstring">Microsoft</a><ul><li><code>var stream: COpaquePointer?</code></li><li><code>var length: UInt</code></li><li><code>var dynamic: Int</code></li></ul></div>
+<div class="d" id="SNMP_API_TRANSLATE_MODE"><code>typealias SNMP_API_TRANSLATE_MODE = UInt</code></div>
+<div class="d" id="SNMP_ERROR"><code>typealias SNMP_ERROR = UInt</code></div>
+<div class="d" id="SNMP_ERROR_STATUS"><code>typealias SNMP_ERROR_STATUS = UInt</code></div>
+<div class="d" id="SNMP_EXTENSION_REQUEST_TYPE"><code>typealias SNMP_EXTENSION_REQUEST_TYPE = UInt</code></div>
+<div class="d" id="SNMP_GENERICTRAP"><code>typealias SNMP_GENERICTRAP = UInt</code></div>
+<div class="d" id="SNMP_LOG"><code>typealias SNMP_LOG = Int</code></div>
+<div class="d" id="SNMP_OUTPUT_LOG_TYPE"><code>typealias SNMP_OUTPUT_LOG_TYPE = UInt</code></div>
+<div class="d" id="SNMP_PDU_TYPE"><code>typealias SNMP_PDU_TYPE = UInt</code></div>
+<div class="d" id="SNMP_STATUS"><code>typealias SNMP_STATUS = UInt</code></div>
+<div class="d" id="SnmpVarBind"><code>class SnmpVarBind(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-snmpvarbind">Microsoft</a><ul><li><code>val name: AsnObjectIdentifier</code></li><li><code>val value: AsnAny</code></li></ul></div>
+<div class="d" id="SnmpVarBindList"><code>class SnmpVarBindList(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/ns-snmp-snmpvarbindlist">Microsoft</a><ul><li><code>var list: COpaquePointer?</code></li><li><code>var len: UInt</code></li></ul></div>
+<div class="d" id="smiCNTR64"><code>class smiCNTR64(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/ns-winsnmp-smicntr64">Microsoft</a><ul><li><code>var hipart: UInt</code></li><li><code>var lopart: UInt</code></li></ul></div>
+<div class="d" id="smiOCTETS"><code>class smiOCTETS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/ns-winsnmp-smioctets">Microsoft</a><ul><li><code>var len: UInt</code></li><li><code>var ptr: COpaquePointer?</code></li></ul></div>
+<div class="d" id="smiOID"><code>class smiOID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/ns-winsnmp-smioid">Microsoft</a><ul><li><code>var len: UInt</code></li><li><code>var ptr: COpaquePointer?</code></li></ul></div>
+<div class="d" id="smiVALUE"><code>class smiVALUE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/ns-winsnmp-smivalue">Microsoft</a><ul><li><code>class _value_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var syntax: UInt</code></li><li><code>val value: _value_e__Union</code></li></ul></div>
+<div class="d" id="smiVENDORINFO"><code>class smiVENDORINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/ns-winsnmp-smivendorinfo">Microsoft</a><ul><li><code>val vendorName: CPointer&lt;ByteVar&gt;</code></li><li><code>val vendorContact: CPointer&lt;ByteVar&gt;</code></li><li><code>val vendorVersionId: CPointer&lt;ByteVar&gt;</code></li><li><code>val vendorVersionDate: CPointer&lt;ByteVar&gt;</code></li><li><code>var vendorEnterprise: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="SnmpUtilOidCpy"><code>fun SnmpUtilOidCpy(pOidDst: CPointer&lt;*&gt;?, pOidSrc: CPointer&lt;*&gt;?): Int<br>fun SnmpUtilOidCpy(pOidDst: CValuesRef&lt;*&gt;?, pOidSrc: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcpy">Microsoft</a></div>
+<div class="d" id="SnmpUtilOidAppend"><code>fun SnmpUtilOidAppend(pOidDst: CPointer&lt;*&gt;?, pOidSrc: CPointer&lt;*&gt;?): Int<br>fun SnmpUtilOidAppend(pOidDst: CValuesRef&lt;*&gt;?, pOidSrc: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidappend">Microsoft</a></div>
+<div class="d" id="SnmpUtilOidNCmp"><code>fun SnmpUtilOidNCmp(pOid1: CPointer&lt;*&gt;?, pOid2: CPointer&lt;*&gt;?, nSubIds: UInt): Int<br>fun SnmpUtilOidNCmp(pOid1: CValuesRef&lt;*&gt;?, pOid2: CValuesRef&lt;*&gt;?, nSubIds: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidncmp">Microsoft</a></div>
+<div class="d" id="SnmpUtilOidCmp"><code>fun SnmpUtilOidCmp(pOid1: CPointer&lt;*&gt;?, pOid2: CPointer&lt;*&gt;?): Int<br>fun SnmpUtilOidCmp(pOid1: CValuesRef&lt;*&gt;?, pOid2: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidcmp">Microsoft</a></div>
+<div class="d" id="SnmpUtilOidFree"><code>fun SnmpUtilOidFree(pOid: CPointer&lt;*&gt;?): Unit<br>fun SnmpUtilOidFree(pOid: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidfree">Microsoft</a></div>
+<div class="d" id="SnmpUtilOctetsCmp"><code>fun SnmpUtilOctetsCmp(pOctets1: CPointer&lt;*&gt;?, pOctets2: CPointer&lt;*&gt;?): Int<br>fun SnmpUtilOctetsCmp(pOctets1: CValuesRef&lt;*&gt;?, pOctets2: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetscmp">Microsoft</a></div>
+<div class="d" id="SnmpUtilOctetsNCmp"><code>fun SnmpUtilOctetsNCmp(pOctets1: CPointer&lt;*&gt;?, pOctets2: CPointer&lt;*&gt;?, nChars: UInt): Int<br>fun SnmpUtilOctetsNCmp(pOctets1: CValuesRef&lt;*&gt;?, pOctets2: CValuesRef&lt;*&gt;?, nChars: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetsncmp">Microsoft</a></div>
+<div class="d" id="SnmpUtilOctetsCpy"><code>fun SnmpUtilOctetsCpy(pOctetsDst: CPointer&lt;*&gt;?, pOctetsSrc: CPointer&lt;*&gt;?): Int<br>fun SnmpUtilOctetsCpy(pOctetsDst: CValuesRef&lt;*&gt;?, pOctetsSrc: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetscpy">Microsoft</a></div>
+<div class="d" id="SnmpUtilOctetsFree"><code>fun SnmpUtilOctetsFree(pOctets: CPointer&lt;*&gt;?): Unit<br>fun SnmpUtilOctetsFree(pOctets: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloctetsfree">Microsoft</a></div>
+<div class="d" id="SnmpUtilAsnAnyCpy"><code>fun SnmpUtilAsnAnyCpy(pAnyDst: CPointer&lt;*&gt;?, pAnySrc: CPointer&lt;*&gt;?): Int<br>fun SnmpUtilAsnAnyCpy(pAnyDst: CValuesRef&lt;*&gt;?, pAnySrc: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilasnanycpy">Microsoft</a></div>
+<div class="d" id="SnmpUtilAsnAnyFree"><code>fun SnmpUtilAsnAnyFree(pAny: CPointer&lt;*&gt;?): Unit<br>fun SnmpUtilAsnAnyFree(pAny: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilasnanyfree">Microsoft</a></div>
+<div class="d" id="SnmpUtilVarBindCpy"><code>fun SnmpUtilVarBindCpy(pVbDst: CPointer&lt;*&gt;?, pVbSrc: CPointer&lt;*&gt;?): Int<br>fun SnmpUtilVarBindCpy(pVbDst: CValuesRef&lt;*&gt;?, pVbSrc: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindcpy">Microsoft</a></div>
+<div class="d" id="SnmpUtilVarBindFree"><code>fun SnmpUtilVarBindFree(pVb: CPointer&lt;*&gt;?): Unit<br>fun SnmpUtilVarBindFree(pVb: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindfree">Microsoft</a></div>
+<div class="d" id="SnmpUtilVarBindListCpy"><code>fun SnmpUtilVarBindListCpy(pVblDst: CPointer&lt;*&gt;?, pVblSrc: CPointer&lt;*&gt;?): Int<br>fun SnmpUtilVarBindListCpy(pVblDst: CValuesRef&lt;*&gt;?, pVblSrc: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindlistcpy">Microsoft</a></div>
+<div class="d" id="SnmpUtilVarBindListFree"><code>fun SnmpUtilVarBindListFree(pVbl: CPointer&lt;*&gt;?): Unit<br>fun SnmpUtilVarBindListFree(pVbl: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilvarbindlistfree">Microsoft</a></div>
+<div class="d" id="SnmpUtilMemFree"><code>fun SnmpUtilMemFree(pMem: CPointer&lt;*&gt;?): Unit<br>fun SnmpUtilMemFree(pMem: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemfree">Microsoft</a></div>
+<div class="d" id="SnmpUtilMemAlloc"><code>fun SnmpUtilMemAlloc(nBytes: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemalloc">Microsoft</a></div>
+<div class="d" id="SnmpUtilMemReAlloc"><code>fun SnmpUtilMemReAlloc(pMem: CPointer&lt;*&gt;?, nBytes: UInt): COpaquePointer?<br>fun SnmpUtilMemReAlloc(pMem: CValuesRef&lt;*&gt;?, nBytes: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilmemrealloc">Microsoft</a></div>
+<div class="d" id="SnmpUtilOidToA"><code>fun SnmpUtilOidToA(Oid: CPointer&lt;*&gt;?): COpaquePointer?<br>fun SnmpUtilOidToA(Oid: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputiloidtoa">Microsoft</a></div>
+<div class="d" id="SnmpUtilIdsToA"><code>fun SnmpUtilIdsToA(Ids: CPointer&lt;*&gt;?, IdLength: UInt): COpaquePointer?<br>fun SnmpUtilIdsToA(Ids: CValuesRef&lt;*&gt;?, IdLength: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilidstoa">Microsoft</a></div>
+<div class="d" id="SnmpUtilPrintOid"><code>fun SnmpUtilPrintOid(Oid: CPointer&lt;*&gt;?): Unit<br>fun SnmpUtilPrintOid(Oid: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilprintoid">Microsoft</a></div>
+<div class="d" id="SnmpUtilPrintAsnAny"><code>fun SnmpUtilPrintAsnAny(pAny: CPointer&lt;*&gt;?): Unit<br>fun SnmpUtilPrintAsnAny(pAny: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputilprintasnany">Microsoft</a></div>
+<div class="d" id="SnmpSvcGetUptime"><code>fun SnmpSvcGetUptime(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmpsvcgetuptime">Microsoft</a></div>
+<div class="d" id="SnmpSvcSetLogLevel"><code>fun SnmpSvcSetLogLevel(nLogLevel: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmpsvcsetloglevel">Microsoft</a></div>
+<div class="d" id="SnmpSvcSetLogType"><code>fun SnmpSvcSetLogType(nLogType: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmpsvcsetlogtype">Microsoft</a></div>
+<div class="d" id="SnmpUtilDbgPrint"><code>fun SnmpUtilDbgPrint(nLogLevel: Int, szFormat: CPointer&lt;*&gt;?): Unit<br>fun SnmpUtilDbgPrint(nLogLevel: Int, szFormat: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/snmp/nf-snmp-snmputildbgprint">Microsoft</a></div>
+<div class="d" id="SnmpMgrOpen"><code>fun SnmpMgrOpen(lpAgentAddress: CPointer&lt;*&gt;?, lpAgentCommunity: CPointer&lt;*&gt;?, nTimeOut: Int, nRetries: Int): COpaquePointer?<br>fun SnmpMgrOpen(lpAgentAddress: CValuesRef&lt;*&gt;?, lpAgentCommunity: CValuesRef&lt;*&gt;?, nTimeOut: Int, nRetries: Int): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgropen">Microsoft</a></div>
+<div class="d" id="SnmpMgrCtl"><code>fun SnmpMgrCtl(session: CPointer&lt;*&gt;?, dwCtlCode: UInt, lpvInBuffer: CPointer&lt;*&gt;?, cbInBuffer: UInt, lpvOUTBuffer: CPointer&lt;*&gt;?, cbOUTBuffer: UInt, lpcbBytesReturned: CPointer&lt;*&gt;?): Int<br>fun SnmpMgrCtl(session: CValuesRef&lt;*&gt;?, dwCtlCode: UInt, lpvInBuffer: CValuesRef&lt;*&gt;?, cbInBuffer: UInt, lpvOUTBuffer: CValuesRef&lt;*&gt;?, cbOUTBuffer: UInt, lpcbBytesReturned: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrctl">Microsoft</a></div>
+<div class="d" id="SnmpMgrClose"><code>fun SnmpMgrClose(session: CPointer&lt;*&gt;?): Int<br>fun SnmpMgrClose(session: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrclose">Microsoft</a></div>
+<div class="d" id="SnmpMgrRequest"><code>fun SnmpMgrRequest(session: CPointer&lt;*&gt;?, requestType: UByte, variableBindings: CPointer&lt;*&gt;?, errorStatus: CPointer&lt;*&gt;?, errorIndex: CPointer&lt;*&gt;?): Int<br>fun SnmpMgrRequest(session: CValuesRef&lt;*&gt;?, requestType: UByte, variableBindings: CValuesRef&lt;*&gt;?, errorStatus: CValuesRef&lt;*&gt;?, errorIndex: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrrequest">Microsoft</a></div>
+<div class="d" id="SnmpMgrStrToOid"><code>fun SnmpMgrStrToOid(string: CPointer&lt;*&gt;?, oid: CPointer&lt;*&gt;?): Int<br>fun SnmpMgrStrToOid(string: CValuesRef&lt;*&gt;?, oid: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrstrtooid">Microsoft</a></div>
+<div class="d" id="SnmpMgrOidToStr"><code>fun SnmpMgrOidToStr(oid: CPointer&lt;*&gt;?, string: CPointer&lt;*&gt;?): Int<br>fun SnmpMgrOidToStr(oid: CValuesRef&lt;*&gt;?, string: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgroidtostr">Microsoft</a></div>
+<div class="d" id="SnmpMgrTrapListen"><code>fun SnmpMgrTrapListen(phTrapAvailable: CPointer&lt;*&gt;?): Int<br>fun SnmpMgrTrapListen(phTrapAvailable: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrtraplisten">Microsoft</a></div>
+<div class="d" id="SnmpMgrGetTrap"><code>fun SnmpMgrGetTrap(enterprise: CPointer&lt;*&gt;?, IPAddress: CPointer&lt;*&gt;?, genericTrap: CPointer&lt;*&gt;?, specificTrap: CPointer&lt;*&gt;?, timeStamp: CPointer&lt;*&gt;?, variableBindings: CPointer&lt;*&gt;?): Int<br>fun SnmpMgrGetTrap(enterprise: CValuesRef&lt;*&gt;?, IPAddress: CValuesRef&lt;*&gt;?, genericTrap: CValuesRef&lt;*&gt;?, specificTrap: CValuesRef&lt;*&gt;?, timeStamp: CValuesRef&lt;*&gt;?, variableBindings: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrgettrap">Microsoft</a></div>
+<div class="d" id="SnmpMgrGetTrapEx"><code>fun SnmpMgrGetTrapEx(enterprise: CPointer&lt;*&gt;?, agentAddress: CPointer&lt;*&gt;?, sourceAddress: CPointer&lt;*&gt;?, genericTrap: CPointer&lt;*&gt;?, specificTrap: CPointer&lt;*&gt;?, community: CPointer&lt;*&gt;?, timeStamp: CPointer&lt;*&gt;?, variableBindings: CPointer&lt;*&gt;?): Int<br>fun SnmpMgrGetTrapEx(enterprise: CValuesRef&lt;*&gt;?, agentAddress: CValuesRef&lt;*&gt;?, sourceAddress: CValuesRef&lt;*&gt;?, genericTrap: CValuesRef&lt;*&gt;?, specificTrap: CValuesRef&lt;*&gt;?, community: CValuesRef&lt;*&gt;?, timeStamp: CValuesRef&lt;*&gt;?, variableBindings: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/mgmtapi/nf-mgmtapi-snmpmgrgettrapex">Microsoft</a></div>
+<div class="d" id="SnmpGetTranslateMode"><code>fun SnmpGetTranslateMode(nTranslateMode: CPointer&lt;*&gt;?): UInt<br>fun SnmpGetTranslateMode(nTranslateMode: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpgettranslatemode">Microsoft</a></div>
+<div class="d" id="SnmpSetTranslateMode"><code>fun SnmpSetTranslateMode(nTranslateMode: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpsettranslatemode">Microsoft</a></div>
+<div class="d" id="SnmpGetRetransmitMode"><code>fun SnmpGetRetransmitMode(nRetransmitMode: CPointer&lt;*&gt;?): UInt<br>fun SnmpGetRetransmitMode(nRetransmitMode: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpgetretransmitmode">Microsoft</a></div>
+<div class="d" id="SnmpSetRetransmitMode"><code>fun SnmpSetRetransmitMode(nRetransmitMode: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpsetretransmitmode">Microsoft</a></div>
+<div class="d" id="SnmpGetTimeout"><code>fun SnmpGetTimeout(hEntity: Long, nPolicyTimeout: CPointer&lt;*&gt;?, nActualTimeout: CPointer&lt;*&gt;?): UInt<br>fun SnmpGetTimeout(hEntity: Long, nPolicyTimeout: CValuesRef&lt;*&gt;?, nActualTimeout: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpgettimeout">Microsoft</a></div>
+<div class="d" id="SnmpSetTimeout"><code>fun SnmpSetTimeout(hEntity: Long, nPolicyTimeout: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpsettimeout">Microsoft</a></div>
+<div class="d" id="SnmpGetRetry"><code>fun SnmpGetRetry(hEntity: Long, nPolicyRetry: CPointer&lt;*&gt;?, nActualRetry: CPointer&lt;*&gt;?): UInt<br>fun SnmpGetRetry(hEntity: Long, nPolicyRetry: CValuesRef&lt;*&gt;?, nActualRetry: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpgetretry">Microsoft</a></div>
+<div class="d" id="SnmpSetRetry"><code>fun SnmpSetRetry(hEntity: Long, nPolicyRetry: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpsetretry">Microsoft</a></div>
+<div class="d" id="SnmpGetVendorInfo"><code>fun SnmpGetVendorInfo(vendorInfo: CPointer&lt;*&gt;?): UInt<br>fun SnmpGetVendorInfo(vendorInfo: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpgetvendorinfo">Microsoft</a></div>
+<div class="d" id="SnmpStartup"><code>fun SnmpStartup(nMajorVersion: CPointer&lt;*&gt;?, nMinorVersion: CPointer&lt;*&gt;?, nLevel: CPointer&lt;*&gt;?, nTranslateMode: CPointer&lt;*&gt;?, nRetransmitMode: CPointer&lt;*&gt;?): UInt<br>fun SnmpStartup(nMajorVersion: CValuesRef&lt;*&gt;?, nMinorVersion: CValuesRef&lt;*&gt;?, nLevel: CValuesRef&lt;*&gt;?, nTranslateMode: CValuesRef&lt;*&gt;?, nRetransmitMode: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpstartup">Microsoft</a></div>
+<div class="d" id="SnmpCleanup"><code>fun SnmpCleanup(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpcleanup">Microsoft</a></div>
+<div class="d" id="SnmpOpen"><code>fun SnmpOpen(hWnd: CPointer&lt;*&gt;?, wMsg: UInt): Long<br>fun SnmpOpen(hWnd: CValuesRef&lt;*&gt;?, wMsg: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpopen">Microsoft</a></div>
+<div class="d" id="SnmpClose"><code>fun SnmpClose(session: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpclose">Microsoft</a></div>
+<div class="d" id="SnmpSendMsg"><code>fun SnmpSendMsg(session: Long, srcEntity: Long, dstEntity: Long, context: Long, PDU: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpsendmsg">Microsoft</a></div>
+<div class="d" id="SnmpRecvMsg"><code>fun SnmpRecvMsg(session: Long, srcEntity: CPointer&lt;*&gt;?, dstEntity: CPointer&lt;*&gt;?, context: CPointer&lt;*&gt;?, PDU: CPointer&lt;*&gt;?): UInt<br>fun SnmpRecvMsg(session: Long, srcEntity: CValuesRef&lt;*&gt;?, dstEntity: CValuesRef&lt;*&gt;?, context: CValuesRef&lt;*&gt;?, PDU: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmprecvmsg">Microsoft</a></div>
+<div class="d" id="SnmpRegister"><code>fun SnmpRegister(session: Long, srcEntity: Long, dstEntity: Long, context: Long, notification: CPointer&lt;*&gt;?, state: UInt): UInt<br>fun SnmpRegister(session: Long, srcEntity: Long, dstEntity: Long, context: Long, notification: CValuesRef&lt;*&gt;?, state: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpregister">Microsoft</a></div>
+<div class="d" id="SnmpCreateSession"><code>fun SnmpCreateSession(hWnd: CPointer&lt;*&gt;?, wMsg: UInt, fCallBack: CPointer&lt;*&gt;?, lpClientData: CPointer&lt;*&gt;?): Long<br>fun SnmpCreateSession(hWnd: CValuesRef&lt;*&gt;?, wMsg: UInt, fCallBack: CValuesRef&lt;*&gt;?, lpClientData: CValuesRef&lt;*&gt;?): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpcreatesession">Microsoft</a></div>
+<div class="d" id="SnmpListen"><code>fun SnmpListen(hEntity: Long, lStatus: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmplisten">Microsoft</a></div>
+<div class="d" id="SnmpListenEx"><code>fun SnmpListenEx(hEntity: Long, lStatus: UInt, nUseEntityAddr: UInt): UInt</code></div>
+<div class="d" id="SnmpCancelMsg"><code>fun SnmpCancelMsg(session: Long, reqId: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpcancelmsg">Microsoft</a></div>
+<div class="d" id="SnmpStartupEx"><code>fun SnmpStartupEx(nMajorVersion: CPointer&lt;*&gt;?, nMinorVersion: CPointer&lt;*&gt;?, nLevel: CPointer&lt;*&gt;?, nTranslateMode: CPointer&lt;*&gt;?, nRetransmitMode: CPointer&lt;*&gt;?): UInt<br>fun SnmpStartupEx(nMajorVersion: CValuesRef&lt;*&gt;?, nMinorVersion: CValuesRef&lt;*&gt;?, nLevel: CValuesRef&lt;*&gt;?, nTranslateMode: CValuesRef&lt;*&gt;?, nRetransmitMode: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpstartupex">Microsoft</a></div>
+<div class="d" id="SnmpCleanupEx"><code>fun SnmpCleanupEx(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpcleanupex">Microsoft</a></div>
+<div class="d" id="SnmpStrToEntity"><code>fun SnmpStrToEntity(session: Long, string: CPointer&lt;*&gt;?): Long<br>fun SnmpStrToEntity(session: Long, string: CValuesRef&lt;*&gt;?): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpstrtoentity">Microsoft</a></div>
+<div class="d" id="SnmpEntityToStr"><code>fun SnmpEntityToStr(entity: Long, size: UInt, string: CPointer&lt;*&gt;?): UInt<br>fun SnmpEntityToStr(entity: Long, size: UInt, string: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpentitytostr">Microsoft</a></div>
+<div class="d" id="SnmpFreeEntity"><code>fun SnmpFreeEntity(entity: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpfreeentity">Microsoft</a></div>
+<div class="d" id="SnmpStrToContext"><code>fun SnmpStrToContext(session: Long, string: CPointer&lt;*&gt;?): Long<br>fun SnmpStrToContext(session: Long, string: CValuesRef&lt;*&gt;?): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpstrtocontext">Microsoft</a></div>
+<div class="d" id="SnmpContextToStr"><code>fun SnmpContextToStr(context: Long, string: CPointer&lt;*&gt;?): UInt<br>fun SnmpContextToStr(context: Long, string: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpcontexttostr">Microsoft</a></div>
+<div class="d" id="SnmpFreeContext"><code>fun SnmpFreeContext(context: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpfreecontext">Microsoft</a></div>
+<div class="d" id="SnmpSetPort"><code>fun SnmpSetPort(hEntity: Long, nPort: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpsetport">Microsoft</a></div>
+<div class="d" id="SnmpCreatePdu"><code>fun SnmpCreatePdu(session: Long, PDU_type: UInt, request_id: Int, error_status: Int, error_index: Int, varbindlist: Long): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpcreatepdu">Microsoft</a></div>
+<div class="d" id="SnmpGetPduData"><code>fun SnmpGetPduData(PDU: Long, PDU_type: CPointer&lt;*&gt;?, request_id: CPointer&lt;*&gt;?, error_status: CPointer&lt;*&gt;?, error_index: CPointer&lt;*&gt;?, varbindlist: CPointer&lt;*&gt;?): UInt<br>fun SnmpGetPduData(PDU: Long, PDU_type: CValuesRef&lt;*&gt;?, request_id: CValuesRef&lt;*&gt;?, error_status: CValuesRef&lt;*&gt;?, error_index: CValuesRef&lt;*&gt;?, varbindlist: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpgetpdudata">Microsoft</a></div>
+<div class="d" id="SnmpSetPduData"><code>fun SnmpSetPduData(PDU: Long, PDU_type: CPointer&lt;*&gt;?, request_id: CPointer&lt;*&gt;?, non_repeaters: CPointer&lt;*&gt;?, max_repetitions: CPointer&lt;*&gt;?, varbindlist: CPointer&lt;*&gt;?): UInt<br>fun SnmpSetPduData(PDU: Long, PDU_type: CValuesRef&lt;*&gt;?, request_id: CValuesRef&lt;*&gt;?, non_repeaters: CValuesRef&lt;*&gt;?, max_repetitions: CValuesRef&lt;*&gt;?, varbindlist: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpsetpdudata">Microsoft</a></div>
+<div class="d" id="SnmpDuplicatePdu"><code>fun SnmpDuplicatePdu(session: Long, PDU: Long): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpduplicatepdu">Microsoft</a></div>
+<div class="d" id="SnmpFreePdu"><code>fun SnmpFreePdu(PDU: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpfreepdu">Microsoft</a></div>
+<div class="d" id="SnmpCreateVbl"><code>fun SnmpCreateVbl(session: Long, name: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): Long<br>fun SnmpCreateVbl(session: Long, name: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpcreatevbl">Microsoft</a></div>
+<div class="d" id="SnmpDuplicateVbl"><code>fun SnmpDuplicateVbl(session: Long, vbl: Long): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpduplicatevbl">Microsoft</a></div>
+<div class="d" id="SnmpFreeVbl"><code>fun SnmpFreeVbl(vbl: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpfreevbl">Microsoft</a></div>
+<div class="d" id="SnmpCountVbl"><code>fun SnmpCountVbl(vbl: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpcountvbl">Microsoft</a></div>
+<div class="d" id="SnmpGetVb"><code>fun SnmpGetVb(vbl: Long, index: UInt, name: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): UInt<br>fun SnmpGetVb(vbl: Long, index: UInt, name: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpgetvb">Microsoft</a></div>
+<div class="d" id="SnmpSetVb"><code>fun SnmpSetVb(vbl: Long, index: UInt, name: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): UInt<br>fun SnmpSetVb(vbl: Long, index: UInt, name: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpsetvb">Microsoft</a></div>
+<div class="d" id="SnmpDeleteVb"><code>fun SnmpDeleteVb(vbl: Long, index: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpdeletevb">Microsoft</a></div>
+<div class="d" id="SnmpGetLastError"><code>fun SnmpGetLastError(session: Long): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpgetlasterror">Microsoft</a></div>
+<div class="d" id="SnmpStrToOid"><code>fun SnmpStrToOid(string: CPointer&lt;*&gt;?, dstOID: CPointer&lt;*&gt;?): UInt<br>fun SnmpStrToOid(string: CValuesRef&lt;*&gt;?, dstOID: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpstrtooid">Microsoft</a></div>
+<div class="d" id="SnmpOidToStr"><code>fun SnmpOidToStr(srcOID: CPointer&lt;*&gt;?, size: UInt, string: CPointer&lt;*&gt;?): UInt<br>fun SnmpOidToStr(srcOID: CValuesRef&lt;*&gt;?, size: UInt, string: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpoidtostr">Microsoft</a></div>
+<div class="d" id="SnmpOidCopy"><code>fun SnmpOidCopy(srcOID: CPointer&lt;*&gt;?, dstOID: CPointer&lt;*&gt;?): UInt<br>fun SnmpOidCopy(srcOID: CValuesRef&lt;*&gt;?, dstOID: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpoidcopy">Microsoft</a></div>
+<div class="d" id="SnmpOidCompare"><code>fun SnmpOidCompare(xOID: CPointer&lt;*&gt;?, yOID: CPointer&lt;*&gt;?, maxlen: UInt, result: CPointer&lt;*&gt;?): UInt<br>fun SnmpOidCompare(xOID: CValuesRef&lt;*&gt;?, yOID: CValuesRef&lt;*&gt;?, maxlen: UInt, result: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpoidcompare">Microsoft</a></div>
+<div class="d" id="SnmpEncodeMsg"><code>fun SnmpEncodeMsg(session: Long, srcEntity: Long, dstEntity: Long, context: Long, pdu: Long, msgBufDesc: CPointer&lt;*&gt;?): UInt<br>fun SnmpEncodeMsg(session: Long, srcEntity: Long, dstEntity: Long, context: Long, pdu: Long, msgBufDesc: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpencodemsg">Microsoft</a></div>
+<div class="d" id="SnmpDecodeMsg"><code>fun SnmpDecodeMsg(session: Long, srcEntity: CPointer&lt;*&gt;?, dstEntity: CPointer&lt;*&gt;?, context: CPointer&lt;*&gt;?, pdu: CPointer&lt;*&gt;?, msgBufDesc: CPointer&lt;*&gt;?): UInt<br>fun SnmpDecodeMsg(session: Long, srcEntity: CValuesRef&lt;*&gt;?, dstEntity: CValuesRef&lt;*&gt;?, context: CValuesRef&lt;*&gt;?, pdu: CValuesRef&lt;*&gt;?, msgBufDesc: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpdecodemsg">Microsoft</a></div>
+<div class="d" id="SnmpFreeDescriptor"><code>fun SnmpFreeDescriptor(syntax: UInt, descriptor: CPointer&lt;*&gt;?): UInt<br>fun SnmpFreeDescriptor(syntax: UInt, descriptor: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winsnmp/nf-winsnmp-snmpfreedescriptor">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="ASN_UNIVERSAL"><code>const val ASN_UNIVERSAL: UInt = 0x0u</code></div>
+<div class="d" id="ASN_APPLICATION"><code>const val ASN_APPLICATION: UInt = 0x40u</code></div>
+<div class="d" id="ASN_CONTEXT"><code>const val ASN_CONTEXT: UInt = 0x80u</code></div>
+<div class="d" id="ASN_PRIVATE"><code>const val ASN_PRIVATE: UInt = 0xc0u</code></div>
+<div class="d" id="ASN_PRIMITIVE"><code>const val ASN_PRIMITIVE: UInt = 0x0u</code></div>
+<div class="d" id="ASN_CONSTRUCTOR"><code>const val ASN_CONSTRUCTOR: UInt = 0x20u</code></div>
+<div class="d" id="SNMP_ACCESS_NONE"><code>const val SNMP_ACCESS_NONE: UInt = 0x0u</code></div>
+<div class="d" id="SNMP_ACCESS_NOTIFY"><code>const val SNMP_ACCESS_NOTIFY: UInt = 0x1u</code></div>
+<div class="d" id="SNMP_ACCESS_READ_ONLY"><code>const val SNMP_ACCESS_READ_ONLY: UInt = 0x2u</code></div>
+<div class="d" id="SNMP_ACCESS_READ_WRITE"><code>const val SNMP_ACCESS_READ_WRITE: UInt = 0x3u</code></div>
+<div class="d" id="SNMP_ACCESS_READ_CREATE"><code>const val SNMP_ACCESS_READ_CREATE: UInt = 0x4u</code></div>
+<div class="d" id="SNMPAPI_NOERROR"><code>const val SNMPAPI_NOERROR: UInt = 0x1u</code></div>
+<div class="d" id="SNMPAPI_ERROR"><code>const val SNMPAPI_ERROR: UInt = 0x0u</code></div>
+<div class="d" id="SNMP_OUTPUT_TO_EVENTLOG"><code>const val SNMP_OUTPUT_TO_EVENTLOG: UInt = 0x4u</code></div>
+<div class="d" id="DEFAULT_SNMP_PORT_UDP"><code>const val DEFAULT_SNMP_PORT_UDP: UInt = 0xa1u</code></div>
+<div class="d" id="DEFAULT_SNMP_PORT_IPX"><code>const val DEFAULT_SNMP_PORT_IPX: UInt = 0x900fu</code></div>
+<div class="d" id="DEFAULT_SNMPTRAP_PORT_UDP"><code>const val DEFAULT_SNMPTRAP_PORT_UDP: UInt = 0xa2u</code></div>
+<div class="d" id="DEFAULT_SNMPTRAP_PORT_IPX"><code>const val DEFAULT_SNMPTRAP_PORT_IPX: UInt = 0x9010u</code></div>
+<div class="d" id="SNMP_MAX_OID_LEN"><code>const val SNMP_MAX_OID_LEN: UInt = 0x80u</code></div>
+<div class="d" id="SNMP_MEM_ALLOC_ERROR"><code>const val SNMP_MEM_ALLOC_ERROR: UInt = 0x1u</code></div>
+<div class="d" id="SNMP_BERAPI_INVALID_LENGTH"><code>const val SNMP_BERAPI_INVALID_LENGTH: UInt = 0xau</code></div>
+<div class="d" id="SNMP_BERAPI_INVALID_TAG"><code>const val SNMP_BERAPI_INVALID_TAG: UInt = 0xbu</code></div>
+<div class="d" id="SNMP_BERAPI_OVERFLOW"><code>const val SNMP_BERAPI_OVERFLOW: UInt = 0xcu</code></div>
+<div class="d" id="SNMP_BERAPI_SHORT_BUFFER"><code>const val SNMP_BERAPI_SHORT_BUFFER: UInt = 0xdu</code></div>
+<div class="d" id="SNMP_BERAPI_INVALID_OBJELEM"><code>const val SNMP_BERAPI_INVALID_OBJELEM: UInt = 0xeu</code></div>
+<div class="d" id="SNMP_PDUAPI_UNRECOGNIZED_PDU"><code>const val SNMP_PDUAPI_UNRECOGNIZED_PDU: UInt = 0x14u</code></div>
+<div class="d" id="SNMP_PDUAPI_INVALID_ES"><code>const val SNMP_PDUAPI_INVALID_ES: UInt = 0x15u</code></div>
+<div class="d" id="SNMP_PDUAPI_INVALID_GT"><code>const val SNMP_PDUAPI_INVALID_GT: UInt = 0x16u</code></div>
+<div class="d" id="SNMP_AUTHAPI_INVALID_VERSION"><code>const val SNMP_AUTHAPI_INVALID_VERSION: UInt = 0x1eu</code></div>
+<div class="d" id="SNMP_AUTHAPI_INVALID_MSG_TYPE"><code>const val SNMP_AUTHAPI_INVALID_MSG_TYPE: UInt = 0x1fu</code></div>
+<div class="d" id="SNMP_AUTHAPI_TRIV_AUTH_FAILED"><code>const val SNMP_AUTHAPI_TRIV_AUTH_FAILED: UInt = 0x20u</code></div>
+<div class="d" id="ASN_CONTEXTSPECIFIC"><code>const val ASN_CONTEXTSPECIFIC: UInt = 0x80u</code></div>
+<div class="d" id="ASN_PRIMATIVE"><code>const val ASN_PRIMATIVE: UInt = 0x0u</code></div>
+<div class="d" id="SNMP_MGMTAPI_TIMEOUT"><code>const val SNMP_MGMTAPI_TIMEOUT: UInt = 0x28u</code></div>
+<div class="d" id="SNMP_MGMTAPI_SELECT_FDERRORS"><code>const val SNMP_MGMTAPI_SELECT_FDERRORS: UInt = 0x29u</code></div>
+<div class="d" id="SNMP_MGMTAPI_TRAP_ERRORS"><code>const val SNMP_MGMTAPI_TRAP_ERRORS: UInt = 0x2au</code></div>
+<div class="d" id="SNMP_MGMTAPI_TRAP_DUPINIT"><code>const val SNMP_MGMTAPI_TRAP_DUPINIT: UInt = 0x2bu</code></div>
+<div class="d" id="SNMP_MGMTAPI_NOTRAPS"><code>const val SNMP_MGMTAPI_NOTRAPS: UInt = 0x2cu</code></div>
+<div class="d" id="SNMP_MGMTAPI_AGAIN"><code>const val SNMP_MGMTAPI_AGAIN: UInt = 0x2du</code></div>
+<div class="d" id="SNMP_MGMTAPI_INVALID_CTL"><code>const val SNMP_MGMTAPI_INVALID_CTL: UInt = 0x2eu</code></div>
+<div class="d" id="SNMP_MGMTAPI_INVALID_SESSION"><code>const val SNMP_MGMTAPI_INVALID_SESSION: UInt = 0x2fu</code></div>
+<div class="d" id="SNMP_MGMTAPI_INVALID_BUFFER"><code>const val SNMP_MGMTAPI_INVALID_BUFFER: UInt = 0x30u</code></div>
+<div class="d" id="MGMCTL_SETAGENTPORT"><code>const val MGMCTL_SETAGENTPORT: UInt = 0x1u</code></div>
+<div class="d" id="MAXOBJIDSIZE"><code>const val MAXOBJIDSIZE: UInt = 0x80u</code></div>
+<div class="d" id="MAXOBJIDSTRSIZE"><code>const val MAXOBJIDSTRSIZE: UInt = 0x580u</code></div>
+<div class="d" id="SNMPLISTEN_USEENTITY_ADDR"><code>const val SNMPLISTEN_USEENTITY_ADDR: UInt = 0x0u</code></div>
+<div class="d" id="SNMPLISTEN_ALL_ADDR"><code>const val SNMPLISTEN_ALL_ADDR: UInt = 0x1u</code></div>
+<div class="d" id="SNMP_TRAP_COLDSTART"><code>const val SNMP_TRAP_COLDSTART: UInt = 0x0u</code></div>
+<div class="d" id="SNMP_TRAP_WARMSTART"><code>const val SNMP_TRAP_WARMSTART: UInt = 0x1u</code></div>
+<div class="d" id="SNMP_TRAP_LINKDOWN"><code>const val SNMP_TRAP_LINKDOWN: UInt = 0x2u</code></div>
+<div class="d" id="SNMP_TRAP_LINKUP"><code>const val SNMP_TRAP_LINKUP: UInt = 0x3u</code></div>
+<div class="d" id="SNMP_TRAP_AUTHFAIL"><code>const val SNMP_TRAP_AUTHFAIL: UInt = 0x4u</code></div>
+<div class="d" id="SNMP_TRAP_EGPNEIGHBORLOSS"><code>const val SNMP_TRAP_EGPNEIGHBORLOSS: UInt = 0x5u</code></div>
+<div class="d" id="SNMP_TRAP_ENTERPRISESPECIFIC"><code>const val SNMP_TRAP_ENTERPRISESPECIFIC: UInt = 0x6u</code></div>
+<div class="d" id="SNMPAPI_NO_SUPPORT"><code>const val SNMPAPI_NO_SUPPORT: UInt = 0x0u</code></div>
+<div class="d" id="SNMPAPI_V1_SUPPORT"><code>const val SNMPAPI_V1_SUPPORT: UInt = 0x1u</code></div>
+<div class="d" id="SNMPAPI_V2_SUPPORT"><code>const val SNMPAPI_V2_SUPPORT: UInt = 0x2u</code></div>
+<div class="d" id="SNMPAPI_M2M_SUPPORT"><code>const val SNMPAPI_M2M_SUPPORT: UInt = 0x3u</code></div>
+<div class="d" id="SNMPAPI_FAILURE"><code>const val SNMPAPI_FAILURE: UInt = 0x0u</code></div>
+<div class="d" id="SNMPAPI_SUCCESS"><code>const val SNMPAPI_SUCCESS: UInt = 0x1u</code></div>
+<div class="d" id="SNMPAPI_ALLOC_ERROR"><code>const val SNMPAPI_ALLOC_ERROR: UInt = 0x2u</code></div>
+<div class="d" id="SNMPAPI_CONTEXT_INVALID"><code>const val SNMPAPI_CONTEXT_INVALID: UInt = 0x3u</code></div>
+<div class="d" id="SNMPAPI_CONTEXT_UNKNOWN"><code>const val SNMPAPI_CONTEXT_UNKNOWN: UInt = 0x4u</code></div>
+<div class="d" id="SNMPAPI_ENTITY_INVALID"><code>const val SNMPAPI_ENTITY_INVALID: UInt = 0x5u</code></div>
+<div class="d" id="SNMPAPI_ENTITY_UNKNOWN"><code>const val SNMPAPI_ENTITY_UNKNOWN: UInt = 0x6u</code></div>
+<div class="d" id="SNMPAPI_INDEX_INVALID"><code>const val SNMPAPI_INDEX_INVALID: UInt = 0x7u</code></div>
+<div class="d" id="SNMPAPI_NOOP"><code>const val SNMPAPI_NOOP: UInt = 0x8u</code></div>
+<div class="d" id="SNMPAPI_OID_INVALID"><code>const val SNMPAPI_OID_INVALID: UInt = 0x9u</code></div>
+<div class="d" id="SNMPAPI_OPERATION_INVALID"><code>const val SNMPAPI_OPERATION_INVALID: UInt = 0xau</code></div>
+<div class="d" id="SNMPAPI_OUTPUT_TRUNCATED"><code>const val SNMPAPI_OUTPUT_TRUNCATED: UInt = 0xbu</code></div>
+<div class="d" id="SNMPAPI_PDU_INVALID"><code>const val SNMPAPI_PDU_INVALID: UInt = 0xcu</code></div>
+<div class="d" id="SNMPAPI_SESSION_INVALID"><code>const val SNMPAPI_SESSION_INVALID: UInt = 0xdu</code></div>
+<div class="d" id="SNMPAPI_SYNTAX_INVALID"><code>const val SNMPAPI_SYNTAX_INVALID: UInt = 0xeu</code></div>
+<div class="d" id="SNMPAPI_VBL_INVALID"><code>const val SNMPAPI_VBL_INVALID: UInt = 0xfu</code></div>
+<div class="d" id="SNMPAPI_MODE_INVALID"><code>const val SNMPAPI_MODE_INVALID: UInt = 0x10u</code></div>
+<div class="d" id="SNMPAPI_SIZE_INVALID"><code>const val SNMPAPI_SIZE_INVALID: UInt = 0x11u</code></div>
+<div class="d" id="SNMPAPI_NOT_INITIALIZED"><code>const val SNMPAPI_NOT_INITIALIZED: UInt = 0x12u</code></div>
+<div class="d" id="SNMPAPI_MESSAGE_INVALID"><code>const val SNMPAPI_MESSAGE_INVALID: UInt = 0x13u</code></div>
+<div class="d" id="SNMPAPI_HWND_INVALID"><code>const val SNMPAPI_HWND_INVALID: UInt = 0x14u</code></div>
+<div class="d" id="SNMPAPI_OTHER_ERROR"><code>const val SNMPAPI_OTHER_ERROR: UInt = 0x63u</code></div>
+<div class="d" id="SNMPAPI_TL_NOT_INITIALIZED"><code>const val SNMPAPI_TL_NOT_INITIALIZED: UInt = 0x64u</code></div>
+<div class="d" id="SNMPAPI_TL_NOT_SUPPORTED"><code>const val SNMPAPI_TL_NOT_SUPPORTED: UInt = 0x65u</code></div>
+<div class="d" id="SNMPAPI_TL_NOT_AVAILABLE"><code>const val SNMPAPI_TL_NOT_AVAILABLE: UInt = 0x66u</code></div>
+<div class="d" id="SNMPAPI_TL_RESOURCE_ERROR"><code>const val SNMPAPI_TL_RESOURCE_ERROR: UInt = 0x67u</code></div>
+<div class="d" id="SNMPAPI_TL_UNDELIVERABLE"><code>const val SNMPAPI_TL_UNDELIVERABLE: UInt = 0x68u</code></div>
+<div class="d" id="SNMPAPI_TL_SRC_INVALID"><code>const val SNMPAPI_TL_SRC_INVALID: UInt = 0x69u</code></div>
+<div class="d" id="SNMPAPI_TL_INVALID_PARAM"><code>const val SNMPAPI_TL_INVALID_PARAM: UInt = 0x6au</code></div>
+<div class="d" id="SNMPAPI_TL_IN_USE"><code>const val SNMPAPI_TL_IN_USE: UInt = 0x6bu</code></div>
+<div class="d" id="SNMPAPI_TL_TIMEOUT"><code>const val SNMPAPI_TL_TIMEOUT: UInt = 0x6cu</code></div>
+<div class="d" id="SNMPAPI_TL_PDU_TOO_BIG"><code>const val SNMPAPI_TL_PDU_TOO_BIG: UInt = 0x6du</code></div>
+<div class="d" id="SNMPAPI_TL_OTHER"><code>const val SNMPAPI_TL_OTHER: UInt = 0xc7u</code></div>
+<div class="d" id="MAXVENDORINFO"><code>const val MAXVENDORINFO: UInt = 0x20u</code></div>
+<div class="d" id="SNMPAPI_TRANSLATED"><code>const val SNMPAPI_TRANSLATED: UInt = 0x0u</code></div>
+<div class="d" id="SNMPAPI_UNTRANSLATED_V1"><code>const val SNMPAPI_UNTRANSLATED_V1: UInt = 0x1u</code></div>
+<div class="d" id="SNMPAPI_UNTRANSLATED_V2"><code>const val SNMPAPI_UNTRANSLATED_V2: UInt = 0x2u</code></div>
+<div class="d" id="SNMP_ERROR_NOERROR"><code>const val SNMP_ERROR_NOERROR: UInt = 0x0u</code></div>
+<div class="d" id="SNMP_ERROR_TOOBIG"><code>const val SNMP_ERROR_TOOBIG: UInt = 0x1u</code></div>
+<div class="d" id="SNMP_ERROR_NOSUCHNAME"><code>const val SNMP_ERROR_NOSUCHNAME: UInt = 0x2u</code></div>
+<div class="d" id="SNMP_ERROR_BADVALUE"><code>const val SNMP_ERROR_BADVALUE: UInt = 0x3u</code></div>
+<div class="d" id="SNMP_ERROR_READONLY"><code>const val SNMP_ERROR_READONLY: UInt = 0x4u</code></div>
+<div class="d" id="SNMP_ERROR_GENERR"><code>const val SNMP_ERROR_GENERR: UInt = 0x5u</code></div>
+<div class="d" id="SNMP_ERROR_NOACCESS"><code>const val SNMP_ERROR_NOACCESS: UInt = 0x6u</code></div>
+<div class="d" id="SNMP_ERROR_WRONGTYPE"><code>const val SNMP_ERROR_WRONGTYPE: UInt = 0x7u</code></div>
+<div class="d" id="SNMP_ERROR_WRONGLENGTH"><code>const val SNMP_ERROR_WRONGLENGTH: UInt = 0x8u</code></div>
+<div class="d" id="SNMP_ERROR_WRONGENCODING"><code>const val SNMP_ERROR_WRONGENCODING: UInt = 0x9u</code></div>
+<div class="d" id="SNMP_ERROR_WRONGVALUE"><code>const val SNMP_ERROR_WRONGVALUE: UInt = 0xau</code></div>
+<div class="d" id="SNMP_ERROR_NOCREATION"><code>const val SNMP_ERROR_NOCREATION: UInt = 0xbu</code></div>
+<div class="d" id="SNMP_ERROR_INCONSISTENTVALUE"><code>const val SNMP_ERROR_INCONSISTENTVALUE: UInt = 0xcu</code></div>
+<div class="d" id="SNMP_ERROR_RESOURCEUNAVAILABLE"><code>const val SNMP_ERROR_RESOURCEUNAVAILABLE: UInt = 0xdu</code></div>
+<div class="d" id="SNMP_ERROR_COMMITFAILED"><code>const val SNMP_ERROR_COMMITFAILED: UInt = 0xeu</code></div>
+<div class="d" id="SNMP_ERROR_UNDOFAILED"><code>const val SNMP_ERROR_UNDOFAILED: UInt = 0xfu</code></div>
+<div class="d" id="SNMP_ERROR_AUTHORIZATIONERROR"><code>const val SNMP_ERROR_AUTHORIZATIONERROR: UInt = 0x10u</code></div>
+<div class="d" id="SNMP_ERROR_NOTWRITABLE"><code>const val SNMP_ERROR_NOTWRITABLE: UInt = 0x11u</code></div>
+<div class="d" id="SNMP_ERROR_INCONSISTENTNAME"><code>const val SNMP_ERROR_INCONSISTENTNAME: UInt = 0x12u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_NOERROR"><code>const val SNMP_ERRORSTATUS_NOERROR: UInt = 0x0u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_TOOBIG"><code>const val SNMP_ERRORSTATUS_TOOBIG: UInt = 0x1u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_NOSUCHNAME"><code>const val SNMP_ERRORSTATUS_NOSUCHNAME: UInt = 0x2u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_BADVALUE"><code>const val SNMP_ERRORSTATUS_BADVALUE: UInt = 0x3u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_READONLY"><code>const val SNMP_ERRORSTATUS_READONLY: UInt = 0x4u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_GENERR"><code>const val SNMP_ERRORSTATUS_GENERR: UInt = 0x5u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_NOACCESS"><code>const val SNMP_ERRORSTATUS_NOACCESS: UInt = 0x6u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_WRONGTYPE"><code>const val SNMP_ERRORSTATUS_WRONGTYPE: UInt = 0x7u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_WRONGLENGTH"><code>const val SNMP_ERRORSTATUS_WRONGLENGTH: UInt = 0x8u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_WRONGENCODING"><code>const val SNMP_ERRORSTATUS_WRONGENCODING: UInt = 0x9u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_WRONGVALUE"><code>const val SNMP_ERRORSTATUS_WRONGVALUE: UInt = 0xau</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_NOCREATION"><code>const val SNMP_ERRORSTATUS_NOCREATION: UInt = 0xbu</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_INCONSISTENTVALUE"><code>const val SNMP_ERRORSTATUS_INCONSISTENTVALUE: UInt = 0xcu</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_RESOURCEUNAVAILABLE"><code>const val SNMP_ERRORSTATUS_RESOURCEUNAVAILABLE: UInt = 0xdu</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_COMMITFAILED"><code>const val SNMP_ERRORSTATUS_COMMITFAILED: UInt = 0xeu</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_UNDOFAILED"><code>const val SNMP_ERRORSTATUS_UNDOFAILED: UInt = 0xfu</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_AUTHORIZATIONERROR"><code>const val SNMP_ERRORSTATUS_AUTHORIZATIONERROR: UInt = 0x10u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_NOTWRITABLE"><code>const val SNMP_ERRORSTATUS_NOTWRITABLE: UInt = 0x11u</code></div>
+<div class="d" id="SNMP_ERRORSTATUS_INCONSISTENTNAME"><code>const val SNMP_ERRORSTATUS_INCONSISTENTNAME: UInt = 0x12u</code></div>
+<div class="d" id="SNMP_EXTENSION_GET"><code>const val SNMP_EXTENSION_GET: UInt = 0xa0u</code></div>
+<div class="d" id="SNMP_EXTENSION_GET_NEXT"><code>const val SNMP_EXTENSION_GET_NEXT: UInt = 0xa1u</code></div>
+<div class="d" id="SNMP_EXTENSION_SET_TEST"><code>const val SNMP_EXTENSION_SET_TEST: UInt = 0xe0u</code></div>
+<div class="d" id="SNMP_EXTENSION_SET_COMMIT"><code>const val SNMP_EXTENSION_SET_COMMIT: UInt = 0xa3u</code></div>
+<div class="d" id="SNMP_EXTENSION_SET_UNDO"><code>const val SNMP_EXTENSION_SET_UNDO: UInt = 0xe1u</code></div>
+<div class="d" id="SNMP_EXTENSION_SET_CLEANUP"><code>const val SNMP_EXTENSION_SET_CLEANUP: UInt = 0xe2u</code></div>
+<div class="d" id="SNMP_GENERICTRAP_COLDSTART"><code>const val SNMP_GENERICTRAP_COLDSTART: UInt = 0x0u</code></div>
+<div class="d" id="SNMP_GENERICTRAP_WARMSTART"><code>const val SNMP_GENERICTRAP_WARMSTART: UInt = 0x1u</code></div>
+<div class="d" id="SNMP_GENERICTRAP_LINKDOWN"><code>const val SNMP_GENERICTRAP_LINKDOWN: UInt = 0x2u</code></div>
+<div class="d" id="SNMP_GENERICTRAP_LINKUP"><code>const val SNMP_GENERICTRAP_LINKUP: UInt = 0x3u</code></div>
+<div class="d" id="SNMP_GENERICTRAP_AUTHFAILURE"><code>const val SNMP_GENERICTRAP_AUTHFAILURE: UInt = 0x4u</code></div>
+<div class="d" id="SNMP_GENERICTRAP_EGPNEIGHLOSS"><code>const val SNMP_GENERICTRAP_EGPNEIGHLOSS: UInt = 0x5u</code></div>
+<div class="d" id="SNMP_GENERICTRAP_ENTERSPECIFIC"><code>const val SNMP_GENERICTRAP_ENTERSPECIFIC: UInt = 0x6u</code></div>
+<div class="d" id="SNMP_LOG_SILENT"><code>const val SNMP_LOG_SILENT: Int = 0</code></div>
+<div class="d" id="SNMP_LOG_FATAL"><code>const val SNMP_LOG_FATAL: Int = 1</code></div>
+<div class="d" id="SNMP_LOG_ERROR"><code>const val SNMP_LOG_ERROR: Int = 2</code></div>
+<div class="d" id="SNMP_LOG_WARNING"><code>const val SNMP_LOG_WARNING: Int = 3</code></div>
+<div class="d" id="SNMP_LOG_TRACE"><code>const val SNMP_LOG_TRACE: Int = 4</code></div>
+<div class="d" id="SNMP_LOG_VERBOSE"><code>const val SNMP_LOG_VERBOSE: Int = 5</code></div>
+<div class="d" id="SNMP_OUTPUT_TO_CONSOLE"><code>const val SNMP_OUTPUT_TO_CONSOLE: UInt = 0x1u</code></div>
+<div class="d" id="SNMP_OUTPUT_TO_LOGFILE"><code>const val SNMP_OUTPUT_TO_LOGFILE: UInt = 0x2u</code></div>
+<div class="d" id="SNMP_OUTPUT_TO_DEBUGGER"><code>const val SNMP_OUTPUT_TO_DEBUGGER: UInt = 0x8u</code></div>
+<div class="d" id="SNMP_PDU_GET"><code>const val SNMP_PDU_GET: UInt = 0xa0u</code></div>
+<div class="d" id="SNMP_PDU_GETNEXT"><code>const val SNMP_PDU_GETNEXT: UInt = 0xa1u</code></div>
+<div class="d" id="SNMP_PDU_RESPONSE"><code>const val SNMP_PDU_RESPONSE: UInt = 0xa2u</code></div>
+<div class="d" id="SNMP_PDU_SET"><code>const val SNMP_PDU_SET: UInt = 0xa3u</code></div>
+<div class="d" id="SNMP_PDU_GETBULK"><code>const val SNMP_PDU_GETBULK: UInt = 0xa5u</code></div>
+<div class="d" id="SNMP_PDU_TRAP"><code>const val SNMP_PDU_TRAP: UInt = 0xa7u</code></div>
+<div class="d" id="SNMPAPI_ON"><code>const val SNMPAPI_ON: UInt = 0x1u</code></div>
+<div class="d" id="SNMPAPI_OFF"><code>const val SNMPAPI_OFF: UInt = 0x0u</code></div>
+</main>
+</body>
+</html>

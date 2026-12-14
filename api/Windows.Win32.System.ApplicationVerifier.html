@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.ApplicationVerifier</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.ApplicationVerifier</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-applicationverifier:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.applicationverifier.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="AVRF_BACKTRACE_INFORMATION"><code>class AVRF_BACKTRACE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/avrfsdk/ns-avrfsdk-avrf_backtrace_information">Microsoft</a><ul><li><code>var Depth: UInt</code></li><li><code>var Index: UInt</code></li><li><code>val ReturnAddresses: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="AVRF_HANDLE_OPERATION"><code>class AVRF_HANDLE_OPERATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/avrfsdk/ns-avrfsdk-avrf_handle_operation">Microsoft</a><ul><li><code>var Handle: ULong</code></li><li><code>var ProcessId: UInt</code></li><li><code>var ThreadId: UInt</code></li><li><code>var OperationType: UInt</code></li><li><code>var Spare0: UInt</code></li><li><code>val BackTraceInformation: AVRF_BACKTRACE_INFORMATION</code></li></ul></div>
+<div class="d" id="AVRF_HEAP_ALLOCATION"><code>class AVRF_HEAP_ALLOCATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/avrfsdk/ns-avrfsdk-avrf_heap_allocation">Microsoft</a><ul><li><code>var HeapHandle: ULong</code></li><li><code>var UserAllocation: ULong</code></li><li><code>var UserAllocationSize: ULong</code></li><li><code>var Allocation: ULong</code></li><li><code>var AllocationSize: ULong</code></li><li><code>var UserAllocationState: UInt</code></li><li><code>var HeapState: UInt</code></li><li><code>var HeapContext: ULong</code></li><li><code>var BackTraceInformation: COpaquePointer?</code></li></ul></div>
+<div class="d" id="VERIFIER_ENUM_RESOURCE_FLAGS"><code>typealias VERIFIER_ENUM_RESOURCE_FLAGS = UInt</code></div>
+<div class="d" id="eAvrfResourceTypes"><code>typealias eAvrfResourceTypes = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/avrfsdk/ne-avrfsdk-eavrfresourcetypes">Microsoft</a></div>
+<div class="d" id="eHANDLE_TRACE_OPERATIONS"><code>typealias eHANDLE_TRACE_OPERATIONS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/avrfsdk/ne-avrfsdk-ehandle_trace_operations">Microsoft</a></div>
+<div class="d" id="eHeapAllocationState"><code>typealias eHeapAllocationState = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/avrfsdk/ne-avrfsdk-eheapallocationstate">Microsoft</a></div>
+<div class="d" id="eHeapEnumerationLevel"><code>typealias eHeapEnumerationLevel = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/avrfsdk/ne-avrfsdk-eheapenumerationlevel">Microsoft</a></div>
+<div class="d" id="eUserAllocationState"><code>typealias eUserAllocationState = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/avrfsdk/ne-avrfsdk-euserallocationstate">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="VerifierEnumerateResource"><code>fun VerifierEnumerateResource(Process: CPointer&lt;*&gt;?, Flags: UInt, ResourceType: UInt, ResourceCallback: CPointer&lt;*&gt;?, EnumerationContext: CPointer&lt;*&gt;?): UInt<br>fun VerifierEnumerateResource(Process: CValuesRef&lt;*&gt;?, Flags: UInt, ResourceType: UInt, ResourceCallback: CValuesRef&lt;*&gt;?, EnumerationContext: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/avrfsdk/nf-avrfsdk-verifierenumerateresource">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="AVRF_MAX_TRACES"><code>const val AVRF_MAX_TRACES: UInt = 0x20u</code></div>
+<div class="d" id="AVRF_ENUM_RESOURCES_FLAGS_DONT_RESOLVE_TRACES"><code>const val AVRF_ENUM_RESOURCES_FLAGS_DONT_RESOLVE_TRACES: UInt = 0x2u</code></div>
+<div class="d" id="AVRF_ENUM_RESOURCES_FLAGS_SUSPEND"><code>const val AVRF_ENUM_RESOURCES_FLAGS_SUSPEND: UInt = 0x1u</code></div>
+<div class="d" id="AvrfResourceHeapAllocation"><code>const val AvrfResourceHeapAllocation: Int = 0</code></div>
+<div class="d" id="AvrfResourceHandleTrace"><code>const val AvrfResourceHandleTrace: Int = 1</code></div>
+<div class="d" id="AvrfResourceMax"><code>const val AvrfResourceMax: Int = 2</code></div>
+<div class="d" id="OperationDbUnused"><code>const val OperationDbUnused: Int = 0</code></div>
+<div class="d" id="OperationDbOPEN"><code>const val OperationDbOPEN: Int = 1</code></div>
+<div class="d" id="OperationDbCLOSE"><code>const val OperationDbCLOSE: Int = 2</code></div>
+<div class="d" id="OperationDbBADREF"><code>const val OperationDbBADREF: Int = 3</code></div>
+<div class="d" id="HeapFullPageHeap"><code>const val HeapFullPageHeap: Int = 1073741824</code></div>
+<div class="d" id="HeapMetadata"><code>const val HeapMetadata: Int = -2147483648</code></div>
+<div class="d" id="HeapStateMask"><code>const val HeapStateMask: Int = -65536</code></div>
+<div class="d" id="HeapEnumerationEverything"><code>const val HeapEnumerationEverything: Int = 0</code></div>
+<div class="d" id="HeapEnumerationStop"><code>const val HeapEnumerationStop: Int = -1</code></div>
+<div class="d" id="AllocationStateUnknown"><code>const val AllocationStateUnknown: Int = 0</code></div>
+<div class="d" id="AllocationStateBusy"><code>const val AllocationStateBusy: Int = 1</code></div>
+<div class="d" id="AllocationStateFree"><code>const val AllocationStateFree: Int = 2</code></div>
+</main>
+</body>
+</html>

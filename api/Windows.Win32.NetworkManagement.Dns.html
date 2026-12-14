@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.NetworkManagement.Dns</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.NetworkManagement.Dns</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networkmanagement-dns:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networkmanagement.dns.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="DNS_AAAA_DATA"><code>class DNS_AAAA_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_aaaa_data">Microsoft</a><ul><li><code>val Ip6Address: IP6_ADDRESS</code></li></ul></div>
+<div class="d" id="DNS_ADDR"><code>class DNS_ADDR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_addr">Microsoft</a><ul><li><code>class _Data_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val MaxSa: CPointer&lt;ByteVar&gt;</code></li><li><code>val Data: _Data_e__Union</code></li></ul></div>
+<div class="d" id="DNS_ADDR_ARRAY"><code>class DNS_ADDR_ARRAY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_addr_array">Microsoft</a><ul><li><code>var MaxCount: UInt</code></li><li><code>var AddrCount: UInt</code></li><li><code>var Tag: UInt</code></li><li><code>var Family: UShort</code></li><li><code>var WordReserved: UShort</code></li><li><code>var Flags: UInt</code></li><li><code>var MatchFlag: UInt</code></li><li><code>var Reserved1: UInt</code></li><li><code>var Reserved2: UInt</code></li><li><code>val AddrArray: CPointer&lt;DNS_ADDR&gt;</code></li></ul></div>
+<div class="d" id="DNS_APPLICATION_SETTINGS"><code>class DNS_APPLICATION_SETTINGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_application_settings">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var Flags: ULong</code></li></ul></div>
+<div class="d" id="DNS_ATMA_DATA"><code>class DNS_ATMA_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_atma_data">Microsoft</a><ul><li><code>var AddressType: UByte</code></li><li><code>val Address: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_A_DATA"><code>class DNS_A_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_a_data">Microsoft</a><ul><li><code>var IpAddress: UInt</code></li></ul></div>
+<div class="d" id="DNS_CHARSET"><code>typealias DNS_CHARSET = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ne-windns-dns_charset">Microsoft</a></div>
+<div class="d" id="DNS_CONFIG_TYPE"><code>typealias DNS_CONFIG_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ne-windns-dns_config_type">Microsoft</a></div>
+<div class="d" id="DNS_CONNECTION_IFINDEX_ENTRY"><code>class DNS_CONNECTION_IFINDEX_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pwszConnectionName: COpaquePointer?</code></li><li><code>var dwIfIndex: UInt</code></li></ul></div>
+<div class="d" id="DNS_CONNECTION_IFINDEX_LIST"><code>class DNS_CONNECTION_IFINDEX_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pConnectionIfIndexEntries: COpaquePointer?</code></li><li><code>var nEntries: UInt</code></li></ul></div>
+<div class="d" id="DNS_CONNECTION_NAME"><code>class DNS_CONNECTION_NAME(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val wszName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_CONNECTION_NAME_LIST"><code>class DNS_CONNECTION_NAME_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cNames: UInt</code></li><li><code>var pNames: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_CONNECTION_POLICY_ENTRY"><code>class DNS_CONNECTION_POLICY_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pwszHost: COpaquePointer?</code></li><li><code>var pwszAppId: COpaquePointer?</code></li><li><code>var cbAppSid: UInt</code></li><li><code>var pbAppSid: COpaquePointer?</code></li><li><code>var nConnections: UInt</code></li><li><code>var ppwszConnections: COpaquePointer?</code></li><li><code>var dwPolicyEntryFlags: UInt</code></li></ul></div>
+<div class="d" id="DNS_CONNECTION_POLICY_ENTRY_LIST"><code>class DNS_CONNECTION_POLICY_ENTRY_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pPolicyEntries: COpaquePointer?</code></li><li><code>var nEntries: UInt</code></li></ul></div>
+<div class="d" id="DNS_CONNECTION_POLICY_TAG"><code>typealias DNS_CONNECTION_POLICY_TAG = Int</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_ELEMENT"><code>class DNS_CONNECTION_PROXY_ELEMENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Type: Int</code></li><li><code>val Info: DNS_CONNECTION_PROXY_INFO</code></li></ul></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO"><code>class DNS_CONNECTION_PROXY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: UInt</code></li><li><code>var pwszFriendlyName: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li><li><code>var Switch: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_EX"><code>class DNS_CONNECTION_PROXY_INFO_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ProxyInfo: DNS_CONNECTION_PROXY_INFO</code></li><li><code>var dwInterfaceIndex: UInt</code></li><li><code>var pwszConnectionName: COpaquePointer?</code></li><li><code>var fDirectConfiguration: Int</code></li><li><code>var hConnection: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_SWITCH"><code>typealias DNS_CONNECTION_PROXY_INFO_SWITCH = Int</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_LIST"><code>class DNS_CONNECTION_PROXY_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cProxies: UInt</code></li><li><code>var pProxies: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_CONNECTION_PROXY_TYPE"><code>typealias DNS_CONNECTION_PROXY_TYPE = Int</code></div>
+<div class="d" id="DNS_CUSTOM_SERVER"><code>class DNS_CUSTOM_SERVER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_custom_server">Microsoft</a><ul><li><code>class _Anonymous1_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var dwServerType: UInt</code></li><li><code>var ullFlags: ULong</code></li><li><code>val Anonymous1: _Anonymous1_e__Union</code></li><li><code>val Anonymous2: _Anonymous2_e__Union</code></li></ul></div>
+<div class="d" id="DNS_DHCID_DATA"><code>class DNS_DHCID_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_dhcid_data">Microsoft</a><ul><li><code>var dwByteCount: UInt</code></li><li><code>val DHCID: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_DS_DATA"><code>class DNS_DS_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_ds_data">Microsoft</a><ul><li><code>var wKeyTag: UShort</code></li><li><code>var chAlgorithm: UByte</code></li><li><code>var chDigestType: UByte</code></li><li><code>var wDigestLength: UShort</code></li><li><code>var wPad: UShort</code></li><li><code>val Digest: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_FREE_TYPE"><code>typealias DNS_FREE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ne-windns-dns_free_type">Microsoft</a></div>
+<div class="d" id="DNS_HEADER"><code>class DNS_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_header">Microsoft</a><ul><li><code>var Xid: UShort</code></li><li><code>var _bitfield1: UByte</code></li><li><code>var _bitfield2: UByte</code></li><li><code>var QuestionCount: UShort</code></li><li><code>var AnswerCount: UShort</code></li><li><code>var NameServerCount: UShort</code></li><li><code>var AdditionalCount: UShort</code></li></ul></div>
+<div class="d" id="DNS_HEADER_EXT"><code>class DNS_HEADER_EXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UShort</code></li><li><code>var chRcode: UByte</code></li><li><code>var chVersion: UByte</code></li></ul></div>
+<div class="d" id="DNS_KEY_DATA"><code>class DNS_KEY_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_key_data">Microsoft</a><ul><li><code>var wFlags: UShort</code></li><li><code>var chProtocol: UByte</code></li><li><code>var chAlgorithm: UByte</code></li><li><code>var wKeyLength: UShort</code></li><li><code>var wPad: UShort</code></li><li><code>val Key: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_LOC_DATA"><code>class DNS_LOC_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_loc_data">Microsoft</a><ul><li><code>var wVersion: UShort</code></li><li><code>var wSize: UShort</code></li><li><code>var wHorPrec: UShort</code></li><li><code>var wVerPrec: UShort</code></li><li><code>var dwLatitude: UInt</code></li><li><code>var dwLongitude: UInt</code></li><li><code>var dwAltitude: UInt</code></li></ul></div>
+<div class="d" id="DNS_MESSAGE_BUFFER"><code>class DNS_MESSAGE_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_message_buffer">Microsoft</a><ul><li><code>val MessageHead: DNS_HEADER</code></li><li><code>val MessageBody: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_MINFO_DATAA"><code>class DNS_MINFO_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_minfo_dataa">Microsoft</a><ul><li><code>var pNameMailbox: COpaquePointer?</code></li><li><code>var pNameErrorsMailbox: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_MINFO_DATAW"><code>class DNS_MINFO_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_minfo_dataw">Microsoft</a><ul><li><code>var pNameMailbox: COpaquePointer?</code></li><li><code>var pNameErrorsMailbox: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_MX_DATAA"><code>class DNS_MX_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_mx_dataa">Microsoft</a><ul><li><code>var pNameExchange: COpaquePointer?</code></li><li><code>var wPreference: UShort</code></li><li><code>var Pad: UShort</code></li></ul></div>
+<div class="d" id="DNS_MX_DATAW"><code>class DNS_MX_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_mx_dataw">Microsoft</a><ul><li><code>var pNameExchange: COpaquePointer?</code></li><li><code>var wPreference: UShort</code></li><li><code>var Pad: UShort</code></li></ul></div>
+<div class="d" id="DNS_NAME_FORMAT"><code>typealias DNS_NAME_FORMAT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ne-windns-dns_name_format">Microsoft</a></div>
+<div class="d" id="DNS_NAPTR_DATAA"><code>class DNS_NAPTR_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_naptr_dataa">Microsoft</a><ul><li><code>var wOrder: UShort</code></li><li><code>var wPreference: UShort</code></li><li><code>var pFlags: COpaquePointer?</code></li><li><code>var pService: COpaquePointer?</code></li><li><code>var pRegularExpression: COpaquePointer?</code></li><li><code>var pReplacement: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_NAPTR_DATAW"><code>class DNS_NAPTR_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_naptr_dataw">Microsoft</a><ul><li><code>var wOrder: UShort</code></li><li><code>var wPreference: UShort</code></li><li><code>var pFlags: COpaquePointer?</code></li><li><code>var pService: COpaquePointer?</code></li><li><code>var pRegularExpression: COpaquePointer?</code></li><li><code>var pReplacement: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_NSEC3PARAM_DATA"><code>class DNS_NSEC3PARAM_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var chAlgorithm: UByte</code></li><li><code>var bFlags: UByte</code></li><li><code>var wIterations: UShort</code></li><li><code>var bSaltLength: UByte</code></li><li><code>val bPad: CPointer&lt;UByteVar&gt;</code></li><li><code>val pbSalt: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_NSEC3_DATA"><code>class DNS_NSEC3_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var chAlgorithm: UByte</code></li><li><code>var bFlags: UByte</code></li><li><code>var wIterations: UShort</code></li><li><code>var bSaltLength: UByte</code></li><li><code>var bHashLength: UByte</code></li><li><code>var wTypeBitMapsLength: UShort</code></li><li><code>val chData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_NSEC_DATAA"><code>class DNS_NSEC_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_nsec_dataa">Microsoft</a><ul><li><code>var pNextDomainName: COpaquePointer?</code></li><li><code>var wTypeBitMapsLength: UShort</code></li><li><code>var wPad: UShort</code></li><li><code>val TypeBitMaps: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_NSEC_DATAW"><code>class DNS_NSEC_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_nsec_dataw">Microsoft</a><ul><li><code>var pNextDomainName: COpaquePointer?</code></li><li><code>var wTypeBitMapsLength: UShort</code></li><li><code>var wPad: UShort</code></li><li><code>val TypeBitMaps: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_NULL_DATA"><code>class DNS_NULL_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_null_data">Microsoft</a><ul><li><code>var dwByteCount: UInt</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_NXT_DATAA"><code>class DNS_NXT_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_nxt_dataa">Microsoft</a><ul><li><code>var pNameNext: COpaquePointer?</code></li><li><code>var wNumTypes: UShort</code></li><li><code>val wTypes: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_NXT_DATAW"><code>class DNS_NXT_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_nxt_dataw">Microsoft</a><ul><li><code>var pNameNext: COpaquePointer?</code></li><li><code>var wNumTypes: UShort</code></li><li><code>val wTypes: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_OPT_DATA"><code>class DNS_OPT_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_opt_data">Microsoft</a><ul><li><code>var wDataLength: UShort</code></li><li><code>var wPad: UShort</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_PROXY_INFORMATION"><code>class DNS_PROXY_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_proxy_information">Microsoft</a><ul><li><code>var version: UInt</code></li><li><code>var proxyInformationType: Int</code></li><li><code>var proxyName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_PROXY_INFORMATION_TYPE"><code>typealias DNS_PROXY_INFORMATION_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ne-windns-dns_proxy_information_type">Microsoft</a></div>
+<div class="d" id="DNS_PTR_DATAA"><code>class DNS_PTR_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_ptr_dataa">Microsoft</a><ul><li><code>var pNameHost: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_PTR_DATAW"><code>class DNS_PTR_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_ptr_dataw">Microsoft</a><ul><li><code>var pNameHost: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_QUERY_CANCEL"><code>class DNS_QUERY_CANCEL(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_query_cancel">Microsoft</a><ul><li><code>val Reserved: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_QUERY_OPTIONS"><code>typealias DNS_QUERY_OPTIONS = UInt</code></div>
+<div class="d" id="DNS_QUERY_RAW_CANCEL"><code>class DNS_QUERY_RAW_CANCEL(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val reserved: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_QUERY_RAW_REQUEST"><code>class DNS_QUERY_RAW_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var version: UInt</code></li><li><code>var resultsVersion: UInt</code></li><li><code>var dnsQueryRawSize: UInt</code></li><li><code>var dnsQueryRaw: COpaquePointer?</code></li><li><code>var dnsQueryName: COpaquePointer?</code></li><li><code>var dnsQueryType: UShort</code></li><li><code>var queryOptions: ULong</code></li><li><code>var interfaceIndex: UInt</code></li><li><code>var queryCompletionCallback: COpaquePointer?</code></li><li><code>var queryContext: COpaquePointer?</code></li><li><code>var queryRawOptions: ULong</code></li><li><code>var customServersSize: UInt</code></li><li><code>var customServers: COpaquePointer?</code></li><li><code>var protocol: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="DNS_QUERY_RAW_RESULT"><code>class DNS_QUERY_RAW_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var version: UInt</code></li><li><code>var queryStatus: Int</code></li><li><code>var queryOptions: ULong</code></li><li><code>var queryRawOptions: ULong</code></li><li><code>var responseFlags: ULong</code></li><li><code>var queryRawResponseSize: UInt</code></li><li><code>var queryRawResponse: COpaquePointer?</code></li><li><code>var queryRecords: COpaquePointer?</code></li><li><code>var protocol: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="DNS_QUERY_REQUEST"><code>class DNS_QUERY_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_query_request">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var QueryName: COpaquePointer?</code></li><li><code>var QueryType: UShort</code></li><li><code>var QueryOptions: ULong</code></li><li><code>var pDnsServerList: COpaquePointer?</code></li><li><code>var InterfaceIndex: UInt</code></li><li><code>var pQueryCompletionCallback: COpaquePointer?</code></li><li><code>var pQueryContext: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_QUERY_REQUEST3"><code>class DNS_QUERY_REQUEST3(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_query_request3">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var QueryName: COpaquePointer?</code></li><li><code>var QueryType: UShort</code></li><li><code>var QueryOptions: ULong</code></li><li><code>var pDnsServerList: COpaquePointer?</code></li><li><code>var InterfaceIndex: UInt</code></li><li><code>var pQueryCompletionCallback: COpaquePointer?</code></li><li><code>var pQueryContext: COpaquePointer?</code></li><li><code>var IsNetworkQueryRequired: Int</code></li><li><code>var RequiredNetworkIndex: UInt</code></li><li><code>var cCustomServers: UInt</code></li><li><code>var pCustomServers: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_QUERY_RESULT"><code>class DNS_QUERY_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_query_result">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var QueryStatus: Int</code></li><li><code>var QueryOptions: ULong</code></li><li><code>var pQueryRecords: COpaquePointer?</code></li><li><code>var Reserved: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_RECORDA"><code>class DNS_RECORDA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_recorda">Microsoft</a><ul><li><code>class _Flags_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Data_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var pNext: COpaquePointer?</code></li><li><code>var pName: COpaquePointer?</code></li><li><code>var wType: UShort</code></li><li><code>var wDataLength: UShort</code></li><li><code>val Flags: _Flags_e__Union</code></li><li><code>var dwTtl: UInt</code></li><li><code>var dwReserved: UInt</code></li><li><code>val Data: _Data_e__Union</code></li></ul></div>
+<div class="d" id="DNS_RECORDW"><code>class DNS_RECORDW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_recordw">Microsoft</a><ul><li><code>class _Flags_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Data_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var pNext: COpaquePointer?</code></li><li><code>var pName: COpaquePointer?</code></li><li><code>var wType: UShort</code></li><li><code>var wDataLength: UShort</code></li><li><code>val Flags: _Flags_e__Union</code></li><li><code>var dwTtl: UInt</code></li><li><code>var dwReserved: UInt</code></li><li><code>val Data: _Data_e__Union</code></li></ul></div>
+<div class="d" id="DNS_RECORD_FLAGS"><code>class DNS_RECORD_FLAGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_record_flags">Microsoft</a><ul><li><code>var _bitfield: UInt</code></li></ul></div>
+<div class="d" id="DNS_RECORD_OPTW"><code>class DNS_RECORD_OPTW(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Flags_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Data_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var pNext: COpaquePointer?</code></li><li><code>var pName: COpaquePointer?</code></li><li><code>var wType: UShort</code></li><li><code>var wDataLength: UShort</code></li><li><code>val Flags: _Flags_e__Union</code></li><li><code>val ExtHeader: DNS_HEADER_EXT</code></li><li><code>var wPayloadSize: UShort</code></li><li><code>var wReserved: UShort</code></li><li><code>val Data: _Data_e__Union</code></li></ul></div>
+<div class="d" id="DNS_RRSET"><code>class DNS_RRSET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_rrset">Microsoft</a><ul><li><code>var pFirstRR: COpaquePointer?</code></li><li><code>var pLastRR: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_SECTION"><code>typealias DNS_SECTION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ne-windns-dns_section">Microsoft</a></div>
+<div class="d" id="DNS_SERVICE_BROWSE_REQUEST"><code>class DNS_SERVICE_BROWSE_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_service_browse_request">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Version: UInt</code></li><li><code>var InterfaceIndex: UInt</code></li><li><code>var QueryName: COpaquePointer?</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var pQueryContext: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_SERVICE_CANCEL"><code>class DNS_SERVICE_CANCEL(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_service_cancel">Microsoft</a><ul><li><code>var reserved: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_SERVICE_INSTANCE"><code>class DNS_SERVICE_INSTANCE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_service_instance">Microsoft</a><ul><li><code>var pszInstanceName: COpaquePointer?</code></li><li><code>var pszHostName: COpaquePointer?</code></li><li><code>var ip4Address: COpaquePointer?</code></li><li><code>var ip6Address: COpaquePointer?</code></li><li><code>var wPort: UShort</code></li><li><code>var wPriority: UShort</code></li><li><code>var wWeight: UShort</code></li><li><code>var dwPropertyCount: UInt</code></li><li><code>var keys: COpaquePointer?</code></li><li><code>var values: COpaquePointer?</code></li><li><code>var dwInterfaceIndex: UInt</code></li></ul></div>
+<div class="d" id="DNS_SERVICE_REGISTER_REQUEST"><code>class DNS_SERVICE_REGISTER_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_service_register_request">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var InterfaceIndex: UInt</code></li><li><code>var pServiceInstance: COpaquePointer?</code></li><li><code>var pRegisterCompletionCallback: COpaquePointer?</code></li><li><code>var pQueryContext: COpaquePointer?</code></li><li><code>var hCredentials: COpaquePointer?</code></li><li><code>var unicastEnabled: Int</code></li></ul></div>
+<div class="d" id="DNS_SERVICE_RESOLVE_REQUEST"><code>class DNS_SERVICE_RESOLVE_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_service_resolve_request">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var InterfaceIndex: UInt</code></li><li><code>var QueryName: COpaquePointer?</code></li><li><code>var pResolveCompletionCallback: COpaquePointer?</code></li><li><code>var pQueryContext: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_SIG_DATAA"><code>class DNS_SIG_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_sig_dataa">Microsoft</a><ul><li><code>var wTypeCovered: UShort</code></li><li><code>var chAlgorithm: UByte</code></li><li><code>var chLabelCount: UByte</code></li><li><code>var dwOriginalTtl: UInt</code></li><li><code>var dwExpiration: UInt</code></li><li><code>var dwTimeSigned: UInt</code></li><li><code>var wKeyTag: UShort</code></li><li><code>var wSignatureLength: UShort</code></li><li><code>var pNameSigner: COpaquePointer?</code></li><li><code>val Signature: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_SIG_DATAW"><code>class DNS_SIG_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_sig_dataw">Microsoft</a><ul><li><code>var wTypeCovered: UShort</code></li><li><code>var chAlgorithm: UByte</code></li><li><code>var chLabelCount: UByte</code></li><li><code>var dwOriginalTtl: UInt</code></li><li><code>var dwExpiration: UInt</code></li><li><code>var dwTimeSigned: UInt</code></li><li><code>var wKeyTag: UShort</code></li><li><code>var wSignatureLength: UShort</code></li><li><code>var pNameSigner: COpaquePointer?</code></li><li><code>val Signature: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_SOA_DATAA"><code>class DNS_SOA_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_soa_dataa">Microsoft</a><ul><li><code>var pNamePrimaryServer: COpaquePointer?</code></li><li><code>var pNameAdministrator: COpaquePointer?</code></li><li><code>var dwSerialNo: UInt</code></li><li><code>var dwRefresh: UInt</code></li><li><code>var dwRetry: UInt</code></li><li><code>var dwExpire: UInt</code></li><li><code>var dwDefaultTtl: UInt</code></li></ul></div>
+<div class="d" id="DNS_SOA_DATAW"><code>class DNS_SOA_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_soa_dataw">Microsoft</a><ul><li><code>var pNamePrimaryServer: COpaquePointer?</code></li><li><code>var pNameAdministrator: COpaquePointer?</code></li><li><code>var dwSerialNo: UInt</code></li><li><code>var dwRefresh: UInt</code></li><li><code>var dwRetry: UInt</code></li><li><code>var dwExpire: UInt</code></li><li><code>var dwDefaultTtl: UInt</code></li></ul></div>
+<div class="d" id="DNS_SRV_DATAA"><code>class DNS_SRV_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_srv_dataa">Microsoft</a><ul><li><code>var pNameTarget: COpaquePointer?</code></li><li><code>var wPriority: UShort</code></li><li><code>var wWeight: UShort</code></li><li><code>var wPort: UShort</code></li><li><code>var Pad: UShort</code></li></ul></div>
+<div class="d" id="DNS_SRV_DATAW"><code>class DNS_SRV_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_srv_dataw">Microsoft</a><ul><li><code>var pNameTarget: COpaquePointer?</code></li><li><code>var wPriority: UShort</code></li><li><code>var wWeight: UShort</code></li><li><code>var wPort: UShort</code></li><li><code>var Pad: UShort</code></li></ul></div>
+<div class="d" id="DNS_SVCB_DATA"><code>class DNS_SVCB_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var wSvcPriority: UShort</code></li><li><code>var pszTargetName: COpaquePointer?</code></li><li><code>var cSvcParams: UShort</code></li><li><code>var pSvcParams: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_SVCB_PARAM"><code>class DNS_SVCB_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var wSvcParamKey: UShort</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="DNS_SVCB_PARAM_ALPN"><code>class DNS_SVCB_PARAM_ALPN(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cIds: UShort</code></li><li><code>val rgIds: CPointer&lt;DNS_SVCB_PARAM_ALPN_ID&gt;</code></li></ul></div>
+<div class="d" id="DNS_SVCB_PARAM_ALPN_ID"><code>class DNS_SVCB_PARAM_ALPN_ID(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cBytes: UByte</code></li><li><code>var pbId: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_SVCB_PARAM_IPV4"><code>class DNS_SVCB_PARAM_IPV4(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cIps: UShort</code></li><li><code>val rgIps: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_SVCB_PARAM_IPV6"><code>class DNS_SVCB_PARAM_IPV6(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cIps: UShort</code></li><li><code>val rgIps: CPointer&lt;IP6_ADDRESS&gt;</code></li></ul></div>
+<div class="d" id="DNS_SVCB_PARAM_MANDATORY"><code>class DNS_SVCB_PARAM_MANDATORY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cMandatoryKeys: UShort</code></li><li><code>val rgwMandatoryKeys: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_SVCB_PARAM_TYPE"><code>typealias DNS_SVCB_PARAM_TYPE = Int</code></div>
+<div class="d" id="DNS_SVCB_PARAM_UNKNOWN"><code>class DNS_SVCB_PARAM_UNKNOWN(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cBytes: UShort</code></li><li><code>val pbSvcParamValue: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_TKEY_DATAA"><code>class DNS_TKEY_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_tkey_dataa">Microsoft</a><ul><li><code>var pNameAlgorithm: COpaquePointer?</code></li><li><code>var pAlgorithmPacket: COpaquePointer?</code></li><li><code>var pKey: COpaquePointer?</code></li><li><code>var pOtherData: COpaquePointer?</code></li><li><code>var dwCreateTime: UInt</code></li><li><code>var dwExpireTime: UInt</code></li><li><code>var wMode: UShort</code></li><li><code>var wError: UShort</code></li><li><code>var wKeyLength: UShort</code></li><li><code>var wOtherLength: UShort</code></li><li><code>var cAlgNameLength: UByte</code></li><li><code>var bPacketPointers: Int</code></li></ul></div>
+<div class="d" id="DNS_TKEY_DATAW"><code>class DNS_TKEY_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_tkey_dataw">Microsoft</a><ul><li><code>var pNameAlgorithm: COpaquePointer?</code></li><li><code>var pAlgorithmPacket: COpaquePointer?</code></li><li><code>var pKey: COpaquePointer?</code></li><li><code>var pOtherData: COpaquePointer?</code></li><li><code>var dwCreateTime: UInt</code></li><li><code>var dwExpireTime: UInt</code></li><li><code>var wMode: UShort</code></li><li><code>var wError: UShort</code></li><li><code>var wKeyLength: UShort</code></li><li><code>var wOtherLength: UShort</code></li><li><code>var cAlgNameLength: UByte</code></li><li><code>var bPacketPointers: Int</code></li></ul></div>
+<div class="d" id="DNS_TLSA_DATA"><code>class DNS_TLSA_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var bCertUsage: UByte</code></li><li><code>var bSelector: UByte</code></li><li><code>var bMatchingType: UByte</code></li><li><code>var bCertificateAssociationDataLength: UShort</code></li><li><code>val bPad: CPointer&lt;UByteVar&gt;</code></li><li><code>val bCertificateAssociationData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_TSIG_DATAA"><code>class DNS_TSIG_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_tsig_dataa">Microsoft</a><ul><li><code>var pNameAlgorithm: COpaquePointer?</code></li><li><code>var pAlgorithmPacket: COpaquePointer?</code></li><li><code>var pSignature: COpaquePointer?</code></li><li><code>var pOtherData: COpaquePointer?</code></li><li><code>var i64CreateTime: Long</code></li><li><code>var wFudgeTime: UShort</code></li><li><code>var wOriginalXid: UShort</code></li><li><code>var wError: UShort</code></li><li><code>var wSigLength: UShort</code></li><li><code>var wOtherLength: UShort</code></li><li><code>var cAlgNameLength: UByte</code></li><li><code>var bPacketPointers: Int</code></li></ul></div>
+<div class="d" id="DNS_TSIG_DATAW"><code>class DNS_TSIG_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_tsig_dataw">Microsoft</a><ul><li><code>var pNameAlgorithm: COpaquePointer?</code></li><li><code>var pAlgorithmPacket: COpaquePointer?</code></li><li><code>var pSignature: COpaquePointer?</code></li><li><code>var pOtherData: COpaquePointer?</code></li><li><code>var i64CreateTime: Long</code></li><li><code>var wFudgeTime: UShort</code></li><li><code>var wOriginalXid: UShort</code></li><li><code>var wError: UShort</code></li><li><code>var wSigLength: UShort</code></li><li><code>var wOtherLength: UShort</code></li><li><code>var cAlgNameLength: UByte</code></li><li><code>var bPacketPointers: Int</code></li></ul></div>
+<div class="d" id="DNS_TXT_DATAA"><code>class DNS_TXT_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_txt_dataa">Microsoft</a><ul><li><code>var dwStringCount: UInt</code></li><li><code>val pStringArray: CPointer&lt;COpaquePointerVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_TXT_DATAW"><code>class DNS_TXT_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_txt_dataw">Microsoft</a><ul><li><code>var dwStringCount: UInt</code></li><li><code>val pStringArray: CPointer&lt;COpaquePointerVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_UNKNOWN_DATA"><code>class DNS_UNKNOWN_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwByteCount: UInt</code></li><li><code>val bData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_WINSR_DATAA"><code>class DNS_WINSR_DATAA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_winsr_dataa">Microsoft</a><ul><li><code>var dwMappingFlag: UInt</code></li><li><code>var dwLookupTimeout: UInt</code></li><li><code>var dwCacheTimeout: UInt</code></li><li><code>var pNameResultDomain: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_WINSR_DATAW"><code>class DNS_WINSR_DATAW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_winsr_dataw">Microsoft</a><ul><li><code>var dwMappingFlag: UInt</code></li><li><code>var dwLookupTimeout: UInt</code></li><li><code>var dwCacheTimeout: UInt</code></li><li><code>var pNameResultDomain: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DNS_WINS_DATA"><code>class DNS_WINS_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_wins_data">Microsoft</a><ul><li><code>var dwMappingFlag: UInt</code></li><li><code>var dwLookupTimeout: UInt</code></li><li><code>var dwCacheTimeout: UInt</code></li><li><code>var cWinsServerCount: UInt</code></li><li><code>val WinsServers: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="DNS_WIRE_QUESTION"><code>class DNS_WIRE_QUESTION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_wire_question">Microsoft</a><ul><li><code>var QuestionType: UShort</code></li><li><code>var QuestionClass: UShort</code></li></ul></div>
+<div class="d" id="DNS_WIRE_RECORD"><code>class DNS_WIRE_RECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_wire_record">Microsoft</a><ul><li><code>var RecordType: UShort</code></li><li><code>var RecordClass: UShort</code></li><li><code>var TimeToLive: UInt</code></li><li><code>var DataLength: UShort</code></li></ul></div>
+<div class="d" id="DNS_WKS_DATA"><code>class DNS_WKS_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-dns_wks_data">Microsoft</a><ul><li><code>var IpAddress: UInt</code></li><li><code>var chProtocol: UByte</code></li><li><code>val BitMask: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="IP4_ARRAY"><code>class IP4_ARRAY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-ip4_array">Microsoft</a><ul><li><code>var AddrCount: UInt</code></li><li><code>val AddrArray: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="IP6_ADDRESS"><code>class IP6_ADDRESS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-ip6_address">Microsoft</a><ul><li><code>val IP6Qword: CPointer&lt;ULongVar&gt;</code></li><li><code>val IP6Dword: CPointer&lt;UIntVar&gt;</code></li><li><code>val IP6Word: CPointer&lt;UShortVar&gt;</code></li><li><code>val IP6Byte: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="MDNS_QUERY_HANDLE"><code>class MDNS_QUERY_HANDLE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-mdns_query_handle">Microsoft</a><ul><li><code>val nameBuf: CPointer&lt;UShortVar&gt;</code></li><li><code>var wType: UShort</code></li><li><code>var pSubscription: COpaquePointer?</code></li><li><code>var pWnfCallbackParams: COpaquePointer?</code></li><li><code>val stateNameData: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="MDNS_QUERY_REQUEST"><code>class MDNS_QUERY_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/ns-windns-mdns_query_request">Microsoft</a><ul><li><code>var Version: UInt</code></li><li><code>var ulRefCount: UInt</code></li><li><code>var Query: COpaquePointer?</code></li><li><code>var QueryType: UShort</code></li><li><code>var QueryOptions: ULong</code></li><li><code>var InterfaceIndex: UInt</code></li><li><code>var pQueryCallback: COpaquePointer?</code></li><li><code>var pQueryContext: COpaquePointer?</code></li><li><code>var fAnswerReceived: Int</code></li><li><code>var ulResendCount: UInt</code></li></ul></div>
+<div class="d" id="_DnsRecordOptA"><code>class _DnsRecordOptA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Flags_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Data_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var pNext: COpaquePointer?</code></li><li><code>var pName: COpaquePointer?</code></li><li><code>var wType: UShort</code></li><li><code>var wDataLength: UShort</code></li><li><code>val Flags: _Flags_e__Union</code></li><li><code>val ExtHeader: DNS_HEADER_EXT</code></li><li><code>var wPayloadSize: UShort</code></li><li><code>var wReserved: UShort</code></li><li><code>val Data: _Data_e__Union</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="DnsQueryConfig"><code>fun DnsQueryConfig(Config: Int, Flag: UInt, pwsAdapterName: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?, pBuffer: CPointer&lt;*&gt;?, pBufLen: CPointer&lt;*&gt;?): Int<br>fun DnsQueryConfig(Config: Int, Flag: UInt, pwsAdapterName: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?, pBuffer: CValuesRef&lt;*&gt;?, pBufLen: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsqueryconfig">Microsoft</a></div>
+<div class="d" id="DnsRecordCopyEx"><code>fun DnsRecordCopyEx(pRecord: CPointer&lt;*&gt;?, CharSetIn: Int, CharSetOut: Int): COpaquePointer?<br>fun DnsRecordCopyEx(pRecord: CValuesRef&lt;*&gt;?, CharSetIn: Int, CharSetOut: Int): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordcopyex">Microsoft</a></div>
+<div class="d" id="DnsRecordSetCopyEx"><code>fun DnsRecordSetCopyEx(pRecordSet: CPointer&lt;*&gt;?, CharSetIn: Int, CharSetOut: Int): COpaquePointer?<br>fun DnsRecordSetCopyEx(pRecordSet: CValuesRef&lt;*&gt;?, CharSetIn: Int, CharSetOut: Int): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordsetcopyex">Microsoft</a></div>
+<div class="d" id="DnsRecordCompare"><code>fun DnsRecordCompare(pRecord1: CPointer&lt;*&gt;?, pRecord2: CPointer&lt;*&gt;?): Int<br>fun DnsRecordCompare(pRecord1: CValuesRef&lt;*&gt;?, pRecord2: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordcompare">Microsoft</a></div>
+<div class="d" id="DnsRecordSetCompare"><code>fun DnsRecordSetCompare(pRR1: CPointer&lt;*&gt;?, pRR2: CPointer&lt;*&gt;?, ppDiff1: CPointer&lt;*&gt;?, ppDiff2: CPointer&lt;*&gt;?): Int<br>fun DnsRecordSetCompare(pRR1: CValuesRef&lt;*&gt;?, pRR2: CValuesRef&lt;*&gt;?, ppDiff1: CValuesRef&lt;*&gt;?, ppDiff2: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordsetcompare">Microsoft</a></div>
+<div class="d" id="DnsRecordSetDetach"><code>fun DnsRecordSetDetach(pRecordList: CPointer&lt;*&gt;?): COpaquePointer?<br>fun DnsRecordSetDetach(pRecordList: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsrecordsetdetach">Microsoft</a></div>
+<div class="d" id="DnsFree"><code>fun DnsFree(pData: CPointer&lt;*&gt;?, FreeType: Int): Unit<br>fun DnsFree(pData: CValuesRef&lt;*&gt;?, FreeType: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsfree">Microsoft</a></div>
+<div class="d" id="DnsIsFlatRecord"><code>fun DnsIsFlatRecord(pRecord: CPointer&lt;*&gt;?, ullFlags: ULong, pfFlat: CPointer&lt;*&gt;?): Int<br>fun DnsIsFlatRecord(pRecord: CValuesRef&lt;*&gt;?, ullFlags: ULong, pfFlat: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DnsQuery_A"><code>fun DnsQuery_A(pszName: CPointer&lt;*&gt;?, wType: UShort, Options: UInt, pExtra: CPointer&lt;*&gt;?, ppQueryResults: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): UInt<br>fun DnsQuery_A(pszName: CValuesRef&lt;*&gt;?, wType: UShort, Options: UInt, pExtra: CValuesRef&lt;*&gt;?, ppQueryResults: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsquery_a">Microsoft</a></div>
+<div class="d" id="DnsQuery_UTF8"><code>fun DnsQuery_UTF8(pszName: CPointer&lt;*&gt;?, wType: UShort, Options: UInt, pExtra: CPointer&lt;*&gt;?, ppQueryResults: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): UInt<br>fun DnsQuery_UTF8(pszName: CValuesRef&lt;*&gt;?, wType: UShort, Options: UInt, pExtra: CValuesRef&lt;*&gt;?, ppQueryResults: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsquery_utf8">Microsoft</a></div>
+<div class="d" id="DnsQuery_W"><code>fun DnsQuery_W(pszName: CPointer&lt;*&gt;?, wType: UShort, Options: UInt, pExtra: CPointer&lt;*&gt;?, ppQueryResults: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): UInt<br>fun DnsQuery_W(pszName: CValuesRef&lt;*&gt;?, wType: UShort, Options: UInt, pExtra: CValuesRef&lt;*&gt;?, ppQueryResults: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsquery_w">Microsoft</a></div>
+<div class="d" id="DnsFreeCustomServers"><code>fun DnsFreeCustomServers(pcServers: CPointer&lt;*&gt;?, ppServers: CPointer&lt;*&gt;?): Unit<br>fun DnsFreeCustomServers(pcServers: CValuesRef&lt;*&gt;?, ppServers: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsfreecustomservers">Microsoft</a></div>
+<div class="d" id="DnsGetApplicationSettings"><code>fun DnsGetApplicationSettings(pcServers: CPointer&lt;*&gt;?, ppDefaultServers: CPointer&lt;*&gt;?, pSettings: CPointer&lt;*&gt;?): UInt<br>fun DnsGetApplicationSettings(pcServers: CValuesRef&lt;*&gt;?, ppDefaultServers: CValuesRef&lt;*&gt;?, pSettings: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsgetapplicationsettings">Microsoft</a></div>
+<div class="d" id="DnsSetApplicationSettings"><code>fun DnsSetApplicationSettings(cServers: UInt, pServers: CPointer&lt;*&gt;?, pSettings: CPointer&lt;*&gt;?): UInt<br>fun DnsSetApplicationSettings(cServers: UInt, pServers: CValuesRef&lt;*&gt;?, pSettings: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnssetapplicationsettings">Microsoft</a></div>
+<div class="d" id="DnsQueryEx"><code>fun DnsQueryEx(pQueryRequest: CPointer&lt;*&gt;?, pQueryResults: CPointer&lt;*&gt;?, pCancelHandle: CPointer&lt;*&gt;?): Int<br>fun DnsQueryEx(pQueryRequest: CValuesRef&lt;*&gt;?, pQueryResults: CValuesRef&lt;*&gt;?, pCancelHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsqueryex">Microsoft</a></div>
+<div class="d" id="DnsCancelQuery"><code>fun DnsCancelQuery(pCancelHandle: CPointer&lt;*&gt;?): Int<br>fun DnsCancelQuery(pCancelHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnscancelquery">Microsoft</a></div>
+<div class="d" id="DnsQueryRawResultFree"><code>fun DnsQueryRawResultFree(queryResults: CPointer&lt;*&gt;?): Unit<br>fun DnsQueryRawResultFree(queryResults: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="DnsQueryRaw"><code>fun DnsQueryRaw(queryRequest: CPointer&lt;*&gt;?, cancelHandle: CPointer&lt;*&gt;?): Int<br>fun DnsQueryRaw(queryRequest: CValuesRef&lt;*&gt;?, cancelHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DnsCancelQueryRaw"><code>fun DnsCancelQueryRaw(cancelHandle: CPointer&lt;*&gt;?): Int<br>fun DnsCancelQueryRaw(cancelHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="DnsAcquireContextHandle_W"><code>fun DnsAcquireContextHandle_W(CredentialFlags: UInt, Credentials: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?): Int<br>fun DnsAcquireContextHandle_W(CredentialFlags: UInt, Credentials: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_w">Microsoft</a></div>
+<div class="d" id="DnsAcquireContextHandle_A"><code>fun DnsAcquireContextHandle_A(CredentialFlags: UInt, Credentials: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?): Int<br>fun DnsAcquireContextHandle_A(CredentialFlags: UInt, Credentials: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsacquirecontexthandle_a">Microsoft</a></div>
+<div class="d" id="DnsReleaseContextHandle"><code>fun DnsReleaseContextHandle(hContext: CPointer&lt;*&gt;?): Unit<br>fun DnsReleaseContextHandle(hContext: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsreleasecontexthandle">Microsoft</a></div>
+<div class="d" id="DnsModifyRecordsInSet_W"><code>fun DnsModifyRecordsInSet_W(pAddRecords: CPointer&lt;*&gt;?, pDeleteRecords: CPointer&lt;*&gt;?, Options: UInt, hCredentials: CPointer&lt;*&gt;?, pExtraList: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): Int<br>fun DnsModifyRecordsInSet_W(pAddRecords: CValuesRef&lt;*&gt;?, pDeleteRecords: CValuesRef&lt;*&gt;?, Options: UInt, hCredentials: CValuesRef&lt;*&gt;?, pExtraList: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsmodifyrecordsinset_w">Microsoft</a></div>
+<div class="d" id="DnsModifyRecordsInSet_A"><code>fun DnsModifyRecordsInSet_A(pAddRecords: CPointer&lt;*&gt;?, pDeleteRecords: CPointer&lt;*&gt;?, Options: UInt, hCredentials: CPointer&lt;*&gt;?, pExtraList: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): Int<br>fun DnsModifyRecordsInSet_A(pAddRecords: CValuesRef&lt;*&gt;?, pDeleteRecords: CValuesRef&lt;*&gt;?, Options: UInt, hCredentials: CValuesRef&lt;*&gt;?, pExtraList: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsmodifyrecordsinset_a">Microsoft</a></div>
+<div class="d" id="DnsModifyRecordsInSet_UTF8"><code>fun DnsModifyRecordsInSet_UTF8(pAddRecords: CPointer&lt;*&gt;?, pDeleteRecords: CPointer&lt;*&gt;?, Options: UInt, hCredentials: CPointer&lt;*&gt;?, pExtraList: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): Int<br>fun DnsModifyRecordsInSet_UTF8(pAddRecords: CValuesRef&lt;*&gt;?, pDeleteRecords: CValuesRef&lt;*&gt;?, Options: UInt, hCredentials: CValuesRef&lt;*&gt;?, pExtraList: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsmodifyrecordsinset_utf8">Microsoft</a></div>
+<div class="d" id="DnsReplaceRecordSetW"><code>fun DnsReplaceRecordSetW(pReplaceSet: CPointer&lt;*&gt;?, Options: UInt, hContext: CPointer&lt;*&gt;?, pExtraInfo: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): Int<br>fun DnsReplaceRecordSetW(pReplaceSet: CValuesRef&lt;*&gt;?, Options: UInt, hContext: CValuesRef&lt;*&gt;?, pExtraInfo: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsreplacerecordsetw">Microsoft</a></div>
+<div class="d" id="DnsReplaceRecordSetA"><code>fun DnsReplaceRecordSetA(pReplaceSet: CPointer&lt;*&gt;?, Options: UInt, hContext: CPointer&lt;*&gt;?, pExtraInfo: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): Int<br>fun DnsReplaceRecordSetA(pReplaceSet: CValuesRef&lt;*&gt;?, Options: UInt, hContext: CValuesRef&lt;*&gt;?, pExtraInfo: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsreplacerecordseta">Microsoft</a></div>
+<div class="d" id="DnsReplaceRecordSetUTF8"><code>fun DnsReplaceRecordSetUTF8(pReplaceSet: CPointer&lt;*&gt;?, Options: UInt, hContext: CPointer&lt;*&gt;?, pExtraInfo: CPointer&lt;*&gt;?, pReserved: CPointer&lt;*&gt;?): Int<br>fun DnsReplaceRecordSetUTF8(pReplaceSet: CValuesRef&lt;*&gt;?, Options: UInt, hContext: CValuesRef&lt;*&gt;?, pExtraInfo: CValuesRef&lt;*&gt;?, pReserved: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsreplacerecordsetutf8">Microsoft</a></div>
+<div class="d" id="DnsValidateName_W"><code>fun DnsValidateName_W(pszName: CPointer&lt;*&gt;?, Format: Int): Int<br>fun DnsValidateName_W(pszName: CValuesRef&lt;*&gt;?, Format: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_w">Microsoft</a></div>
+<div class="d" id="DnsValidateName_A"><code>fun DnsValidateName_A(pszName: CPointer&lt;*&gt;?, Format: Int): Int<br>fun DnsValidateName_A(pszName: CValuesRef&lt;*&gt;?, Format: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_a">Microsoft</a></div>
+<div class="d" id="DnsValidateName_UTF8"><code>fun DnsValidateName_UTF8(pszName: CPointer&lt;*&gt;?, Format: Int): Int<br>fun DnsValidateName_UTF8(pszName: CValuesRef&lt;*&gt;?, Format: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsvalidatename_utf8">Microsoft</a></div>
+<div class="d" id="DnsNameCompare_A"><code>fun DnsNameCompare_A(pName1: CPointer&lt;*&gt;?, pName2: CPointer&lt;*&gt;?): Int<br>fun DnsNameCompare_A(pName1: CValuesRef&lt;*&gt;?, pName2: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsnamecompare_a">Microsoft</a></div>
+<div class="d" id="DnsNameCompare_W"><code>fun DnsNameCompare_W(pName1: CPointer&lt;*&gt;?, pName2: CPointer&lt;*&gt;?): Int<br>fun DnsNameCompare_W(pName1: CValuesRef&lt;*&gt;?, pName2: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsnamecompare_w">Microsoft</a></div>
+<div class="d" id="DnsWriteQuestionToBuffer_W"><code>fun DnsWriteQuestionToBuffer_W(pDnsBuffer: CPointer&lt;*&gt;?, pdwBufferSize: CPointer&lt;*&gt;?, pszName: CPointer&lt;*&gt;?, wType: UShort, Xid: UShort, fRecursionDesired: Int): Int<br>fun DnsWriteQuestionToBuffer_W(pDnsBuffer: CValuesRef&lt;*&gt;?, pdwBufferSize: CValuesRef&lt;*&gt;?, pszName: CValuesRef&lt;*&gt;?, wType: UShort, Xid: UShort, fRecursionDesired: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_w">Microsoft</a></div>
+<div class="d" id="DnsWriteQuestionToBuffer_UTF8"><code>fun DnsWriteQuestionToBuffer_UTF8(pDnsBuffer: CPointer&lt;*&gt;?, pdwBufferSize: CPointer&lt;*&gt;?, pszName: CPointer&lt;*&gt;?, wType: UShort, Xid: UShort, fRecursionDesired: Int): Int<br>fun DnsWriteQuestionToBuffer_UTF8(pDnsBuffer: CValuesRef&lt;*&gt;?, pdwBufferSize: CValuesRef&lt;*&gt;?, pszName: CValuesRef&lt;*&gt;?, wType: UShort, Xid: UShort, fRecursionDesired: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnswritequestiontobuffer_utf8">Microsoft</a></div>
+<div class="d" id="DnsExtractRecordsFromMessage_W"><code>fun DnsExtractRecordsFromMessage_W(pDnsBuffer: CPointer&lt;*&gt;?, wMessageLength: UShort, ppRecord: CPointer&lt;*&gt;?): Int<br>fun DnsExtractRecordsFromMessage_W(pDnsBuffer: CValuesRef&lt;*&gt;?, wMessageLength: UShort, ppRecord: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsextractrecordsfrommessage_w">Microsoft</a></div>
+<div class="d" id="DnsExtractRecordsFromMessage_UTF8"><code>fun DnsExtractRecordsFromMessage_UTF8(pDnsBuffer: CPointer&lt;*&gt;?, wMessageLength: UShort, ppRecord: CPointer&lt;*&gt;?): Int<br>fun DnsExtractRecordsFromMessage_UTF8(pDnsBuffer: CValuesRef&lt;*&gt;?, wMessageLength: UShort, ppRecord: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsextractrecordsfrommessage_utf8">Microsoft</a></div>
+<div class="d" id="DnsGetProxyInformation"><code>fun DnsGetProxyInformation(hostName: CPointer&lt;*&gt;?, proxyInformation: CPointer&lt;*&gt;?, defaultProxyInformation: CPointer&lt;*&gt;?, completionRoutine: CPointer&lt;*&gt;?, completionContext: CPointer&lt;*&gt;?): UInt<br>fun DnsGetProxyInformation(hostName: CValuesRef&lt;*&gt;?, proxyInformation: CValuesRef&lt;*&gt;?, defaultProxyInformation: CValuesRef&lt;*&gt;?, completionRoutine: CValuesRef&lt;*&gt;?, completionContext: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsgetproxyinformation">Microsoft</a></div>
+<div class="d" id="DnsFreeProxyName"><code>fun DnsFreeProxyName(proxyName: CPointer&lt;*&gt;?): Unit<br>fun DnsFreeProxyName(proxyName: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsfreeproxyname">Microsoft</a></div>
+<div class="d" id="DnsConnectionGetProxyInfoForHostUrl"><code>fun DnsConnectionGetProxyInfoForHostUrl(pwszHostUrl: CPointer&lt;*&gt;?, pSelectionContext: CPointer&lt;*&gt;?, dwSelectionContextLength: UInt, dwExplicitInterfaceIndex: UInt, pProxyInfoEx: CPointer&lt;*&gt;?): UInt<br>fun DnsConnectionGetProxyInfoForHostUrl(pwszHostUrl: CValuesRef&lt;*&gt;?, pSelectionContext: CValuesRef&lt;*&gt;?, dwSelectionContextLength: UInt, dwExplicitInterfaceIndex: UInt, pProxyInfoEx: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="DnsConnectionGetProxyInfoForHostUrlEx"><code>fun DnsConnectionGetProxyInfoForHostUrlEx(pwszHostUrl: CPointer&lt;*&gt;?, pSelectionContext: CPointer&lt;*&gt;?, dwSelectionContextLength: UInt, dwExplicitInterfaceIndex: UInt, pwszConnectionName: CPointer&lt;*&gt;?, pProxyInfoEx: CPointer&lt;*&gt;?): UInt<br>fun DnsConnectionGetProxyInfoForHostUrlEx(pwszHostUrl: CValuesRef&lt;*&gt;?, pSelectionContext: CValuesRef&lt;*&gt;?, dwSelectionContextLength: UInt, dwExplicitInterfaceIndex: UInt, pwszConnectionName: CValuesRef&lt;*&gt;?, pProxyInfoEx: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="DnsConnectionFreeProxyInfoEx"><code>fun DnsConnectionFreeProxyInfoEx(pProxyInfoEx: CPointer&lt;*&gt;?): Unit<br>fun DnsConnectionFreeProxyInfoEx(pProxyInfoEx: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="DnsConnectionGetProxyInfo"><code>fun DnsConnectionGetProxyInfo(pwszConnectionName: CPointer&lt;*&gt;?, Type: Int, pProxyInfo: CPointer&lt;*&gt;?): UInt<br>fun DnsConnectionGetProxyInfo(pwszConnectionName: CValuesRef&lt;*&gt;?, Type: Int, pProxyInfo: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="DnsConnectionFreeProxyInfo"><code>fun DnsConnectionFreeProxyInfo(pProxyInfo: CPointer&lt;*&gt;?): Unit<br>fun DnsConnectionFreeProxyInfo(pProxyInfo: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="DnsConnectionSetProxyInfo"><code>fun DnsConnectionSetProxyInfo(pwszConnectionName: CPointer&lt;*&gt;?, Type: Int, pProxyInfo: CPointer&lt;*&gt;?): UInt<br>fun DnsConnectionSetProxyInfo(pwszConnectionName: CValuesRef&lt;*&gt;?, Type: Int, pProxyInfo: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="DnsConnectionDeleteProxyInfo"><code>fun DnsConnectionDeleteProxyInfo(pwszConnectionName: CPointer&lt;*&gt;?, Type: Int): UInt<br>fun DnsConnectionDeleteProxyInfo(pwszConnectionName: CValuesRef&lt;*&gt;?, Type: Int): UInt</code></div>
+<div class="d" id="DnsConnectionGetProxyList"><code>fun DnsConnectionGetProxyList(pwszConnectionName: CPointer&lt;*&gt;?, pProxyList: CPointer&lt;*&gt;?): UInt<br>fun DnsConnectionGetProxyList(pwszConnectionName: CValuesRef&lt;*&gt;?, pProxyList: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="DnsConnectionFreeProxyList"><code>fun DnsConnectionFreeProxyList(pProxyList: CPointer&lt;*&gt;?): Unit<br>fun DnsConnectionFreeProxyList(pProxyList: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="DnsConnectionGetNameList"><code>fun DnsConnectionGetNameList(pNameList: CPointer&lt;*&gt;?): UInt<br>fun DnsConnectionGetNameList(pNameList: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="DnsConnectionFreeNameList"><code>fun DnsConnectionFreeNameList(pNameList: CPointer&lt;*&gt;?): Unit<br>fun DnsConnectionFreeNameList(pNameList: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="DnsConnectionUpdateIfIndexTable"><code>fun DnsConnectionUpdateIfIndexTable(pConnectionIfIndexEntries: CPointer&lt;*&gt;?): UInt<br>fun DnsConnectionUpdateIfIndexTable(pConnectionIfIndexEntries: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="DnsConnectionSetPolicyEntries"><code>fun DnsConnectionSetPolicyEntries(PolicyEntryTag: Int, pPolicyEntryList: CPointer&lt;*&gt;?): UInt<br>fun DnsConnectionSetPolicyEntries(PolicyEntryTag: Int, pPolicyEntryList: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="DnsConnectionDeletePolicyEntries"><code>fun DnsConnectionDeletePolicyEntries(PolicyEntryTag: Int): UInt</code></div>
+<div class="d" id="DnsServiceConstructInstance"><code>fun DnsServiceConstructInstance(pServiceName: CPointer&lt;*&gt;?, pHostName: CPointer&lt;*&gt;?, pIp4: CPointer&lt;*&gt;?, pIp6: CPointer&lt;*&gt;?, wPort: UShort, wPriority: UShort, wWeight: UShort, dwPropertiesCount: UInt, keys: CPointer&lt;*&gt;?, values: CPointer&lt;*&gt;?): COpaquePointer?<br>fun DnsServiceConstructInstance(pServiceName: CValuesRef&lt;*&gt;?, pHostName: CValuesRef&lt;*&gt;?, pIp4: CValuesRef&lt;*&gt;?, pIp6: CValuesRef&lt;*&gt;?, wPort: UShort, wPriority: UShort, wWeight: UShort, dwPropertiesCount: UInt, keys: CValuesRef&lt;*&gt;?, values: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsserviceconstructinstance">Microsoft</a></div>
+<div class="d" id="DnsServiceCopyInstance"><code>fun DnsServiceCopyInstance(pOrig: CPointer&lt;*&gt;?): COpaquePointer?<br>fun DnsServiceCopyInstance(pOrig: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsservicecopyinstance">Microsoft</a></div>
+<div class="d" id="DnsServiceFreeInstance"><code>fun DnsServiceFreeInstance(pInstance: CPointer&lt;*&gt;?): Unit<br>fun DnsServiceFreeInstance(pInstance: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsservicefreeinstance">Microsoft</a></div>
+<div class="d" id="DnsServiceBrowse"><code>fun DnsServiceBrowse(pRequest: CPointer&lt;*&gt;?, pCancel: CPointer&lt;*&gt;?): Int<br>fun DnsServiceBrowse(pRequest: CValuesRef&lt;*&gt;?, pCancel: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsservicebrowse">Microsoft</a></div>
+<div class="d" id="DnsServiceBrowseCancel"><code>fun DnsServiceBrowseCancel(pCancelHandle: CPointer&lt;*&gt;?): Int<br>fun DnsServiceBrowseCancel(pCancelHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsservicebrowsecancel">Microsoft</a></div>
+<div class="d" id="DnsServiceResolve"><code>fun DnsServiceResolve(pRequest: CPointer&lt;*&gt;?, pCancel: CPointer&lt;*&gt;?): Int<br>fun DnsServiceResolve(pRequest: CValuesRef&lt;*&gt;?, pCancel: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsserviceresolve">Microsoft</a></div>
+<div class="d" id="DnsServiceResolveCancel"><code>fun DnsServiceResolveCancel(pCancelHandle: CPointer&lt;*&gt;?): Int<br>fun DnsServiceResolveCancel(pCancelHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsserviceresolvecancel">Microsoft</a></div>
+<div class="d" id="DnsServiceRegister"><code>fun DnsServiceRegister(pRequest: CPointer&lt;*&gt;?, pCancel: CPointer&lt;*&gt;?): UInt<br>fun DnsServiceRegister(pRequest: CValuesRef&lt;*&gt;?, pCancel: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsserviceregister">Microsoft</a></div>
+<div class="d" id="DnsServiceDeRegister"><code>fun DnsServiceDeRegister(pRequest: CPointer&lt;*&gt;?, pCancel: CPointer&lt;*&gt;?): UInt<br>fun DnsServiceDeRegister(pRequest: CValuesRef&lt;*&gt;?, pCancel: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsservicederegister">Microsoft</a></div>
+<div class="d" id="DnsServiceRegisterCancel"><code>fun DnsServiceRegisterCancel(pCancelHandle: CPointer&lt;*&gt;?): UInt<br>fun DnsServiceRegisterCancel(pCancelHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsserviceregistercancel">Microsoft</a></div>
+<div class="d" id="DnsStartMulticastQuery"><code>fun DnsStartMulticastQuery(pQueryRequest: CPointer&lt;*&gt;?, pHandle: CPointer&lt;*&gt;?): Int<br>fun DnsStartMulticastQuery(pQueryRequest: CValuesRef&lt;*&gt;?, pHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsstartmulticastquery">Microsoft</a></div>
+<div class="d" id="DnsStopMulticastQuery"><code>fun DnsStopMulticastQuery(pHandle: CPointer&lt;*&gt;?): Int<br>fun DnsStopMulticastQuery(pHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windns/nf-windns-dnsstopmulticastquery">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="SIZEOF_IP4_ADDRESS"><code>const val SIZEOF_IP4_ADDRESS: UInt = 0x4u</code></div>
+<div class="d" id="IP4_ADDRESS_STRING_LENGTH"><code>const val IP4_ADDRESS_STRING_LENGTH: UInt = 0x10u</code></div>
+<div class="d" id="IP4_ADDRESS_STRING_BUFFER_LENGTH"><code>const val IP4_ADDRESS_STRING_BUFFER_LENGTH: UInt = 0x10u</code></div>
+<div class="d" id="DNS_ADDR_MAX_SOCKADDR_LENGTH"><code>const val DNS_ADDR_MAX_SOCKADDR_LENGTH: UInt = 0x20u</code></div>
+<div class="d" id="DNS_TYPE_ZERO"><code>const val DNS_TYPE_ZERO: UInt = 0x0u</code></div>
+<div class="d" id="DNS_TYPE_A"><code>const val DNS_TYPE_A: UInt = 0x1u</code></div>
+<div class="d" id="DNS_TYPE_NS"><code>const val DNS_TYPE_NS: UInt = 0x2u</code></div>
+<div class="d" id="DNS_TYPE_MD"><code>const val DNS_TYPE_MD: UInt = 0x3u</code></div>
+<div class="d" id="DNS_TYPE_MF"><code>const val DNS_TYPE_MF: UInt = 0x4u</code></div>
+<div class="d" id="DNS_TYPE_CNAME"><code>const val DNS_TYPE_CNAME: UInt = 0x5u</code></div>
+<div class="d" id="DNS_TYPE_SOA"><code>const val DNS_TYPE_SOA: UInt = 0x6u</code></div>
+<div class="d" id="DNS_TYPE_MB"><code>const val DNS_TYPE_MB: UInt = 0x7u</code></div>
+<div class="d" id="DNS_TYPE_MG"><code>const val DNS_TYPE_MG: UInt = 0x8u</code></div>
+<div class="d" id="DNS_TYPE_MR"><code>const val DNS_TYPE_MR: UInt = 0x9u</code></div>
+<div class="d" id="DNS_TYPE_NULL"><code>const val DNS_TYPE_NULL: UInt = 0xau</code></div>
+<div class="d" id="DNS_TYPE_WKS"><code>const val DNS_TYPE_WKS: UInt = 0xbu</code></div>
+<div class="d" id="DNS_TYPE_PTR"><code>const val DNS_TYPE_PTR: UInt = 0xcu</code></div>
+<div class="d" id="DNS_TYPE_HINFO"><code>const val DNS_TYPE_HINFO: UInt = 0xdu</code></div>
+<div class="d" id="DNS_TYPE_MINFO"><code>const val DNS_TYPE_MINFO: UInt = 0xeu</code></div>
+<div class="d" id="DNS_TYPE_MX"><code>const val DNS_TYPE_MX: UInt = 0xfu</code></div>
+<div class="d" id="DNS_TYPE_TEXT"><code>const val DNS_TYPE_TEXT: UInt = 0x10u</code></div>
+<div class="d" id="DNS_TYPE_RP"><code>const val DNS_TYPE_RP: UInt = 0x11u</code></div>
+<div class="d" id="DNS_TYPE_AFSDB"><code>const val DNS_TYPE_AFSDB: UInt = 0x12u</code></div>
+<div class="d" id="DNS_TYPE_X25"><code>const val DNS_TYPE_X25: UInt = 0x13u</code></div>
+<div class="d" id="DNS_TYPE_ISDN"><code>const val DNS_TYPE_ISDN: UInt = 0x14u</code></div>
+<div class="d" id="DNS_TYPE_RT"><code>const val DNS_TYPE_RT: UInt = 0x15u</code></div>
+<div class="d" id="DNS_TYPE_NSAP"><code>const val DNS_TYPE_NSAP: UInt = 0x16u</code></div>
+<div class="d" id="DNS_TYPE_NSAPPTR"><code>const val DNS_TYPE_NSAPPTR: UInt = 0x17u</code></div>
+<div class="d" id="DNS_TYPE_SIG"><code>const val DNS_TYPE_SIG: UInt = 0x18u</code></div>
+<div class="d" id="DNS_TYPE_KEY"><code>const val DNS_TYPE_KEY: UInt = 0x19u</code></div>
+<div class="d" id="DNS_TYPE_PX"><code>const val DNS_TYPE_PX: UInt = 0x1au</code></div>
+<div class="d" id="DNS_TYPE_GPOS"><code>const val DNS_TYPE_GPOS: UInt = 0x1bu</code></div>
+<div class="d" id="DNS_TYPE_AAAA"><code>const val DNS_TYPE_AAAA: UInt = 0x1cu</code></div>
+<div class="d" id="DNS_TYPE_LOC"><code>const val DNS_TYPE_LOC: UInt = 0x1du</code></div>
+<div class="d" id="DNS_TYPE_NXT"><code>const val DNS_TYPE_NXT: UInt = 0x1eu</code></div>
+<div class="d" id="DNS_TYPE_EID"><code>const val DNS_TYPE_EID: UInt = 0x1fu</code></div>
+<div class="d" id="DNS_TYPE_NIMLOC"><code>const val DNS_TYPE_NIMLOC: UInt = 0x20u</code></div>
+<div class="d" id="DNS_TYPE_SRV"><code>const val DNS_TYPE_SRV: UInt = 0x21u</code></div>
+<div class="d" id="DNS_TYPE_ATMA"><code>const val DNS_TYPE_ATMA: UInt = 0x22u</code></div>
+<div class="d" id="DNS_TYPE_NAPTR"><code>const val DNS_TYPE_NAPTR: UInt = 0x23u</code></div>
+<div class="d" id="DNS_TYPE_KX"><code>const val DNS_TYPE_KX: UInt = 0x24u</code></div>
+<div class="d" id="DNS_TYPE_CERT"><code>const val DNS_TYPE_CERT: UInt = 0x25u</code></div>
+<div class="d" id="DNS_TYPE_A6"><code>const val DNS_TYPE_A6: UInt = 0x26u</code></div>
+<div class="d" id="DNS_TYPE_DNAME"><code>const val DNS_TYPE_DNAME: UInt = 0x27u</code></div>
+<div class="d" id="DNS_TYPE_SINK"><code>const val DNS_TYPE_SINK: UInt = 0x28u</code></div>
+<div class="d" id="DNS_TYPE_OPT"><code>const val DNS_TYPE_OPT: UInt = 0x29u</code></div>
+<div class="d" id="DNS_TYPE_DS"><code>const val DNS_TYPE_DS: UInt = 0x2bu</code></div>
+<div class="d" id="DNS_TYPE_RRSIG"><code>const val DNS_TYPE_RRSIG: UInt = 0x2eu</code></div>
+<div class="d" id="DNS_TYPE_NSEC"><code>const val DNS_TYPE_NSEC: UInt = 0x2fu</code></div>
+<div class="d" id="DNS_TYPE_DNSKEY"><code>const val DNS_TYPE_DNSKEY: UInt = 0x30u</code></div>
+<div class="d" id="DNS_TYPE_DHCID"><code>const val DNS_TYPE_DHCID: UInt = 0x31u</code></div>
+<div class="d" id="DNS_TYPE_NSEC3"><code>const val DNS_TYPE_NSEC3: UInt = 0x32u</code></div>
+<div class="d" id="DNS_TYPE_NSEC3PARAM"><code>const val DNS_TYPE_NSEC3PARAM: UInt = 0x33u</code></div>
+<div class="d" id="DNS_TYPE_TLSA"><code>const val DNS_TYPE_TLSA: UInt = 0x34u</code></div>
+<div class="d" id="DNS_TYPE_SVCB"><code>const val DNS_TYPE_SVCB: UInt = 0x40u</code></div>
+<div class="d" id="DNS_TYPE_HTTPS"><code>const val DNS_TYPE_HTTPS: UInt = 0x41u</code></div>
+<div class="d" id="DNS_TYPE_UINFO"><code>const val DNS_TYPE_UINFO: UInt = 0x64u</code></div>
+<div class="d" id="DNS_TYPE_UID"><code>const val DNS_TYPE_UID: UInt = 0x65u</code></div>
+<div class="d" id="DNS_TYPE_GID"><code>const val DNS_TYPE_GID: UInt = 0x66u</code></div>
+<div class="d" id="DNS_TYPE_UNSPEC"><code>const val DNS_TYPE_UNSPEC: UInt = 0x67u</code></div>
+<div class="d" id="DNS_TYPE_ADDRS"><code>const val DNS_TYPE_ADDRS: UInt = 0xf8u</code></div>
+<div class="d" id="DNS_TYPE_TKEY"><code>const val DNS_TYPE_TKEY: UInt = 0xf9u</code></div>
+<div class="d" id="DNS_TYPE_TSIG"><code>const val DNS_TYPE_TSIG: UInt = 0xfau</code></div>
+<div class="d" id="DNS_TYPE_IXFR"><code>const val DNS_TYPE_IXFR: UInt = 0xfbu</code></div>
+<div class="d" id="DNS_TYPE_AXFR"><code>const val DNS_TYPE_AXFR: UInt = 0xfcu</code></div>
+<div class="d" id="DNS_TYPE_MAILB"><code>const val DNS_TYPE_MAILB: UInt = 0xfdu</code></div>
+<div class="d" id="DNS_TYPE_MAILA"><code>const val DNS_TYPE_MAILA: UInt = 0xfeu</code></div>
+<div class="d" id="DNS_TYPE_ALL"><code>const val DNS_TYPE_ALL: UInt = 0xffu</code></div>
+<div class="d" id="DNS_TYPE_ANY"><code>const val DNS_TYPE_ANY: UInt = 0xffu</code></div>
+<div class="d" id="DNS_TYPE_WINS"><code>const val DNS_TYPE_WINS: UInt = 0xff01u</code></div>
+<div class="d" id="DNS_TYPE_WINSR"><code>const val DNS_TYPE_WINSR: UInt = 0xff02u</code></div>
+<div class="d" id="DNS_TYPE_NBSTAT"><code>const val DNS_TYPE_NBSTAT: UInt = 0xff02u</code></div>
+<div class="d" id="DNS_RTYPE_A"><code>const val DNS_RTYPE_A: UInt = 0x100u</code></div>
+<div class="d" id="DNS_RTYPE_NS"><code>const val DNS_RTYPE_NS: UInt = 0x200u</code></div>
+<div class="d" id="DNS_RTYPE_MD"><code>const val DNS_RTYPE_MD: UInt = 0x300u</code></div>
+<div class="d" id="DNS_RTYPE_MF"><code>const val DNS_RTYPE_MF: UInt = 0x400u</code></div>
+<div class="d" id="DNS_RTYPE_CNAME"><code>const val DNS_RTYPE_CNAME: UInt = 0x500u</code></div>
+<div class="d" id="DNS_RTYPE_SOA"><code>const val DNS_RTYPE_SOA: UInt = 0x600u</code></div>
+<div class="d" id="DNS_RTYPE_MB"><code>const val DNS_RTYPE_MB: UInt = 0x700u</code></div>
+<div class="d" id="DNS_RTYPE_MG"><code>const val DNS_RTYPE_MG: UInt = 0x800u</code></div>
+<div class="d" id="DNS_RTYPE_MR"><code>const val DNS_RTYPE_MR: UInt = 0x900u</code></div>
+<div class="d" id="DNS_RTYPE_NULL"><code>const val DNS_RTYPE_NULL: UInt = 0xa00u</code></div>
+<div class="d" id="DNS_RTYPE_WKS"><code>const val DNS_RTYPE_WKS: UInt = 0xb00u</code></div>
+<div class="d" id="DNS_RTYPE_PTR"><code>const val DNS_RTYPE_PTR: UInt = 0xc00u</code></div>
+<div class="d" id="DNS_RTYPE_HINFO"><code>const val DNS_RTYPE_HINFO: UInt = 0xd00u</code></div>
+<div class="d" id="DNS_RTYPE_MINFO"><code>const val DNS_RTYPE_MINFO: UInt = 0xe00u</code></div>
+<div class="d" id="DNS_RTYPE_MX"><code>const val DNS_RTYPE_MX: UInt = 0xf00u</code></div>
+<div class="d" id="DNS_RTYPE_TEXT"><code>const val DNS_RTYPE_TEXT: UInt = 0x1000u</code></div>
+<div class="d" id="DNS_RTYPE_RP"><code>const val DNS_RTYPE_RP: UInt = 0x1100u</code></div>
+<div class="d" id="DNS_RTYPE_AFSDB"><code>const val DNS_RTYPE_AFSDB: UInt = 0x1200u</code></div>
+<div class="d" id="DNS_RTYPE_X25"><code>const val DNS_RTYPE_X25: UInt = 0x1300u</code></div>
+<div class="d" id="DNS_RTYPE_ISDN"><code>const val DNS_RTYPE_ISDN: UInt = 0x1400u</code></div>
+<div class="d" id="DNS_RTYPE_RT"><code>const val DNS_RTYPE_RT: UInt = 0x1500u</code></div>
+<div class="d" id="DNS_RTYPE_NSAP"><code>const val DNS_RTYPE_NSAP: UInt = 0x1600u</code></div>
+<div class="d" id="DNS_RTYPE_NSAPPTR"><code>const val DNS_RTYPE_NSAPPTR: UInt = 0x1700u</code></div>
+<div class="d" id="DNS_RTYPE_SIG"><code>const val DNS_RTYPE_SIG: UInt = 0x1800u</code></div>
+<div class="d" id="DNS_RTYPE_KEY"><code>const val DNS_RTYPE_KEY: UInt = 0x1900u</code></div>
+<div class="d" id="DNS_RTYPE_PX"><code>const val DNS_RTYPE_PX: UInt = 0x1a00u</code></div>
+<div class="d" id="DNS_RTYPE_GPOS"><code>const val DNS_RTYPE_GPOS: UInt = 0x1b00u</code></div>
+<div class="d" id="DNS_RTYPE_AAAA"><code>const val DNS_RTYPE_AAAA: UInt = 0x1c00u</code></div>
+<div class="d" id="DNS_RTYPE_LOC"><code>const val DNS_RTYPE_LOC: UInt = 0x1d00u</code></div>
+<div class="d" id="DNS_RTYPE_NXT"><code>const val DNS_RTYPE_NXT: UInt = 0x1e00u</code></div>
+<div class="d" id="DNS_RTYPE_EID"><code>const val DNS_RTYPE_EID: UInt = 0x1f00u</code></div>
+<div class="d" id="DNS_RTYPE_NIMLOC"><code>const val DNS_RTYPE_NIMLOC: UInt = 0x2000u</code></div>
+<div class="d" id="DNS_RTYPE_SRV"><code>const val DNS_RTYPE_SRV: UInt = 0x2100u</code></div>
+<div class="d" id="DNS_RTYPE_ATMA"><code>const val DNS_RTYPE_ATMA: UInt = 0x2200u</code></div>
+<div class="d" id="DNS_RTYPE_NAPTR"><code>const val DNS_RTYPE_NAPTR: UInt = 0x2300u</code></div>
+<div class="d" id="DNS_RTYPE_KX"><code>const val DNS_RTYPE_KX: UInt = 0x2400u</code></div>
+<div class="d" id="DNS_RTYPE_CERT"><code>const val DNS_RTYPE_CERT: UInt = 0x2500u</code></div>
+<div class="d" id="DNS_RTYPE_A6"><code>const val DNS_RTYPE_A6: UInt = 0x2600u</code></div>
+<div class="d" id="DNS_RTYPE_DNAME"><code>const val DNS_RTYPE_DNAME: UInt = 0x2700u</code></div>
+<div class="d" id="DNS_RTYPE_SINK"><code>const val DNS_RTYPE_SINK: UInt = 0x2800u</code></div>
+<div class="d" id="DNS_RTYPE_OPT"><code>const val DNS_RTYPE_OPT: UInt = 0x2900u</code></div>
+<div class="d" id="DNS_RTYPE_DS"><code>const val DNS_RTYPE_DS: UInt = 0x2b00u</code></div>
+<div class="d" id="DNS_RTYPE_RRSIG"><code>const val DNS_RTYPE_RRSIG: UInt = 0x2e00u</code></div>
+<div class="d" id="DNS_RTYPE_NSEC"><code>const val DNS_RTYPE_NSEC: UInt = 0x2f00u</code></div>
+<div class="d" id="DNS_RTYPE_DNSKEY"><code>const val DNS_RTYPE_DNSKEY: UInt = 0x3000u</code></div>
+<div class="d" id="DNS_RTYPE_DHCID"><code>const val DNS_RTYPE_DHCID: UInt = 0x3100u</code></div>
+<div class="d" id="DNS_RTYPE_NSEC3"><code>const val DNS_RTYPE_NSEC3: UInt = 0x3200u</code></div>
+<div class="d" id="DNS_RTYPE_NSEC3PARAM"><code>const val DNS_RTYPE_NSEC3PARAM: UInt = 0x3300u</code></div>
+<div class="d" id="DNS_RTYPE_TLSA"><code>const val DNS_RTYPE_TLSA: UInt = 0x3400u</code></div>
+<div class="d" id="DNS_RTYPE_UINFO"><code>const val DNS_RTYPE_UINFO: UInt = 0x6400u</code></div>
+<div class="d" id="DNS_RTYPE_UID"><code>const val DNS_RTYPE_UID: UInt = 0x6500u</code></div>
+<div class="d" id="DNS_RTYPE_GID"><code>const val DNS_RTYPE_GID: UInt = 0x6600u</code></div>
+<div class="d" id="DNS_RTYPE_UNSPEC"><code>const val DNS_RTYPE_UNSPEC: UInt = 0x6700u</code></div>
+<div class="d" id="DNS_RTYPE_TKEY"><code>const val DNS_RTYPE_TKEY: UInt = 0xf900u</code></div>
+<div class="d" id="DNS_RTYPE_TSIG"><code>const val DNS_RTYPE_TSIG: UInt = 0xfa00u</code></div>
+<div class="d" id="DNS_RTYPE_IXFR"><code>const val DNS_RTYPE_IXFR: UInt = 0xfb00u</code></div>
+<div class="d" id="DNS_RTYPE_AXFR"><code>const val DNS_RTYPE_AXFR: UInt = 0xfc00u</code></div>
+<div class="d" id="DNS_RTYPE_MAILB"><code>const val DNS_RTYPE_MAILB: UInt = 0xfd00u</code></div>
+<div class="d" id="DNS_RTYPE_MAILA"><code>const val DNS_RTYPE_MAILA: UInt = 0xfe00u</code></div>
+<div class="d" id="DNS_RTYPE_ALL"><code>const val DNS_RTYPE_ALL: UInt = 0xff00u</code></div>
+<div class="d" id="DNS_RTYPE_ANY"><code>const val DNS_RTYPE_ANY: UInt = 0xff00u</code></div>
+<div class="d" id="DNS_RTYPE_WINS"><code>const val DNS_RTYPE_WINS: UInt = 0x1ffu</code></div>
+<div class="d" id="DNS_RTYPE_WINSR"><code>const val DNS_RTYPE_WINSR: UInt = 0x2ffu</code></div>
+<div class="d" id="DNS_ATMA_FORMAT_E164"><code>const val DNS_ATMA_FORMAT_E164: UInt = 0x1u</code></div>
+<div class="d" id="DNS_ATMA_FORMAT_AESA"><code>const val DNS_ATMA_FORMAT_AESA: UInt = 0x2u</code></div>
+<div class="d" id="DNS_ATMA_MAX_ADDR_LENGTH"><code>const val DNS_ATMA_MAX_ADDR_LENGTH: UInt = 0x14u</code></div>
+<div class="d" id="DNS_ATMA_AESA_ADDR_LENGTH"><code>const val DNS_ATMA_AESA_ADDR_LENGTH: UInt = 0x14u</code></div>
+<div class="d" id="DNS_ATMA_MAX_RECORD_LENGTH"><code>const val DNS_ATMA_MAX_RECORD_LENGTH: UInt = 0x15u</code></div>
+<div class="d" id="DNSSEC_ALGORITHM_RSAMD5"><code>const val DNSSEC_ALGORITHM_RSAMD5: UInt = 0x1u</code></div>
+<div class="d" id="DNSSEC_ALGORITHM_RSASHA1"><code>const val DNSSEC_ALGORITHM_RSASHA1: UInt = 0x5u</code></div>
+<div class="d" id="DNSSEC_ALGORITHM_RSASHA1_NSEC3"><code>const val DNSSEC_ALGORITHM_RSASHA1_NSEC3: UInt = 0x7u</code></div>
+<div class="d" id="DNSSEC_ALGORITHM_RSASHA256"><code>const val DNSSEC_ALGORITHM_RSASHA256: UInt = 0x8u</code></div>
+<div class="d" id="DNSSEC_ALGORITHM_RSASHA512"><code>const val DNSSEC_ALGORITHM_RSASHA512: UInt = 0xau</code></div>
+<div class="d" id="DNSSEC_ALGORITHM_ECDSAP256_SHA256"><code>const val DNSSEC_ALGORITHM_ECDSAP256_SHA256: UInt = 0xdu</code></div>
+<div class="d" id="DNSSEC_ALGORITHM_ECDSAP384_SHA384"><code>const val DNSSEC_ALGORITHM_ECDSAP384_SHA384: UInt = 0xeu</code></div>
+<div class="d" id="DNSSEC_ALGORITHM_NULL"><code>const val DNSSEC_ALGORITHM_NULL: UInt = 0xfdu</code></div>
+<div class="d" id="DNSSEC_ALGORITHM_PRIVATE"><code>const val DNSSEC_ALGORITHM_PRIVATE: UInt = 0xfeu</code></div>
+<div class="d" id="DNSSEC_DIGEST_ALGORITHM_SHA1"><code>const val DNSSEC_DIGEST_ALGORITHM_SHA1: UInt = 0x1u</code></div>
+<div class="d" id="DNSSEC_DIGEST_ALGORITHM_SHA256"><code>const val DNSSEC_DIGEST_ALGORITHM_SHA256: UInt = 0x2u</code></div>
+<div class="d" id="DNSSEC_DIGEST_ALGORITHM_SHA384"><code>const val DNSSEC_DIGEST_ALGORITHM_SHA384: UInt = 0x4u</code></div>
+<div class="d" id="DNSSEC_PROTOCOL_NONE"><code>const val DNSSEC_PROTOCOL_NONE: UInt = 0x0u</code></div>
+<div class="d" id="DNSSEC_PROTOCOL_TLS"><code>const val DNSSEC_PROTOCOL_TLS: UInt = 0x1u</code></div>
+<div class="d" id="DNSSEC_PROTOCOL_EMAIL"><code>const val DNSSEC_PROTOCOL_EMAIL: UInt = 0x2u</code></div>
+<div class="d" id="DNSSEC_PROTOCOL_DNSSEC"><code>const val DNSSEC_PROTOCOL_DNSSEC: UInt = 0x3u</code></div>
+<div class="d" id="DNSSEC_PROTOCOL_IPSEC"><code>const val DNSSEC_PROTOCOL_IPSEC: UInt = 0x4u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_NOAUTH"><code>const val DNSSEC_KEY_FLAG_NOAUTH: UInt = 0x1u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_NOCONF"><code>const val DNSSEC_KEY_FLAG_NOCONF: UInt = 0x2u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_FLAG2"><code>const val DNSSEC_KEY_FLAG_FLAG2: UInt = 0x4u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_EXTEND"><code>const val DNSSEC_KEY_FLAG_EXTEND: UInt = 0x8u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_FLAG4"><code>const val DNSSEC_KEY_FLAG_FLAG4: UInt = 0x10u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_FLAG5"><code>const val DNSSEC_KEY_FLAG_FLAG5: UInt = 0x20u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_USER"><code>const val DNSSEC_KEY_FLAG_USER: UInt = 0x0u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_ZONE"><code>const val DNSSEC_KEY_FLAG_ZONE: UInt = 0x40u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_HOST"><code>const val DNSSEC_KEY_FLAG_HOST: UInt = 0x80u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_NTPE3"><code>const val DNSSEC_KEY_FLAG_NTPE3: UInt = 0xc0u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_FLAG8"><code>const val DNSSEC_KEY_FLAG_FLAG8: UInt = 0x100u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_FLAG9"><code>const val DNSSEC_KEY_FLAG_FLAG9: UInt = 0x200u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_FLAG10"><code>const val DNSSEC_KEY_FLAG_FLAG10: UInt = 0x400u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_FLAG11"><code>const val DNSSEC_KEY_FLAG_FLAG11: UInt = 0x800u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG0"><code>const val DNSSEC_KEY_FLAG_SIG0: UInt = 0x0u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG1"><code>const val DNSSEC_KEY_FLAG_SIG1: UInt = 0x1000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG2"><code>const val DNSSEC_KEY_FLAG_SIG2: UInt = 0x2000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG3"><code>const val DNSSEC_KEY_FLAG_SIG3: UInt = 0x3000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG4"><code>const val DNSSEC_KEY_FLAG_SIG4: UInt = 0x4000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG5"><code>const val DNSSEC_KEY_FLAG_SIG5: UInt = 0x5000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG6"><code>const val DNSSEC_KEY_FLAG_SIG6: UInt = 0x6000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG7"><code>const val DNSSEC_KEY_FLAG_SIG7: UInt = 0x7000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG8"><code>const val DNSSEC_KEY_FLAG_SIG8: UInt = 0x8000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG9"><code>const val DNSSEC_KEY_FLAG_SIG9: UInt = 0x9000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG10"><code>const val DNSSEC_KEY_FLAG_SIG10: UInt = 0xa000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG11"><code>const val DNSSEC_KEY_FLAG_SIG11: UInt = 0xb000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG12"><code>const val DNSSEC_KEY_FLAG_SIG12: UInt = 0xc000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG13"><code>const val DNSSEC_KEY_FLAG_SIG13: UInt = 0xd000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG14"><code>const val DNSSEC_KEY_FLAG_SIG14: UInt = 0xe000u</code></div>
+<div class="d" id="DNSSEC_KEY_FLAG_SIG15"><code>const val DNSSEC_KEY_FLAG_SIG15: UInt = 0xf000u</code></div>
+<div class="d" id="DNS_TKEY_MODE_SERVER_ASSIGN"><code>const val DNS_TKEY_MODE_SERVER_ASSIGN: UInt = 0x1u</code></div>
+<div class="d" id="DNS_TKEY_MODE_DIFFIE_HELLMAN"><code>const val DNS_TKEY_MODE_DIFFIE_HELLMAN: UInt = 0x2u</code></div>
+<div class="d" id="DNS_TKEY_MODE_GSS"><code>const val DNS_TKEY_MODE_GSS: UInt = 0x3u</code></div>
+<div class="d" id="DNS_TKEY_MODE_RESOLVER_ASSIGN"><code>const val DNS_TKEY_MODE_RESOLVER_ASSIGN: UInt = 0x4u</code></div>
+<div class="d" id="DDR_MAX_IP_HINTS"><code>const val DDR_MAX_IP_HINTS: UInt = 0x4u</code></div>
+<div class="d" id="DNSREC_SECTION"><code>const val DNSREC_SECTION: UInt = 0x3u</code></div>
+<div class="d" id="DNSREC_QUESTION"><code>const val DNSREC_QUESTION: UInt = 0x0u</code></div>
+<div class="d" id="DNSREC_ANSWER"><code>const val DNSREC_ANSWER: UInt = 0x1u</code></div>
+<div class="d" id="DNSREC_AUTHORITY"><code>const val DNSREC_AUTHORITY: UInt = 0x2u</code></div>
+<div class="d" id="DNSREC_ADDITIONAL"><code>const val DNSREC_ADDITIONAL: UInt = 0x3u</code></div>
+<div class="d" id="DNSREC_ZONE"><code>const val DNSREC_ZONE: UInt = 0x0u</code></div>
+<div class="d" id="DNSREC_PREREQ"><code>const val DNSREC_PREREQ: UInt = 0x1u</code></div>
+<div class="d" id="DNSREC_UPDATE"><code>const val DNSREC_UPDATE: UInt = 0x2u</code></div>
+<div class="d" id="DNSREC_DELETE"><code>const val DNSREC_DELETE: UInt = 0x4u</code></div>
+<div class="d" id="DNSREC_NOEXIST"><code>const val DNSREC_NOEXIST: UInt = 0x4u</code></div>
+<div class="d" id="DNS_RFC_MAX_UDP_PACKET_LENGTH"><code>const val DNS_RFC_MAX_UDP_PACKET_LENGTH: UInt = 0x200u</code></div>
+<div class="d" id="DNS_MAX_NAME_LENGTH"><code>const val DNS_MAX_NAME_LENGTH: UInt = 0xffu</code></div>
+<div class="d" id="DNS_MAX_LABEL_LENGTH"><code>const val DNS_MAX_LABEL_LENGTH: UInt = 0x3fu</code></div>
+<div class="d" id="DNS_MAX_NAME_BUFFER_LENGTH"><code>const val DNS_MAX_NAME_BUFFER_LENGTH: UInt = 0x100u</code></div>
+<div class="d" id="DNS_MAX_LABEL_BUFFER_LENGTH"><code>const val DNS_MAX_LABEL_BUFFER_LENGTH: UInt = 0x40u</code></div>
+<div class="d" id="DNS_CUSTOM_SERVER_TYPE_UDP"><code>const val DNS_CUSTOM_SERVER_TYPE_UDP: UInt = 0x1u</code></div>
+<div class="d" id="DNS_CUSTOM_SERVER_TYPE_DOH"><code>const val DNS_CUSTOM_SERVER_TYPE_DOH: UInt = 0x2u</code></div>
+<div class="d" id="DNS_CUSTOM_SERVER_TYPE_DOT"><code>const val DNS_CUSTOM_SERVER_TYPE_DOT: UInt = 0x3u</code></div>
+<div class="d" id="DNS_CUSTOM_SERVER_UDP_FALLBACK"><code>const val DNS_CUSTOM_SERVER_UDP_FALLBACK: UInt = 0x1u</code></div>
+<div class="d" id="DNS_CUSTOM_SERVER_UPGRADE_FROM_WELL_KNOWN_SERVERS"><code>const val DNS_CUSTOM_SERVER_UPGRADE_FROM_WELL_KNOWN_SERVERS: UInt = 0x2u</code></div>
+<div class="d" id="IP6_ADDRESS_STRING_LENGTH"><code>const val IP6_ADDRESS_STRING_LENGTH: UInt = 0x41u</code></div>
+<div class="d" id="IP6_ADDRESS_STRING_BUFFER_LENGTH"><code>const val IP6_ADDRESS_STRING_BUFFER_LENGTH: UInt = 0x41u</code></div>
+<div class="d" id="DNS_ADDRESS_STRING_LENGTH"><code>const val DNS_ADDRESS_STRING_LENGTH: UInt = 0x41u</code></div>
+<div class="d" id="DNS_PORT_HOST_ORDER"><code>const val DNS_PORT_HOST_ORDER: UInt = 0x35u</code></div>
+<div class="d" id="DNS_PORT_NET_ORDER"><code>const val DNS_PORT_NET_ORDER: UInt = 0x3500u</code></div>
+<div class="d" id="INTERNET_DEFAULT_DNS_PORT"><code>const val INTERNET_DEFAULT_DNS_PORT: UInt = 0x35u</code></div>
+<div class="d" id="INTERNET_DEFAULT_DOT_PORT"><code>const val INTERNET_DEFAULT_DOT_PORT: UInt = 0x355u</code></div>
+<div class="d" id="DNS_MAX_IP4_REVERSE_NAME_LENGTH"><code>const val DNS_MAX_IP4_REVERSE_NAME_LENGTH: UInt = 0x1fu</code></div>
+<div class="d" id="DNS_MAX_IP6_REVERSE_NAME_LENGTH"><code>const val DNS_MAX_IP6_REVERSE_NAME_LENGTH: UInt = 0x4bu</code></div>
+<div class="d" id="DNS_MAX_REVERSE_NAME_LENGTH"><code>const val DNS_MAX_REVERSE_NAME_LENGTH: UInt = 0x4bu</code></div>
+<div class="d" id="DNS_MAX_IP4_REVERSE_NAME_BUFFER_LENGTH"><code>const val DNS_MAX_IP4_REVERSE_NAME_BUFFER_LENGTH: UInt = 0x1fu</code></div>
+<div class="d" id="DNS_MAX_IP6_REVERSE_NAME_BUFFER_LENGTH"><code>const val DNS_MAX_IP6_REVERSE_NAME_BUFFER_LENGTH: UInt = 0x4bu</code></div>
+<div class="d" id="DNS_MAX_REVERSE_NAME_BUFFER_LENGTH"><code>const val DNS_MAX_REVERSE_NAME_BUFFER_LENGTH: UInt = 0x4bu</code></div>
+<div class="d" id="DNS_MAX_TEXT_STRING_LENGTH"><code>const val DNS_MAX_TEXT_STRING_LENGTH: UInt = 0xffu</code></div>
+<div class="d" id="DNS_COMPRESSED_QUESTION_NAME"><code>const val DNS_COMPRESSED_QUESTION_NAME: UInt = 0xc00cu</code></div>
+<div class="d" id="DNS_OPCODE_QUERY"><code>const val DNS_OPCODE_QUERY: UInt = 0x0u</code></div>
+<div class="d" id="DNS_OPCODE_IQUERY"><code>const val DNS_OPCODE_IQUERY: UInt = 0x1u</code></div>
+<div class="d" id="DNS_OPCODE_SERVER_STATUS"><code>const val DNS_OPCODE_SERVER_STATUS: UInt = 0x2u</code></div>
+<div class="d" id="DNS_OPCODE_UNKNOWN"><code>const val DNS_OPCODE_UNKNOWN: UInt = 0x3u</code></div>
+<div class="d" id="DNS_OPCODE_NOTIFY"><code>const val DNS_OPCODE_NOTIFY: UInt = 0x4u</code></div>
+<div class="d" id="DNS_OPCODE_UPDATE"><code>const val DNS_OPCODE_UPDATE: UInt = 0x5u</code></div>
+<div class="d" id="DNS_RCODE_NOERROR"><code>const val DNS_RCODE_NOERROR: UInt = 0x0u</code></div>
+<div class="d" id="DNS_RCODE_FORMERR"><code>const val DNS_RCODE_FORMERR: UInt = 0x1u</code></div>
+<div class="d" id="DNS_RCODE_SERVFAIL"><code>const val DNS_RCODE_SERVFAIL: UInt = 0x2u</code></div>
+<div class="d" id="DNS_RCODE_NXDOMAIN"><code>const val DNS_RCODE_NXDOMAIN: UInt = 0x3u</code></div>
+<div class="d" id="DNS_RCODE_NOTIMPL"><code>const val DNS_RCODE_NOTIMPL: UInt = 0x4u</code></div>
+<div class="d" id="DNS_RCODE_REFUSED"><code>const val DNS_RCODE_REFUSED: UInt = 0x5u</code></div>
+<div class="d" id="DNS_RCODE_YXDOMAIN"><code>const val DNS_RCODE_YXDOMAIN: UInt = 0x6u</code></div>
+<div class="d" id="DNS_RCODE_YXRRSET"><code>const val DNS_RCODE_YXRRSET: UInt = 0x7u</code></div>
+<div class="d" id="DNS_RCODE_NXRRSET"><code>const val DNS_RCODE_NXRRSET: UInt = 0x8u</code></div>
+<div class="d" id="DNS_RCODE_NOTAUTH"><code>const val DNS_RCODE_NOTAUTH: UInt = 0x9u</code></div>
+<div class="d" id="DNS_RCODE_NOTZONE"><code>const val DNS_RCODE_NOTZONE: UInt = 0xau</code></div>
+<div class="d" id="DNS_RCODE_MAX"><code>const val DNS_RCODE_MAX: UInt = 0xfu</code></div>
+<div class="d" id="DNS_RCODE_BADVERS"><code>const val DNS_RCODE_BADVERS: UInt = 0x10u</code></div>
+<div class="d" id="DNS_RCODE_BADSIG"><code>const val DNS_RCODE_BADSIG: UInt = 0x10u</code></div>
+<div class="d" id="DNS_RCODE_BADKEY"><code>const val DNS_RCODE_BADKEY: UInt = 0x11u</code></div>
+<div class="d" id="DNS_RCODE_BADTIME"><code>const val DNS_RCODE_BADTIME: UInt = 0x12u</code></div>
+<div class="d" id="DNS_RCODE_NO_ERROR"><code>const val DNS_RCODE_NO_ERROR: UInt = 0x0u</code></div>
+<div class="d" id="DNS_RCODE_FORMAT_ERROR"><code>const val DNS_RCODE_FORMAT_ERROR: UInt = 0x1u</code></div>
+<div class="d" id="DNS_RCODE_SERVER_FAILURE"><code>const val DNS_RCODE_SERVER_FAILURE: UInt = 0x2u</code></div>
+<div class="d" id="DNS_RCODE_NAME_ERROR"><code>const val DNS_RCODE_NAME_ERROR: UInt = 0x3u</code></div>
+<div class="d" id="DNS_RCODE_NOT_IMPLEMENTED"><code>const val DNS_RCODE_NOT_IMPLEMENTED: UInt = 0x4u</code></div>
+<div class="d" id="DNS_CLASS_INTERNET"><code>const val DNS_CLASS_INTERNET: UInt = 0x1u</code></div>
+<div class="d" id="DNS_CLASS_CSNET"><code>const val DNS_CLASS_CSNET: UInt = 0x2u</code></div>
+<div class="d" id="DNS_CLASS_CHAOS"><code>const val DNS_CLASS_CHAOS: UInt = 0x3u</code></div>
+<div class="d" id="DNS_CLASS_HESIOD"><code>const val DNS_CLASS_HESIOD: UInt = 0x4u</code></div>
+<div class="d" id="DNS_CLASS_NONE"><code>const val DNS_CLASS_NONE: UInt = 0xfeu</code></div>
+<div class="d" id="DNS_CLASS_ALL"><code>const val DNS_CLASS_ALL: UInt = 0xffu</code></div>
+<div class="d" id="DNS_CLASS_ANY"><code>const val DNS_CLASS_ANY: UInt = 0xffu</code></div>
+<div class="d" id="DNS_CLASS_UNICAST_RESPONSE"><code>const val DNS_CLASS_UNICAST_RESPONSE: UInt = 0x8000u</code></div>
+<div class="d" id="DNS_RCLASS_INTERNET"><code>const val DNS_RCLASS_INTERNET: UInt = 0x100u</code></div>
+<div class="d" id="DNS_RCLASS_CSNET"><code>const val DNS_RCLASS_CSNET: UInt = 0x200u</code></div>
+<div class="d" id="DNS_RCLASS_CHAOS"><code>const val DNS_RCLASS_CHAOS: UInt = 0x300u</code></div>
+<div class="d" id="DNS_RCLASS_HESIOD"><code>const val DNS_RCLASS_HESIOD: UInt = 0x400u</code></div>
+<div class="d" id="DNS_RCLASS_NONE"><code>const val DNS_RCLASS_NONE: UInt = 0xfe00u</code></div>
+<div class="d" id="DNS_RCLASS_ALL"><code>const val DNS_RCLASS_ALL: UInt = 0xff00u</code></div>
+<div class="d" id="DNS_RCLASS_ANY"><code>const val DNS_RCLASS_ANY: UInt = 0xff00u</code></div>
+<div class="d" id="DNS_RCLASS_UNICAST_RESPONSE"><code>const val DNS_RCLASS_UNICAST_RESPONSE: UInt = 0x80u</code></div>
+<div class="d" id="DNS_RCLASS_MDNS_CACHE_FLUSH"><code>const val DNS_RCLASS_MDNS_CACHE_FLUSH: UInt = 0x80u</code></div>
+<div class="d" id="DNS_WINS_FLAG_SCOPE"><code>const val DNS_WINS_FLAG_SCOPE: UInt = 0x80000000u</code></div>
+<div class="d" id="DNS_WINS_FLAG_LOCAL"><code>const val DNS_WINS_FLAG_LOCAL: UInt = 0x10000u</code></div>
+<div class="d" id="DNS_CONFIG_FLAG_ALLOC"><code>const val DNS_CONFIG_FLAG_ALLOC: UInt = 0x1u</code></div>
+<div class="d" id="DNS_APP_SETTINGS_VERSION1"><code>const val DNS_APP_SETTINGS_VERSION1: UInt = 0x1u</code></div>
+<div class="d" id="DNS_APP_SETTINGS_EXCLUSIVE_SERVERS"><code>const val DNS_APP_SETTINGS_EXCLUSIVE_SERVERS: UInt = 0x1u</code></div>
+<div class="d" id="DNS_PROTOCOL_UNSPECIFIED"><code>const val DNS_PROTOCOL_UNSPECIFIED: UInt = 0x0u</code></div>
+<div class="d" id="DNS_PROTOCOL_UDP"><code>const val DNS_PROTOCOL_UDP: UInt = 0x1u</code></div>
+<div class="d" id="DNS_PROTOCOL_TCP"><code>const val DNS_PROTOCOL_TCP: UInt = 0x2u</code></div>
+<div class="d" id="DNS_PROTOCOL_DOH"><code>const val DNS_PROTOCOL_DOH: UInt = 0x3u</code></div>
+<div class="d" id="DNS_PROTOCOL_DOT"><code>const val DNS_PROTOCOL_DOT: UInt = 0x4u</code></div>
+<div class="d" id="DNS_PROTOCOL_NO_WIRE"><code>const val DNS_PROTOCOL_NO_WIRE: UInt = 0x5u</code></div>
+<div class="d" id="DNS_UPDATE_SECURITY_USE_DEFAULT"><code>const val DNS_UPDATE_SECURITY_USE_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="DNS_UPDATE_SECURITY_OFF"><code>const val DNS_UPDATE_SECURITY_OFF: UInt = 0x10u</code></div>
+<div class="d" id="DNS_UPDATE_SECURITY_ON"><code>const val DNS_UPDATE_SECURITY_ON: UInt = 0x20u</code></div>
+<div class="d" id="DNS_UPDATE_SECURITY_ONLY"><code>const val DNS_UPDATE_SECURITY_ONLY: UInt = 0x100u</code></div>
+<div class="d" id="DNS_UPDATE_CACHE_SECURITY_CONTEXT"><code>const val DNS_UPDATE_CACHE_SECURITY_CONTEXT: UInt = 0x200u</code></div>
+<div class="d" id="DNS_UPDATE_TEST_USE_LOCAL_SYS_ACCT"><code>const val DNS_UPDATE_TEST_USE_LOCAL_SYS_ACCT: UInt = 0x400u</code></div>
+<div class="d" id="DNS_UPDATE_FORCE_SECURITY_NEGO"><code>const val DNS_UPDATE_FORCE_SECURITY_NEGO: UInt = 0x800u</code></div>
+<div class="d" id="DNS_UPDATE_TRY_ALL_MASTER_SERVERS"><code>const val DNS_UPDATE_TRY_ALL_MASTER_SERVERS: UInt = 0x1000u</code></div>
+<div class="d" id="DNS_UPDATE_SKIP_NO_UPDATE_ADAPTERS"><code>const val DNS_UPDATE_SKIP_NO_UPDATE_ADAPTERS: UInt = 0x2000u</code></div>
+<div class="d" id="DNS_UPDATE_REMOTE_SERVER"><code>const val DNS_UPDATE_REMOTE_SERVER: UInt = 0x4000u</code></div>
+<div class="d" id="DNS_UPDATE_RESERVED"><code>const val DNS_UPDATE_RESERVED: UInt = 0xffff0000u</code></div>
+<div class="d" id="DNS_VALSVR_ERROR_INVALID_ADDR"><code>const val DNS_VALSVR_ERROR_INVALID_ADDR: UInt = 0x1u</code></div>
+<div class="d" id="DNS_VALSVR_ERROR_INVALID_NAME"><code>const val DNS_VALSVR_ERROR_INVALID_NAME: UInt = 0x2u</code></div>
+<div class="d" id="DNS_VALSVR_ERROR_UNREACHABLE"><code>const val DNS_VALSVR_ERROR_UNREACHABLE: UInt = 0x3u</code></div>
+<div class="d" id="DNS_VALSVR_ERROR_NO_RESPONSE"><code>const val DNS_VALSVR_ERROR_NO_RESPONSE: UInt = 0x4u</code></div>
+<div class="d" id="DNS_VALSVR_ERROR_NO_AUTH"><code>const val DNS_VALSVR_ERROR_NO_AUTH: UInt = 0x5u</code></div>
+<div class="d" id="DNS_VALSVR_ERROR_REFUSED"><code>const val DNS_VALSVR_ERROR_REFUSED: UInt = 0x6u</code></div>
+<div class="d" id="DNS_VALSVR_ERROR_NO_TCP"><code>const val DNS_VALSVR_ERROR_NO_TCP: UInt = 0x10u</code></div>
+<div class="d" id="DNS_VALSVR_ERROR_UNKNOWN"><code>const val DNS_VALSVR_ERROR_UNKNOWN: UInt = 0xffu</code></div>
+<div class="d" id="DNS_CONNECTION_NAME_MAX_LENGTH"><code>const val DNS_CONNECTION_NAME_MAX_LENGTH: UInt = 0x40u</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_CURRENT_VERSION"><code>const val DNS_CONNECTION_PROXY_INFO_CURRENT_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_SERVER_MAX_LENGTH"><code>const val DNS_CONNECTION_PROXY_INFO_SERVER_MAX_LENGTH: UInt = 0x100u</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_FRIENDLY_NAME_MAX_LENGTH"><code>const val DNS_CONNECTION_PROXY_INFO_FRIENDLY_NAME_MAX_LENGTH: UInt = 0x40u</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_USERNAME_MAX_LENGTH"><code>const val DNS_CONNECTION_PROXY_INFO_USERNAME_MAX_LENGTH: UInt = 0x80u</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_PASSWORD_MAX_LENGTH"><code>const val DNS_CONNECTION_PROXY_INFO_PASSWORD_MAX_LENGTH: UInt = 0x80u</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_EXCEPTION_MAX_LENGTH"><code>const val DNS_CONNECTION_PROXY_INFO_EXCEPTION_MAX_LENGTH: UInt = 0x400u</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_EXTRA_INFO_MAX_LENGTH"><code>const val DNS_CONNECTION_PROXY_INFO_EXTRA_INFO_MAX_LENGTH: UInt = 0x400u</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_FLAG_DISABLED"><code>const val DNS_CONNECTION_PROXY_INFO_FLAG_DISABLED: UInt = 0x1u</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_FLAG_BYPASSLOCAL"><code>const val DNS_CONNECTION_PROXY_INFO_FLAG_BYPASSLOCAL: UInt = 0x2u</code></div>
+<div class="d" id="DNS_CONNECTION_POLICY_ENTRY_ONDEMAND"><code>const val DNS_CONNECTION_POLICY_ENTRY_ONDEMAND: UInt = 0x1u</code></div>
+<div class="d" id="DnsCharSetUnknown"><code>const val DnsCharSetUnknown: Int = 0</code></div>
+<div class="d" id="DnsCharSetUnicode"><code>const val DnsCharSetUnicode: Int = 1</code></div>
+<div class="d" id="DnsCharSetUtf8"><code>const val DnsCharSetUtf8: Int = 2</code></div>
+<div class="d" id="DnsCharSetAnsi"><code>const val DnsCharSetAnsi: Int = 3</code></div>
+<div class="d" id="DnsConfigPrimaryDomainName_W"><code>const val DnsConfigPrimaryDomainName_W: Int = 0</code></div>
+<div class="d" id="DnsConfigPrimaryDomainName_A"><code>const val DnsConfigPrimaryDomainName_A: Int = 1</code></div>
+<div class="d" id="DnsConfigPrimaryDomainName_UTF8"><code>const val DnsConfigPrimaryDomainName_UTF8: Int = 2</code></div>
+<div class="d" id="DnsConfigAdapterDomainName_W"><code>const val DnsConfigAdapterDomainName_W: Int = 3</code></div>
+<div class="d" id="DnsConfigAdapterDomainName_A"><code>const val DnsConfigAdapterDomainName_A: Int = 4</code></div>
+<div class="d" id="DnsConfigAdapterDomainName_UTF8"><code>const val DnsConfigAdapterDomainName_UTF8: Int = 5</code></div>
+<div class="d" id="DnsConfigDnsServerList"><code>const val DnsConfigDnsServerList: Int = 6</code></div>
+<div class="d" id="DnsConfigSearchList"><code>const val DnsConfigSearchList: Int = 7</code></div>
+<div class="d" id="DnsConfigAdapterInfo"><code>const val DnsConfigAdapterInfo: Int = 8</code></div>
+<div class="d" id="DnsConfigPrimaryHostNameRegistrationEnabled"><code>const val DnsConfigPrimaryHostNameRegistrationEnabled: Int = 9</code></div>
+<div class="d" id="DnsConfigAdapterHostNameRegistrationEnabled"><code>const val DnsConfigAdapterHostNameRegistrationEnabled: Int = 10</code></div>
+<div class="d" id="DnsConfigAddressRegistrationMaxCount"><code>const val DnsConfigAddressRegistrationMaxCount: Int = 11</code></div>
+<div class="d" id="DnsConfigHostName_W"><code>const val DnsConfigHostName_W: Int = 12</code></div>
+<div class="d" id="DnsConfigHostName_A"><code>const val DnsConfigHostName_A: Int = 13</code></div>
+<div class="d" id="DnsConfigHostName_UTF8"><code>const val DnsConfigHostName_UTF8: Int = 14</code></div>
+<div class="d" id="DnsConfigFullHostName_W"><code>const val DnsConfigFullHostName_W: Int = 15</code></div>
+<div class="d" id="DnsConfigFullHostName_A"><code>const val DnsConfigFullHostName_A: Int = 16</code></div>
+<div class="d" id="DnsConfigFullHostName_UTF8"><code>const val DnsConfigFullHostName_UTF8: Int = 17</code></div>
+<div class="d" id="DnsConfigNameServer"><code>const val DnsConfigNameServer: Int = 18</code></div>
+<div class="d" id="TAG_DNS_CONNECTION_POLICY_TAG_DEFAULT"><code>const val TAG_DNS_CONNECTION_POLICY_TAG_DEFAULT: Int = 0</code></div>
+<div class="d" id="TAG_DNS_CONNECTION_POLICY_TAG_CONNECTION_MANAGER"><code>const val TAG_DNS_CONNECTION_POLICY_TAG_CONNECTION_MANAGER: Int = 1</code></div>
+<div class="d" id="TAG_DNS_CONNECTION_POLICY_TAG_WWWPT"><code>const val TAG_DNS_CONNECTION_POLICY_TAG_WWWPT: Int = 2</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_SWITCH_CONFIG"><code>const val DNS_CONNECTION_PROXY_INFO_SWITCH_CONFIG: Int = 0</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_SWITCH_SCRIPT"><code>const val DNS_CONNECTION_PROXY_INFO_SWITCH_SCRIPT: Int = 1</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_INFO_SWITCH_WPAD"><code>const val DNS_CONNECTION_PROXY_INFO_SWITCH_WPAD: Int = 2</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_TYPE_NULL"><code>const val DNS_CONNECTION_PROXY_TYPE_NULL: Int = 0</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_TYPE_HTTP"><code>const val DNS_CONNECTION_PROXY_TYPE_HTTP: Int = 1</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_TYPE_WAP"><code>const val DNS_CONNECTION_PROXY_TYPE_WAP: Int = 2</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_TYPE_SOCKS4"><code>const val DNS_CONNECTION_PROXY_TYPE_SOCKS4: Int = 4</code></div>
+<div class="d" id="DNS_CONNECTION_PROXY_TYPE_SOCKS5"><code>const val DNS_CONNECTION_PROXY_TYPE_SOCKS5: Int = 5</code></div>
+<div class="d" id="DnsFreeFlat"><code>const val DnsFreeFlat: Int = 0</code></div>
+<div class="d" id="DnsFreeRecordList"><code>const val DnsFreeRecordList: Int = 1</code></div>
+<div class="d" id="DnsFreeParsedMessageFields"><code>const val DnsFreeParsedMessageFields: Int = 2</code></div>
+<div class="d" id="DnsNameDomain"><code>const val DnsNameDomain: Int = 0</code></div>
+<div class="d" id="DnsNameDomainLabel"><code>const val DnsNameDomainLabel: Int = 1</code></div>
+<div class="d" id="DnsNameHostnameFull"><code>const val DnsNameHostnameFull: Int = 2</code></div>
+<div class="d" id="DnsNameHostnameLabel"><code>const val DnsNameHostnameLabel: Int = 3</code></div>
+<div class="d" id="DnsNameWildcard"><code>const val DnsNameWildcard: Int = 4</code></div>
+<div class="d" id="DnsNameSrvRecord"><code>const val DnsNameSrvRecord: Int = 5</code></div>
+<div class="d" id="DnsNameValidateTld"><code>const val DnsNameValidateTld: Int = 6</code></div>
+<div class="d" id="DNS_PROXY_INFORMATION_DIRECT"><code>const val DNS_PROXY_INFORMATION_DIRECT: Int = 0</code></div>
+<div class="d" id="DNS_PROXY_INFORMATION_DEFAULT_SETTINGS"><code>const val DNS_PROXY_INFORMATION_DEFAULT_SETTINGS: Int = 1</code></div>
+<div class="d" id="DNS_PROXY_INFORMATION_PROXY_NAME"><code>const val DNS_PROXY_INFORMATION_PROXY_NAME: Int = 2</code></div>
+<div class="d" id="DNS_PROXY_INFORMATION_DOES_NOT_EXIST"><code>const val DNS_PROXY_INFORMATION_DOES_NOT_EXIST: Int = 3</code></div>
+<div class="d" id="DNS_QUERY_PARSE_ALL_RECORDS"><code>const val DNS_QUERY_PARSE_ALL_RECORDS: UInt = 0x0u</code></div>
+<div class="d" id="DNS_QUERY_STANDARD"><code>const val DNS_QUERY_STANDARD: UInt = 0x0u</code></div>
+<div class="d" id="DNS_QUERY_ACCEPT_TRUNCATED_RESPONSE"><code>const val DNS_QUERY_ACCEPT_TRUNCATED_RESPONSE: UInt = 0x1u</code></div>
+<div class="d" id="DNS_QUERY_USE_TCP_ONLY"><code>const val DNS_QUERY_USE_TCP_ONLY: UInt = 0x2u</code></div>
+<div class="d" id="DNS_QUERY_NO_RECURSION"><code>const val DNS_QUERY_NO_RECURSION: UInt = 0x4u</code></div>
+<div class="d" id="DNS_QUERY_BYPASS_CACHE"><code>const val DNS_QUERY_BYPASS_CACHE: UInt = 0x8u</code></div>
+<div class="d" id="DNS_QUERY_NO_WIRE_QUERY"><code>const val DNS_QUERY_NO_WIRE_QUERY: UInt = 0x10u</code></div>
+<div class="d" id="DNS_QUERY_NO_LOCAL_NAME"><code>const val DNS_QUERY_NO_LOCAL_NAME: UInt = 0x20u</code></div>
+<div class="d" id="DNS_QUERY_NO_HOSTS_FILE"><code>const val DNS_QUERY_NO_HOSTS_FILE: UInt = 0x40u</code></div>
+<div class="d" id="DNS_QUERY_NO_NETBT"><code>const val DNS_QUERY_NO_NETBT: UInt = 0x80u</code></div>
+<div class="d" id="DNS_QUERY_WIRE_ONLY"><code>const val DNS_QUERY_WIRE_ONLY: UInt = 0x100u</code></div>
+<div class="d" id="DNS_QUERY_RETURN_MESSAGE"><code>const val DNS_QUERY_RETURN_MESSAGE: UInt = 0x200u</code></div>
+<div class="d" id="DNS_QUERY_MULTICAST_ONLY"><code>const val DNS_QUERY_MULTICAST_ONLY: UInt = 0x400u</code></div>
+<div class="d" id="DNS_QUERY_NO_MULTICAST"><code>const val DNS_QUERY_NO_MULTICAST: UInt = 0x800u</code></div>
+<div class="d" id="DNS_QUERY_TREAT_AS_FQDN"><code>const val DNS_QUERY_TREAT_AS_FQDN: UInt = 0x1000u</code></div>
+<div class="d" id="DNS_QUERY_ADDRCONFIG"><code>const val DNS_QUERY_ADDRCONFIG: UInt = 0x2000u</code></div>
+<div class="d" id="DNS_QUERY_DUAL_ADDR"><code>const val DNS_QUERY_DUAL_ADDR: UInt = 0x4000u</code></div>
+<div class="d" id="DNS_QUERY_DONT_RESET_TTL_VALUES"><code>const val DNS_QUERY_DONT_RESET_TTL_VALUES: UInt = 0x100000u</code></div>
+<div class="d" id="DNS_QUERY_DISABLE_IDN_ENCODING"><code>const val DNS_QUERY_DISABLE_IDN_ENCODING: UInt = 0x200000u</code></div>
+<div class="d" id="DNS_QUERY_APPEND_MULTILABEL"><code>const val DNS_QUERY_APPEND_MULTILABEL: UInt = 0x800000u</code></div>
+<div class="d" id="DNS_QUERY_DNSSEC_OK"><code>const val DNS_QUERY_DNSSEC_OK: UInt = 0x1000000u</code></div>
+<div class="d" id="DNS_QUERY_DNSSEC_CHECKING_DISABLED"><code>const val DNS_QUERY_DNSSEC_CHECKING_DISABLED: UInt = 0x2000000u</code></div>
+<div class="d" id="DNS_QUERY_DNSSEC_REQUIRED"><code>const val DNS_QUERY_DNSSEC_REQUIRED: UInt = 0x4000000u</code></div>
+<div class="d" id="DNS_QUERY_RESERVED"><code>const val DNS_QUERY_RESERVED: UInt = 0xf0000000u</code></div>
+<div class="d" id="DNS_QUERY_CACHE_ONLY"><code>const val DNS_QUERY_CACHE_ONLY: UInt = 0x10u</code></div>
+<div class="d" id="DNS_QUERY_REQUEST_VERSION1"><code>const val DNS_QUERY_REQUEST_VERSION1: UInt = 0x1u</code></div>
+<div class="d" id="DNS_QUERY_REQUEST_VERSION2"><code>const val DNS_QUERY_REQUEST_VERSION2: UInt = 0x2u</code></div>
+<div class="d" id="DNS_QUERY_RESULTS_VERSION1"><code>const val DNS_QUERY_RESULTS_VERSION1: UInt = 0x1u</code></div>
+<div class="d" id="DNS_QUERY_REQUEST_VERSION3"><code>const val DNS_QUERY_REQUEST_VERSION3: UInt = 0x3u</code></div>
+<div class="d" id="DNS_QUERY_RAW_RESULTS_VERSION1"><code>const val DNS_QUERY_RAW_RESULTS_VERSION1: UInt = 0x1u</code></div>
+<div class="d" id="DNS_QUERY_RAW_REQUEST_VERSION1"><code>const val DNS_QUERY_RAW_REQUEST_VERSION1: UInt = 0x1u</code></div>
+<div class="d" id="DNS_QUERY_RAW_OPTION_BEST_EFFORT_PARSE"><code>const val DNS_QUERY_RAW_OPTION_BEST_EFFORT_PARSE: UInt = 0x1u</code></div>
+<div class="d" id="DnsSectionQuestion"><code>const val DnsSectionQuestion: Int = 0</code></div>
+<div class="d" id="DnsSectionAnswer"><code>const val DnsSectionAnswer: Int = 1</code></div>
+<div class="d" id="DnsSectionAuthority"><code>const val DnsSectionAuthority: Int = 2</code></div>
+<div class="d" id="DnsSectionAddtional"><code>const val DnsSectionAddtional: Int = 3</code></div>
+<div class="d" id="DnsSvcbParamMandatory"><code>const val DnsSvcbParamMandatory: Int = 0</code></div>
+<div class="d" id="DnsSvcbParamAlpn"><code>const val DnsSvcbParamAlpn: Int = 1</code></div>
+<div class="d" id="DnsSvcbParamNoDefaultAlpn"><code>const val DnsSvcbParamNoDefaultAlpn: Int = 2</code></div>
+<div class="d" id="DnsSvcbParamPort"><code>const val DnsSvcbParamPort: Int = 3</code></div>
+<div class="d" id="DnsSvcbParamIpv4Hint"><code>const val DnsSvcbParamIpv4Hint: Int = 4</code></div>
+<div class="d" id="DnsSvcbParamEch"><code>const val DnsSvcbParamEch: Int = 5</code></div>
+<div class="d" id="DnsSvcbParamIpv6Hint"><code>const val DnsSvcbParamIpv6Hint: Int = 6</code></div>
+<div class="d" id="DnsSvcbParamDohPath"><code>const val DnsSvcbParamDohPath: Int = 7</code></div>
+<div class="d" id="DnsSvcbParamDohPathOpenDns"><code>const val DnsSvcbParamDohPathOpenDns: Int = 65432</code></div>
+</main>
+</body>
+</html>

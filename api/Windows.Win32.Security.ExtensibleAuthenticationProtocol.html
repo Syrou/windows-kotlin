@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Security.ExtensibleAuthenticationProtocol</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Security.ExtensibleAuthenticationProtocol</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-security-extensibleauthenticationprotocol:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.security.extensibleauthenticationprotocol.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="EAPHOST_AUTH_INFO"><code>class EAPHOST_AUTH_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeertypes/ns-eaphostpeertypes-eaphost_auth_info">Microsoft</a><ul><li><code>var status: Int</code></li><li><code>var dwErrorCode: UInt</code></li><li><code>var dwReasonCode: UInt</code></li></ul></div>
+<div class="d" id="EAPHOST_AUTH_STATUS"><code>typealias EAPHOST_AUTH_STATUS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeertypes/ne-eaphostpeertypes-eaphost_auth_status">Microsoft</a></div>
+<div class="d" id="EAPHOST_IDENTITY_UI_PARAMS"><code>class EAPHOST_IDENTITY_UI_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val eapMethodType: EAP_METHOD_TYPE</code></li><li><code>var dwFlags: UInt</code></li><li><code>var dwSizeofConnectionData: UInt</code></li><li><code>var pConnectionData: COpaquePointer?</code></li><li><code>var dwSizeofUserData: UInt</code></li><li><code>var pUserData: COpaquePointer?</code></li><li><code>var dwSizeofUserDataOut: UInt</code></li><li><code>var pUserDataOut: COpaquePointer?</code></li><li><code>var pwszIdentity: COpaquePointer?</code></li><li><code>var dwError: UInt</code></li><li><code>var pEapError: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAPHOST_INTERACTIVE_UI_PARAMS"><code>class EAPHOST_INTERACTIVE_UI_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwSizeofContextData: UInt</code></li><li><code>var pContextData: COpaquePointer?</code></li><li><code>var dwSizeofInteractiveUIData: UInt</code></li><li><code>var pInteractiveUIData: COpaquePointer?</code></li><li><code>var dwError: UInt</code></li><li><code>var pEapError: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_ATTRIBUTE"><code>class EAP_ATTRIBUTE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_attribute">Microsoft</a><ul><li><code>var eaType: Int</code></li><li><code>var dwLength: UInt</code></li><li><code>var pValue: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_ATTRIBUTES"><code>class EAP_ATTRIBUTES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_attributes">Microsoft</a><ul><li><code>var dwNumberOfAttributes: UInt</code></li><li><code>var pAttribs: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_ATTRIBUTE_TYPE"><code>typealias EAP_ATTRIBUTE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ne-eaptypes-eap_attribute_type">Microsoft</a></div>
+<div class="d" id="EAP_AUTHENTICATOR_METHOD_ROUTINES"><code>class EAP_AUTHENTICATOR_METHOD_ROUTINES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eapmethodauthenticatorapis/ns-eapmethodauthenticatorapis-eap_authenticator_method_routines">Microsoft</a><ul><li><code>var dwSizeInBytes: UInt</code></li><li><code>var pEapType: COpaquePointer?</code></li><li><code>var EapMethodAuthenticatorInitialize: Long</code></li><li><code>var EapMethodAuthenticatorBeginSession: Long</code></li><li><code>var EapMethodAuthenticatorUpdateInnerMethodParams: Long</code></li><li><code>var EapMethodAuthenticatorReceivePacket: Long</code></li><li><code>var EapMethodAuthenticatorSendPacket: Long</code></li><li><code>var EapMethodAuthenticatorGetAttributes: Long</code></li><li><code>var EapMethodAuthenticatorSetAttributes: Long</code></li><li><code>var EapMethodAuthenticatorGetResult: Long</code></li><li><code>var EapMethodAuthenticatorEndSession: Long</code></li><li><code>var EapMethodAuthenticatorShutdown: Long</code></li></ul></div>
+<div class="d" id="EAP_AUTHENTICATOR_SEND_TIMEOUT"><code>typealias EAP_AUTHENTICATOR_SEND_TIMEOUT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eapauthenticatortypes/ne-eapauthenticatortypes-eap_authenticator_send_timeout">Microsoft</a></div>
+<div class="d" id="EAP_CONFIG_INPUT_FIELD_ARRAY"><code>class EAP_CONFIG_INPUT_FIELD_ARRAY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_config_input_field_array">Microsoft</a><ul><li><code>var dwVersion: UInt</code></li><li><code>var dwNumberOfFields: UInt</code></li><li><code>var pFields: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_CONFIG_INPUT_FIELD_DATA"><code>class EAP_CONFIG_INPUT_FIELD_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_config_input_field_data">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var Type: Int</code></li><li><code>var dwFlagProps: UInt</code></li><li><code>var pwszLabel: COpaquePointer?</code></li><li><code>var pwszData: COpaquePointer?</code></li><li><code>var dwMinDataLength: UInt</code></li><li><code>var dwMaxDataLength: UInt</code></li></ul></div>
+<div class="d" id="EAP_CONFIG_INPUT_FIELD_TYPE"><code>typealias EAP_CONFIG_INPUT_FIELD_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ne-eaptypes-eap_config_input_field_type">Microsoft</a></div>
+<div class="d" id="EAP_CRED_EXPIRY_REQ"><code>class EAP_CRED_EXPIRY_REQ(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_cred_expiry_req">Microsoft</a><ul><li><code>val curCreds: EAP_CONFIG_INPUT_FIELD_ARRAY</code></li><li><code>val newCreds: EAP_CONFIG_INPUT_FIELD_ARRAY</code></li></ul></div>
+<div class="d" id="EAP_ERROR"><code>class EAP_ERROR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_error">Microsoft</a><ul><li><code>var dwWinError: UInt</code></li><li><code>val type: EAP_METHOD_TYPE</code></li><li><code>var dwReasonCode: UInt</code></li><li><code>val rootCauseGuid: GUID</code></li><li><code>val repairGuid: GUID</code></li><li><code>val helpLinkGuid: GUID</code></li><li><code>var pRootCauseString: COpaquePointer?</code></li><li><code>var pRepairString: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_INTERACTIVE_UI_DATA"><code>class EAP_INTERACTIVE_UI_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_interactive_ui_data">Microsoft</a><ul><li><code>var dwVersion: UInt</code></li><li><code>var dwSize: UInt</code></li><li><code>var dwDataType: Int</code></li><li><code>var cbUiData: UInt</code></li><li><code>val pbUiData: EAP_UI_DATA_FORMAT</code></li></ul></div>
+<div class="d" id="EAP_INTERACTIVE_UI_DATA_TYPE"><code>typealias EAP_INTERACTIVE_UI_DATA_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ne-eaptypes-eap_interactive_ui_data_type">Microsoft</a></div>
+<div class="d" id="EAP_METHOD_AUTHENTICATOR_RESPONSE_ACTION"><code>typealias EAP_METHOD_AUTHENTICATOR_RESPONSE_ACTION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eapauthenticatoractiondefine/ne-eapauthenticatoractiondefine-eap_method_authenticator_response_action">Microsoft</a></div>
+<div class="d" id="EAP_METHOD_AUTHENTICATOR_RESULT"><code>class EAP_METHOD_AUTHENTICATOR_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eapauthenticatoractiondefine/ns-eapauthenticatoractiondefine-eap_method_authenticator_result">Microsoft</a><ul><li><code>var fIsSuccess: Int</code></li><li><code>var dwFailureReason: UInt</code></li><li><code>var pAuthAttribs: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_METHOD_INFO"><code>class EAP_METHOD_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_info">Microsoft</a><ul><li><code>val eaptype: EAP_METHOD_TYPE</code></li><li><code>var pwszAuthorName: COpaquePointer?</code></li><li><code>var pwszFriendlyName: COpaquePointer?</code></li><li><code>var eapProperties: UInt</code></li><li><code>var pInnerMethodInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_METHOD_INFO_ARRAY"><code>class EAP_METHOD_INFO_ARRAY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_info_array">Microsoft</a><ul><li><code>var dwNumberOfMethods: UInt</code></li><li><code>var pEapMethods: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_METHOD_INFO_ARRAY_EX"><code>class EAP_METHOD_INFO_ARRAY_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_info_array_ex">Microsoft</a><ul><li><code>var dwNumberOfMethods: UInt</code></li><li><code>var pEapMethods: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_METHOD_INFO_EX"><code>class EAP_METHOD_INFO_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_info_ex">Microsoft</a><ul><li><code>val eaptype: EAP_METHOD_TYPE</code></li><li><code>var pwszAuthorName: COpaquePointer?</code></li><li><code>var pwszFriendlyName: COpaquePointer?</code></li><li><code>var eapProperties: UInt</code></li><li><code>var pInnerMethodInfoArray: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_METHOD_PROPERTY"><code>class EAP_METHOD_PROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_property">Microsoft</a><ul><li><code>var eapMethodPropertyType: Int</code></li><li><code>var eapMethodPropertyValueType: Int</code></li><li><code>val eapMethodPropertyValue: EAP_METHOD_PROPERTY_VALUE</code></li></ul></div>
+<div class="d" id="EAP_METHOD_PROPERTY_ARRAY"><code>class EAP_METHOD_PROPERTY_ARRAY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_property_array">Microsoft</a><ul><li><code>var dwNumberOfProperties: UInt</code></li><li><code>var pMethodProperty: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_METHOD_PROPERTY_TYPE"><code>typealias EAP_METHOD_PROPERTY_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ne-eaptypes-eap_method_property_type">Microsoft</a></div>
+<div class="d" id="EAP_METHOD_PROPERTY_VALUE"><code>class EAP_METHOD_PROPERTY_VALUE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_property_value">Microsoft</a><ul><li><code>val empvBool: EAP_METHOD_PROPERTY_VALUE_BOOL</code></li><li><code>val empvDword: EAP_METHOD_PROPERTY_VALUE_DWORD</code></li><li><code>val empvString: EAP_METHOD_PROPERTY_VALUE_STRING</code></li></ul></div>
+<div class="d" id="EAP_METHOD_PROPERTY_VALUE_BOOL"><code>class EAP_METHOD_PROPERTY_VALUE_BOOL(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_property_value_bool">Microsoft</a><ul><li><code>var length: UInt</code></li><li><code>var value: Int</code></li></ul></div>
+<div class="d" id="EAP_METHOD_PROPERTY_VALUE_DWORD"><code>class EAP_METHOD_PROPERTY_VALUE_DWORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_property_value_dword">Microsoft</a><ul><li><code>var length: UInt</code></li><li><code>var value: UInt</code></li></ul></div>
+<div class="d" id="EAP_METHOD_PROPERTY_VALUE_STRING"><code>class EAP_METHOD_PROPERTY_VALUE_STRING(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_property_value_string">Microsoft</a><ul><li><code>var length: UInt</code></li><li><code>var value: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EAP_METHOD_PROPERTY_VALUE_TYPE"><code>typealias EAP_METHOD_PROPERTY_VALUE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ne-eaptypes-eap_method_property_value_type">Microsoft</a></div>
+<div class="d" id="EAP_METHOD_TYPE"><code>class EAP_METHOD_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_method_type">Microsoft</a><ul><li><code>val eapType: EAP_TYPE</code></li><li><code>var dwAuthorId: UInt</code></li></ul></div>
+<div class="d" id="EAP_PEER_METHOD_ROUTINES"><code>class EAP_PEER_METHOD_ROUTINES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eapmethodpeerapis/ns-eapmethodpeerapis-eap_peer_method_routines">Microsoft</a><ul><li><code>var dwVersion: UInt</code></li><li><code>var pEapType: COpaquePointer?</code></li><li><code>var EapPeerInitialize: Long</code></li><li><code>var EapPeerGetIdentity: Long</code></li><li><code>var EapPeerBeginSession: Long</code></li><li><code>var EapPeerSetCredentials: Long</code></li><li><code>var EapPeerProcessRequestPacket: Long</code></li><li><code>var EapPeerGetResponsePacket: Long</code></li><li><code>var EapPeerGetResult: Long</code></li><li><code>var EapPeerGetUIContext: Long</code></li><li><code>var EapPeerSetUIContext: Long</code></li><li><code>var EapPeerGetResponseAttributes: Long</code></li><li><code>var EapPeerSetResponseAttributes: Long</code></li><li><code>var EapPeerEndSession: Long</code></li><li><code>var EapPeerShutdown: Long</code></li></ul></div>
+<div class="d" id="EAP_TYPE"><code>class EAP_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_type">Microsoft</a><ul><li><code>var type: UByte</code></li><li><code>var dwVendorId: UInt</code></li><li><code>var dwVendorType: UInt</code></li></ul></div>
+<div class="d" id="EAP_UI_DATA_FORMAT"><code>class EAP_UI_DATA_FORMAT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eap_ui_data_format">Microsoft</a><ul><li><code>var credData: COpaquePointer?</code></li><li><code>var credExpiryData: COpaquePointer?</code></li><li><code>var credLogonData: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EapCertificateCredential"><code>class EapCertificateCredential(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eapcertificatecredential">Microsoft</a><ul><li><code>val certHash: CPointer&lt;UByteVar&gt;</code></li><li><code>var password: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EapCode"><code>typealias EapCode = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eapmethodtypes/ne-eapmethodtypes-eapcode">Microsoft</a></div>
+<div class="d" id="EapCredential"><code>class EapCredential(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eapcredential">Microsoft</a><ul><li><code>var credType: Int</code></li><li><code>val credData: EapCredentialTypeData</code></li></ul></div>
+<div class="d" id="EapCredentialType"><code>typealias EapCredentialType = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ne-eaptypes-eapcredentialtype">Microsoft</a></div>
+<div class="d" id="EapCredentialTypeData"><code>class EapCredentialTypeData(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val username_password: EapUsernamePasswordCredential</code></li><li><code>val certificate: EapCertificateCredential</code></li><li><code>val sim: EapSimCredential</code></li></ul></div>
+<div class="d" id="EapHostPeerAuthParams"><code>typealias EapHostPeerAuthParams = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeertypes/ne-eaphostpeertypes-eaphostpeerauthparams">Microsoft</a></div>
+<div class="d" id="EapHostPeerMethodResult"><code>class EapHostPeerMethodResult(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeertypes/ns-eaphostpeertypes-eaphostpeermethodresult">Microsoft</a><ul><li><code>var fIsSuccess: Int</code></li><li><code>var dwFailureReasonCode: UInt</code></li><li><code>var fSaveConnectionData: Int</code></li><li><code>var dwSizeofConnectionData: UInt</code></li><li><code>var pConnectionData: COpaquePointer?</code></li><li><code>var fSaveUserData: Int</code></li><li><code>var dwSizeofUserData: UInt</code></li><li><code>var pUserData: COpaquePointer?</code></li><li><code>var pAttribArray: COpaquePointer?</code></li><li><code>var isolationState: Int</code></li><li><code>var pEapMethodInfo: COpaquePointer?</code></li><li><code>var pEapError: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EapHostPeerMethodResultReason"><code>typealias EapHostPeerMethodResultReason = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeertypes/ne-eaphostpeertypes-eaphostpeermethodresultreason">Microsoft</a></div>
+<div class="d" id="EapHostPeerResponseAction"><code>typealias EapHostPeerResponseAction = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeertypes/ne-eaphostpeertypes-eaphostpeerresponseaction">Microsoft</a></div>
+<div class="d" id="EapPacket"><code>class EapPacket(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eapmethodtypes/ns-eapmethodtypes-eappacket">Microsoft</a><ul><li><code>var Code: UByte</code></li><li><code>var Id: UByte</code></li><li><code>val Length: CPointer&lt;UByteVar&gt;</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="EapPeerMethodOutput"><code>class EapPeerMethodOutput(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eapauthenticatoractiondefine/ns-eapauthenticatoractiondefine-eappeermethodoutput">Microsoft</a><ul><li><code>var action: Int</code></li><li><code>var fAllowNotifications: Int</code></li></ul></div>
+<div class="d" id="EapPeerMethodResponseAction"><code>typealias EapPeerMethodResponseAction = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eapauthenticatoractiondefine/ne-eapauthenticatoractiondefine-eappeermethodresponseaction">Microsoft</a></div>
+<div class="d" id="EapPeerMethodResult"><code>class EapPeerMethodResult(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eapmethodpeerapis/ns-eapmethodpeerapis-eappeermethodresult">Microsoft</a><ul><li><code>var fIsSuccess: Int</code></li><li><code>var dwFailureReasonCode: UInt</code></li><li><code>var fSaveConnectionData: Int</code></li><li><code>var dwSizeofConnectionData: UInt</code></li><li><code>var pConnectionData: COpaquePointer?</code></li><li><code>var fSaveUserData: Int</code></li><li><code>var dwSizeofUserData: UInt</code></li><li><code>var pUserData: COpaquePointer?</code></li><li><code>var pAttribArray: COpaquePointer?</code></li><li><code>var pEapError: COpaquePointer?</code></li><li><code>var pNgcKerbTicket: COpaquePointer?</code></li><li><code>var fSaveToCredMan: Int</code></li></ul></div>
+<div class="d" id="EapPeerMethodResultReason"><code>typealias EapPeerMethodResultReason = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eapauthenticatoractiondefine/ne-eapauthenticatoractiondefine-eappeermethodresultreason">Microsoft</a></div>
+<div class="d" id="EapSimCredential"><code>class EapSimCredential(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eapsimcredential">Microsoft</a><ul><li><code>var iccID: COpaquePointer?</code></li></ul></div>
+<div class="d" id="EapUsernamePasswordCredential"><code>class EapUsernamePasswordCredential(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/eaptypes/ns-eaptypes-eapusernamepasswordcredential">Microsoft</a><ul><li><code>var username: COpaquePointer?</code></li><li><code>var password: COpaquePointer?</code></li></ul></div>
+<div class="d" id="IAccountingProviderConfig"><code>open class IAccountingProviderConfig(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Initialize(pszMachineName: CPointer&lt;*&gt;?, puConnectionParam: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Initialize(pszMachineName: CValuesRef&lt;*&gt;?, puConnectionParam: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Uninitialize(uConnectionParam: ULong): Int</code></li><li><code>fun Configure(uConnectionParam: ULong, hWnd: CPointer&lt;*&gt;?, dwFlags: UInt, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun Configure(uConnectionParam: ULong, hWnd: CValuesRef&lt;*&gt;?, dwFlags: UInt, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun Activate(uConnectionParam: ULong, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun Deactivate(uConnectionParam: ULong, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>IAccountingProviderConfig.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IAccountingProviderConfigImpl"><code>interface IAccountingProviderConfigImpl</code><ul><li><code>fun Initialize(pszMachineName: COpaquePointer?, puConnectionParam: COpaquePointer?): Int</code></li><li><code>fun Uninitialize(uConnectionParam: ULong): Int</code></li><li><code>fun Configure(uConnectionParam: ULong, hWnd: COpaquePointer?, dwFlags: UInt, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun Activate(uConnectionParam: ULong, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun Deactivate(uConnectionParam: ULong, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>IAccountingProviderConfigImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IAccountingProviderConfigImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IAuthenticationProviderConfig"><code>open class IAuthenticationProviderConfig(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Initialize(pszMachineName: CPointer&lt;*&gt;?, puConnectionParam: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Initialize(pszMachineName: CValuesRef&lt;*&gt;?, puConnectionParam: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Uninitialize(uConnectionParam: ULong): Int</code></li><li><code>fun Configure(uConnectionParam: ULong, hWnd: CPointer&lt;*&gt;?, dwFlags: UInt, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun Configure(uConnectionParam: ULong, hWnd: CValuesRef&lt;*&gt;?, dwFlags: UInt, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun Activate(uConnectionParam: ULong, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun Deactivate(uConnectionParam: ULong, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>IAuthenticationProviderConfig.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IAuthenticationProviderConfigImpl"><code>interface IAuthenticationProviderConfigImpl</code><ul><li><code>fun Initialize(pszMachineName: COpaquePointer?, puConnectionParam: COpaquePointer?): Int</code></li><li><code>fun Uninitialize(uConnectionParam: ULong): Int</code></li><li><code>fun Configure(uConnectionParam: ULong, hWnd: COpaquePointer?, dwFlags: UInt, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun Activate(uConnectionParam: ULong, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun Deactivate(uConnectionParam: ULong, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>IAuthenticationProviderConfigImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IAuthenticationProviderConfigImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IEAPProviderConfig"><code>open class IEAPProviderConfig(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/rrascfg/nn-rrascfg-ieapproviderconfig">Microsoft</a><ul><li><code>fun Initialize(pszMachineName: CPointer&lt;*&gt;?, dwEapTypeId: UInt, puConnectionParam: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Initialize(pszMachineName: CValuesRef&lt;*&gt;?, dwEapTypeId: UInt, puConnectionParam: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Uninitialize(dwEapTypeId: UInt, uConnectionParam: ULong): Int</code></li><li><code>fun ServerInvokeConfigUI(dwEapTypeId: UInt, uConnectionParam: ULong, hWnd: CPointer&lt;*&gt;?, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun ServerInvokeConfigUI(dwEapTypeId: UInt, uConnectionParam: ULong, hWnd: CValuesRef&lt;*&gt;?, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun RouterInvokeConfigUI(dwEapTypeId: UInt, uConnectionParam: ULong, hwndParent: CPointer&lt;*&gt;?, dwFlags: UInt, pConnectionDataIn: CPointer&lt;*&gt;?, dwSizeOfConnectionDataIn: UInt, ppConnectionDataOut: CPointer&lt;*&gt;?, pdwSizeOfConnectionDataOut: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RouterInvokeConfigUI(dwEapTypeId: UInt, uConnectionParam: ULong, hwndParent: CValuesRef&lt;*&gt;?, dwFlags: UInt, pConnectionDataIn: CValuesRef&lt;*&gt;?, dwSizeOfConnectionDataIn: UInt, ppConnectionDataOut: CValuesRef&lt;*&gt;?, pdwSizeOfConnectionDataOut: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RouterInvokeCredentialsUI(dwEapTypeId: UInt, uConnectionParam: ULong, hwndParent: CPointer&lt;*&gt;?, dwFlags: UInt, pConnectionDataIn: CPointer&lt;*&gt;?, dwSizeOfConnectionDataIn: UInt, pUserDataIn: CPointer&lt;*&gt;?, dwSizeOfUserDataIn: UInt, ppUserDataOut: CPointer&lt;*&gt;?, pdwSizeOfUserDataOut: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RouterInvokeCredentialsUI(dwEapTypeId: UInt, uConnectionParam: ULong, hwndParent: CValuesRef&lt;*&gt;?, dwFlags: UInt, pConnectionDataIn: CValuesRef&lt;*&gt;?, dwSizeOfConnectionDataIn: UInt, pUserDataIn: CValuesRef&lt;*&gt;?, dwSizeOfUserDataIn: UInt, ppUserDataOut: CValuesRef&lt;*&gt;?, pdwSizeOfUserDataOut: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IEAPProviderConfig.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IEAPProviderConfigImpl"><code>interface IEAPProviderConfigImpl</code><ul><li><code>fun Initialize(pszMachineName: COpaquePointer?, dwEapTypeId: UInt, puConnectionParam: COpaquePointer?): Int</code></li><li><code>fun Uninitialize(dwEapTypeId: UInt, uConnectionParam: ULong): Int</code></li><li><code>fun ServerInvokeConfigUI(dwEapTypeId: UInt, uConnectionParam: ULong, hWnd: COpaquePointer?, uReserved1: ULong, uReserved2: ULong): Int</code></li><li><code>fun RouterInvokeConfigUI(dwEapTypeId: UInt, uConnectionParam: ULong, hwndParent: COpaquePointer?, dwFlags: UInt, pConnectionDataIn: COpaquePointer?, dwSizeOfConnectionDataIn: UInt, ppConnectionDataOut: COpaquePointer?, pdwSizeOfConnectionDataOut: COpaquePointer?): Int</code></li><li><code>fun RouterInvokeCredentialsUI(dwEapTypeId: UInt, uConnectionParam: ULong, hwndParent: COpaquePointer?, dwFlags: UInt, pConnectionDataIn: COpaquePointer?, dwSizeOfConnectionDataIn: UInt, pUserDataIn: COpaquePointer?, dwSizeOfUserDataIn: UInt, ppUserDataOut: COpaquePointer?, pdwSizeOfUserDataOut: COpaquePointer?): Int</code></li><li><code>IEAPProviderConfigImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IEAPProviderConfigImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IEAPProviderConfig2"><code>open class IEAPProviderConfig2(ptr: COpaquePointer) : IEAPProviderConfig(ptr)</code><ul><li><code>fun ServerInvokeConfigUI2(dwEapTypeId: UInt, uConnectionParam: ULong, hWnd: CPointer&lt;*&gt;?, pConfigDataIn: CPointer&lt;*&gt;?, dwSizeOfConfigDataIn: UInt, ppConfigDataOut: CPointer&lt;*&gt;?, pdwSizeOfConfigDataOut: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ServerInvokeConfigUI2(dwEapTypeId: UInt, uConnectionParam: ULong, hWnd: CValuesRef&lt;*&gt;?, pConfigDataIn: CValuesRef&lt;*&gt;?, dwSizeOfConfigDataIn: UInt, ppConfigDataOut: CValuesRef&lt;*&gt;?, pdwSizeOfConfigDataOut: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetGlobalConfig(dwEapTypeId: UInt, ppConfigDataOut: CPointer&lt;*&gt;?, pdwSizeOfConfigDataOut: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetGlobalConfig(dwEapTypeId: UInt, ppConfigDataOut: CValuesRef&lt;*&gt;?, pdwSizeOfConfigDataOut: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IEAPProviderConfig2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IEAPProviderConfig2Impl"><code>interface IEAPProviderConfig2Impl : IEAPProviderConfigImpl</code><ul><li><code>fun ServerInvokeConfigUI2(dwEapTypeId: UInt, uConnectionParam: ULong, hWnd: COpaquePointer?, pConfigDataIn: COpaquePointer?, dwSizeOfConfigDataIn: UInt, ppConfigDataOut: COpaquePointer?, pdwSizeOfConfigDataOut: COpaquePointer?): Int</code></li><li><code>fun GetGlobalConfig(dwEapTypeId: UInt, ppConfigDataOut: COpaquePointer?, pdwSizeOfConfigDataOut: COpaquePointer?): Int</code></li><li><code>IEAPProviderConfig2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IEAPProviderConfig2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IEAPProviderConfig3"><code>open class IEAPProviderConfig3(ptr: COpaquePointer) : IEAPProviderConfig2(ptr)</code><ul><li><code>fun ServerInvokeCertificateConfigUI(dwEapTypeId: UInt, uConnectionParam: ULong, hWnd: CPointer&lt;*&gt;?, pConfigDataIn: CPointer&lt;*&gt;?, dwSizeOfConfigDataIn: UInt, ppConfigDataOut: CPointer&lt;*&gt;?, pdwSizeOfConfigDataOut: CPointer&lt;*&gt;?, uReserved: ULong): Int</code></li><li><code>fun ServerInvokeCertificateConfigUI(dwEapTypeId: UInt, uConnectionParam: ULong, hWnd: CValuesRef&lt;*&gt;?, pConfigDataIn: CValuesRef&lt;*&gt;?, dwSizeOfConfigDataIn: UInt, ppConfigDataOut: CValuesRef&lt;*&gt;?, pdwSizeOfConfigDataOut: CValuesRef&lt;*&gt;?, uReserved: ULong): Int</code></li><li><code>IEAPProviderConfig3.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IEAPProviderConfig3Impl"><code>interface IEAPProviderConfig3Impl : IEAPProviderConfig2Impl</code><ul><li><code>fun ServerInvokeCertificateConfigUI(dwEapTypeId: UInt, uConnectionParam: ULong, hWnd: COpaquePointer?, pConfigDataIn: COpaquePointer?, dwSizeOfConfigDataIn: UInt, ppConfigDataOut: COpaquePointer?, pdwSizeOfConfigDataOut: COpaquePointer?, uReserved: ULong): Int</code></li><li><code>IEAPProviderConfig3Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IEAPProviderConfig3Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IRouterProtocolConfig"><code>open class IRouterProtocolConfig(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun AddProtocol(pszMachineName: CPointer&lt;*&gt;?, dwTransportId: UInt, dwProtocolId: UInt, hWnd: CPointer&lt;*&gt;?, dwFlags: UInt, pRouter: CPointer&lt;*&gt;?, uReserved1: ULong): Int</code></li><li><code>fun AddProtocol(pszMachineName: CValuesRef&lt;*&gt;?, dwTransportId: UInt, dwProtocolId: UInt, hWnd: CValuesRef&lt;*&gt;?, dwFlags: UInt, pRouter: CValuesRef&lt;*&gt;?, uReserved1: ULong): Int</code></li><li><code>fun RemoveProtocol(pszMachineName: CPointer&lt;*&gt;?, dwTransportId: UInt, dwProtocolId: UInt, hWnd: CPointer&lt;*&gt;?, dwFlags: UInt, pRouter: CPointer&lt;*&gt;?, uReserved1: ULong): Int</code></li><li><code>fun RemoveProtocol(pszMachineName: CValuesRef&lt;*&gt;?, dwTransportId: UInt, dwProtocolId: UInt, hWnd: CValuesRef&lt;*&gt;?, dwFlags: UInt, pRouter: CValuesRef&lt;*&gt;?, uReserved1: ULong): Int</code></li><li><code>IRouterProtocolConfig.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IRouterProtocolConfigImpl"><code>interface IRouterProtocolConfigImpl</code><ul><li><code>fun AddProtocol(pszMachineName: COpaquePointer?, dwTransportId: UInt, dwProtocolId: UInt, hWnd: COpaquePointer?, dwFlags: UInt, pRouter: COpaquePointer?, uReserved1: ULong): Int</code></li><li><code>fun RemoveProtocol(pszMachineName: COpaquePointer?, dwTransportId: UInt, dwProtocolId: UInt, hWnd: COpaquePointer?, dwFlags: UInt, pRouter: COpaquePointer?, uReserved1: ULong): Int</code></li><li><code>IRouterProtocolConfigImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IRouterProtocolConfigImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ISOLATION_STATE"><code>typealias ISOLATION_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeertypes/ne-eaphostpeertypes-isolation_state">Microsoft</a></div>
+<div class="d" id="LEGACY_IDENTITY_UI_PARAMS"><code>class LEGACY_IDENTITY_UI_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var eapType: UInt</code></li><li><code>var dwFlags: UInt</code></li><li><code>var dwSizeofConnectionData: UInt</code></li><li><code>var pConnectionData: COpaquePointer?</code></li><li><code>var dwSizeofUserData: UInt</code></li><li><code>var pUserData: COpaquePointer?</code></li><li><code>var dwSizeofUserDataOut: UInt</code></li><li><code>var pUserDataOut: COpaquePointer?</code></li><li><code>var pwszIdentity: COpaquePointer?</code></li><li><code>var dwError: UInt</code></li></ul></div>
+<div class="d" id="LEGACY_INTERACTIVE_UI_PARAMS"><code>class LEGACY_INTERACTIVE_UI_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var eapType: UInt</code></li><li><code>var dwSizeofContextData: UInt</code></li><li><code>var pContextData: COpaquePointer?</code></li><li><code>var dwSizeofInteractiveUIData: UInt</code></li><li><code>var pInteractiveUIData: COpaquePointer?</code></li><li><code>var dwError: UInt</code></li></ul></div>
+<div class="d" id="NgcTicketContext"><code>class NgcTicketContext(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val wszTicket: CPointer&lt;UShortVar&gt;</code></li><li><code>var hKey: ULong</code></li><li><code>var hImpersonateToken: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PPP_EAP_ACTION"><code>typealias PPP_EAP_ACTION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/raseapif/ne-raseapif-ppp_eap_action">Microsoft</a></div>
+<div class="d" id="PPP_EAP_INFO"><code>class PPP_EAP_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/raseapif/ns-raseapif-ppp_eap_info">Microsoft</a><ul><li><code>var dwSizeInBytes: UInt</code></li><li><code>var dwEapTypeId: UInt</code></li><li><code>var RasEapInitialize: Long</code></li><li><code>var RasEapBegin: Long</code></li><li><code>var RasEapEnd: Long</code></li><li><code>var RasEapMakeMessage: Long</code></li></ul></div>
+<div class="d" id="PPP_EAP_INPUT"><code>class PPP_EAP_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/raseapif/ns-raseapif-ppp_eap_input">Microsoft</a><ul><li><code>var dwSizeInBytes: UInt</code></li><li><code>var fFlags: UInt</code></li><li><code>var fAuthenticator: Int</code></li><li><code>var pwszIdentity: COpaquePointer?</code></li><li><code>var pwszPassword: COpaquePointer?</code></li><li><code>var bInitialId: UByte</code></li><li><code>var pUserAttributes: COpaquePointer?</code></li><li><code>var fAuthenticationComplete: Int</code></li><li><code>var dwAuthResultCode: UInt</code></li><li><code>var hTokenImpersonateUser: COpaquePointer?</code></li><li><code>var fSuccessPacketReceived: Int</code></li><li><code>var fDataReceivedFromInteractiveUI: Int</code></li><li><code>var pDataFromInteractiveUI: COpaquePointer?</code></li><li><code>var dwSizeOfDataFromInteractiveUI: UInt</code></li><li><code>var pConnectionData: COpaquePointer?</code></li><li><code>var dwSizeOfConnectionData: UInt</code></li><li><code>var pUserData: COpaquePointer?</code></li><li><code>var dwSizeOfUserData: UInt</code></li><li><code>var hReserved: COpaquePointer?</code></li><li><code>val guidConnectionId: GUID</code></li><li><code>var isVpn: Int</code></li></ul></div>
+<div class="d" id="PPP_EAP_OUTPUT"><code>class PPP_EAP_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/raseapif/ns-raseapif-ppp_eap_output">Microsoft</a><ul><li><code>var dwSizeInBytes: UInt</code></li><li><code>var Action: Int</code></li><li><code>var dwAuthResultCode: UInt</code></li><li><code>var pUserAttributes: COpaquePointer?</code></li><li><code>var fInvokeInteractiveUI: Int</code></li><li><code>var pUIContextData: COpaquePointer?</code></li><li><code>var dwSizeOfUIContextData: UInt</code></li><li><code>var fSaveConnectionData: Int</code></li><li><code>var pConnectionData: COpaquePointer?</code></li><li><code>var dwSizeOfConnectionData: UInt</code></li><li><code>var fSaveUserData: Int</code></li><li><code>var pUserData: COpaquePointer?</code></li><li><code>var dwSizeOfUserData: UInt</code></li><li><code>var pNgcKerbTicket: COpaquePointer?</code></li><li><code>var fSaveToCredMan: Int</code></li></ul></div>
+<div class="d" id="PPP_EAP_PACKET"><code>class PPP_EAP_PACKET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/raseapif/ns-raseapif-ppp_eap_packet">Microsoft</a><ul><li><code>var Code: UByte</code></li><li><code>var Id: UByte</code></li><li><code>val Length: CPointer&lt;UByteVar&gt;</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="RAS_AUTH_ATTRIBUTE"><code>class RAS_AUTH_ATTRIBUTE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/raseapif/ns-raseapif-ras_auth_attribute">Microsoft</a><ul><li><code>var raaType: Int</code></li><li><code>var dwLength: UInt</code></li><li><code>var Value: COpaquePointer?</code></li></ul></div>
+<div class="d" id="RAS_AUTH_ATTRIBUTE_TYPE"><code>typealias RAS_AUTH_ATTRIBUTE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/raseapif/ne-raseapif-ras_auth_attribute_type">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="EapHostPeerGetMethods"><code>fun EapHostPeerGetMethods(pEapMethodInfoArray: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerGetMethods(pEapMethodInfoArray: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeergetmethods">Microsoft</a></div>
+<div class="d" id="EapHostPeerGetMethodProperties"><code>fun EapHostPeerGetMethodProperties(dwVersion: UInt, dwFlags: UInt, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, hUserImpersonationToken: CPointer&lt;*&gt;?, dwEapConnDataSize: UInt, pbEapConnData: CPointer&lt;*&gt;?, dwUserDataSize: UInt, pbUserData: CPointer&lt;*&gt;?, pMethodPropertyArray: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerGetMethodProperties(dwVersion: UInt, dwFlags: UInt, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, hUserImpersonationToken: CValuesRef&lt;*&gt;?, dwEapConnDataSize: UInt, pbEapConnData: CValuesRef&lt;*&gt;?, dwUserDataSize: UInt, pbUserData: CValuesRef&lt;*&gt;?, pMethodPropertyArray: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeergetmethodproperties">Microsoft</a></div>
+<div class="d" id="EapHostPeerInvokeConfigUI"><code>fun EapHostPeerInvokeConfigUI(hwndParent: CPointer&lt;*&gt;?, dwFlags: UInt, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwSizeOfConfigIn: UInt, pConfigIn: CPointer&lt;*&gt;?, pdwSizeOfConfigOut: CPointer&lt;*&gt;?, ppConfigOut: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerInvokeConfigUI(hwndParent: CValuesRef&lt;*&gt;?, dwFlags: UInt, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwSizeOfConfigIn: UInt, pConfigIn: CValuesRef&lt;*&gt;?, pdwSizeOfConfigOut: CValuesRef&lt;*&gt;?, ppConfigOut: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerinvokeconfigui">Microsoft</a></div>
+<div class="d" id="EapHostPeerQueryCredentialInputFields"><code>fun EapHostPeerQueryCredentialInputFields(hUserImpersonationToken: CPointer&lt;*&gt;?, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwFlags: UInt, dwEapConnDataSize: UInt, pbEapConnData: CPointer&lt;*&gt;?, pEapConfigInputFieldArray: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerQueryCredentialInputFields(hUserImpersonationToken: CValuesRef&lt;*&gt;?, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwFlags: UInt, dwEapConnDataSize: UInt, pbEapConnData: CValuesRef&lt;*&gt;?, pEapConfigInputFieldArray: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerquerycredentialinputfields">Microsoft</a></div>
+<div class="d" id="EapHostPeerQueryUserBlobFromCredentialInputFields"><code>fun EapHostPeerQueryUserBlobFromCredentialInputFields(hUserImpersonationToken: CPointer&lt;*&gt;?, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwFlags: UInt, dwEapConnDataSize: UInt, pbEapConnData: CPointer&lt;*&gt;?, pEapConfigInputFieldArray: CPointer&lt;*&gt;?, pdwUserBlobSize: CPointer&lt;*&gt;?, ppbUserBlob: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerQueryUserBlobFromCredentialInputFields(hUserImpersonationToken: CValuesRef&lt;*&gt;?, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwFlags: UInt, dwEapConnDataSize: UInt, pbEapConnData: CValuesRef&lt;*&gt;?, pEapConfigInputFieldArray: CValuesRef&lt;*&gt;?, pdwUserBlobSize: CValuesRef&lt;*&gt;?, ppbUserBlob: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerqueryuserblobfromcredentialinputfields">Microsoft</a></div>
+<div class="d" id="EapHostPeerInvokeIdentityUI"><code>fun EapHostPeerInvokeIdentityUI(dwVersion: UInt, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwFlags: UInt, hwndParent: CPointer&lt;*&gt;?, dwSizeofConnectionData: UInt, pConnectionData: CPointer&lt;*&gt;?, dwSizeofUserData: UInt, pUserData: CPointer&lt;*&gt;?, pdwSizeOfUserDataOut: CPointer&lt;*&gt;?, ppUserDataOut: CPointer&lt;*&gt;?, ppwszIdentity: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?, ppvReserved: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerInvokeIdentityUI(dwVersion: UInt, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwFlags: UInt, hwndParent: CValuesRef&lt;*&gt;?, dwSizeofConnectionData: UInt, pConnectionData: CValuesRef&lt;*&gt;?, dwSizeofUserData: UInt, pUserData: CValuesRef&lt;*&gt;?, pdwSizeOfUserDataOut: CValuesRef&lt;*&gt;?, ppUserDataOut: CValuesRef&lt;*&gt;?, ppwszIdentity: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?, ppvReserved: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerinvokeidentityui">Microsoft</a></div>
+<div class="d" id="EapHostPeerInvokeInteractiveUI"><code>fun EapHostPeerInvokeInteractiveUI(hwndParent: CPointer&lt;*&gt;?, dwSizeofUIContextData: UInt, pUIContextData: CPointer&lt;*&gt;?, pdwSizeOfDataFromInteractiveUI: CPointer&lt;*&gt;?, ppDataFromInteractiveUI: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerInvokeInteractiveUI(hwndParent: CValuesRef&lt;*&gt;?, dwSizeofUIContextData: UInt, pUIContextData: CValuesRef&lt;*&gt;?, pdwSizeOfDataFromInteractiveUI: CValuesRef&lt;*&gt;?, ppDataFromInteractiveUI: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerinvokeinteractiveui">Microsoft</a></div>
+<div class="d" id="EapHostPeerQueryInteractiveUIInputFields"><code>fun EapHostPeerQueryInteractiveUIInputFields(dwVersion: UInt, dwFlags: UInt, dwSizeofUIContextData: UInt, pUIContextData: CPointer&lt;*&gt;?, pEapInteractiveUIData: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?, ppvReserved: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerQueryInteractiveUIInputFields(dwVersion: UInt, dwFlags: UInt, dwSizeofUIContextData: UInt, pUIContextData: CValuesRef&lt;*&gt;?, pEapInteractiveUIData: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?, ppvReserved: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerqueryinteractiveuiinputfields">Microsoft</a></div>
+<div class="d" id="EapHostPeerQueryUIBlobFromInteractiveUIInputFields"><code>fun EapHostPeerQueryUIBlobFromInteractiveUIInputFields(dwVersion: UInt, dwFlags: UInt, dwSizeofUIContextData: UInt, pUIContextData: CPointer&lt;*&gt;?, pEapInteractiveUIData: CPointer&lt;*&gt;?, pdwSizeOfDataFromInteractiveUI: CPointer&lt;*&gt;?, ppDataFromInteractiveUI: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?, ppvReserved: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerQueryUIBlobFromInteractiveUIInputFields(dwVersion: UInt, dwFlags: UInt, dwSizeofUIContextData: UInt, pUIContextData: CValuesRef&lt;*&gt;?, pEapInteractiveUIData: CValuesRef&lt;*&gt;?, pdwSizeOfDataFromInteractiveUI: CValuesRef&lt;*&gt;?, ppDataFromInteractiveUI: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?, ppvReserved: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerqueryuiblobfrominteractiveuiinputfields">Microsoft</a></div>
+<div class="d" id="EapHostPeerConfigXml2Blob"><code>fun EapHostPeerConfigXml2Blob(dwFlags: UInt, pConfigDoc: CPointer&lt;*&gt;?, pdwSizeOfConfigOut: CPointer&lt;*&gt;?, ppConfigOut: CPointer&lt;*&gt;?, pEapMethodType: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerConfigXml2Blob(dwFlags: UInt, pConfigDoc: CValuesRef&lt;*&gt;?, pdwSizeOfConfigOut: CValuesRef&lt;*&gt;?, ppConfigOut: CValuesRef&lt;*&gt;?, pEapMethodType: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerconfigxml2blob">Microsoft</a></div>
+<div class="d" id="EapHostPeerCredentialsXml2Blob"><code>fun EapHostPeerCredentialsXml2Blob(dwFlags: UInt, pCredentialsDoc: CPointer&lt;*&gt;?, dwSizeOfConfigIn: UInt, pConfigIn: CPointer&lt;*&gt;?, pdwSizeOfCredentialsOut: CPointer&lt;*&gt;?, ppCredentialsOut: CPointer&lt;*&gt;?, pEapMethodType: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerCredentialsXml2Blob(dwFlags: UInt, pCredentialsDoc: CValuesRef&lt;*&gt;?, dwSizeOfConfigIn: UInt, pConfigIn: CValuesRef&lt;*&gt;?, pdwSizeOfCredentialsOut: CValuesRef&lt;*&gt;?, ppCredentialsOut: CValuesRef&lt;*&gt;?, pEapMethodType: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeercredentialsxml2blob">Microsoft</a></div>
+<div class="d" id="EapHostPeerConfigBlob2Xml"><code>fun EapHostPeerConfigBlob2Xml(dwFlags: UInt, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwSizeOfConfigIn: UInt, pConfigIn: CPointer&lt;*&gt;?, ppConfigDoc: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerConfigBlob2Xml(dwFlags: UInt, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwSizeOfConfigIn: UInt, pConfigIn: CValuesRef&lt;*&gt;?, ppConfigDoc: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerconfigblob2xml">Microsoft</a></div>
+<div class="d" id="EapHostPeerFreeMemory"><code>fun EapHostPeerFreeMemory(pData: CPointer&lt;*&gt;?): Unit<br>fun EapHostPeerFreeMemory(pData: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerfreememory">Microsoft</a></div>
+<div class="d" id="EapHostPeerFreeErrorMemory"><code>fun EapHostPeerFreeErrorMemory(pEapError: CPointer&lt;*&gt;?): Unit<br>fun EapHostPeerFreeErrorMemory(pEapError: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/eaphostpeerconfigapis/nf-eaphostpeerconfigapis-eaphostpeerfreeerrormemory">Microsoft</a></div>
+<div class="d" id="EapHostPeerInitialize"><code>fun EapHostPeerInitialize(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeerinitialize">Microsoft</a></div>
+<div class="d" id="EapHostPeerUninitialize"><code>fun EapHostPeerUninitialize(): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeeruninitialize">Microsoft</a></div>
+<div class="d" id="EapHostPeerBeginSession"><code>fun EapHostPeerBeginSession(dwFlags: UInt, eapType: CValue&lt;EAP_METHOD_TYPE&gt;, pAttributeArray: CPointer&lt;*&gt;?, hTokenImpersonateUser: CPointer&lt;*&gt;?, dwSizeofConnectionData: UInt, pConnectionData: CPointer&lt;*&gt;?, dwSizeofUserData: UInt, pUserData: CPointer&lt;*&gt;?, dwMaxSendPacketSize: UInt, pConnectionId: CPointer&lt;*&gt;?, func: CPointer&lt;*&gt;?, pContextData: CPointer&lt;*&gt;?, pSessionId: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerBeginSession(dwFlags: UInt, eapType: CValue&lt;EAP_METHOD_TYPE&gt;, pAttributeArray: CValuesRef&lt;*&gt;?, hTokenImpersonateUser: CValuesRef&lt;*&gt;?, dwSizeofConnectionData: UInt, pConnectionData: CValuesRef&lt;*&gt;?, dwSizeofUserData: UInt, pUserData: CValuesRef&lt;*&gt;?, dwMaxSendPacketSize: UInt, pConnectionId: CValuesRef&lt;*&gt;?, func: CValuesRef&lt;*&gt;?, pContextData: CValuesRef&lt;*&gt;?, pSessionId: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeerbeginsession">Microsoft</a></div>
+<div class="d" id="EapHostPeerProcessReceivedPacket"><code>fun EapHostPeerProcessReceivedPacket(sessionHandle: UInt, cbReceivePacket: UInt, pReceivePacket: CPointer&lt;*&gt;?, pEapOutput: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerProcessReceivedPacket(sessionHandle: UInt, cbReceivePacket: UInt, pReceivePacket: CValuesRef&lt;*&gt;?, pEapOutput: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeerprocessreceivedpacket">Microsoft</a></div>
+<div class="d" id="EapHostPeerGetSendPacket"><code>fun EapHostPeerGetSendPacket(sessionHandle: UInt, pcbSendPacket: CPointer&lt;*&gt;?, ppSendPacket: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerGetSendPacket(sessionHandle: UInt, pcbSendPacket: CValuesRef&lt;*&gt;?, ppSendPacket: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeergetsendpacket">Microsoft</a></div>
+<div class="d" id="EapHostPeerGetResult"><code>fun EapHostPeerGetResult(sessionHandle: UInt, reason: Int, ppResult: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerGetResult(sessionHandle: UInt, reason: Int, ppResult: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeergetresult">Microsoft</a></div>
+<div class="d" id="EapHostPeerGetUIContext"><code>fun EapHostPeerGetUIContext(sessionHandle: UInt, pdwSizeOfUIContextData: CPointer&lt;*&gt;?, ppUIContextData: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerGetUIContext(sessionHandle: UInt, pdwSizeOfUIContextData: CValuesRef&lt;*&gt;?, ppUIContextData: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeergetuicontext">Microsoft</a></div>
+<div class="d" id="EapHostPeerSetUIContext"><code>fun EapHostPeerSetUIContext(sessionHandle: UInt, dwSizeOfUIContextData: UInt, pUIContextData: CPointer&lt;*&gt;?, pEapOutput: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerSetUIContext(sessionHandle: UInt, dwSizeOfUIContextData: UInt, pUIContextData: CValuesRef&lt;*&gt;?, pEapOutput: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeersetuicontext">Microsoft</a></div>
+<div class="d" id="EapHostPeerGetResponseAttributes"><code>fun EapHostPeerGetResponseAttributes(sessionHandle: UInt, pAttribs: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerGetResponseAttributes(sessionHandle: UInt, pAttribs: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeergetresponseattributes">Microsoft</a></div>
+<div class="d" id="EapHostPeerSetResponseAttributes"><code>fun EapHostPeerSetResponseAttributes(sessionHandle: UInt, pAttribs: CPointer&lt;*&gt;?, pEapOutput: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerSetResponseAttributes(sessionHandle: UInt, pAttribs: CValuesRef&lt;*&gt;?, pEapOutput: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeersetresponseattributes">Microsoft</a></div>
+<div class="d" id="EapHostPeerGetAuthStatus"><code>fun EapHostPeerGetAuthStatus(sessionHandle: UInt, authParam: Int, pcbAuthData: CPointer&lt;*&gt;?, ppAuthData: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerGetAuthStatus(sessionHandle: UInt, authParam: Int, pcbAuthData: CValuesRef&lt;*&gt;?, ppAuthData: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeergetauthstatus">Microsoft</a></div>
+<div class="d" id="EapHostPeerEndSession"><code>fun EapHostPeerEndSession(sessionHandle: UInt, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerEndSession(sessionHandle: UInt, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeerendsession">Microsoft</a></div>
+<div class="d" id="EapHostPeerGetDataToUnplumbCredentials"><code>fun EapHostPeerGetDataToUnplumbCredentials(pConnectionIdThatLastSavedCreds: CPointer&lt;*&gt;?, phCredentialImpersonationToken: CPointer&lt;*&gt;?, sessionHandle: UInt, ppEapError: CPointer&lt;*&gt;?, fSaveToCredMan: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerGetDataToUnplumbCredentials(pConnectionIdThatLastSavedCreds: CValuesRef&lt;*&gt;?, phCredentialImpersonationToken: CValuesRef&lt;*&gt;?, sessionHandle: UInt, ppEapError: CValuesRef&lt;*&gt;?, fSaveToCredMan: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeergetdatatounplumbcredentials">Microsoft</a></div>
+<div class="d" id="EapHostPeerClearConnection"><code>fun EapHostPeerClearConnection(pConnectionId: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerClearConnection(pConnectionId: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeerclearconnection">Microsoft</a></div>
+<div class="d" id="EapHostPeerFreeEapError"><code>fun EapHostPeerFreeEapError(pEapError: CPointer&lt;*&gt;?): Unit<br>fun EapHostPeerFreeEapError(pEapError: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeerfreeeaperror">Microsoft</a></div>
+<div class="d" id="EapHostPeerGetIdentity"><code>fun EapHostPeerGetIdentity(dwVersion: UInt, dwFlags: UInt, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwSizeofConnectionData: UInt, pConnectionData: CPointer&lt;*&gt;?, dwSizeofUserData: UInt, pUserData: CPointer&lt;*&gt;?, hTokenImpersonateUser: CPointer&lt;*&gt;?, pfInvokeUI: CPointer&lt;*&gt;?, pdwSizeOfUserDataOut: CPointer&lt;*&gt;?, ppUserDataOut: CPointer&lt;*&gt;?, ppwszIdentity: CPointer&lt;*&gt;?, ppEapError: CPointer&lt;*&gt;?, ppvReserved: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerGetIdentity(dwVersion: UInt, dwFlags: UInt, eapMethodType: CValue&lt;EAP_METHOD_TYPE&gt;, dwSizeofConnectionData: UInt, pConnectionData: CValuesRef&lt;*&gt;?, dwSizeofUserData: UInt, pUserData: CValuesRef&lt;*&gt;?, hTokenImpersonateUser: CValuesRef&lt;*&gt;?, pfInvokeUI: CValuesRef&lt;*&gt;?, pdwSizeOfUserDataOut: CValuesRef&lt;*&gt;?, ppUserDataOut: CValuesRef&lt;*&gt;?, ppwszIdentity: CValuesRef&lt;*&gt;?, ppEapError: CValuesRef&lt;*&gt;?, ppvReserved: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeergetidentity">Microsoft</a></div>
+<div class="d" id="EapHostPeerGetEncryptedPassword"><code>fun EapHostPeerGetEncryptedPassword(dwSizeofPassword: UInt, szPassword: CPointer&lt;*&gt;?, ppszEncPassword: CPointer&lt;*&gt;?): UInt<br>fun EapHostPeerGetEncryptedPassword(dwSizeofPassword: UInt, szPassword: CValuesRef&lt;*&gt;?, ppszEncPassword: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="EapHostPeerFreeRuntimeMemory"><code>fun EapHostPeerFreeRuntimeMemory(pData: CPointer&lt;*&gt;?): Unit<br>fun EapHostPeerFreeRuntimeMemory(pData: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/eappapis/nf-eappapis-eaphostpeerfreeruntimememory">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="FACILITY_EAP_MESSAGE"><code>const val FACILITY_EAP_MESSAGE: UInt = 0x842u</code></div>
+<div class="d" id="EAP_GROUP_MASK"><code>const val EAP_GROUP_MASK: Int = 65280</code></div>
+<div class="d" id="EAP_E_EAPHOST_FIRST"><code>const val EAP_E_EAPHOST_FIRST: Int = -2143158272</code></div>
+<div class="d" id="EAP_E_EAPHOST_LAST"><code>const val EAP_E_EAPHOST_LAST: Int = -2143158017</code></div>
+<div class="d" id="EAP_I_EAPHOST_FIRST"><code>const val EAP_I_EAPHOST_FIRST: Int = -2143158272</code></div>
+<div class="d" id="EAP_I_EAPHOST_LAST"><code>const val EAP_I_EAPHOST_LAST: Int = -2143158017</code></div>
+<div class="d" id="EAP_E_CERT_STORE_INACCESSIBLE"><code>const val EAP_E_CERT_STORE_INACCESSIBLE: UInt = 0x80420010u</code></div>
+<div class="d" id="EAP_E_EAPHOST_METHOD_NOT_INSTALLED"><code>const val EAP_E_EAPHOST_METHOD_NOT_INSTALLED: UInt = 0x80420011u</code></div>
+<div class="d" id="EAP_E_EAPHOST_THIRDPARTY_METHOD_HOST_RESET"><code>const val EAP_E_EAPHOST_THIRDPARTY_METHOD_HOST_RESET: UInt = 0x80420012u</code></div>
+<div class="d" id="EAP_E_EAPHOST_EAPQEC_INACCESSIBLE"><code>const val EAP_E_EAPHOST_EAPQEC_INACCESSIBLE: UInt = 0x80420013u</code></div>
+<div class="d" id="EAP_E_EAPHOST_IDENTITY_UNKNOWN"><code>const val EAP_E_EAPHOST_IDENTITY_UNKNOWN: UInt = 0x80420014u</code></div>
+<div class="d" id="EAP_E_AUTHENTICATION_FAILED"><code>const val EAP_E_AUTHENTICATION_FAILED: UInt = 0x80420015u</code></div>
+<div class="d" id="EAP_I_EAPHOST_EAP_NEGOTIATION_FAILED"><code>const val EAP_I_EAPHOST_EAP_NEGOTIATION_FAILED: UInt = 0x40420016u</code></div>
+<div class="d" id="EAP_E_EAPHOST_METHOD_INVALID_PACKET"><code>const val EAP_E_EAPHOST_METHOD_INVALID_PACKET: UInt = 0x80420017u</code></div>
+<div class="d" id="EAP_E_EAPHOST_REMOTE_INVALID_PACKET"><code>const val EAP_E_EAPHOST_REMOTE_INVALID_PACKET: UInt = 0x80420018u</code></div>
+<div class="d" id="EAP_E_EAPHOST_XML_MALFORMED"><code>const val EAP_E_EAPHOST_XML_MALFORMED: UInt = 0x80420019u</code></div>
+<div class="d" id="EAP_E_METHOD_CONFIG_DOES_NOT_SUPPORT_SSO"><code>const val EAP_E_METHOD_CONFIG_DOES_NOT_SUPPORT_SSO: UInt = 0x8042001au</code></div>
+<div class="d" id="EAP_E_EAPHOST_METHOD_OPERATION_NOT_SUPPORTED"><code>const val EAP_E_EAPHOST_METHOD_OPERATION_NOT_SUPPORTED: UInt = 0x80420020u</code></div>
+<div class="d" id="EAP_E_USER_FIRST"><code>const val EAP_E_USER_FIRST: Int = -2143158016</code></div>
+<div class="d" id="EAP_E_USER_LAST"><code>const val EAP_E_USER_LAST: Int = -2143157761</code></div>
+<div class="d" id="EAP_I_USER_FIRST"><code>const val EAP_I_USER_FIRST: Int = 1078067456</code></div>
+<div class="d" id="EAP_I_USER_LAST"><code>const val EAP_I_USER_LAST: Int = 1078067711</code></div>
+<div class="d" id="EAP_E_USER_CERT_NOT_FOUND"><code>const val EAP_E_USER_CERT_NOT_FOUND: UInt = 0x80420100u</code></div>
+<div class="d" id="EAP_E_USER_CERT_INVALID"><code>const val EAP_E_USER_CERT_INVALID: UInt = 0x80420101u</code></div>
+<div class="d" id="EAP_E_USER_CERT_EXPIRED"><code>const val EAP_E_USER_CERT_EXPIRED: UInt = 0x80420102u</code></div>
+<div class="d" id="EAP_E_USER_CERT_REVOKED"><code>const val EAP_E_USER_CERT_REVOKED: UInt = 0x80420103u</code></div>
+<div class="d" id="EAP_E_USER_CERT_OTHER_ERROR"><code>const val EAP_E_USER_CERT_OTHER_ERROR: UInt = 0x80420104u</code></div>
+<div class="d" id="EAP_E_USER_CERT_REJECTED"><code>const val EAP_E_USER_CERT_REJECTED: UInt = 0x80420105u</code></div>
+<div class="d" id="EAP_I_USER_ACCOUNT_OTHER_ERROR"><code>const val EAP_I_USER_ACCOUNT_OTHER_ERROR: UInt = 0x40420110u</code></div>
+<div class="d" id="EAP_E_USER_CREDENTIALS_REJECTED"><code>const val EAP_E_USER_CREDENTIALS_REJECTED: UInt = 0x80420111u</code></div>
+<div class="d" id="EAP_E_USER_NAME_PASSWORD_REJECTED"><code>const val EAP_E_USER_NAME_PASSWORD_REJECTED: UInt = 0x80420112u</code></div>
+<div class="d" id="EAP_E_NO_SMART_CARD_READER"><code>const val EAP_E_NO_SMART_CARD_READER: UInt = 0x80420113u</code></div>
+<div class="d" id="EAP_E_SERVER_FIRST"><code>const val EAP_E_SERVER_FIRST: Int = -2143157760</code></div>
+<div class="d" id="EAP_E_SERVER_LAST"><code>const val EAP_E_SERVER_LAST: Int = -2143157505</code></div>
+<div class="d" id="EAP_E_SERVER_CERT_NOT_FOUND"><code>const val EAP_E_SERVER_CERT_NOT_FOUND: UInt = 0x80420200u</code></div>
+<div class="d" id="EAP_E_SERVER_CERT_INVALID"><code>const val EAP_E_SERVER_CERT_INVALID: UInt = 0x80420201u</code></div>
+<div class="d" id="EAP_E_SERVER_CERT_EXPIRED"><code>const val EAP_E_SERVER_CERT_EXPIRED: UInt = 0x80420202u</code></div>
+<div class="d" id="EAP_E_SERVER_CERT_REVOKED"><code>const val EAP_E_SERVER_CERT_REVOKED: UInt = 0x80420203u</code></div>
+<div class="d" id="EAP_E_SERVER_CERT_OTHER_ERROR"><code>const val EAP_E_SERVER_CERT_OTHER_ERROR: UInt = 0x80420204u</code></div>
+<div class="d" id="EAP_E_USER_ROOT_CERT_FIRST"><code>const val EAP_E_USER_ROOT_CERT_FIRST: Int = -2143157504</code></div>
+<div class="d" id="EAP_E_USER_ROOT_CERT_LAST"><code>const val EAP_E_USER_ROOT_CERT_LAST: Int = -2143157249</code></div>
+<div class="d" id="EAP_E_USER_ROOT_CERT_NOT_FOUND"><code>const val EAP_E_USER_ROOT_CERT_NOT_FOUND: UInt = 0x80420300u</code></div>
+<div class="d" id="EAP_E_USER_ROOT_CERT_INVALID"><code>const val EAP_E_USER_ROOT_CERT_INVALID: UInt = 0x80420301u</code></div>
+<div class="d" id="EAP_E_USER_ROOT_CERT_EXPIRED"><code>const val EAP_E_USER_ROOT_CERT_EXPIRED: UInt = 0x80420302u</code></div>
+<div class="d" id="EAP_E_SERVER_ROOT_CERT_FIRST"><code>const val EAP_E_SERVER_ROOT_CERT_FIRST: Int = -2143157248</code></div>
+<div class="d" id="EAP_E_SERVER_ROOT_CERT_LAST"><code>const val EAP_E_SERVER_ROOT_CERT_LAST: Int = -2143156993</code></div>
+<div class="d" id="EAP_E_SERVER_ROOT_CERT_NOT_FOUND"><code>const val EAP_E_SERVER_ROOT_CERT_NOT_FOUND: UInt = 0x80420400u</code></div>
+<div class="d" id="EAP_E_SERVER_ROOT_CERT_INVALID"><code>const val EAP_E_SERVER_ROOT_CERT_INVALID: UInt = 0x80420401u</code></div>
+<div class="d" id="EAP_E_SERVER_ROOT_CERT_NAME_REQUIRED"><code>const val EAP_E_SERVER_ROOT_CERT_NAME_REQUIRED: UInt = 0x80420406u</code></div>
+<div class="d" id="EAP_E_SIM_NOT_VALID"><code>const val EAP_E_SIM_NOT_VALID: UInt = 0x80420500u</code></div>
+<div class="d" id="EAP_METHOD_INVALID_PACKET"><code>const val EAP_METHOD_INVALID_PACKET: UInt = 0x80420017u</code></div>
+<div class="d" id="EAP_INVALID_PACKET"><code>const val EAP_INVALID_PACKET: UInt = 0x80420018u</code></div>
+<div class="d" id="EAP_PEER_FLAG_GUEST_ACCESS"><code>const val EAP_PEER_FLAG_GUEST_ACCESS: UInt = 0x40u</code></div>
+<div class="d" id="eapPropCipherSuiteNegotiation"><code>const val eapPropCipherSuiteNegotiation: UInt = 0x1u</code></div>
+<div class="d" id="eapPropMutualAuth"><code>const val eapPropMutualAuth: UInt = 0x2u</code></div>
+<div class="d" id="eapPropIntegrity"><code>const val eapPropIntegrity: UInt = 0x4u</code></div>
+<div class="d" id="eapPropReplayProtection"><code>const val eapPropReplayProtection: UInt = 0x8u</code></div>
+<div class="d" id="eapPropConfidentiality"><code>const val eapPropConfidentiality: UInt = 0x10u</code></div>
+<div class="d" id="eapPropKeyDerivation"><code>const val eapPropKeyDerivation: UInt = 0x20u</code></div>
+<div class="d" id="eapPropKeyStrength64"><code>const val eapPropKeyStrength64: UInt = 0x40u</code></div>
+<div class="d" id="eapPropKeyStrength128"><code>const val eapPropKeyStrength128: UInt = 0x80u</code></div>
+<div class="d" id="eapPropKeyStrength256"><code>const val eapPropKeyStrength256: UInt = 0x100u</code></div>
+<div class="d" id="eapPropKeyStrength512"><code>const val eapPropKeyStrength512: UInt = 0x200u</code></div>
+<div class="d" id="eapPropKeyStrength1024"><code>const val eapPropKeyStrength1024: UInt = 0x400u</code></div>
+<div class="d" id="eapPropDictionaryAttackResistance"><code>const val eapPropDictionaryAttackResistance: UInt = 0x800u</code></div>
+<div class="d" id="eapPropFastReconnect"><code>const val eapPropFastReconnect: UInt = 0x1000u</code></div>
+<div class="d" id="eapPropCryptoBinding"><code>const val eapPropCryptoBinding: UInt = 0x2000u</code></div>
+<div class="d" id="eapPropSessionIndependence"><code>const val eapPropSessionIndependence: UInt = 0x4000u</code></div>
+<div class="d" id="eapPropFragmentation"><code>const val eapPropFragmentation: UInt = 0x8000u</code></div>
+<div class="d" id="eapPropChannelBinding"><code>const val eapPropChannelBinding: UInt = 0x10000u</code></div>
+<div class="d" id="eapPropNap"><code>const val eapPropNap: UInt = 0x20000u</code></div>
+<div class="d" id="eapPropStandalone"><code>const val eapPropStandalone: UInt = 0x40000u</code></div>
+<div class="d" id="eapPropMppeEncryption"><code>const val eapPropMppeEncryption: UInt = 0x80000u</code></div>
+<div class="d" id="eapPropTunnelMethod"><code>const val eapPropTunnelMethod: UInt = 0x100000u</code></div>
+<div class="d" id="eapPropSupportsConfig"><code>const val eapPropSupportsConfig: UInt = 0x200000u</code></div>
+<div class="d" id="eapPropCertifiedMethod"><code>const val eapPropCertifiedMethod: UInt = 0x400000u</code></div>
+<div class="d" id="eapPropHiddenMethod"><code>const val eapPropHiddenMethod: UInt = 0x800000u</code></div>
+<div class="d" id="eapPropMachineAuth"><code>const val eapPropMachineAuth: UInt = 0x1000000u</code></div>
+<div class="d" id="eapPropUserAuth"><code>const val eapPropUserAuth: UInt = 0x2000000u</code></div>
+<div class="d" id="eapPropIdentityPrivacy"><code>const val eapPropIdentityPrivacy: UInt = 0x4000000u</code></div>
+<div class="d" id="eapPropMethodChaining"><code>const val eapPropMethodChaining: UInt = 0x8000000u</code></div>
+<div class="d" id="eapPropSharedStateEquivalence"><code>const val eapPropSharedStateEquivalence: UInt = 0x10000000u</code></div>
+<div class="d" id="eapPropReserved"><code>const val eapPropReserved: UInt = 0x80000000u</code></div>
+<div class="d" id="EAP_VALUENAME_PROPERTIES"><code>const val EAP_VALUENAME_PROPERTIES: String = &quot;Properties&quot;</code></div>
+<div class="d" id="EAP_FLAG_Reserved1"><code>const val EAP_FLAG_Reserved1: UInt = 0x1u</code></div>
+<div class="d" id="EAP_FLAG_NON_INTERACTIVE"><code>const val EAP_FLAG_NON_INTERACTIVE: UInt = 0x2u</code></div>
+<div class="d" id="EAP_FLAG_LOGON"><code>const val EAP_FLAG_LOGON: UInt = 0x4u</code></div>
+<div class="d" id="EAP_FLAG_PREVIEW"><code>const val EAP_FLAG_PREVIEW: UInt = 0x8u</code></div>
+<div class="d" id="EAP_FLAG_Reserved2"><code>const val EAP_FLAG_Reserved2: UInt = 0x10u</code></div>
+<div class="d" id="EAP_FLAG_MACHINE_AUTH"><code>const val EAP_FLAG_MACHINE_AUTH: UInt = 0x20u</code></div>
+<div class="d" id="EAP_FLAG_GUEST_ACCESS"><code>const val EAP_FLAG_GUEST_ACCESS: UInt = 0x40u</code></div>
+<div class="d" id="EAP_FLAG_Reserved3"><code>const val EAP_FLAG_Reserved3: UInt = 0x80u</code></div>
+<div class="d" id="EAP_FLAG_Reserved4"><code>const val EAP_FLAG_Reserved4: UInt = 0x100u</code></div>
+<div class="d" id="EAP_FLAG_RESUME_FROM_HIBERNATE"><code>const val EAP_FLAG_RESUME_FROM_HIBERNATE: UInt = 0x200u</code></div>
+<div class="d" id="EAP_FLAG_Reserved5"><code>const val EAP_FLAG_Reserved5: UInt = 0x400u</code></div>
+<div class="d" id="EAP_FLAG_Reserved6"><code>const val EAP_FLAG_Reserved6: UInt = 0x800u</code></div>
+<div class="d" id="EAP_FLAG_FULL_AUTH"><code>const val EAP_FLAG_FULL_AUTH: UInt = 0x1000u</code></div>
+<div class="d" id="EAP_FLAG_PREFER_ALT_CREDENTIALS"><code>const val EAP_FLAG_PREFER_ALT_CREDENTIALS: UInt = 0x2000u</code></div>
+<div class="d" id="EAP_FLAG_Reserved7"><code>const val EAP_FLAG_Reserved7: UInt = 0x4000u</code></div>
+<div class="d" id="EAP_PEER_FLAG_HEALTH_STATE_CHANGE"><code>const val EAP_PEER_FLAG_HEALTH_STATE_CHANGE: UInt = 0x8000u</code></div>
+<div class="d" id="EAP_FLAG_SUPRESS_UI"><code>const val EAP_FLAG_SUPRESS_UI: UInt = 0x10000u</code></div>
+<div class="d" id="EAP_FLAG_PRE_LOGON"><code>const val EAP_FLAG_PRE_LOGON: UInt = 0x20000u</code></div>
+<div class="d" id="EAP_FLAG_USER_AUTH"><code>const val EAP_FLAG_USER_AUTH: UInt = 0x40000u</code></div>
+<div class="d" id="EAP_FLAG_CONFG_READONLY"><code>const val EAP_FLAG_CONFG_READONLY: UInt = 0x80000u</code></div>
+<div class="d" id="EAP_FLAG_Reserved8"><code>const val EAP_FLAG_Reserved8: UInt = 0x100000u</code></div>
+<div class="d" id="EAP_FLAG_Reserved9"><code>const val EAP_FLAG_Reserved9: UInt = 0x400000u</code></div>
+<div class="d" id="EAP_FLAG_VPN"><code>const val EAP_FLAG_VPN: UInt = 0x800000u</code></div>
+<div class="d" id="EAP_FLAG_ONLY_EAP_TLS"><code>const val EAP_FLAG_ONLY_EAP_TLS: UInt = 0x1000000u</code></div>
+<div class="d" id="EAP_FLAG_SERVER_VALIDATION_REQUIRED"><code>const val EAP_FLAG_SERVER_VALIDATION_REQUIRED: UInt = 0x2000000u</code></div>
+<div class="d" id="EAP_FLAG_DISABLE_SESSION_RESUMPTION"><code>const val EAP_FLAG_DISABLE_SESSION_RESUMPTION: UInt = 0x4000000u</code></div>
+<div class="d" id="EAP_CONFIG_INPUT_FIELD_PROPS_DEFAULT"><code>const val EAP_CONFIG_INPUT_FIELD_PROPS_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="EAP_CONFIG_INPUT_FIELD_PROPS_NON_DISPLAYABLE"><code>const val EAP_CONFIG_INPUT_FIELD_PROPS_NON_DISPLAYABLE: UInt = 0x1u</code></div>
+<div class="d" id="EAP_CONFIG_INPUT_FIELD_PROPS_NON_PERSIST"><code>const val EAP_CONFIG_INPUT_FIELD_PROPS_NON_PERSIST: UInt = 0x2u</code></div>
+<div class="d" id="EAP_UI_INPUT_FIELD_PROPS_DEFAULT"><code>const val EAP_UI_INPUT_FIELD_PROPS_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="EAP_UI_INPUT_FIELD_PROPS_NON_DISPLAYABLE"><code>const val EAP_UI_INPUT_FIELD_PROPS_NON_DISPLAYABLE: UInt = 0x1u</code></div>
+<div class="d" id="EAP_UI_INPUT_FIELD_PROPS_NON_PERSIST"><code>const val EAP_UI_INPUT_FIELD_PROPS_NON_PERSIST: UInt = 0x2u</code></div>
+<div class="d" id="EAP_UI_INPUT_FIELD_PROPS_READ_ONLY"><code>const val EAP_UI_INPUT_FIELD_PROPS_READ_ONLY: UInt = 0x4u</code></div>
+<div class="d" id="EAP_CREDENTIAL_VERSION"><code>const val EAP_CREDENTIAL_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="EAP_INTERACTIVE_UI_DATA_VERSION"><code>const val EAP_INTERACTIVE_UI_DATA_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="EAPHOST_PEER_API_VERSION"><code>const val EAPHOST_PEER_API_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="EAPHOST_METHOD_API_VERSION"><code>const val EAPHOST_METHOD_API_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="MAX_EAP_CONFIG_INPUT_FIELD_LENGTH"><code>const val MAX_EAP_CONFIG_INPUT_FIELD_LENGTH: UInt = 0x100u</code></div>
+<div class="d" id="MAX_EAP_CONFIG_INPUT_FIELD_VALUE_LENGTH"><code>const val MAX_EAP_CONFIG_INPUT_FIELD_VALUE_LENGTH: UInt = 0x400u</code></div>
+<div class="d" id="CERTIFICATE_HASH_LENGTH"><code>const val CERTIFICATE_HASH_LENGTH: UInt = 0x14u</code></div>
+<div class="d" id="NCRYPT_PIN_CACHE_PIN_BYTE_LENGTH"><code>const val NCRYPT_PIN_CACHE_PIN_BYTE_LENGTH: UInt = 0x5au</code></div>
+<div class="d" id="EAP_REGISTRY_LOCATION"><code>const val EAP_REGISTRY_LOCATION: String = &quot;System\\CurrentControlSet\\Services\\EapHost\\Methods&quot;</code></div>
+<div class="d" id="EAP_PEER_VALUENAME_DLL_PATH"><code>const val EAP_PEER_VALUENAME_DLL_PATH: String = &quot;PeerDllPath&quot;</code></div>
+<div class="d" id="EAP_PEER_VALUENAME_FRIENDLY_NAME"><code>const val EAP_PEER_VALUENAME_FRIENDLY_NAME: String = &quot;PeerFriendlyName&quot;</code></div>
+<div class="d" id="EAP_PEER_VALUENAME_CONFIGUI"><code>const val EAP_PEER_VALUENAME_CONFIGUI: String = &quot;PeerConfigUIPath&quot;</code></div>
+<div class="d" id="EAP_PEER_VALUENAME_REQUIRE_CONFIGUI"><code>const val EAP_PEER_VALUENAME_REQUIRE_CONFIGUI: String = &quot;PeerRequireConfigUI&quot;</code></div>
+<div class="d" id="EAP_PEER_VALUENAME_IDENTITY"><code>const val EAP_PEER_VALUENAME_IDENTITY: String = &quot;PeerIdentityPath&quot;</code></div>
+<div class="d" id="EAP_PEER_VALUENAME_INTERACTIVEUI"><code>const val EAP_PEER_VALUENAME_INTERACTIVEUI: String = &quot;PeerInteractiveUIPath&quot;</code></div>
+<div class="d" id="EAP_PEER_VALUENAME_INVOKE_NAMEDLG"><code>const val EAP_PEER_VALUENAME_INVOKE_NAMEDLG: String = &quot;PeerInvokeUsernameDialog&quot;</code></div>
+<div class="d" id="EAP_PEER_VALUENAME_INVOKE_PWDDLG"><code>const val EAP_PEER_VALUENAME_INVOKE_PWDDLG: String = &quot;PeerInvokePasswordDialog&quot;</code></div>
+<div class="d" id="EAP_PEER_VALUENAME_PROPERTIES"><code>const val EAP_PEER_VALUENAME_PROPERTIES: String = &quot;Properties&quot;</code></div>
+<div class="d" id="EAP_AUTHENTICATOR_VALUENAME_DLL_PATH"><code>const val EAP_AUTHENTICATOR_VALUENAME_DLL_PATH: String = &quot;AuthenticatorDllPath&quot;</code></div>
+<div class="d" id="EAP_AUTHENTICATOR_VALUENAME_FRIENDLY_NAME"><code>const val EAP_AUTHENTICATOR_VALUENAME_FRIENDLY_NAME: String = &quot;AuthenticatorFriendlyName&quot;</code></div>
+<div class="d" id="EAP_AUTHENTICATOR_VALUENAME_PROPERTIES"><code>const val EAP_AUTHENTICATOR_VALUENAME_PROPERTIES: String = &quot;Properties&quot;</code></div>
+<div class="d" id="EAP_AUTHENTICATOR_VALUENAME_CONFIGUI"><code>const val EAP_AUTHENTICATOR_VALUENAME_CONFIGUI: String = &quot;AuthenticatorConfigUIPath&quot;</code></div>
+<div class="d" id="EAP_METHOD_AUTHENTICATOR_CONFIG_IS_IDENTITY_PRIVACY"><code>const val EAP_METHOD_AUTHENTICATOR_CONFIG_IS_IDENTITY_PRIVACY: UInt = 0x1u</code></div>
+<div class="d" id="RAS_EAP_REGISTRY_LOCATION"><code>const val RAS_EAP_REGISTRY_LOCATION: String = &quot;System\\CurrentControlSet\\Services\\Rasman\\PPP\\EAP&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_PATH"><code>const val RAS_EAP_VALUENAME_PATH: String = &quot;Path&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_CONFIGUI"><code>const val RAS_EAP_VALUENAME_CONFIGUI: String = &quot;ConfigUIPath&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_INTERACTIVEUI"><code>const val RAS_EAP_VALUENAME_INTERACTIVEUI: String = &quot;InteractiveUIPath&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_IDENTITY"><code>const val RAS_EAP_VALUENAME_IDENTITY: String = &quot;IdentityPath&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_FRIENDLY_NAME"><code>const val RAS_EAP_VALUENAME_FRIENDLY_NAME: String = &quot;FriendlyName&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_DEFAULT_DATA"><code>const val RAS_EAP_VALUENAME_DEFAULT_DATA: String = &quot;ConfigData&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_REQUIRE_CONFIGUI"><code>const val RAS_EAP_VALUENAME_REQUIRE_CONFIGUI: String = &quot;RequireConfigUI&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_ENCRYPTION"><code>const val RAS_EAP_VALUENAME_ENCRYPTION: String = &quot;MPPEEncryptionSupported&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_INVOKE_NAMEDLG"><code>const val RAS_EAP_VALUENAME_INVOKE_NAMEDLG: String = &quot;InvokeUsernameDialog&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_INVOKE_PWDDLG"><code>const val RAS_EAP_VALUENAME_INVOKE_PWDDLG: String = &quot;InvokePasswordDialog&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_CONFIG_CLSID"><code>const val RAS_EAP_VALUENAME_CONFIG_CLSID: String = &quot;ConfigCLSID&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_STANDALONE_SUPPORTED"><code>const val RAS_EAP_VALUENAME_STANDALONE_SUPPORTED: String = &quot;StandaloneSupported&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_ROLES_SUPPORTED"><code>const val RAS_EAP_VALUENAME_ROLES_SUPPORTED: String = &quot;RolesSupported&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_PER_POLICY_CONFIG"><code>const val RAS_EAP_VALUENAME_PER_POLICY_CONFIG: String = &quot;PerPolicyConfig&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_ISTUNNEL_METHOD"><code>const val RAS_EAP_VALUENAME_ISTUNNEL_METHOD: String = &quot;IsTunnelMethod&quot;</code></div>
+<div class="d" id="RAS_EAP_VALUENAME_FILTER_INNERMETHODS"><code>const val RAS_EAP_VALUENAME_FILTER_INNERMETHODS: String = &quot;FilterInnerMethods&quot;</code></div>
+<div class="d" id="RAS_EAP_ROLE_AUTHENTICATOR"><code>const val RAS_EAP_ROLE_AUTHENTICATOR: UInt = 0x1u</code></div>
+<div class="d" id="RAS_EAP_ROLE_AUTHENTICATEE"><code>const val RAS_EAP_ROLE_AUTHENTICATEE: UInt = 0x2u</code></div>
+<div class="d" id="RAS_EAP_ROLE_EXCLUDE_IN_EAP"><code>const val RAS_EAP_ROLE_EXCLUDE_IN_EAP: UInt = 0x4u</code></div>
+<div class="d" id="RAS_EAP_ROLE_EXCLUDE_IN_PEAP"><code>const val RAS_EAP_ROLE_EXCLUDE_IN_PEAP: UInt = 0x8u</code></div>
+<div class="d" id="RAS_EAP_ROLE_EXCLUDE_IN_VPN"><code>const val RAS_EAP_ROLE_EXCLUDE_IN_VPN: UInt = 0x10u</code></div>
+<div class="d" id="raatARAPChallenge"><code>const val raatARAPChallenge: UInt = 0x21u</code></div>
+<div class="d" id="raatARAPOldPassword"><code>const val raatARAPOldPassword: UInt = 0x13u</code></div>
+<div class="d" id="raatARAPNewPassword"><code>const val raatARAPNewPassword: UInt = 0x14u</code></div>
+<div class="d" id="raatARAPPasswordChangeReason"><code>const val raatARAPPasswordChangeReason: UInt = 0x15u</code></div>
+<div class="d" id="EAPCODE_Request"><code>const val EAPCODE_Request: UInt = 0x1u</code></div>
+<div class="d" id="EAPCODE_Response"><code>const val EAPCODE_Response: UInt = 0x2u</code></div>
+<div class="d" id="EAPCODE_Success"><code>const val EAPCODE_Success: UInt = 0x3u</code></div>
+<div class="d" id="EAPCODE_Failure"><code>const val EAPCODE_Failure: UInt = 0x4u</code></div>
+<div class="d" id="MAXEAPCODE"><code>const val MAXEAPCODE: UInt = 0x4u</code></div>
+<div class="d" id="RAS_EAP_FLAG_ROUTER"><code>const val RAS_EAP_FLAG_ROUTER: UInt = 0x1u</code></div>
+<div class="d" id="RAS_EAP_FLAG_NON_INTERACTIVE"><code>const val RAS_EAP_FLAG_NON_INTERACTIVE: UInt = 0x2u</code></div>
+<div class="d" id="RAS_EAP_FLAG_LOGON"><code>const val RAS_EAP_FLAG_LOGON: UInt = 0x4u</code></div>
+<div class="d" id="RAS_EAP_FLAG_PREVIEW"><code>const val RAS_EAP_FLAG_PREVIEW: UInt = 0x8u</code></div>
+<div class="d" id="RAS_EAP_FLAG_FIRST_LINK"><code>const val RAS_EAP_FLAG_FIRST_LINK: UInt = 0x10u</code></div>
+<div class="d" id="RAS_EAP_FLAG_MACHINE_AUTH"><code>const val RAS_EAP_FLAG_MACHINE_AUTH: UInt = 0x20u</code></div>
+<div class="d" id="RAS_EAP_FLAG_GUEST_ACCESS"><code>const val RAS_EAP_FLAG_GUEST_ACCESS: UInt = 0x40u</code></div>
+<div class="d" id="RAS_EAP_FLAG_8021X_AUTH"><code>const val RAS_EAP_FLAG_8021X_AUTH: UInt = 0x80u</code></div>
+<div class="d" id="RAS_EAP_FLAG_HOSTED_IN_PEAP"><code>const val RAS_EAP_FLAG_HOSTED_IN_PEAP: UInt = 0x100u</code></div>
+<div class="d" id="RAS_EAP_FLAG_RESUME_FROM_HIBERNATE"><code>const val RAS_EAP_FLAG_RESUME_FROM_HIBERNATE: UInt = 0x200u</code></div>
+<div class="d" id="RAS_EAP_FLAG_PEAP_UPFRONT"><code>const val RAS_EAP_FLAG_PEAP_UPFRONT: UInt = 0x400u</code></div>
+<div class="d" id="RAS_EAP_FLAG_ALTERNATIVE_USER_DB"><code>const val RAS_EAP_FLAG_ALTERNATIVE_USER_DB: UInt = 0x800u</code></div>
+<div class="d" id="RAS_EAP_FLAG_PEAP_FORCE_FULL_AUTH"><code>const val RAS_EAP_FLAG_PEAP_FORCE_FULL_AUTH: UInt = 0x1000u</code></div>
+<div class="d" id="RAS_EAP_FLAG_PRE_LOGON"><code>const val RAS_EAP_FLAG_PRE_LOGON: UInt = 0x20000u</code></div>
+<div class="d" id="RAS_EAP_FLAG_CONFG_READONLY"><code>const val RAS_EAP_FLAG_CONFG_READONLY: UInt = 0x80000u</code></div>
+<div class="d" id="RAS_EAP_FLAG_RESERVED"><code>const val RAS_EAP_FLAG_RESERVED: UInt = 0x100000u</code></div>
+<div class="d" id="RAS_EAP_FLAG_SAVE_CREDMAN"><code>const val RAS_EAP_FLAG_SAVE_CREDMAN: UInt = 0x200000u</code></div>
+<div class="d" id="RAS_EAP_FLAG_SERVER_VALIDATION_REQUIRED"><code>const val RAS_EAP_FLAG_SERVER_VALIDATION_REQUIRED: UInt = 0x2000000u</code></div>
+<div class="d" id="GUID_EapHost_Default"><code>val GUID_EapHost_Default: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_MethodDLLNotFound"><code>val GUID_EapHost_Cause_MethodDLLNotFound: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactSysadmin"><code>val GUID_EapHost_Repair_ContactSysadmin: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_CertStoreInaccessible"><code>val GUID_EapHost_Cause_CertStoreInaccessible: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_Generic_AuthFailure"><code>val GUID_EapHost_Cause_Generic_AuthFailure: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_IdentityUnknown"><code>val GUID_EapHost_Cause_IdentityUnknown: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_SimNotValid"><code>val GUID_EapHost_Cause_SimNotValid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_Server_CertExpired"><code>val GUID_EapHost_Cause_Server_CertExpired: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_Server_CertInvalid"><code>val GUID_EapHost_Cause_Server_CertInvalid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_Server_CertNotFound"><code>val GUID_EapHost_Cause_Server_CertNotFound: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_Server_CertRevoked"><code>val GUID_EapHost_Cause_Server_CertRevoked: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_Server_CertOtherError"><code>val GUID_EapHost_Cause_Server_CertOtherError: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_CertExpired"><code>val GUID_EapHost_Cause_User_CertExpired: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_CertInvalid"><code>val GUID_EapHost_Cause_User_CertInvalid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_CertNotFound"><code>val GUID_EapHost_Cause_User_CertNotFound: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_CertOtherError"><code>val GUID_EapHost_Cause_User_CertOtherError: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_CertRejected"><code>val GUID_EapHost_Cause_User_CertRejected: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_CertRevoked"><code>val GUID_EapHost_Cause_User_CertRevoked: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_Account_OtherProblem"><code>val GUID_EapHost_Cause_User_Account_OtherProblem: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_CredsRejected"><code>val GUID_EapHost_Cause_User_CredsRejected: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_Root_CertExpired"><code>val GUID_EapHost_Cause_User_Root_CertExpired: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_Root_CertInvalid"><code>val GUID_EapHost_Cause_User_Root_CertInvalid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_User_Root_CertNotFound"><code>val GUID_EapHost_Cause_User_Root_CertNotFound: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_Server_Root_CertNameRequired"><code>val GUID_EapHost_Cause_Server_Root_CertNameRequired: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_Server_Root_CertNotFound"><code>val GUID_EapHost_Cause_Server_Root_CertNotFound: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_ThirdPartyMethod_Host_Reset"><code>val GUID_EapHost_Cause_ThirdPartyMethod_Host_Reset: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_EapQecInaccessible"><code>val GUID_EapHost_Cause_EapQecInaccessible: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_Server_ClientSelectServerCert"><code>val GUID_EapHost_Repair_Server_ClientSelectServerCert: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_User_AuthFailure"><code>val GUID_EapHost_Repair_User_AuthFailure: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_User_GetNewCert"><code>val GUID_EapHost_Repair_User_GetNewCert: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_User_SelectValidCert"><code>val GUID_EapHost_Repair_User_SelectValidCert: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_Retry_Authentication"><code>val GUID_EapHost_Repair_Retry_Authentication: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_EapNegotiationFailed"><code>val GUID_EapHost_Cause_EapNegotiationFailed: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_XmlMalformed"><code>val GUID_EapHost_Cause_XmlMalformed: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_MethodDoesNotSupportOperation"><code>val GUID_EapHost_Cause_MethodDoesNotSupportOperation: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_AuthFailure"><code>val GUID_EapHost_Repair_ContactAdmin_AuthFailure: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_IdentityUnknown"><code>val GUID_EapHost_Repair_ContactAdmin_IdentityUnknown: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_NegotiationFailed"><code>val GUID_EapHost_Repair_ContactAdmin_NegotiationFailed: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_MethodNotFound"><code>val GUID_EapHost_Repair_ContactAdmin_MethodNotFound: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_RestartNap"><code>val GUID_EapHost_Repair_RestartNap: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_CertStoreInaccessible"><code>val GUID_EapHost_Repair_ContactAdmin_CertStoreInaccessible: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_InvalidUserAccount"><code>val GUID_EapHost_Repair_ContactAdmin_InvalidUserAccount: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_RootCertInvalid"><code>val GUID_EapHost_Repair_ContactAdmin_RootCertInvalid: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_RootCertNotFound"><code>val GUID_EapHost_Repair_ContactAdmin_RootCertNotFound: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_RootExpired"><code>val GUID_EapHost_Repair_ContactAdmin_RootExpired: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_CertNameAbsent"><code>val GUID_EapHost_Repair_ContactAdmin_CertNameAbsent: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_NoSmartCardReader"><code>val GUID_EapHost_Repair_ContactAdmin_NoSmartCardReader: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_No_SmartCardReader_Found"><code>val GUID_EapHost_Cause_No_SmartCardReader_Found: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_ContactAdmin_InvalidUserCert"><code>val GUID_EapHost_Repair_ContactAdmin_InvalidUserCert: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_Method_Not_Support_Sso"><code>val GUID_EapHost_Repair_Method_Not_Support_Sso: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Repair_No_ValidSim_Found"><code>val GUID_EapHost_Repair_No_ValidSim_Found: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Help_ObtainingCerts"><code>val GUID_EapHost_Help_ObtainingCerts: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Help_Troubleshooting"><code>val GUID_EapHost_Help_Troubleshooting: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_EapHost_Cause_Method_Config_Does_Not_Support_Sso"><code>val GUID_EapHost_Cause_Method_Config_Does_Not_Support_Sso: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="EapHostInvalidSession"><code>const val EapHostInvalidSession: Int = 0</code></div>
+<div class="d" id="EapHostAuthNotStarted"><code>const val EapHostAuthNotStarted: Int = 1</code></div>
+<div class="d" id="EapHostAuthIdentityExchange"><code>const val EapHostAuthIdentityExchange: Int = 2</code></div>
+<div class="d" id="EapHostAuthNegotiatingType"><code>const val EapHostAuthNegotiatingType: Int = 3</code></div>
+<div class="d" id="EapHostAuthInProgress"><code>const val EapHostAuthInProgress: Int = 4</code></div>
+<div class="d" id="EapHostAuthSucceeded"><code>const val EapHostAuthSucceeded: Int = 5</code></div>
+<div class="d" id="EapHostAuthFailed"><code>const val EapHostAuthFailed: Int = 6</code></div>
+<div class="d" id="eatMinimum"><code>const val eatMinimum: Int = 0</code></div>
+<div class="d" id="eatUserName"><code>const val eatUserName: Int = 1</code></div>
+<div class="d" id="eatUserPassword"><code>const val eatUserPassword: Int = 2</code></div>
+<div class="d" id="eatMD5CHAPPassword"><code>const val eatMD5CHAPPassword: Int = 3</code></div>
+<div class="d" id="eatNASIPAddress"><code>const val eatNASIPAddress: Int = 4</code></div>
+<div class="d" id="eatNASPort"><code>const val eatNASPort: Int = 5</code></div>
+<div class="d" id="eatServiceType"><code>const val eatServiceType: Int = 6</code></div>
+<div class="d" id="eatFramedProtocol"><code>const val eatFramedProtocol: Int = 7</code></div>
+<div class="d" id="eatFramedIPAddress"><code>const val eatFramedIPAddress: Int = 8</code></div>
+<div class="d" id="eatFramedIPNetmask"><code>const val eatFramedIPNetmask: Int = 9</code></div>
+<div class="d" id="eatFramedRouting"><code>const val eatFramedRouting: Int = 10</code></div>
+<div class="d" id="eatFilterId"><code>const val eatFilterId: Int = 11</code></div>
+<div class="d" id="eatFramedMTU"><code>const val eatFramedMTU: Int = 12</code></div>
+<div class="d" id="eatFramedCompression"><code>const val eatFramedCompression: Int = 13</code></div>
+<div class="d" id="eatLoginIPHost"><code>const val eatLoginIPHost: Int = 14</code></div>
+<div class="d" id="eatLoginService"><code>const val eatLoginService: Int = 15</code></div>
+<div class="d" id="eatLoginTCPPort"><code>const val eatLoginTCPPort: Int = 16</code></div>
+<div class="d" id="eatUnassigned17"><code>const val eatUnassigned17: Int = 17</code></div>
+<div class="d" id="eatReplyMessage"><code>const val eatReplyMessage: Int = 18</code></div>
+<div class="d" id="eatCallbackNumber"><code>const val eatCallbackNumber: Int = 19</code></div>
+<div class="d" id="eatCallbackId"><code>const val eatCallbackId: Int = 20</code></div>
+<div class="d" id="eatUnassigned21"><code>const val eatUnassigned21: Int = 21</code></div>
+<div class="d" id="eatFramedRoute"><code>const val eatFramedRoute: Int = 22</code></div>
+<div class="d" id="eatFramedIPXNetwork"><code>const val eatFramedIPXNetwork: Int = 23</code></div>
+<div class="d" id="eatState"><code>const val eatState: Int = 24</code></div>
+<div class="d" id="eatClass"><code>const val eatClass: Int = 25</code></div>
+<div class="d" id="eatVendorSpecific"><code>const val eatVendorSpecific: Int = 26</code></div>
+<div class="d" id="eatSessionTimeout"><code>const val eatSessionTimeout: Int = 27</code></div>
+<div class="d" id="eatIdleTimeout"><code>const val eatIdleTimeout: Int = 28</code></div>
+<div class="d" id="eatTerminationAction"><code>const val eatTerminationAction: Int = 29</code></div>
+<div class="d" id="eatCalledStationId"><code>const val eatCalledStationId: Int = 30</code></div>
+<div class="d" id="eatCallingStationId"><code>const val eatCallingStationId: Int = 31</code></div>
+<div class="d" id="eatNASIdentifier"><code>const val eatNASIdentifier: Int = 32</code></div>
+<div class="d" id="eatProxyState"><code>const val eatProxyState: Int = 33</code></div>
+<div class="d" id="eatLoginLATService"><code>const val eatLoginLATService: Int = 34</code></div>
+<div class="d" id="eatLoginLATNode"><code>const val eatLoginLATNode: Int = 35</code></div>
+<div class="d" id="eatLoginLATGroup"><code>const val eatLoginLATGroup: Int = 36</code></div>
+<div class="d" id="eatFramedAppleTalkLink"><code>const val eatFramedAppleTalkLink: Int = 37</code></div>
+<div class="d" id="eatFramedAppleTalkNetwork"><code>const val eatFramedAppleTalkNetwork: Int = 38</code></div>
+<div class="d" id="eatFramedAppleTalkZone"><code>const val eatFramedAppleTalkZone: Int = 39</code></div>
+<div class="d" id="eatAcctStatusType"><code>const val eatAcctStatusType: Int = 40</code></div>
+<div class="d" id="eatAcctDelayTime"><code>const val eatAcctDelayTime: Int = 41</code></div>
+<div class="d" id="eatAcctInputOctets"><code>const val eatAcctInputOctets: Int = 42</code></div>
+<div class="d" id="eatAcctOutputOctets"><code>const val eatAcctOutputOctets: Int = 43</code></div>
+<div class="d" id="eatAcctSessionId"><code>const val eatAcctSessionId: Int = 44</code></div>
+<div class="d" id="eatAcctAuthentic"><code>const val eatAcctAuthentic: Int = 45</code></div>
+<div class="d" id="eatAcctSessionTime"><code>const val eatAcctSessionTime: Int = 46</code></div>
+<div class="d" id="eatAcctInputPackets"><code>const val eatAcctInputPackets: Int = 47</code></div>
+<div class="d" id="eatAcctOutputPackets"><code>const val eatAcctOutputPackets: Int = 48</code></div>
+<div class="d" id="eatAcctTerminateCause"><code>const val eatAcctTerminateCause: Int = 49</code></div>
+<div class="d" id="eatAcctMultiSessionId"><code>const val eatAcctMultiSessionId: Int = 50</code></div>
+<div class="d" id="eatAcctLinkCount"><code>const val eatAcctLinkCount: Int = 51</code></div>
+<div class="d" id="eatAcctEventTimeStamp"><code>const val eatAcctEventTimeStamp: Int = 55</code></div>
+<div class="d" id="eatMD5CHAPChallenge"><code>const val eatMD5CHAPChallenge: Int = 60</code></div>
+<div class="d" id="eatNASPortType"><code>const val eatNASPortType: Int = 61</code></div>
+<div class="d" id="eatPortLimit"><code>const val eatPortLimit: Int = 62</code></div>
+<div class="d" id="eatLoginLATPort"><code>const val eatLoginLATPort: Int = 63</code></div>
+<div class="d" id="eatTunnelType"><code>const val eatTunnelType: Int = 64</code></div>
+<div class="d" id="eatTunnelMediumType"><code>const val eatTunnelMediumType: Int = 65</code></div>
+<div class="d" id="eatTunnelClientEndpoint"><code>const val eatTunnelClientEndpoint: Int = 66</code></div>
+<div class="d" id="eatTunnelServerEndpoint"><code>const val eatTunnelServerEndpoint: Int = 67</code></div>
+<div class="d" id="eatARAPPassword"><code>const val eatARAPPassword: Int = 70</code></div>
+<div class="d" id="eatARAPFeatures"><code>const val eatARAPFeatures: Int = 71</code></div>
+<div class="d" id="eatARAPZoneAccess"><code>const val eatARAPZoneAccess: Int = 72</code></div>
+<div class="d" id="eatARAPSecurity"><code>const val eatARAPSecurity: Int = 73</code></div>
+<div class="d" id="eatARAPSecurityData"><code>const val eatARAPSecurityData: Int = 74</code></div>
+<div class="d" id="eatPasswordRetry"><code>const val eatPasswordRetry: Int = 75</code></div>
+<div class="d" id="eatPrompt"><code>const val eatPrompt: Int = 76</code></div>
+<div class="d" id="eatConnectInfo"><code>const val eatConnectInfo: Int = 77</code></div>
+<div class="d" id="eatConfigurationToken"><code>const val eatConfigurationToken: Int = 78</code></div>
+<div class="d" id="eatEAPMessage"><code>const val eatEAPMessage: Int = 79</code></div>
+<div class="d" id="eatSignature"><code>const val eatSignature: Int = 80</code></div>
+<div class="d" id="eatARAPChallengeResponse"><code>const val eatARAPChallengeResponse: Int = 84</code></div>
+<div class="d" id="eatAcctInterimInterval"><code>const val eatAcctInterimInterval: Int = 85</code></div>
+<div class="d" id="eatNASIPv6Address"><code>const val eatNASIPv6Address: Int = 95</code></div>
+<div class="d" id="eatFramedInterfaceId"><code>const val eatFramedInterfaceId: Int = 96</code></div>
+<div class="d" id="eatFramedIPv6Prefix"><code>const val eatFramedIPv6Prefix: Int = 97</code></div>
+<div class="d" id="eatLoginIPv6Host"><code>const val eatLoginIPv6Host: Int = 98</code></div>
+<div class="d" id="eatFramedIPv6Route"><code>const val eatFramedIPv6Route: Int = 99</code></div>
+<div class="d" id="eatFramedIPv6Pool"><code>const val eatFramedIPv6Pool: Int = 100</code></div>
+<div class="d" id="eatARAPGuestLogon"><code>const val eatARAPGuestLogon: Int = 8096</code></div>
+<div class="d" id="eatCertificateOID"><code>const val eatCertificateOID: Int = 8097</code></div>
+<div class="d" id="eatEAPConfiguration"><code>const val eatEAPConfiguration: Int = 8098</code></div>
+<div class="d" id="eatPEAPEmbeddedEAPTypeId"><code>const val eatPEAPEmbeddedEAPTypeId: Int = 8099</code></div>
+<div class="d" id="eatPEAPFastRoamedSession"><code>const val eatPEAPFastRoamedSession: Int = 8100</code></div>
+<div class="d" id="eatFastRoamedSession"><code>const val eatFastRoamedSession: Int = 8100</code></div>
+<div class="d" id="eatEAPTLV"><code>const val eatEAPTLV: Int = 8102</code></div>
+<div class="d" id="eatCredentialsChanged"><code>const val eatCredentialsChanged: Int = 8103</code></div>
+<div class="d" id="eatInnerEapMethodType"><code>const val eatInnerEapMethodType: Int = 8104</code></div>
+<div class="d" id="eatClearTextPassword"><code>const val eatClearTextPassword: Int = 8107</code></div>
+<div class="d" id="eatQuarantineSoH"><code>const val eatQuarantineSoH: Int = 8150</code></div>
+<div class="d" id="eatCertificateThumbprint"><code>const val eatCertificateThumbprint: Int = 8250</code></div>
+<div class="d" id="eatPeerId"><code>const val eatPeerId: Int = 9000</code></div>
+<div class="d" id="eatServerId"><code>const val eatServerId: Int = 9001</code></div>
+<div class="d" id="eatMethodId"><code>const val eatMethodId: Int = 9002</code></div>
+<div class="d" id="eatEMSK"><code>const val eatEMSK: Int = 9003</code></div>
+<div class="d" id="eatSessionId"><code>const val eatSessionId: Int = 9004</code></div>
+<div class="d" id="eatReserved"><code>const val eatReserved: Int = -1</code></div>
+<div class="d" id="EAP_AUTHENTICATOR_SEND_TIMEOUT_NONE"><code>const val EAP_AUTHENTICATOR_SEND_TIMEOUT_NONE: Int = 0</code></div>
+<div class="d" id="EAP_AUTHENTICATOR_SEND_TIMEOUT_BASIC"><code>const val EAP_AUTHENTICATOR_SEND_TIMEOUT_BASIC: Int = 1</code></div>
+<div class="d" id="EAP_AUTHENTICATOR_SEND_TIMEOUT_INTERACTIVE"><code>const val EAP_AUTHENTICATOR_SEND_TIMEOUT_INTERACTIVE: Int = 2</code></div>
+<div class="d" id="EapConfigInputUsername"><code>const val EapConfigInputUsername: Int = 0</code></div>
+<div class="d" id="EapConfigInputPassword"><code>const val EapConfigInputPassword: Int = 1</code></div>
+<div class="d" id="EapConfigInputNetworkUsername"><code>const val EapConfigInputNetworkUsername: Int = 2</code></div>
+<div class="d" id="EapConfigInputNetworkPassword"><code>const val EapConfigInputNetworkPassword: Int = 3</code></div>
+<div class="d" id="EapConfigInputPin"><code>const val EapConfigInputPin: Int = 4</code></div>
+<div class="d" id="EapConfigInputPSK"><code>const val EapConfigInputPSK: Int = 5</code></div>
+<div class="d" id="EapConfigInputEdit"><code>const val EapConfigInputEdit: Int = 6</code></div>
+<div class="d" id="EapConfigSmartCardUsername"><code>const val EapConfigSmartCardUsername: Int = 7</code></div>
+<div class="d" id="EapConfigSmartCardError"><code>const val EapConfigSmartCardError: Int = 8</code></div>
+<div class="d" id="EapCredReq"><code>const val EapCredReq: Int = 0</code></div>
+<div class="d" id="EapCredResp"><code>const val EapCredResp: Int = 1</code></div>
+<div class="d" id="EapCredExpiryReq"><code>const val EapCredExpiryReq: Int = 2</code></div>
+<div class="d" id="EapCredExpiryResp"><code>const val EapCredExpiryResp: Int = 3</code></div>
+<div class="d" id="EapCredLogonReq"><code>const val EapCredLogonReq: Int = 4</code></div>
+<div class="d" id="EapCredLogonResp"><code>const val EapCredLogonResp: Int = 5</code></div>
+<div class="d" id="EAP_METHOD_AUTHENTICATOR_RESPONSE_DISCARD"><code>const val EAP_METHOD_AUTHENTICATOR_RESPONSE_DISCARD: Int = 0</code></div>
+<div class="d" id="EAP_METHOD_AUTHENTICATOR_RESPONSE_SEND"><code>const val EAP_METHOD_AUTHENTICATOR_RESPONSE_SEND: Int = 1</code></div>
+<div class="d" id="EAP_METHOD_AUTHENTICATOR_RESPONSE_RESULT"><code>const val EAP_METHOD_AUTHENTICATOR_RESPONSE_RESULT: Int = 2</code></div>
+<div class="d" id="EAP_METHOD_AUTHENTICATOR_RESPONSE_RESPOND"><code>const val EAP_METHOD_AUTHENTICATOR_RESPONSE_RESPOND: Int = 3</code></div>
+<div class="d" id="EAP_METHOD_AUTHENTICATOR_RESPONSE_AUTHENTICATE"><code>const val EAP_METHOD_AUTHENTICATOR_RESPONSE_AUTHENTICATE: Int = 4</code></div>
+<div class="d" id="EAP_METHOD_AUTHENTICATOR_RESPONSE_HANDLE_IDENTITY"><code>const val EAP_METHOD_AUTHENTICATOR_RESPONSE_HANDLE_IDENTITY: Int = 5</code></div>
+<div class="d" id="emptPropCipherSuiteNegotiation"><code>const val emptPropCipherSuiteNegotiation: Int = 0</code></div>
+<div class="d" id="emptPropMutualAuth"><code>const val emptPropMutualAuth: Int = 1</code></div>
+<div class="d" id="emptPropIntegrity"><code>const val emptPropIntegrity: Int = 2</code></div>
+<div class="d" id="emptPropReplayProtection"><code>const val emptPropReplayProtection: Int = 3</code></div>
+<div class="d" id="emptPropConfidentiality"><code>const val emptPropConfidentiality: Int = 4</code></div>
+<div class="d" id="emptPropKeyDerivation"><code>const val emptPropKeyDerivation: Int = 5</code></div>
+<div class="d" id="emptPropKeyStrength64"><code>const val emptPropKeyStrength64: Int = 6</code></div>
+<div class="d" id="emptPropKeyStrength128"><code>const val emptPropKeyStrength128: Int = 7</code></div>
+<div class="d" id="emptPropKeyStrength256"><code>const val emptPropKeyStrength256: Int = 8</code></div>
+<div class="d" id="emptPropKeyStrength512"><code>const val emptPropKeyStrength512: Int = 9</code></div>
+<div class="d" id="emptPropKeyStrength1024"><code>const val emptPropKeyStrength1024: Int = 10</code></div>
+<div class="d" id="emptPropDictionaryAttackResistance"><code>const val emptPropDictionaryAttackResistance: Int = 11</code></div>
+<div class="d" id="emptPropFastReconnect"><code>const val emptPropFastReconnect: Int = 12</code></div>
+<div class="d" id="emptPropCryptoBinding"><code>const val emptPropCryptoBinding: Int = 13</code></div>
+<div class="d" id="emptPropSessionIndependence"><code>const val emptPropSessionIndependence: Int = 14</code></div>
+<div class="d" id="emptPropFragmentation"><code>const val emptPropFragmentation: Int = 15</code></div>
+<div class="d" id="emptPropChannelBinding"><code>const val emptPropChannelBinding: Int = 16</code></div>
+<div class="d" id="emptPropNap"><code>const val emptPropNap: Int = 17</code></div>
+<div class="d" id="emptPropStandalone"><code>const val emptPropStandalone: Int = 18</code></div>
+<div class="d" id="emptPropMppeEncryption"><code>const val emptPropMppeEncryption: Int = 19</code></div>
+<div class="d" id="emptPropTunnelMethod"><code>const val emptPropTunnelMethod: Int = 20</code></div>
+<div class="d" id="emptPropSupportsConfig"><code>const val emptPropSupportsConfig: Int = 21</code></div>
+<div class="d" id="emptPropCertifiedMethod"><code>const val emptPropCertifiedMethod: Int = 22</code></div>
+<div class="d" id="emptPropHiddenMethod"><code>const val emptPropHiddenMethod: Int = 23</code></div>
+<div class="d" id="emptPropMachineAuth"><code>const val emptPropMachineAuth: Int = 24</code></div>
+<div class="d" id="emptPropUserAuth"><code>const val emptPropUserAuth: Int = 25</code></div>
+<div class="d" id="emptPropIdentityPrivacy"><code>const val emptPropIdentityPrivacy: Int = 26</code></div>
+<div class="d" id="emptPropMethodChaining"><code>const val emptPropMethodChaining: Int = 27</code></div>
+<div class="d" id="emptPropSharedStateEquivalence"><code>const val emptPropSharedStateEquivalence: Int = 28</code></div>
+<div class="d" id="emptLegacyMethodPropertyFlag"><code>const val emptLegacyMethodPropertyFlag: Int = 31</code></div>
+<div class="d" id="emptPropVendorSpecific"><code>const val emptPropVendorSpecific: Int = 255</code></div>
+<div class="d" id="empvtBool"><code>const val empvtBool: Int = 0</code></div>
+<div class="d" id="empvtDword"><code>const val empvtDword: Int = 1</code></div>
+<div class="d" id="empvtString"><code>const val empvtString: Int = 2</code></div>
+<div class="d" id="EapCodeMinimum"><code>const val EapCodeMinimum: Int = 1</code></div>
+<div class="d" id="EapCodeRequest"><code>const val EapCodeRequest: Int = 1</code></div>
+<div class="d" id="EapCodeResponse"><code>const val EapCodeResponse: Int = 2</code></div>
+<div class="d" id="EapCodeSuccess"><code>const val EapCodeSuccess: Int = 3</code></div>
+<div class="d" id="EapCodeFailure"><code>const val EapCodeFailure: Int = 4</code></div>
+<div class="d" id="EapCodeMaximum"><code>const val EapCodeMaximum: Int = 4</code></div>
+<div class="d" id="EAP_EMPTY_CREDENTIAL"><code>const val EAP_EMPTY_CREDENTIAL: Int = 0</code></div>
+<div class="d" id="EAP_USERNAME_PASSWORD_CREDENTIAL"><code>const val EAP_USERNAME_PASSWORD_CREDENTIAL: Int = 1</code></div>
+<div class="d" id="EAP_WINLOGON_CREDENTIAL"><code>const val EAP_WINLOGON_CREDENTIAL: Int = 2</code></div>
+<div class="d" id="EAP_CERTIFICATE_CREDENTIAL"><code>const val EAP_CERTIFICATE_CREDENTIAL: Int = 3</code></div>
+<div class="d" id="EAP_SIM_CREDENTIAL"><code>const val EAP_SIM_CREDENTIAL: Int = 4</code></div>
+<div class="d" id="EapHostPeerAuthStatus"><code>const val EapHostPeerAuthStatus: Int = 1</code></div>
+<div class="d" id="EapHostPeerIdentity"><code>const val EapHostPeerIdentity: Int = 2</code></div>
+<div class="d" id="EapHostPeerIdentityExtendedInfo"><code>const val EapHostPeerIdentityExtendedInfo: Int = 3</code></div>
+<div class="d" id="EapHostNapInfo"><code>const val EapHostNapInfo: Int = 4</code></div>
+<div class="d" id="EapHostPeerMethodResultAltSuccessReceived"><code>const val EapHostPeerMethodResultAltSuccessReceived: Int = 1</code></div>
+<div class="d" id="EapHostPeerMethodResultTimeout"><code>const val EapHostPeerMethodResultTimeout: Int = 2</code></div>
+<div class="d" id="EapHostPeerMethodResultFromMethod"><code>const val EapHostPeerMethodResultFromMethod: Int = 3</code></div>
+<div class="d" id="EapHostPeerResponseDiscard"><code>const val EapHostPeerResponseDiscard: Int = 0</code></div>
+<div class="d" id="EapHostPeerResponseSend"><code>const val EapHostPeerResponseSend: Int = 1</code></div>
+<div class="d" id="EapHostPeerResponseResult"><code>const val EapHostPeerResponseResult: Int = 2</code></div>
+<div class="d" id="EapHostPeerResponseInvokeUi"><code>const val EapHostPeerResponseInvokeUi: Int = 3</code></div>
+<div class="d" id="EapHostPeerResponseRespond"><code>const val EapHostPeerResponseRespond: Int = 4</code></div>
+<div class="d" id="EapHostPeerResponseStartAuthentication"><code>const val EapHostPeerResponseStartAuthentication: Int = 5</code></div>
+<div class="d" id="EapHostPeerResponseNone"><code>const val EapHostPeerResponseNone: Int = 6</code></div>
+<div class="d" id="EapPeerMethodResponseActionDiscard"><code>const val EapPeerMethodResponseActionDiscard: Int = 0</code></div>
+<div class="d" id="EapPeerMethodResponseActionSend"><code>const val EapPeerMethodResponseActionSend: Int = 1</code></div>
+<div class="d" id="EapPeerMethodResponseActionResult"><code>const val EapPeerMethodResponseActionResult: Int = 2</code></div>
+<div class="d" id="EapPeerMethodResponseActionInvokeUI"><code>const val EapPeerMethodResponseActionInvokeUI: Int = 3</code></div>
+<div class="d" id="EapPeerMethodResponseActionRespond"><code>const val EapPeerMethodResponseActionRespond: Int = 4</code></div>
+<div class="d" id="EapPeerMethodResponseActionNone"><code>const val EapPeerMethodResponseActionNone: Int = 5</code></div>
+<div class="d" id="EapPeerMethodResultUnknown"><code>const val EapPeerMethodResultUnknown: Int = 1</code></div>
+<div class="d" id="EapPeerMethodResultSuccess"><code>const val EapPeerMethodResultSuccess: Int = 2</code></div>
+<div class="d" id="EapPeerMethodResultFailure"><code>const val EapPeerMethodResultFailure: Int = 3</code></div>
+<div class="d" id="ISOLATION_STATE_UNKNOWN"><code>const val ISOLATION_STATE_UNKNOWN: Int = 0</code></div>
+<div class="d" id="ISOLATION_STATE_NOT_RESTRICTED"><code>const val ISOLATION_STATE_NOT_RESTRICTED: Int = 1</code></div>
+<div class="d" id="ISOLATION_STATE_IN_PROBATION"><code>const val ISOLATION_STATE_IN_PROBATION: Int = 2</code></div>
+<div class="d" id="ISOLATION_STATE_RESTRICTED_ACCESS"><code>const val ISOLATION_STATE_RESTRICTED_ACCESS: Int = 3</code></div>
+<div class="d" id="EAPACTION_NoAction"><code>const val EAPACTION_NoAction: Int = 0</code></div>
+<div class="d" id="EAPACTION_Authenticate"><code>const val EAPACTION_Authenticate: Int = 1</code></div>
+<div class="d" id="EAPACTION_Done"><code>const val EAPACTION_Done: Int = 2</code></div>
+<div class="d" id="EAPACTION_SendAndDone"><code>const val EAPACTION_SendAndDone: Int = 3</code></div>
+<div class="d" id="EAPACTION_Send"><code>const val EAPACTION_Send: Int = 4</code></div>
+<div class="d" id="EAPACTION_SendWithTimeout"><code>const val EAPACTION_SendWithTimeout: Int = 5</code></div>
+<div class="d" id="EAPACTION_SendWithTimeoutInteractive"><code>const val EAPACTION_SendWithTimeoutInteractive: Int = 6</code></div>
+<div class="d" id="EAPACTION_IndicateTLV"><code>const val EAPACTION_IndicateTLV: Int = 7</code></div>
+<div class="d" id="EAPACTION_IndicateIdentity"><code>const val EAPACTION_IndicateIdentity: Int = 8</code></div>
+<div class="d" id="raatMinimum"><code>const val raatMinimum: Int = 0</code></div>
+<div class="d" id="raatUserName"><code>const val raatUserName: Int = 1</code></div>
+<div class="d" id="raatUserPassword"><code>const val raatUserPassword: Int = 2</code></div>
+<div class="d" id="raatMD5CHAPPassword"><code>const val raatMD5CHAPPassword: Int = 3</code></div>
+<div class="d" id="raatNASIPAddress"><code>const val raatNASIPAddress: Int = 4</code></div>
+<div class="d" id="raatNASPort"><code>const val raatNASPort: Int = 5</code></div>
+<div class="d" id="raatServiceType"><code>const val raatServiceType: Int = 6</code></div>
+<div class="d" id="raatFramedProtocol"><code>const val raatFramedProtocol: Int = 7</code></div>
+<div class="d" id="raatFramedIPAddress"><code>const val raatFramedIPAddress: Int = 8</code></div>
+<div class="d" id="raatFramedIPNetmask"><code>const val raatFramedIPNetmask: Int = 9</code></div>
+<div class="d" id="raatFramedRouting"><code>const val raatFramedRouting: Int = 10</code></div>
+<div class="d" id="raatFilterId"><code>const val raatFilterId: Int = 11</code></div>
+<div class="d" id="raatFramedMTU"><code>const val raatFramedMTU: Int = 12</code></div>
+<div class="d" id="raatFramedCompression"><code>const val raatFramedCompression: Int = 13</code></div>
+<div class="d" id="raatLoginIPHost"><code>const val raatLoginIPHost: Int = 14</code></div>
+<div class="d" id="raatLoginService"><code>const val raatLoginService: Int = 15</code></div>
+<div class="d" id="raatLoginTCPPort"><code>const val raatLoginTCPPort: Int = 16</code></div>
+<div class="d" id="raatUnassigned17"><code>const val raatUnassigned17: Int = 17</code></div>
+<div class="d" id="raatReplyMessage"><code>const val raatReplyMessage: Int = 18</code></div>
+<div class="d" id="raatCallbackNumber"><code>const val raatCallbackNumber: Int = 19</code></div>
+<div class="d" id="raatCallbackId"><code>const val raatCallbackId: Int = 20</code></div>
+<div class="d" id="raatUnassigned21"><code>const val raatUnassigned21: Int = 21</code></div>
+<div class="d" id="raatFramedRoute"><code>const val raatFramedRoute: Int = 22</code></div>
+<div class="d" id="raatFramedIPXNetwork"><code>const val raatFramedIPXNetwork: Int = 23</code></div>
+<div class="d" id="raatState"><code>const val raatState: Int = 24</code></div>
+<div class="d" id="raatClass"><code>const val raatClass: Int = 25</code></div>
+<div class="d" id="raatVendorSpecific"><code>const val raatVendorSpecific: Int = 26</code></div>
+<div class="d" id="raatSessionTimeout"><code>const val raatSessionTimeout: Int = 27</code></div>
+<div class="d" id="raatIdleTimeout"><code>const val raatIdleTimeout: Int = 28</code></div>
+<div class="d" id="raatTerminationAction"><code>const val raatTerminationAction: Int = 29</code></div>
+<div class="d" id="raatCalledStationId"><code>const val raatCalledStationId: Int = 30</code></div>
+<div class="d" id="raatCallingStationId"><code>const val raatCallingStationId: Int = 31</code></div>
+<div class="d" id="raatNASIdentifier"><code>const val raatNASIdentifier: Int = 32</code></div>
+<div class="d" id="raatProxyState"><code>const val raatProxyState: Int = 33</code></div>
+<div class="d" id="raatLoginLATService"><code>const val raatLoginLATService: Int = 34</code></div>
+<div class="d" id="raatLoginLATNode"><code>const val raatLoginLATNode: Int = 35</code></div>
+<div class="d" id="raatLoginLATGroup"><code>const val raatLoginLATGroup: Int = 36</code></div>
+<div class="d" id="raatFramedAppleTalkLink"><code>const val raatFramedAppleTalkLink: Int = 37</code></div>
+<div class="d" id="raatFramedAppleTalkNetwork"><code>const val raatFramedAppleTalkNetwork: Int = 38</code></div>
+<div class="d" id="raatFramedAppleTalkZone"><code>const val raatFramedAppleTalkZone: Int = 39</code></div>
+<div class="d" id="raatAcctStatusType"><code>const val raatAcctStatusType: Int = 40</code></div>
+<div class="d" id="raatAcctDelayTime"><code>const val raatAcctDelayTime: Int = 41</code></div>
+<div class="d" id="raatAcctInputOctets"><code>const val raatAcctInputOctets: Int = 42</code></div>
+<div class="d" id="raatAcctOutputOctets"><code>const val raatAcctOutputOctets: Int = 43</code></div>
+<div class="d" id="raatAcctSessionId"><code>const val raatAcctSessionId: Int = 44</code></div>
+<div class="d" id="raatAcctAuthentic"><code>const val raatAcctAuthentic: Int = 45</code></div>
+<div class="d" id="raatAcctSessionTime"><code>const val raatAcctSessionTime: Int = 46</code></div>
+<div class="d" id="raatAcctInputPackets"><code>const val raatAcctInputPackets: Int = 47</code></div>
+<div class="d" id="raatAcctOutputPackets"><code>const val raatAcctOutputPackets: Int = 48</code></div>
+<div class="d" id="raatAcctTerminateCause"><code>const val raatAcctTerminateCause: Int = 49</code></div>
+<div class="d" id="raatAcctMultiSessionId"><code>const val raatAcctMultiSessionId: Int = 50</code></div>
+<div class="d" id="raatAcctLinkCount"><code>const val raatAcctLinkCount: Int = 51</code></div>
+<div class="d" id="raatAcctEventTimeStamp"><code>const val raatAcctEventTimeStamp: Int = 55</code></div>
+<div class="d" id="raatMD5CHAPChallenge"><code>const val raatMD5CHAPChallenge: Int = 60</code></div>
+<div class="d" id="raatNASPortType"><code>const val raatNASPortType: Int = 61</code></div>
+<div class="d" id="raatPortLimit"><code>const val raatPortLimit: Int = 62</code></div>
+<div class="d" id="raatLoginLATPort"><code>const val raatLoginLATPort: Int = 63</code></div>
+<div class="d" id="raatTunnelType"><code>const val raatTunnelType: Int = 64</code></div>
+<div class="d" id="raatTunnelMediumType"><code>const val raatTunnelMediumType: Int = 65</code></div>
+<div class="d" id="raatTunnelClientEndpoint"><code>const val raatTunnelClientEndpoint: Int = 66</code></div>
+<div class="d" id="raatTunnelServerEndpoint"><code>const val raatTunnelServerEndpoint: Int = 67</code></div>
+<div class="d" id="raatARAPPassword"><code>const val raatARAPPassword: Int = 70</code></div>
+<div class="d" id="raatARAPFeatures"><code>const val raatARAPFeatures: Int = 71</code></div>
+<div class="d" id="raatARAPZoneAccess"><code>const val raatARAPZoneAccess: Int = 72</code></div>
+<div class="d" id="raatARAPSecurity"><code>const val raatARAPSecurity: Int = 73</code></div>
+<div class="d" id="raatARAPSecurityData"><code>const val raatARAPSecurityData: Int = 74</code></div>
+<div class="d" id="raatPasswordRetry"><code>const val raatPasswordRetry: Int = 75</code></div>
+<div class="d" id="raatPrompt"><code>const val raatPrompt: Int = 76</code></div>
+<div class="d" id="raatConnectInfo"><code>const val raatConnectInfo: Int = 77</code></div>
+<div class="d" id="raatConfigurationToken"><code>const val raatConfigurationToken: Int = 78</code></div>
+<div class="d" id="raatEAPMessage"><code>const val raatEAPMessage: Int = 79</code></div>
+<div class="d" id="raatSignature"><code>const val raatSignature: Int = 80</code></div>
+<div class="d" id="raatARAPChallengeResponse"><code>const val raatARAPChallengeResponse: Int = 84</code></div>
+<div class="d" id="raatAcctInterimInterval"><code>const val raatAcctInterimInterval: Int = 85</code></div>
+<div class="d" id="raatNASIPv6Address"><code>const val raatNASIPv6Address: Int = 95</code></div>
+<div class="d" id="raatFramedInterfaceId"><code>const val raatFramedInterfaceId: Int = 96</code></div>
+<div class="d" id="raatFramedIPv6Prefix"><code>const val raatFramedIPv6Prefix: Int = 97</code></div>
+<div class="d" id="raatLoginIPv6Host"><code>const val raatLoginIPv6Host: Int = 98</code></div>
+<div class="d" id="raatFramedIPv6Route"><code>const val raatFramedIPv6Route: Int = 99</code></div>
+<div class="d" id="raatFramedIPv6Pool"><code>const val raatFramedIPv6Pool: Int = 100</code></div>
+<div class="d" id="raatARAPGuestLogon"><code>const val raatARAPGuestLogon: Int = 8096</code></div>
+<div class="d" id="raatCertificateOID"><code>const val raatCertificateOID: Int = 8097</code></div>
+<div class="d" id="raatEAPConfiguration"><code>const val raatEAPConfiguration: Int = 8098</code></div>
+<div class="d" id="raatPEAPEmbeddedEAPTypeId"><code>const val raatPEAPEmbeddedEAPTypeId: Int = 8099</code></div>
+<div class="d" id="raatInnerEAPTypeId"><code>const val raatInnerEAPTypeId: Int = 8099</code></div>
+<div class="d" id="raatPEAPFastRoamedSession"><code>const val raatPEAPFastRoamedSession: Int = 8100</code></div>
+<div class="d" id="raatFastRoamedSession"><code>const val raatFastRoamedSession: Int = 8100</code></div>
+<div class="d" id="raatEAPTLV"><code>const val raatEAPTLV: Int = 8102</code></div>
+<div class="d" id="raatCredentialsChanged"><code>const val raatCredentialsChanged: Int = 8103</code></div>
+<div class="d" id="raatCertificateThumbprint"><code>const val raatCertificateThumbprint: Int = 8250</code></div>
+<div class="d" id="raatPeerId"><code>const val raatPeerId: Int = 9000</code></div>
+<div class="d" id="raatServerId"><code>const val raatServerId: Int = 9001</code></div>
+<div class="d" id="raatMethodId"><code>const val raatMethodId: Int = 9002</code></div>
+<div class="d" id="raatEMSK"><code>const val raatEMSK: Int = 9003</code></div>
+<div class="d" id="raatSessionId"><code>const val raatSessionId: Int = 9004</code></div>
+<div class="d" id="raatReserved"><code>const val raatReserved: Int = -1</code></div>
+</main>
+</body>
+</html>

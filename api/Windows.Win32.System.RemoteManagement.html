@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.RemoteManagement</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.RemoteManagement</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-remotemanagement:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.remotemanagement.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IWSMan"><code>open class IWSMan(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/nn-wsmandisp-iwsman">Microsoft</a><ul><li><code>fun CreateSession(connection: CPointer&lt;*&gt;?, flags: Int, connectionOptions: CPointer&lt;*&gt;?, session: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateSession(connection: CValuesRef&lt;*&gt;?, flags: Int, connectionOptions: CValuesRef&lt;*&gt;?, session: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CreateConnectionOptions(connectionOptions: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateConnectionOptions(connectionOptions: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_CommandLine(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_CommandLine(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_Error(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_Error(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSMan.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManImpl"><code>interface IWSManImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun CreateSession(connection: COpaquePointer?, flags: Int, connectionOptions: COpaquePointer?, session: COpaquePointer?): Int</code></li><li><code>fun CreateConnectionOptions(connectionOptions: COpaquePointer?): Int</code></li><li><code>fun get_CommandLine(value0: COpaquePointer?): Int</code></li><li><code>fun get_Error(value0: COpaquePointer?): Int</code></li><li><code>IWSManImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManConnectionOptions"><code>open class IWSManConnectionOptions(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/nn-wsmandisp-iwsmanconnectionoptions">Microsoft</a><ul><li><code>fun get_UserName(name: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_UserName(name: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun put_UserName(name: CPointer&lt;*&gt;?): Int</code></li><li><code>fun put_UserName(name: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun put_Password(password: CPointer&lt;*&gt;?): Int</code></li><li><code>fun put_Password(password: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSManConnectionOptions.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManConnectionOptionsImpl"><code>interface IWSManConnectionOptionsImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun get_UserName(name: COpaquePointer?): Int</code></li><li><code>fun put_UserName(name: COpaquePointer?): Int</code></li><li><code>fun put_Password(password: COpaquePointer?): Int</code></li><li><code>IWSManConnectionOptionsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManConnectionOptionsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManConnectionOptionsEx"><code>open class IWSManConnectionOptionsEx(ptr: COpaquePointer) : IWSManConnectionOptions(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/nn-wsmandisp-iwsmanconnectionoptionsex">Microsoft</a><ul><li><code>fun get_CertificateThumbprint(thumbprint: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_CertificateThumbprint(thumbprint: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun put_CertificateThumbprint(thumbprint: CPointer&lt;*&gt;?): Int</code></li><li><code>fun put_CertificateThumbprint(thumbprint: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSManConnectionOptionsEx.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManConnectionOptionsExImpl"><code>interface IWSManConnectionOptionsExImpl : IWSManConnectionOptionsImpl</code><ul><li><code>fun get_CertificateThumbprint(thumbprint: COpaquePointer?): Int</code></li><li><code>fun put_CertificateThumbprint(thumbprint: COpaquePointer?): Int</code></li><li><code>IWSManConnectionOptionsExImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManConnectionOptionsExImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManConnectionOptionsEx2"><code>open class IWSManConnectionOptionsEx2(ptr: COpaquePointer) : IWSManConnectionOptionsEx(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/nn-wsmandisp-iwsmanconnectionoptionsex2">Microsoft</a><ul><li><code>fun SetProxy(accessType: Int, authenticationMechanism: Int, userName: CPointer&lt;*&gt;?, password: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetProxy(accessType: Int, authenticationMechanism: Int, userName: CValuesRef&lt;*&gt;?, password: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ProxyIEConfig(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProxyIEConfig(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ProxyWinHttpConfig(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProxyWinHttpConfig(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ProxyAutoDetect(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProxyAutoDetect(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ProxyNoProxyServer(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProxyNoProxyServer(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ProxyAuthenticationUseNegotiate(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProxyAuthenticationUseNegotiate(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ProxyAuthenticationUseBasic(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProxyAuthenticationUseBasic(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ProxyAuthenticationUseDigest(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProxyAuthenticationUseDigest(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSManConnectionOptionsEx2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManConnectionOptionsEx2Impl"><code>interface IWSManConnectionOptionsEx2Impl : IWSManConnectionOptionsExImpl</code><ul><li><code>fun SetProxy(accessType: Int, authenticationMechanism: Int, userName: COpaquePointer?, password: COpaquePointer?): Int</code></li><li><code>fun ProxyIEConfig(value0: COpaquePointer?): Int</code></li><li><code>fun ProxyWinHttpConfig(value0: COpaquePointer?): Int</code></li><li><code>fun ProxyAutoDetect(value0: COpaquePointer?): Int</code></li><li><code>fun ProxyNoProxyServer(value0: COpaquePointer?): Int</code></li><li><code>fun ProxyAuthenticationUseNegotiate(value0: COpaquePointer?): Int</code></li><li><code>fun ProxyAuthenticationUseBasic(value0: COpaquePointer?): Int</code></li><li><code>fun ProxyAuthenticationUseDigest(value0: COpaquePointer?): Int</code></li><li><code>IWSManConnectionOptionsEx2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManConnectionOptionsEx2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManEnumerator"><code>open class IWSManEnumerator(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/nn-wsmandisp-iwsmanenumerator">Microsoft</a><ul><li><code>fun ReadItem(resource: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ReadItem(resource: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_AtEndOfStream(eos: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_AtEndOfStream(eos: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_Error(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_Error(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSManEnumerator.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManEnumeratorImpl"><code>interface IWSManEnumeratorImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun ReadItem(resource: COpaquePointer?): Int</code></li><li><code>fun get_AtEndOfStream(eos: COpaquePointer?): Int</code></li><li><code>fun get_Error(value0: COpaquePointer?): Int</code></li><li><code>IWSManEnumeratorImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManEnumeratorImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManEx"><code>open class IWSManEx(ptr: COpaquePointer) : IWSMan(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/nn-wsmandisp-iwsmanex">Microsoft</a><ul><li><code>fun CreateResourceLocator(strResourceLocator: CPointer&lt;*&gt;?, newResourceLocator: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateResourceLocator(strResourceLocator: CValuesRef&lt;*&gt;?, newResourceLocator: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUTF8(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUTF8(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagCredUsernamePassword(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagCredUsernamePassword(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagSkipCACheck(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagSkipCACheck(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagSkipCNCheck(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagSkipCNCheck(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseDigest(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseDigest(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseNegotiate(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseNegotiate(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseBasic(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseBasic(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseKerberos(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseKerberos(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagNoEncryption(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagNoEncryption(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagEnableSPNServerPort(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagEnableSPNServerPort(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseNoAuthentication(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseNoAuthentication(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagNonXmlText(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagNonXmlText(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagReturnEPR(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagReturnEPR(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagReturnObjectAndEPR(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagReturnObjectAndEPR(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetErrorMessage(errorNumber: UInt, errorMessage: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetErrorMessage(errorNumber: UInt, errorMessage: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagHierarchyDeep(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagHierarchyDeep(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagHierarchyShallow(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagHierarchyShallow(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagHierarchyDeepBasePropsOnly(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagHierarchyDeepBasePropsOnly(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagReturnObject(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagReturnObject(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSManEx.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManExImpl"><code>interface IWSManExImpl : IWSManImpl</code><ul><li><code>fun CreateResourceLocator(strResourceLocator: COpaquePointer?, newResourceLocator: COpaquePointer?): Int</code></li><li><code>fun SessionFlagUTF8(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagCredUsernamePassword(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagSkipCACheck(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagSkipCNCheck(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagUseDigest(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagUseNegotiate(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagUseBasic(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagUseKerberos(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagNoEncryption(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagEnableSPNServerPort(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagUseNoAuthentication(flags: COpaquePointer?): Int</code></li><li><code>fun EnumerationFlagNonXmlText(flags: COpaquePointer?): Int</code></li><li><code>fun EnumerationFlagReturnEPR(flags: COpaquePointer?): Int</code></li><li><code>fun EnumerationFlagReturnObjectAndEPR(flags: COpaquePointer?): Int</code></li><li><code>fun GetErrorMessage(errorNumber: UInt, errorMessage: COpaquePointer?): Int</code></li><li><code>fun EnumerationFlagHierarchyDeep(flags: COpaquePointer?): Int</code></li><li><code>fun EnumerationFlagHierarchyShallow(flags: COpaquePointer?): Int</code></li><li><code>fun EnumerationFlagHierarchyDeepBasePropsOnly(flags: COpaquePointer?): Int</code></li><li><code>fun EnumerationFlagReturnObject(flags: COpaquePointer?): Int</code></li><li><code>IWSManExImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManExImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManEx2"><code>open class IWSManEx2(ptr: COpaquePointer) : IWSManEx(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/nn-wsmandisp-iwsmanex2">Microsoft</a><ul><li><code>fun SessionFlagUseClientCertificate(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseClientCertificate(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSManEx2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManEx2Impl"><code>interface IWSManEx2Impl : IWSManExImpl</code><ul><li><code>fun SessionFlagUseClientCertificate(flags: COpaquePointer?): Int</code></li><li><code>IWSManEx2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManEx2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManEx3"><code>open class IWSManEx3(ptr: COpaquePointer) : IWSManEx2(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/nn-wsmandisp-iwsmanex3">Microsoft</a><ul><li><code>fun SessionFlagUTF16(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUTF16(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseCredSsp(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseCredSsp(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagAssociationInstance(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagAssociationInstance(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagAssociatedInstance(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun EnumerationFlagAssociatedInstance(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagSkipRevocationCheck(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagSkipRevocationCheck(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagAllowNegotiateImplicitCredentials(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagAllowNegotiateImplicitCredentials(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseSsl(flags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SessionFlagUseSsl(flags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSManEx3.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManEx3Impl"><code>interface IWSManEx3Impl : IWSManEx2Impl</code><ul><li><code>fun SessionFlagUTF16(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagUseCredSsp(flags: COpaquePointer?): Int</code></li><li><code>fun EnumerationFlagAssociationInstance(flags: COpaquePointer?): Int</code></li><li><code>fun EnumerationFlagAssociatedInstance(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagSkipRevocationCheck(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagAllowNegotiateImplicitCredentials(flags: COpaquePointer?): Int</code></li><li><code>fun SessionFlagUseSsl(flags: COpaquePointer?): Int</code></li><li><code>IWSManEx3Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManEx3Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManInternal"><code>open class IWSManInternal(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code><ul><li><code>fun ConfigSDDL(session: CPointer&lt;*&gt;?, resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, flags: Int, resource: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ConfigSDDL(session: CValuesRef&lt;*&gt;?, resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, flags: Int, resource: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSManInternal.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManInternalImpl"><code>interface IWSManInternalImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>IWSManInternalImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManInternalImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManResourceLocator"><code>open class IWSManResourceLocator(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/nn-wsmandisp-iwsmanresourcelocator">Microsoft</a><ul><li><code>fun put_ResourceURI(uri: CPointer&lt;*&gt;?): Int</code></li><li><code>fun put_ResourceURI(uri: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_ResourceURI(uri: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_ResourceURI(uri: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun AddSelector(resourceSelName: CPointer&lt;*&gt;?, selValue: CValue&lt;windows.win32.system.variant.VARIANT&gt;): Int</code></li><li><code>fun AddSelector(resourceSelName: CValuesRef&lt;*&gt;?, selValue: CValue&lt;windows.win32.system.variant.VARIANT&gt;): Int</code></li><li><code>fun ClearSelectors(): Int</code></li><li><code>fun get_FragmentPath(text: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_FragmentPath(text: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun put_FragmentPath(text: CPointer&lt;*&gt;?): Int</code></li><li><code>fun put_FragmentPath(text: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_FragmentDialect(text: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_FragmentDialect(text: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun put_FragmentDialect(text: CPointer&lt;*&gt;?): Int</code></li><li><code>fun put_FragmentDialect(text: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun AddOption(OptionName: CPointer&lt;*&gt;?, OptionValue: CValue&lt;windows.win32.system.variant.VARIANT&gt;, mustComply: Int): Int</code></li><li><code>fun AddOption(OptionName: CValuesRef&lt;*&gt;?, OptionValue: CValue&lt;windows.win32.system.variant.VARIANT&gt;, mustComply: Int): Int</code></li><li><code>fun put_MustUnderstandOptions(mustUnderstand: Int): Int</code></li><li><code>fun get_MustUnderstandOptions(mustUnderstand: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_MustUnderstandOptions(mustUnderstand: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ClearOptions(): Int</code></li><li><code>fun get_Error(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_Error(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWSManResourceLocator.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManResourceLocatorImpl"><code>interface IWSManResourceLocatorImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun put_ResourceURI(uri: COpaquePointer?): Int</code></li><li><code>fun get_ResourceURI(uri: COpaquePointer?): Int</code></li><li><code>fun ClearSelectors(): Int</code></li><li><code>fun get_FragmentPath(text: COpaquePointer?): Int</code></li><li><code>fun put_FragmentPath(text: COpaquePointer?): Int</code></li><li><code>fun get_FragmentDialect(text: COpaquePointer?): Int</code></li><li><code>fun put_FragmentDialect(text: COpaquePointer?): Int</code></li><li><code>fun put_MustUnderstandOptions(mustUnderstand: Int): Int</code></li><li><code>fun get_MustUnderstandOptions(mustUnderstand: COpaquePointer?): Int</code></li><li><code>fun ClearOptions(): Int</code></li><li><code>fun get_Error(value0: COpaquePointer?): Int</code></li><li><code>IWSManResourceLocatorImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManResourceLocatorImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManResourceLocatorInternal"><code>open class IWSManResourceLocatorInternal(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>IWSManResourceLocatorInternal.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManResourceLocatorInternalImpl"><code>interface IWSManResourceLocatorInternalImpl</code><ul><li><code>IWSManResourceLocatorInternalImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManResourceLocatorInternalImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWSManSession"><code>open class IWSManSession(ptr: COpaquePointer) : windows.win32.system.com.IDispatch(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/nn-wsmandisp-iwsmansession">Microsoft</a><ul><li><code>fun Get(resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, flags: Int, resource: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Get(resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, flags: Int, resource: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Put(resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, resource: CPointer&lt;*&gt;?, flags: Int, resultResource: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Put(resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, resource: CValuesRef&lt;*&gt;?, flags: Int, resultResource: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Create(resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, resource: CPointer&lt;*&gt;?, flags: Int, newUri: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Create(resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, resource: CValuesRef&lt;*&gt;?, flags: Int, newUri: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Delete(resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, flags: Int): Int</code></li><li><code>fun Invoke_11(actionUri: CPointer&lt;*&gt;?, resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, parameters: CPointer&lt;*&gt;?, flags: Int, result: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Invoke_11(actionUri: CValuesRef&lt;*&gt;?, resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, parameters: CValuesRef&lt;*&gt;?, flags: Int, result: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Enumerate(resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, filter: CPointer&lt;*&gt;?, dialect: CPointer&lt;*&gt;?, flags: Int, resultSet: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Enumerate(resourceUri: CValue&lt;windows.win32.system.variant.VARIANT&gt;, filter: CValuesRef&lt;*&gt;?, dialect: CValuesRef&lt;*&gt;?, flags: Int, resultSet: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Identify(flags: Int, result: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Identify(flags: Int, result: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_Error(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_Error(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun get_BatchItems(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_BatchItems(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun put_BatchItems(value0: Int): Int</code></li><li><code>fun get_Timeout(value0: CPointer&lt;*&gt;?): Int</code></li><li><code>fun get_Timeout(value0: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun put_Timeout(value0: Int): Int</code></li><li><code>IWSManSession.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWSManSessionImpl"><code>interface IWSManSessionImpl : windows.win32.system.com.IDispatchImpl</code><ul><li><code>fun Identify(flags: Int, result: COpaquePointer?): Int</code></li><li><code>fun get_Error(value0: COpaquePointer?): Int</code></li><li><code>fun get_BatchItems(value0: COpaquePointer?): Int</code></li><li><code>fun put_BatchItems(value0: Int): Int</code></li><li><code>fun get_Timeout(value0: COpaquePointer?): Int</code></li><li><code>fun put_Timeout(value0: Int): Int</code></li><li><code>IWSManSessionImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWSManSessionImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="WSMAN_API_HANDLE"><code>typealias WSMAN_API_HANDLE = Long</code></div>
+<div class="d" id="WSMAN_AUTHENTICATION_CREDENTIALS"><code>class WSMAN_AUTHENTICATION_CREDENTIALS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_authentication_credentials">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var authenticationMechanism: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WSMAN_AUTHZ_QUOTA"><code>class WSMAN_AUTHZ_QUOTA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_authz_quota">Microsoft</a><ul><li><code>var maxAllowedConcurrentShells: UInt</code></li><li><code>var maxAllowedConcurrentOperations: UInt</code></li><li><code>var timeslotSize: UInt</code></li><li><code>var maxAllowedOperationsPerTimeslot: UInt</code></li></ul></div>
+<div class="d" id="WSMAN_CERTIFICATE_DETAILS"><code>class WSMAN_CERTIFICATE_DETAILS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_certificate_details">Microsoft</a><ul><li><code>var subject: COpaquePointer?</code></li><li><code>var issuerName: COpaquePointer?</code></li><li><code>var issuerThumbprint: COpaquePointer?</code></li><li><code>var subjectName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_COMMAND_ARG_SET"><code>class WSMAN_COMMAND_ARG_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_command_arg_set">Microsoft</a><ul><li><code>var argsCount: UInt</code></li><li><code>var args: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_COMMAND_HANDLE"><code>typealias WSMAN_COMMAND_HANDLE = Long</code></div>
+<div class="d" id="WSMAN_CONNECT_DATA"><code>class WSMAN_CONNECT_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val data: WSMAN_DATA</code></li></ul></div>
+<div class="d" id="WSMAN_CREATE_SHELL_DATA"><code>class WSMAN_CREATE_SHELL_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val data: WSMAN_DATA</code></li></ul></div>
+<div class="d" id="WSMAN_DATA"><code>class WSMAN_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_data">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var type: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WSMAN_DATA_BINARY"><code>class WSMAN_DATA_BINARY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_data_binary">Microsoft</a><ul><li><code>var dataLength: UInt</code></li><li><code>var data: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_DATA_TEXT"><code>class WSMAN_DATA_TEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_data_text">Microsoft</a><ul><li><code>var bufferLength: UInt</code></li><li><code>var buffer: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_ENVIRONMENT_VARIABLE"><code>class WSMAN_ENVIRONMENT_VARIABLE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_environment_variable">Microsoft</a><ul><li><code>var name: COpaquePointer?</code></li><li><code>var value: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_ENVIRONMENT_VARIABLE_SET"><code>class WSMAN_ENVIRONMENT_VARIABLE_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_environment_variable_set">Microsoft</a><ul><li><code>var varsCount: UInt</code></li><li><code>var vars: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_ERROR"><code>class WSMAN_ERROR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_error">Microsoft</a><ul><li><code>var code: UInt</code></li><li><code>var errorDetail: COpaquePointer?</code></li><li><code>var language: COpaquePointer?</code></li><li><code>var machineName: COpaquePointer?</code></li><li><code>var pluginName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_FILTER"><code>class WSMAN_FILTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_filter">Microsoft</a><ul><li><code>var filter: COpaquePointer?</code></li><li><code>var dialect: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_FRAGMENT"><code>class WSMAN_FRAGMENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_fragment">Microsoft</a><ul><li><code>var path: COpaquePointer?</code></li><li><code>var dialect: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_KEY"><code>class WSMAN_KEY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_key">Microsoft</a><ul><li><code>var key: COpaquePointer?</code></li><li><code>var value: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_OPERATION_HANDLE"><code>typealias WSMAN_OPERATION_HANDLE = Long</code></div>
+<div class="d" id="WSMAN_OPERATION_INFO"><code>class WSMAN_OPERATION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_operation_info">Microsoft</a><ul><li><code>val fragment: WSMAN_FRAGMENT</code></li><li><code>val filter: WSMAN_FILTER</code></li><li><code>val selectorSet: WSMAN_SELECTOR_SET</code></li><li><code>val optionSet: WSMAN_OPTION_SET</code></li><li><code>var reserved: COpaquePointer?</code></li><li><code>var version: UInt</code></li></ul></div>
+<div class="d" id="WSMAN_OPERATION_INFOEX"><code>class WSMAN_OPERATION_INFOEX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val fragment: WSMAN_FRAGMENT</code></li><li><code>val filter: WSMAN_FILTER</code></li><li><code>val selectorSet: WSMAN_SELECTOR_SET</code></li><li><code>val optionSet: WSMAN_OPTION_SETEX</code></li><li><code>var version: UInt</code></li><li><code>var uiLocale: COpaquePointer?</code></li><li><code>var dataLocale: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_OPTION"><code>class WSMAN_OPTION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_option">Microsoft</a><ul><li><code>var name: COpaquePointer?</code></li><li><code>var value: COpaquePointer?</code></li><li><code>var mustComply: Int</code></li></ul></div>
+<div class="d" id="WSMAN_OPTION_SET"><code>class WSMAN_OPTION_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_option_set">Microsoft</a><ul><li><code>var optionsCount: UInt</code></li><li><code>var options: COpaquePointer?</code></li><li><code>var optionsMustUnderstand: Int</code></li></ul></div>
+<div class="d" id="WSMAN_OPTION_SETEX"><code>class WSMAN_OPTION_SETEX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var optionsCount: UInt</code></li><li><code>var options: COpaquePointer?</code></li><li><code>var optionsMustUnderstand: Int</code></li><li><code>var optionTypes: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_PLUGIN_REQUEST"><code>class WSMAN_PLUGIN_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_plugin_request">Microsoft</a><ul><li><code>var senderDetails: COpaquePointer?</code></li><li><code>var locale: COpaquePointer?</code></li><li><code>var resourceUri: COpaquePointer?</code></li><li><code>var operationInfo: COpaquePointer?</code></li><li><code>var shutdownNotification: Int</code></li><li><code>var shutdownNotificationHandle: COpaquePointer?</code></li><li><code>var dataLocale: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_PROXY_INFO"><code>class WSMAN_PROXY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_proxy_info">Microsoft</a><ul><li><code>var accessType: UInt</code></li><li><code>val authenticationCredentials: WSMAN_AUTHENTICATION_CREDENTIALS</code></li></ul></div>
+<div class="d" id="WSMAN_RECEIVE_DATA_RESULT"><code>class WSMAN_RECEIVE_DATA_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_receive_data_result">Microsoft</a><ul><li><code>var streamId: COpaquePointer?</code></li><li><code>val streamData: WSMAN_DATA</code></li><li><code>var commandState: COpaquePointer?</code></li><li><code>var exitCode: UInt</code></li></ul></div>
+<div class="d" id="WSMAN_RESPONSE_DATA"><code>class WSMAN_RESPONSE_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_response_data">Microsoft</a><ul><li><code>val receiveData: WSMAN_RECEIVE_DATA_RESULT</code></li><li><code>val connectData: WSMAN_CONNECT_DATA</code></li><li><code>val createData: WSMAN_CREATE_SHELL_DATA</code></li></ul></div>
+<div class="d" id="WSMAN_SELECTOR_SET"><code>class WSMAN_SELECTOR_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_selector_set">Microsoft</a><ul><li><code>var numberKeys: UInt</code></li><li><code>var keys: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_SENDER_DETAILS"><code>class WSMAN_SENDER_DETAILS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_sender_details">Microsoft</a><ul><li><code>var senderName: COpaquePointer?</code></li><li><code>var authenticationMechanism: COpaquePointer?</code></li><li><code>var certificateDetails: COpaquePointer?</code></li><li><code>var clientToken: COpaquePointer?</code></li><li><code>var httpURL: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_SESSION_HANDLE"><code>typealias WSMAN_SESSION_HANDLE = Long</code></div>
+<div class="d" id="WSMAN_SHELL_ASYNC"><code>class WSMAN_SHELL_ASYNC(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_shell_async">Microsoft</a><ul><li><code>var operationContext: COpaquePointer?</code></li><li><code>var completionFunction: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_SHELL_DISCONNECT_INFO"><code>class WSMAN_SHELL_DISCONNECT_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_shell_disconnect_info">Microsoft</a><ul><li><code>var idleTimeoutMs: UInt</code></li></ul></div>
+<div class="d" id="WSMAN_SHELL_HANDLE"><code>typealias WSMAN_SHELL_HANDLE = Long</code></div>
+<div class="d" id="WSMAN_SHELL_STARTUP_INFO_V10"><code>class WSMAN_SHELL_STARTUP_INFO_V10(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_shell_startup_info_v10">Microsoft</a><ul><li><code>var inputStreamSet: COpaquePointer?</code></li><li><code>var outputStreamSet: COpaquePointer?</code></li><li><code>var idleTimeoutMs: UInt</code></li><li><code>var workingDirectory: COpaquePointer?</code></li><li><code>var variableSet: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_SHELL_STARTUP_INFO_V11"><code>class WSMAN_SHELL_STARTUP_INFO_V11(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_shell_startup_info_v11">Microsoft</a><ul><li><code>val Base: WSMAN_SHELL_STARTUP_INFO_V10</code></li><li><code>var name: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_STREAM_ID_SET"><code>class WSMAN_STREAM_ID_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_stream_id_set">Microsoft</a><ul><li><code>var streamIDsCount: UInt</code></li><li><code>var streamIDs: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSMAN_USERNAME_PASSWORD_CREDS"><code>class WSMAN_USERNAME_PASSWORD_CREDS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ns-wsman-wsman_username_password_creds">Microsoft</a><ul><li><code>var username: COpaquePointer?</code></li><li><code>var password: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WSManAuthenticationFlags"><code>typealias WSManAuthenticationFlags = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ne-wsman-wsmanauthenticationflags">Microsoft</a></div>
+<div class="d" id="WSManCallbackFlags"><code>typealias WSManCallbackFlags = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ne-wsman-wsmancallbackflags">Microsoft</a></div>
+<div class="d" id="WSManDataType"><code>typealias WSManDataType = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ne-wsman-wsmandatatype">Microsoft</a></div>
+<div class="d" id="WSManEnumFlags"><code>typealias WSManEnumFlags = Int</code></div>
+<div class="d" id="WSManProxyAccessType"><code>typealias WSManProxyAccessType = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ne-wsman-wsmanproxyaccesstype">Microsoft</a></div>
+<div class="d" id="WSManProxyAccessTypeFlags"><code>typealias WSManProxyAccessTypeFlags = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/ne-wsmandisp-wsmanproxyaccesstypeflags">Microsoft</a></div>
+<div class="d" id="WSManProxyAuthenticationFlags"><code>typealias WSManProxyAuthenticationFlags = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wsmandisp/ne-wsmandisp-wsmanproxyauthenticationflags">Microsoft</a></div>
+<div class="d" id="WSManSessionFlags"><code>typealias WSManSessionFlags = Int</code></div>
+<div class="d" id="WSManSessionOption"><code>typealias WSManSessionOption = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/ne-wsman-wsmansessionoption">Microsoft</a></div>
+<div class="d" id="WSManShellFlag"><code>typealias WSManShellFlag = Int</code></div>
+<h2>Functions</h2>
+<div class="d" id="WSManInitialize"><code>fun WSManInitialize(flags: UInt, apiHandle: CPointer&lt;*&gt;?): UInt<br>fun WSManInitialize(flags: UInt, apiHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmaninitialize">Microsoft</a></div>
+<div class="d" id="WSManDeinitialize"><code>fun WSManDeinitialize(apiHandle: Long, flags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmandeinitialize">Microsoft</a></div>
+<div class="d" id="WSManGetErrorMessage"><code>fun WSManGetErrorMessage(apiHandle: Long, flags: UInt, languageCode: CPointer&lt;*&gt;?, errorCode: UInt, messageLength: UInt, message: CPointer&lt;*&gt;?, messageLengthUsed: CPointer&lt;*&gt;?): UInt<br>fun WSManGetErrorMessage(apiHandle: Long, flags: UInt, languageCode: CValuesRef&lt;*&gt;?, errorCode: UInt, messageLength: UInt, message: CValuesRef&lt;*&gt;?, messageLengthUsed: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmangeterrormessage">Microsoft</a></div>
+<div class="d" id="WSManCreateSession"><code>fun WSManCreateSession(apiHandle: Long, connection: CPointer&lt;*&gt;?, flags: UInt, serverAuthenticationCredentials: CPointer&lt;*&gt;?, proxyInfo: CPointer&lt;*&gt;?, session: CPointer&lt;*&gt;?): UInt<br>fun WSManCreateSession(apiHandle: Long, connection: CValuesRef&lt;*&gt;?, flags: UInt, serverAuthenticationCredentials: CValuesRef&lt;*&gt;?, proxyInfo: CValuesRef&lt;*&gt;?, session: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmancreatesession">Microsoft</a></div>
+<div class="d" id="WSManCloseSession"><code>fun WSManCloseSession(session: Long, flags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanclosesession">Microsoft</a></div>
+<div class="d" id="WSManSetSessionOption"><code>fun WSManSetSessionOption(session: Long, option: Int, data: CPointer&lt;*&gt;?): UInt<br>fun WSManSetSessionOption(session: Long, option: Int, data: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmansetsessionoption">Microsoft</a></div>
+<div class="d" id="WSManGetSessionOptionAsDword"><code>fun WSManGetSessionOptionAsDword(session: Long, option: Int, value0: CPointer&lt;*&gt;?): UInt<br>fun WSManGetSessionOptionAsDword(session: Long, option: Int, value0: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmangetsessionoptionasdword">Microsoft</a></div>
+<div class="d" id="WSManGetSessionOptionAsString"><code>fun WSManGetSessionOptionAsString(session: Long, option: Int, stringLength: UInt, string: CPointer&lt;*&gt;?, stringLengthUsed: CPointer&lt;*&gt;?): UInt<br>fun WSManGetSessionOptionAsString(session: Long, option: Int, stringLength: UInt, string: CValuesRef&lt;*&gt;?, stringLengthUsed: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmangetsessionoptionasstring">Microsoft</a></div>
+<div class="d" id="WSManCloseOperation"><code>fun WSManCloseOperation(operationHandle: Long, flags: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmancloseoperation">Microsoft</a></div>
+<div class="d" id="WSManCreateShell"><code>fun WSManCreateShell(session: Long, flags: UInt, resourceUri: CPointer&lt;*&gt;?, startupInfo: CPointer&lt;*&gt;?, options: CPointer&lt;*&gt;?, createXml: CPointer&lt;*&gt;?, async: CPointer&lt;*&gt;?, shell: CPointer&lt;*&gt;?): Unit<br>fun WSManCreateShell(session: Long, flags: UInt, resourceUri: CValuesRef&lt;*&gt;?, startupInfo: CValuesRef&lt;*&gt;?, options: CValuesRef&lt;*&gt;?, createXml: CValuesRef&lt;*&gt;?, async: CValuesRef&lt;*&gt;?, shell: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmancreateshell">Microsoft</a></div>
+<div class="d" id="WSManRunShellCommand"><code>fun WSManRunShellCommand(shell: Long, flags: UInt, commandLine: CPointer&lt;*&gt;?, args: CPointer&lt;*&gt;?, options: CPointer&lt;*&gt;?, async: CPointer&lt;*&gt;?, command: CPointer&lt;*&gt;?): Unit<br>fun WSManRunShellCommand(shell: Long, flags: UInt, commandLine: CValuesRef&lt;*&gt;?, args: CValuesRef&lt;*&gt;?, options: CValuesRef&lt;*&gt;?, async: CValuesRef&lt;*&gt;?, command: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanrunshellcommand">Microsoft</a></div>
+<div class="d" id="WSManSignalShell"><code>fun WSManSignalShell(shell: Long, command: Long, flags: UInt, code: CPointer&lt;*&gt;?, async: CPointer&lt;*&gt;?, signalOperation: CPointer&lt;*&gt;?): Unit<br>fun WSManSignalShell(shell: Long, command: Long, flags: UInt, code: CValuesRef&lt;*&gt;?, async: CValuesRef&lt;*&gt;?, signalOperation: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmansignalshell">Microsoft</a></div>
+<div class="d" id="WSManReceiveShellOutput"><code>fun WSManReceiveShellOutput(shell: Long, command: Long, flags: UInt, desiredStreamSet: CPointer&lt;*&gt;?, async: CPointer&lt;*&gt;?, receiveOperation: CPointer&lt;*&gt;?): Unit<br>fun WSManReceiveShellOutput(shell: Long, command: Long, flags: UInt, desiredStreamSet: CValuesRef&lt;*&gt;?, async: CValuesRef&lt;*&gt;?, receiveOperation: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanreceiveshelloutput">Microsoft</a></div>
+<div class="d" id="WSManSendShellInput"><code>fun WSManSendShellInput(shell: Long, command: Long, flags: UInt, streamId: CPointer&lt;*&gt;?, streamData: CPointer&lt;*&gt;?, endOfStream: Int, async: CPointer&lt;*&gt;?, sendOperation: CPointer&lt;*&gt;?): Unit<br>fun WSManSendShellInput(shell: Long, command: Long, flags: UInt, streamId: CValuesRef&lt;*&gt;?, streamData: CValuesRef&lt;*&gt;?, endOfStream: Int, async: CValuesRef&lt;*&gt;?, sendOperation: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmansendshellinput">Microsoft</a></div>
+<div class="d" id="WSManCloseCommand"><code>fun WSManCloseCommand(commandHandle: Long, flags: UInt, async: CPointer&lt;*&gt;?): Unit<br>fun WSManCloseCommand(commandHandle: Long, flags: UInt, async: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanclosecommand">Microsoft</a></div>
+<div class="d" id="WSManCloseShell"><code>fun WSManCloseShell(shellHandle: Long, flags: UInt, async: CPointer&lt;*&gt;?): Unit<br>fun WSManCloseShell(shellHandle: Long, flags: UInt, async: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmancloseshell">Microsoft</a></div>
+<div class="d" id="WSManCreateShellEx"><code>fun WSManCreateShellEx(session: Long, flags: UInt, resourceUri: CPointer&lt;*&gt;?, shellId: CPointer&lt;*&gt;?, startupInfo: CPointer&lt;*&gt;?, options: CPointer&lt;*&gt;?, createXml: CPointer&lt;*&gt;?, async: CPointer&lt;*&gt;?, shell: CPointer&lt;*&gt;?): Unit<br>fun WSManCreateShellEx(session: Long, flags: UInt, resourceUri: CValuesRef&lt;*&gt;?, shellId: CValuesRef&lt;*&gt;?, startupInfo: CValuesRef&lt;*&gt;?, options: CValuesRef&lt;*&gt;?, createXml: CValuesRef&lt;*&gt;?, async: CValuesRef&lt;*&gt;?, shell: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmancreateshellex">Microsoft</a></div>
+<div class="d" id="WSManRunShellCommandEx"><code>fun WSManRunShellCommandEx(shell: Long, flags: UInt, commandId: CPointer&lt;*&gt;?, commandLine: CPointer&lt;*&gt;?, args: CPointer&lt;*&gt;?, options: CPointer&lt;*&gt;?, async: CPointer&lt;*&gt;?, command: CPointer&lt;*&gt;?): Unit<br>fun WSManRunShellCommandEx(shell: Long, flags: UInt, commandId: CValuesRef&lt;*&gt;?, commandLine: CValuesRef&lt;*&gt;?, args: CValuesRef&lt;*&gt;?, options: CValuesRef&lt;*&gt;?, async: CValuesRef&lt;*&gt;?, command: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanrunshellcommandex">Microsoft</a></div>
+<div class="d" id="WSManDisconnectShell"><code>fun WSManDisconnectShell(shell: Long, flags: UInt, disconnectInfo: CPointer&lt;*&gt;?, async: CPointer&lt;*&gt;?): Unit<br>fun WSManDisconnectShell(shell: Long, flags: UInt, disconnectInfo: CValuesRef&lt;*&gt;?, async: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmandisconnectshell">Microsoft</a></div>
+<div class="d" id="WSManReconnectShell"><code>fun WSManReconnectShell(shell: Long, flags: UInt, async: CPointer&lt;*&gt;?): Unit<br>fun WSManReconnectShell(shell: Long, flags: UInt, async: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanreconnectshell">Microsoft</a></div>
+<div class="d" id="WSManReconnectShellCommand"><code>fun WSManReconnectShellCommand(commandHandle: Long, flags: UInt, async: CPointer&lt;*&gt;?): Unit<br>fun WSManReconnectShellCommand(commandHandle: Long, flags: UInt, async: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanreconnectshellcommand">Microsoft</a></div>
+<div class="d" id="WSManConnectShell"><code>fun WSManConnectShell(session: Long, flags: UInt, resourceUri: CPointer&lt;*&gt;?, shellID: CPointer&lt;*&gt;?, options: CPointer&lt;*&gt;?, connectXml: CPointer&lt;*&gt;?, async: CPointer&lt;*&gt;?, shell: CPointer&lt;*&gt;?): Unit<br>fun WSManConnectShell(session: Long, flags: UInt, resourceUri: CValuesRef&lt;*&gt;?, shellID: CValuesRef&lt;*&gt;?, options: CValuesRef&lt;*&gt;?, connectXml: CValuesRef&lt;*&gt;?, async: CValuesRef&lt;*&gt;?, shell: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanconnectshell">Microsoft</a></div>
+<div class="d" id="WSManConnectShellCommand"><code>fun WSManConnectShellCommand(shell: Long, flags: UInt, commandID: CPointer&lt;*&gt;?, options: CPointer&lt;*&gt;?, connectXml: CPointer&lt;*&gt;?, async: CPointer&lt;*&gt;?, command: CPointer&lt;*&gt;?): Unit<br>fun WSManConnectShellCommand(shell: Long, flags: UInt, commandID: CValuesRef&lt;*&gt;?, options: CValuesRef&lt;*&gt;?, connectXml: CValuesRef&lt;*&gt;?, async: CValuesRef&lt;*&gt;?, command: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanconnectshellcommand">Microsoft</a></div>
+<div class="d" id="WSManPluginReportContext"><code>fun WSManPluginReportContext(requestDetails: CPointer&lt;*&gt;?, flags: UInt, context: CPointer&lt;*&gt;?): UInt<br>fun WSManPluginReportContext(requestDetails: CValuesRef&lt;*&gt;?, flags: UInt, context: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanpluginreportcontext">Microsoft</a></div>
+<div class="d" id="WSManPluginReceiveResult"><code>fun WSManPluginReceiveResult(requestDetails: CPointer&lt;*&gt;?, flags: UInt, stream: CPointer&lt;*&gt;?, streamResult: CPointer&lt;*&gt;?, commandState: CPointer&lt;*&gt;?, exitCode: UInt): UInt<br>fun WSManPluginReceiveResult(requestDetails: CValuesRef&lt;*&gt;?, flags: UInt, stream: CValuesRef&lt;*&gt;?, streamResult: CValuesRef&lt;*&gt;?, commandState: CValuesRef&lt;*&gt;?, exitCode: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanpluginreceiveresult">Microsoft</a></div>
+<div class="d" id="WSManPluginOperationComplete"><code>fun WSManPluginOperationComplete(requestDetails: CPointer&lt;*&gt;?, flags: UInt, errorCode: UInt, extendedInformation: CPointer&lt;*&gt;?): UInt<br>fun WSManPluginOperationComplete(requestDetails: CValuesRef&lt;*&gt;?, flags: UInt, errorCode: UInt, extendedInformation: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanpluginoperationcomplete">Microsoft</a></div>
+<div class="d" id="WSManPluginGetOperationParameters"><code>fun WSManPluginGetOperationParameters(requestDetails: CPointer&lt;*&gt;?, flags: UInt, data: CPointer&lt;*&gt;?): UInt<br>fun WSManPluginGetOperationParameters(requestDetails: CValuesRef&lt;*&gt;?, flags: UInt, data: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanplugingetoperationparameters">Microsoft</a></div>
+<div class="d" id="WSManPluginGetConfiguration"><code>fun WSManPluginGetConfiguration(pluginContext: CPointer&lt;*&gt;?, flags: UInt, data: CPointer&lt;*&gt;?): UInt<br>fun WSManPluginGetConfiguration(pluginContext: CValuesRef&lt;*&gt;?, flags: UInt, data: CValuesRef&lt;*&gt;?): UInt</code></div>
+<div class="d" id="WSManPluginReportCompletion"><code>fun WSManPluginReportCompletion(pluginContext: CPointer&lt;*&gt;?, flags: UInt): UInt<br>fun WSManPluginReportCompletion(pluginContext: CValuesRef&lt;*&gt;?, flags: UInt): UInt</code></div>
+<div class="d" id="WSManPluginFreeRequestDetails"><code>fun WSManPluginFreeRequestDetails(requestDetails: CPointer&lt;*&gt;?): UInt<br>fun WSManPluginFreeRequestDetails(requestDetails: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanpluginfreerequestdetails">Microsoft</a></div>
+<div class="d" id="WSManPluginAuthzUserComplete"><code>fun WSManPluginAuthzUserComplete(senderDetails: CPointer&lt;*&gt;?, flags: UInt, userAuthorizationContext: CPointer&lt;*&gt;?, impersonationToken: CPointer&lt;*&gt;?, userIsAdministrator: Int, errorCode: UInt, extendedErrorInformation: CPointer&lt;*&gt;?): UInt<br>fun WSManPluginAuthzUserComplete(senderDetails: CValuesRef&lt;*&gt;?, flags: UInt, userAuthorizationContext: CValuesRef&lt;*&gt;?, impersonationToken: CValuesRef&lt;*&gt;?, userIsAdministrator: Int, errorCode: UInt, extendedErrorInformation: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanpluginauthzusercomplete">Microsoft</a></div>
+<div class="d" id="WSManPluginAuthzOperationComplete"><code>fun WSManPluginAuthzOperationComplete(senderDetails: CPointer&lt;*&gt;?, flags: UInt, userAuthorizationContext: CPointer&lt;*&gt;?, errorCode: UInt, extendedErrorInformation: CPointer&lt;*&gt;?): UInt<br>fun WSManPluginAuthzOperationComplete(senderDetails: CValuesRef&lt;*&gt;?, flags: UInt, userAuthorizationContext: CValuesRef&lt;*&gt;?, errorCode: UInt, extendedErrorInformation: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanpluginauthzoperationcomplete">Microsoft</a></div>
+<div class="d" id="WSManPluginAuthzQueryQuotaComplete"><code>fun WSManPluginAuthzQueryQuotaComplete(senderDetails: CPointer&lt;*&gt;?, flags: UInt, quota: CPointer&lt;*&gt;?, errorCode: UInt, extendedErrorInformation: CPointer&lt;*&gt;?): UInt<br>fun WSManPluginAuthzQueryQuotaComplete(senderDetails: CValuesRef&lt;*&gt;?, flags: UInt, quota: CValuesRef&lt;*&gt;?, errorCode: UInt, extendedErrorInformation: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wsman/nf-wsman-wsmanpluginauthzqueryquotacomplete">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="WSMAN_FLAG_REQUESTED_API_VERSION_1_0"><code>const val WSMAN_FLAG_REQUESTED_API_VERSION_1_0: UInt = 0x0u</code></div>
+<div class="d" id="WSMAN_FLAG_REQUESTED_API_VERSION_1_1"><code>const val WSMAN_FLAG_REQUESTED_API_VERSION_1_1: UInt = 0x1u</code></div>
+<div class="d" id="WSMAN_OPERATION_INFOV1"><code>const val WSMAN_OPERATION_INFOV1: UInt = 0x0u</code></div>
+<div class="d" id="WSMAN_OPERATION_INFOV2"><code>const val WSMAN_OPERATION_INFOV2: UInt = 0xaabbccddu</code></div>
+<div class="d" id="WSMAN_DEFAULT_TIMEOUT_MS"><code>const val WSMAN_DEFAULT_TIMEOUT_MS: UInt = 0xea60u</code></div>
+<div class="d" id="WSMAN_STREAM_ID_STDIN"><code>const val WSMAN_STREAM_ID_STDIN: String = &quot;stdin&quot;</code></div>
+<div class="d" id="WSMAN_STREAM_ID_STDOUT"><code>const val WSMAN_STREAM_ID_STDOUT: String = &quot;stdout&quot;</code></div>
+<div class="d" id="WSMAN_STREAM_ID_STDERR"><code>const val WSMAN_STREAM_ID_STDERR: String = &quot;stderr&quot;</code></div>
+<div class="d" id="WSMAN_SHELL_NS"><code>const val WSMAN_SHELL_NS: String = &quot;http://schemas.microsoft.com/wbem/wsman/1/windows/shell&quot;</code></div>
+<div class="d" id="WSMAN_CMDSHELL_OPTION_CODEPAGE"><code>const val WSMAN_CMDSHELL_OPTION_CODEPAGE: String = &quot;WINRS_CODEPAGE&quot;</code></div>
+<div class="d" id="WSMAN_SHELL_OPTION_NOPROFILE"><code>const val WSMAN_SHELL_OPTION_NOPROFILE: String = &quot;WINRS_NOPROFILE&quot;</code></div>
+<div class="d" id="WSMAN_CMDSHELL_OPTION_CONSOLEMODE_STDIN"><code>const val WSMAN_CMDSHELL_OPTION_CONSOLEMODE_STDIN: String = &quot;WINRS_CONSOLEMODE_STDIN&quot;</code></div>
+<div class="d" id="WSMAN_CMDSHELL_OPTION_SKIP_CMD_SHELL"><code>const val WSMAN_CMDSHELL_OPTION_SKIP_CMD_SHELL: String = &quot;WINRS_SKIP_CMD_SHELL&quot;</code></div>
+<div class="d" id="WSMAN_FLAG_RECEIVE_RESULT_NO_MORE_DATA"><code>const val WSMAN_FLAG_RECEIVE_RESULT_NO_MORE_DATA: UInt = 0x1u</code></div>
+<div class="d" id="WSMAN_FLAG_RECEIVE_FLUSH"><code>const val WSMAN_FLAG_RECEIVE_FLUSH: UInt = 0x2u</code></div>
+<div class="d" id="WSMAN_FLAG_RECEIVE_RESULT_DATA_BOUNDARY"><code>const val WSMAN_FLAG_RECEIVE_RESULT_DATA_BOUNDARY: UInt = 0x4u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_MAX_ENVELOPE_SIZE"><code>const val WSMAN_PLUGIN_PARAMS_MAX_ENVELOPE_SIZE: UInt = 0x1u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_TIMEOUT"><code>const val WSMAN_PLUGIN_PARAMS_TIMEOUT: UInt = 0x2u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_REMAINING_RESULT_SIZE"><code>const val WSMAN_PLUGIN_PARAMS_REMAINING_RESULT_SIZE: UInt = 0x3u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_LARGEST_RESULT_SIZE"><code>const val WSMAN_PLUGIN_PARAMS_LARGEST_RESULT_SIZE: UInt = 0x4u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_GET_REQUESTED_LOCALE"><code>const val WSMAN_PLUGIN_PARAMS_GET_REQUESTED_LOCALE: UInt = 0x5u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_GET_REQUESTED_DATA_LOCALE"><code>const val WSMAN_PLUGIN_PARAMS_GET_REQUESTED_DATA_LOCALE: UInt = 0x6u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_SHAREDHOST"><code>const val WSMAN_PLUGIN_PARAMS_SHAREDHOST: UInt = 0x1u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_RUNAS_USER"><code>const val WSMAN_PLUGIN_PARAMS_RUNAS_USER: UInt = 0x2u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_AUTORESTART"><code>const val WSMAN_PLUGIN_PARAMS_AUTORESTART: UInt = 0x3u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_HOSTIDLETIMEOUTSECONDS"><code>const val WSMAN_PLUGIN_PARAMS_HOSTIDLETIMEOUTSECONDS: UInt = 0x4u</code></div>
+<div class="d" id="WSMAN_PLUGIN_PARAMS_NAME"><code>const val WSMAN_PLUGIN_PARAMS_NAME: UInt = 0x5u</code></div>
+<div class="d" id="WSMAN_PLUGIN_STARTUP_REQUEST_RECEIVED"><code>const val WSMAN_PLUGIN_STARTUP_REQUEST_RECEIVED: UInt = 0x0u</code></div>
+<div class="d" id="WSMAN_PLUGIN_STARTUP_AUTORESTARTED_REBOOT"><code>const val WSMAN_PLUGIN_STARTUP_AUTORESTARTED_REBOOT: UInt = 0x1u</code></div>
+<div class="d" id="WSMAN_PLUGIN_STARTUP_AUTORESTARTED_CRASH"><code>const val WSMAN_PLUGIN_STARTUP_AUTORESTARTED_CRASH: UInt = 0x2u</code></div>
+<div class="d" id="WSMAN_PLUGIN_SHUTDOWN_SYSTEM"><code>const val WSMAN_PLUGIN_SHUTDOWN_SYSTEM: UInt = 0x1u</code></div>
+<div class="d" id="WSMAN_PLUGIN_SHUTDOWN_SERVICE"><code>const val WSMAN_PLUGIN_SHUTDOWN_SERVICE: UInt = 0x2u</code></div>
+<div class="d" id="WSMAN_PLUGIN_SHUTDOWN_IISHOST"><code>const val WSMAN_PLUGIN_SHUTDOWN_IISHOST: UInt = 0x3u</code></div>
+<div class="d" id="WSMAN_PLUGIN_SHUTDOWN_IDLETIMEOUT_ELAPSED"><code>const val WSMAN_PLUGIN_SHUTDOWN_IDLETIMEOUT_ELAPSED: UInt = 0x4u</code></div>
+<div class="d" id="WSMAN_FLAG_SEND_NO_MORE_DATA"><code>const val WSMAN_FLAG_SEND_NO_MORE_DATA: UInt = 0x1u</code></div>
+<div class="d" id="ERROR_WSMAN_RESOURCE_NOT_FOUND"><code>const val ERROR_WSMAN_RESOURCE_NOT_FOUND: UInt = 0x80338000u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_ACTIONURI"><code>const val ERROR_WSMAN_INVALID_ACTIONURI: UInt = 0x80338001u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_URI"><code>const val ERROR_WSMAN_INVALID_URI: UInt = 0x80338002u</code></div>
+<div class="d" id="ERROR_WSMAN_PROVIDER_FAILURE"><code>const val ERROR_WSMAN_PROVIDER_FAILURE: UInt = 0x80338003u</code></div>
+<div class="d" id="ERROR_WSMAN_BATCH_COMPLETE"><code>const val ERROR_WSMAN_BATCH_COMPLETE: UInt = 0x80338004u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_CORRUPTED"><code>const val ERROR_WSMAN_CONFIG_CORRUPTED: UInt = 0x80338005u</code></div>
+<div class="d" id="ERROR_WSMAN_PULL_IN_PROGRESS"><code>const val ERROR_WSMAN_PULL_IN_PROGRESS: UInt = 0x80338006u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATION_CLOSED"><code>const val ERROR_WSMAN_ENUMERATION_CLOSED: UInt = 0x80338007u</code></div>
+<div class="d" id="ERROR_WSMAN_SUBSCRIPTION_CLOSED"><code>const val ERROR_WSMAN_SUBSCRIPTION_CLOSED: UInt = 0x80338008u</code></div>
+<div class="d" id="ERROR_WSMAN_SUBSCRIPTION_CLOSE_IN_PROGRESS"><code>const val ERROR_WSMAN_SUBSCRIPTION_CLOSE_IN_PROGRESS: UInt = 0x80338009u</code></div>
+<div class="d" id="ERROR_WSMAN_SUBSCRIPTION_CLIENT_DID_NOT_CALL_WITHIN_HEARTBEAT"><code>const val ERROR_WSMAN_SUBSCRIPTION_CLIENT_DID_NOT_CALL_WITHIN_HEARTBEAT: UInt = 0x8033800au</code></div>
+<div class="d" id="ERROR_WSMAN_SUBSCRIPTION_NO_HEARTBEAT"><code>const val ERROR_WSMAN_SUBSCRIPTION_NO_HEARTBEAT: UInt = 0x8033800bu</code></div>
+<div class="d" id="ERROR_WSMAN_UNSUPPORTED_TIMEOUT"><code>const val ERROR_WSMAN_UNSUPPORTED_TIMEOUT: UInt = 0x8033800cu</code></div>
+<div class="d" id="ERROR_WSMAN_SOAP_VERSION_MISMATCH"><code>const val ERROR_WSMAN_SOAP_VERSION_MISMATCH: UInt = 0x8033800du</code></div>
+<div class="d" id="ERROR_WSMAN_SOAP_DATA_ENCODING_UNKNOWN"><code>const val ERROR_WSMAN_SOAP_DATA_ENCODING_UNKNOWN: UInt = 0x8033800eu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_MESSAGE_INFORMATION_HEADER"><code>const val ERROR_WSMAN_INVALID_MESSAGE_INFORMATION_HEADER: UInt = 0x8033800fu</code></div>
+<div class="d" id="ERROR_WSMAN_SOAP_FAULT_MUST_UNDERSTAND"><code>const val ERROR_WSMAN_SOAP_FAULT_MUST_UNDERSTAND: UInt = 0x80338010u</code></div>
+<div class="d" id="ERROR_WSMAN_MESSAGE_INFORMATION_HEADER_REQUIRED"><code>const val ERROR_WSMAN_MESSAGE_INFORMATION_HEADER_REQUIRED: UInt = 0x80338011u</code></div>
+<div class="d" id="ERROR_WSMAN_DESTINATION_UNREACHABLE"><code>const val ERROR_WSMAN_DESTINATION_UNREACHABLE: UInt = 0x80338012u</code></div>
+<div class="d" id="ERROR_WSMAN_ACTION_NOT_SUPPORTED"><code>const val ERROR_WSMAN_ACTION_NOT_SUPPORTED: UInt = 0x80338013u</code></div>
+<div class="d" id="ERROR_WSMAN_ENDPOINT_UNAVAILABLE"><code>const val ERROR_WSMAN_ENDPOINT_UNAVAILABLE: UInt = 0x80338014u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_REPRESENTATION"><code>const val ERROR_WSMAN_INVALID_REPRESENTATION: UInt = 0x80338015u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_INVALID_EXPIRATION_TIME"><code>const val ERROR_WSMAN_ENUMERATE_INVALID_EXPIRATION_TIME: UInt = 0x80338016u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_UNSUPPORTED_EXPIRATION_TIME"><code>const val ERROR_WSMAN_ENUMERATE_UNSUPPORTED_EXPIRATION_TIME: UInt = 0x80338017u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_FILTERING_NOT_SUPPORTED"><code>const val ERROR_WSMAN_ENUMERATE_FILTERING_NOT_SUPPORTED: UInt = 0x80338018u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_FILTER_DIALECT_REQUESTED_UNAVAILABLE"><code>const val ERROR_WSMAN_ENUMERATE_FILTER_DIALECT_REQUESTED_UNAVAILABLE: UInt = 0x80338019u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_CANNOT_PROCESS_FILTER"><code>const val ERROR_WSMAN_ENUMERATE_CANNOT_PROCESS_FILTER: UInt = 0x8033801au</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_INVALID_ENUMERATION_CONTEXT"><code>const val ERROR_WSMAN_ENUMERATE_INVALID_ENUMERATION_CONTEXT: UInt = 0x8033801bu</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_TIMED_OUT"><code>const val ERROR_WSMAN_ENUMERATE_TIMED_OUT: UInt = 0x8033801cu</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_UNABLE_TO_RENEW"><code>const val ERROR_WSMAN_ENUMERATE_UNABLE_TO_RENEW: UInt = 0x8033801du</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_DELIVERY_MODE_REQUESTED_UNAVAILABLE"><code>const val ERROR_WSMAN_EVENTING_DELIVERY_MODE_REQUESTED_UNAVAILABLE: UInt = 0x8033801eu</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INVALID_EXPIRATION_TIME"><code>const val ERROR_WSMAN_EVENTING_INVALID_EXPIRATION_TIME: UInt = 0x8033801fu</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_UNSUPPORTED_EXPIRATION_TYPE"><code>const val ERROR_WSMAN_EVENTING_UNSUPPORTED_EXPIRATION_TYPE: UInt = 0x80338020u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_FILTERING_NOT_SUPPORTED"><code>const val ERROR_WSMAN_EVENTING_FILTERING_NOT_SUPPORTED: UInt = 0x80338021u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_FILTERING_REQUESTED_UNAVAILABLE"><code>const val ERROR_WSMAN_EVENTING_FILTERING_REQUESTED_UNAVAILABLE: UInt = 0x80338022u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_SOURCE_UNABLE_TO_PROCESS"><code>const val ERROR_WSMAN_EVENTING_SOURCE_UNABLE_TO_PROCESS: UInt = 0x80338023u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_UNABLE_TO_RENEW"><code>const val ERROR_WSMAN_EVENTING_UNABLE_TO_RENEW: UInt = 0x80338024u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INVALID_MESSAGE"><code>const val ERROR_WSMAN_EVENTING_INVALID_MESSAGE: UInt = 0x80338025u</code></div>
+<div class="d" id="ERROR_WSMAN_ENVELOPE_TOO_LARGE"><code>const val ERROR_WSMAN_ENVELOPE_TOO_LARGE: UInt = 0x80338026u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_SOAP_BODY"><code>const val ERROR_WSMAN_INVALID_SOAP_BODY: UInt = 0x80338027u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_RESUMPTION_CONTEXT"><code>const val ERROR_WSMAN_INVALID_RESUMPTION_CONTEXT: UInt = 0x80338028u</code></div>
+<div class="d" id="ERROR_WSMAN_OPERATION_TIMEDOUT"><code>const val ERROR_WSMAN_OPERATION_TIMEDOUT: UInt = 0x80338029u</code></div>
+<div class="d" id="ERROR_WSMAN_RESUMPTION_NOT_SUPPORTED"><code>const val ERROR_WSMAN_RESUMPTION_NOT_SUPPORTED: UInt = 0x8033802au</code></div>
+<div class="d" id="ERROR_WSMAN_RESUMPTION_TYPE_NOT_SUPPORTED"><code>const val ERROR_WSMAN_RESUMPTION_TYPE_NOT_SUPPORTED: UInt = 0x8033802bu</code></div>
+<div class="d" id="ERROR_WSMAN_UNSUPPORTED_ENCODING"><code>const val ERROR_WSMAN_UNSUPPORTED_ENCODING: UInt = 0x8033802cu</code></div>
+<div class="d" id="ERROR_WSMAN_URI_LIMIT"><code>const val ERROR_WSMAN_URI_LIMIT: UInt = 0x8033802du</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_PROPOSED_ID"><code>const val ERROR_WSMAN_INVALID_PROPOSED_ID: UInt = 0x8033802eu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_BATCH_PARAMETER"><code>const val ERROR_WSMAN_INVALID_BATCH_PARAMETER: UInt = 0x8033802fu</code></div>
+<div class="d" id="ERROR_WSMAN_NO_ACK"><code>const val ERROR_WSMAN_NO_ACK: UInt = 0x80338030u</code></div>
+<div class="d" id="ERROR_WSMAN_ACTION_MISMATCH"><code>const val ERROR_WSMAN_ACTION_MISMATCH: UInt = 0x80338031u</code></div>
+<div class="d" id="ERROR_WSMAN_CONCURRENCY"><code>const val ERROR_WSMAN_CONCURRENCY: UInt = 0x80338032u</code></div>
+<div class="d" id="ERROR_WSMAN_ALREADY_EXISTS"><code>const val ERROR_WSMAN_ALREADY_EXISTS: UInt = 0x80338033u</code></div>
+<div class="d" id="ERROR_WSMAN_DELIVERY_REFUSED"><code>const val ERROR_WSMAN_DELIVERY_REFUSED: UInt = 0x80338034u</code></div>
+<div class="d" id="ERROR_WSMAN_ENCODING_LIMIT"><code>const val ERROR_WSMAN_ENCODING_LIMIT: UInt = 0x80338035u</code></div>
+<div class="d" id="ERROR_WSMAN_FAILED_AUTHENTICATION"><code>const val ERROR_WSMAN_FAILED_AUTHENTICATION: UInt = 0x80338036u</code></div>
+<div class="d" id="ERROR_WSMAN_INCOMPATIBLE_EPR"><code>const val ERROR_WSMAN_INCOMPATIBLE_EPR: UInt = 0x80338037u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_BOOKMARK"><code>const val ERROR_WSMAN_INVALID_BOOKMARK: UInt = 0x80338038u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_OPTIONS"><code>const val ERROR_WSMAN_INVALID_OPTIONS: UInt = 0x80338039u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_PARAMETER"><code>const val ERROR_WSMAN_INVALID_PARAMETER: UInt = 0x8033803au</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_RESOURCE_URI"><code>const val ERROR_WSMAN_INVALID_RESOURCE_URI: UInt = 0x8033803bu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_SYSTEM"><code>const val ERROR_WSMAN_INVALID_SYSTEM: UInt = 0x8033803cu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_SELECTORS"><code>const val ERROR_WSMAN_INVALID_SELECTORS: UInt = 0x8033803du</code></div>
+<div class="d" id="ERROR_WSMAN_METADATA_REDIRECT"><code>const val ERROR_WSMAN_METADATA_REDIRECT: UInt = 0x8033803eu</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_LIMIT"><code>const val ERROR_WSMAN_QUOTA_LIMIT: UInt = 0x8033803fu</code></div>
+<div class="d" id="ERROR_WSMAN_RENAME_FAILURE"><code>const val ERROR_WSMAN_RENAME_FAILURE: UInt = 0x80338040u</code></div>
+<div class="d" id="ERROR_WSMAN_SCHEMA_VALIDATION_ERROR"><code>const val ERROR_WSMAN_SCHEMA_VALIDATION_ERROR: UInt = 0x80338041u</code></div>
+<div class="d" id="ERROR_WSMAN_UNSUPPORTED_FEATURE"><code>const val ERROR_WSMAN_UNSUPPORTED_FEATURE: UInt = 0x80338042u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_XML"><code>const val ERROR_WSMAN_INVALID_XML: UInt = 0x80338043u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_KEY"><code>const val ERROR_WSMAN_INVALID_KEY: UInt = 0x80338044u</code></div>
+<div class="d" id="ERROR_WSMAN_DELIVER_IN_PROGRESS"><code>const val ERROR_WSMAN_DELIVER_IN_PROGRESS: UInt = 0x80338045u</code></div>
+<div class="d" id="ERROR_WSMAN_SYSTEM_NOT_FOUND"><code>const val ERROR_WSMAN_SYSTEM_NOT_FOUND: UInt = 0x80338046u</code></div>
+<div class="d" id="ERROR_WSMAN_MAX_ENVELOPE_SIZE"><code>const val ERROR_WSMAN_MAX_ENVELOPE_SIZE: UInt = 0x80338047u</code></div>
+<div class="d" id="ERROR_WSMAN_MAX_ENVELOPE_SIZE_EXCEEDED"><code>const val ERROR_WSMAN_MAX_ENVELOPE_SIZE_EXCEEDED: UInt = 0x80338048u</code></div>
+<div class="d" id="ERROR_WSMAN_SERVER_ENVELOPE_LIMIT"><code>const val ERROR_WSMAN_SERVER_ENVELOPE_LIMIT: UInt = 0x80338049u</code></div>
+<div class="d" id="ERROR_WSMAN_SELECTOR_LIMIT"><code>const val ERROR_WSMAN_SELECTOR_LIMIT: UInt = 0x8033804au</code></div>
+<div class="d" id="ERROR_WSMAN_OPTION_LIMIT"><code>const val ERROR_WSMAN_OPTION_LIMIT: UInt = 0x8033804bu</code></div>
+<div class="d" id="ERROR_WSMAN_CHARACTER_SET"><code>const val ERROR_WSMAN_CHARACTER_SET: UInt = 0x8033804cu</code></div>
+<div class="d" id="ERROR_WSMAN_UNREPORTABLE_SUCCESS"><code>const val ERROR_WSMAN_UNREPORTABLE_SUCCESS: UInt = 0x8033804du</code></div>
+<div class="d" id="ERROR_WSMAN_WHITESPACE"><code>const val ERROR_WSMAN_WHITESPACE: UInt = 0x8033804eu</code></div>
+<div class="d" id="ERROR_WSMAN_FILTERING_REQUIRED"><code>const val ERROR_WSMAN_FILTERING_REQUIRED: UInt = 0x8033804fu</code></div>
+<div class="d" id="ERROR_WSMAN_BOOKMARK_EXPIRED"><code>const val ERROR_WSMAN_BOOKMARK_EXPIRED: UInt = 0x80338050u</code></div>
+<div class="d" id="ERROR_WSMAN_OPTIONS_NOT_SUPPORTED"><code>const val ERROR_WSMAN_OPTIONS_NOT_SUPPORTED: UInt = 0x80338051u</code></div>
+<div class="d" id="ERROR_WSMAN_OPTIONS_INVALID_NAME"><code>const val ERROR_WSMAN_OPTIONS_INVALID_NAME: UInt = 0x80338052u</code></div>
+<div class="d" id="ERROR_WSMAN_OPTIONS_INVALID_VALUE"><code>const val ERROR_WSMAN_OPTIONS_INVALID_VALUE: UInt = 0x80338053u</code></div>
+<div class="d" id="ERROR_WSMAN_PARAMETER_TYPE_MISMATCH"><code>const val ERROR_WSMAN_PARAMETER_TYPE_MISMATCH: UInt = 0x80338054u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_PARAMETER_NAME"><code>const val ERROR_WSMAN_INVALID_PARAMETER_NAME: UInt = 0x80338055u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_XML_VALUES"><code>const val ERROR_WSMAN_INVALID_XML_VALUES: UInt = 0x80338056u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_XML_MISSING_VALUES"><code>const val ERROR_WSMAN_INVALID_XML_MISSING_VALUES: UInt = 0x80338057u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_XML_NAMESPACE"><code>const val ERROR_WSMAN_INVALID_XML_NAMESPACE: UInt = 0x80338058u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_XML_FRAGMENT"><code>const val ERROR_WSMAN_INVALID_XML_FRAGMENT: UInt = 0x80338059u</code></div>
+<div class="d" id="ERROR_WSMAN_INSUFFCIENT_SELECTORS"><code>const val ERROR_WSMAN_INSUFFCIENT_SELECTORS: UInt = 0x8033805au</code></div>
+<div class="d" id="ERROR_WSMAN_UNEXPECTED_SELECTORS"><code>const val ERROR_WSMAN_UNEXPECTED_SELECTORS: UInt = 0x8033805bu</code></div>
+<div class="d" id="ERROR_WSMAN_SELECTOR_TYPEMISMATCH"><code>const val ERROR_WSMAN_SELECTOR_TYPEMISMATCH: UInt = 0x8033805cu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_SELECTOR_VALUE"><code>const val ERROR_WSMAN_INVALID_SELECTOR_VALUE: UInt = 0x8033805du</code></div>
+<div class="d" id="ERROR_WSMAN_AMBIGUOUS_SELECTORS"><code>const val ERROR_WSMAN_AMBIGUOUS_SELECTORS: UInt = 0x8033805eu</code></div>
+<div class="d" id="ERROR_WSMAN_DUPLICATE_SELECTORS"><code>const val ERROR_WSMAN_DUPLICATE_SELECTORS: UInt = 0x8033805fu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_TARGET_SELECTORS"><code>const val ERROR_WSMAN_INVALID_TARGET_SELECTORS: UInt = 0x80338060u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_TARGET_RESOURCEURI"><code>const val ERROR_WSMAN_INVALID_TARGET_RESOURCEURI: UInt = 0x80338061u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_TARGET_SYSTEM"><code>const val ERROR_WSMAN_INVALID_TARGET_SYSTEM: UInt = 0x80338062u</code></div>
+<div class="d" id="ERROR_WSMAN_TARGET_ALREADY_EXISTS"><code>const val ERROR_WSMAN_TARGET_ALREADY_EXISTS: UInt = 0x80338063u</code></div>
+<div class="d" id="ERROR_WSMAN_AUTHORIZATION_MODE_NOT_SUPPORTED"><code>const val ERROR_WSMAN_AUTHORIZATION_MODE_NOT_SUPPORTED: UInt = 0x80338064u</code></div>
+<div class="d" id="ERROR_WSMAN_ACK_NOT_SUPPORTED"><code>const val ERROR_WSMAN_ACK_NOT_SUPPORTED: UInt = 0x80338065u</code></div>
+<div class="d" id="ERROR_WSMAN_OPERATION_TIMEOUT_NOT_SUPPORTED"><code>const val ERROR_WSMAN_OPERATION_TIMEOUT_NOT_SUPPORTED: UInt = 0x80338066u</code></div>
+<div class="d" id="ERROR_WSMAN_LOCALE_NOT_SUPPORTED"><code>const val ERROR_WSMAN_LOCALE_NOT_SUPPORTED: UInt = 0x80338067u</code></div>
+<div class="d" id="ERROR_WSMAN_EXPIRATION_TIME_NOT_SUPPORTED"><code>const val ERROR_WSMAN_EXPIRATION_TIME_NOT_SUPPORTED: UInt = 0x80338068u</code></div>
+<div class="d" id="ERROR_WSMAN_DELIVERY_RETRIES_NOT_SUPPORTED"><code>const val ERROR_WSMAN_DELIVERY_RETRIES_NOT_SUPPORTED: UInt = 0x80338069u</code></div>
+<div class="d" id="ERROR_WSMAN_HEARTBEATS_NOT_SUPPORTED"><code>const val ERROR_WSMAN_HEARTBEATS_NOT_SUPPORTED: UInt = 0x8033806au</code></div>
+<div class="d" id="ERROR_WSMAN_BOOKMARKS_NOT_SUPPORTED"><code>const val ERROR_WSMAN_BOOKMARKS_NOT_SUPPORTED: UInt = 0x8033806bu</code></div>
+<div class="d" id="ERROR_WSMAN_MAXITEMS_NOT_SUPPORTED"><code>const val ERROR_WSMAN_MAXITEMS_NOT_SUPPORTED: UInt = 0x8033806cu</code></div>
+<div class="d" id="ERROR_WSMAN_MAXTIME_NOT_SUPPORTED"><code>const val ERROR_WSMAN_MAXTIME_NOT_SUPPORTED: UInt = 0x8033806du</code></div>
+<div class="d" id="ERROR_WSMAN_MAXENVELOPE_SIZE_NOT_SUPPORTED"><code>const val ERROR_WSMAN_MAXENVELOPE_SIZE_NOT_SUPPORTED: UInt = 0x8033806eu</code></div>
+<div class="d" id="ERROR_WSMAN_MAXENVELOPE_POLICY_NOT_SUPPORTED"><code>const val ERROR_WSMAN_MAXENVELOPE_POLICY_NOT_SUPPORTED: UInt = 0x8033806fu</code></div>
+<div class="d" id="ERROR_WSMAN_FILTERING_REQUIRED_NOT_SUPPORTED"><code>const val ERROR_WSMAN_FILTERING_REQUIRED_NOT_SUPPORTED: UInt = 0x80338070u</code></div>
+<div class="d" id="ERROR_WSMAN_INSECURE_ADDRESS_NOT_SUPPORTED"><code>const val ERROR_WSMAN_INSECURE_ADDRESS_NOT_SUPPORTED: UInt = 0x80338071u</code></div>
+<div class="d" id="ERROR_WSMAN_FORMAT_MISMATCH_NOT_SUPPORTED"><code>const val ERROR_WSMAN_FORMAT_MISMATCH_NOT_SUPPORTED: UInt = 0x80338072u</code></div>
+<div class="d" id="ERROR_WSMAN_FORMAT_SECURITY_TOKEN_NOT_SUPPORTED"><code>const val ERROR_WSMAN_FORMAT_SECURITY_TOKEN_NOT_SUPPORTED: UInt = 0x80338073u</code></div>
+<div class="d" id="ERROR_WSMAN_BAD_METHOD"><code>const val ERROR_WSMAN_BAD_METHOD: UInt = 0x80338074u</code></div>
+<div class="d" id="ERROR_WSMAN_UNSUPPORTED_MEDIA"><code>const val ERROR_WSMAN_UNSUPPORTED_MEDIA: UInt = 0x80338075u</code></div>
+<div class="d" id="ERROR_WSMAN_UNSUPPORTED_ADDRESSING_MODE"><code>const val ERROR_WSMAN_UNSUPPORTED_ADDRESSING_MODE: UInt = 0x80338076u</code></div>
+<div class="d" id="ERROR_WSMAN_FRAGMENT_TRANSFER_NOT_SUPPORTED"><code>const val ERROR_WSMAN_FRAGMENT_TRANSFER_NOT_SUPPORTED: UInt = 0x80338077u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATION_INITIALIZING"><code>const val ERROR_WSMAN_ENUMERATION_INITIALIZING: UInt = 0x80338078u</code></div>
+<div class="d" id="ERROR_WSMAN_CONNECTOR_GET"><code>const val ERROR_WSMAN_CONNECTOR_GET: UInt = 0x80338079u</code></div>
+<div class="d" id="ERROR_WSMAN_URI_QUERY_STRING_SYNTAX_ERROR"><code>const val ERROR_WSMAN_URI_QUERY_STRING_SYNTAX_ERROR: UInt = 0x8033807au</code></div>
+<div class="d" id="ERROR_WSMAN_INEXISTENT_MAC_ADDRESS"><code>const val ERROR_WSMAN_INEXISTENT_MAC_ADDRESS: UInt = 0x8033807bu</code></div>
+<div class="d" id="ERROR_WSMAN_NO_UNICAST_ADDRESSES"><code>const val ERROR_WSMAN_NO_UNICAST_ADDRESSES: UInt = 0x8033807cu</code></div>
+<div class="d" id="ERROR_WSMAN_NO_DHCP_ADDRESSES"><code>const val ERROR_WSMAN_NO_DHCP_ADDRESSES: UInt = 0x8033807du</code></div>
+<div class="d" id="ERROR_WSMAN_MIN_ENVELOPE_SIZE"><code>const val ERROR_WSMAN_MIN_ENVELOPE_SIZE: UInt = 0x8033807eu</code></div>
+<div class="d" id="ERROR_WSMAN_EPR_NESTING_EXCEEDED"><code>const val ERROR_WSMAN_EPR_NESTING_EXCEEDED: UInt = 0x8033807fu</code></div>
+<div class="d" id="ERROR_WSMAN_REQUEST_INIT_ERROR"><code>const val ERROR_WSMAN_REQUEST_INIT_ERROR: UInt = 0x80338080u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_TIMEOUT_HEADER"><code>const val ERROR_WSMAN_INVALID_TIMEOUT_HEADER: UInt = 0x80338081u</code></div>
+<div class="d" id="ERROR_WSMAN_CERT_NOT_FOUND"><code>const val ERROR_WSMAN_CERT_NOT_FOUND: UInt = 0x80338082u</code></div>
+<div class="d" id="ERROR_WSMAN_PLUGIN_FAILED"><code>const val ERROR_WSMAN_PLUGIN_FAILED: UInt = 0x80338083u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATION_INVALID"><code>const val ERROR_WSMAN_ENUMERATION_INVALID: UInt = 0x80338084u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_CANNOT_CHANGE_MUTUAL"><code>const val ERROR_WSMAN_CONFIG_CANNOT_CHANGE_MUTUAL: UInt = 0x80338085u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATION_MODE_UNSUPPORTED"><code>const val ERROR_WSMAN_ENUMERATION_MODE_UNSUPPORTED: UInt = 0x80338086u</code></div>
+<div class="d" id="ERROR_WSMAN_MUSTUNDERSTAND_ON_LOCALE_UNSUPPORTED"><code>const val ERROR_WSMAN_MUSTUNDERSTAND_ON_LOCALE_UNSUPPORTED: UInt = 0x80338087u</code></div>
+<div class="d" id="ERROR_WSMAN_POLICY_CORRUPTED"><code>const val ERROR_WSMAN_POLICY_CORRUPTED: UInt = 0x80338088u</code></div>
+<div class="d" id="ERROR_WSMAN_LISTENER_ADDRESS_INVALID"><code>const val ERROR_WSMAN_LISTENER_ADDRESS_INVALID: UInt = 0x80338089u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_CANNOT_CHANGE_GPO_CONTROLLED_SETTING"><code>const val ERROR_WSMAN_CONFIG_CANNOT_CHANGE_GPO_CONTROLLED_SETTING: UInt = 0x8033808au</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_CONCURRENT_CLIENT_RECEIVE"><code>const val ERROR_WSMAN_EVENTING_CONCURRENT_CLIENT_RECEIVE: UInt = 0x8033808bu</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_FAST_SENDER"><code>const val ERROR_WSMAN_EVENTING_FAST_SENDER: UInt = 0x8033808cu</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INSECURE_PUSHSUBSCRIPTION_CONNECTION"><code>const val ERROR_WSMAN_EVENTING_INSECURE_PUSHSUBSCRIPTION_CONNECTION: UInt = 0x8033808du</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INVALID_EVENTSOURCE"><code>const val ERROR_WSMAN_EVENTING_INVALID_EVENTSOURCE: UInt = 0x8033808eu</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_NOMATCHING_LISTENER"><code>const val ERROR_WSMAN_EVENTING_NOMATCHING_LISTENER: UInt = 0x8033808fu</code></div>
+<div class="d" id="ERROR_WSMAN_FRAGMENT_DIALECT_REQUESTED_UNAVAILABLE"><code>const val ERROR_WSMAN_FRAGMENT_DIALECT_REQUESTED_UNAVAILABLE: UInt = 0x80338090u</code></div>
+<div class="d" id="ERROR_WSMAN_MISSING_FRAGMENT_PATH"><code>const val ERROR_WSMAN_MISSING_FRAGMENT_PATH: UInt = 0x80338091u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_FRAGMENT_DIALECT"><code>const val ERROR_WSMAN_INVALID_FRAGMENT_DIALECT: UInt = 0x80338092u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_FRAGMENT_PATH"><code>const val ERROR_WSMAN_INVALID_FRAGMENT_PATH: UInt = 0x80338093u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INCOMPATIBLE_BATCHPARAMS_AND_DELIVERYMODE"><code>const val ERROR_WSMAN_EVENTING_INCOMPATIBLE_BATCHPARAMS_AND_DELIVERYMODE: UInt = 0x80338094u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_LOOPBACK_TESTFAILED"><code>const val ERROR_WSMAN_EVENTING_LOOPBACK_TESTFAILED: UInt = 0x80338095u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INVALID_ENDTO_ADDRESSS"><code>const val ERROR_WSMAN_EVENTING_INVALID_ENDTO_ADDRESSS: UInt = 0x80338096u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INVALID_INCOMING_EVENT_PACKET_HEADER"><code>const val ERROR_WSMAN_EVENTING_INVALID_INCOMING_EVENT_PACKET_HEADER: UInt = 0x80338097u</code></div>
+<div class="d" id="ERROR_WSMAN_SESSION_ALREADY_CLOSED"><code>const val ERROR_WSMAN_SESSION_ALREADY_CLOSED: UInt = 0x80338098u</code></div>
+<div class="d" id="ERROR_WSMAN_SUBSCRIPTION_LISTENER_NOLONGERVALID"><code>const val ERROR_WSMAN_SUBSCRIPTION_LISTENER_NOLONGERVALID: UInt = 0x80338099u</code></div>
+<div class="d" id="ERROR_WSMAN_PROVIDER_LOAD_FAILED"><code>const val ERROR_WSMAN_PROVIDER_LOAD_FAILED: UInt = 0x8033809au</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_SUBSCRIPTIONCLOSED_BYREMOTESERVICE"><code>const val ERROR_WSMAN_EVENTING_SUBSCRIPTIONCLOSED_BYREMOTESERVICE: UInt = 0x8033809bu</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_DELIVERYFAILED_FROMSOURCE"><code>const val ERROR_WSMAN_EVENTING_DELIVERYFAILED_FROMSOURCE: UInt = 0x8033809cu</code></div>
+<div class="d" id="ERROR_WSMAN_SECURITY_UNMAPPED"><code>const val ERROR_WSMAN_SECURITY_UNMAPPED: UInt = 0x8033809du</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_SUBSCRIPTION_CANCELLED_BYSOURCE"><code>const val ERROR_WSMAN_EVENTING_SUBSCRIPTION_CANCELLED_BYSOURCE: UInt = 0x8033809eu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_HOSTNAME_PATTERN"><code>const val ERROR_WSMAN_INVALID_HOSTNAME_PATTERN: UInt = 0x8033809fu</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_MISSING_NOTIFYTO"><code>const val ERROR_WSMAN_EVENTING_MISSING_NOTIFYTO: UInt = 0x803380a0u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_MISSING_NOTIFYTO_ADDRESSS"><code>const val ERROR_WSMAN_EVENTING_MISSING_NOTIFYTO_ADDRESSS: UInt = 0x803380a1u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INVALID_NOTIFYTO_ADDRESSS"><code>const val ERROR_WSMAN_EVENTING_INVALID_NOTIFYTO_ADDRESSS: UInt = 0x803380a2u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INVALID_LOCALE_IN_DELIVERY"><code>const val ERROR_WSMAN_EVENTING_INVALID_LOCALE_IN_DELIVERY: UInt = 0x803380a3u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INVALID_HEARTBEAT"><code>const val ERROR_WSMAN_EVENTING_INVALID_HEARTBEAT: UInt = 0x803380a4u</code></div>
+<div class="d" id="ERROR_WSMAN_MACHINE_OPTION_REQUIRED"><code>const val ERROR_WSMAN_MACHINE_OPTION_REQUIRED: UInt = 0x803380a5u</code></div>
+<div class="d" id="ERROR_WSMAN_UNSUPPORTED_FEATURE_OPTIONS"><code>const val ERROR_WSMAN_UNSUPPORTED_FEATURE_OPTIONS: UInt = 0x803380a6u</code></div>
+<div class="d" id="ERROR_WSMAN_BATCHSIZE_TOO_SMALL"><code>const val ERROR_WSMAN_BATCHSIZE_TOO_SMALL: UInt = 0x803380a7u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_DELIVERY_MODE_REQUESTED_INVALID"><code>const val ERROR_WSMAN_EVENTING_DELIVERY_MODE_REQUESTED_INVALID: UInt = 0x803380a8u</code></div>
+<div class="d" id="ERROR_WSMAN_PROVSYS_NOT_SUPPORTED"><code>const val ERROR_WSMAN_PROVSYS_NOT_SUPPORTED: UInt = 0x803380a9u</code></div>
+<div class="d" id="ERROR_WSMAN_PUSH_SUBSCRIPTION_CONFIG_INVALID"><code>const val ERROR_WSMAN_PUSH_SUBSCRIPTION_CONFIG_INVALID: UInt = 0x803380aau</code></div>
+<div class="d" id="ERROR_WSMAN_CREDS_PASSED_WITH_NO_AUTH_FLAG"><code>const val ERROR_WSMAN_CREDS_PASSED_WITH_NO_AUTH_FLAG: UInt = 0x803380abu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_FLAG: UInt = 0x803380acu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_MULTIPLE_AUTH_FLAGS"><code>const val ERROR_WSMAN_CLIENT_MULTIPLE_AUTH_FLAGS: UInt = 0x803380adu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_SPN_WRONG_AUTH"><code>const val ERROR_WSMAN_CLIENT_SPN_WRONG_AUTH: UInt = 0x803380aeu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CERT_UNNEEDED_CREDS"><code>const val ERROR_WSMAN_CLIENT_CERT_UNNEEDED_CREDS: UInt = 0x803380afu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_USERNAME_PASSWORD_NEEDED"><code>const val ERROR_WSMAN_CLIENT_USERNAME_PASSWORD_NEEDED: UInt = 0x803380b0u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CERT_UNNEEDED_USERNAME"><code>const val ERROR_WSMAN_CLIENT_CERT_UNNEEDED_USERNAME: UInt = 0x803380b1u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CREDENTIALS_NEEDED"><code>const val ERROR_WSMAN_CLIENT_CREDENTIALS_NEEDED: UInt = 0x803380b2u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CREDENTIALS_FLAG_NEEDED"><code>const val ERROR_WSMAN_CLIENT_CREDENTIALS_FLAG_NEEDED: UInt = 0x803380b3u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CERT_NEEDED"><code>const val ERROR_WSMAN_CLIENT_CERT_NEEDED: UInt = 0x803380b4u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CERT_UNKNOWN_TYPE"><code>const val ERROR_WSMAN_CLIENT_CERT_UNKNOWN_TYPE: UInt = 0x803380b5u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CERT_UNKNOWN_LOCATION"><code>const val ERROR_WSMAN_CLIENT_CERT_UNKNOWN_LOCATION: UInt = 0x803380b6u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_CERT"><code>const val ERROR_WSMAN_CLIENT_INVALID_CERT: UInt = 0x803380b7u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_LOCAL_INVALID_CREDS"><code>const val ERROR_WSMAN_CLIENT_LOCAL_INVALID_CREDS: UInt = 0x803380b8u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_LOCAL_INVALID_CONNECTION_OPTIONS"><code>const val ERROR_WSMAN_CLIENT_LOCAL_INVALID_CONNECTION_OPTIONS: UInt = 0x803380b9u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CREATESESSION_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_CREATESESSION_NULL_PARAM: UInt = 0x803380bau</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_ENUMERATE_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_ENUMERATE_NULL_PARAM: UInt = 0x803380bbu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_SUBSCRIBE_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_SUBSCRIBE_NULL_PARAM: UInt = 0x803380bcu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_NULL_RESULT_PARAM"><code>const val ERROR_WSMAN_CLIENT_NULL_RESULT_PARAM: UInt = 0x803380bdu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_NO_HANDLE"><code>const val ERROR_WSMAN_CLIENT_NO_HANDLE: UInt = 0x803380beu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_BLANK_URI"><code>const val ERROR_WSMAN_CLIENT_BLANK_URI: UInt = 0x803380bfu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_RESOURCE_LOCATOR"><code>const val ERROR_WSMAN_CLIENT_INVALID_RESOURCE_LOCATOR: UInt = 0x803380c0u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_BLANK_INPUT_XML"><code>const val ERROR_WSMAN_CLIENT_BLANK_INPUT_XML: UInt = 0x803380c1u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_BATCH_ITEMS_TOO_SMALL"><code>const val ERROR_WSMAN_CLIENT_BATCH_ITEMS_TOO_SMALL: UInt = 0x803380c2u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_MAX_CHARS_TOO_SMALL"><code>const val ERROR_WSMAN_CLIENT_MAX_CHARS_TOO_SMALL: UInt = 0x803380c3u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_BLANK_ACTION_URI"><code>const val ERROR_WSMAN_CLIENT_BLANK_ACTION_URI: UInt = 0x803380c4u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_ZERO_HEARTBEAT"><code>const val ERROR_WSMAN_CLIENT_ZERO_HEARTBEAT: UInt = 0x803380c5u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_MULTIPLE_DELIVERY_MODES"><code>const val ERROR_WSMAN_CLIENT_MULTIPLE_DELIVERY_MODES: UInt = 0x803380c6u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_MULTIPLE_ENVELOPE_POLICIES"><code>const val ERROR_WSMAN_CLIENT_MULTIPLE_ENVELOPE_POLICIES: UInt = 0x803380c7u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_UNKNOWN_EXPIRATION_TYPE"><code>const val ERROR_WSMAN_CLIENT_UNKNOWN_EXPIRATION_TYPE: UInt = 0x803380c8u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_MISSING_EXPIRATION"><code>const val ERROR_WSMAN_CLIENT_MISSING_EXPIRATION: UInt = 0x803380c9u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_PULL_INVALID_FLAGS"><code>const val ERROR_WSMAN_CLIENT_PULL_INVALID_FLAGS: UInt = 0x803380cau</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_PUSH_UNSUPPORTED_TRANSPORT"><code>const val ERROR_WSMAN_CLIENT_PUSH_UNSUPPORTED_TRANSPORT: UInt = 0x803380cbu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_PUSH_HOST_TOO_LONG"><code>const val ERROR_WSMAN_CLIENT_PUSH_HOST_TOO_LONG: UInt = 0x803380ccu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_COMPRESSION_INVALID_OPTION"><code>const val ERROR_WSMAN_CLIENT_COMPRESSION_INVALID_OPTION: UInt = 0x803380cdu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_DELIVERENDSUBSCRIPTION_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_DELIVERENDSUBSCRIPTION_NULL_PARAM: UInt = 0x803380ceu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_DELIVEREVENTS_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_DELIVEREVENTS_NULL_PARAM: UInt = 0x803380cfu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_GETBOOKMARK_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_GETBOOKMARK_NULL_PARAM: UInt = 0x803380d0u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_DECODEOBJECT_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_DECODEOBJECT_NULL_PARAM: UInt = 0x803380d1u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_ENCODEOBJECT_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_ENCODEOBJECT_NULL_PARAM: UInt = 0x803380d2u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_ENUMERATORADDOBJECT_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_ENUMERATORADDOBJECT_NULL_PARAM: UInt = 0x803380d3u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_ENUMERATORNEXTOBJECT_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_ENUMERATORNEXTOBJECT_NULL_PARAM: UInt = 0x803380d4u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CONSTRUCTERROR_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_CONSTRUCTERROR_NULL_PARAM: UInt = 0x803380d5u</code></div>
+<div class="d" id="ERROR_WSMAN_SERVER_NONPULLSUBSCRIBE_NULL_PARAM"><code>const val ERROR_WSMAN_SERVER_NONPULLSUBSCRIBE_NULL_PARAM: UInt = 0x803380d6u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_UNENCRYPTED_HTTP_ONLY"><code>const val ERROR_WSMAN_CLIENT_UNENCRYPTED_HTTP_ONLY: UInt = 0x803380d7u</code></div>
+<div class="d" id="ERROR_WSMAN_CANNOT_USE_CERTIFICATES_FOR_HTTP"><code>const val ERROR_WSMAN_CANNOT_USE_CERTIFICATES_FOR_HTTP: UInt = 0x803380d8u</code></div>
+<div class="d" id="ERROR_WSMAN_CONNECTIONSTR_INVALID"><code>const val ERROR_WSMAN_CONNECTIONSTR_INVALID: UInt = 0x803380d9u</code></div>
+<div class="d" id="ERROR_WSMAN_TRANSPORT_NOT_SUPPORTED"><code>const val ERROR_WSMAN_TRANSPORT_NOT_SUPPORTED: UInt = 0x803380dau</code></div>
+<div class="d" id="ERROR_WSMAN_PORT_INVALID"><code>const val ERROR_WSMAN_PORT_INVALID: UInt = 0x803380dbu</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_PORT_INVALID"><code>const val ERROR_WSMAN_CONFIG_PORT_INVALID: UInt = 0x803380dcu</code></div>
+<div class="d" id="ERROR_WSMAN_SENDHEARBEAT_EMPTY_ENUMERATOR"><code>const val ERROR_WSMAN_SENDHEARBEAT_EMPTY_ENUMERATOR: UInt = 0x803380ddu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_UNENCRYPTED_DISABLED"><code>const val ERROR_WSMAN_CLIENT_UNENCRYPTED_DISABLED: UInt = 0x803380deu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_BASIC_AUTHENTICATION_DISABLED"><code>const val ERROR_WSMAN_CLIENT_BASIC_AUTHENTICATION_DISABLED: UInt = 0x803380dfu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_DIGEST_AUTHENTICATION_DISABLED"><code>const val ERROR_WSMAN_CLIENT_DIGEST_AUTHENTICATION_DISABLED: UInt = 0x803380e0u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_NEGOTIATE_AUTHENTICATION_DISABLED"><code>const val ERROR_WSMAN_CLIENT_NEGOTIATE_AUTHENTICATION_DISABLED: UInt = 0x803380e1u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_KERBEROS_AUTHENTICATION_DISABLED"><code>const val ERROR_WSMAN_CLIENT_KERBEROS_AUTHENTICATION_DISABLED: UInt = 0x803380e2u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CERTIFICATES_AUTHENTICATION_DISABLED"><code>const val ERROR_WSMAN_CLIENT_CERTIFICATES_AUTHENTICATION_DISABLED: UInt = 0x803380e3u</code></div>
+<div class="d" id="ERROR_WSMAN_SERVER_NOT_TRUSTED"><code>const val ERROR_WSMAN_SERVER_NOT_TRUSTED: UInt = 0x803380e4u</code></div>
+<div class="d" id="ERROR_WSMAN_EXPLICIT_CREDENTIALS_REQUIRED"><code>const val ERROR_WSMAN_EXPLICIT_CREDENTIALS_REQUIRED: UInt = 0x803380e5u</code></div>
+<div class="d" id="ERROR_WSMAN_CERT_THUMBPRINT_NOT_BLANK"><code>const val ERROR_WSMAN_CERT_THUMBPRINT_NOT_BLANK: UInt = 0x803380e6u</code></div>
+<div class="d" id="ERROR_WSMAN_CERT_THUMBPRINT_BLANK"><code>const val ERROR_WSMAN_CERT_THUMBPRINT_BLANK: UInt = 0x803380e7u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_CANNOT_SHARE_SSL_CONFIG"><code>const val ERROR_WSMAN_CONFIG_CANNOT_SHARE_SSL_CONFIG: UInt = 0x803380e8u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_CERT_CN_DOES_NOT_MATCH_HOSTNAME"><code>const val ERROR_WSMAN_CONFIG_CERT_CN_DOES_NOT_MATCH_HOSTNAME: UInt = 0x803380e9u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_HOSTNAME_CHANGE_WITHOUT_CERT"><code>const val ERROR_WSMAN_CONFIG_HOSTNAME_CHANGE_WITHOUT_CERT: UInt = 0x803380eau</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_THUMBPRINT_SHOULD_BE_EMPTY"><code>const val ERROR_WSMAN_CONFIG_THUMBPRINT_SHOULD_BE_EMPTY: UInt = 0x803380ebu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_IPFILTER"><code>const val ERROR_WSMAN_INVALID_IPFILTER: UInt = 0x803380ecu</code></div>
+<div class="d" id="ERROR_WSMAN_CANNOT_CHANGE_KEYS"><code>const val ERROR_WSMAN_CANNOT_CHANGE_KEYS: UInt = 0x803380edu</code></div>
+<div class="d" id="ERROR_WSMAN_CERT_INVALID_USAGE"><code>const val ERROR_WSMAN_CERT_INVALID_USAGE: UInt = 0x803380eeu</code></div>
+<div class="d" id="ERROR_WSMAN_RESPONSE_NO_RESULTS"><code>const val ERROR_WSMAN_RESPONSE_NO_RESULTS: UInt = 0x803380efu</code></div>
+<div class="d" id="ERROR_WSMAN_CREATE_RESPONSE_NO_EPR"><code>const val ERROR_WSMAN_CREATE_RESPONSE_NO_EPR: UInt = 0x803380f0u</code></div>
+<div class="d" id="ERROR_WSMAN_RESPONSE_INVALID_ENUMERATION_CONTEXT"><code>const val ERROR_WSMAN_RESPONSE_INVALID_ENUMERATION_CONTEXT: UInt = 0x803380f1u</code></div>
+<div class="d" id="ERROR_WSMAN_RESPONSE_NO_XML_FRAGMENT_WRAPPER"><code>const val ERROR_WSMAN_RESPONSE_NO_XML_FRAGMENT_WRAPPER: UInt = 0x803380f2u</code></div>
+<div class="d" id="ERROR_WSMAN_RESPONSE_INVALID_MESSAGE_INFORMATION_HEADER"><code>const val ERROR_WSMAN_RESPONSE_INVALID_MESSAGE_INFORMATION_HEADER: UInt = 0x803380f3u</code></div>
+<div class="d" id="ERROR_WSMAN_RESPONSE_NO_SOAP_HEADER_BODY"><code>const val ERROR_WSMAN_RESPONSE_NO_SOAP_HEADER_BODY: UInt = 0x803380f4u</code></div>
+<div class="d" id="ERROR_WSMAN_HTTP_NO_RESPONSE_DATA"><code>const val ERROR_WSMAN_HTTP_NO_RESPONSE_DATA: UInt = 0x803380f5u</code></div>
+<div class="d" id="ERROR_WSMAN_RESPONSE_INVALID_SOAP_FAULT"><code>const val ERROR_WSMAN_RESPONSE_INVALID_SOAP_FAULT: UInt = 0x803380f6u</code></div>
+<div class="d" id="ERROR_WSMAN_HTTP_INVALID_CONTENT_TYPE_IN_RESPONSE_DATA"><code>const val ERROR_WSMAN_HTTP_INVALID_CONTENT_TYPE_IN_RESPONSE_DATA: UInt = 0x803380f7u</code></div>
+<div class="d" id="ERROR_WSMAN_HTTP_CONTENT_TYPE_MISSMATCH_RESPONSE_DATA"><code>const val ERROR_WSMAN_HTTP_CONTENT_TYPE_MISSMATCH_RESPONSE_DATA: UInt = 0x803380f8u</code></div>
+<div class="d" id="ERROR_WSMAN_CANNOT_DECRYPT"><code>const val ERROR_WSMAN_CANNOT_DECRYPT: UInt = 0x803380f9u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_URI_WMI_SINGLETON"><code>const val ERROR_WSMAN_INVALID_URI_WMI_SINGLETON: UInt = 0x803380fau</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_URI_WMI_ENUM_WQL"><code>const val ERROR_WSMAN_INVALID_URI_WMI_ENUM_WQL: UInt = 0x803380fbu</code></div>
+<div class="d" id="ERROR_WSMAN_NO_IDENTIFY_FOR_LOCAL_SESSION"><code>const val ERROR_WSMAN_NO_IDENTIFY_FOR_LOCAL_SESSION: UInt = 0x803380fcu</code></div>
+<div class="d" id="ERROR_WSMAN_NO_PUSH_SUBSCRIPTION_FOR_LOCAL_SESSION"><code>const val ERROR_WSMAN_NO_PUSH_SUBSCRIPTION_FOR_LOCAL_SESSION: UInt = 0x803380fdu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_SUBSCRIPTION_MANAGER"><code>const val ERROR_WSMAN_INVALID_SUBSCRIPTION_MANAGER: UInt = 0x803380feu</code></div>
+<div class="d" id="ERROR_WSMAN_NON_PULL_SUBSCRIPTION_NOT_SUPPORTED"><code>const val ERROR_WSMAN_NON_PULL_SUBSCRIPTION_NOT_SUPPORTED: UInt = 0x803380ffu</code></div>
+<div class="d" id="ERROR_WSMAN_WMI_MAX_NESTED"><code>const val ERROR_WSMAN_WMI_MAX_NESTED: UInt = 0x80338100u</code></div>
+<div class="d" id="ERROR_WSMAN_REMOTE_CIMPATH_NOT_SUPPORTED"><code>const val ERROR_WSMAN_REMOTE_CIMPATH_NOT_SUPPORTED: UInt = 0x80338101u</code></div>
+<div class="d" id="ERROR_WSMAN_WMI_PROVIDER_NOT_CAPABLE"><code>const val ERROR_WSMAN_WMI_PROVIDER_NOT_CAPABLE: UInt = 0x80338102u</code></div>
+<div class="d" id="ERROR_WSMAN_WMI_INVALID_VALUE"><code>const val ERROR_WSMAN_WMI_INVALID_VALUE: UInt = 0x80338103u</code></div>
+<div class="d" id="ERROR_WSMAN_WMI_SVC_ACCESS_DENIED"><code>const val ERROR_WSMAN_WMI_SVC_ACCESS_DENIED: UInt = 0x80338104u</code></div>
+<div class="d" id="ERROR_WSMAN_WMI_PROVIDER_ACCESS_DENIED"><code>const val ERROR_WSMAN_WMI_PROVIDER_ACCESS_DENIED: UInt = 0x80338105u</code></div>
+<div class="d" id="ERROR_WSMAN_WMI_CANNOT_CONNECT_ACCESS_DENIED"><code>const val ERROR_WSMAN_WMI_CANNOT_CONNECT_ACCESS_DENIED: UInt = 0x80338106u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_FILTER_XML"><code>const val ERROR_WSMAN_INVALID_FILTER_XML: UInt = 0x80338107u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_WMI_INVALID_KEY"><code>const val ERROR_WSMAN_ENUMERATE_WMI_INVALID_KEY: UInt = 0x80338108u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_FRAGMENT_PATH_BLANK"><code>const val ERROR_WSMAN_INVALID_FRAGMENT_PATH_BLANK: UInt = 0x80338109u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_CHARACTERS_IN_RESPONSE"><code>const val ERROR_WSMAN_INVALID_CHARACTERS_IN_RESPONSE: UInt = 0x8033810au</code></div>
+<div class="d" id="ERROR_WSMAN_KERBEROS_IPADDRESS"><code>const val ERROR_WSMAN_KERBEROS_IPADDRESS: UInt = 0x8033810bu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_WORKGROUP_NO_KERBEROS"><code>const val ERROR_WSMAN_CLIENT_WORKGROUP_NO_KERBEROS: UInt = 0x8033810cu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_BATCH_SETTINGS_PARAMETER"><code>const val ERROR_WSMAN_INVALID_BATCH_SETTINGS_PARAMETER: UInt = 0x8033810du</code></div>
+<div class="d" id="ERROR_WSMAN_SERVER_DESTINATION_LOCALHOST"><code>const val ERROR_WSMAN_SERVER_DESTINATION_LOCALHOST: UInt = 0x8033810eu</code></div>
+<div class="d" id="ERROR_WSMAN_UNKNOWN_HTTP_STATUS_RETURNED"><code>const val ERROR_WSMAN_UNKNOWN_HTTP_STATUS_RETURNED: UInt = 0x8033810fu</code></div>
+<div class="d" id="ERROR_WSMAN_UNSUPPORTED_HTTP_STATUS_REDIRECT"><code>const val ERROR_WSMAN_UNSUPPORTED_HTTP_STATUS_REDIRECT: UInt = 0x80338110u</code></div>
+<div class="d" id="ERROR_WSMAN_HTTP_REQUEST_TOO_LARGE_STATUS"><code>const val ERROR_WSMAN_HTTP_REQUEST_TOO_LARGE_STATUS: UInt = 0x80338111u</code></div>
+<div class="d" id="ERROR_WSMAN_HTTP_SERVICE_UNAVAILABLE_STATUS"><code>const val ERROR_WSMAN_HTTP_SERVICE_UNAVAILABLE_STATUS: UInt = 0x80338112u</code></div>
+<div class="d" id="ERROR_WSMAN_HTTP_NOT_FOUND_STATUS"><code>const val ERROR_WSMAN_HTTP_NOT_FOUND_STATUS: UInt = 0x80338113u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_MISSING_LOCALE_IN_DELIVERY"><code>const val ERROR_WSMAN_EVENTING_MISSING_LOCALE_IN_DELIVERY: UInt = 0x80338114u</code></div>
+<div class="d" id="ERROR_WSMAN_QUICK_CONFIG_FAILED_CERT_REQUIRED"><code>const val ERROR_WSMAN_QUICK_CONFIG_FAILED_CERT_REQUIRED: UInt = 0x80338115u</code></div>
+<div class="d" id="ERROR_WSMAN_QUICK_CONFIG_FIREWALL_EXCEPTIONS_DISALLOWED"><code>const val ERROR_WSMAN_QUICK_CONFIG_FIREWALL_EXCEPTIONS_DISALLOWED: UInt = 0x80338116u</code></div>
+<div class="d" id="ERROR_WSMAN_QUICK_CONFIG_LOCAL_POLICY_CHANGE_DISALLOWED"><code>const val ERROR_WSMAN_QUICK_CONFIG_LOCAL_POLICY_CHANGE_DISALLOWED: UInt = 0x80338117u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_SELECTOR_NAME"><code>const val ERROR_WSMAN_INVALID_SELECTOR_NAME: UInt = 0x80338118u</code></div>
+<div class="d" id="ERROR_WSMAN_ENCODING_TYPE"><code>const val ERROR_WSMAN_ENCODING_TYPE: UInt = 0x80338119u</code></div>
+<div class="d" id="ERROR_WSMAN_ENDPOINT_UNAVAILABLE_INVALID_VALUE"><code>const val ERROR_WSMAN_ENDPOINT_UNAVAILABLE_INVALID_VALUE: UInt = 0x8033811au</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_HEADER"><code>const val ERROR_WSMAN_INVALID_HEADER: UInt = 0x8033811bu</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_UNSUPPORTED_EXPIRATION_TYPE"><code>const val ERROR_WSMAN_ENUMERATE_UNSUPPORTED_EXPIRATION_TYPE: UInt = 0x8033811cu</code></div>
+<div class="d" id="ERROR_WSMAN_MAX_ELEMENTS_NOT_SUPPORTED"><code>const val ERROR_WSMAN_MAX_ELEMENTS_NOT_SUPPORTED: UInt = 0x8033811du</code></div>
+<div class="d" id="ERROR_WSMAN_WMI_PROVIDER_INVALID_PARAMETER"><code>const val ERROR_WSMAN_WMI_PROVIDER_INVALID_PARAMETER: UInt = 0x8033811eu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_MULTIPLE_ENUM_MODE_FLAGS"><code>const val ERROR_WSMAN_CLIENT_MULTIPLE_ENUM_MODE_FLAGS: UInt = 0x8033811fu</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_INVALID_FLAG"><code>const val ERROR_WINRS_CLIENT_INVALID_FLAG: UInt = 0x80338120u</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_NULL_PARAM: UInt = 0x80338121u</code></div>
+<div class="d" id="ERROR_WSMAN_CANNOT_PROCESS_FILTER"><code>const val ERROR_WSMAN_CANNOT_PROCESS_FILTER: UInt = 0x80338122u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_ENUMERATORADDEVENT_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_ENUMERATORADDEVENT_NULL_PARAM: UInt = 0x80338123u</code></div>
+<div class="d" id="ERROR_WSMAN_ADDOBJECT_MISSING_OBJECT"><code>const val ERROR_WSMAN_ADDOBJECT_MISSING_OBJECT: UInt = 0x80338124u</code></div>
+<div class="d" id="ERROR_WSMAN_ADDOBJECT_MISSING_EPR"><code>const val ERROR_WSMAN_ADDOBJECT_MISSING_EPR: UInt = 0x80338125u</code></div>
+<div class="d" id="ERROR_WSMAN_NETWORK_TIMEDOUT"><code>const val ERROR_WSMAN_NETWORK_TIMEDOUT: UInt = 0x80338126u</code></div>
+<div class="d" id="ERROR_WINRS_RECEIVE_IN_PROGRESS"><code>const val ERROR_WINRS_RECEIVE_IN_PROGRESS: UInt = 0x80338127u</code></div>
+<div class="d" id="ERROR_WINRS_RECEIVE_NO_RESPONSE_DATA"><code>const val ERROR_WINRS_RECEIVE_NO_RESPONSE_DATA: UInt = 0x80338128u</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_CREATESHELL_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_CREATESHELL_NULL_PARAM: UInt = 0x80338129u</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_CLOSESHELL_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_CLOSESHELL_NULL_PARAM: UInt = 0x8033812au</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_FREECREATESHELLRESULT_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_FREECREATESHELLRESULT_NULL_PARAM: UInt = 0x8033812bu</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_RUNCOMMAND_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_RUNCOMMAND_NULL_PARAM: UInt = 0x8033812cu</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_FREERUNCOMMANDRESULT_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_FREERUNCOMMANDRESULT_NULL_PARAM: UInt = 0x8033812du</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_SIGNAL_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_SIGNAL_NULL_PARAM: UInt = 0x8033812eu</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_RECEIVE_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_RECEIVE_NULL_PARAM: UInt = 0x8033812fu</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_FREEPULLRESULT_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_FREEPULLRESULT_NULL_PARAM: UInt = 0x80338130u</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_PULL_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_PULL_NULL_PARAM: UInt = 0x80338131u</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_CLOSERECEIVEHANDLE_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_CLOSERECEIVEHANDLE_NULL_PARAM: UInt = 0x80338132u</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_SEND_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_SEND_NULL_PARAM: UInt = 0x80338133u</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_PUSH_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_PUSH_NULL_PARAM: UInt = 0x80338134u</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_CLOSESENDHANDLE_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_CLOSESENDHANDLE_NULL_PARAM: UInt = 0x80338135u</code></div>
+<div class="d" id="ERROR_WINRS_CLIENT_GET_NULL_PARAM"><code>const val ERROR_WINRS_CLIENT_GET_NULL_PARAM: UInt = 0x80338136u</code></div>
+<div class="d" id="ERROR_WSMAN_POLYMORPHISM_MODE_UNSUPPORTED"><code>const val ERROR_WSMAN_POLYMORPHISM_MODE_UNSUPPORTED: UInt = 0x80338137u</code></div>
+<div class="d" id="ERROR_WSMAN_REQUEST_NOT_SUPPORTED_AT_SERVICE"><code>const val ERROR_WSMAN_REQUEST_NOT_SUPPORTED_AT_SERVICE: UInt = 0x80338138u</code></div>
+<div class="d" id="ERROR_WSMAN_URI_NON_DMTF_CLASS"><code>const val ERROR_WSMAN_URI_NON_DMTF_CLASS: UInt = 0x80338139u</code></div>
+<div class="d" id="ERROR_WSMAN_URI_WRONG_DMTF_VERSION"><code>const val ERROR_WSMAN_URI_WRONG_DMTF_VERSION: UInt = 0x8033813au</code></div>
+<div class="d" id="ERROR_WSMAN_DIFFERENT_CIM_SELECTOR"><code>const val ERROR_WSMAN_DIFFERENT_CIM_SELECTOR: UInt = 0x8033813bu</code></div>
+<div class="d" id="ERROR_WSMAN_PUSHSUBSCRIPTION_INVALIDUSERACCOUNT"><code>const val ERROR_WSMAN_PUSHSUBSCRIPTION_INVALIDUSERACCOUNT: UInt = 0x8033813cu</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_NONDOMAINJOINED_PUBLISHER"><code>const val ERROR_WSMAN_EVENTING_NONDOMAINJOINED_PUBLISHER: UInt = 0x8033813du</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_NONDOMAINJOINED_COLLECTOR"><code>const val ERROR_WSMAN_EVENTING_NONDOMAINJOINED_COLLECTOR: UInt = 0x8033813eu</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_READONLY_PROPERTY"><code>const val ERROR_WSMAN_CONFIG_READONLY_PROPERTY: UInt = 0x8033813fu</code></div>
+<div class="d" id="ERROR_WINRS_CODE_PAGE_NOT_SUPPORTED"><code>const val ERROR_WINRS_CODE_PAGE_NOT_SUPPORTED: UInt = 0x80338140u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_DISABLE_LOOPBACK_WITH_EXPLICIT_CREDENTIALS"><code>const val ERROR_WSMAN_CLIENT_DISABLE_LOOPBACK_WITH_EXPLICIT_CREDENTIALS: UInt = 0x80338141u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_DISABLE_LOOPBACK"><code>const val ERROR_WSMAN_CLIENT_INVALID_DISABLE_LOOPBACK: UInt = 0x80338142u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_ENUM_RECEIVED_TOO_MANY_ITEMS"><code>const val ERROR_WSMAN_CLIENT_ENUM_RECEIVED_TOO_MANY_ITEMS: UInt = 0x80338143u</code></div>
+<div class="d" id="ERROR_WSMAN_MULTIPLE_CREDENTIALS"><code>const val ERROR_WSMAN_MULTIPLE_CREDENTIALS: UInt = 0x80338144u</code></div>
+<div class="d" id="ERROR_WSMAN_AUTHENTICATION_INVALID_FLAG"><code>const val ERROR_WSMAN_AUTHENTICATION_INVALID_FLAG: UInt = 0x80338145u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CREDENTIALS_FOR_DEFAULT_AUTHENTICATION"><code>const val ERROR_WSMAN_CLIENT_CREDENTIALS_FOR_DEFAULT_AUTHENTICATION: UInt = 0x80338146u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_USERNAME_AND_PASSWORD_NEEDED"><code>const val ERROR_WSMAN_CLIENT_USERNAME_AND_PASSWORD_NEEDED: UInt = 0x80338147u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_CERT_DNS_OR_UPN"><code>const val ERROR_WSMAN_CLIENT_INVALID_CERT_DNS_OR_UPN: UInt = 0x80338148u</code></div>
+<div class="d" id="ERROR_WSMAN_CREATESHELL_NULL_ENVIRONMENT_VARIABLE_NAME"><code>const val ERROR_WSMAN_CREATESHELL_NULL_ENVIRONMENT_VARIABLE_NAME: UInt = 0x80338149u</code></div>
+<div class="d" id="ERROR_WSMAN_SHELL_ALREADY_CLOSED"><code>const val ERROR_WSMAN_SHELL_ALREADY_CLOSED: UInt = 0x8033814au</code></div>
+<div class="d" id="ERROR_WSMAN_CREATESHELL_NULL_STREAMID"><code>const val ERROR_WSMAN_CREATESHELL_NULL_STREAMID: UInt = 0x8033814bu</code></div>
+<div class="d" id="ERROR_WSMAN_SHELL_INVALID_SHELL_HANDLE"><code>const val ERROR_WSMAN_SHELL_INVALID_SHELL_HANDLE: UInt = 0x8033814cu</code></div>
+<div class="d" id="ERROR_WSMAN_SHELL_INVALID_COMMAND_HANDLE"><code>const val ERROR_WSMAN_SHELL_INVALID_COMMAND_HANDLE: UInt = 0x8033814du</code></div>
+<div class="d" id="ERROR_WSMAN_RUNSHELLCOMMAND_NULL_ARGUMENT"><code>const val ERROR_WSMAN_RUNSHELLCOMMAND_NULL_ARGUMENT: UInt = 0x8033814eu</code></div>
+<div class="d" id="ERROR_WSMAN_COMMAND_ALREADY_CLOSED"><code>const val ERROR_WSMAN_COMMAND_ALREADY_CLOSED: UInt = 0x8033814fu</code></div>
+<div class="d" id="ERROR_WSMAN_SENDSHELLINPUT_INVALID_STREAMID_INDEX"><code>const val ERROR_WSMAN_SENDSHELLINPUT_INVALID_STREAMID_INDEX: UInt = 0x80338150u</code></div>
+<div class="d" id="ERROR_WSMAN_SHELL_SYNCHRONOUS_NOT_SUPPORTED"><code>const val ERROR_WSMAN_SHELL_SYNCHRONOUS_NOT_SUPPORTED: UInt = 0x80338151u</code></div>
+<div class="d" id="ERROR_WSMAN_NO_CERTMAPPING_OPERATION_FOR_LOCAL_SESSION"><code>const val ERROR_WSMAN_NO_CERTMAPPING_OPERATION_FOR_LOCAL_SESSION: UInt = 0x80338152u</code></div>
+<div class="d" id="ERROR_WSMAN_CERTMAPPING_CONFIGLIMIT_EXCEEDED"><code>const val ERROR_WSMAN_CERTMAPPING_CONFIGLIMIT_EXCEEDED: UInt = 0x80338153u</code></div>
+<div class="d" id="ERROR_WSMAN_CERTMAPPING_INVALIDUSERCREDENTIALS"><code>const val ERROR_WSMAN_CERTMAPPING_INVALIDUSERCREDENTIALS: UInt = 0x80338154u</code></div>
+<div class="d" id="ERROR_WSMAN_CERT_INVALID_USAGE_CLIENT"><code>const val ERROR_WSMAN_CERT_INVALID_USAGE_CLIENT: UInt = 0x80338155u</code></div>
+<div class="d" id="ERROR_WSMAN_CERT_MISSING_AUTH_FLAG"><code>const val ERROR_WSMAN_CERT_MISSING_AUTH_FLAG: UInt = 0x80338156u</code></div>
+<div class="d" id="ERROR_WSMAN_CERT_MULTIPLE_CREDENTIALS_FLAG"><code>const val ERROR_WSMAN_CERT_MULTIPLE_CREDENTIALS_FLAG: UInt = 0x80338157u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_SHELL_URI_INVALID"><code>const val ERROR_WSMAN_CONFIG_SHELL_URI_INVALID: UInt = 0x80338158u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_SHELL_URI_CMDSHELLURI_NOTPERMITTED"><code>const val ERROR_WSMAN_CONFIG_SHELL_URI_CMDSHELLURI_NOTPERMITTED: UInt = 0x80338159u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_SHELLURI_INVALID_PROCESSPATH"><code>const val ERROR_WSMAN_CONFIG_SHELLURI_INVALID_PROCESSPATH: UInt = 0x8033815au</code></div>
+<div class="d" id="ERROR_WINRS_SHELL_URI_INVALID"><code>const val ERROR_WINRS_SHELL_URI_INVALID: UInt = 0x8033815bu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_SECURITY_DESCRIPTOR"><code>const val ERROR_WSMAN_INVALID_SECURITY_DESCRIPTOR: UInt = 0x8033815cu</code></div>
+<div class="d" id="ERROR_WSMAN_POLICY_TOO_COMPLEX"><code>const val ERROR_WSMAN_POLICY_TOO_COMPLEX: UInt = 0x8033815du</code></div>
+<div class="d" id="ERROR_WSMAN_POLICY_CANNOT_COMPLY"><code>const val ERROR_WSMAN_POLICY_CANNOT_COMPLY: UInt = 0x8033815eu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_CONNECTIONRETRY"><code>const val ERROR_WSMAN_INVALID_CONNECTIONRETRY: UInt = 0x8033815fu</code></div>
+<div class="d" id="ERROR_WSMAN_URISECURITY_INVALIDURIKEY"><code>const val ERROR_WSMAN_URISECURITY_INVALIDURIKEY: UInt = 0x80338160u</code></div>
+<div class="d" id="ERROR_WSMAN_CERTMAPPING_INVALIDSUBJECTKEY"><code>const val ERROR_WSMAN_CERTMAPPING_INVALIDSUBJECTKEY: UInt = 0x80338161u</code></div>
+<div class="d" id="ERROR_WSMAN_CERTMAPPING_INVALIDISSUERKEY"><code>const val ERROR_WSMAN_CERTMAPPING_INVALIDISSUERKEY: UInt = 0x80338162u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_PUBLISHERS_TYPE"><code>const val ERROR_WSMAN_INVALID_PUBLISHERS_TYPE: UInt = 0x80338163u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_DELIVERY_RETRY"><code>const val ERROR_WSMAN_CLIENT_INVALID_DELIVERY_RETRY: UInt = 0x80338164u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_NULL_PUBLISHERS"><code>const val ERROR_WSMAN_CLIENT_NULL_PUBLISHERS: UInt = 0x80338165u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_NULL_ISSUERS"><code>const val ERROR_WSMAN_CLIENT_NULL_ISSUERS: UInt = 0x80338166u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_NO_SOURCES"><code>const val ERROR_WSMAN_CLIENT_NO_SOURCES: UInt = 0x80338167u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_SUBSCRIBE_OBJECT"><code>const val ERROR_WSMAN_INVALID_SUBSCRIBE_OBJECT: UInt = 0x80338168u</code></div>
+<div class="d" id="ERROR_WSMAN_PUBLIC_FIREWALL_PROFILE_ACTIVE"><code>const val ERROR_WSMAN_PUBLIC_FIREWALL_PROFILE_ACTIVE: UInt = 0x80338169u</code></div>
+<div class="d" id="ERROR_WSMAN_CERTMAPPING_PASSWORDTOOLONG"><code>const val ERROR_WSMAN_CERTMAPPING_PASSWORDTOOLONG: UInt = 0x8033816au</code></div>
+<div class="d" id="ERROR_WSMAN_CERTMAPPING_PASSWORDBLANK"><code>const val ERROR_WSMAN_CERTMAPPING_PASSWORDBLANK: UInt = 0x8033816bu</code></div>
+<div class="d" id="ERROR_WSMAN_CERTMAPPING_PASSWORDUSERTUPLE"><code>const val ERROR_WSMAN_CERTMAPPING_PASSWORDUSERTUPLE: UInt = 0x8033816cu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_PROVIDER_RESPONSE"><code>const val ERROR_WSMAN_INVALID_PROVIDER_RESPONSE: UInt = 0x8033816du</code></div>
+<div class="d" id="ERROR_WSMAN_SHELL_NOT_INITIALIZED"><code>const val ERROR_WSMAN_SHELL_NOT_INITIALIZED: UInt = 0x8033816eu</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_SHELLURI_INVALID_OPERATION_ON_KEY"><code>const val ERROR_WSMAN_CONFIG_SHELLURI_INVALID_OPERATION_ON_KEY: UInt = 0x8033816fu</code></div>
+<div class="d" id="ERROR_WSMAN_HTTP_STATUS_SERVER_ERROR"><code>const val ERROR_WSMAN_HTTP_STATUS_SERVER_ERROR: UInt = 0x80338170u</code></div>
+<div class="d" id="ERROR_WSMAN_HTTP_STATUS_BAD_REQUEST"><code>const val ERROR_WSMAN_HTTP_STATUS_BAD_REQUEST: UInt = 0x80338171u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_CANNOT_CHANGE_CERTMAPPING_KEYS"><code>const val ERROR_WSMAN_CONFIG_CANNOT_CHANGE_CERTMAPPING_KEYS: UInt = 0x80338172u</code></div>
+<div class="d" id="ERROR_WSMAN_HTML_ERROR"><code>const val ERROR_WSMAN_HTML_ERROR: UInt = 0x80338173u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INITIALIZE_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_INITIALIZE_NULL_PARAM: UInt = 0x80338174u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_INIT_APPLICATION_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_INIT_APPLICATION_FLAG: UInt = 0x80338175u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_DEINIT_APPLICATION_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_DEINIT_APPLICATION_FLAG: UInt = 0x80338176u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_SETSESSIONOPTION_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_SETSESSIONOPTION_NULL_PARAM: UInt = 0x80338177u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_SETSESSIONOPTION_INVALID_PARAM"><code>const val ERROR_WSMAN_CLIENT_SETSESSIONOPTION_INVALID_PARAM: UInt = 0x80338178u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_GETSESSIONOPTION_INVALID_PARAM"><code>const val ERROR_WSMAN_CLIENT_GETSESSIONOPTION_INVALID_PARAM: UInt = 0x80338179u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CREATESHELL_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_CREATESHELL_NULL_PARAM: UInt = 0x8033817au</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_CREATE_SHELL_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_CREATE_SHELL_FLAG: UInt = 0x8033817bu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_CLOSE_SHELL_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_CLOSE_SHELL_FLAG: UInt = 0x8033817cu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_CLOSE_COMMAND_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_CLOSE_COMMAND_FLAG: UInt = 0x8033817du</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CLOSESHELL_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_CLOSESHELL_NULL_PARAM: UInt = 0x8033817eu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CLOSECOMMAND_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_CLOSECOMMAND_NULL_PARAM: UInt = 0x8033817fu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_RUNCOMMAND_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_RUNCOMMAND_NULL_PARAM: UInt = 0x80338180u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_RUNCOMMAND_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_RUNCOMMAND_FLAG: UInt = 0x80338181u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_RUNCOMMAND_NOTCOMPLETED"><code>const val ERROR_WSMAN_CLIENT_RUNCOMMAND_NOTCOMPLETED: UInt = 0x80338182u</code></div>
+<div class="d" id="ERROR_WSMAN_NO_COMMAND_RESPONSE"><code>const val ERROR_WSMAN_NO_COMMAND_RESPONSE: UInt = 0x80338183u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_OPTIONSET"><code>const val ERROR_WSMAN_INVALID_OPTIONSET: UInt = 0x80338184u</code></div>
+<div class="d" id="ERROR_WSMAN_NO_COMMANDID"><code>const val ERROR_WSMAN_NO_COMMANDID: UInt = 0x80338185u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_SIGNAL_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_SIGNAL_NULL_PARAM: UInt = 0x80338186u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_SIGNAL_SHELL_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_SIGNAL_SHELL_FLAG: UInt = 0x80338187u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_SEND_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_SEND_NULL_PARAM: UInt = 0x80338188u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_SEND_SHELL_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_SEND_SHELL_FLAG: UInt = 0x80338189u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_SEND_SHELL_PARAMETER"><code>const val ERROR_WSMAN_CLIENT_INVALID_SEND_SHELL_PARAMETER: UInt = 0x8033818au</code></div>
+<div class="d" id="ERROR_WSMAN_SHELL_INVALID_INPUT_STREAM"><code>const val ERROR_WSMAN_SHELL_INVALID_INPUT_STREAM: UInt = 0x8033818bu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_RECEIVE_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_RECEIVE_NULL_PARAM: UInt = 0x8033818cu</code></div>
+<div class="d" id="ERROR_WSMAN_SHELL_INVALID_DESIRED_STREAMS"><code>const val ERROR_WSMAN_SHELL_INVALID_DESIRED_STREAMS: UInt = 0x8033818du</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_RECEIVE_SHELL_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_RECEIVE_SHELL_FLAG: UInt = 0x8033818eu</code></div>
+<div class="d" id="ERROR_WSMAN_NO_RECEIVE_RESPONSE"><code>const val ERROR_WSMAN_NO_RECEIVE_RESPONSE: UInt = 0x8033818fu</code></div>
+<div class="d" id="ERROR_WSMAN_PLUGIN_CONFIGURATION_CORRUPTED"><code>const val ERROR_WSMAN_PLUGIN_CONFIGURATION_CORRUPTED: UInt = 0x80338190u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_FILEPATH"><code>const val ERROR_WSMAN_INVALID_FILEPATH: UInt = 0x80338191u</code></div>
+<div class="d" id="ERROR_WSMAN_FILE_NOT_PRESENT"><code>const val ERROR_WSMAN_FILE_NOT_PRESENT: UInt = 0x80338192u</code></div>
+<div class="d" id="ERROR_WSMAN_IISCONFIGURATION_READ_FAILED"><code>const val ERROR_WSMAN_IISCONFIGURATION_READ_FAILED: UInt = 0x80338193u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_LOCALE"><code>const val ERROR_WSMAN_CLIENT_INVALID_LOCALE: UInt = 0x80338194u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_UI_LANGUAGE"><code>const val ERROR_WSMAN_CLIENT_INVALID_UI_LANGUAGE: UInt = 0x80338195u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_GETERRORMESSAGE_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_GETERRORMESSAGE_NULL_PARAM: UInt = 0x80338196u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_LANGUAGE_CODE"><code>const val ERROR_WSMAN_CLIENT_INVALID_LANGUAGE_CODE: UInt = 0x80338197u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_GETERRORMESSAGE_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_GETERRORMESSAGE_FLAG: UInt = 0x80338198u</code></div>
+<div class="d" id="ERROR_WSMAN_REDIRECT_REQUESTED"><code>const val ERROR_WSMAN_REDIRECT_REQUESTED: UInt = 0x80338199u</code></div>
+<div class="d" id="ERROR_WSMAN_PROXY_AUTHENTICATION_INVALID_FLAG"><code>const val ERROR_WSMAN_PROXY_AUTHENTICATION_INVALID_FLAG: UInt = 0x8033819au</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CREDENTIALS_FOR_PROXY_AUTHENTICATION"><code>const val ERROR_WSMAN_CLIENT_CREDENTIALS_FOR_PROXY_AUTHENTICATION: UInt = 0x8033819bu</code></div>
+<div class="d" id="ERROR_WSMAN_PROXY_ACCESS_TYPE"><code>const val ERROR_WSMAN_PROXY_ACCESS_TYPE: UInt = 0x8033819cu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_OPTION_NO_PROXY_SERVER"><code>const val ERROR_WSMAN_INVALID_OPTION_NO_PROXY_SERVER: UInt = 0x8033819du</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_GETSESSIONOPTION_DWORD_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_GETSESSIONOPTION_DWORD_NULL_PARAM: UInt = 0x8033819eu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_GETSESSIONOPTION_DWORD_INVALID_PARAM"><code>const val ERROR_WSMAN_CLIENT_GETSESSIONOPTION_DWORD_INVALID_PARAM: UInt = 0x8033819fu</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_GETSESSIONOPTION_STRING_INVALID_PARAM"><code>const val ERROR_WSMAN_CLIENT_GETSESSIONOPTION_STRING_INVALID_PARAM: UInt = 0x803381a0u</code></div>
+<div class="d" id="ERROR_WSMAN_CREDSSP_USERNAME_PASSWORD_NEEDED"><code>const val ERROR_WSMAN_CREDSSP_USERNAME_PASSWORD_NEEDED: UInt = 0x803381a1u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CREDSSP_AUTHENTICATION_DISABLED"><code>const val ERROR_WSMAN_CLIENT_CREDSSP_AUTHENTICATION_DISABLED: UInt = 0x803381a2u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_ALLOWFRESHCREDENTIALS"><code>const val ERROR_WSMAN_CLIENT_ALLOWFRESHCREDENTIALS: UInt = 0x803381a3u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_ALLOWFRESHCREDENTIALS_NTLMONLY"><code>const val ERROR_WSMAN_CLIENT_ALLOWFRESHCREDENTIALS_NTLMONLY: UInt = 0x803381a4u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_MAX_SHELLS"><code>const val ERROR_WSMAN_QUOTA_MAX_SHELLS: UInt = 0x803381a5u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_MAX_OPERATIONS"><code>const val ERROR_WSMAN_QUOTA_MAX_OPERATIONS: UInt = 0x803381a6u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_USER"><code>const val ERROR_WSMAN_QUOTA_USER: UInt = 0x803381a7u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_SYSTEM"><code>const val ERROR_WSMAN_QUOTA_SYSTEM: UInt = 0x803381a8u</code></div>
+<div class="d" id="ERROR_WSMAN_DIFFERENT_AUTHZ_TOKEN"><code>const val ERROR_WSMAN_DIFFERENT_AUTHZ_TOKEN: UInt = 0x803381a9u</code></div>
+<div class="d" id="ERROR_WSMAN_REDIRECT_LOCATION_NOT_AVAILABLE"><code>const val ERROR_WSMAN_REDIRECT_LOCATION_NOT_AVAILABLE: UInt = 0x803381aau</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_MAX_SHELLUSERS"><code>const val ERROR_WSMAN_QUOTA_MAX_SHELLUSERS: UInt = 0x803381abu</code></div>
+<div class="d" id="ERROR_WSMAN_REMOTESHELLS_NOT_ALLOWED"><code>const val ERROR_WSMAN_REMOTESHELLS_NOT_ALLOWED: UInt = 0x803381acu</code></div>
+<div class="d" id="ERROR_WSMAN_PULL_PARAMS_NOT_SAME_AS_ENUM"><code>const val ERROR_WSMAN_PULL_PARAMS_NOT_SAME_AS_ENUM: UInt = 0x803381adu</code></div>
+<div class="d" id="ERROR_WSMAN_DEPRECATED_CONFIG_SETTING"><code>const val ERROR_WSMAN_DEPRECATED_CONFIG_SETTING: UInt = 0x803381aeu</code></div>
+<div class="d" id="ERROR_WSMAN_URI_SECURITY_URI"><code>const val ERROR_WSMAN_URI_SECURITY_URI: UInt = 0x803381afu</code></div>
+<div class="d" id="ERROR_WSMAN_CANNOT_USE_ALLOW_NEGOTIATE_IMPLICIT_CREDENTIALS_FOR_HTTP"><code>const val ERROR_WSMAN_CANNOT_USE_ALLOW_NEGOTIATE_IMPLICIT_CREDENTIALS_FOR_HTTP: UInt = 0x803381b0u</code></div>
+<div class="d" id="ERROR_WSMAN_CANNOT_USE_PROXY_SETTINGS_FOR_HTTP"><code>const val ERROR_WSMAN_CANNOT_USE_PROXY_SETTINGS_FOR_HTTP: UInt = 0x803381b1u</code></div>
+<div class="d" id="ERROR_WSMAN_CANNOT_USE_PROXY_SETTINGS_FOR_KERBEROS"><code>const val ERROR_WSMAN_CANNOT_USE_PROXY_SETTINGS_FOR_KERBEROS: UInt = 0x803381b2u</code></div>
+<div class="d" id="ERROR_WSMAN_CANNOT_USE_PROXY_SETTINGS_FOR_CREDSSP"><code>const val ERROR_WSMAN_CANNOT_USE_PROXY_SETTINGS_FOR_CREDSSP: UInt = 0x803381b3u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_MULTIPLE_PROXY_AUTH_FLAGS"><code>const val ERROR_WSMAN_CLIENT_MULTIPLE_PROXY_AUTH_FLAGS: UInt = 0x803381b4u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_REDIRECT_ERROR"><code>const val ERROR_WSMAN_INVALID_REDIRECT_ERROR: UInt = 0x803381b5u</code></div>
+<div class="d" id="ERROR_REDIRECT_LOCATION_TOO_LONG"><code>const val ERROR_REDIRECT_LOCATION_TOO_LONG: UInt = 0x803381b6u</code></div>
+<div class="d" id="ERROR_REDIRECT_LOCATION_INVALID"><code>const val ERROR_REDIRECT_LOCATION_INVALID: UInt = 0x803381b7u</code></div>
+<div class="d" id="ERROR_SERVICE_CBT_HARDENING_INVALID"><code>const val ERROR_SERVICE_CBT_HARDENING_INVALID: UInt = 0x803381b8u</code></div>
+<div class="d" id="ERROR_WSMAN_NAME_NOT_RESOLVED"><code>const val ERROR_WSMAN_NAME_NOT_RESOLVED: UInt = 0x803381b9u</code></div>
+<div class="d" id="ERROR_WSMAN_SSL_CONNECTION_ABORTED"><code>const val ERROR_WSMAN_SSL_CONNECTION_ABORTED: UInt = 0x803381bau</code></div>
+<div class="d" id="ERROR_WSMAN_DEFAULTAUTH_IPADDRESS"><code>const val ERROR_WSMAN_DEFAULTAUTH_IPADDRESS: UInt = 0x803381bbu</code></div>
+<div class="d" id="ERROR_WSMAN_CUSTOMREMOTESHELL_DEPRECATED"><code>const val ERROR_WSMAN_CUSTOMREMOTESHELL_DEPRECATED: UInt = 0x803381bcu</code></div>
+<div class="d" id="ERROR_WSMAN_FEATURE_DEPRECATED"><code>const val ERROR_WSMAN_FEATURE_DEPRECATED: UInt = 0x803381bdu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_USESSL_PARAM"><code>const val ERROR_WSMAN_INVALID_USESSL_PARAM: UInt = 0x803381beu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_CONFIGSDDL_URL"><code>const val ERROR_WSMAN_INVALID_CONFIGSDDL_URL: UInt = 0x803381bfu</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_SHELLCOMAMNDS_FILTER_EXPECTED"><code>const val ERROR_WSMAN_ENUMERATE_SHELLCOMAMNDS_FILTER_EXPECTED: UInt = 0x803381c0u</code></div>
+<div class="d" id="ERROR_WSMAN_ENUMERATE_SHELLCOMMANDS_EPRS_NOTSUPPORTED"><code>const val ERROR_WSMAN_ENUMERATE_SHELLCOMMANDS_EPRS_NOTSUPPORTED: UInt = 0x803381c1u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CREATESHELL_NAME_INVALID"><code>const val ERROR_WSMAN_CLIENT_CREATESHELL_NAME_INVALID: UInt = 0x803381c2u</code></div>
+<div class="d" id="ERROR_WSMAN_RUNAS_INVALIDUSERCREDENTIALS"><code>const val ERROR_WSMAN_RUNAS_INVALIDUSERCREDENTIALS: UInt = 0x803381c3u</code></div>
+<div class="d" id="ERROR_WINRS_SHELL_DISCONNECTED"><code>const val ERROR_WINRS_SHELL_DISCONNECTED: UInt = 0x803381c4u</code></div>
+<div class="d" id="ERROR_WINRS_SHELL_DISCONNECT_NOT_SUPPORTED"><code>const val ERROR_WINRS_SHELL_DISCONNECT_NOT_SUPPORTED: UInt = 0x803381c5u</code></div>
+<div class="d" id="ERROR_WINRS_SHELL_CLIENTSESSIONID_MISMATCH"><code>const val ERROR_WINRS_SHELL_CLIENTSESSIONID_MISMATCH: UInt = 0x803381c6u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_DISCONNECTSHELL_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_DISCONNECTSHELL_NULL_PARAM: UInt = 0x803381c7u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_RECONNECTSHELL_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_RECONNECTSHELL_NULL_PARAM: UInt = 0x803381c8u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CONNECTSHELL_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_CONNECTSHELL_NULL_PARAM: UInt = 0x803381c9u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_CONNECTCOMMAND_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_CONNECTCOMMAND_NULL_PARAM: UInt = 0x803381cau</code></div>
+<div class="d" id="ERROR_WINRS_CONNECT_RESPONSE_BAD_BODY"><code>const val ERROR_WINRS_CONNECT_RESPONSE_BAD_BODY: UInt = 0x803381cbu</code></div>
+<div class="d" id="ERROR_WSMAN_COMMAND_TERMINATED"><code>const val ERROR_WSMAN_COMMAND_TERMINATED: UInt = 0x803381ccu</code></div>
+<div class="d" id="ERROR_WINRS_SHELL_CONNECTED_TO_DIFFERENT_CLIENT"><code>const val ERROR_WINRS_SHELL_CONNECTED_TO_DIFFERENT_CLIENT: UInt = 0x803381cdu</code></div>
+<div class="d" id="ERROR_WINRS_SHELL_DISCONNECT_OPERATION_NOT_GRACEFUL"><code>const val ERROR_WINRS_SHELL_DISCONNECT_OPERATION_NOT_GRACEFUL: UInt = 0x803381ceu</code></div>
+<div class="d" id="ERROR_WINRS_SHELL_DISCONNECT_OPERATION_NOT_VALID"><code>const val ERROR_WINRS_SHELL_DISCONNECT_OPERATION_NOT_VALID: UInt = 0x803381cfu</code></div>
+<div class="d" id="ERROR_WINRS_SHELL_RECONNECT_OPERATION_NOT_VALID"><code>const val ERROR_WINRS_SHELL_RECONNECT_OPERATION_NOT_VALID: UInt = 0x803381d0u</code></div>
+<div class="d" id="ERROR_WSMAN_CONFIG_GROUP_POLICY_CHANGE_NOTIFICATION_SUBSCRIPTION_FAILED"><code>const val ERROR_WSMAN_CONFIG_GROUP_POLICY_CHANGE_NOTIFICATION_SUBSCRIPTION_FAILED: UInt = 0x803381d1u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_RECONNECTSHELLCOMMAND_NULL_PARAM"><code>const val ERROR_WSMAN_CLIENT_RECONNECTSHELLCOMMAND_NULL_PARAM: UInt = 0x803381d2u</code></div>
+<div class="d" id="ERROR_WINRS_SHELLCOMMAND_RECONNECT_OPERATION_NOT_VALID"><code>const val ERROR_WINRS_SHELLCOMMAND_RECONNECT_OPERATION_NOT_VALID: UInt = 0x803381d3u</code></div>
+<div class="d" id="ERROR_WINRS_SHELLCOMMAND_CLIENTID_NOT_VALID"><code>const val ERROR_WINRS_SHELLCOMMAND_CLIENTID_NOT_VALID: UInt = 0x803381d4u</code></div>
+<div class="d" id="ERROR_WINRS_SHELL_CLIENTID_NOT_VALID"><code>const val ERROR_WINRS_SHELL_CLIENTID_NOT_VALID: UInt = 0x803381d5u</code></div>
+<div class="d" id="ERROR_WINRS_SHELLCOMMAND_CLIENTID_RESOURCE_CONFLICT"><code>const val ERROR_WINRS_SHELLCOMMAND_CLIENTID_RESOURCE_CONFLICT: UInt = 0x803381d6u</code></div>
+<div class="d" id="ERROR_WINRS_SHELL_CLIENTID_RESOURCE_CONFLICT"><code>const val ERROR_WINRS_SHELL_CLIENTID_RESOURCE_CONFLICT: UInt = 0x803381d7u</code></div>
+<div class="d" id="ERROR_WINRS_SHELLCOMMAND_DISCONNECT_OPERATION_NOT_VALID"><code>const val ERROR_WINRS_SHELLCOMMAND_DISCONNECT_OPERATION_NOT_VALID: UInt = 0x803381d8u</code></div>
+<div class="d" id="ERROR_WSMAN_SUBSCRIBE_WMI_INVALID_KEY"><code>const val ERROR_WSMAN_SUBSCRIBE_WMI_INVALID_KEY: UInt = 0x803381d9u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_DISCONNECT_SHELL_FLAG"><code>const val ERROR_WSMAN_CLIENT_INVALID_DISCONNECT_SHELL_FLAG: UInt = 0x803381dau</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_INVALID_SHELL_COMMAND_PAIR"><code>const val ERROR_WSMAN_CLIENT_INVALID_SHELL_COMMAND_PAIR: UInt = 0x803381dbu</code></div>
+<div class="d" id="ERROR_WSMAN_SEMANTICCALLBACK_TIMEDOUT"><code>const val ERROR_WSMAN_SEMANTICCALLBACK_TIMEDOUT: UInt = 0x803381dcu</code></div>
+<div class="d" id="ERROR_WSMAN_SERVICE_REMOTE_ACCESS_DISABLED"><code>const val ERROR_WSMAN_SERVICE_REMOTE_ACCESS_DISABLED: UInt = 0x803381ddu</code></div>
+<div class="d" id="ERROR_WSMAN_SERVICE_STREAM_DISCONNECTED"><code>const val ERROR_WSMAN_SERVICE_STREAM_DISCONNECTED: UInt = 0x803381deu</code></div>
+<div class="d" id="ERROR_WSMAN_CREATESHELL_RUNAS_FAILED"><code>const val ERROR_WSMAN_CREATESHELL_RUNAS_FAILED: UInt = 0x803381dfu</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_XML_RUNAS_DISABLED"><code>const val ERROR_WSMAN_INVALID_XML_RUNAS_DISABLED: UInt = 0x803381e0u</code></div>
+<div class="d" id="ERROR_WSMAN_WRONG_METADATA"><code>const val ERROR_WSMAN_WRONG_METADATA: UInt = 0x803381e1u</code></div>
+<div class="d" id="ERROR_WSMAN_UNSUPPORTED_TYPE"><code>const val ERROR_WSMAN_UNSUPPORTED_TYPE: UInt = 0x803381e2u</code></div>
+<div class="d" id="ERROR_WSMAN_REMOTE_CONNECTION_NOT_ALLOWED"><code>const val ERROR_WSMAN_REMOTE_CONNECTION_NOT_ALLOWED: UInt = 0x803381e3u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_MAX_SHELLS_PPQ"><code>const val ERROR_WSMAN_QUOTA_MAX_SHELLS_PPQ: UInt = 0x803381e4u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_MAX_USERS_PPQ"><code>const val ERROR_WSMAN_QUOTA_MAX_USERS_PPQ: UInt = 0x803381e5u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_MAX_PLUGINSHELLS_PPQ"><code>const val ERROR_WSMAN_QUOTA_MAX_PLUGINSHELLS_PPQ: UInt = 0x803381e6u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_MAX_PLUGINOPERATIONS_PPQ"><code>const val ERROR_WSMAN_QUOTA_MAX_PLUGINOPERATIONS_PPQ: UInt = 0x803381e7u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_MAX_OPERATIONS_USER_PPQ"><code>const val ERROR_WSMAN_QUOTA_MAX_OPERATIONS_USER_PPQ: UInt = 0x803381e8u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_MAX_COMMANDS_PER_SHELL_PPQ"><code>const val ERROR_WSMAN_QUOTA_MAX_COMMANDS_PER_SHELL_PPQ: UInt = 0x803381e9u</code></div>
+<div class="d" id="ERROR_WSMAN_QUOTA_MIN_REQUIREMENT_NOT_AVAILABLE_PPQ"><code>const val ERROR_WSMAN_QUOTA_MIN_REQUIREMENT_NOT_AVAILABLE_PPQ: UInt = 0x803381eau</code></div>
+<div class="d" id="ERROR_WSMAN_NEW_DESERIALIZER"><code>const val ERROR_WSMAN_NEW_DESERIALIZER: UInt = 0x803381ebu</code></div>
+<div class="d" id="ERROR_WSMAN_DESERIALIZE_CLASS"><code>const val ERROR_WSMAN_DESERIALIZE_CLASS: UInt = 0x803381ecu</code></div>
+<div class="d" id="ERROR_WSMAN_GETCLASS"><code>const val ERROR_WSMAN_GETCLASS: UInt = 0x803381edu</code></div>
+<div class="d" id="ERROR_WSMAN_NEW_SESSION"><code>const val ERROR_WSMAN_NEW_SESSION: UInt = 0x803381eeu</code></div>
+<div class="d" id="ERROR_WSMAN_NULL_KEY"><code>const val ERROR_WSMAN_NULL_KEY: UInt = 0x803381efu</code></div>
+<div class="d" id="ERROR_WSMAN_MUTUAL_AUTH_FAILED"><code>const val ERROR_WSMAN_MUTUAL_AUTH_FAILED: UInt = 0x803381f0u</code></div>
+<div class="d" id="ERROR_WSMAN_UNSUPPORTED_OCTETTYPE"><code>const val ERROR_WSMAN_UNSUPPORTED_OCTETTYPE: UInt = 0x803381f1u</code></div>
+<div class="d" id="ERROR_WINRS_IDLETIMEOUT_OUTOFBOUNDS"><code>const val ERROR_WINRS_IDLETIMEOUT_OUTOFBOUNDS: UInt = 0x803381f2u</code></div>
+<div class="d" id="ERROR_WSMAN_INSUFFICIENT_METADATA_FOR_BASIC"><code>const val ERROR_WSMAN_INSUFFICIENT_METADATA_FOR_BASIC: UInt = 0x803381f3u</code></div>
+<div class="d" id="ERROR_WSMAN_INVALID_LITERAL_URI"><code>const val ERROR_WSMAN_INVALID_LITERAL_URI: UInt = 0x803381f4u</code></div>
+<div class="d" id="ERROR_WSMAN_OBJECTONLY_INVALID"><code>const val ERROR_WSMAN_OBJECTONLY_INVALID: UInt = 0x803381f5u</code></div>
+<div class="d" id="ERROR_WSMAN_MISSING_CLASSNAME"><code>const val ERROR_WSMAN_MISSING_CLASSNAME: UInt = 0x803381f6u</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_INVALID_ENCODING_IN_DELIVERY"><code>const val ERROR_WSMAN_EVENTING_INVALID_ENCODING_IN_DELIVERY: UInt = 0x803381f7u</code></div>
+<div class="d" id="ERROR_WSMAN_DESTINATION_INVALID"><code>const val ERROR_WSMAN_DESTINATION_INVALID: UInt = 0x803381f8u</code></div>
+<div class="d" id="ERROR_WSMAN_UNSUPPORTED_FEATURE_IDENTIFY"><code>const val ERROR_WSMAN_UNSUPPORTED_FEATURE_IDENTIFY: UInt = 0x803381f9u</code></div>
+<div class="d" id="ERROR_WSMAN_CLIENT_SESSION_UNUSABLE"><code>const val ERROR_WSMAN_CLIENT_SESSION_UNUSABLE: UInt = 0x803381fau</code></div>
+<div class="d" id="ERROR_WSMAN_VIRTUALACCOUNT_NOTSUPPORTED"><code>const val ERROR_WSMAN_VIRTUALACCOUNT_NOTSUPPORTED: UInt = 0x803381fbu</code></div>
+<div class="d" id="ERROR_WSMAN_VIRTUALACCOUNT_NOTSUPPORTED_DOWNLEVEL"><code>const val ERROR_WSMAN_VIRTUALACCOUNT_NOTSUPPORTED_DOWNLEVEL: UInt = 0x803381fcu</code></div>
+<div class="d" id="ERROR_WSMAN_RUNASUSER_MANAGEDACCOUNT_LOGON_FAILED"><code>const val ERROR_WSMAN_RUNASUSER_MANAGEDACCOUNT_LOGON_FAILED: UInt = 0x803381fdu</code></div>
+<div class="d" id="ERROR_WSMAN_CERTMAPPING_CREDENTIAL_MANAGEMENT_FAILIED"><code>const val ERROR_WSMAN_CERTMAPPING_CREDENTIAL_MANAGEMENT_FAILIED: UInt = 0x803381feu</code></div>
+<div class="d" id="ERROR_WSMAN_EVENTING_PUSH_SUBSCRIPTION_NOACTIVATE_EVENTSOURCE"><code>const val ERROR_WSMAN_EVENTING_PUSH_SUBSCRIPTION_NOACTIVATE_EVENTSOURCE: UInt = 0x803381ffu</code></div>
+<div class="d" id="WSMan"><code>val WSMan: CValue&lt;GUID&gt;</code> <a href="https://learn.microsoft.com/windows/win32/WinRM/wsman">Microsoft</a></div>
+<div class="d" id="WSMAN_FLAG_DEFAULT_AUTHENTICATION"><code>const val WSMAN_FLAG_DEFAULT_AUTHENTICATION: Int = 0</code></div>
+<div class="d" id="WSMAN_FLAG_NO_AUTHENTICATION"><code>const val WSMAN_FLAG_NO_AUTHENTICATION: Int = 1</code></div>
+<div class="d" id="WSMAN_FLAG_AUTH_DIGEST"><code>const val WSMAN_FLAG_AUTH_DIGEST: Int = 2</code></div>
+<div class="d" id="WSMAN_FLAG_AUTH_NEGOTIATE"><code>const val WSMAN_FLAG_AUTH_NEGOTIATE: Int = 4</code></div>
+<div class="d" id="WSMAN_FLAG_AUTH_BASIC"><code>const val WSMAN_FLAG_AUTH_BASIC: Int = 8</code></div>
+<div class="d" id="WSMAN_FLAG_AUTH_KERBEROS"><code>const val WSMAN_FLAG_AUTH_KERBEROS: Int = 16</code></div>
+<div class="d" id="WSMAN_FLAG_AUTH_CREDSSP"><code>const val WSMAN_FLAG_AUTH_CREDSSP: Int = 128</code></div>
+<div class="d" id="WSMAN_FLAG_AUTH_CLIENT_CERTIFICATE"><code>const val WSMAN_FLAG_AUTH_CLIENT_CERTIFICATE: Int = 32</code></div>
+<div class="d" id="WSMAN_FLAG_CALLBACK_END_OF_OPERATION"><code>const val WSMAN_FLAG_CALLBACK_END_OF_OPERATION: Int = 1</code></div>
+<div class="d" id="WSMAN_FLAG_CALLBACK_END_OF_STREAM"><code>const val WSMAN_FLAG_CALLBACK_END_OF_STREAM: Int = 8</code></div>
+<div class="d" id="WSMAN_FLAG_CALLBACK_SHELL_SUPPORTS_DISCONNECT"><code>const val WSMAN_FLAG_CALLBACK_SHELL_SUPPORTS_DISCONNECT: Int = 32</code></div>
+<div class="d" id="WSMAN_FLAG_CALLBACK_SHELL_AUTODISCONNECTED"><code>const val WSMAN_FLAG_CALLBACK_SHELL_AUTODISCONNECTED: Int = 64</code></div>
+<div class="d" id="WSMAN_FLAG_CALLBACK_NETWORK_FAILURE_DETECTED"><code>const val WSMAN_FLAG_CALLBACK_NETWORK_FAILURE_DETECTED: Int = 256</code></div>
+<div class="d" id="WSMAN_FLAG_CALLBACK_RETRYING_AFTER_NETWORK_FAILURE"><code>const val WSMAN_FLAG_CALLBACK_RETRYING_AFTER_NETWORK_FAILURE: Int = 512</code></div>
+<div class="d" id="WSMAN_FLAG_CALLBACK_RECONNECTED_AFTER_NETWORK_FAILURE"><code>const val WSMAN_FLAG_CALLBACK_RECONNECTED_AFTER_NETWORK_FAILURE: Int = 1024</code></div>
+<div class="d" id="WSMAN_FLAG_CALLBACK_SHELL_AUTODISCONNECTING"><code>const val WSMAN_FLAG_CALLBACK_SHELL_AUTODISCONNECTING: Int = 2048</code></div>
+<div class="d" id="WSMAN_FLAG_CALLBACK_RETRY_ABORTED_DUE_TO_INTERNAL_ERROR"><code>const val WSMAN_FLAG_CALLBACK_RETRY_ABORTED_DUE_TO_INTERNAL_ERROR: Int = 4096</code></div>
+<div class="d" id="WSMAN_FLAG_CALLBACK_RECEIVE_DELAY_STREAM_REQUEST_PROCESSED"><code>const val WSMAN_FLAG_CALLBACK_RECEIVE_DELAY_STREAM_REQUEST_PROCESSED: Int = 8192</code></div>
+<div class="d" id="WSMAN_DATA_NONE"><code>const val WSMAN_DATA_NONE: Int = 0</code></div>
+<div class="d" id="WSMAN_DATA_TYPE_TEXT"><code>const val WSMAN_DATA_TYPE_TEXT: Int = 1</code></div>
+<div class="d" id="WSMAN_DATA_TYPE_BINARY"><code>const val WSMAN_DATA_TYPE_BINARY: Int = 2</code></div>
+<div class="d" id="WSMAN_DATA_TYPE_DWORD"><code>const val WSMAN_DATA_TYPE_DWORD: Int = 4</code></div>
+<div class="d" id="WSManFlagNonXmlText"><code>const val WSManFlagNonXmlText: Int = 1</code></div>
+<div class="d" id="WSManFlagReturnObject"><code>const val WSManFlagReturnObject: Int = 0</code></div>
+<div class="d" id="WSManFlagReturnEPR"><code>const val WSManFlagReturnEPR: Int = 2</code></div>
+<div class="d" id="WSManFlagReturnObjectAndEPR"><code>const val WSManFlagReturnObjectAndEPR: Int = 4</code></div>
+<div class="d" id="WSManFlagHierarchyDeep"><code>const val WSManFlagHierarchyDeep: Int = 0</code></div>
+<div class="d" id="WSManFlagHierarchyShallow"><code>const val WSManFlagHierarchyShallow: Int = 32</code></div>
+<div class="d" id="WSManFlagHierarchyDeepBasePropsOnly"><code>const val WSManFlagHierarchyDeepBasePropsOnly: Int = 64</code></div>
+<div class="d" id="WSManFlagAssociatedInstance"><code>const val WSManFlagAssociatedInstance: Int = 0</code></div>
+<div class="d" id="WSManFlagAssociationInstance"><code>const val WSManFlagAssociationInstance: Int = 128</code></div>
+<div class="d" id="WSManInternal"><code>val WSManInternal: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WSMAN_OPTION_PROXY_IE_PROXY_CONFIG"><code>const val WSMAN_OPTION_PROXY_IE_PROXY_CONFIG: Int = 1</code></div>
+<div class="d" id="WSMAN_OPTION_PROXY_WINHTTP_PROXY_CONFIG"><code>const val WSMAN_OPTION_PROXY_WINHTTP_PROXY_CONFIG: Int = 2</code></div>
+<div class="d" id="WSMAN_OPTION_PROXY_AUTO_DETECT"><code>const val WSMAN_OPTION_PROXY_AUTO_DETECT: Int = 4</code></div>
+<div class="d" id="WSMAN_OPTION_PROXY_NO_PROXY_SERVER"><code>const val WSMAN_OPTION_PROXY_NO_PROXY_SERVER: Int = 8</code></div>
+<div class="d" id="WSManProxyIEConfig"><code>const val WSManProxyIEConfig: Int = 1</code></div>
+<div class="d" id="WSManProxyWinHttpConfig"><code>const val WSManProxyWinHttpConfig: Int = 2</code></div>
+<div class="d" id="WSManProxyAutoDetect"><code>const val WSManProxyAutoDetect: Int = 4</code></div>
+<div class="d" id="WSManProxyNoProxyServer"><code>const val WSManProxyNoProxyServer: Int = 8</code></div>
+<div class="d" id="WSManFlagProxyAuthenticationUseNegotiate"><code>const val WSManFlagProxyAuthenticationUseNegotiate: Int = 1</code></div>
+<div class="d" id="WSManFlagProxyAuthenticationUseBasic"><code>const val WSManFlagProxyAuthenticationUseBasic: Int = 2</code></div>
+<div class="d" id="WSManFlagProxyAuthenticationUseDigest"><code>const val WSManFlagProxyAuthenticationUseDigest: Int = 4</code></div>
+<div class="d" id="WSManFlagUTF8"><code>const val WSManFlagUTF8: Int = 1</code></div>
+<div class="d" id="WSManFlagCredUsernamePassword"><code>const val WSManFlagCredUsernamePassword: Int = 4096</code></div>
+<div class="d" id="WSManFlagSkipCACheck"><code>const val WSManFlagSkipCACheck: Int = 8192</code></div>
+<div class="d" id="WSManFlagSkipCNCheck"><code>const val WSManFlagSkipCNCheck: Int = 16384</code></div>
+<div class="d" id="WSManFlagUseNoAuthentication"><code>const val WSManFlagUseNoAuthentication: Int = 32768</code></div>
+<div class="d" id="WSManFlagUseDigest"><code>const val WSManFlagUseDigest: Int = 65536</code></div>
+<div class="d" id="WSManFlagUseNegotiate"><code>const val WSManFlagUseNegotiate: Int = 131072</code></div>
+<div class="d" id="WSManFlagUseBasic"><code>const val WSManFlagUseBasic: Int = 262144</code></div>
+<div class="d" id="WSManFlagUseKerberos"><code>const val WSManFlagUseKerberos: Int = 524288</code></div>
+<div class="d" id="WSManFlagNoEncryption"><code>const val WSManFlagNoEncryption: Int = 1048576</code></div>
+<div class="d" id="WSManFlagUseClientCertificate"><code>const val WSManFlagUseClientCertificate: Int = 2097152</code></div>
+<div class="d" id="WSManFlagEnableSPNServerPort"><code>const val WSManFlagEnableSPNServerPort: Int = 4194304</code></div>
+<div class="d" id="WSManFlagUTF16"><code>const val WSManFlagUTF16: Int = 8388608</code></div>
+<div class="d" id="WSManFlagUseCredSsp"><code>const val WSManFlagUseCredSsp: Int = 16777216</code></div>
+<div class="d" id="WSManFlagSkipRevocationCheck"><code>const val WSManFlagSkipRevocationCheck: Int = 33554432</code></div>
+<div class="d" id="WSManFlagAllowNegotiateImplicitCredentials"><code>const val WSManFlagAllowNegotiateImplicitCredentials: Int = 67108864</code></div>
+<div class="d" id="WSManFlagUseSsl"><code>const val WSManFlagUseSsl: Int = 134217728</code></div>
+<div class="d" id="WSMAN_OPTION_DEFAULT_OPERATION_TIMEOUTMS"><code>const val WSMAN_OPTION_DEFAULT_OPERATION_TIMEOUTMS: Int = 1</code></div>
+<div class="d" id="WSMAN_OPTION_MAX_RETRY_TIME"><code>const val WSMAN_OPTION_MAX_RETRY_TIME: Int = 11</code></div>
+<div class="d" id="WSMAN_OPTION_TIMEOUTMS_CREATE_SHELL"><code>const val WSMAN_OPTION_TIMEOUTMS_CREATE_SHELL: Int = 12</code></div>
+<div class="d" id="WSMAN_OPTION_TIMEOUTMS_RUN_SHELL_COMMAND"><code>const val WSMAN_OPTION_TIMEOUTMS_RUN_SHELL_COMMAND: Int = 13</code></div>
+<div class="d" id="WSMAN_OPTION_TIMEOUTMS_RECEIVE_SHELL_OUTPUT"><code>const val WSMAN_OPTION_TIMEOUTMS_RECEIVE_SHELL_OUTPUT: Int = 14</code></div>
+<div class="d" id="WSMAN_OPTION_TIMEOUTMS_SEND_SHELL_INPUT"><code>const val WSMAN_OPTION_TIMEOUTMS_SEND_SHELL_INPUT: Int = 15</code></div>
+<div class="d" id="WSMAN_OPTION_TIMEOUTMS_SIGNAL_SHELL"><code>const val WSMAN_OPTION_TIMEOUTMS_SIGNAL_SHELL: Int = 16</code></div>
+<div class="d" id="WSMAN_OPTION_TIMEOUTMS_CLOSE_SHELL"><code>const val WSMAN_OPTION_TIMEOUTMS_CLOSE_SHELL: Int = 17</code></div>
+<div class="d" id="WSMAN_OPTION_SKIP_CA_CHECK"><code>const val WSMAN_OPTION_SKIP_CA_CHECK: Int = 18</code></div>
+<div class="d" id="WSMAN_OPTION_SKIP_CN_CHECK"><code>const val WSMAN_OPTION_SKIP_CN_CHECK: Int = 19</code></div>
+<div class="d" id="WSMAN_OPTION_UNENCRYPTED_MESSAGES"><code>const val WSMAN_OPTION_UNENCRYPTED_MESSAGES: Int = 20</code></div>
+<div class="d" id="WSMAN_OPTION_UTF16"><code>const val WSMAN_OPTION_UTF16: Int = 21</code></div>
+<div class="d" id="WSMAN_OPTION_ENABLE_SPN_SERVER_PORT"><code>const val WSMAN_OPTION_ENABLE_SPN_SERVER_PORT: Int = 22</code></div>
+<div class="d" id="WSMAN_OPTION_MACHINE_ID"><code>const val WSMAN_OPTION_MACHINE_ID: Int = 23</code></div>
+<div class="d" id="WSMAN_OPTION_LOCALE"><code>const val WSMAN_OPTION_LOCALE: Int = 25</code></div>
+<div class="d" id="WSMAN_OPTION_UI_LANGUAGE"><code>const val WSMAN_OPTION_UI_LANGUAGE: Int = 26</code></div>
+<div class="d" id="WSMAN_OPTION_MAX_ENVELOPE_SIZE_KB"><code>const val WSMAN_OPTION_MAX_ENVELOPE_SIZE_KB: Int = 28</code></div>
+<div class="d" id="WSMAN_OPTION_SHELL_MAX_DATA_SIZE_PER_MESSAGE_KB"><code>const val WSMAN_OPTION_SHELL_MAX_DATA_SIZE_PER_MESSAGE_KB: Int = 29</code></div>
+<div class="d" id="WSMAN_OPTION_REDIRECT_LOCATION"><code>const val WSMAN_OPTION_REDIRECT_LOCATION: Int = 30</code></div>
+<div class="d" id="WSMAN_OPTION_SKIP_REVOCATION_CHECK"><code>const val WSMAN_OPTION_SKIP_REVOCATION_CHECK: Int = 31</code></div>
+<div class="d" id="WSMAN_OPTION_ALLOW_NEGOTIATE_IMPLICIT_CREDENTIALS"><code>const val WSMAN_OPTION_ALLOW_NEGOTIATE_IMPLICIT_CREDENTIALS: Int = 32</code></div>
+<div class="d" id="WSMAN_OPTION_USE_SSL"><code>const val WSMAN_OPTION_USE_SSL: Int = 33</code></div>
+<div class="d" id="WSMAN_OPTION_USE_INTEARACTIVE_TOKEN"><code>const val WSMAN_OPTION_USE_INTEARACTIVE_TOKEN: Int = 34</code></div>
+<div class="d" id="WSMAN_FLAG_NO_COMPRESSION"><code>const val WSMAN_FLAG_NO_COMPRESSION: Int = 1</code></div>
+<div class="d" id="WSMAN_FLAG_DELETE_SERVER_SESSION"><code>const val WSMAN_FLAG_DELETE_SERVER_SESSION: Int = 2</code></div>
+<div class="d" id="WSMAN_FLAG_SERVER_BUFFERING_MODE_DROP"><code>const val WSMAN_FLAG_SERVER_BUFFERING_MODE_DROP: Int = 4</code></div>
+<div class="d" id="WSMAN_FLAG_SERVER_BUFFERING_MODE_BLOCK"><code>const val WSMAN_FLAG_SERVER_BUFFERING_MODE_BLOCK: Int = 8</code></div>
+<div class="d" id="WSMAN_FLAG_RECEIVE_DELAY_OUTPUT_STREAM"><code>const val WSMAN_FLAG_RECEIVE_DELAY_OUTPUT_STREAM: Int = 16</code></div>
+</main>
+</body>
+</html>

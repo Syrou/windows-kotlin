@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Data.HtmlHelp</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Data.HtmlHelp</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-data-htmlhelp:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.data.htmlhelp.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="COLUMNSTATUS"><code>class COLUMNSTATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cPropCount: Int</code></li><li><code>var cPropsLoaded: Int</code></li></ul></div>
+<div class="d" id="CProperty"><code>class CProperty(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var dwPropID: UInt</code></li><li><code>var cbData: UInt</code></li><li><code>var dwType: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var fPersist: Int</code></li></ul></div>
+<div class="d" id="HHNTRACK"><code>class HHNTRACK(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/htmlhelp/ns-htmlhelp-hhntrack">Microsoft</a><ul><li><code>val hdr: windows.win32.ui.controls.NMHDR</code></li><li><code>var pszCurUrl: COpaquePointer?</code></li><li><code>var idAction: Int</code></li><li><code>var phhWinType: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HHN_NOTIFY"><code>class HHN_NOTIFY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/htmlhelp/ns-htmlhelp-hhn_notify">Microsoft</a><ul><li><code>val hdr: windows.win32.ui.controls.NMHDR</code></li><li><code>var pszUrl: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HH_AKLINK"><code>class HH_AKLINK(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/htmlhelp/ns-htmlhelp-hh_aklink">Microsoft</a><ul><li><code>var cbStruct: Int</code></li><li><code>var fReserved: Int</code></li><li><code>var pszKeywords: COpaquePointer?</code></li><li><code>var pszUrl: COpaquePointer?</code></li><li><code>var pszMsgText: COpaquePointer?</code></li><li><code>var pszMsgTitle: COpaquePointer?</code></li><li><code>var pszWindow: COpaquePointer?</code></li><li><code>var fIndexOnFail: Int</code></li></ul></div>
+<div class="d" id="HH_ENUM_CAT"><code>class HH_ENUM_CAT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbStruct: Int</code></li><li><code>var pszCatName: COpaquePointer?</code></li><li><code>var pszCatDescription: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HH_ENUM_IT"><code>class HH_ENUM_IT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbStruct: Int</code></li><li><code>var iType: Int</code></li><li><code>var pszCatName: COpaquePointer?</code></li><li><code>var pszITName: COpaquePointer?</code></li><li><code>var pszITDescription: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HH_FTS_QUERY"><code>class HH_FTS_QUERY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/htmlhelp/ns-htmlhelp-hh_fts_query">Microsoft</a><ul><li><code>var cbStruct: Int</code></li><li><code>var fUniCodeStrings: Int</code></li><li><code>var pszSearchQuery: COpaquePointer?</code></li><li><code>var iProximity: Int</code></li><li><code>var fStemmedSearch: Int</code></li><li><code>var fTitleOnly: Int</code></li><li><code>var fExecute: Int</code></li><li><code>var pszWindow: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HH_GLOBAL_PROPERTY"><code>class HH_GLOBAL_PROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var id: Int</code></li><li><code>val `var`: windows.win32.system.variant.VARIANT</code></li></ul></div>
+<div class="d" id="HH_GPROPID"><code>typealias HH_GPROPID = Int</code></div>
+<div class="d" id="HH_POPUP"><code>class HH_POPUP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/htmlhelp/ns-htmlhelp-hh_popup">Microsoft</a><ul><li><code>var cbStruct: Int</code></li><li><code>var hinst: COpaquePointer?</code></li><li><code>var idString: UInt</code></li><li><code>var pszText: COpaquePointer?</code></li><li><code>val pt: platform.windows.POINT</code></li><li><code>var clrForeground: UInt</code></li><li><code>var clrBackground: UInt</code></li><li><code>val rcMargins: platform.windows.RECT</code></li><li><code>var pszFont: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HH_SET_INFOTYPE"><code>class HH_SET_INFOTYPE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbStruct: Int</code></li><li><code>var pszCatName: COpaquePointer?</code></li><li><code>var pszInfoTypeName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HH_WINTYPE"><code>class HH_WINTYPE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/htmlhelp/ns-htmlhelp-hh_wintype">Microsoft</a><ul><li><code>var cbStruct: Int</code></li><li><code>var fUniCodeStrings: Int</code></li><li><code>var pszType: COpaquePointer?</code></li><li><code>var fsValidMembers: UInt</code></li><li><code>var fsWinProperties: UInt</code></li><li><code>var pszCaption: COpaquePointer?</code></li><li><code>var dwStyles: UInt</code></li><li><code>var dwExStyles: UInt</code></li><li><code>val rcWindowPos: platform.windows.RECT</code></li><li><code>var nShowState: Int</code></li><li><code>var hwndHelp: COpaquePointer?</code></li><li><code>var hwndCaller: COpaquePointer?</code></li><li><code>var paInfoTypes: COpaquePointer?</code></li><li><code>var hwndToolBar: COpaquePointer?</code></li><li><code>var hwndNavigation: COpaquePointer?</code></li><li><code>var hwndHTML: COpaquePointer?</code></li><li><code>var iNavWidth: Int</code></li><li><code>val rcHTML: platform.windows.RECT</code></li><li><code>var pszToc: COpaquePointer?</code></li><li><code>var pszIndex: COpaquePointer?</code></li><li><code>var pszFile: COpaquePointer?</code></li><li><code>var pszHome: COpaquePointer?</code></li><li><code>var fsToolBarFlags: UInt</code></li><li><code>var fNotExpanded: Int</code></li><li><code>var curNavType: Int</code></li><li><code>var tabpos: Int</code></li><li><code>var idNotify: Int</code></li><li><code>val tabOrder: CPointer&lt;UByteVar&gt;</code></li><li><code>var cHistory: Int</code></li><li><code>var pszJump1: COpaquePointer?</code></li><li><code>var pszJump2: COpaquePointer?</code></li><li><code>var pszUrlJump1: COpaquePointer?</code></li><li><code>var pszUrlJump2: COpaquePointer?</code></li><li><code>val rcMinSize: platform.windows.RECT</code></li><li><code>var cbInfoTypes: Int</code></li><li><code>var pszCustomTabs: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HTML_HELP_COMMAND"><code>typealias HTML_HELP_COMMAND = Int</code></div>
+<div class="d" id="IITDatabase"><code>open class IITDatabase(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/infotech/nn-infotech-iitdatabase">Microsoft</a><ul><li><code>fun Open(lpszHost: CPointer&lt;*&gt;?, lpszMoniker: CPointer&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun Open(lpszHost: CValuesRef&lt;*&gt;?, lpszMoniker: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun Close(): Int</code></li><li><code>fun CreateObject(rclsid: CPointer&lt;*&gt;?, pdwObjInstance: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateObject(rclsid: CValuesRef&lt;*&gt;?, pdwObjInstance: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetObject(dwObjInstance: UInt, riid: CPointer&lt;*&gt;?, ppvObj: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetObject(dwObjInstance: UInt, riid: CValuesRef&lt;*&gt;?, ppvObj: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetObjectPersistence(lpwszObject: CPointer&lt;*&gt;?, dwObjInstance: UInt, ppvPersistence: CPointer&lt;*&gt;?, fStream: Int): Int</code></li><li><code>fun GetObjectPersistence(lpwszObject: CValuesRef&lt;*&gt;?, dwObjInstance: UInt, ppvPersistence: CValuesRef&lt;*&gt;?, fStream: Int): Int</code></li><li><code>IITDatabase.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IITDatabaseImpl"><code>interface IITDatabaseImpl</code><ul><li><code>fun Open(lpszHost: COpaquePointer?, lpszMoniker: COpaquePointer?, dwFlags: UInt): Int</code></li><li><code>fun Close(): Int</code></li><li><code>fun CreateObject(rclsid: COpaquePointer?, pdwObjInstance: COpaquePointer?): Int</code></li><li><code>fun GetObject(dwObjInstance: UInt, riid: COpaquePointer?, ppvObj: COpaquePointer?): Int</code></li><li><code>fun GetObjectPersistence(lpwszObject: COpaquePointer?, dwObjInstance: UInt, ppvPersistence: COpaquePointer?, fStream: Int): Int</code></li><li><code>IITDatabaseImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IITDatabaseImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IITPropList"><code>open class IITPropList(ptr: COpaquePointer) : windows.win32.system.com.IPersistStreamInit(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/infotech/nn-infotech-iitproplist">Microsoft</a><ul><li><code>fun Set(PropID: UInt, lpszwString: CPointer&lt;*&gt;?, dwOperation: UInt): Int</code></li><li><code>fun Set(PropID: UInt, lpszwString: CValuesRef&lt;*&gt;?, dwOperation: UInt): Int</code></li><li><code>fun Set_10(PropID: UInt, lpvData: CPointer&lt;*&gt;?, cbData: UInt, dwOperation: UInt): Int</code></li><li><code>fun Set_10(PropID: UInt, lpvData: CValuesRef&lt;*&gt;?, cbData: UInt, dwOperation: UInt): Int</code></li><li><code>fun Set_11(PropID: UInt, dwData: UInt, dwOperation: UInt): Int</code></li><li><code>fun Add(Prop: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Add(Prop: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Get(PropID: UInt, Property: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Get(PropID: UInt, Property: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Clear(): Int</code></li><li><code>fun SetPersist(fPersist: Int): Int</code></li><li><code>fun SetPersist_16(PropID: UInt, fPersist: Int): Int</code></li><li><code>fun GetFirst(Property: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetFirst(Property: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetNext(Property: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetNext(Property: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetPropCount(cProp: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetPropCount(cProp: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SaveHeader(lpvData: CPointer&lt;*&gt;?, dwHdrSize: UInt): Int</code></li><li><code>fun SaveHeader(lpvData: CValuesRef&lt;*&gt;?, dwHdrSize: UInt): Int</code></li><li><code>fun SaveData(lpvHeader: CPointer&lt;*&gt;?, dwHdrSize: UInt, lpvData: CPointer&lt;*&gt;?, dwBufSize: UInt): Int</code></li><li><code>fun SaveData(lpvHeader: CValuesRef&lt;*&gt;?, dwHdrSize: UInt, lpvData: CValuesRef&lt;*&gt;?, dwBufSize: UInt): Int</code></li><li><code>fun GetHeaderSize(dwHdrSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetHeaderSize(dwHdrSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetDataSize(lpvHeader: CPointer&lt;*&gt;?, dwHdrSize: UInt, dwDataSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetDataSize(lpvHeader: CValuesRef&lt;*&gt;?, dwHdrSize: UInt, dwDataSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SaveDataToStream(lpvHeader: CPointer&lt;*&gt;?, dwHdrSize: UInt, pStream: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SaveDataToStream(lpvHeader: CValuesRef&lt;*&gt;?, dwHdrSize: UInt, pStream: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun LoadFromMem(lpvData: CPointer&lt;*&gt;?, dwBufSize: UInt): Int</code></li><li><code>fun LoadFromMem(lpvData: CValuesRef&lt;*&gt;?, dwBufSize: UInt): Int</code></li><li><code>fun SaveToMem(lpvData: CPointer&lt;*&gt;?, dwBufSize: UInt): Int</code></li><li><code>fun SaveToMem(lpvData: CValuesRef&lt;*&gt;?, dwBufSize: UInt): Int</code></li><li><code>IITPropList.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IITPropListImpl"><code>interface IITPropListImpl : windows.win32.system.com.IPersistStreamInitImpl</code><ul><li><code>fun Set(PropID: UInt, lpszwString: COpaquePointer?, dwOperation: UInt): Int</code></li><li><code>fun Set_10(PropID: UInt, lpvData: COpaquePointer?, cbData: UInt, dwOperation: UInt): Int</code></li><li><code>fun Set_11(PropID: UInt, dwData: UInt, dwOperation: UInt): Int</code></li><li><code>fun Add(Prop: COpaquePointer?): Int</code></li><li><code>fun Get(PropID: UInt, Property: COpaquePointer?): Int</code></li><li><code>fun Clear(): Int</code></li><li><code>fun SetPersist(fPersist: Int): Int</code></li><li><code>fun SetPersist_16(PropID: UInt, fPersist: Int): Int</code></li><li><code>fun GetFirst(Property: COpaquePointer?): Int</code></li><li><code>fun GetNext(Property: COpaquePointer?): Int</code></li><li><code>fun GetPropCount(cProp: COpaquePointer?): Int</code></li><li><code>fun SaveHeader(lpvData: COpaquePointer?, dwHdrSize: UInt): Int</code></li><li><code>fun SaveData(lpvHeader: COpaquePointer?, dwHdrSize: UInt, lpvData: COpaquePointer?, dwBufSize: UInt): Int</code></li><li><code>fun GetHeaderSize(dwHdrSize: COpaquePointer?): Int</code></li><li><code>fun GetDataSize(lpvHeader: COpaquePointer?, dwHdrSize: UInt, dwDataSize: COpaquePointer?): Int</code></li><li><code>fun SaveDataToStream(lpvHeader: COpaquePointer?, dwHdrSize: UInt, pStream: COpaquePointer?): Int</code></li><li><code>fun LoadFromMem(lpvData: COpaquePointer?, dwBufSize: UInt): Int</code></li><li><code>fun SaveToMem(lpvData: COpaquePointer?, dwBufSize: UInt): Int</code></li><li><code>IITPropListImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IITPropListImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IITResultSet"><code>open class IITResultSet(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/infotech/nn-infotech-iitresultset">Microsoft</a><ul><li><code>fun SetColumnPriority(lColumnIndex: Int, ColumnPriority: Int): Int</code></li><li><code>fun SetColumnHeap(lColumnIndex: Int, lpvHeap: CPointer&lt;*&gt;?, pfnColHeapFree: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetColumnHeap(lColumnIndex: Int, lpvHeap: CValuesRef&lt;*&gt;?, pfnColHeapFree: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetKeyProp(PropID: UInt): Int</code></li><li><code>fun Add(PropID: UInt, dwDefaultData: UInt, Priority: Int): Int</code></li><li><code>fun Add_7(PropID: UInt, lpszwDefault: CPointer&lt;*&gt;?, Priority: Int): Int</code></li><li><code>fun Add_7(PropID: UInt, lpszwDefault: CValuesRef&lt;*&gt;?, Priority: Int): Int</code></li><li><code>fun Add_8(PropID: UInt, lpvDefaultData: CPointer&lt;*&gt;?, cbData: UInt, Priority: Int): Int</code></li><li><code>fun Add_8(PropID: UInt, lpvDefaultData: CValuesRef&lt;*&gt;?, cbData: UInt, Priority: Int): Int</code></li><li><code>fun Add_9(lpvHdr: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Add_9(lpvHdr: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Append(lpvHdr: CPointer&lt;*&gt;?, lpvData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Append(lpvHdr: CValuesRef&lt;*&gt;?, lpvData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Set(lRowIndex: Int, lColumnIndex: Int, lpvData: CPointer&lt;*&gt;?, cbData: UInt): Int</code></li><li><code>fun Set(lRowIndex: Int, lColumnIndex: Int, lpvData: CValuesRef&lt;*&gt;?, cbData: UInt): Int</code></li><li><code>fun Set_12(lRowIndex: Int, lColumnIndex: Int, lpwStr: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Set_12(lRowIndex: Int, lColumnIndex: Int, lpwStr: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Set_13(lRowIndex: Int, lColumnIndex: Int, dwData: ULong): Int</code></li><li><code>fun Set_14(lRowIndex: Int, lpvHdr: CPointer&lt;*&gt;?, lpvData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Set_14(lRowIndex: Int, lpvHdr: CValuesRef&lt;*&gt;?, lpvData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Copy(pRSCopy: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Copy(pRSCopy: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun AppendRows(pResSrc: CPointer&lt;*&gt;?, lRowSrcFirst: Int, cSrcRows: Int, lRowFirstDest: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AppendRows(pResSrc: CValuesRef&lt;*&gt;?, lRowSrcFirst: Int, cSrcRows: Int, lRowFirstDest: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Get(lRowIndex: Int, lColumnIndex: Int, Prop: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Get(lRowIndex: Int, lColumnIndex: Int, Prop: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetKeyProp(KeyPropID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetKeyProp(KeyPropID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetColumnPriority(lColumnIndex: Int, ColumnPriority: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetColumnPriority(lColumnIndex: Int, ColumnPriority: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetRowCount(lNumberOfRows: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetRowCount(lNumberOfRows: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetColumnCount(lNumberOfColumns: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetColumnCount(lNumberOfColumns: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetColumn(lColumnIndex: Int, PropID: CPointer&lt;*&gt;?, dwType: CPointer&lt;*&gt;?, lpvDefaultValue: CPointer&lt;*&gt;?, cbSize: CPointer&lt;*&gt;?, ColumnPriority: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetColumn(lColumnIndex: Int, PropID: CValuesRef&lt;*&gt;?, dwType: CValuesRef&lt;*&gt;?, lpvDefaultValue: CValuesRef&lt;*&gt;?, cbSize: CValuesRef&lt;*&gt;?, ColumnPriority: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetColumn_23(lColumnIndex: Int, PropID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetColumn_23(lColumnIndex: Int, PropID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetColumnFromPropID(PropID: UInt, lColumnIndex: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetColumnFromPropID(PropID: UInt, lColumnIndex: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Clear(): Int</code></li><li><code>fun ClearRows(): Int</code></li><li><code>fun Free(): Int</code></li><li><code>fun IsCompleted(): Int</code></li><li><code>fun Cancel(): Int</code></li><li><code>fun Pause(fPause: Int): Int</code></li><li><code>fun GetRowStatus(lRowFirst: Int, cRows: Int, lpRowStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetRowStatus(lRowFirst: Int, cRows: Int, lpRowStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetColumnStatus(lpColStatus: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetColumnStatus(lpColStatus: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IITResultSet.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IITResultSetImpl"><code>interface IITResultSetImpl</code><ul><li><code>fun SetColumnPriority(lColumnIndex: Int, ColumnPriority: Int): Int</code></li><li><code>fun SetColumnHeap(lColumnIndex: Int, lpvHeap: COpaquePointer?, pfnColHeapFree: COpaquePointer?): Int</code></li><li><code>fun SetKeyProp(PropID: UInt): Int</code></li><li><code>fun Add(PropID: UInt, dwDefaultData: UInt, Priority: Int): Int</code></li><li><code>fun Add_7(PropID: UInt, lpszwDefault: COpaquePointer?, Priority: Int): Int</code></li><li><code>fun Add_8(PropID: UInt, lpvDefaultData: COpaquePointer?, cbData: UInt, Priority: Int): Int</code></li><li><code>fun Add_9(lpvHdr: COpaquePointer?): Int</code></li><li><code>fun Append(lpvHdr: COpaquePointer?, lpvData: COpaquePointer?): Int</code></li><li><code>fun Set(lRowIndex: Int, lColumnIndex: Int, lpvData: COpaquePointer?, cbData: UInt): Int</code></li><li><code>fun Set_12(lRowIndex: Int, lColumnIndex: Int, lpwStr: COpaquePointer?): Int</code></li><li><code>fun Set_13(lRowIndex: Int, lColumnIndex: Int, dwData: ULong): Int</code></li><li><code>fun Set_14(lRowIndex: Int, lpvHdr: COpaquePointer?, lpvData: COpaquePointer?): Int</code></li><li><code>fun Copy(pRSCopy: COpaquePointer?): Int</code></li><li><code>fun AppendRows(pResSrc: COpaquePointer?, lRowSrcFirst: Int, cSrcRows: Int, lRowFirstDest: COpaquePointer?): Int</code></li><li><code>fun Get(lRowIndex: Int, lColumnIndex: Int, Prop: COpaquePointer?): Int</code></li><li><code>fun GetKeyProp(KeyPropID: COpaquePointer?): Int</code></li><li><code>fun GetColumnPriority(lColumnIndex: Int, ColumnPriority: COpaquePointer?): Int</code></li><li><code>fun GetRowCount(lNumberOfRows: COpaquePointer?): Int</code></li><li><code>fun GetColumnCount(lNumberOfColumns: COpaquePointer?): Int</code></li><li><code>fun GetColumn(lColumnIndex: Int, PropID: COpaquePointer?, dwType: COpaquePointer?, lpvDefaultValue: COpaquePointer?, cbSize: COpaquePointer?, ColumnPriority: COpaquePointer?): Int</code></li><li><code>fun GetColumn_23(lColumnIndex: Int, PropID: COpaquePointer?): Int</code></li><li><code>fun GetColumnFromPropID(PropID: UInt, lColumnIndex: COpaquePointer?): Int</code></li><li><code>fun Clear(): Int</code></li><li><code>fun ClearRows(): Int</code></li><li><code>fun Free(): Int</code></li><li><code>fun IsCompleted(): Int</code></li><li><code>fun Cancel(): Int</code></li><li><code>fun Pause(fPause: Int): Int</code></li><li><code>fun GetRowStatus(lRowFirst: Int, cRows: Int, lpRowStatus: COpaquePointer?): Int</code></li><li><code>fun GetColumnStatus(lpColStatus: COpaquePointer?): Int</code></li><li><code>IITResultSetImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IITResultSetImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IStemSink"><code>open class IStemSink(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun PutAltWord(pwcInBuf: CPointer&lt;*&gt;?, cwc: UInt): Int</code></li><li><code>fun PutAltWord(pwcInBuf: CValuesRef&lt;*&gt;?, cwc: UInt): Int</code></li><li><code>fun PutWord(pwcInBuf: CPointer&lt;*&gt;?, cwc: UInt): Int</code></li><li><code>fun PutWord(pwcInBuf: CValuesRef&lt;*&gt;?, cwc: UInt): Int</code></li><li><code>IStemSink.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IStemSinkImpl"><code>interface IStemSinkImpl</code><ul><li><code>fun PutAltWord(pwcInBuf: COpaquePointer?, cwc: UInt): Int</code></li><li><code>fun PutWord(pwcInBuf: COpaquePointer?, cwc: UInt): Int</code></li><li><code>IStemSinkImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IStemSinkImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IStemmerConfig"><code>open class IStemmerConfig(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/infotech/nn-infotech-istemmerconfig">Microsoft</a><ul><li><code>fun SetLocaleInfo(dwCodePageID: UInt, lcid: UInt): Int</code></li><li><code>fun GetLocaleInfo(pdwCodePageID: CPointer&lt;*&gt;?, plcid: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetLocaleInfo(pdwCodePageID: CValuesRef&lt;*&gt;?, plcid: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetControlInfo(grfStemFlags: UInt, dwReserved: UInt): Int</code></li><li><code>fun GetControlInfo(pgrfStemFlags: CPointer&lt;*&gt;?, pdwReserved: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetControlInfo(pgrfStemFlags: CValuesRef&lt;*&gt;?, pdwReserved: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun LoadExternalStemmerData(pStream: CPointer&lt;*&gt;?, dwExtDataType: UInt): Int</code></li><li><code>fun LoadExternalStemmerData(pStream: CValuesRef&lt;*&gt;?, dwExtDataType: UInt): Int</code></li><li><code>IStemmerConfig.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IStemmerConfigImpl"><code>interface IStemmerConfigImpl</code><ul><li><code>fun SetLocaleInfo(dwCodePageID: UInt, lcid: UInt): Int</code></li><li><code>fun GetLocaleInfo(pdwCodePageID: COpaquePointer?, plcid: COpaquePointer?): Int</code></li><li><code>fun SetControlInfo(grfStemFlags: UInt, dwReserved: UInt): Int</code></li><li><code>fun GetControlInfo(pgrfStemFlags: COpaquePointer?, pdwReserved: COpaquePointer?): Int</code></li><li><code>fun LoadExternalStemmerData(pStream: COpaquePointer?, dwExtDataType: UInt): Int</code></li><li><code>IStemmerConfigImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IStemmerConfigImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWordBreakerConfig"><code>open class IWordBreakerConfig(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun SetLocaleInfo(dwCodePageID: UInt, lcid: UInt): Int</code></li><li><code>fun GetLocaleInfo(pdwCodePageID: CPointer&lt;*&gt;?, plcid: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetLocaleInfo(pdwCodePageID: CValuesRef&lt;*&gt;?, plcid: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetBreakWordType(dwBreakWordType: UInt): Int</code></li><li><code>fun GetBreakWordType(pdwBreakWordType: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetBreakWordType(pdwBreakWordType: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetControlInfo(grfBreakFlags: UInt, dwReserved: UInt): Int</code></li><li><code>fun GetControlInfo(pgrfBreakFlags: CPointer&lt;*&gt;?, pdwReserved: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetControlInfo(pgrfBreakFlags: CValuesRef&lt;*&gt;?, pdwReserved: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun LoadExternalBreakerData(pStream: CPointer&lt;*&gt;?, dwExtDataType: UInt): Int</code></li><li><code>fun LoadExternalBreakerData(pStream: CValuesRef&lt;*&gt;?, dwExtDataType: UInt): Int</code></li><li><code>fun SetWordStemmer(rclsid: CPointer&lt;*&gt;?, pStemmer: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetWordStemmer(rclsid: CValuesRef&lt;*&gt;?, pStemmer: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetWordStemmer(ppStemmer: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetWordStemmer(ppStemmer: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWordBreakerConfig.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWordBreakerConfigImpl"><code>interface IWordBreakerConfigImpl</code><ul><li><code>fun SetLocaleInfo(dwCodePageID: UInt, lcid: UInt): Int</code></li><li><code>fun GetLocaleInfo(pdwCodePageID: COpaquePointer?, plcid: COpaquePointer?): Int</code></li><li><code>fun SetBreakWordType(dwBreakWordType: UInt): Int</code></li><li><code>fun GetBreakWordType(pdwBreakWordType: COpaquePointer?): Int</code></li><li><code>fun SetControlInfo(grfBreakFlags: UInt, dwReserved: UInt): Int</code></li><li><code>fun GetControlInfo(pgrfBreakFlags: COpaquePointer?, pdwReserved: COpaquePointer?): Int</code></li><li><code>fun LoadExternalBreakerData(pStream: COpaquePointer?, dwExtDataType: UInt): Int</code></li><li><code>fun SetWordStemmer(rclsid: COpaquePointer?, pStemmer: COpaquePointer?): Int</code></li><li><code>fun GetWordStemmer(ppStemmer: COpaquePointer?): Int</code></li><li><code>IWordBreakerConfigImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWordBreakerConfigImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="PRIORITY"><code>typealias PRIORITY = Int</code></div>
+<div class="d" id="ROWSTATUS"><code>class ROWSTATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var lRowFirst: Int</code></li><li><code>var cRows: Int</code></li><li><code>var cProperties: Int</code></li><li><code>var cRowsTotal: Int</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="HtmlHelpA"><code>fun HtmlHelpA(hwndCaller: CPointer&lt;*&gt;?, pszFile: CPointer&lt;*&gt;?, uCommand: UInt, dwData: ULong): COpaquePointer?<br>fun HtmlHelpA(hwndCaller: CValuesRef&lt;*&gt;?, pszFile: CValuesRef&lt;*&gt;?, uCommand: UInt, dwData: ULong): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/htmlhelp/nf-htmlhelp-htmlhelpa">Microsoft</a></div>
+<div class="d" id="HtmlHelpW"><code>fun HtmlHelpW(hwndCaller: CPointer&lt;*&gt;?, pszFile: CPointer&lt;*&gt;?, uCommand: UInt, dwData: ULong): COpaquePointer?<br>fun HtmlHelpW(hwndCaller: CValuesRef&lt;*&gt;?, pszFile: CValuesRef&lt;*&gt;?, uCommand: UInt, dwData: ULong): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/htmlhelp/nf-htmlhelp-htmlhelpw">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="HHWIN_PROP_TAB_AUTOHIDESHOW"><code>const val HHWIN_PROP_TAB_AUTOHIDESHOW: UInt = 0x1u</code></div>
+<div class="d" id="HHWIN_PROP_ONTOP"><code>const val HHWIN_PROP_ONTOP: UInt = 0x2u</code></div>
+<div class="d" id="HHWIN_PROP_NOTITLEBAR"><code>const val HHWIN_PROP_NOTITLEBAR: UInt = 0x4u</code></div>
+<div class="d" id="HHWIN_PROP_NODEF_STYLES"><code>const val HHWIN_PROP_NODEF_STYLES: UInt = 0x8u</code></div>
+<div class="d" id="HHWIN_PROP_NODEF_EXSTYLES"><code>const val HHWIN_PROP_NODEF_EXSTYLES: UInt = 0x10u</code></div>
+<div class="d" id="HHWIN_PROP_TRI_PANE"><code>const val HHWIN_PROP_TRI_PANE: UInt = 0x20u</code></div>
+<div class="d" id="HHWIN_PROP_NOTB_TEXT"><code>const val HHWIN_PROP_NOTB_TEXT: UInt = 0x40u</code></div>
+<div class="d" id="HHWIN_PROP_POST_QUIT"><code>const val HHWIN_PROP_POST_QUIT: UInt = 0x80u</code></div>
+<div class="d" id="HHWIN_PROP_AUTO_SYNC"><code>const val HHWIN_PROP_AUTO_SYNC: UInt = 0x100u</code></div>
+<div class="d" id="HHWIN_PROP_TRACKING"><code>const val HHWIN_PROP_TRACKING: UInt = 0x200u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_SEARCH"><code>const val HHWIN_PROP_TAB_SEARCH: UInt = 0x400u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_HISTORY"><code>const val HHWIN_PROP_TAB_HISTORY: UInt = 0x800u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_FAVORITES"><code>const val HHWIN_PROP_TAB_FAVORITES: UInt = 0x1000u</code></div>
+<div class="d" id="HHWIN_PROP_CHANGE_TITLE"><code>const val HHWIN_PROP_CHANGE_TITLE: UInt = 0x2000u</code></div>
+<div class="d" id="HHWIN_PROP_NAV_ONLY_WIN"><code>const val HHWIN_PROP_NAV_ONLY_WIN: UInt = 0x4000u</code></div>
+<div class="d" id="HHWIN_PROP_NO_TOOLBAR"><code>const val HHWIN_PROP_NO_TOOLBAR: UInt = 0x8000u</code></div>
+<div class="d" id="HHWIN_PROP_MENU"><code>const val HHWIN_PROP_MENU: UInt = 0x10000u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_ADVSEARCH"><code>const val HHWIN_PROP_TAB_ADVSEARCH: UInt = 0x20000u</code></div>
+<div class="d" id="HHWIN_PROP_USER_POS"><code>const val HHWIN_PROP_USER_POS: UInt = 0x40000u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_CUSTOM1"><code>const val HHWIN_PROP_TAB_CUSTOM1: UInt = 0x80000u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_CUSTOM2"><code>const val HHWIN_PROP_TAB_CUSTOM2: UInt = 0x100000u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_CUSTOM3"><code>const val HHWIN_PROP_TAB_CUSTOM3: UInt = 0x200000u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_CUSTOM4"><code>const val HHWIN_PROP_TAB_CUSTOM4: UInt = 0x400000u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_CUSTOM5"><code>const val HHWIN_PROP_TAB_CUSTOM5: UInt = 0x800000u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_CUSTOM6"><code>const val HHWIN_PROP_TAB_CUSTOM6: UInt = 0x1000000u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_CUSTOM7"><code>const val HHWIN_PROP_TAB_CUSTOM7: UInt = 0x2000000u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_CUSTOM8"><code>const val HHWIN_PROP_TAB_CUSTOM8: UInt = 0x4000000u</code></div>
+<div class="d" id="HHWIN_PROP_TAB_CUSTOM9"><code>const val HHWIN_PROP_TAB_CUSTOM9: UInt = 0x8000000u</code></div>
+<div class="d" id="HHWIN_TB_MARGIN"><code>const val HHWIN_TB_MARGIN: UInt = 0x10000000u</code></div>
+<div class="d" id="HHWIN_PARAM_PROPERTIES"><code>const val HHWIN_PARAM_PROPERTIES: UInt = 0x2u</code></div>
+<div class="d" id="HHWIN_PARAM_STYLES"><code>const val HHWIN_PARAM_STYLES: UInt = 0x4u</code></div>
+<div class="d" id="HHWIN_PARAM_EXSTYLES"><code>const val HHWIN_PARAM_EXSTYLES: UInt = 0x8u</code></div>
+<div class="d" id="HHWIN_PARAM_RECT"><code>const val HHWIN_PARAM_RECT: UInt = 0x10u</code></div>
+<div class="d" id="HHWIN_PARAM_NAV_WIDTH"><code>const val HHWIN_PARAM_NAV_WIDTH: UInt = 0x20u</code></div>
+<div class="d" id="HHWIN_PARAM_SHOWSTATE"><code>const val HHWIN_PARAM_SHOWSTATE: UInt = 0x40u</code></div>
+<div class="d" id="HHWIN_PARAM_INFOTYPES"><code>const val HHWIN_PARAM_INFOTYPES: UInt = 0x80u</code></div>
+<div class="d" id="HHWIN_PARAM_TB_FLAGS"><code>const val HHWIN_PARAM_TB_FLAGS: UInt = 0x100u</code></div>
+<div class="d" id="HHWIN_PARAM_EXPANSION"><code>const val HHWIN_PARAM_EXPANSION: UInt = 0x200u</code></div>
+<div class="d" id="HHWIN_PARAM_TABPOS"><code>const val HHWIN_PARAM_TABPOS: UInt = 0x400u</code></div>
+<div class="d" id="HHWIN_PARAM_TABORDER"><code>const val HHWIN_PARAM_TABORDER: UInt = 0x800u</code></div>
+<div class="d" id="HHWIN_PARAM_HISTORY_COUNT"><code>const val HHWIN_PARAM_HISTORY_COUNT: UInt = 0x1000u</code></div>
+<div class="d" id="HHWIN_PARAM_CUR_TAB"><code>const val HHWIN_PARAM_CUR_TAB: UInt = 0x2000u</code></div>
+<div class="d" id="HHWIN_BUTTON_EXPAND"><code>const val HHWIN_BUTTON_EXPAND: UInt = 0x2u</code></div>
+<div class="d" id="HHWIN_BUTTON_BACK"><code>const val HHWIN_BUTTON_BACK: UInt = 0x4u</code></div>
+<div class="d" id="HHWIN_BUTTON_FORWARD"><code>const val HHWIN_BUTTON_FORWARD: UInt = 0x8u</code></div>
+<div class="d" id="HHWIN_BUTTON_STOP"><code>const val HHWIN_BUTTON_STOP: UInt = 0x10u</code></div>
+<div class="d" id="HHWIN_BUTTON_REFRESH"><code>const val HHWIN_BUTTON_REFRESH: UInt = 0x20u</code></div>
+<div class="d" id="HHWIN_BUTTON_HOME"><code>const val HHWIN_BUTTON_HOME: UInt = 0x40u</code></div>
+<div class="d" id="HHWIN_BUTTON_BROWSE_FWD"><code>const val HHWIN_BUTTON_BROWSE_FWD: UInt = 0x80u</code></div>
+<div class="d" id="HHWIN_BUTTON_BROWSE_BCK"><code>const val HHWIN_BUTTON_BROWSE_BCK: UInt = 0x100u</code></div>
+<div class="d" id="HHWIN_BUTTON_NOTES"><code>const val HHWIN_BUTTON_NOTES: UInt = 0x200u</code></div>
+<div class="d" id="HHWIN_BUTTON_CONTENTS"><code>const val HHWIN_BUTTON_CONTENTS: UInt = 0x400u</code></div>
+<div class="d" id="HHWIN_BUTTON_SYNC"><code>const val HHWIN_BUTTON_SYNC: UInt = 0x800u</code></div>
+<div class="d" id="HHWIN_BUTTON_OPTIONS"><code>const val HHWIN_BUTTON_OPTIONS: UInt = 0x1000u</code></div>
+<div class="d" id="HHWIN_BUTTON_PRINT"><code>const val HHWIN_BUTTON_PRINT: UInt = 0x2000u</code></div>
+<div class="d" id="HHWIN_BUTTON_INDEX"><code>const val HHWIN_BUTTON_INDEX: UInt = 0x4000u</code></div>
+<div class="d" id="HHWIN_BUTTON_SEARCH"><code>const val HHWIN_BUTTON_SEARCH: UInt = 0x8000u</code></div>
+<div class="d" id="HHWIN_BUTTON_HISTORY"><code>const val HHWIN_BUTTON_HISTORY: UInt = 0x10000u</code></div>
+<div class="d" id="HHWIN_BUTTON_FAVORITES"><code>const val HHWIN_BUTTON_FAVORITES: UInt = 0x20000u</code></div>
+<div class="d" id="HHWIN_BUTTON_JUMP1"><code>const val HHWIN_BUTTON_JUMP1: UInt = 0x40000u</code></div>
+<div class="d" id="HHWIN_BUTTON_JUMP2"><code>const val HHWIN_BUTTON_JUMP2: UInt = 0x80000u</code></div>
+<div class="d" id="HHWIN_BUTTON_ZOOM"><code>const val HHWIN_BUTTON_ZOOM: UInt = 0x100000u</code></div>
+<div class="d" id="HHWIN_BUTTON_TOC_NEXT"><code>const val HHWIN_BUTTON_TOC_NEXT: UInt = 0x200000u</code></div>
+<div class="d" id="HHWIN_BUTTON_TOC_PREV"><code>const val HHWIN_BUTTON_TOC_PREV: UInt = 0x400000u</code></div>
+<div class="d" id="IDTB_EXPAND"><code>const val IDTB_EXPAND: UInt = 0xc8u</code></div>
+<div class="d" id="IDTB_CONTRACT"><code>const val IDTB_CONTRACT: UInt = 0xc9u</code></div>
+<div class="d" id="IDTB_STOP"><code>const val IDTB_STOP: UInt = 0xcau</code></div>
+<div class="d" id="IDTB_REFRESH"><code>const val IDTB_REFRESH: UInt = 0xcbu</code></div>
+<div class="d" id="IDTB_BACK"><code>const val IDTB_BACK: UInt = 0xccu</code></div>
+<div class="d" id="IDTB_HOME"><code>const val IDTB_HOME: UInt = 0xcdu</code></div>
+<div class="d" id="IDTB_SYNC"><code>const val IDTB_SYNC: UInt = 0xceu</code></div>
+<div class="d" id="IDTB_PRINT"><code>const val IDTB_PRINT: UInt = 0xcfu</code></div>
+<div class="d" id="IDTB_OPTIONS"><code>const val IDTB_OPTIONS: UInt = 0xd0u</code></div>
+<div class="d" id="IDTB_FORWARD"><code>const val IDTB_FORWARD: UInt = 0xd1u</code></div>
+<div class="d" id="IDTB_NOTES"><code>const val IDTB_NOTES: UInt = 0xd2u</code></div>
+<div class="d" id="IDTB_BROWSE_FWD"><code>const val IDTB_BROWSE_FWD: UInt = 0xd3u</code></div>
+<div class="d" id="IDTB_BROWSE_BACK"><code>const val IDTB_BROWSE_BACK: UInt = 0xd4u</code></div>
+<div class="d" id="IDTB_CONTENTS"><code>const val IDTB_CONTENTS: UInt = 0xd5u</code></div>
+<div class="d" id="IDTB_INDEX"><code>const val IDTB_INDEX: UInt = 0xd6u</code></div>
+<div class="d" id="IDTB_SEARCH"><code>const val IDTB_SEARCH: UInt = 0xd7u</code></div>
+<div class="d" id="IDTB_HISTORY"><code>const val IDTB_HISTORY: UInt = 0xd8u</code></div>
+<div class="d" id="IDTB_FAVORITES"><code>const val IDTB_FAVORITES: UInt = 0xd9u</code></div>
+<div class="d" id="IDTB_JUMP1"><code>const val IDTB_JUMP1: UInt = 0xdau</code></div>
+<div class="d" id="IDTB_JUMP2"><code>const val IDTB_JUMP2: UInt = 0xdbu</code></div>
+<div class="d" id="IDTB_CUSTOMIZE"><code>const val IDTB_CUSTOMIZE: UInt = 0xddu</code></div>
+<div class="d" id="IDTB_ZOOM"><code>const val IDTB_ZOOM: UInt = 0xdeu</code></div>
+<div class="d" id="IDTB_TOC_NEXT"><code>const val IDTB_TOC_NEXT: UInt = 0xdfu</code></div>
+<div class="d" id="IDTB_TOC_PREV"><code>const val IDTB_TOC_PREV: UInt = 0xe0u</code></div>
+<div class="d" id="HHN_FIRST"><code>const val HHN_FIRST: UInt = 0xfffffca4u</code></div>
+<div class="d" id="HHN_LAST"><code>const val HHN_LAST: UInt = 0xfffffc91u</code></div>
+<div class="d" id="HHN_NAVCOMPLETE"><code>const val HHN_NAVCOMPLETE: UInt = 0xfffffca4u</code></div>
+<div class="d" id="HHN_TRACK"><code>const val HHN_TRACK: UInt = 0xfffffca3u</code></div>
+<div class="d" id="HHN_WINDOW_CREATE"><code>const val HHN_WINDOW_CREATE: UInt = 0xfffffca2u</code></div>
+<div class="d" id="CLSID_IITPropList"><code>val CLSID_IITPropList: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="PROP_ADD"><code>const val PROP_ADD: UInt = 0x0u</code></div>
+<div class="d" id="PROP_DELETE"><code>const val PROP_DELETE: UInt = 0x1u</code></div>
+<div class="d" id="PROP_UPDATE"><code>const val PROP_UPDATE: UInt = 0x2u</code></div>
+<div class="d" id="TYPE_VALUE"><code>const val TYPE_VALUE: UInt = 0x0u</code></div>
+<div class="d" id="TYPE_POINTER"><code>const val TYPE_POINTER: UInt = 0x1u</code></div>
+<div class="d" id="TYPE_STRING"><code>const val TYPE_STRING: UInt = 0x2u</code></div>
+<div class="d" id="CLSID_IITDatabase"><code>val CLSID_IITDatabase: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_IITDatabaseLocal"><code>val CLSID_IITDatabaseLocal: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="STDPROP_UID"><code>const val STDPROP_UID: UInt = 0x1u</code></div>
+<div class="d" id="STDPROP_TITLE"><code>const val STDPROP_TITLE: UInt = 0x2u</code></div>
+<div class="d" id="STDPROP_USERDATA"><code>const val STDPROP_USERDATA: UInt = 0x3u</code></div>
+<div class="d" id="STDPROP_KEY"><code>const val STDPROP_KEY: UInt = 0x4u</code></div>
+<div class="d" id="STDPROP_SORTKEY"><code>const val STDPROP_SORTKEY: UInt = 0x64u</code></div>
+<div class="d" id="STDPROP_DISPLAYKEY"><code>const val STDPROP_DISPLAYKEY: UInt = 0x65u</code></div>
+<div class="d" id="STDPROP_SORTORDINAL"><code>const val STDPROP_SORTORDINAL: UInt = 0x66u</code></div>
+<div class="d" id="STDPROP_INDEX_TEXT"><code>const val STDPROP_INDEX_TEXT: UInt = 0xc8u</code></div>
+<div class="d" id="STDPROP_INDEX_VFLD"><code>const val STDPROP_INDEX_VFLD: UInt = 0xc9u</code></div>
+<div class="d" id="STDPROP_INDEX_DTYPE"><code>const val STDPROP_INDEX_DTYPE: UInt = 0xcau</code></div>
+<div class="d" id="STDPROP_INDEX_LENGTH"><code>const val STDPROP_INDEX_LENGTH: UInt = 0xcbu</code></div>
+<div class="d" id="STDPROP_INDEX_BREAK"><code>const val STDPROP_INDEX_BREAK: UInt = 0xccu</code></div>
+<div class="d" id="STDPROP_INDEX_TERM"><code>const val STDPROP_INDEX_TERM: UInt = 0xd2u</code></div>
+<div class="d" id="STDPROP_INDEX_TERM_RAW_LENGTH"><code>const val STDPROP_INDEX_TERM_RAW_LENGTH: UInt = 0xd3u</code></div>
+<div class="d" id="STDPROP_USERPROP_BASE"><code>const val STDPROP_USERPROP_BASE: UInt = 0x10000u</code></div>
+<div class="d" id="STDPROP_USERPROP_MAX"><code>const val STDPROP_USERPROP_MAX: UInt = 0x7fffffffu</code></div>
+<div class="d" id="SZ_WWDEST_GLOBAL"><code>const val SZ_WWDEST_GLOBAL: String = &quot;GLOBAL&quot;</code></div>
+<div class="d" id="SZ_WWDEST_KEY"><code>const val SZ_WWDEST_KEY: String = &quot;KEY&quot;</code></div>
+<div class="d" id="SZ_WWDEST_OCC"><code>const val SZ_WWDEST_OCC: String = &quot;OCC&quot;</code></div>
+<div class="d" id="CLSID_IITCmdInt"><code>val CLSID_IITCmdInt: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_IITSvMgr"><code>val CLSID_IITSvMgr: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_IITWordWheelUpdate"><code>val CLSID_IITWordWheelUpdate: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_IITGroupUpdate"><code>val CLSID_IITGroupUpdate: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_IITIndexBuild"><code>val CLSID_IITIndexBuild: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_IITWWFilterBuild"><code>val CLSID_IITWWFilterBuild: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_IITWordWheel"><code>val CLSID_IITWordWheel: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_IITWordWheelLocal"><code>val CLSID_IITWordWheelLocal: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="ITWW_OPEN_NOCONNECT"><code>const val ITWW_OPEN_NOCONNECT: UInt = 0x1u</code></div>
+<div class="d" id="ITWW_CBKEY_MAX"><code>const val ITWW_CBKEY_MAX: UInt = 0x400u</code></div>
+<div class="d" id="IITWBC_BREAK_ACCEPT_WILDCARDS"><code>const val IITWBC_BREAK_ACCEPT_WILDCARDS: UInt = 0x1u</code></div>
+<div class="d" id="IITWBC_BREAK_AND_STEM"><code>const val IITWBC_BREAK_AND_STEM: UInt = 0x2u</code></div>
+<div class="d" id="E_NOTEXIST"><code>const val E_NOTEXIST: Int = -2147479552</code></div>
+<div class="d" id="E_DUPLICATE"><code>const val E_DUPLICATE: Int = -2147479551</code></div>
+<div class="d" id="E_BADVERSION"><code>const val E_BADVERSION: Int = -2147479550</code></div>
+<div class="d" id="E_BADFILE"><code>const val E_BADFILE: Int = -2147479549</code></div>
+<div class="d" id="E_BADFORMAT"><code>const val E_BADFORMAT: Int = -2147479548</code></div>
+<div class="d" id="E_NOPERMISSION"><code>const val E_NOPERMISSION: Int = -2147479547</code></div>
+<div class="d" id="E_ASSERT"><code>const val E_ASSERT: Int = -2147479546</code></div>
+<div class="d" id="E_INTERRUPT"><code>const val E_INTERRUPT: Int = -2147479545</code></div>
+<div class="d" id="E_NOTSUPPORTED"><code>const val E_NOTSUPPORTED: Int = -2147479544</code></div>
+<div class="d" id="E_OUTOFRANGE"><code>const val E_OUTOFRANGE: Int = -2147479543</code></div>
+<div class="d" id="E_GROUPIDTOOBIG"><code>const val E_GROUPIDTOOBIG: Int = -2147479542</code></div>
+<div class="d" id="E_TOOMANYTITLES"><code>const val E_TOOMANYTITLES: Int = -2147479541</code></div>
+<div class="d" id="E_NOMERGEDDATA"><code>const val E_NOMERGEDDATA: Int = -2147479540</code></div>
+<div class="d" id="E_NOTFOUND"><code>const val E_NOTFOUND: Int = -2147479539</code></div>
+<div class="d" id="E_CANTFINDDLL"><code>const val E_CANTFINDDLL: Int = -2147479538</code></div>
+<div class="d" id="E_NOHANDLE"><code>const val E_NOHANDLE: Int = -2147479537</code></div>
+<div class="d" id="E_GETLASTERROR"><code>const val E_GETLASTERROR: Int = -2147479536</code></div>
+<div class="d" id="E_BADPARAM"><code>const val E_BADPARAM: Int = -2147479535</code></div>
+<div class="d" id="E_INVALIDSTATE"><code>const val E_INVALIDSTATE: Int = -2147479534</code></div>
+<div class="d" id="E_NOTOPEN"><code>const val E_NOTOPEN: Int = -2147479533</code></div>
+<div class="d" id="E_ALREADYOPEN"><code>const val E_ALREADYOPEN: Int = -2147479533</code></div>
+<div class="d" id="E_UNKNOWN_TRANSPORT"><code>const val E_UNKNOWN_TRANSPORT: Int = -2147479530</code></div>
+<div class="d" id="E_UNSUPPORTED_TRANSPORT"><code>const val E_UNSUPPORTED_TRANSPORT: Int = -2147479529</code></div>
+<div class="d" id="E_BADFILTERSIZE"><code>const val E_BADFILTERSIZE: Int = -2147479528</code></div>
+<div class="d" id="E_TOOMANYOBJECTS"><code>const val E_TOOMANYOBJECTS: Int = -2147479527</code></div>
+<div class="d" id="E_NAMETOOLONG"><code>const val E_NAMETOOLONG: Int = -2147479520</code></div>
+<div class="d" id="E_FILECREATE"><code>const val E_FILECREATE: Int = -2147479504</code></div>
+<div class="d" id="E_FILECLOSE"><code>const val E_FILECLOSE: Int = -2147479503</code></div>
+<div class="d" id="E_FILEREAD"><code>const val E_FILEREAD: Int = -2147479502</code></div>
+<div class="d" id="E_FILESEEK"><code>const val E_FILESEEK: Int = -2147479501</code></div>
+<div class="d" id="E_FILEWRITE"><code>const val E_FILEWRITE: Int = -2147479500</code></div>
+<div class="d" id="E_FILEDELETE"><code>const val E_FILEDELETE: Int = -2147479499</code></div>
+<div class="d" id="E_FILEINVALID"><code>const val E_FILEINVALID: Int = -2147479498</code></div>
+<div class="d" id="E_FILENOTFOUND"><code>const val E_FILENOTFOUND: Int = -2147479497</code></div>
+<div class="d" id="E_DISKFULL"><code>const val E_DISKFULL: Int = -2147479496</code></div>
+<div class="d" id="E_TOOMANYTOPICS"><code>const val E_TOOMANYTOPICS: Int = -2147479472</code></div>
+<div class="d" id="E_TOOMANYDUPS"><code>const val E_TOOMANYDUPS: Int = -2147479471</code></div>
+<div class="d" id="E_TREETOOBIG"><code>const val E_TREETOOBIG: Int = -2147479470</code></div>
+<div class="d" id="E_BADBREAKER"><code>const val E_BADBREAKER: Int = -2147479469</code></div>
+<div class="d" id="E_BADVALUE"><code>const val E_BADVALUE: Int = -2147479468</code></div>
+<div class="d" id="E_ALL_WILD"><code>const val E_ALL_WILD: Int = -2147479467</code></div>
+<div class="d" id="E_TOODEEP"><code>const val E_TOODEEP: Int = -2147479466</code></div>
+<div class="d" id="E_EXPECTEDTERM"><code>const val E_EXPECTEDTERM: Int = -2147479465</code></div>
+<div class="d" id="E_MISSLPAREN"><code>const val E_MISSLPAREN: Int = -2147479464</code></div>
+<div class="d" id="E_MISSRPAREN"><code>const val E_MISSRPAREN: Int = -2147479463</code></div>
+<div class="d" id="E_MISSQUOTE"><code>const val E_MISSQUOTE: Int = -2147479462</code></div>
+<div class="d" id="E_NULLQUERY"><code>const val E_NULLQUERY: Int = -2147479461</code></div>
+<div class="d" id="E_STOPWORD"><code>const val E_STOPWORD: Int = -2147479460</code></div>
+<div class="d" id="E_BADRANGEOP"><code>const val E_BADRANGEOP: Int = -2147479459</code></div>
+<div class="d" id="E_UNMATCHEDTYPE"><code>const val E_UNMATCHEDTYPE: Int = -2147479458</code></div>
+<div class="d" id="E_WORDTOOLONG"><code>const val E_WORDTOOLONG: Int = -2147479457</code></div>
+<div class="d" id="E_BADINDEXFLAGS"><code>const val E_BADINDEXFLAGS: Int = -2147479456</code></div>
+<div class="d" id="E_WILD_IN_DTYPE"><code>const val E_WILD_IN_DTYPE: Int = -2147479455</code></div>
+<div class="d" id="E_NOSTEMMER"><code>const val E_NOSTEMMER: Int = -2147479454</code></div>
+<div class="d" id="E_MISSINGPROP"><code>const val E_MISSINGPROP: Int = -2147479424</code></div>
+<div class="d" id="E_PROPLISTNOTEMPTY"><code>const val E_PROPLISTNOTEMPTY: Int = -2147479423</code></div>
+<div class="d" id="E_PROPLISTEMPTY"><code>const val E_PROPLISTEMPTY: Int = -2147479422</code></div>
+<div class="d" id="E_ALREADYINIT"><code>const val E_ALREADYINIT: Int = -2147479421</code></div>
+<div class="d" id="E_NOTINIT"><code>const val E_NOTINIT: Int = -2147479420</code></div>
+<div class="d" id="E_RESULTSETEMPTY"><code>const val E_RESULTSETEMPTY: Int = -2147479419</code></div>
+<div class="d" id="E_TOOMANYCOLUMNS"><code>const val E_TOOMANYCOLUMNS: Int = -2147479418</code></div>
+<div class="d" id="E_NOKEYPROP"><code>const val E_NOKEYPROP: Int = -2147479417</code></div>
+<div class="d" id="CLSID_IITResultSet"><code>val CLSID_IITResultSet: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="MAX_COLUMNS"><code>const val MAX_COLUMNS: UInt = 0x100u</code></div>
+<div class="d" id="CLSID_ITStdBreaker"><code>val CLSID_ITStdBreaker: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_ITEngStemmer"><code>val CLSID_ITEngStemmer: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="HHWIN_NAVTYPE_TOC"><code>const val HHWIN_NAVTYPE_TOC: Int = 0</code></div>
+<div class="d" id="HHWIN_NAVTYPE_INDEX"><code>const val HHWIN_NAVTYPE_INDEX: Int = 1</code></div>
+<div class="d" id="HHWIN_NAVTYPE_SEARCH"><code>const val HHWIN_NAVTYPE_SEARCH: Int = 2</code></div>
+<div class="d" id="HHWIN_NAVTYPE_FAVORITES"><code>const val HHWIN_NAVTYPE_FAVORITES: Int = 3</code></div>
+<div class="d" id="HHWIN_NAVTYPE_HISTORY"><code>const val HHWIN_NAVTYPE_HISTORY: Int = 4</code></div>
+<div class="d" id="HHWIN_NAVTYPE_AUTHOR"><code>const val HHWIN_NAVTYPE_AUTHOR: Int = 5</code></div>
+<div class="d" id="HHWIN_NAVTYPE_CUSTOM_FIRST"><code>const val HHWIN_NAVTYPE_CUSTOM_FIRST: Int = 11</code></div>
+<div class="d" id="IT_INCLUSIVE"><code>const val IT_INCLUSIVE: Int = 0</code></div>
+<div class="d" id="IT_EXCLUSIVE"><code>const val IT_EXCLUSIVE: Int = 1</code></div>
+<div class="d" id="IT_HIDDEN"><code>const val IT_HIDDEN: Int = 2</code></div>
+<div class="d" id="HHWIN_NAVTAB_TOP"><code>const val HHWIN_NAVTAB_TOP: Int = 0</code></div>
+<div class="d" id="HHWIN_NAVTAB_LEFT"><code>const val HHWIN_NAVTAB_LEFT: Int = 1</code></div>
+<div class="d" id="HHWIN_NAVTAB_BOTTOM"><code>const val HHWIN_NAVTAB_BOTTOM: Int = 2</code></div>
+<div class="d" id="HH_TAB_CONTENTS"><code>const val HH_TAB_CONTENTS: Int = 0</code></div>
+<div class="d" id="HH_TAB_INDEX"><code>const val HH_TAB_INDEX: Int = 1</code></div>
+<div class="d" id="HH_TAB_SEARCH"><code>const val HH_TAB_SEARCH: Int = 2</code></div>
+<div class="d" id="HH_TAB_FAVORITES"><code>const val HH_TAB_FAVORITES: Int = 3</code></div>
+<div class="d" id="HH_TAB_HISTORY"><code>const val HH_TAB_HISTORY: Int = 4</code></div>
+<div class="d" id="HH_TAB_AUTHOR"><code>const val HH_TAB_AUTHOR: Int = 5</code></div>
+<div class="d" id="HH_TAB_CUSTOM_FIRST"><code>const val HH_TAB_CUSTOM_FIRST: Int = 11</code></div>
+<div class="d" id="HH_TAB_CUSTOM_LAST"><code>const val HH_TAB_CUSTOM_LAST: Int = 19</code></div>
+<div class="d" id="HHACT_TAB_CONTENTS"><code>const val HHACT_TAB_CONTENTS: Int = 0</code></div>
+<div class="d" id="HHACT_TAB_INDEX"><code>const val HHACT_TAB_INDEX: Int = 1</code></div>
+<div class="d" id="HHACT_TAB_SEARCH"><code>const val HHACT_TAB_SEARCH: Int = 2</code></div>
+<div class="d" id="HHACT_TAB_HISTORY"><code>const val HHACT_TAB_HISTORY: Int = 3</code></div>
+<div class="d" id="HHACT_TAB_FAVORITES"><code>const val HHACT_TAB_FAVORITES: Int = 4</code></div>
+<div class="d" id="HHACT_EXPAND"><code>const val HHACT_EXPAND: Int = 5</code></div>
+<div class="d" id="HHACT_CONTRACT"><code>const val HHACT_CONTRACT: Int = 6</code></div>
+<div class="d" id="HHACT_BACK"><code>const val HHACT_BACK: Int = 7</code></div>
+<div class="d" id="HHACT_FORWARD"><code>const val HHACT_FORWARD: Int = 8</code></div>
+<div class="d" id="HHACT_STOP"><code>const val HHACT_STOP: Int = 9</code></div>
+<div class="d" id="HHACT_REFRESH"><code>const val HHACT_REFRESH: Int = 10</code></div>
+<div class="d" id="HHACT_HOME"><code>const val HHACT_HOME: Int = 11</code></div>
+<div class="d" id="HHACT_SYNC"><code>const val HHACT_SYNC: Int = 12</code></div>
+<div class="d" id="HHACT_OPTIONS"><code>const val HHACT_OPTIONS: Int = 13</code></div>
+<div class="d" id="HHACT_PRINT"><code>const val HHACT_PRINT: Int = 14</code></div>
+<div class="d" id="HHACT_HIGHLIGHT"><code>const val HHACT_HIGHLIGHT: Int = 15</code></div>
+<div class="d" id="HHACT_CUSTOMIZE"><code>const val HHACT_CUSTOMIZE: Int = 16</code></div>
+<div class="d" id="HHACT_JUMP1"><code>const val HHACT_JUMP1: Int = 17</code></div>
+<div class="d" id="HHACT_JUMP2"><code>const val HHACT_JUMP2: Int = 18</code></div>
+<div class="d" id="HHACT_ZOOM"><code>const val HHACT_ZOOM: Int = 19</code></div>
+<div class="d" id="HHACT_TOC_NEXT"><code>const val HHACT_TOC_NEXT: Int = 20</code></div>
+<div class="d" id="HHACT_TOC_PREV"><code>const val HHACT_TOC_PREV: Int = 21</code></div>
+<div class="d" id="HHACT_NOTES"><code>const val HHACT_NOTES: Int = 22</code></div>
+<div class="d" id="HHACT_LAST_ENUM"><code>const val HHACT_LAST_ENUM: Int = 23</code></div>
+<div class="d" id="HH_GPROPID_SINGLETHREAD"><code>const val HH_GPROPID_SINGLETHREAD: Int = 1</code></div>
+<div class="d" id="HH_GPROPID_TOOLBAR_MARGIN"><code>const val HH_GPROPID_TOOLBAR_MARGIN: Int = 2</code></div>
+<div class="d" id="HH_GPROPID_UI_LANGUAGE"><code>const val HH_GPROPID_UI_LANGUAGE: Int = 3</code></div>
+<div class="d" id="HH_GPROPID_CURRENT_SUBSET"><code>const val HH_GPROPID_CURRENT_SUBSET: Int = 4</code></div>
+<div class="d" id="HH_GPROPID_CONTENT_LANGUAGE"><code>const val HH_GPROPID_CONTENT_LANGUAGE: Int = 5</code></div>
+<div class="d" id="HH_DISPLAY_TOPIC"><code>const val HH_DISPLAY_TOPIC: Int = 0</code></div>
+<div class="d" id="HH_HELP_FINDER"><code>const val HH_HELP_FINDER: Int = 0</code></div>
+<div class="d" id="HH_DISPLAY_TOC"><code>const val HH_DISPLAY_TOC: Int = 1</code></div>
+<div class="d" id="HH_DISPLAY_INDEX"><code>const val HH_DISPLAY_INDEX: Int = 2</code></div>
+<div class="d" id="HH_DISPLAY_SEARCH"><code>const val HH_DISPLAY_SEARCH: Int = 3</code></div>
+<div class="d" id="HH_SET_WIN_TYPE"><code>const val HH_SET_WIN_TYPE: Int = 4</code></div>
+<div class="d" id="HH_GET_WIN_TYPE"><code>const val HH_GET_WIN_TYPE: Int = 5</code></div>
+<div class="d" id="HH_GET_WIN_HANDLE"><code>const val HH_GET_WIN_HANDLE: Int = 6</code></div>
+<div class="d" id="HH_ENUM_INFO_TYPE"><code>const val HH_ENUM_INFO_TYPE: Int = 7</code></div>
+<div class="d" id="HH_SET_INFO_TYPE"><code>const val HH_SET_INFO_TYPE: Int = 8</code></div>
+<div class="d" id="HH_SYNC"><code>const val HH_SYNC: Int = 9</code></div>
+<div class="d" id="HH_RESERVED1"><code>const val HH_RESERVED1: Int = 10</code></div>
+<div class="d" id="HH_RESERVED2"><code>const val HH_RESERVED2: Int = 11</code></div>
+<div class="d" id="HH_RESERVED3"><code>const val HH_RESERVED3: Int = 12</code></div>
+<div class="d" id="HH_KEYWORD_LOOKUP"><code>const val HH_KEYWORD_LOOKUP: Int = 13</code></div>
+<div class="d" id="HH_DISPLAY_TEXT_POPUP"><code>const val HH_DISPLAY_TEXT_POPUP: Int = 14</code></div>
+<div class="d" id="HH_HELP_CONTEXT"><code>const val HH_HELP_CONTEXT: Int = 15</code></div>
+<div class="d" id="HH_TP_HELP_CONTEXTMENU"><code>const val HH_TP_HELP_CONTEXTMENU: Int = 16</code></div>
+<div class="d" id="HH_TP_HELP_WM_HELP"><code>const val HH_TP_HELP_WM_HELP: Int = 17</code></div>
+<div class="d" id="HH_CLOSE_ALL"><code>const val HH_CLOSE_ALL: Int = 18</code></div>
+<div class="d" id="HH_ALINK_LOOKUP"><code>const val HH_ALINK_LOOKUP: Int = 19</code></div>
+<div class="d" id="HH_GET_LAST_ERROR"><code>const val HH_GET_LAST_ERROR: Int = 20</code></div>
+<div class="d" id="HH_ENUM_CATEGORY"><code>const val HH_ENUM_CATEGORY: Int = 21</code></div>
+<div class="d" id="HH_ENUM_CATEGORY_IT"><code>const val HH_ENUM_CATEGORY_IT: Int = 22</code></div>
+<div class="d" id="HH_RESET_IT_FILTER"><code>const val HH_RESET_IT_FILTER: Int = 23</code></div>
+<div class="d" id="HH_SET_INCLUSIVE_FILTER"><code>const val HH_SET_INCLUSIVE_FILTER: Int = 24</code></div>
+<div class="d" id="HH_SET_EXCLUSIVE_FILTER"><code>const val HH_SET_EXCLUSIVE_FILTER: Int = 25</code></div>
+<div class="d" id="HH_INITIALIZE"><code>const val HH_INITIALIZE: Int = 28</code></div>
+<div class="d" id="HH_UNINITIALIZE"><code>const val HH_UNINITIALIZE: Int = 29</code></div>
+<div class="d" id="HH_SET_QUERYSERVICE"><code>const val HH_SET_QUERYSERVICE: Int = 30</code></div>
+<div class="d" id="HH_PRETRANSLATEMESSAGE"><code>const val HH_PRETRANSLATEMESSAGE: Int = 253</code></div>
+<div class="d" id="HH_SET_GLOBAL_PROPERTY"><code>const val HH_SET_GLOBAL_PROPERTY: Int = 252</code></div>
+<div class="d" id="HH_SAFE_DISPLAY_TOPIC"><code>const val HH_SAFE_DISPLAY_TOPIC: Int = 32</code></div>
+<div class="d" id="HH_MAX_TABS"><code>const val HH_MAX_TABS: Int = 19</code></div>
+<div class="d" id="HH_MAX_TABS_CUSTOM"><code>const val HH_MAX_TABS_CUSTOM: Int = 9</code></div>
+<div class="d" id="HH_FTS_DEFAULT_PROXIMITY"><code>const val HH_FTS_DEFAULT_PROXIMITY: Int = -1</code></div>
+<div class="d" id="PRIORITY_LOW"><code>const val PRIORITY_LOW: Int = 0</code></div>
+<div class="d" id="PRIORITY_NORMAL"><code>const val PRIORITY_NORMAL: Int = 1</code></div>
+<div class="d" id="PRIORITY_HIGH"><code>const val PRIORITY_HIGH: Int = 2</code></div>
+</main>
+</body>
+</html>

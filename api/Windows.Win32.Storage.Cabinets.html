@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Storage.Cabinets</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Storage.Cabinets</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-storage-cabinets:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.storage.cabinets.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CCAB"><code>class CCAB(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/fci/ns-fci-ccab">Microsoft</a><ul><li><code>var cb: UInt</code></li><li><code>var cbFolderThresh: UInt</code></li><li><code>var cbReserveCFHeader: UInt</code></li><li><code>var cbReserveCFFolder: UInt</code></li><li><code>var cbReserveCFData: UInt</code></li><li><code>var iCab: Int</code></li><li><code>var iDisk: Int</code></li><li><code>var fFailOnIncompressible: Int</code></li><li><code>var setID: UShort</code></li><li><code>val szDisk: CPointer&lt;ByteVar&gt;</code></li><li><code>val szCab: CPointer&lt;ByteVar&gt;</code></li><li><code>val szCabPath: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="ERF"><code>class ERF(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/fdi_fci_types/ns-fdi_fci_types-erf">Microsoft</a><ul><li><code>var erfOper: Int</code></li><li><code>var erfType: Int</code></li><li><code>var fError: Int</code></li></ul></div>
+<div class="d" id="FCIERROR"><code>typealias FCIERROR = Int</code></div>
+<div class="d" id="FDICABINETINFO"><code>class FDICABINETINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/fdi/ns-fdi-fdicabinetinfo">Microsoft</a><ul><li><code>var cbCabinet: Int</code></li><li><code>var cFolders: UShort</code></li><li><code>var cFiles: UShort</code></li><li><code>var setID: UShort</code></li><li><code>var iCabinet: UShort</code></li><li><code>var fReserve: Int</code></li><li><code>var hasprev: Int</code></li><li><code>var hasnext: Int</code></li></ul></div>
+<div class="d" id="FDICREATE_CPU_TYPE"><code>typealias FDICREATE_CPU_TYPE = Int</code></div>
+<div class="d" id="FDIDECRYPT"><code>class FDIDECRYPT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var fdidt: Int</code></li><li><code>var pvUser: COpaquePointer?</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="FDIDECRYPTTYPE"><code>typealias FDIDECRYPTTYPE = Int</code></div>
+<div class="d" id="FDIERROR"><code>typealias FDIERROR = Int</code></div>
+<div class="d" id="FDINOTIFICATION"><code>class FDINOTIFICATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/fdi/ns-fdi-fdinotification">Microsoft</a><ul><li><code>var cb: Int</code></li><li><code>var psz1: COpaquePointer?</code></li><li><code>var psz2: COpaquePointer?</code></li><li><code>var psz3: COpaquePointer?</code></li><li><code>var pv: COpaquePointer?</code></li><li><code>var hf: Long</code></li><li><code>var date: UShort</code></li><li><code>var time: UShort</code></li><li><code>var attribs: UShort</code></li><li><code>var setID: UShort</code></li><li><code>var iCabinet: UShort</code></li><li><code>var iFolder: UShort</code></li><li><code>var fdie: Int</code></li></ul></div>
+<div class="d" id="FDINOTIFICATIONTYPE"><code>typealias FDINOTIFICATIONTYPE = Int</code></div>
+<div class="d" id="FDISPILLFILE"><code>class FDISPILLFILE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ach: CPointer&lt;ByteVar&gt;</code></li><li><code>var cbFile: Int</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="FCICreate"><code>fun FCICreate(perf: CPointer&lt;*&gt;?, pfnfcifp: CPointer&lt;*&gt;?, pfna: CPointer&lt;*&gt;?, pfnf: CPointer&lt;*&gt;?, pfnopen: CPointer&lt;*&gt;?, pfnread: CPointer&lt;*&gt;?, pfnwrite: CPointer&lt;*&gt;?, pfnclose: CPointer&lt;*&gt;?, pfnseek: CPointer&lt;*&gt;?, pfndelete: CPointer&lt;*&gt;?, pfnfcigtf: CPointer&lt;*&gt;?, pccab: CPointer&lt;*&gt;?, pv: CPointer&lt;*&gt;?): COpaquePointer?<br>fun FCICreate(perf: CValuesRef&lt;*&gt;?, pfnfcifp: CValuesRef&lt;*&gt;?, pfna: CValuesRef&lt;*&gt;?, pfnf: CValuesRef&lt;*&gt;?, pfnopen: CValuesRef&lt;*&gt;?, pfnread: CValuesRef&lt;*&gt;?, pfnwrite: CValuesRef&lt;*&gt;?, pfnclose: CValuesRef&lt;*&gt;?, pfnseek: CValuesRef&lt;*&gt;?, pfndelete: CValuesRef&lt;*&gt;?, pfnfcigtf: CValuesRef&lt;*&gt;?, pccab: CValuesRef&lt;*&gt;?, pv: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/fci/nf-fci-fcicreate">Microsoft</a></div>
+<div class="d" id="FCIAddFile"><code>fun FCIAddFile(hfci: CPointer&lt;*&gt;?, pszSourceFile: CPointer&lt;*&gt;?, pszFileName: CPointer&lt;*&gt;?, fExecute: Int, pfnfcignc: CPointer&lt;*&gt;?, pfnfcis: CPointer&lt;*&gt;?, pfnfcigoi: CPointer&lt;*&gt;?, typeCompress: UShort): Int<br>fun FCIAddFile(hfci: CValuesRef&lt;*&gt;?, pszSourceFile: CValuesRef&lt;*&gt;?, pszFileName: CValuesRef&lt;*&gt;?, fExecute: Int, pfnfcignc: CValuesRef&lt;*&gt;?, pfnfcis: CValuesRef&lt;*&gt;?, pfnfcigoi: CValuesRef&lt;*&gt;?, typeCompress: UShort): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fci/nf-fci-fciaddfile">Microsoft</a></div>
+<div class="d" id="FCIFlushCabinet"><code>fun FCIFlushCabinet(hfci: CPointer&lt;*&gt;?, fGetNextCab: Int, pfnfcignc: CPointer&lt;*&gt;?, pfnfcis: CPointer&lt;*&gt;?): Int<br>fun FCIFlushCabinet(hfci: CValuesRef&lt;*&gt;?, fGetNextCab: Int, pfnfcignc: CValuesRef&lt;*&gt;?, pfnfcis: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fci/nf-fci-fciflushcabinet">Microsoft</a></div>
+<div class="d" id="FCIFlushFolder"><code>fun FCIFlushFolder(hfci: CPointer&lt;*&gt;?, pfnfcignc: CPointer&lt;*&gt;?, pfnfcis: CPointer&lt;*&gt;?): Int<br>fun FCIFlushFolder(hfci: CValuesRef&lt;*&gt;?, pfnfcignc: CValuesRef&lt;*&gt;?, pfnfcis: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fci/nf-fci-fciflushfolder">Microsoft</a></div>
+<div class="d" id="FCIDestroy"><code>fun FCIDestroy(hfci: CPointer&lt;*&gt;?): Int<br>fun FCIDestroy(hfci: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fci/nf-fci-fcidestroy">Microsoft</a></div>
+<div class="d" id="FDICreate"><code>fun FDICreate(pfnalloc: CPointer&lt;*&gt;?, pfnfree: CPointer&lt;*&gt;?, pfnopen: CPointer&lt;*&gt;?, pfnread: CPointer&lt;*&gt;?, pfnwrite: CPointer&lt;*&gt;?, pfnclose: CPointer&lt;*&gt;?, pfnseek: CPointer&lt;*&gt;?, cpuType: Int, perf: CPointer&lt;*&gt;?): COpaquePointer?<br>fun FDICreate(pfnalloc: CValuesRef&lt;*&gt;?, pfnfree: CValuesRef&lt;*&gt;?, pfnopen: CValuesRef&lt;*&gt;?, pfnread: CValuesRef&lt;*&gt;?, pfnwrite: CValuesRef&lt;*&gt;?, pfnclose: CValuesRef&lt;*&gt;?, pfnseek: CValuesRef&lt;*&gt;?, cpuType: Int, perf: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdicreate">Microsoft</a></div>
+<div class="d" id="FDIIsCabinet"><code>fun FDIIsCabinet(hfdi: CPointer&lt;*&gt;?, hf: Long, pfdici: CPointer&lt;*&gt;?): Int<br>fun FDIIsCabinet(hfdi: CValuesRef&lt;*&gt;?, hf: Long, pfdici: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdiiscabinet">Microsoft</a></div>
+<div class="d" id="FDICopy"><code>fun FDICopy(hfdi: CPointer&lt;*&gt;?, pszCabinet: CPointer&lt;*&gt;?, pszCabPath: CPointer&lt;*&gt;?, flags: Int, pfnfdin: CPointer&lt;*&gt;?, pfnfdid: CPointer&lt;*&gt;?, pvUser: CPointer&lt;*&gt;?): Int<br>fun FDICopy(hfdi: CValuesRef&lt;*&gt;?, pszCabinet: CValuesRef&lt;*&gt;?, pszCabPath: CValuesRef&lt;*&gt;?, flags: Int, pfnfdin: CValuesRef&lt;*&gt;?, pfnfdid: CValuesRef&lt;*&gt;?, pvUser: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdicopy">Microsoft</a></div>
+<div class="d" id="FDIDestroy"><code>fun FDIDestroy(hfdi: CPointer&lt;*&gt;?): Int<br>fun FDIDestroy(hfdi: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fdidestroy">Microsoft</a></div>
+<div class="d" id="FDITruncateCabinet"><code>fun FDITruncateCabinet(hfdi: CPointer&lt;*&gt;?, pszCabinetName: CPointer&lt;*&gt;?, iFolderToDelete: UShort): Int<br>fun FDITruncateCabinet(hfdi: CValuesRef&lt;*&gt;?, pszCabinetName: CValuesRef&lt;*&gt;?, iFolderToDelete: UShort): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/fdi/nf-fdi-fditruncatecabinet">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="INCLUDED_FCI"><code>const val INCLUDED_FCI: UInt = 0x1u</code></div>
+<div class="d" id="_A_NAME_IS_UTF"><code>const val _A_NAME_IS_UTF: UInt = 0x80u</code></div>
+<div class="d" id="_A_EXEC"><code>const val _A_EXEC: UInt = 0x40u</code></div>
+<div class="d" id="statusFile"><code>const val statusFile: UInt = 0x0u</code></div>
+<div class="d" id="statusFolder"><code>const val statusFolder: UInt = 0x1u</code></div>
+<div class="d" id="statusCabinet"><code>const val statusCabinet: UInt = 0x2u</code></div>
+<div class="d" id="INCLUDED_TYPES_FCI_FDI"><code>const val INCLUDED_TYPES_FCI_FDI: UInt = 0x1u</code></div>
+<div class="d" id="CB_MAX_DISK"><code>const val CB_MAX_DISK: Int = 2147483647</code></div>
+<div class="d" id="CB_MAX_FILENAME"><code>const val CB_MAX_FILENAME: UInt = 0x100u</code></div>
+<div class="d" id="CB_MAX_CABINET_NAME"><code>const val CB_MAX_CABINET_NAME: UInt = 0x100u</code></div>
+<div class="d" id="CB_MAX_CAB_PATH"><code>const val CB_MAX_CAB_PATH: UInt = 0x100u</code></div>
+<div class="d" id="CB_MAX_DISK_NAME"><code>const val CB_MAX_DISK_NAME: UInt = 0x100u</code></div>
+<div class="d" id="tcompMASK_TYPE"><code>const val tcompMASK_TYPE: UInt = 0xfu</code></div>
+<div class="d" id="tcompTYPE_NONE"><code>const val tcompTYPE_NONE: UInt = 0x0u</code></div>
+<div class="d" id="tcompTYPE_MSZIP"><code>const val tcompTYPE_MSZIP: UInt = 0x1u</code></div>
+<div class="d" id="tcompTYPE_QUANTUM"><code>const val tcompTYPE_QUANTUM: UInt = 0x2u</code></div>
+<div class="d" id="tcompTYPE_LZX"><code>const val tcompTYPE_LZX: UInt = 0x3u</code></div>
+<div class="d" id="tcompBAD"><code>const val tcompBAD: UInt = 0xfu</code></div>
+<div class="d" id="tcompMASK_LZX_WINDOW"><code>const val tcompMASK_LZX_WINDOW: UInt = 0x1f00u</code></div>
+<div class="d" id="tcompLZX_WINDOW_LO"><code>const val tcompLZX_WINDOW_LO: UInt = 0xf00u</code></div>
+<div class="d" id="tcompLZX_WINDOW_HI"><code>const val tcompLZX_WINDOW_HI: UInt = 0x1500u</code></div>
+<div class="d" id="tcompSHIFT_LZX_WINDOW"><code>const val tcompSHIFT_LZX_WINDOW: UInt = 0x8u</code></div>
+<div class="d" id="tcompMASK_QUANTUM_LEVEL"><code>const val tcompMASK_QUANTUM_LEVEL: UInt = 0xf0u</code></div>
+<div class="d" id="tcompQUANTUM_LEVEL_LO"><code>const val tcompQUANTUM_LEVEL_LO: UInt = 0x10u</code></div>
+<div class="d" id="tcompQUANTUM_LEVEL_HI"><code>const val tcompQUANTUM_LEVEL_HI: UInt = 0x70u</code></div>
+<div class="d" id="tcompSHIFT_QUANTUM_LEVEL"><code>const val tcompSHIFT_QUANTUM_LEVEL: UInt = 0x4u</code></div>
+<div class="d" id="tcompMASK_QUANTUM_MEM"><code>const val tcompMASK_QUANTUM_MEM: UInt = 0x1f00u</code></div>
+<div class="d" id="tcompQUANTUM_MEM_LO"><code>const val tcompQUANTUM_MEM_LO: UInt = 0xa00u</code></div>
+<div class="d" id="tcompQUANTUM_MEM_HI"><code>const val tcompQUANTUM_MEM_HI: UInt = 0x1500u</code></div>
+<div class="d" id="tcompSHIFT_QUANTUM_MEM"><code>const val tcompSHIFT_QUANTUM_MEM: UInt = 0x8u</code></div>
+<div class="d" id="tcompMASK_RESERVED"><code>const val tcompMASK_RESERVED: UInt = 0xe000u</code></div>
+<div class="d" id="INCLUDED_FDI"><code>const val INCLUDED_FDI: UInt = 0x1u</code></div>
+<div class="d" id="FCIERR_NONE"><code>const val FCIERR_NONE: Int = 0</code></div>
+<div class="d" id="FCIERR_OPEN_SRC"><code>const val FCIERR_OPEN_SRC: Int = 1</code></div>
+<div class="d" id="FCIERR_READ_SRC"><code>const val FCIERR_READ_SRC: Int = 2</code></div>
+<div class="d" id="FCIERR_ALLOC_FAIL"><code>const val FCIERR_ALLOC_FAIL: Int = 3</code></div>
+<div class="d" id="FCIERR_TEMP_FILE"><code>const val FCIERR_TEMP_FILE: Int = 4</code></div>
+<div class="d" id="FCIERR_BAD_COMPR_TYPE"><code>const val FCIERR_BAD_COMPR_TYPE: Int = 5</code></div>
+<div class="d" id="FCIERR_CAB_FILE"><code>const val FCIERR_CAB_FILE: Int = 6</code></div>
+<div class="d" id="FCIERR_USER_ABORT"><code>const val FCIERR_USER_ABORT: Int = 7</code></div>
+<div class="d" id="FCIERR_MCI_FAIL"><code>const val FCIERR_MCI_FAIL: Int = 8</code></div>
+<div class="d" id="FCIERR_CAB_FORMAT_LIMIT"><code>const val FCIERR_CAB_FORMAT_LIMIT: Int = 9</code></div>
+<div class="d" id="cpuUNKNOWN"><code>const val cpuUNKNOWN: Int = -1</code></div>
+<div class="d" id="cpu80286"><code>const val cpu80286: Int = 0</code></div>
+<div class="d" id="cpu80386"><code>const val cpu80386: Int = 1</code></div>
+<div class="d" id="fdidtNEW_CABINET"><code>const val fdidtNEW_CABINET: Int = 0</code></div>
+<div class="d" id="fdidtNEW_FOLDER"><code>const val fdidtNEW_FOLDER: Int = 1</code></div>
+<div class="d" id="fdidtDECRYPT"><code>const val fdidtDECRYPT: Int = 2</code></div>
+<div class="d" id="FDIERROR_NONE"><code>const val FDIERROR_NONE: Int = 0</code></div>
+<div class="d" id="FDIERROR_CABINET_NOT_FOUND"><code>const val FDIERROR_CABINET_NOT_FOUND: Int = 1</code></div>
+<div class="d" id="FDIERROR_NOT_A_CABINET"><code>const val FDIERROR_NOT_A_CABINET: Int = 2</code></div>
+<div class="d" id="FDIERROR_UNKNOWN_CABINET_VERSION"><code>const val FDIERROR_UNKNOWN_CABINET_VERSION: Int = 3</code></div>
+<div class="d" id="FDIERROR_CORRUPT_CABINET"><code>const val FDIERROR_CORRUPT_CABINET: Int = 4</code></div>
+<div class="d" id="FDIERROR_ALLOC_FAIL"><code>const val FDIERROR_ALLOC_FAIL: Int = 5</code></div>
+<div class="d" id="FDIERROR_BAD_COMPR_TYPE"><code>const val FDIERROR_BAD_COMPR_TYPE: Int = 6</code></div>
+<div class="d" id="FDIERROR_MDI_FAIL"><code>const val FDIERROR_MDI_FAIL: Int = 7</code></div>
+<div class="d" id="FDIERROR_TARGET_FILE"><code>const val FDIERROR_TARGET_FILE: Int = 8</code></div>
+<div class="d" id="FDIERROR_RESERVE_MISMATCH"><code>const val FDIERROR_RESERVE_MISMATCH: Int = 9</code></div>
+<div class="d" id="FDIERROR_WRONG_CABINET"><code>const val FDIERROR_WRONG_CABINET: Int = 10</code></div>
+<div class="d" id="FDIERROR_USER_ABORT"><code>const val FDIERROR_USER_ABORT: Int = 11</code></div>
+<div class="d" id="FDIERROR_EOF"><code>const val FDIERROR_EOF: Int = 12</code></div>
+<div class="d" id="fdintCABINET_INFO"><code>const val fdintCABINET_INFO: Int = 0</code></div>
+<div class="d" id="fdintPARTIAL_FILE"><code>const val fdintPARTIAL_FILE: Int = 1</code></div>
+<div class="d" id="fdintCOPY_FILE"><code>const val fdintCOPY_FILE: Int = 2</code></div>
+<div class="d" id="fdintCLOSE_FILE_INFO"><code>const val fdintCLOSE_FILE_INFO: Int = 3</code></div>
+<div class="d" id="fdintNEXT_CABINET"><code>const val fdintNEXT_CABINET: Int = 4</code></div>
+<div class="d" id="fdintENUMERATE"><code>const val fdintENUMERATE: Int = 5</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Media.DirectShow.Xml</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Media.DirectShow.Xml</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-media-directshow-xml:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.media.directshow.xml.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IXMLGraphBuilder"><code>open class IXMLGraphBuilder(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/amxmlgraphbuilder/nn-amxmlgraphbuilder-ixmlgraphbuilder">Microsoft</a><ul><li><code>fun BuildFromXML(pGraph: CPointer&lt;*&gt;?, pxml: CPointer&lt;*&gt;?): Int</code></li><li><code>fun BuildFromXML(pGraph: CValuesRef&lt;*&gt;?, pxml: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SaveToXML(pGraph: CPointer&lt;*&gt;?, pbstrxml: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SaveToXML(pGraph: CValuesRef&lt;*&gt;?, pbstrxml: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun BuildFromXMLFile(pGraph: CPointer&lt;*&gt;?, wszFileName: CPointer&lt;*&gt;?, wszBaseURL: CPointer&lt;*&gt;?): Int</code></li><li><code>fun BuildFromXMLFile(pGraph: CValuesRef&lt;*&gt;?, wszFileName: CValuesRef&lt;*&gt;?, wszBaseURL: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IXMLGraphBuilder.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IXMLGraphBuilderImpl"><code>interface IXMLGraphBuilderImpl</code><ul><li><code>fun BuildFromXML(pGraph: COpaquePointer?, pxml: COpaquePointer?): Int</code></li><li><code>fun SaveToXML(pGraph: COpaquePointer?, pbstrxml: COpaquePointer?): Int</code></li><li><code>fun BuildFromXMLFile(pGraph: COpaquePointer?, wszFileName: COpaquePointer?, wszBaseURL: COpaquePointer?): Int</code></li><li><code>IXMLGraphBuilderImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IXMLGraphBuilderImpl.face: ComFace</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="CLSID_XMLGraphBuilder"><code>val CLSID_XMLGraphBuilder: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

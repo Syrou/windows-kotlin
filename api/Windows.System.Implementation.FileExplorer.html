@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.System.Implementation.FileExplorer</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.System.Implementation.FileExplorer</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-system-implementation-fileexplorer:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.system.implementation.fileexplorer.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.system.implementation.fileexplorer">Microsoft's documentation of Windows.System.Implementation.FileExplorer</a></p>
+<h2>Types</h2>
+<div class="d" id="ISysStorageProviderEventSource"><code>class ISysStorageProviderEventSource(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Implementation.FileExplorer.ISysStorageProviderEventSource">Microsoft</a><ul><li><code>fun onEventReceived(handler: (windows.system.implementation.fileexplorer.ISysStorageProviderEventSource?, windows.system.implementation.fileexplorer.SysStorageProviderEventReceivedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>ISysStorageProviderEventSource.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISysStorageProviderHandlerFactory"><code>class ISysStorageProviderHandlerFactory(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Implementation.FileExplorer.ISysStorageProviderHandlerFactory">Microsoft</a><ul><li><code>fun getHttpRequestProvider(syncRootId: String): windows.system.implementation.fileexplorer.ISysStorageProviderHttpRequestProvider?</code></li><li><code>fun getEventSource(syncRootId: String, eventName: String): windows.system.implementation.fileexplorer.ISysStorageProviderEventSource?</code></li><li><code>ISysStorageProviderHandlerFactory.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISysStorageProviderHttpRequestProvider"><code>class ISysStorageProviderHttpRequestProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Implementation.FileExplorer.ISysStorageProviderHttpRequestProvider">Microsoft</a><ul><li><code>ISysStorageProviderHttpRequestProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="SysStorageProviderEventReceivedEventArgs"><code>class SysStorageProviderEventReceivedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Implementation.FileExplorer.SysStorageProviderEventReceivedEventArgs">Microsoft</a><ul><li><code>constructor(json: String)</code></li><li><code>val json: String</code></li><li><code>SysStorageProviderEventReceivedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_HttpResponseMessage"><code>val IID_IAsyncOperation_HttpResponseMessage: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.SerialCommunication</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.SerialCommunication</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-serialcommunication:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.serialcommunication.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="HCOMDB"><code>typealias HCOMDB = COpaquePointer?</code></div>
+<div class="d" id="SERENUM_PORTION"><code>typealias SERENUM_PORTION = Int</code></div>
+<div class="d" id="SERENUM_PORT_DESC"><code>class SERENUM_PORT_DESC(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Size: UInt</code></li><li><code>var PortHandle: COpaquePointer?</code></li><li><code>var PortAddress: Long</code></li><li><code>val Reserved: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="SERENUM_PORT_PARAMETERS"><code>class SERENUM_PORT_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Size: UInt</code></li><li><code>var ReadAccessor: COpaquePointer?</code></li><li><code>var WriteAccessor: COpaquePointer?</code></li><li><code>var SerPortAddress: COpaquePointer?</code></li><li><code>var HardwareHandle: COpaquePointer?</code></li><li><code>var Portion: Int</code></li><li><code>var NumberAxis: UShort</code></li><li><code>val Reserved: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="SERIALCONFIG"><code>class SERIALCONFIG(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Size: UInt</code></li><li><code>var Version: UShort</code></li><li><code>var SubType: UInt</code></li><li><code>var ProvOffset: UInt</code></li><li><code>var ProviderSize: UInt</code></li><li><code>val ProviderData: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="SERIALPERF_STATS"><code>class SERIALPERF_STATS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ReceivedCount: UInt</code></li><li><code>var TransmittedCount: UInt</code></li><li><code>var FrameErrorCount: UInt</code></li><li><code>var SerialOverrunErrorCount: UInt</code></li><li><code>var BufferOverrunErrorCount: UInt</code></li><li><code>var ParityErrorCount: UInt</code></li></ul></div>
+<div class="d" id="SERIAL_BASIC_SETTINGS"><code>class SERIAL_BASIC_SETTINGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Timeouts: SERIAL_TIMEOUTS</code></li><li><code>val HandFlow: SERIAL_HANDFLOW</code></li><li><code>var RxFifo: UInt</code></li><li><code>var TxFifo: UInt</code></li></ul></div>
+<div class="d" id="SERIAL_BAUD_RATE"><code>class SERIAL_BAUD_RATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var BaudRate: UInt</code></li></ul></div>
+<div class="d" id="SERIAL_CHARS"><code>class SERIAL_CHARS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var EofChar: UByte</code></li><li><code>var ErrorChar: UByte</code></li><li><code>var BreakChar: UByte</code></li><li><code>var EventChar: UByte</code></li><li><code>var XonChar: UByte</code></li><li><code>var XoffChar: UByte</code></li></ul></div>
+<div class="d" id="SERIAL_COMMPROP"><code>class SERIAL_COMMPROP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PacketLength: UShort</code></li><li><code>var PacketVersion: UShort</code></li><li><code>var ServiceMask: UInt</code></li><li><code>var Reserved1: UInt</code></li><li><code>var MaxTxQueue: UInt</code></li><li><code>var MaxRxQueue: UInt</code></li><li><code>var MaxBaud: UInt</code></li><li><code>var ProvSubType: UInt</code></li><li><code>var ProvCapabilities: UInt</code></li><li><code>var SettableParams: UInt</code></li><li><code>var SettableBaud: UInt</code></li><li><code>var SettableData: UShort</code></li><li><code>var SettableStopParity: UShort</code></li><li><code>var CurrentTxQueue: UInt</code></li><li><code>var CurrentRxQueue: UInt</code></li><li><code>var ProvSpec1: UInt</code></li><li><code>var ProvSpec2: UInt</code></li><li><code>val ProvChar: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="SERIAL_HANDFLOW"><code>class SERIAL_HANDFLOW(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ControlHandShake: UInt</code></li><li><code>var FlowReplace: UInt</code></li><li><code>var XonLimit: Int</code></li><li><code>var XoffLimit: Int</code></li></ul></div>
+<div class="d" id="SERIAL_LINE_CONTROL"><code>class SERIAL_LINE_CONTROL(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var StopBits: UByte</code></li><li><code>var Parity: UByte</code></li><li><code>var WordLength: UByte</code></li></ul></div>
+<div class="d" id="SERIAL_QUEUE_SIZE"><code>class SERIAL_QUEUE_SIZE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var InSize: UInt</code></li><li><code>var OutSize: UInt</code></li></ul></div>
+<div class="d" id="SERIAL_STATUS"><code>class SERIAL_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Errors: UInt</code></li><li><code>var HoldReasons: UInt</code></li><li><code>var AmountInInQueue: UInt</code></li><li><code>var AmountInOutQueue: UInt</code></li><li><code>var EofReceived: UByte</code></li><li><code>var WaitForImmediate: UByte</code></li></ul></div>
+<div class="d" id="SERIAL_TIMEOUTS"><code>class SERIAL_TIMEOUTS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ReadIntervalTimeout: UInt</code></li><li><code>var ReadTotalTimeoutMultiplier: UInt</code></li><li><code>var ReadTotalTimeoutConstant: UInt</code></li><li><code>var WriteTotalTimeoutMultiplier: UInt</code></li><li><code>var WriteTotalTimeoutConstant: UInt</code></li></ul></div>
+<div class="d" id="SERIAL_XOFF_COUNTER"><code>class SERIAL_XOFF_COUNTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Timeout: UInt</code></li><li><code>var Counter: Int</code></li><li><code>var XoffChar: UByte</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="ComDBOpen"><code>fun ComDBOpen(PHComDB: CPointer&lt;*&gt;?): Int<br>fun ComDBOpen(PHComDB: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/msports/nf-msports-comdbopen">Microsoft</a></div>
+<div class="d" id="ComDBClose"><code>fun ComDBClose(HComDB: CPointer&lt;*&gt;?): Int<br>fun ComDBClose(HComDB: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/msports/nf-msports-comdbclose">Microsoft</a></div>
+<div class="d" id="ComDBGetCurrentPortUsage"><code>fun ComDBGetCurrentPortUsage(HComDB: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferSize: UInt, ReportType: UInt, MaxPortsReported: CPointer&lt;*&gt;?): Int<br>fun ComDBGetCurrentPortUsage(HComDB: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferSize: UInt, ReportType: UInt, MaxPortsReported: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/msports/nf-msports-comdbgetcurrentportusage">Microsoft</a></div>
+<div class="d" id="ComDBClaimNextFreePort"><code>fun ComDBClaimNextFreePort(HComDB: CPointer&lt;*&gt;?, ComNumber: CPointer&lt;*&gt;?): Int<br>fun ComDBClaimNextFreePort(HComDB: CValuesRef&lt;*&gt;?, ComNumber: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/msports/nf-msports-comdbclaimnextfreeport">Microsoft</a></div>
+<div class="d" id="ComDBClaimPort"><code>fun ComDBClaimPort(HComDB: CPointer&lt;*&gt;?, ComNumber: UInt, ForceClaim: Int, Forced: CPointer&lt;*&gt;?): Int<br>fun ComDBClaimPort(HComDB: CValuesRef&lt;*&gt;?, ComNumber: UInt, ForceClaim: Int, Forced: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/msports/nf-msports-comdbclaimport">Microsoft</a></div>
+<div class="d" id="ComDBReleasePort"><code>fun ComDBReleasePort(HComDB: CPointer&lt;*&gt;?, ComNumber: UInt): Int<br>fun ComDBReleasePort(HComDB: CValuesRef&lt;*&gt;?, ComNumber: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/msports/nf-msports-comdbreleaseport">Microsoft</a></div>
+<div class="d" id="ComDBResizeDatabase"><code>fun ComDBResizeDatabase(HComDB: CPointer&lt;*&gt;?, NewSize: UInt): Int<br>fun ComDBResizeDatabase(HComDB: CValuesRef&lt;*&gt;?, NewSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/msports/nf-msports-comdbresizedatabase">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="DEVPKEY_DeviceInterface_Serial_UsbVendorId"><code>val DEVPKEY_DeviceInterface_Serial_UsbVendorId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterface_Serial_UsbProductId"><code>val DEVPKEY_DeviceInterface_Serial_UsbProductId: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="DEVPKEY_DeviceInterface_Serial_PortName"><code>val DEVPKEY_DeviceInterface_Serial_PortName: CValue&lt;windows.win32.foundation.DEVPROPKEY&gt;</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_BAUD_RATE"><code>const val IOCTL_SERIAL_SET_BAUD_RATE: UInt = 0x1b0004u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_QUEUE_SIZE"><code>const val IOCTL_SERIAL_SET_QUEUE_SIZE: UInt = 0x1b0008u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_LINE_CONTROL"><code>const val IOCTL_SERIAL_SET_LINE_CONTROL: UInt = 0x1b000cu</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_BREAK_ON"><code>const val IOCTL_SERIAL_SET_BREAK_ON: UInt = 0x1b0010u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_BREAK_OFF"><code>const val IOCTL_SERIAL_SET_BREAK_OFF: UInt = 0x1b0014u</code></div>
+<div class="d" id="IOCTL_SERIAL_IMMEDIATE_CHAR"><code>const val IOCTL_SERIAL_IMMEDIATE_CHAR: UInt = 0x1b0018u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_TIMEOUTS"><code>const val IOCTL_SERIAL_SET_TIMEOUTS: UInt = 0x1b001cu</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_TIMEOUTS"><code>const val IOCTL_SERIAL_GET_TIMEOUTS: UInt = 0x1b0020u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_DTR"><code>const val IOCTL_SERIAL_SET_DTR: UInt = 0x1b0024u</code></div>
+<div class="d" id="IOCTL_SERIAL_CLR_DTR"><code>const val IOCTL_SERIAL_CLR_DTR: UInt = 0x1b0028u</code></div>
+<div class="d" id="IOCTL_SERIAL_RESET_DEVICE"><code>const val IOCTL_SERIAL_RESET_DEVICE: UInt = 0x1b002cu</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_RTS"><code>const val IOCTL_SERIAL_SET_RTS: UInt = 0x1b0030u</code></div>
+<div class="d" id="IOCTL_SERIAL_CLR_RTS"><code>const val IOCTL_SERIAL_CLR_RTS: UInt = 0x1b0034u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_XOFF"><code>const val IOCTL_SERIAL_SET_XOFF: UInt = 0x1b0038u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_XON"><code>const val IOCTL_SERIAL_SET_XON: UInt = 0x1b003cu</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_WAIT_MASK"><code>const val IOCTL_SERIAL_GET_WAIT_MASK: UInt = 0x1b0040u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_WAIT_MASK"><code>const val IOCTL_SERIAL_SET_WAIT_MASK: UInt = 0x1b0044u</code></div>
+<div class="d" id="IOCTL_SERIAL_WAIT_ON_MASK"><code>const val IOCTL_SERIAL_WAIT_ON_MASK: UInt = 0x1b0048u</code></div>
+<div class="d" id="IOCTL_SERIAL_PURGE"><code>const val IOCTL_SERIAL_PURGE: UInt = 0x1b004cu</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_BAUD_RATE"><code>const val IOCTL_SERIAL_GET_BAUD_RATE: UInt = 0x1b0050u</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_LINE_CONTROL"><code>const val IOCTL_SERIAL_GET_LINE_CONTROL: UInt = 0x1b0054u</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_CHARS"><code>const val IOCTL_SERIAL_GET_CHARS: UInt = 0x1b0058u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_CHARS"><code>const val IOCTL_SERIAL_SET_CHARS: UInt = 0x1b005cu</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_HANDFLOW"><code>const val IOCTL_SERIAL_GET_HANDFLOW: UInt = 0x1b0060u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_HANDFLOW"><code>const val IOCTL_SERIAL_SET_HANDFLOW: UInt = 0x1b0064u</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_MODEMSTATUS"><code>const val IOCTL_SERIAL_GET_MODEMSTATUS: UInt = 0x1b0068u</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_COMMSTATUS"><code>const val IOCTL_SERIAL_GET_COMMSTATUS: UInt = 0x1b006cu</code></div>
+<div class="d" id="IOCTL_SERIAL_XOFF_COUNTER"><code>const val IOCTL_SERIAL_XOFF_COUNTER: UInt = 0x1b0070u</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_PROPERTIES"><code>const val IOCTL_SERIAL_GET_PROPERTIES: UInt = 0x1b0074u</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_DTRRTS"><code>const val IOCTL_SERIAL_GET_DTRRTS: UInt = 0x1b0078u</code></div>
+<div class="d" id="IOCTL_SERIAL_CONFIG_SIZE"><code>const val IOCTL_SERIAL_CONFIG_SIZE: UInt = 0x1b0080u</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_COMMCONFIG"><code>const val IOCTL_SERIAL_GET_COMMCONFIG: UInt = 0x1b0084u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_COMMCONFIG"><code>const val IOCTL_SERIAL_SET_COMMCONFIG: UInt = 0x1b0088u</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_STATS"><code>const val IOCTL_SERIAL_GET_STATS: UInt = 0x1b008cu</code></div>
+<div class="d" id="IOCTL_SERIAL_CLEAR_STATS"><code>const val IOCTL_SERIAL_CLEAR_STATS: UInt = 0x1b0090u</code></div>
+<div class="d" id="IOCTL_SERIAL_GET_MODEM_CONTROL"><code>const val IOCTL_SERIAL_GET_MODEM_CONTROL: UInt = 0x1b0094u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_MODEM_CONTROL"><code>const val IOCTL_SERIAL_SET_MODEM_CONTROL: UInt = 0x1b0098u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_FIFO_CONTROL"><code>const val IOCTL_SERIAL_SET_FIFO_CONTROL: UInt = 0x1b009cu</code></div>
+<div class="d" id="IOCTL_SERIAL_APPLY_DEFAULT_CONFIGURATION"><code>const val IOCTL_SERIAL_APPLY_DEFAULT_CONFIGURATION: UInt = 0x1b00a0u</code></div>
+<div class="d" id="IOCTL_SERIAL_SET_INTERVAL_TIMER_RESOLUTION"><code>const val IOCTL_SERIAL_SET_INTERVAL_TIMER_RESOLUTION: UInt = 0x1b00a4u</code></div>
+<div class="d" id="IOCTL_SERIAL_INTERNAL_DO_WAIT_WAKE"><code>const val IOCTL_SERIAL_INTERNAL_DO_WAIT_WAKE: UInt = 0x1b0004u</code></div>
+<div class="d" id="IOCTL_SERIAL_INTERNAL_CANCEL_WAIT_WAKE"><code>const val IOCTL_SERIAL_INTERNAL_CANCEL_WAIT_WAKE: UInt = 0x1b0008u</code></div>
+<div class="d" id="IOCTL_SERIAL_INTERNAL_BASIC_SETTINGS"><code>const val IOCTL_SERIAL_INTERNAL_BASIC_SETTINGS: UInt = 0x1b000cu</code></div>
+<div class="d" id="IOCTL_SERIAL_INTERNAL_RESTORE_SETTINGS"><code>const val IOCTL_SERIAL_INTERNAL_RESTORE_SETTINGS: UInt = 0x1b0010u</code></div>
+<div class="d" id="SERIAL_EV_RXCHAR"><code>const val SERIAL_EV_RXCHAR: UInt = 0x1u</code></div>
+<div class="d" id="SERIAL_EV_RXFLAG"><code>const val SERIAL_EV_RXFLAG: UInt = 0x2u</code></div>
+<div class="d" id="SERIAL_EV_TXEMPTY"><code>const val SERIAL_EV_TXEMPTY: UInt = 0x4u</code></div>
+<div class="d" id="SERIAL_EV_CTS"><code>const val SERIAL_EV_CTS: UInt = 0x8u</code></div>
+<div class="d" id="SERIAL_EV_DSR"><code>const val SERIAL_EV_DSR: UInt = 0x10u</code></div>
+<div class="d" id="SERIAL_EV_RLSD"><code>const val SERIAL_EV_RLSD: UInt = 0x20u</code></div>
+<div class="d" id="SERIAL_EV_BREAK"><code>const val SERIAL_EV_BREAK: UInt = 0x40u</code></div>
+<div class="d" id="SERIAL_EV_ERR"><code>const val SERIAL_EV_ERR: UInt = 0x80u</code></div>
+<div class="d" id="SERIAL_EV_RING"><code>const val SERIAL_EV_RING: UInt = 0x100u</code></div>
+<div class="d" id="SERIAL_EV_PERR"><code>const val SERIAL_EV_PERR: UInt = 0x200u</code></div>
+<div class="d" id="SERIAL_EV_RX80FULL"><code>const val SERIAL_EV_RX80FULL: UInt = 0x400u</code></div>
+<div class="d" id="SERIAL_EV_EVENT1"><code>const val SERIAL_EV_EVENT1: UInt = 0x800u</code></div>
+<div class="d" id="SERIAL_EV_EVENT2"><code>const val SERIAL_EV_EVENT2: UInt = 0x1000u</code></div>
+<div class="d" id="SERIAL_PURGE_TXABORT"><code>const val SERIAL_PURGE_TXABORT: UInt = 0x1u</code></div>
+<div class="d" id="SERIAL_PURGE_RXABORT"><code>const val SERIAL_PURGE_RXABORT: UInt = 0x2u</code></div>
+<div class="d" id="SERIAL_PURGE_TXCLEAR"><code>const val SERIAL_PURGE_TXCLEAR: UInt = 0x4u</code></div>
+<div class="d" id="SERIAL_PURGE_RXCLEAR"><code>const val SERIAL_PURGE_RXCLEAR: UInt = 0x8u</code></div>
+<div class="d" id="STOP_BIT_1"><code>const val STOP_BIT_1: UInt = 0x0u</code></div>
+<div class="d" id="STOP_BITS_1_5"><code>const val STOP_BITS_1_5: UInt = 0x1u</code></div>
+<div class="d" id="STOP_BITS_2"><code>const val STOP_BITS_2: UInt = 0x2u</code></div>
+<div class="d" id="NO_PARITY"><code>const val NO_PARITY: UInt = 0x0u</code></div>
+<div class="d" id="ODD_PARITY"><code>const val ODD_PARITY: UInt = 0x1u</code></div>
+<div class="d" id="EVEN_PARITY"><code>const val EVEN_PARITY: UInt = 0x2u</code></div>
+<div class="d" id="MARK_PARITY"><code>const val MARK_PARITY: UInt = 0x3u</code></div>
+<div class="d" id="SPACE_PARITY"><code>const val SPACE_PARITY: UInt = 0x4u</code></div>
+<div class="d" id="SERIAL_LSRMST_ESCAPE"><code>const val SERIAL_LSRMST_ESCAPE: UShort = 0u</code></div>
+<div class="d" id="SERIAL_LSRMST_LSR_DATA"><code>const val SERIAL_LSRMST_LSR_DATA: UShort = 1u</code></div>
+<div class="d" id="SERIAL_LSRMST_LSR_NODATA"><code>const val SERIAL_LSRMST_LSR_NODATA: UShort = 2u</code></div>
+<div class="d" id="SERIAL_LSRMST_MST"><code>const val SERIAL_LSRMST_MST: UShort = 3u</code></div>
+<div class="d" id="IOCTL_INTERNAL_SERENUM_REMOVE_SELF"><code>const val IOCTL_INTERNAL_SERENUM_REMOVE_SELF: UInt = 0x370207u</code></div>
+<div class="d" id="COMDB_MIN_PORTS_ARBITRATED"><code>const val COMDB_MIN_PORTS_ARBITRATED: UInt = 0x100u</code></div>
+<div class="d" id="COMDB_MAX_PORTS_ARBITRATED"><code>const val COMDB_MAX_PORTS_ARBITRATED: UInt = 0x1000u</code></div>
+<div class="d" id="CDB_REPORT_BITS"><code>const val CDB_REPORT_BITS: UInt = 0x0u</code></div>
+<div class="d" id="CDB_REPORT_BYTES"><code>const val CDB_REPORT_BYTES: UInt = 0x1u</code></div>
+<div class="d" id="SerenumFirstHalf"><code>const val SerenumFirstHalf: Int = 0</code></div>
+<div class="d" id="SerenumSecondHalf"><code>const val SerenumSecondHalf: Int = 1</code></div>
+<div class="d" id="SerenumWhole"><code>const val SerenumWhole: Int = 2</code></div>
+</main>
+</body>
+</html>

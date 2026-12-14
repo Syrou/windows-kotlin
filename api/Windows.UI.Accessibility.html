@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Accessibility</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Accessibility</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-accessibility:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.accessibility.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.accessibility">Microsoft's documentation of Windows.UI.Accessibility</a></p>
+<h2>Types</h2>
+<div class="d" id="ScreenReaderPositionChangedEventArgs"><code>class ScreenReaderPositionChangedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Accessibility.ScreenReaderPositionChangedEventArgs">Microsoft</a><ul><li><code>val screenPositionInRawPixels: windows.foundation.Rect</code></li><li><code>val isReadingText: Boolean</code></li><li><code>ScreenReaderPositionChangedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ScreenReaderService"><code>class ScreenReaderService(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Accessibility.ScreenReaderService">Microsoft</a><ul><li><code>constructor()</code></li><li><code>val currentScreenReaderPosition: windows.ui.accessibility.ScreenReaderPositionChangedEventArgs?</code></li><li><code>fun onScreenReaderPositionChanged(handler: (windows.ui.accessibility.ScreenReaderService?, windows.ui.accessibility.ScreenReaderPositionChangedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>ScreenReaderService.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+</main>
+</body>
+</html>

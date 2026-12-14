@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Com.Urlmon</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Com.Urlmon</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-com-urlmon:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.com.urlmon.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="AUTHENTICATEF"><code>typealias AUTHENTICATEF = Int</code></div>
+<div class="d" id="BINDF"><code>typealias BINDF = Int</code></div>
+<div class="d" id="BINDF2"><code>typealias BINDF2 = Int</code></div>
+<div class="d" id="BINDHANDLETYPES"><code>typealias BINDHANDLETYPES = Int</code></div>
+<div class="d" id="BINDINFO_OPTIONS"><code>typealias BINDINFO_OPTIONS = Int</code></div>
+<div class="d" id="BINDSTATUS"><code>typealias BINDSTATUS = Int</code></div>
+<div class="d" id="BINDSTRING"><code>typealias BINDSTRING = Int</code></div>
+<div class="d" id="BINDVERB"><code>typealias BINDVERB = Int</code></div>
+<div class="d" id="BSCF"><code>typealias BSCF = Int</code></div>
+<div class="d" id="CIP_STATUS"><code>typealias CIP_STATUS = Int</code></div>
+<div class="d" id="CODEBASEHOLD"><code>class CODEBASEHOLD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbSize: UInt</code></li><li><code>var szDistUnit: COpaquePointer?</code></li><li><code>var szCodeBase: COpaquePointer?</code></li><li><code>var dwVersionMS: UInt</code></li><li><code>var dwVersionLS: UInt</code></li><li><code>var dwStyle: UInt</code></li></ul></div>
+<div class="d" id="CONFIRMSAFETY"><code>class CONFIRMSAFETY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val clsid: GUID</code></li><li><code>var pUnk: COpaquePointer?</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<div class="d" id="DATAINFO"><code>class DATAINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ulTotalSize: UInt</code></li><li><code>var ulavrPacketSize: UInt</code></li><li><code>var ulConnectSpeed: UInt</code></li><li><code>var ulProcessorSpeed: UInt</code></li></ul></div>
+<div class="d" id="HIT_LOGGING_INFO"><code>class HIT_LOGGING_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var dwStructSize: UInt</code></li><li><code>var lpszLoggedUrlName: COpaquePointer?</code></li><li><code>val StartTime: platform.windows.SYSTEMTIME</code></li><li><code>val EndTime: platform.windows.SYSTEMTIME</code></li><li><code>var lpszExtendedInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="IBindCallbackRedirect"><code>open class IBindCallbackRedirect(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Redirect(lpcUrl: CPointer&lt;*&gt;?, vbCancel: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Redirect(lpcUrl: CValuesRef&lt;*&gt;?, vbCancel: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IBindCallbackRedirect.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IBindCallbackRedirectImpl"><code>interface IBindCallbackRedirectImpl</code><ul><li><code>fun Redirect(lpcUrl: COpaquePointer?, vbCancel: COpaquePointer?): Int</code></li><li><code>IBindCallbackRedirectImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IBindCallbackRedirectImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IBindHttpSecurity"><code>open class IBindHttpSecurity(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetIgnoreCertMask(pdwIgnoreCertMask: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetIgnoreCertMask(pdwIgnoreCertMask: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IBindHttpSecurity.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IBindHttpSecurityImpl"><code>interface IBindHttpSecurityImpl</code><ul><li><code>fun GetIgnoreCertMask(pdwIgnoreCertMask: COpaquePointer?): Int</code></li><li><code>IBindHttpSecurityImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IBindHttpSecurityImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IBindProtocol"><code>open class IBindProtocol(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun CreateBinding(szUrl: CPointer&lt;*&gt;?, pbc: CPointer&lt;*&gt;?, ppb: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateBinding(szUrl: CValuesRef&lt;*&gt;?, pbc: CValuesRef&lt;*&gt;?, ppb: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IBindProtocol.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IBindProtocolImpl"><code>interface IBindProtocolImpl</code><ul><li><code>fun CreateBinding(szUrl: COpaquePointer?, pbc: COpaquePointer?, ppb: COpaquePointer?): Int</code></li><li><code>IBindProtocolImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IBindProtocolImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ICatalogFileInfo"><code>open class ICatalogFileInfo(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetCatalogFile(ppszCatalogFile: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCatalogFile(ppszCatalogFile: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetJavaTrust(ppJavaTrust: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetJavaTrust(ppJavaTrust: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ICatalogFileInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ICatalogFileInfoImpl"><code>interface ICatalogFileInfoImpl</code><ul><li><code>fun GetCatalogFile(ppszCatalogFile: COpaquePointer?): Int</code></li><li><code>fun GetJavaTrust(ppJavaTrust: COpaquePointer?): Int</code></li><li><code>ICatalogFileInfoImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ICatalogFileInfoImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ICodeInstall"><code>open class ICodeInstall(ptr: COpaquePointer) : IWindowForBindingUI(ptr)</code><ul><li><code>fun OnCodeInstallProblem(ulStatusCode: UInt, szDestination: CPointer&lt;*&gt;?, szSource: CPointer&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun OnCodeInstallProblem(ulStatusCode: UInt, szDestination: CValuesRef&lt;*&gt;?, szSource: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>ICodeInstall.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ICodeInstallImpl"><code>interface ICodeInstallImpl : IWindowForBindingUIImpl</code><ul><li><code>fun OnCodeInstallProblem(ulStatusCode: UInt, szDestination: COpaquePointer?, szSource: COpaquePointer?, dwReserved: UInt): Int</code></li><li><code>ICodeInstallImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ICodeInstallImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IDataFilter"><code>open class IDataFilter(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun DoEncode(dwFlags: UInt, lInBufferSize: Int, pbInBuffer: CPointer&lt;*&gt;?, lOutBufferSize: Int, pbOutBuffer: CPointer&lt;*&gt;?, lInBytesAvailable: Int, plInBytesRead: CPointer&lt;*&gt;?, plOutBytesWritten: CPointer&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun DoEncode(dwFlags: UInt, lInBufferSize: Int, pbInBuffer: CValuesRef&lt;*&gt;?, lOutBufferSize: Int, pbOutBuffer: CValuesRef&lt;*&gt;?, lInBytesAvailable: Int, plInBytesRead: CValuesRef&lt;*&gt;?, plOutBytesWritten: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun DoDecode(dwFlags: UInt, lInBufferSize: Int, pbInBuffer: CPointer&lt;*&gt;?, lOutBufferSize: Int, pbOutBuffer: CPointer&lt;*&gt;?, lInBytesAvailable: Int, plInBytesRead: CPointer&lt;*&gt;?, plOutBytesWritten: CPointer&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun DoDecode(dwFlags: UInt, lInBufferSize: Int, pbInBuffer: CValuesRef&lt;*&gt;?, lOutBufferSize: Int, pbOutBuffer: CValuesRef&lt;*&gt;?, lInBytesAvailable: Int, plInBytesRead: CValuesRef&lt;*&gt;?, plOutBytesWritten: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun SetEncodingLevel(dwEncLevel: UInt): Int</code></li><li><code>IDataFilter.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IDataFilterImpl"><code>interface IDataFilterImpl</code><ul><li><code>fun DoEncode(dwFlags: UInt, lInBufferSize: Int, pbInBuffer: COpaquePointer?, lOutBufferSize: Int, pbOutBuffer: COpaquePointer?, lInBytesAvailable: Int, plInBytesRead: COpaquePointer?, plOutBytesWritten: COpaquePointer?, dwReserved: UInt): Int</code></li><li><code>fun DoDecode(dwFlags: UInt, lInBufferSize: Int, pbInBuffer: COpaquePointer?, lOutBufferSize: Int, pbOutBuffer: COpaquePointer?, lInBytesAvailable: Int, plInBytesRead: COpaquePointer?, plOutBytesWritten: COpaquePointer?, dwReserved: UInt): Int</code></li><li><code>fun SetEncodingLevel(dwEncLevel: UInt): Int</code></li><li><code>IDataFilterImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IDataFilterImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IEObjectType"><code>typealias IEObjectType = Int</code></div>
+<div class="d" id="IEncodingFilterFactory"><code>open class IEncodingFilterFactory(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun FindBestFilter(pwzCodeIn: CPointer&lt;*&gt;?, pwzCodeOut: CPointer&lt;*&gt;?, info: CValue&lt;DATAINFO&gt;, ppDF: CPointer&lt;*&gt;?): Int</code></li><li><code>fun FindBestFilter(pwzCodeIn: CValuesRef&lt;*&gt;?, pwzCodeOut: CValuesRef&lt;*&gt;?, info: CValue&lt;DATAINFO&gt;, ppDF: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetDefaultFilter(pwzCodeIn: CPointer&lt;*&gt;?, pwzCodeOut: CPointer&lt;*&gt;?, ppDF: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetDefaultFilter(pwzCodeIn: CValuesRef&lt;*&gt;?, pwzCodeOut: CValuesRef&lt;*&gt;?, ppDF: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IEncodingFilterFactory.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IEncodingFilterFactoryImpl"><code>interface IEncodingFilterFactoryImpl</code><ul><li><code>fun GetDefaultFilter(pwzCodeIn: COpaquePointer?, pwzCodeOut: COpaquePointer?, ppDF: COpaquePointer?): Int</code></li><li><code>IEncodingFilterFactoryImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IEncodingFilterFactoryImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IGetBindHandle"><code>open class IGetBindHandle(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetBindHandle(enumRequestedHandle: Int, pRetHandle: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetBindHandle(enumRequestedHandle: Int, pRetHandle: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IGetBindHandle.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGetBindHandleImpl"><code>interface IGetBindHandleImpl</code><ul><li><code>fun GetBindHandle(enumRequestedHandle: Int, pRetHandle: COpaquePointer?): Int</code></li><li><code>IGetBindHandleImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IGetBindHandleImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IHttpNegotiate"><code>open class IHttpNegotiate(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun BeginningTransaction(szURL: CPointer&lt;*&gt;?, szHeaders: CPointer&lt;*&gt;?, dwReserved: UInt, pszAdditionalHeaders: CPointer&lt;*&gt;?): Int</code></li><li><code>fun BeginningTransaction(szURL: CValuesRef&lt;*&gt;?, szHeaders: CValuesRef&lt;*&gt;?, dwReserved: UInt, pszAdditionalHeaders: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun OnResponse(dwResponseCode: UInt, szResponseHeaders: CPointer&lt;*&gt;?, szRequestHeaders: CPointer&lt;*&gt;?, pszAdditionalRequestHeaders: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OnResponse(dwResponseCode: UInt, szResponseHeaders: CValuesRef&lt;*&gt;?, szRequestHeaders: CValuesRef&lt;*&gt;?, pszAdditionalRequestHeaders: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IHttpNegotiate.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IHttpNegotiateImpl"><code>interface IHttpNegotiateImpl</code><ul><li><code>fun BeginningTransaction(szURL: COpaquePointer?, szHeaders: COpaquePointer?, dwReserved: UInt, pszAdditionalHeaders: COpaquePointer?): Int</code></li><li><code>fun OnResponse(dwResponseCode: UInt, szResponseHeaders: COpaquePointer?, szRequestHeaders: COpaquePointer?, pszAdditionalRequestHeaders: COpaquePointer?): Int</code></li><li><code>IHttpNegotiateImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IHttpNegotiateImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IHttpNegotiate2"><code>open class IHttpNegotiate2(ptr: COpaquePointer) : IHttpNegotiate(ptr)</code><ul><li><code>fun GetRootSecurityId(pbSecurityId: CPointer&lt;*&gt;?, pcbSecurityId: CPointer&lt;*&gt;?, dwReserved: ULong): Int</code></li><li><code>fun GetRootSecurityId(pbSecurityId: CValuesRef&lt;*&gt;?, pcbSecurityId: CValuesRef&lt;*&gt;?, dwReserved: ULong): Int</code></li><li><code>IHttpNegotiate2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IHttpNegotiate2Impl"><code>interface IHttpNegotiate2Impl : IHttpNegotiateImpl</code><ul><li><code>fun GetRootSecurityId(pbSecurityId: COpaquePointer?, pcbSecurityId: COpaquePointer?, dwReserved: ULong): Int</code></li><li><code>IHttpNegotiate2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IHttpNegotiate2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IHttpNegotiate3"><code>open class IHttpNegotiate3(ptr: COpaquePointer) : IHttpNegotiate2(ptr)</code><ul><li><code>fun GetSerializedClientCertContext(ppbCert: CPointer&lt;*&gt;?, pcbCert: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSerializedClientCertContext(ppbCert: CValuesRef&lt;*&gt;?, pcbCert: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IHttpNegotiate3.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IHttpNegotiate3Impl"><code>interface IHttpNegotiate3Impl : IHttpNegotiate2Impl</code><ul><li><code>fun GetSerializedClientCertContext(ppbCert: COpaquePointer?, pcbCert: COpaquePointer?): Int</code></li><li><code>IHttpNegotiate3Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IHttpNegotiate3Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IHttpSecurity"><code>open class IHttpSecurity(ptr: COpaquePointer) : IWindowForBindingUI(ptr)</code><ul><li><code>fun OnSecurityProblem(dwProblem: UInt): Int</code></li><li><code>IHttpSecurity.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IHttpSecurityImpl"><code>interface IHttpSecurityImpl : IWindowForBindingUIImpl</code><ul><li><code>fun OnSecurityProblem(dwProblem: UInt): Int</code></li><li><code>IHttpSecurityImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IHttpSecurityImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternet"><code>open class IInternet(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>IInternet.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetImpl"><code>interface IInternetImpl</code><ul><li><code>IInternetImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetBindInfo"><code>open class IInternetBindInfo(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetBindInfo(grfBINDF: CPointer&lt;*&gt;?, pbindinfo: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetBindInfo(grfBINDF: CValuesRef&lt;*&gt;?, pbindinfo: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetBindString(ulStringType: UInt, ppwzStr: CPointer&lt;*&gt;?, cEl: UInt, pcElFetched: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetBindString(ulStringType: UInt, ppwzStr: CValuesRef&lt;*&gt;?, cEl: UInt, pcElFetched: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IInternetBindInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetBindInfoImpl"><code>interface IInternetBindInfoImpl</code><ul><li><code>fun GetBindInfo(grfBINDF: COpaquePointer?, pbindinfo: COpaquePointer?): Int</code></li><li><code>fun GetBindString(ulStringType: UInt, ppwzStr: COpaquePointer?, cEl: UInt, pcElFetched: COpaquePointer?): Int</code></li><li><code>IInternetBindInfoImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetBindInfoImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetBindInfoEx"><code>open class IInternetBindInfoEx(ptr: COpaquePointer) : IInternetBindInfo(ptr)</code><ul><li><code>fun GetBindInfoEx(grfBINDF: CPointer&lt;*&gt;?, pbindinfo: CPointer&lt;*&gt;?, grfBINDF2: CPointer&lt;*&gt;?, pdwReserved: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetBindInfoEx(grfBINDF: CValuesRef&lt;*&gt;?, pbindinfo: CValuesRef&lt;*&gt;?, grfBINDF2: CValuesRef&lt;*&gt;?, pdwReserved: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IInternetBindInfoEx.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetBindInfoExImpl"><code>interface IInternetBindInfoExImpl : IInternetBindInfoImpl</code><ul><li><code>fun GetBindInfoEx(grfBINDF: COpaquePointer?, pbindinfo: COpaquePointer?, grfBINDF2: COpaquePointer?, pdwReserved: COpaquePointer?): Int</code></li><li><code>IInternetBindInfoExImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetBindInfoExImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetHostSecurityManager"><code>open class IInternetHostSecurityManager(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetSecurityId(pbSecurityId: CPointer&lt;*&gt;?, pcbSecurityId: CPointer&lt;*&gt;?, dwReserved: ULong): Int</code></li><li><code>fun GetSecurityId(pbSecurityId: CValuesRef&lt;*&gt;?, pcbSecurityId: CValuesRef&lt;*&gt;?, dwReserved: ULong): Int</code></li><li><code>fun ProcessUrlAction(dwAction: UInt, pPolicy: CPointer&lt;*&gt;?, cbPolicy: UInt, pContext: CPointer&lt;*&gt;?, cbContext: UInt, dwFlags: UInt, dwReserved: UInt): Int</code></li><li><code>fun ProcessUrlAction(dwAction: UInt, pPolicy: CValuesRef&lt;*&gt;?, cbPolicy: UInt, pContext: CValuesRef&lt;*&gt;?, cbContext: UInt, dwFlags: UInt, dwReserved: UInt): Int</code></li><li><code>fun QueryCustomPolicy(guidKey: CPointer&lt;*&gt;?, ppPolicy: CPointer&lt;*&gt;?, pcbPolicy: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?, cbContext: UInt, dwReserved: UInt): Int</code></li><li><code>fun QueryCustomPolicy(guidKey: CValuesRef&lt;*&gt;?, ppPolicy: CValuesRef&lt;*&gt;?, pcbPolicy: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?, cbContext: UInt, dwReserved: UInt): Int</code></li><li><code>IInternetHostSecurityManager.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetHostSecurityManagerImpl"><code>interface IInternetHostSecurityManagerImpl</code><ul><li><code>fun GetSecurityId(pbSecurityId: COpaquePointer?, pcbSecurityId: COpaquePointer?, dwReserved: ULong): Int</code></li><li><code>fun ProcessUrlAction(dwAction: UInt, pPolicy: COpaquePointer?, cbPolicy: UInt, pContext: COpaquePointer?, cbContext: UInt, dwFlags: UInt, dwReserved: UInt): Int</code></li><li><code>fun QueryCustomPolicy(guidKey: COpaquePointer?, ppPolicy: COpaquePointer?, pcbPolicy: COpaquePointer?, pContext: COpaquePointer?, cbContext: UInt, dwReserved: UInt): Int</code></li><li><code>IInternetHostSecurityManagerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetHostSecurityManagerImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetPriority"><code>open class IInternetPriority(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun SetPriority(nPriority: Int): Int</code></li><li><code>fun GetPriority(pnPriority: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetPriority(pnPriority: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IInternetPriority.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetPriorityImpl"><code>interface IInternetPriorityImpl</code><ul><li><code>fun SetPriority(nPriority: Int): Int</code></li><li><code>fun GetPriority(pnPriority: COpaquePointer?): Int</code></li><li><code>IInternetPriorityImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetPriorityImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetProtocol"><code>open class IInternetProtocol(ptr: COpaquePointer) : IInternetProtocolRoot(ptr)</code><ul><li><code>fun Read(pv: CPointer&lt;*&gt;?, cb: UInt, pcbRead: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Read(pv: CValuesRef&lt;*&gt;?, cb: UInt, pcbRead: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Seek(dlibMove: Long, dwOrigin: UInt, plibNewPosition: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Seek(dlibMove: Long, dwOrigin: UInt, plibNewPosition: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun LockRequest(dwOptions: UInt): Int</code></li><li><code>fun UnlockRequest(): Int</code></li><li><code>IInternetProtocol.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetProtocolImpl"><code>interface IInternetProtocolImpl : IInternetProtocolRootImpl</code><ul><li><code>fun Read(pv: COpaquePointer?, cb: UInt, pcbRead: COpaquePointer?): Int</code></li><li><code>fun Seek(dlibMove: Long, dwOrigin: UInt, plibNewPosition: COpaquePointer?): Int</code></li><li><code>fun LockRequest(dwOptions: UInt): Int</code></li><li><code>fun UnlockRequest(): Int</code></li><li><code>IInternetProtocolImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetProtocolImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetProtocolEx"><code>open class IInternetProtocolEx(ptr: COpaquePointer) : IInternetProtocol(ptr)</code><ul><li><code>fun StartEx(pUri: CPointer&lt;*&gt;?, pOIProtSink: CPointer&lt;*&gt;?, pOIBindInfo: CPointer&lt;*&gt;?, grfPI: UInt, dwReserved: ULong): Int</code></li><li><code>fun StartEx(pUri: CValuesRef&lt;*&gt;?, pOIProtSink: CValuesRef&lt;*&gt;?, pOIBindInfo: CValuesRef&lt;*&gt;?, grfPI: UInt, dwReserved: ULong): Int</code></li><li><code>IInternetProtocolEx.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetProtocolExImpl"><code>interface IInternetProtocolExImpl : IInternetProtocolImpl</code><ul><li><code>fun StartEx(pUri: COpaquePointer?, pOIProtSink: COpaquePointer?, pOIBindInfo: COpaquePointer?, grfPI: UInt, dwReserved: ULong): Int</code></li><li><code>IInternetProtocolExImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetProtocolExImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetProtocolInfo"><code>open class IInternetProtocolInfo(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun ParseUrl(pwzUrl: CPointer&lt;*&gt;?, ParseAction: Int, dwParseFlags: UInt, pwzResult: CPointer&lt;*&gt;?, cchResult: UInt, pcchResult: CPointer&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun ParseUrl(pwzUrl: CValuesRef&lt;*&gt;?, ParseAction: Int, dwParseFlags: UInt, pwzResult: CValuesRef&lt;*&gt;?, cchResult: UInt, pcchResult: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun CombineUrl(pwzBaseUrl: CPointer&lt;*&gt;?, pwzRelativeUrl: CPointer&lt;*&gt;?, dwCombineFlags: UInt, pwzResult: CPointer&lt;*&gt;?, cchResult: UInt, pcchResult: CPointer&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun CombineUrl(pwzBaseUrl: CValuesRef&lt;*&gt;?, pwzRelativeUrl: CValuesRef&lt;*&gt;?, dwCombineFlags: UInt, pwzResult: CValuesRef&lt;*&gt;?, cchResult: UInt, pcchResult: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun CompareUrl(pwzUrl1: CPointer&lt;*&gt;?, pwzUrl2: CPointer&lt;*&gt;?, dwCompareFlags: UInt): Int</code></li><li><code>fun CompareUrl(pwzUrl1: CValuesRef&lt;*&gt;?, pwzUrl2: CValuesRef&lt;*&gt;?, dwCompareFlags: UInt): Int</code></li><li><code>fun QueryInfo(pwzUrl: CPointer&lt;*&gt;?, OueryOption: Int, dwQueryFlags: UInt, pBuffer: CPointer&lt;*&gt;?, cbBuffer: UInt, pcbBuf: CPointer&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun QueryInfo(pwzUrl: CValuesRef&lt;*&gt;?, OueryOption: Int, dwQueryFlags: UInt, pBuffer: CValuesRef&lt;*&gt;?, cbBuffer: UInt, pcbBuf: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>IInternetProtocolInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetProtocolInfoImpl"><code>interface IInternetProtocolInfoImpl</code><ul><li><code>fun ParseUrl(pwzUrl: COpaquePointer?, ParseAction: Int, dwParseFlags: UInt, pwzResult: COpaquePointer?, cchResult: UInt, pcchResult: COpaquePointer?, dwReserved: UInt): Int</code></li><li><code>fun CombineUrl(pwzBaseUrl: COpaquePointer?, pwzRelativeUrl: COpaquePointer?, dwCombineFlags: UInt, pwzResult: COpaquePointer?, cchResult: UInt, pcchResult: COpaquePointer?, dwReserved: UInt): Int</code></li><li><code>fun CompareUrl(pwzUrl1: COpaquePointer?, pwzUrl2: COpaquePointer?, dwCompareFlags: UInt): Int</code></li><li><code>fun QueryInfo(pwzUrl: COpaquePointer?, OueryOption: Int, dwQueryFlags: UInt, pBuffer: COpaquePointer?, cbBuffer: UInt, pcbBuf: COpaquePointer?, dwReserved: UInt): Int</code></li><li><code>IInternetProtocolInfoImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetProtocolInfoImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetProtocolRoot"><code>open class IInternetProtocolRoot(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Start(szUrl: CPointer&lt;*&gt;?, pOIProtSink: CPointer&lt;*&gt;?, pOIBindInfo: CPointer&lt;*&gt;?, grfPI: UInt, dwReserved: ULong): Int</code></li><li><code>fun Start(szUrl: CValuesRef&lt;*&gt;?, pOIProtSink: CValuesRef&lt;*&gt;?, pOIBindInfo: CValuesRef&lt;*&gt;?, grfPI: UInt, dwReserved: ULong): Int</code></li><li><code>fun Continue(pProtocolData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Continue(pProtocolData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Abort(hrReason: Int, dwOptions: UInt): Int</code></li><li><code>fun Terminate(dwOptions: UInt): Int</code></li><li><code>fun Suspend(): Int</code></li><li><code>fun Resume(): Int</code></li><li><code>IInternetProtocolRoot.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetProtocolRootImpl"><code>interface IInternetProtocolRootImpl</code><ul><li><code>fun Start(szUrl: COpaquePointer?, pOIProtSink: COpaquePointer?, pOIBindInfo: COpaquePointer?, grfPI: UInt, dwReserved: ULong): Int</code></li><li><code>fun Continue(pProtocolData: COpaquePointer?): Int</code></li><li><code>fun Abort(hrReason: Int, dwOptions: UInt): Int</code></li><li><code>fun Terminate(dwOptions: UInt): Int</code></li><li><code>fun Suspend(): Int</code></li><li><code>fun Resume(): Int</code></li><li><code>IInternetProtocolRootImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetProtocolRootImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetProtocolSink"><code>open class IInternetProtocolSink(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Switch(pProtocolData: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Switch(pProtocolData: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ReportProgress(ulStatusCode: UInt, szStatusText: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ReportProgress(ulStatusCode: UInt, szStatusText: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ReportData(grfBSCF: UInt, ulProgress: UInt, ulProgressMax: UInt): Int</code></li><li><code>fun ReportResult(hrResult: Int, dwError: UInt, szResult: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ReportResult(hrResult: Int, dwError: UInt, szResult: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IInternetProtocolSink.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetProtocolSinkImpl"><code>interface IInternetProtocolSinkImpl</code><ul><li><code>fun Switch(pProtocolData: COpaquePointer?): Int</code></li><li><code>fun ReportProgress(ulStatusCode: UInt, szStatusText: COpaquePointer?): Int</code></li><li><code>fun ReportData(grfBSCF: UInt, ulProgress: UInt, ulProgressMax: UInt): Int</code></li><li><code>fun ReportResult(hrResult: Int, dwError: UInt, szResult: COpaquePointer?): Int</code></li><li><code>IInternetProtocolSinkImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetProtocolSinkImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetProtocolSinkStackable"><code>open class IInternetProtocolSinkStackable(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun SwitchSink(pOIProtSink: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SwitchSink(pOIProtSink: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CommitSwitch(): Int</code></li><li><code>fun RollbackSwitch(): Int</code></li><li><code>IInternetProtocolSinkStackable.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetProtocolSinkStackableImpl"><code>interface IInternetProtocolSinkStackableImpl</code><ul><li><code>fun SwitchSink(pOIProtSink: COpaquePointer?): Int</code></li><li><code>fun CommitSwitch(): Int</code></li><li><code>fun RollbackSwitch(): Int</code></li><li><code>IInternetProtocolSinkStackableImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetProtocolSinkStackableImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetSecurityManager"><code>open class IInternetSecurityManager(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun SetSecuritySite(pSite: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetSecuritySite(pSite: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSecuritySite(ppSite: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSecuritySite(ppSite: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun MapUrlToZone(pwszUrl: CPointer&lt;*&gt;?, pdwZone: CPointer&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun MapUrlToZone(pwszUrl: CValuesRef&lt;*&gt;?, pdwZone: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun GetSecurityId(pwszUrl: CPointer&lt;*&gt;?, pbSecurityId: CPointer&lt;*&gt;?, pcbSecurityId: CPointer&lt;*&gt;?, dwReserved: ULong): Int</code></li><li><code>fun GetSecurityId(pwszUrl: CValuesRef&lt;*&gt;?, pbSecurityId: CValuesRef&lt;*&gt;?, pcbSecurityId: CValuesRef&lt;*&gt;?, dwReserved: ULong): Int</code></li><li><code>fun ProcessUrlAction(pwszUrl: CPointer&lt;*&gt;?, dwAction: UInt, pPolicy: CPointer&lt;*&gt;?, cbPolicy: UInt, pContext: CPointer&lt;*&gt;?, cbContext: UInt, dwFlags: UInt, dwReserved: UInt): Int</code></li><li><code>fun ProcessUrlAction(pwszUrl: CValuesRef&lt;*&gt;?, dwAction: UInt, pPolicy: CValuesRef&lt;*&gt;?, cbPolicy: UInt, pContext: CValuesRef&lt;*&gt;?, cbContext: UInt, dwFlags: UInt, dwReserved: UInt): Int</code></li><li><code>fun QueryCustomPolicy(pwszUrl: CPointer&lt;*&gt;?, guidKey: CPointer&lt;*&gt;?, ppPolicy: CPointer&lt;*&gt;?, pcbPolicy: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?, cbContext: UInt, dwReserved: UInt): Int</code></li><li><code>fun QueryCustomPolicy(pwszUrl: CValuesRef&lt;*&gt;?, guidKey: CValuesRef&lt;*&gt;?, ppPolicy: CValuesRef&lt;*&gt;?, pcbPolicy: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?, cbContext: UInt, dwReserved: UInt): Int</code></li><li><code>fun SetZoneMapping(dwZone: UInt, lpszPattern: CPointer&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun SetZoneMapping(dwZone: UInt, lpszPattern: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun GetZoneMappings(dwZone: UInt, ppenumString: CPointer&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun GetZoneMappings(dwZone: UInt, ppenumString: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>IInternetSecurityManager.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetSecurityManagerImpl"><code>interface IInternetSecurityManagerImpl</code><ul><li><code>fun SetSecuritySite(pSite: COpaquePointer?): Int</code></li><li><code>fun GetSecuritySite(ppSite: COpaquePointer?): Int</code></li><li><code>fun MapUrlToZone(pwszUrl: COpaquePointer?, pdwZone: COpaquePointer?, dwFlags: UInt): Int</code></li><li><code>fun GetSecurityId(pwszUrl: COpaquePointer?, pbSecurityId: COpaquePointer?, pcbSecurityId: COpaquePointer?, dwReserved: ULong): Int</code></li><li><code>fun ProcessUrlAction(pwszUrl: COpaquePointer?, dwAction: UInt, pPolicy: COpaquePointer?, cbPolicy: UInt, pContext: COpaquePointer?, cbContext: UInt, dwFlags: UInt, dwReserved: UInt): Int</code></li><li><code>fun QueryCustomPolicy(pwszUrl: COpaquePointer?, guidKey: COpaquePointer?, ppPolicy: COpaquePointer?, pcbPolicy: COpaquePointer?, pContext: COpaquePointer?, cbContext: UInt, dwReserved: UInt): Int</code></li><li><code>fun SetZoneMapping(dwZone: UInt, lpszPattern: COpaquePointer?, dwFlags: UInt): Int</code></li><li><code>fun GetZoneMappings(dwZone: UInt, ppenumString: COpaquePointer?, dwFlags: UInt): Int</code></li><li><code>IInternetSecurityManagerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetSecurityManagerImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetSecurityManagerEx"><code>open class IInternetSecurityManagerEx(ptr: COpaquePointer) : IInternetSecurityManager(ptr)</code><ul><li><code>fun ProcessUrlActionEx(pwszUrl: CPointer&lt;*&gt;?, dwAction: UInt, pPolicy: CPointer&lt;*&gt;?, cbPolicy: UInt, pContext: CPointer&lt;*&gt;?, cbContext: UInt, dwFlags: UInt, dwReserved: UInt, pdwOutFlags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProcessUrlActionEx(pwszUrl: CValuesRef&lt;*&gt;?, dwAction: UInt, pPolicy: CValuesRef&lt;*&gt;?, cbPolicy: UInt, pContext: CValuesRef&lt;*&gt;?, cbContext: UInt, dwFlags: UInt, dwReserved: UInt, pdwOutFlags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IInternetSecurityManagerEx.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetSecurityManagerExImpl"><code>interface IInternetSecurityManagerExImpl : IInternetSecurityManagerImpl</code><ul><li><code>fun ProcessUrlActionEx(pwszUrl: COpaquePointer?, dwAction: UInt, pPolicy: COpaquePointer?, cbPolicy: UInt, pContext: COpaquePointer?, cbContext: UInt, dwFlags: UInt, dwReserved: UInt, pdwOutFlags: COpaquePointer?): Int</code></li><li><code>IInternetSecurityManagerExImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetSecurityManagerExImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetSecurityManagerEx2"><code>open class IInternetSecurityManagerEx2(ptr: COpaquePointer) : IInternetSecurityManagerEx(ptr)</code><ul><li><code>fun MapUrlToZoneEx2(pUri: CPointer&lt;*&gt;?, pdwZone: CPointer&lt;*&gt;?, dwFlags: UInt, ppwszMappedUrl: CPointer&lt;*&gt;?, pdwOutFlags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun MapUrlToZoneEx2(pUri: CValuesRef&lt;*&gt;?, pdwZone: CValuesRef&lt;*&gt;?, dwFlags: UInt, ppwszMappedUrl: CValuesRef&lt;*&gt;?, pdwOutFlags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ProcessUrlActionEx2(pUri: CPointer&lt;*&gt;?, dwAction: UInt, pPolicy: CPointer&lt;*&gt;?, cbPolicy: UInt, pContext: CPointer&lt;*&gt;?, cbContext: UInt, dwFlags: UInt, dwReserved: ULong, pdwOutFlags: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProcessUrlActionEx2(pUri: CValuesRef&lt;*&gt;?, dwAction: UInt, pPolicy: CValuesRef&lt;*&gt;?, cbPolicy: UInt, pContext: CValuesRef&lt;*&gt;?, cbContext: UInt, dwFlags: UInt, dwReserved: ULong, pdwOutFlags: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetSecurityIdEx2(pUri: CPointer&lt;*&gt;?, pbSecurityId: CPointer&lt;*&gt;?, pcbSecurityId: CPointer&lt;*&gt;?, dwReserved: ULong): Int</code></li><li><code>fun GetSecurityIdEx2(pUri: CValuesRef&lt;*&gt;?, pbSecurityId: CValuesRef&lt;*&gt;?, pcbSecurityId: CValuesRef&lt;*&gt;?, dwReserved: ULong): Int</code></li><li><code>fun QueryCustomPolicyEx2(pUri: CPointer&lt;*&gt;?, guidKey: CPointer&lt;*&gt;?, ppPolicy: CPointer&lt;*&gt;?, pcbPolicy: CPointer&lt;*&gt;?, pContext: CPointer&lt;*&gt;?, cbContext: UInt, dwReserved: ULong): Int</code></li><li><code>fun QueryCustomPolicyEx2(pUri: CValuesRef&lt;*&gt;?, guidKey: CValuesRef&lt;*&gt;?, ppPolicy: CValuesRef&lt;*&gt;?, pcbPolicy: CValuesRef&lt;*&gt;?, pContext: CValuesRef&lt;*&gt;?, cbContext: UInt, dwReserved: ULong): Int</code></li><li><code>IInternetSecurityManagerEx2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetSecurityManagerEx2Impl"><code>interface IInternetSecurityManagerEx2Impl : IInternetSecurityManagerExImpl</code><ul><li><code>fun MapUrlToZoneEx2(pUri: COpaquePointer?, pdwZone: COpaquePointer?, dwFlags: UInt, ppwszMappedUrl: COpaquePointer?, pdwOutFlags: COpaquePointer?): Int</code></li><li><code>fun ProcessUrlActionEx2(pUri: COpaquePointer?, dwAction: UInt, pPolicy: COpaquePointer?, cbPolicy: UInt, pContext: COpaquePointer?, cbContext: UInt, dwFlags: UInt, dwReserved: ULong, pdwOutFlags: COpaquePointer?): Int</code></li><li><code>fun GetSecurityIdEx2(pUri: COpaquePointer?, pbSecurityId: COpaquePointer?, pcbSecurityId: COpaquePointer?, dwReserved: ULong): Int</code></li><li><code>fun QueryCustomPolicyEx2(pUri: COpaquePointer?, guidKey: COpaquePointer?, ppPolicy: COpaquePointer?, pcbPolicy: COpaquePointer?, pContext: COpaquePointer?, cbContext: UInt, dwReserved: ULong): Int</code></li><li><code>IInternetSecurityManagerEx2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetSecurityManagerEx2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetSecurityMgrSite"><code>open class IInternetSecurityMgrSite(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetWindow(phwnd: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetWindow(phwnd: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnableModeless(fEnable: Int): Int</code></li><li><code>IInternetSecurityMgrSite.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetSecurityMgrSiteImpl"><code>interface IInternetSecurityMgrSiteImpl</code><ul><li><code>fun GetWindow(phwnd: COpaquePointer?): Int</code></li><li><code>fun EnableModeless(fEnable: Int): Int</code></li><li><code>IInternetSecurityMgrSiteImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetSecurityMgrSiteImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetSession"><code>open class IInternetSession(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun RegisterNameSpace(pCF: CPointer&lt;*&gt;?, rclsid: CPointer&lt;*&gt;?, pwzProtocol: CPointer&lt;*&gt;?, cPatterns: UInt, ppwzPatterns: CPointer&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun RegisterNameSpace(pCF: CValuesRef&lt;*&gt;?, rclsid: CValuesRef&lt;*&gt;?, pwzProtocol: CValuesRef&lt;*&gt;?, cPatterns: UInt, ppwzPatterns: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun UnregisterNameSpace(pCF: CPointer&lt;*&gt;?, pszProtocol: CPointer&lt;*&gt;?): Int</code></li><li><code>fun UnregisterNameSpace(pCF: CValuesRef&lt;*&gt;?, pszProtocol: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RegisterMimeFilter(pCF: CPointer&lt;*&gt;?, rclsid: CPointer&lt;*&gt;?, pwzType: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RegisterMimeFilter(pCF: CValuesRef&lt;*&gt;?, rclsid: CValuesRef&lt;*&gt;?, pwzType: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun UnregisterMimeFilter(pCF: CPointer&lt;*&gt;?, pwzType: CPointer&lt;*&gt;?): Int</code></li><li><code>fun UnregisterMimeFilter(pCF: CValuesRef&lt;*&gt;?, pwzType: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CreateBinding(pBC: CPointer&lt;*&gt;?, szUrl: CPointer&lt;*&gt;?, pUnkOuter: CPointer&lt;*&gt;?, ppUnk: CPointer&lt;*&gt;?, ppOInetProt: CPointer&lt;*&gt;?, dwOption: UInt): Int</code></li><li><code>fun CreateBinding(pBC: CValuesRef&lt;*&gt;?, szUrl: CValuesRef&lt;*&gt;?, pUnkOuter: CValuesRef&lt;*&gt;?, ppUnk: CValuesRef&lt;*&gt;?, ppOInetProt: CValuesRef&lt;*&gt;?, dwOption: UInt): Int</code></li><li><code>fun SetSessionOption(dwOption: UInt, pBuffer: CPointer&lt;*&gt;?, dwBufferLength: UInt, dwReserved: UInt): Int</code></li><li><code>fun SetSessionOption(dwOption: UInt, pBuffer: CValuesRef&lt;*&gt;?, dwBufferLength: UInt, dwReserved: UInt): Int</code></li><li><code>fun GetSessionOption(dwOption: UInt, pBuffer: CPointer&lt;*&gt;?, pdwBufferLength: CPointer&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>fun GetSessionOption(dwOption: UInt, pBuffer: CValuesRef&lt;*&gt;?, pdwBufferLength: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></li><li><code>IInternetSession.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetSessionImpl"><code>interface IInternetSessionImpl</code><ul><li><code>fun RegisterNameSpace(pCF: COpaquePointer?, rclsid: COpaquePointer?, pwzProtocol: COpaquePointer?, cPatterns: UInt, ppwzPatterns: COpaquePointer?, dwReserved: UInt): Int</code></li><li><code>fun UnregisterNameSpace(pCF: COpaquePointer?, pszProtocol: COpaquePointer?): Int</code></li><li><code>fun RegisterMimeFilter(pCF: COpaquePointer?, rclsid: COpaquePointer?, pwzType: COpaquePointer?): Int</code></li><li><code>fun UnregisterMimeFilter(pCF: COpaquePointer?, pwzType: COpaquePointer?): Int</code></li><li><code>fun CreateBinding(pBC: COpaquePointer?, szUrl: COpaquePointer?, pUnkOuter: COpaquePointer?, ppUnk: COpaquePointer?, ppOInetProt: COpaquePointer?, dwOption: UInt): Int</code></li><li><code>fun SetSessionOption(dwOption: UInt, pBuffer: COpaquePointer?, dwBufferLength: UInt, dwReserved: UInt): Int</code></li><li><code>fun GetSessionOption(dwOption: UInt, pBuffer: COpaquePointer?, pdwBufferLength: COpaquePointer?, dwReserved: UInt): Int</code></li><li><code>IInternetSessionImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetSessionImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetThreadSwitch"><code>open class IInternetThreadSwitch(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Prepare(): Int</code></li><li><code>fun Continue(): Int</code></li><li><code>IInternetThreadSwitch.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetThreadSwitchImpl"><code>interface IInternetThreadSwitchImpl</code><ul><li><code>fun Prepare(): Int</code></li><li><code>fun Continue(): Int</code></li><li><code>IInternetThreadSwitchImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetThreadSwitchImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetZoneManager"><code>open class IInternetZoneManager(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetZoneAttributes(dwZone: UInt, pZoneAttributes: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetZoneAttributes(dwZone: UInt, pZoneAttributes: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetZoneAttributes(dwZone: UInt, pZoneAttributes: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetZoneAttributes(dwZone: UInt, pZoneAttributes: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetZoneCustomPolicy(dwZone: UInt, guidKey: CPointer&lt;*&gt;?, ppPolicy: CPointer&lt;*&gt;?, pcbPolicy: CPointer&lt;*&gt;?, urlZoneReg: Int): Int</code></li><li><code>fun GetZoneCustomPolicy(dwZone: UInt, guidKey: CValuesRef&lt;*&gt;?, ppPolicy: CValuesRef&lt;*&gt;?, pcbPolicy: CValuesRef&lt;*&gt;?, urlZoneReg: Int): Int</code></li><li><code>fun SetZoneCustomPolicy(dwZone: UInt, guidKey: CPointer&lt;*&gt;?, pPolicy: CPointer&lt;*&gt;?, cbPolicy: UInt, urlZoneReg: Int): Int</code></li><li><code>fun SetZoneCustomPolicy(dwZone: UInt, guidKey: CValuesRef&lt;*&gt;?, pPolicy: CValuesRef&lt;*&gt;?, cbPolicy: UInt, urlZoneReg: Int): Int</code></li><li><code>fun GetZoneActionPolicy(dwZone: UInt, dwAction: UInt, pPolicy: CPointer&lt;*&gt;?, cbPolicy: UInt, urlZoneReg: Int): Int</code></li><li><code>fun GetZoneActionPolicy(dwZone: UInt, dwAction: UInt, pPolicy: CValuesRef&lt;*&gt;?, cbPolicy: UInt, urlZoneReg: Int): Int</code></li><li><code>fun SetZoneActionPolicy(dwZone: UInt, dwAction: UInt, pPolicy: CPointer&lt;*&gt;?, cbPolicy: UInt, urlZoneReg: Int): Int</code></li><li><code>fun SetZoneActionPolicy(dwZone: UInt, dwAction: UInt, pPolicy: CValuesRef&lt;*&gt;?, cbPolicy: UInt, urlZoneReg: Int): Int</code></li><li><code>fun PromptAction(dwAction: UInt, hwndParent: CPointer&lt;*&gt;?, pwszUrl: CPointer&lt;*&gt;?, pwszText: CPointer&lt;*&gt;?, dwPromptFlags: UInt): Int</code></li><li><code>fun PromptAction(dwAction: UInt, hwndParent: CValuesRef&lt;*&gt;?, pwszUrl: CValuesRef&lt;*&gt;?, pwszText: CValuesRef&lt;*&gt;?, dwPromptFlags: UInt): Int</code></li><li><code>fun LogAction(dwAction: UInt, pwszUrl: CPointer&lt;*&gt;?, pwszText: CPointer&lt;*&gt;?, dwLogFlags: UInt): Int</code></li><li><code>fun LogAction(dwAction: UInt, pwszUrl: CValuesRef&lt;*&gt;?, pwszText: CValuesRef&lt;*&gt;?, dwLogFlags: UInt): Int</code></li><li><code>fun CreateZoneEnumerator(pdwEnum: CPointer&lt;*&gt;?, pdwCount: CPointer&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun CreateZoneEnumerator(pdwEnum: CValuesRef&lt;*&gt;?, pdwCount: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun GetZoneAt(dwEnum: UInt, dwIndex: UInt, pdwZone: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetZoneAt(dwEnum: UInt, dwIndex: UInt, pdwZone: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun DestroyZoneEnumerator(dwEnum: UInt): Int</code></li><li><code>fun CopyTemplatePoliciesToZone(dwTemplate: UInt, dwZone: UInt, dwReserved: UInt): Int</code></li><li><code>IInternetZoneManager.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetZoneManagerImpl"><code>interface IInternetZoneManagerImpl</code><ul><li><code>fun GetZoneAttributes(dwZone: UInt, pZoneAttributes: COpaquePointer?): Int</code></li><li><code>fun SetZoneAttributes(dwZone: UInt, pZoneAttributes: COpaquePointer?): Int</code></li><li><code>fun GetZoneCustomPolicy(dwZone: UInt, guidKey: COpaquePointer?, ppPolicy: COpaquePointer?, pcbPolicy: COpaquePointer?, urlZoneReg: Int): Int</code></li><li><code>fun SetZoneCustomPolicy(dwZone: UInt, guidKey: COpaquePointer?, pPolicy: COpaquePointer?, cbPolicy: UInt, urlZoneReg: Int): Int</code></li><li><code>fun GetZoneActionPolicy(dwZone: UInt, dwAction: UInt, pPolicy: COpaquePointer?, cbPolicy: UInt, urlZoneReg: Int): Int</code></li><li><code>fun SetZoneActionPolicy(dwZone: UInt, dwAction: UInt, pPolicy: COpaquePointer?, cbPolicy: UInt, urlZoneReg: Int): Int</code></li><li><code>fun PromptAction(dwAction: UInt, hwndParent: COpaquePointer?, pwszUrl: COpaquePointer?, pwszText: COpaquePointer?, dwPromptFlags: UInt): Int</code></li><li><code>fun LogAction(dwAction: UInt, pwszUrl: COpaquePointer?, pwszText: COpaquePointer?, dwLogFlags: UInt): Int</code></li><li><code>fun CreateZoneEnumerator(pdwEnum: COpaquePointer?, pdwCount: COpaquePointer?, dwFlags: UInt): Int</code></li><li><code>fun GetZoneAt(dwEnum: UInt, dwIndex: UInt, pdwZone: COpaquePointer?): Int</code></li><li><code>fun DestroyZoneEnumerator(dwEnum: UInt): Int</code></li><li><code>fun CopyTemplatePoliciesToZone(dwTemplate: UInt, dwZone: UInt, dwReserved: UInt): Int</code></li><li><code>IInternetZoneManagerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetZoneManagerImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetZoneManagerEx"><code>open class IInternetZoneManagerEx(ptr: COpaquePointer) : IInternetZoneManager(ptr)</code><ul><li><code>fun GetZoneActionPolicyEx(dwZone: UInt, dwAction: UInt, pPolicy: CPointer&lt;*&gt;?, cbPolicy: UInt, urlZoneReg: Int, dwFlags: UInt): Int</code></li><li><code>fun GetZoneActionPolicyEx(dwZone: UInt, dwAction: UInt, pPolicy: CValuesRef&lt;*&gt;?, cbPolicy: UInt, urlZoneReg: Int, dwFlags: UInt): Int</code></li><li><code>fun SetZoneActionPolicyEx(dwZone: UInt, dwAction: UInt, pPolicy: CPointer&lt;*&gt;?, cbPolicy: UInt, urlZoneReg: Int, dwFlags: UInt): Int</code></li><li><code>fun SetZoneActionPolicyEx(dwZone: UInt, dwAction: UInt, pPolicy: CValuesRef&lt;*&gt;?, cbPolicy: UInt, urlZoneReg: Int, dwFlags: UInt): Int</code></li><li><code>IInternetZoneManagerEx.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetZoneManagerExImpl"><code>interface IInternetZoneManagerExImpl : IInternetZoneManagerImpl</code><ul><li><code>fun GetZoneActionPolicyEx(dwZone: UInt, dwAction: UInt, pPolicy: COpaquePointer?, cbPolicy: UInt, urlZoneReg: Int, dwFlags: UInt): Int</code></li><li><code>fun SetZoneActionPolicyEx(dwZone: UInt, dwAction: UInt, pPolicy: COpaquePointer?, cbPolicy: UInt, urlZoneReg: Int, dwFlags: UInt): Int</code></li><li><code>IInternetZoneManagerExImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetZoneManagerExImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IInternetZoneManagerEx2"><code>open class IInternetZoneManagerEx2(ptr: COpaquePointer) : IInternetZoneManagerEx(ptr)</code><ul><li><code>fun GetZoneAttributesEx(dwZone: UInt, pZoneAttributes: CPointer&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun GetZoneAttributesEx(dwZone: UInt, pZoneAttributes: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun GetZoneSecurityState(dwZoneIndex: UInt, fRespectPolicy: Int, pdwState: CPointer&lt;*&gt;?, pfPolicyEncountered: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetZoneSecurityState(dwZoneIndex: UInt, fRespectPolicy: Int, pdwState: CValuesRef&lt;*&gt;?, pfPolicyEncountered: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetIESecurityState(fRespectPolicy: Int, pdwState: CPointer&lt;*&gt;?, pfPolicyEncountered: CPointer&lt;*&gt;?, fNoCache: Int): Int</code></li><li><code>fun GetIESecurityState(fRespectPolicy: Int, pdwState: CValuesRef&lt;*&gt;?, pfPolicyEncountered: CValuesRef&lt;*&gt;?, fNoCache: Int): Int</code></li><li><code>fun FixUnsecureSettings(): Int</code></li><li><code>IInternetZoneManagerEx2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IInternetZoneManagerEx2Impl"><code>interface IInternetZoneManagerEx2Impl : IInternetZoneManagerExImpl</code><ul><li><code>fun GetZoneAttributesEx(dwZone: UInt, pZoneAttributes: COpaquePointer?, dwFlags: UInt): Int</code></li><li><code>fun GetZoneSecurityState(dwZoneIndex: UInt, fRespectPolicy: Int, pdwState: COpaquePointer?, pfPolicyEncountered: COpaquePointer?): Int</code></li><li><code>fun GetIESecurityState(fRespectPolicy: Int, pdwState: COpaquePointer?, pfPolicyEncountered: COpaquePointer?, fNoCache: Int): Int</code></li><li><code>fun FixUnsecureSettings(): Int</code></li><li><code>IInternetZoneManagerEx2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IInternetZoneManagerEx2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IMonikerProp"><code>open class IMonikerProp(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun PutProperty(mkp: Int, `val`: CPointer&lt;*&gt;?): Int</code></li><li><code>fun PutProperty(mkp: Int, `val`: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IMonikerProp.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IMonikerPropImpl"><code>interface IMonikerPropImpl</code><ul><li><code>fun PutProperty(mkp: Int, `val`: COpaquePointer?): Int</code></li><li><code>IMonikerPropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IMonikerPropImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="INET_ZONE_MANAGER_CONSTANTS"><code>typealias INET_ZONE_MANAGER_CONSTANTS = Int</code></div>
+<div class="d" id="INTERNETFEATURELIST"><code>typealias INTERNETFEATURELIST = Int</code></div>
+<div class="d" id="IPersistMoniker"><code>open class IPersistMoniker(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetClassID(pClassID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetClassID(pClassID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun IsDirty(): Int</code></li><li><code>fun Load(fFullyAvailable: Int, pimkName: CPointer&lt;*&gt;?, pibc: CPointer&lt;*&gt;?, grfMode: UInt): Int</code></li><li><code>fun Load(fFullyAvailable: Int, pimkName: CValuesRef&lt;*&gt;?, pibc: CValuesRef&lt;*&gt;?, grfMode: UInt): Int</code></li><li><code>fun Save(pimkName: CPointer&lt;*&gt;?, pbc: CPointer&lt;*&gt;?, fRemember: Int): Int</code></li><li><code>fun Save(pimkName: CValuesRef&lt;*&gt;?, pbc: CValuesRef&lt;*&gt;?, fRemember: Int): Int</code></li><li><code>fun SaveCompleted(pimkName: CPointer&lt;*&gt;?, pibc: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SaveCompleted(pimkName: CValuesRef&lt;*&gt;?, pibc: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetCurMoniker(ppimkName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCurMoniker(ppimkName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IPersistMoniker.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IPersistMonikerImpl"><code>interface IPersistMonikerImpl</code><ul><li><code>fun GetClassID(pClassID: COpaquePointer?): Int</code></li><li><code>fun IsDirty(): Int</code></li><li><code>fun Load(fFullyAvailable: Int, pimkName: COpaquePointer?, pibc: COpaquePointer?, grfMode: UInt): Int</code></li><li><code>fun Save(pimkName: COpaquePointer?, pbc: COpaquePointer?, fRemember: Int): Int</code></li><li><code>fun SaveCompleted(pimkName: COpaquePointer?, pibc: COpaquePointer?): Int</code></li><li><code>fun GetCurMoniker(ppimkName: COpaquePointer?): Int</code></li><li><code>IPersistMonikerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IPersistMonikerImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ISoftDistExt"><code>open class ISoftDistExt(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun ProcessSoftDist(szCDFURL: CPointer&lt;*&gt;?, pSoftDistElement: CPointer&lt;*&gt;?, lpsdi: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ProcessSoftDist(szCDFURL: CValuesRef&lt;*&gt;?, pSoftDistElement: CValuesRef&lt;*&gt;?, lpsdi: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetFirstCodeBase(szCodeBase: CPointer&lt;*&gt;?, dwMaxSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetFirstCodeBase(szCodeBase: CValuesRef&lt;*&gt;?, dwMaxSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetNextCodeBase(szCodeBase: CPointer&lt;*&gt;?, dwMaxSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetNextCodeBase(szCodeBase: CValuesRef&lt;*&gt;?, dwMaxSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun AsyncInstallDistributionUnit(pbc: CPointer&lt;*&gt;?, pvReserved: CPointer&lt;*&gt;?, flags: UInt, lpcbh: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AsyncInstallDistributionUnit(pbc: CValuesRef&lt;*&gt;?, pvReserved: CValuesRef&lt;*&gt;?, flags: UInt, lpcbh: CValuesRef&lt;*&gt;?): Int</code></li><li><code>ISoftDistExt.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ISoftDistExtImpl"><code>interface ISoftDistExtImpl</code><ul><li><code>fun ProcessSoftDist(szCDFURL: COpaquePointer?, pSoftDistElement: COpaquePointer?, lpsdi: COpaquePointer?): Int</code></li><li><code>fun GetFirstCodeBase(szCodeBase: COpaquePointer?, dwMaxSize: COpaquePointer?): Int</code></li><li><code>fun GetNextCodeBase(szCodeBase: COpaquePointer?, dwMaxSize: COpaquePointer?): Int</code></li><li><code>fun AsyncInstallDistributionUnit(pbc: COpaquePointer?, pvReserved: COpaquePointer?, flags: UInt, lpcbh: COpaquePointer?): Int</code></li><li><code>ISoftDistExtImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>ISoftDistExtImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IUriBuilderFactory"><code>open class IUriBuilderFactory(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun CreateIUriBuilder(dwFlags: UInt, dwReserved: ULong, ppIUriBuilder: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateIUriBuilder(dwFlags: UInt, dwReserved: ULong, ppIUriBuilder: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CreateInitializedIUriBuilder(dwFlags: UInt, dwReserved: ULong, ppIUriBuilder: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateInitializedIUriBuilder(dwFlags: UInt, dwReserved: ULong, ppIUriBuilder: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IUriBuilderFactory.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IUriBuilderFactoryImpl"><code>interface IUriBuilderFactoryImpl</code><ul><li><code>fun CreateIUriBuilder(dwFlags: UInt, dwReserved: ULong, ppIUriBuilder: COpaquePointer?): Int</code></li><li><code>fun CreateInitializedIUriBuilder(dwFlags: UInt, dwReserved: ULong, ppIUriBuilder: COpaquePointer?): Int</code></li><li><code>IUriBuilderFactoryImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IUriBuilderFactoryImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IUriContainer"><code>open class IUriContainer(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetIUri(ppIUri: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetIUri(ppIUri: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IUriContainer.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IUriContainerImpl"><code>interface IUriContainerImpl</code><ul><li><code>fun GetIUri(ppIUri: COpaquePointer?): Int</code></li><li><code>IUriContainerImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IUriContainerImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWinInetCacheHints"><code>open class IWinInetCacheHints(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun SetCacheExtension(pwzExt: CPointer&lt;*&gt;?, pszCacheFile: CPointer&lt;*&gt;?, pcbCacheFile: CPointer&lt;*&gt;?, pdwWinInetError: CPointer&lt;*&gt;?, pdwReserved: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetCacheExtension(pwzExt: CValuesRef&lt;*&gt;?, pszCacheFile: CValuesRef&lt;*&gt;?, pcbCacheFile: CValuesRef&lt;*&gt;?, pdwWinInetError: CValuesRef&lt;*&gt;?, pdwReserved: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWinInetCacheHints.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWinInetCacheHintsImpl"><code>interface IWinInetCacheHintsImpl</code><ul><li><code>fun SetCacheExtension(pwzExt: COpaquePointer?, pszCacheFile: COpaquePointer?, pcbCacheFile: COpaquePointer?, pdwWinInetError: COpaquePointer?, pdwReserved: COpaquePointer?): Int</code></li><li><code>IWinInetCacheHintsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWinInetCacheHintsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWinInetCacheHints2"><code>open class IWinInetCacheHints2(ptr: COpaquePointer) : IWinInetCacheHints(ptr)</code><ul><li><code>fun SetCacheExtension2(pwzExt: CPointer&lt;*&gt;?, pwzCacheFile: CPointer&lt;*&gt;?, pcchCacheFile: CPointer&lt;*&gt;?, pdwWinInetError: CPointer&lt;*&gt;?, pdwReserved: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetCacheExtension2(pwzExt: CValuesRef&lt;*&gt;?, pwzCacheFile: CValuesRef&lt;*&gt;?, pcchCacheFile: CValuesRef&lt;*&gt;?, pdwWinInetError: CValuesRef&lt;*&gt;?, pdwReserved: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWinInetCacheHints2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWinInetCacheHints2Impl"><code>interface IWinInetCacheHints2Impl : IWinInetCacheHintsImpl</code><ul><li><code>fun SetCacheExtension2(pwzExt: COpaquePointer?, pwzCacheFile: COpaquePointer?, pcchCacheFile: COpaquePointer?, pdwWinInetError: COpaquePointer?, pdwReserved: COpaquePointer?): Int</code></li><li><code>IWinInetCacheHints2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWinInetCacheHints2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWinInetFileStream"><code>open class IWinInetFileStream(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun SetHandleForUnlock(hWinInetLockHandle: ULong, dwReserved: ULong): Int</code></li><li><code>fun SetDeleteFile(dwReserved: ULong): Int</code></li><li><code>IWinInetFileStream.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWinInetFileStreamImpl"><code>interface IWinInetFileStreamImpl</code><ul><li><code>fun SetHandleForUnlock(hWinInetLockHandle: ULong, dwReserved: ULong): Int</code></li><li><code>fun SetDeleteFile(dwReserved: ULong): Int</code></li><li><code>IWinInetFileStreamImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWinInetFileStreamImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWinInetHttpInfo"><code>open class IWinInetHttpInfo(ptr: COpaquePointer) : IWinInetInfo(ptr)</code><ul><li><code>fun QueryInfo(dwOption: UInt, pBuffer: CPointer&lt;*&gt;?, pcbBuf: CPointer&lt;*&gt;?, pdwFlags: CPointer&lt;*&gt;?, pdwReserved: CPointer&lt;*&gt;?): Int</code></li><li><code>fun QueryInfo(dwOption: UInt, pBuffer: CValuesRef&lt;*&gt;?, pcbBuf: CValuesRef&lt;*&gt;?, pdwFlags: CValuesRef&lt;*&gt;?, pdwReserved: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWinInetHttpInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWinInetHttpInfoImpl"><code>interface IWinInetHttpInfoImpl : IWinInetInfoImpl</code><ul><li><code>fun QueryInfo(dwOption: UInt, pBuffer: COpaquePointer?, pcbBuf: COpaquePointer?, pdwFlags: COpaquePointer?, pdwReserved: COpaquePointer?): Int</code></li><li><code>IWinInetHttpInfoImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWinInetHttpInfoImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWinInetHttpTimeouts"><code>open class IWinInetHttpTimeouts(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetRequestTimeouts(pdwConnectTimeout: CPointer&lt;*&gt;?, pdwSendTimeout: CPointer&lt;*&gt;?, pdwReceiveTimeout: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetRequestTimeouts(pdwConnectTimeout: CValuesRef&lt;*&gt;?, pdwSendTimeout: CValuesRef&lt;*&gt;?, pdwReceiveTimeout: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWinInetHttpTimeouts.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWinInetHttpTimeoutsImpl"><code>interface IWinInetHttpTimeoutsImpl</code><ul><li><code>fun GetRequestTimeouts(pdwConnectTimeout: COpaquePointer?, pdwSendTimeout: COpaquePointer?, pdwReceiveTimeout: COpaquePointer?): Int</code></li><li><code>IWinInetHttpTimeoutsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWinInetHttpTimeoutsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWinInetInfo"><code>open class IWinInetInfo(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun QueryOption(dwOption: UInt, pBuffer: CPointer&lt;*&gt;?, pcbBuf: CPointer&lt;*&gt;?): Int</code></li><li><code>fun QueryOption(dwOption: UInt, pBuffer: CValuesRef&lt;*&gt;?, pcbBuf: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWinInetInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWinInetInfoImpl"><code>interface IWinInetInfoImpl</code><ul><li><code>fun QueryOption(dwOption: UInt, pBuffer: COpaquePointer?, pcbBuf: COpaquePointer?): Int</code></li><li><code>IWinInetInfoImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWinInetInfoImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWindowForBindingUI"><code>open class IWindowForBindingUI(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetWindow(rguidReason: CPointer&lt;*&gt;?, phwnd: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetWindow(rguidReason: CValuesRef&lt;*&gt;?, phwnd: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWindowForBindingUI.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWindowForBindingUIImpl"><code>interface IWindowForBindingUIImpl</code><ul><li><code>fun GetWindow(rguidReason: COpaquePointer?, phwnd: COpaquePointer?): Int</code></li><li><code>IWindowForBindingUIImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWindowForBindingUIImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWrappedProtocol"><code>open class IWrappedProtocol(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetWrapperCode(pnCode: CPointer&lt;*&gt;?, dwReserved: ULong): Int</code></li><li><code>fun GetWrapperCode(pnCode: CValuesRef&lt;*&gt;?, dwReserved: ULong): Int</code></li><li><code>IWrappedProtocol.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWrappedProtocolImpl"><code>interface IWrappedProtocolImpl</code><ul><li><code>fun GetWrapperCode(pnCode: COpaquePointer?, dwReserved: ULong): Int</code></li><li><code>IWrappedProtocolImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWrappedProtocolImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IZoneIdentifier"><code>open class IZoneIdentifier(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetId(pdwZone: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetId(pdwZone: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetId(dwZone: UInt): Int</code></li><li><code>fun Remove(): Int</code></li><li><code>IZoneIdentifier.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IZoneIdentifierImpl"><code>interface IZoneIdentifierImpl</code><ul><li><code>fun GetId(pdwZone: COpaquePointer?): Int</code></li><li><code>fun SetId(dwZone: UInt): Int</code></li><li><code>fun Remove(): Int</code></li><li><code>IZoneIdentifierImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IZoneIdentifierImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IZoneIdentifier2"><code>open class IZoneIdentifier2(ptr: COpaquePointer) : IZoneIdentifier(ptr)</code><ul><li><code>fun GetLastWriterPackageFamilyName(packageFamilyName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetLastWriterPackageFamilyName(packageFamilyName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetLastWriterPackageFamilyName(packageFamilyName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetLastWriterPackageFamilyName(packageFamilyName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RemoveLastWriterPackageFamilyName(): Int</code></li><li><code>fun GetAppZoneId(zone: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetAppZoneId(zone: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetAppZoneId(zone: UInt): Int</code></li><li><code>fun RemoveAppZoneId(): Int</code></li><li><code>IZoneIdentifier2.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IZoneIdentifier2Impl"><code>interface IZoneIdentifier2Impl : IZoneIdentifierImpl</code><ul><li><code>fun GetLastWriterPackageFamilyName(packageFamilyName: COpaquePointer?): Int</code></li><li><code>fun SetLastWriterPackageFamilyName(packageFamilyName: COpaquePointer?): Int</code></li><li><code>fun RemoveLastWriterPackageFamilyName(): Int</code></li><li><code>fun GetAppZoneId(zone: COpaquePointer?): Int</code></li><li><code>fun SetAppZoneId(zone: UInt): Int</code></li><li><code>fun RemoveAppZoneId(): Int</code></li><li><code>IZoneIdentifier2Impl.IID: CValue&lt;GUID&gt;</code></li><li><code>IZoneIdentifier2Impl.face: ComFace</code></li></ul></div>
+<div class="d" id="MONIKERPROPERTY"><code>typealias MONIKERPROPERTY = Int</code></div>
+<div class="d" id="OIBDG_FLAGS"><code>typealias OIBDG_FLAGS = Int</code></div>
+<div class="d" id="PARSEACTION"><code>typealias PARSEACTION = Int</code></div>
+<div class="d" id="PI_FLAGS"><code>typealias PI_FLAGS = Int</code></div>
+<div class="d" id="PROTOCOLDATA"><code>class PROTOCOLDATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var grfFlags: UInt</code></li><li><code>var dwState: UInt</code></li><li><code>var pData: COpaquePointer?</code></li><li><code>var cbData: UInt</code></li></ul></div>
+<div class="d" id="PROTOCOLFILTERDATA"><code>class PROTOCOLFILTERDATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbSize: UInt</code></li><li><code>var pProtocolSink: COpaquePointer?</code></li><li><code>var pProtocol: COpaquePointer?</code></li><li><code>var pUnk: COpaquePointer?</code></li><li><code>var dwFilterFlags: UInt</code></li></ul></div>
+<div class="d" id="PROTOCOL_ARGUMENT"><code>class PROTOCOL_ARGUMENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var szMethod: COpaquePointer?</code></li><li><code>var szTargetUrl: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PSUACTION"><code>typealias PSUACTION = Int</code></div>
+<div class="d" id="PUAF"><code>typealias PUAF = Int</code></div>
+<div class="d" id="PUAFOUT"><code>typealias PUAFOUT = Int</code></div>
+<div class="d" id="QUERYOPTION"><code>typealias QUERYOPTION = Int</code></div>
+<div class="d" id="REMSECURITY_ATTRIBUTES"><code>class REMSECURITY_ATTRIBUTES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var nLength: UInt</code></li><li><code>var lpSecurityDescriptor: UInt</code></li><li><code>var bInheritHandle: Int</code></li></ul></div>
+<div class="d" id="RemBINDINFO"><code>class RemBINDINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbSize: UInt</code></li><li><code>var szExtraInfo: COpaquePointer?</code></li><li><code>var grfBindInfoF: UInt</code></li><li><code>var dwBindVerb: UInt</code></li><li><code>var szCustomVerb: COpaquePointer?</code></li><li><code>var cbstgmedData: UInt</code></li><li><code>var dwOptions: UInt</code></li><li><code>var dwOptionsFlags: UInt</code></li><li><code>var dwCodePage: UInt</code></li><li><code>val securityAttributes: REMSECURITY_ATTRIBUTES</code></li><li><code>val iid: GUID</code></li><li><code>var pUnk: COpaquePointer?</code></li><li><code>var dwReserved: UInt</code></li></ul></div>
+<div class="d" id="RemFORMATETC"><code>class RemFORMATETC(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cfFormat: UInt</code></li><li><code>var ptd: UInt</code></li><li><code>var dwAspect: UInt</code></li><li><code>var lindex: Int</code></li><li><code>var tymed: UInt</code></li></ul></div>
+<div class="d" id="SOFTDISTINFO"><code>class SOFTDISTINFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/urlmon/ns-urlmon-softdistinfo">Microsoft</a><ul><li><code>var cbSize: UInt</code></li><li><code>var dwFlags: UInt</code></li><li><code>var dwAdState: UInt</code></li><li><code>var szTitle: COpaquePointer?</code></li><li><code>var szAbstract: COpaquePointer?</code></li><li><code>var szHREF: COpaquePointer?</code></li><li><code>var dwInstalledVersionMS: UInt</code></li><li><code>var dwInstalledVersionLS: UInt</code></li><li><code>var dwUpdateVersionMS: UInt</code></li><li><code>var dwUpdateVersionLS: UInt</code></li><li><code>var dwAdvertisedVersionMS: UInt</code></li><li><code>var dwAdvertisedVersionLS: UInt</code></li><li><code>var dwReserved: UInt</code></li></ul></div>
+<div class="d" id="SZM_FLAGS"><code>typealias SZM_FLAGS = Int</code></div>
+<div class="d" id="StartParam"><code>class StartParam(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val iid: GUID</code></li><li><code>var pIBindCtx: COpaquePointer?</code></li><li><code>var pItf: COpaquePointer?</code></li></ul></div>
+<div class="d" id="URLTEMPLATE"><code>typealias URLTEMPLATE = Int</code></div>
+<div class="d" id="URLZONE"><code>typealias URLZONE = Int</code></div>
+<div class="d" id="URLZONEREG"><code>typealias URLZONEREG = Int</code></div>
+<div class="d" id="URL_ENCODING"><code>typealias URL_ENCODING = Int</code></div>
+<div class="d" id="Uri_HOST_TYPE"><code>typealias Uri_HOST_TYPE = Int</code></div>
+<div class="d" id="ZAFLAGS"><code>typealias ZAFLAGS = Int</code></div>
+<div class="d" id="ZONEATTRIBUTES"><code>class ZONEATTRIBUTES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var cbSize: UInt</code></li><li><code>val szDisplayName: CPointer&lt;UShortVar&gt;</code></li><li><code>val szDescription: CPointer&lt;UShortVar&gt;</code></li><li><code>val szIconPath: CPointer&lt;UShortVar&gt;</code></li><li><code>var dwTemplateMinLevel: UInt</code></li><li><code>var dwTemplateRecommended: UInt</code></li><li><code>var dwTemplateCurrentLevel: UInt</code></li><li><code>var dwFlags: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="CreateURLMoniker"><code>fun CreateURLMoniker(pMkCtx: CPointer&lt;*&gt;?, szURL: CPointer&lt;*&gt;?, ppmk: CPointer&lt;*&gt;?): Int<br>fun CreateURLMoniker(pMkCtx: CValuesRef&lt;*&gt;?, szURL: CValuesRef&lt;*&gt;?, ppmk: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CreateURLMonikerEx"><code>fun CreateURLMonikerEx(pMkCtx: CPointer&lt;*&gt;?, szURL: CPointer&lt;*&gt;?, ppmk: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun CreateURLMonikerEx(pMkCtx: CValuesRef&lt;*&gt;?, szURL: CValuesRef&lt;*&gt;?, ppmk: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="GetClassURL"><code>fun GetClassURL(szURL: CPointer&lt;*&gt;?, pClsID: CPointer&lt;*&gt;?): Int<br>fun GetClassURL(szURL: CValuesRef&lt;*&gt;?, pClsID: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CreateAsyncBindCtx"><code>fun CreateAsyncBindCtx(reserved: UInt, pBSCb: CPointer&lt;*&gt;?, pEFetc: CPointer&lt;*&gt;?, ppBC: CPointer&lt;*&gt;?): Int<br>fun CreateAsyncBindCtx(reserved: UInt, pBSCb: CValuesRef&lt;*&gt;?, pEFetc: CValuesRef&lt;*&gt;?, ppBC: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/urlmon/nf-urlmon-createasyncbindctx">Microsoft</a></div>
+<div class="d" id="CreateURLMonikerEx2"><code>fun CreateURLMonikerEx2(pMkCtx: CPointer&lt;*&gt;?, pUri: CPointer&lt;*&gt;?, ppmk: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun CreateURLMonikerEx2(pMkCtx: CValuesRef&lt;*&gt;?, pUri: CValuesRef&lt;*&gt;?, ppmk: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="CreateAsyncBindCtxEx"><code>fun CreateAsyncBindCtxEx(pbc: CPointer&lt;*&gt;?, dwOptions: UInt, pBSCb: CPointer&lt;*&gt;?, pEnum: CPointer&lt;*&gt;?, ppBC: CPointer&lt;*&gt;?, reserved: UInt): Int<br>fun CreateAsyncBindCtxEx(pbc: CValuesRef&lt;*&gt;?, dwOptions: UInt, pBSCb: CValuesRef&lt;*&gt;?, pEnum: CValuesRef&lt;*&gt;?, ppBC: CValuesRef&lt;*&gt;?, reserved: UInt): Int</code></div>
+<div class="d" id="MkParseDisplayNameEx"><code>fun MkParseDisplayNameEx(pbc: CPointer&lt;*&gt;?, szDisplayName: CPointer&lt;*&gt;?, pchEaten: CPointer&lt;*&gt;?, ppmk: CPointer&lt;*&gt;?): Int<br>fun MkParseDisplayNameEx(pbc: CValuesRef&lt;*&gt;?, szDisplayName: CValuesRef&lt;*&gt;?, pchEaten: CValuesRef&lt;*&gt;?, ppmk: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RegisterBindStatusCallback"><code>fun RegisterBindStatusCallback(pBC: CPointer&lt;*&gt;?, pBSCb: CPointer&lt;*&gt;?, ppBSCBPrev: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun RegisterBindStatusCallback(pBC: CValuesRef&lt;*&gt;?, pBSCb: CValuesRef&lt;*&gt;?, ppBSCBPrev: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="RevokeBindStatusCallback"><code>fun RevokeBindStatusCallback(pBC: CPointer&lt;*&gt;?, pBSCb: CPointer&lt;*&gt;?): Int<br>fun RevokeBindStatusCallback(pBC: CValuesRef&lt;*&gt;?, pBSCb: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetClassFileOrMime"><code>fun GetClassFileOrMime(pBC: CPointer&lt;*&gt;?, szFilename: CPointer&lt;*&gt;?, pBuffer: CPointer&lt;*&gt;?, cbSize: UInt, szMime: CPointer&lt;*&gt;?, dwReserved: UInt, pclsid: CPointer&lt;*&gt;?): Int<br>fun GetClassFileOrMime(pBC: CValuesRef&lt;*&gt;?, szFilename: CValuesRef&lt;*&gt;?, pBuffer: CValuesRef&lt;*&gt;?, cbSize: UInt, szMime: CValuesRef&lt;*&gt;?, dwReserved: UInt, pclsid: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IsValidURL"><code>fun IsValidURL(pBC: CPointer&lt;*&gt;?, szURL: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun IsValidURL(pBC: CValuesRef&lt;*&gt;?, szURL: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="CoGetClassObjectFromURL"><code>fun CoGetClassObjectFromURL(rCLASSID: CPointer&lt;*&gt;?, szCODE: CPointer&lt;*&gt;?, dwFileVersionMS: UInt, dwFileVersionLS: UInt, szTYPE: CPointer&lt;*&gt;?, pBindCtx: CPointer&lt;*&gt;?, dwClsContext: UInt, pvReserved: CPointer&lt;*&gt;?, riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int<br>fun CoGetClassObjectFromURL(rCLASSID: CValuesRef&lt;*&gt;?, szCODE: CValuesRef&lt;*&gt;?, dwFileVersionMS: UInt, dwFileVersionLS: UInt, szTYPE: CValuesRef&lt;*&gt;?, pBindCtx: CValuesRef&lt;*&gt;?, dwClsContext: UInt, pvReserved: CValuesRef&lt;*&gt;?, riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IEInstallScope"><code>fun IEInstallScope(pdwScope: CPointer&lt;*&gt;?): Int<br>fun IEInstallScope(pdwScope: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="FaultInIEFeature"><code>fun FaultInIEFeature(hWnd: CPointer&lt;*&gt;?, pClassSpec: CPointer&lt;*&gt;?, pQuery: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun FaultInIEFeature(hWnd: CValuesRef&lt;*&gt;?, pClassSpec: CValuesRef&lt;*&gt;?, pQuery: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="GetComponentIDFromCLSSPEC"><code>fun GetComponentIDFromCLSSPEC(pClassspec: CPointer&lt;*&gt;?, ppszComponentID: CPointer&lt;*&gt;?): Int<br>fun GetComponentIDFromCLSSPEC(pClassspec: CValuesRef&lt;*&gt;?, ppszComponentID: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IsAsyncMoniker"><code>fun IsAsyncMoniker(pmk: CPointer&lt;*&gt;?): Int<br>fun IsAsyncMoniker(pmk: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RegisterMediaTypes"><code>fun RegisterMediaTypes(ctypes: UInt, rgszTypes: CPointer&lt;*&gt;?, rgcfTypes: CPointer&lt;*&gt;?): Int<br>fun RegisterMediaTypes(ctypes: UInt, rgszTypes: CValuesRef&lt;*&gt;?, rgcfTypes: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="FindMediaType"><code>fun FindMediaType(rgszTypes: CPointer&lt;*&gt;?, rgcfTypes: CPointer&lt;*&gt;?): Int<br>fun FindMediaType(rgszTypes: CValuesRef&lt;*&gt;?, rgcfTypes: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CreateFormatEnumerator"><code>fun CreateFormatEnumerator(cfmtetc: UInt, rgfmtetc: CPointer&lt;*&gt;?, ppenumfmtetc: CPointer&lt;*&gt;?): Int<br>fun CreateFormatEnumerator(cfmtetc: UInt, rgfmtetc: CValuesRef&lt;*&gt;?, ppenumfmtetc: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/urlmon/nf-urlmon-createformatenumerator">Microsoft</a></div>
+<div class="d" id="RegisterFormatEnumerator"><code>fun RegisterFormatEnumerator(pBC: CPointer&lt;*&gt;?, pEFetc: CPointer&lt;*&gt;?, reserved: UInt): Int<br>fun RegisterFormatEnumerator(pBC: CValuesRef&lt;*&gt;?, pEFetc: CValuesRef&lt;*&gt;?, reserved: UInt): Int</code></div>
+<div class="d" id="RevokeFormatEnumerator"><code>fun RevokeFormatEnumerator(pBC: CPointer&lt;*&gt;?, pEFetc: CPointer&lt;*&gt;?): Int<br>fun RevokeFormatEnumerator(pBC: CValuesRef&lt;*&gt;?, pEFetc: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="RegisterMediaTypeClass"><code>fun RegisterMediaTypeClass(pBC: CPointer&lt;*&gt;?, ctypes: UInt, rgszTypes: CPointer&lt;*&gt;?, rgclsID: CPointer&lt;*&gt;?, reserved: UInt): Int<br>fun RegisterMediaTypeClass(pBC: CValuesRef&lt;*&gt;?, ctypes: UInt, rgszTypes: CValuesRef&lt;*&gt;?, rgclsID: CValuesRef&lt;*&gt;?, reserved: UInt): Int</code></div>
+<div class="d" id="FindMediaTypeClass"><code>fun FindMediaTypeClass(pBC: CPointer&lt;*&gt;?, szType: CPointer&lt;*&gt;?, pclsID: CPointer&lt;*&gt;?, reserved: UInt): Int<br>fun FindMediaTypeClass(pBC: CValuesRef&lt;*&gt;?, szType: CValuesRef&lt;*&gt;?, pclsID: CValuesRef&lt;*&gt;?, reserved: UInt): Int</code></div>
+<div class="d" id="UrlMkSetSessionOption"><code>fun UrlMkSetSessionOption(dwOption: UInt, pBuffer: CPointer&lt;*&gt;?, dwBufferLength: UInt, dwReserved: UInt): Int<br>fun UrlMkSetSessionOption(dwOption: UInt, pBuffer: CValuesRef&lt;*&gt;?, dwBufferLength: UInt, dwReserved: UInt): Int</code></div>
+<div class="d" id="UrlMkGetSessionOption"><code>fun UrlMkGetSessionOption(dwOption: UInt, pBuffer: CPointer&lt;*&gt;?, dwBufferLength: UInt, pdwBufferLengthOut: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun UrlMkGetSessionOption(dwOption: UInt, pBuffer: CValuesRef&lt;*&gt;?, dwBufferLength: UInt, pdwBufferLengthOut: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="FindMimeFromData"><code>fun FindMimeFromData(pBC: CPointer&lt;*&gt;?, pwzUrl: CPointer&lt;*&gt;?, pBuffer: CPointer&lt;*&gt;?, cbSize: UInt, pwzMimeProposed: CPointer&lt;*&gt;?, dwMimeFlags: UInt, ppwzMimeOut: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun FindMimeFromData(pBC: CValuesRef&lt;*&gt;?, pwzUrl: CValuesRef&lt;*&gt;?, pBuffer: CValuesRef&lt;*&gt;?, cbSize: UInt, pwzMimeProposed: CValuesRef&lt;*&gt;?, dwMimeFlags: UInt, ppwzMimeOut: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="ObtainUserAgentString"><code>fun ObtainUserAgentString(dwOption: UInt, pszUAOut: CPointer&lt;*&gt;?, cbSize: CPointer&lt;*&gt;?): Int<br>fun ObtainUserAgentString(dwOption: UInt, pszUAOut: CValuesRef&lt;*&gt;?, cbSize: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CompareSecurityIds"><code>fun CompareSecurityIds(pbSecurityId1: CPointer&lt;*&gt;?, dwLen1: UInt, pbSecurityId2: CPointer&lt;*&gt;?, dwLen2: UInt, dwReserved: UInt): Int<br>fun CompareSecurityIds(pbSecurityId1: CValuesRef&lt;*&gt;?, dwLen1: UInt, pbSecurityId2: CValuesRef&lt;*&gt;?, dwLen2: UInt, dwReserved: UInt): Int</code></div>
+<div class="d" id="CompatFlagsFromClsid"><code>fun CompatFlagsFromClsid(pclsid: CPointer&lt;*&gt;?, pdwCompatFlags: CPointer&lt;*&gt;?, pdwMiscStatusFlags: CPointer&lt;*&gt;?): Int<br>fun CompatFlagsFromClsid(pclsid: CValuesRef&lt;*&gt;?, pdwCompatFlags: CValuesRef&lt;*&gt;?, pdwMiscStatusFlags: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetAccessForIEAppContainer"><code>fun SetAccessForIEAppContainer(hObject: CPointer&lt;*&gt;?, ieObjectType: Int, dwAccessMask: UInt): Int<br>fun SetAccessForIEAppContainer(hObject: CValuesRef&lt;*&gt;?, ieObjectType: Int, dwAccessMask: UInt): Int</code></div>
+<div class="d" id="HlinkSimpleNavigateToString"><code>fun HlinkSimpleNavigateToString(szTarget: CPointer&lt;*&gt;?, szLocation: CPointer&lt;*&gt;?, szTargetFrameName: CPointer&lt;*&gt;?, pUnk: CPointer&lt;*&gt;?, pbc: CPointer&lt;*&gt;?, param5: CPointer&lt;*&gt;?, grfHLNF: UInt, dwReserved: UInt): Int<br>fun HlinkSimpleNavigateToString(szTarget: CValuesRef&lt;*&gt;?, szLocation: CValuesRef&lt;*&gt;?, szTargetFrameName: CValuesRef&lt;*&gt;?, pUnk: CValuesRef&lt;*&gt;?, pbc: CValuesRef&lt;*&gt;?, param5: CValuesRef&lt;*&gt;?, grfHLNF: UInt, dwReserved: UInt): Int</code></div>
+<div class="d" id="HlinkSimpleNavigateToMoniker"><code>fun HlinkSimpleNavigateToMoniker(pmkTarget: CPointer&lt;*&gt;?, szLocation: CPointer&lt;*&gt;?, szTargetFrameName: CPointer&lt;*&gt;?, pUnk: CPointer&lt;*&gt;?, pbc: CPointer&lt;*&gt;?, param5: CPointer&lt;*&gt;?, grfHLNF: UInt, dwReserved: UInt): Int<br>fun HlinkSimpleNavigateToMoniker(pmkTarget: CValuesRef&lt;*&gt;?, szLocation: CValuesRef&lt;*&gt;?, szTargetFrameName: CValuesRef&lt;*&gt;?, pUnk: CValuesRef&lt;*&gt;?, pbc: CValuesRef&lt;*&gt;?, param5: CValuesRef&lt;*&gt;?, grfHLNF: UInt, dwReserved: UInt): Int</code></div>
+<div class="d" id="URLOpenStreamA"><code>fun URLOpenStreamA(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: UInt, param3: CPointer&lt;*&gt;?): Int<br>fun URLOpenStreamA(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: UInt, param3: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="URLOpenStreamW"><code>fun URLOpenStreamW(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: UInt, param3: CPointer&lt;*&gt;?): Int<br>fun URLOpenStreamW(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: UInt, param3: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="URLOpenPullStreamA"><code>fun URLOpenPullStreamA(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: UInt, param3: CPointer&lt;*&gt;?): Int<br>fun URLOpenPullStreamA(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: UInt, param3: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="URLOpenPullStreamW"><code>fun URLOpenPullStreamW(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: UInt, param3: CPointer&lt;*&gt;?): Int<br>fun URLOpenPullStreamW(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: UInt, param3: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="URLDownloadToFileA"><code>fun URLDownloadToFileA(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: CPointer&lt;*&gt;?, param3: UInt, param4: CPointer&lt;*&gt;?): Int<br>fun URLDownloadToFileA(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: CValuesRef&lt;*&gt;?, param3: UInt, param4: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="URLDownloadToFileW"><code>fun URLDownloadToFileW(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: CPointer&lt;*&gt;?, param3: UInt, param4: CPointer&lt;*&gt;?): Int<br>fun URLDownloadToFileW(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: CValuesRef&lt;*&gt;?, param3: UInt, param4: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="URLDownloadToCacheFileA"><code>fun URLDownloadToCacheFileA(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: CPointer&lt;*&gt;?, cchFileName: UInt, param4: UInt, param5: CPointer&lt;*&gt;?): Int<br>fun URLDownloadToCacheFileA(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: CValuesRef&lt;*&gt;?, cchFileName: UInt, param4: UInt, param5: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="URLDownloadToCacheFileW"><code>fun URLDownloadToCacheFileW(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: CPointer&lt;*&gt;?, cchFileName: UInt, param4: UInt, param5: CPointer&lt;*&gt;?): Int<br>fun URLDownloadToCacheFileW(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: CValuesRef&lt;*&gt;?, cchFileName: UInt, param4: UInt, param5: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="URLOpenBlockingStreamA"><code>fun URLOpenBlockingStreamA(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: CPointer&lt;*&gt;?, param3: UInt, param4: CPointer&lt;*&gt;?): Int<br>fun URLOpenBlockingStreamA(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: CValuesRef&lt;*&gt;?, param3: UInt, param4: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="URLOpenBlockingStreamW"><code>fun URLOpenBlockingStreamW(param0: CPointer&lt;*&gt;?, param1: CPointer&lt;*&gt;?, param2: CPointer&lt;*&gt;?, param3: UInt, param4: CPointer&lt;*&gt;?): Int<br>fun URLOpenBlockingStreamW(param0: CValuesRef&lt;*&gt;?, param1: CValuesRef&lt;*&gt;?, param2: CValuesRef&lt;*&gt;?, param3: UInt, param4: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="HlinkGoBack"><code>fun HlinkGoBack(pUnk: CPointer&lt;*&gt;?): Int<br>fun HlinkGoBack(pUnk: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="HlinkGoForward"><code>fun HlinkGoForward(pUnk: CPointer&lt;*&gt;?): Int<br>fun HlinkGoForward(pUnk: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="HlinkNavigateString"><code>fun HlinkNavigateString(pUnk: CPointer&lt;*&gt;?, szTarget: CPointer&lt;*&gt;?): Int<br>fun HlinkNavigateString(pUnk: CValuesRef&lt;*&gt;?, szTarget: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="HlinkNavigateMoniker"><code>fun HlinkNavigateMoniker(pUnk: CPointer&lt;*&gt;?, pmkTarget: CPointer&lt;*&gt;?): Int<br>fun HlinkNavigateMoniker(pUnk: CValuesRef&lt;*&gt;?, pmkTarget: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CoInternetParseUrl"><code>fun CoInternetParseUrl(pwzUrl: CPointer&lt;*&gt;?, ParseAction: Int, dwFlags: UInt, pszResult: CPointer&lt;*&gt;?, cchResult: UInt, pcchResult: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun CoInternetParseUrl(pwzUrl: CValuesRef&lt;*&gt;?, ParseAction: Int, dwFlags: UInt, pszResult: CValuesRef&lt;*&gt;?, cchResult: UInt, pcchResult: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="CoInternetParseIUri"><code>fun CoInternetParseIUri(pIUri: CPointer&lt;*&gt;?, ParseAction: Int, dwFlags: UInt, pwzResult: CPointer&lt;*&gt;?, cchResult: UInt, pcchResult: CPointer&lt;*&gt;?, dwReserved: ULong): Int<br>fun CoInternetParseIUri(pIUri: CValuesRef&lt;*&gt;?, ParseAction: Int, dwFlags: UInt, pwzResult: CValuesRef&lt;*&gt;?, cchResult: UInt, pcchResult: CValuesRef&lt;*&gt;?, dwReserved: ULong): Int</code></div>
+<div class="d" id="CoInternetCombineUrl"><code>fun CoInternetCombineUrl(pwzBaseUrl: CPointer&lt;*&gt;?, pwzRelativeUrl: CPointer&lt;*&gt;?, dwCombineFlags: UInt, pszResult: CPointer&lt;*&gt;?, cchResult: UInt, pcchResult: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun CoInternetCombineUrl(pwzBaseUrl: CValuesRef&lt;*&gt;?, pwzRelativeUrl: CValuesRef&lt;*&gt;?, dwCombineFlags: UInt, pszResult: CValuesRef&lt;*&gt;?, cchResult: UInt, pcchResult: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="CoInternetCombineUrlEx"><code>fun CoInternetCombineUrlEx(pBaseUri: CPointer&lt;*&gt;?, pwzRelativeUrl: CPointer&lt;*&gt;?, dwCombineFlags: UInt, ppCombinedUri: CPointer&lt;*&gt;?, dwReserved: ULong): Int<br>fun CoInternetCombineUrlEx(pBaseUri: CValuesRef&lt;*&gt;?, pwzRelativeUrl: CValuesRef&lt;*&gt;?, dwCombineFlags: UInt, ppCombinedUri: CValuesRef&lt;*&gt;?, dwReserved: ULong): Int</code></div>
+<div class="d" id="CoInternetCombineIUri"><code>fun CoInternetCombineIUri(pBaseUri: CPointer&lt;*&gt;?, pRelativeUri: CPointer&lt;*&gt;?, dwCombineFlags: UInt, ppCombinedUri: CPointer&lt;*&gt;?, dwReserved: ULong): Int<br>fun CoInternetCombineIUri(pBaseUri: CValuesRef&lt;*&gt;?, pRelativeUri: CValuesRef&lt;*&gt;?, dwCombineFlags: UInt, ppCombinedUri: CValuesRef&lt;*&gt;?, dwReserved: ULong): Int</code></div>
+<div class="d" id="CoInternetCompareUrl"><code>fun CoInternetCompareUrl(pwzUrl1: CPointer&lt;*&gt;?, pwzUrl2: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun CoInternetCompareUrl(pwzUrl1: CValuesRef&lt;*&gt;?, pwzUrl2: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="CoInternetGetProtocolFlags"><code>fun CoInternetGetProtocolFlags(pwzUrl: CPointer&lt;*&gt;?, pdwFlags: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun CoInternetGetProtocolFlags(pwzUrl: CValuesRef&lt;*&gt;?, pdwFlags: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="CoInternetQueryInfo"><code>fun CoInternetQueryInfo(pwzUrl: CPointer&lt;*&gt;?, QueryOptions: Int, dwQueryFlags: UInt, pvBuffer: CPointer&lt;*&gt;?, cbBuffer: UInt, pcbBuffer: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun CoInternetQueryInfo(pwzUrl: CValuesRef&lt;*&gt;?, QueryOptions: Int, dwQueryFlags: UInt, pvBuffer: CValuesRef&lt;*&gt;?, cbBuffer: UInt, pcbBuffer: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="CoInternetGetSession"><code>fun CoInternetGetSession(dwSessionMode: UInt, ppIInternetSession: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun CoInternetGetSession(dwSessionMode: UInt, ppIInternetSession: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="CoInternetGetSecurityUrl"><code>fun CoInternetGetSecurityUrl(pwszUrl: CPointer&lt;*&gt;?, ppwszSecUrl: CPointer&lt;*&gt;?, psuAction: Int, dwReserved: UInt): Int<br>fun CoInternetGetSecurityUrl(pwszUrl: CValuesRef&lt;*&gt;?, ppwszSecUrl: CValuesRef&lt;*&gt;?, psuAction: Int, dwReserved: UInt): Int</code></div>
+<div class="d" id="CoInternetGetSecurityUrlEx"><code>fun CoInternetGetSecurityUrlEx(pUri: CPointer&lt;*&gt;?, ppSecUri: CPointer&lt;*&gt;?, psuAction: Int, dwReserved: ULong): Int<br>fun CoInternetGetSecurityUrlEx(pUri: CValuesRef&lt;*&gt;?, ppSecUri: CValuesRef&lt;*&gt;?, psuAction: Int, dwReserved: ULong): Int</code></div>
+<div class="d" id="CoInternetSetFeatureEnabled"><code>fun CoInternetSetFeatureEnabled(FeatureEntry: Int, dwFlags: UInt, fEnable: Int): Int</code></div>
+<div class="d" id="CoInternetIsFeatureEnabled"><code>fun CoInternetIsFeatureEnabled(FeatureEntry: Int, dwFlags: UInt): Int</code></div>
+<div class="d" id="CoInternetIsFeatureEnabledForUrl"><code>fun CoInternetIsFeatureEnabledForUrl(FeatureEntry: Int, dwFlags: UInt, szURL: CPointer&lt;*&gt;?, pSecMgr: CPointer&lt;*&gt;?): Int<br>fun CoInternetIsFeatureEnabledForUrl(FeatureEntry: Int, dwFlags: UInt, szURL: CValuesRef&lt;*&gt;?, pSecMgr: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CoInternetIsFeatureEnabledForIUri"><code>fun CoInternetIsFeatureEnabledForIUri(FeatureEntry: Int, dwFlags: UInt, pIUri: CPointer&lt;*&gt;?, pSecMgr: CPointer&lt;*&gt;?): Int<br>fun CoInternetIsFeatureEnabledForIUri(FeatureEntry: Int, dwFlags: UInt, pIUri: CValuesRef&lt;*&gt;?, pSecMgr: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CoInternetIsFeatureZoneElevationEnabled"><code>fun CoInternetIsFeatureZoneElevationEnabled(szFromURL: CPointer&lt;*&gt;?, szToURL: CPointer&lt;*&gt;?, pSecMgr: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun CoInternetIsFeatureZoneElevationEnabled(szFromURL: CValuesRef&lt;*&gt;?, szToURL: CValuesRef&lt;*&gt;?, pSecMgr: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></div>
+<div class="d" id="CopyStgMedium"><code>fun CopyStgMedium(pcstgmedSrc: CPointer&lt;*&gt;?, pstgmedDest: CPointer&lt;*&gt;?): Int<br>fun CopyStgMedium(pcstgmedSrc: CValuesRef&lt;*&gt;?, pstgmedDest: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CopyBindInfo"><code>fun CopyBindInfo(pcbiSrc: CPointer&lt;*&gt;?, pbiDest: CPointer&lt;*&gt;?): Int<br>fun CopyBindInfo(pcbiSrc: CValuesRef&lt;*&gt;?, pbiDest: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ReleaseBindInfo"><code>fun ReleaseBindInfo(pbindinfo: CPointer&lt;*&gt;?): Unit<br>fun ReleaseBindInfo(pbindinfo: CValuesRef&lt;*&gt;?): Unit</code></div>
+<div class="d" id="IEGetUserPrivateNamespaceName"><code>fun IEGetUserPrivateNamespaceName(): COpaquePointer?</code></div>
+<div class="d" id="CoInternetCreateSecurityManager"><code>fun CoInternetCreateSecurityManager(pSP: CPointer&lt;*&gt;?, ppSM: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun CoInternetCreateSecurityManager(pSP: CValuesRef&lt;*&gt;?, ppSM: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="CoInternetCreateZoneManager"><code>fun CoInternetCreateZoneManager(pSP: CPointer&lt;*&gt;?, ppZM: CPointer&lt;*&gt;?, dwReserved: UInt): Int<br>fun CoInternetCreateZoneManager(pSP: CValuesRef&lt;*&gt;?, ppZM: CValuesRef&lt;*&gt;?, dwReserved: UInt): Int</code></div>
+<div class="d" id="GetSoftwareUpdateInfo"><code>fun GetSoftwareUpdateInfo(szDistUnit: CPointer&lt;*&gt;?, psdi: CPointer&lt;*&gt;?): Int<br>fun GetSoftwareUpdateInfo(szDistUnit: CValuesRef&lt;*&gt;?, psdi: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetSoftwareUpdateAdvertisementState"><code>fun SetSoftwareUpdateAdvertisementState(szDistUnit: CPointer&lt;*&gt;?, dwAdState: UInt, dwAdvertisedVersionMS: UInt, dwAdvertisedVersionLS: UInt): Int<br>fun SetSoftwareUpdateAdvertisementState(szDistUnit: CValuesRef&lt;*&gt;?, dwAdState: UInt, dwAdvertisedVersionMS: UInt, dwAdvertisedVersionLS: UInt): Int</code></div>
+<div class="d" id="IsLoggingEnabledA"><code>fun IsLoggingEnabledA(pszUrl: CPointer&lt;*&gt;?): Int<br>fun IsLoggingEnabledA(pszUrl: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IsLoggingEnabledW"><code>fun IsLoggingEnabledW(pwszUrl: CPointer&lt;*&gt;?): Int<br>fun IsLoggingEnabledW(pwszUrl: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WriteHitLogging"><code>fun WriteHitLogging(lpLogginginfo: CPointer&lt;*&gt;?): Int<br>fun WriteHitLogging(lpLogginginfo: CValuesRef&lt;*&gt;?): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="AUTHENTICATEF_PROXY"><code>const val AUTHENTICATEF_PROXY: Int = 1</code></div>
+<div class="d" id="AUTHENTICATEF_BASIC"><code>const val AUTHENTICATEF_BASIC: Int = 2</code></div>
+<div class="d" id="AUTHENTICATEF_HTTP"><code>const val AUTHENTICATEF_HTTP: Int = 4</code></div>
+<div class="d" id="MKSYS_URLMONIKER"><code>const val MKSYS_URLMONIKER: UInt = 0x6u</code></div>
+<div class="d" id="URL_MK_LEGACY"><code>const val URL_MK_LEGACY: UInt = 0x0u</code></div>
+<div class="d" id="URL_MK_UNIFORM"><code>const val URL_MK_UNIFORM: UInt = 0x1u</code></div>
+<div class="d" id="URL_MK_NO_CANONICALIZE"><code>const val URL_MK_NO_CANONICALIZE: UInt = 0x2u</code></div>
+<div class="d" id="FIEF_FLAG_FORCE_JITUI"><code>const val FIEF_FLAG_FORCE_JITUI: UInt = 0x1u</code></div>
+<div class="d" id="FIEF_FLAG_PEEK"><code>const val FIEF_FLAG_PEEK: UInt = 0x2u</code></div>
+<div class="d" id="FIEF_FLAG_SKIP_INSTALLED_VERSION_CHECK"><code>const val FIEF_FLAG_SKIP_INSTALLED_VERSION_CHECK: UInt = 0x4u</code></div>
+<div class="d" id="FIEF_FLAG_RESERVED_0"><code>const val FIEF_FLAG_RESERVED_0: UInt = 0x8u</code></div>
+<div class="d" id="FMFD_DEFAULT"><code>const val FMFD_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="FMFD_URLASFILENAME"><code>const val FMFD_URLASFILENAME: UInt = 0x1u</code></div>
+<div class="d" id="FMFD_ENABLEMIMESNIFFING"><code>const val FMFD_ENABLEMIMESNIFFING: UInt = 0x2u</code></div>
+<div class="d" id="FMFD_IGNOREMIMETEXTPLAIN"><code>const val FMFD_IGNOREMIMETEXTPLAIN: UInt = 0x4u</code></div>
+<div class="d" id="FMFD_SERVERMIME"><code>const val FMFD_SERVERMIME: UInt = 0x8u</code></div>
+<div class="d" id="FMFD_RESPECTTEXTPLAIN"><code>const val FMFD_RESPECTTEXTPLAIN: UInt = 0x10u</code></div>
+<div class="d" id="FMFD_RETURNUPDATEDIMGMIMES"><code>const val FMFD_RETURNUPDATEDIMGMIMES: UInt = 0x20u</code></div>
+<div class="d" id="FMFD_RESERVED_1"><code>const val FMFD_RESERVED_1: UInt = 0x40u</code></div>
+<div class="d" id="FMFD_RESERVED_2"><code>const val FMFD_RESERVED_2: UInt = 0x80u</code></div>
+<div class="d" id="UAS_EXACTLEGACY"><code>const val UAS_EXACTLEGACY: UInt = 0x1000u</code></div>
+<div class="d" id="URLMON_OPTION_USERAGENT"><code>const val URLMON_OPTION_USERAGENT: UInt = 0x10000001u</code></div>
+<div class="d" id="URLMON_OPTION_USERAGENT_REFRESH"><code>const val URLMON_OPTION_USERAGENT_REFRESH: UInt = 0x10000002u</code></div>
+<div class="d" id="URLMON_OPTION_URL_ENCODING"><code>const val URLMON_OPTION_URL_ENCODING: UInt = 0x10000004u</code></div>
+<div class="d" id="URLMON_OPTION_USE_BINDSTRINGCREDS"><code>const val URLMON_OPTION_USE_BINDSTRINGCREDS: UInt = 0x10000008u</code></div>
+<div class="d" id="URLMON_OPTION_USE_BROWSERAPPSDOCUMENTS"><code>const val URLMON_OPTION_USE_BROWSERAPPSDOCUMENTS: UInt = 0x10000010u</code></div>
+<div class="d" id="CF_NULL"><code>const val CF_NULL: UInt = 0x0u</code></div>
+<div class="d" id="MK_S_ASYNCHRONOUS"><code>const val MK_S_ASYNCHRONOUS: Int = 262632</code></div>
+<div class="d" id="S_ASYNCHRONOUS"><code>const val S_ASYNCHRONOUS: Int = 262632</code></div>
+<div class="d" id="E_PENDING"><code>const val E_PENDING: Int = -2147483638</code></div>
+<div class="d" id="INET_E_INVALID_URL"><code>const val INET_E_INVALID_URL: Int = -2146697214</code></div>
+<div class="d" id="INET_E_NO_SESSION"><code>const val INET_E_NO_SESSION: Int = -2146697213</code></div>
+<div class="d" id="INET_E_CANNOT_CONNECT"><code>const val INET_E_CANNOT_CONNECT: Int = -2146697212</code></div>
+<div class="d" id="INET_E_RESOURCE_NOT_FOUND"><code>const val INET_E_RESOURCE_NOT_FOUND: Int = -2146697211</code></div>
+<div class="d" id="INET_E_OBJECT_NOT_FOUND"><code>const val INET_E_OBJECT_NOT_FOUND: Int = -2146697210</code></div>
+<div class="d" id="INET_E_DATA_NOT_AVAILABLE"><code>const val INET_E_DATA_NOT_AVAILABLE: Int = -2146697209</code></div>
+<div class="d" id="INET_E_DOWNLOAD_FAILURE"><code>const val INET_E_DOWNLOAD_FAILURE: Int = -2146697208</code></div>
+<div class="d" id="INET_E_AUTHENTICATION_REQUIRED"><code>const val INET_E_AUTHENTICATION_REQUIRED: Int = -2146697207</code></div>
+<div class="d" id="INET_E_NO_VALID_MEDIA"><code>const val INET_E_NO_VALID_MEDIA: Int = -2146697206</code></div>
+<div class="d" id="INET_E_CONNECTION_TIMEOUT"><code>const val INET_E_CONNECTION_TIMEOUT: Int = -2146697205</code></div>
+<div class="d" id="INET_E_INVALID_REQUEST"><code>const val INET_E_INVALID_REQUEST: Int = -2146697204</code></div>
+<div class="d" id="INET_E_UNKNOWN_PROTOCOL"><code>const val INET_E_UNKNOWN_PROTOCOL: Int = -2146697203</code></div>
+<div class="d" id="INET_E_SECURITY_PROBLEM"><code>const val INET_E_SECURITY_PROBLEM: Int = -2146697202</code></div>
+<div class="d" id="INET_E_CANNOT_LOAD_DATA"><code>const val INET_E_CANNOT_LOAD_DATA: Int = -2146697201</code></div>
+<div class="d" id="INET_E_CANNOT_INSTANTIATE_OBJECT"><code>const val INET_E_CANNOT_INSTANTIATE_OBJECT: Int = -2146697200</code></div>
+<div class="d" id="INET_E_INVALID_CERTIFICATE"><code>const val INET_E_INVALID_CERTIFICATE: Int = -2146697191</code></div>
+<div class="d" id="INET_E_REDIRECT_FAILED"><code>const val INET_E_REDIRECT_FAILED: Int = -2146697196</code></div>
+<div class="d" id="INET_E_REDIRECT_TO_DIR"><code>const val INET_E_REDIRECT_TO_DIR: Int = -2146697195</code></div>
+<div class="d" id="INET_E_CANNOT_LOCK_REQUEST"><code>const val INET_E_CANNOT_LOCK_REQUEST: Int = -2146697194</code></div>
+<div class="d" id="INET_E_USE_EXTEND_BINDING"><code>const val INET_E_USE_EXTEND_BINDING: Int = -2146697193</code></div>
+<div class="d" id="INET_E_TERMINATED_BIND"><code>const val INET_E_TERMINATED_BIND: Int = -2146697192</code></div>
+<div class="d" id="INET_E_RESERVED_1"><code>const val INET_E_RESERVED_1: Int = -2146697190</code></div>
+<div class="d" id="INET_E_BLOCKED_REDIRECT_XSECURITYID"><code>const val INET_E_BLOCKED_REDIRECT_XSECURITYID: Int = -2146697189</code></div>
+<div class="d" id="INET_E_DOMINJECTIONVALIDATION"><code>const val INET_E_DOMINJECTIONVALIDATION: Int = -2146697188</code></div>
+<div class="d" id="INET_E_VTAB_SWITCH_FORCE_ENGINE"><code>const val INET_E_VTAB_SWITCH_FORCE_ENGINE: Int = -2146697187</code></div>
+<div class="d" id="INET_E_HSTS_CERTIFICATE_ERROR"><code>const val INET_E_HSTS_CERTIFICATE_ERROR: Int = -2146697186</code></div>
+<div class="d" id="INET_E_RESERVED_2"><code>const val INET_E_RESERVED_2: Int = -2146697185</code></div>
+<div class="d" id="INET_E_RESERVED_3"><code>const val INET_E_RESERVED_3: Int = -2146697184</code></div>
+<div class="d" id="INET_E_RESERVED_4"><code>const val INET_E_RESERVED_4: Int = -2146697183</code></div>
+<div class="d" id="INET_E_RESERVED_5"><code>const val INET_E_RESERVED_5: Int = -2146697182</code></div>
+<div class="d" id="INET_E_ERROR_FIRST"><code>const val INET_E_ERROR_FIRST: Int = -2146697214</code></div>
+<div class="d" id="INET_E_CODE_DOWNLOAD_DECLINED"><code>const val INET_E_CODE_DOWNLOAD_DECLINED: Int = -2146696960</code></div>
+<div class="d" id="INET_E_RESULT_DISPATCHED"><code>const val INET_E_RESULT_DISPATCHED: Int = -2146696704</code></div>
+<div class="d" id="INET_E_CANNOT_REPLACE_SFP_FILE"><code>const val INET_E_CANNOT_REPLACE_SFP_FILE: Int = -2146696448</code></div>
+<div class="d" id="INET_E_CODE_INSTALL_SUPPRESSED"><code>const val INET_E_CODE_INSTALL_SUPPRESSED: Int = -2146696192</code></div>
+<div class="d" id="INET_E_CODE_INSTALL_BLOCKED_BY_HASH_POLICY"><code>const val INET_E_CODE_INSTALL_BLOCKED_BY_HASH_POLICY: Int = -2146695936</code></div>
+<div class="d" id="INET_E_DOWNLOAD_BLOCKED_BY_INPRIVATE"><code>const val INET_E_DOWNLOAD_BLOCKED_BY_INPRIVATE: Int = -2146695935</code></div>
+<div class="d" id="INET_E_CODE_INSTALL_BLOCKED_IMMERSIVE"><code>const val INET_E_CODE_INSTALL_BLOCKED_IMMERSIVE: Int = -2146695934</code></div>
+<div class="d" id="INET_E_FORBIDFRAMING"><code>const val INET_E_FORBIDFRAMING: Int = -2146695933</code></div>
+<div class="d" id="INET_E_CODE_INSTALL_BLOCKED_ARM"><code>const val INET_E_CODE_INSTALL_BLOCKED_ARM: Int = -2146695932</code></div>
+<div class="d" id="INET_E_BLOCKED_PLUGGABLE_PROTOCOL"><code>const val INET_E_BLOCKED_PLUGGABLE_PROTOCOL: Int = -2146695931</code></div>
+<div class="d" id="INET_E_BLOCKED_ENHANCEDPROTECTEDMODE"><code>const val INET_E_BLOCKED_ENHANCEDPROTECTEDMODE: Int = -2146695930</code></div>
+<div class="d" id="INET_E_CODE_INSTALL_BLOCKED_BITNESS"><code>const val INET_E_CODE_INSTALL_BLOCKED_BITNESS: Int = -2146695929</code></div>
+<div class="d" id="INET_E_DOWNLOAD_BLOCKED_BY_CSP"><code>const val INET_E_DOWNLOAD_BLOCKED_BY_CSP: Int = -2146695928</code></div>
+<div class="d" id="INET_E_ERROR_LAST"><code>const val INET_E_ERROR_LAST: Int = -2146695928</code></div>
+<div class="d" id="Uri_DISPLAY_NO_FRAGMENT"><code>const val Uri_DISPLAY_NO_FRAGMENT: UInt = 0x1u</code></div>
+<div class="d" id="Uri_PUNYCODE_IDN_HOST"><code>const val Uri_PUNYCODE_IDN_HOST: UInt = 0x2u</code></div>
+<div class="d" id="Uri_DISPLAY_IDN_HOST"><code>const val Uri_DISPLAY_IDN_HOST: UInt = 0x4u</code></div>
+<div class="d" id="Uri_DISPLAY_NO_PUNYCODE"><code>const val Uri_DISPLAY_NO_PUNYCODE: UInt = 0x8u</code></div>
+<div class="d" id="Uri_ENCODING_USER_INFO_AND_PATH_IS_PERCENT_ENCODED_UTF8"><code>const val Uri_ENCODING_USER_INFO_AND_PATH_IS_PERCENT_ENCODED_UTF8: UInt = 0x1u</code></div>
+<div class="d" id="Uri_ENCODING_USER_INFO_AND_PATH_IS_CP"><code>const val Uri_ENCODING_USER_INFO_AND_PATH_IS_CP: UInt = 0x2u</code></div>
+<div class="d" id="Uri_ENCODING_HOST_IS_IDN"><code>const val Uri_ENCODING_HOST_IS_IDN: UInt = 0x4u</code></div>
+<div class="d" id="Uri_ENCODING_HOST_IS_PERCENT_ENCODED_UTF8"><code>const val Uri_ENCODING_HOST_IS_PERCENT_ENCODED_UTF8: UInt = 0x8u</code></div>
+<div class="d" id="Uri_ENCODING_HOST_IS_PERCENT_ENCODED_CP"><code>const val Uri_ENCODING_HOST_IS_PERCENT_ENCODED_CP: UInt = 0x10u</code></div>
+<div class="d" id="Uri_ENCODING_QUERY_AND_FRAGMENT_IS_PERCENT_ENCODED_UTF8"><code>const val Uri_ENCODING_QUERY_AND_FRAGMENT_IS_PERCENT_ENCODED_UTF8: UInt = 0x20u</code></div>
+<div class="d" id="Uri_ENCODING_QUERY_AND_FRAGMENT_IS_CP"><code>const val Uri_ENCODING_QUERY_AND_FRAGMENT_IS_CP: UInt = 0x40u</code></div>
+<div class="d" id="UriBuilder_USE_ORIGINAL_FLAGS"><code>const val UriBuilder_USE_ORIGINAL_FLAGS: UInt = 0x1u</code></div>
+<div class="d" id="WININETINFO_OPTION_LOCK_HANDLE"><code>const val WININETINFO_OPTION_LOCK_HANDLE: UInt = 0xfffeu</code></div>
+<div class="d" id="URLOSTRM_USECACHEDCOPY_ONLY"><code>const val URLOSTRM_USECACHEDCOPY_ONLY: UInt = 0x1u</code></div>
+<div class="d" id="URLOSTRM_USECACHEDCOPY"><code>const val URLOSTRM_USECACHEDCOPY: UInt = 0x2u</code></div>
+<div class="d" id="URLOSTRM_GETNEWESTVERSION"><code>const val URLOSTRM_GETNEWESTVERSION: UInt = 0x3u</code></div>
+<div class="d" id="SET_FEATURE_ON_THREAD"><code>const val SET_FEATURE_ON_THREAD: UInt = 0x1u</code></div>
+<div class="d" id="SET_FEATURE_ON_PROCESS"><code>const val SET_FEATURE_ON_PROCESS: UInt = 0x2u</code></div>
+<div class="d" id="SET_FEATURE_IN_REGISTRY"><code>const val SET_FEATURE_IN_REGISTRY: UInt = 0x4u</code></div>
+<div class="d" id="SET_FEATURE_ON_THREAD_LOCALMACHINE"><code>const val SET_FEATURE_ON_THREAD_LOCALMACHINE: UInt = 0x8u</code></div>
+<div class="d" id="SET_FEATURE_ON_THREAD_INTRANET"><code>const val SET_FEATURE_ON_THREAD_INTRANET: UInt = 0x10u</code></div>
+<div class="d" id="SET_FEATURE_ON_THREAD_TRUSTED"><code>const val SET_FEATURE_ON_THREAD_TRUSTED: UInt = 0x20u</code></div>
+<div class="d" id="SET_FEATURE_ON_THREAD_INTERNET"><code>const val SET_FEATURE_ON_THREAD_INTERNET: UInt = 0x40u</code></div>
+<div class="d" id="SET_FEATURE_ON_THREAD_RESTRICTED"><code>const val SET_FEATURE_ON_THREAD_RESTRICTED: UInt = 0x80u</code></div>
+<div class="d" id="GET_FEATURE_FROM_THREAD"><code>const val GET_FEATURE_FROM_THREAD: UInt = 0x1u</code></div>
+<div class="d" id="GET_FEATURE_FROM_PROCESS"><code>const val GET_FEATURE_FROM_PROCESS: UInt = 0x2u</code></div>
+<div class="d" id="GET_FEATURE_FROM_REGISTRY"><code>const val GET_FEATURE_FROM_REGISTRY: UInt = 0x4u</code></div>
+<div class="d" id="GET_FEATURE_FROM_THREAD_LOCALMACHINE"><code>const val GET_FEATURE_FROM_THREAD_LOCALMACHINE: UInt = 0x8u</code></div>
+<div class="d" id="GET_FEATURE_FROM_THREAD_INTRANET"><code>const val GET_FEATURE_FROM_THREAD_INTRANET: UInt = 0x10u</code></div>
+<div class="d" id="GET_FEATURE_FROM_THREAD_TRUSTED"><code>const val GET_FEATURE_FROM_THREAD_TRUSTED: UInt = 0x20u</code></div>
+<div class="d" id="GET_FEATURE_FROM_THREAD_INTERNET"><code>const val GET_FEATURE_FROM_THREAD_INTERNET: UInt = 0x40u</code></div>
+<div class="d" id="GET_FEATURE_FROM_THREAD_RESTRICTED"><code>const val GET_FEATURE_FROM_THREAD_RESTRICTED: UInt = 0x80u</code></div>
+<div class="d" id="INET_E_USE_DEFAULT_PROTOCOLHANDLER"><code>const val INET_E_USE_DEFAULT_PROTOCOLHANDLER: Int = -2146697199</code></div>
+<div class="d" id="INET_E_USE_DEFAULT_SETTING"><code>const val INET_E_USE_DEFAULT_SETTING: Int = -2146697198</code></div>
+<div class="d" id="INET_E_DEFAULT_ACTION"><code>const val INET_E_DEFAULT_ACTION: Int = -2146697199</code></div>
+<div class="d" id="INET_E_QUERYOPTION_UNKNOWN"><code>const val INET_E_QUERYOPTION_UNKNOWN: Int = -2146697197</code></div>
+<div class="d" id="INET_E_REDIRECTING"><code>const val INET_E_REDIRECTING: Int = -2146697196</code></div>
+<div class="d" id="PROTOCOLFLAG_NO_PICS_CHECK"><code>const val PROTOCOLFLAG_NO_PICS_CHECK: UInt = 0x1u</code></div>
+<div class="d" id="MUTZ_NOSAVEDFILECHECK"><code>const val MUTZ_NOSAVEDFILECHECK: UInt = 0x1u</code></div>
+<div class="d" id="MUTZ_ISFILE"><code>const val MUTZ_ISFILE: UInt = 0x2u</code></div>
+<div class="d" id="MUTZ_ACCEPT_WILDCARD_SCHEME"><code>const val MUTZ_ACCEPT_WILDCARD_SCHEME: UInt = 0x80u</code></div>
+<div class="d" id="MUTZ_ENFORCERESTRICTED"><code>const val MUTZ_ENFORCERESTRICTED: UInt = 0x100u</code></div>
+<div class="d" id="MUTZ_RESERVED"><code>const val MUTZ_RESERVED: UInt = 0x200u</code></div>
+<div class="d" id="MUTZ_REQUIRESAVEDFILECHECK"><code>const val MUTZ_REQUIRESAVEDFILECHECK: UInt = 0x400u</code></div>
+<div class="d" id="MUTZ_DONT_UNESCAPE"><code>const val MUTZ_DONT_UNESCAPE: UInt = 0x800u</code></div>
+<div class="d" id="MUTZ_DONT_USE_CACHE"><code>const val MUTZ_DONT_USE_CACHE: UInt = 0x1000u</code></div>
+<div class="d" id="MUTZ_FORCE_INTRANET_FLAGS"><code>const val MUTZ_FORCE_INTRANET_FLAGS: UInt = 0x2000u</code></div>
+<div class="d" id="MUTZ_IGNORE_ZONE_MAPPINGS"><code>const val MUTZ_IGNORE_ZONE_MAPPINGS: UInt = 0x4000u</code></div>
+<div class="d" id="MAX_SIZE_SECURITY_ID"><code>const val MAX_SIZE_SECURITY_ID: UInt = 0x200u</code></div>
+<div class="d" id="URLACTION_MIN"><code>const val URLACTION_MIN: UInt = 0x1000u</code></div>
+<div class="d" id="URLACTION_DOWNLOAD_MIN"><code>const val URLACTION_DOWNLOAD_MIN: UInt = 0x1000u</code></div>
+<div class="d" id="URLACTION_DOWNLOAD_SIGNED_ACTIVEX"><code>const val URLACTION_DOWNLOAD_SIGNED_ACTIVEX: UInt = 0x1001u</code></div>
+<div class="d" id="URLACTION_DOWNLOAD_UNSIGNED_ACTIVEX"><code>const val URLACTION_DOWNLOAD_UNSIGNED_ACTIVEX: UInt = 0x1004u</code></div>
+<div class="d" id="URLACTION_DOWNLOAD_CURR_MAX"><code>const val URLACTION_DOWNLOAD_CURR_MAX: UInt = 0x1004u</code></div>
+<div class="d" id="URLACTION_DOWNLOAD_MAX"><code>const val URLACTION_DOWNLOAD_MAX: UInt = 0x11ffu</code></div>
+<div class="d" id="URLACTION_ACTIVEX_MIN"><code>const val URLACTION_ACTIVEX_MIN: UInt = 0x1200u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_RUN"><code>const val URLACTION_ACTIVEX_RUN: UInt = 0x1200u</code></div>
+<div class="d" id="URLPOLICY_ACTIVEX_CHECK_LIST"><code>const val URLPOLICY_ACTIVEX_CHECK_LIST: UInt = 0x10000u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_OVERRIDE_OBJECT_SAFETY"><code>const val URLACTION_ACTIVEX_OVERRIDE_OBJECT_SAFETY: UInt = 0x1201u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_OVERRIDE_DATA_SAFETY"><code>const val URLACTION_ACTIVEX_OVERRIDE_DATA_SAFETY: UInt = 0x1202u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_OVERRIDE_SCRIPT_SAFETY"><code>const val URLACTION_ACTIVEX_OVERRIDE_SCRIPT_SAFETY: UInt = 0x1203u</code></div>
+<div class="d" id="URLACTION_SCRIPT_OVERRIDE_SAFETY"><code>const val URLACTION_SCRIPT_OVERRIDE_SAFETY: UInt = 0x1401u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_CONFIRM_NOOBJECTSAFETY"><code>const val URLACTION_ACTIVEX_CONFIRM_NOOBJECTSAFETY: UInt = 0x1204u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_TREATASUNTRUSTED"><code>const val URLACTION_ACTIVEX_TREATASUNTRUSTED: UInt = 0x1205u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_NO_WEBOC_SCRIPT"><code>const val URLACTION_ACTIVEX_NO_WEBOC_SCRIPT: UInt = 0x1206u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_OVERRIDE_REPURPOSEDETECTION"><code>const val URLACTION_ACTIVEX_OVERRIDE_REPURPOSEDETECTION: UInt = 0x1207u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_OVERRIDE_OPTIN"><code>const val URLACTION_ACTIVEX_OVERRIDE_OPTIN: UInt = 0x1208u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_SCRIPTLET_RUN"><code>const val URLACTION_ACTIVEX_SCRIPTLET_RUN: UInt = 0x1209u</code></div>
+<div class="d" id="URLACTION_ACTIVEX_DYNSRC_VIDEO_AND_ANIMATION"><code>const val URLACTION_ACTIVEX_DYNSRC_VIDEO_AND_ANIMATION: UInt = 0x120au</code></div>
+<div class="d" id="URLACTION_ACTIVEX_OVERRIDE_DOMAINLIST"><code>const val URLACTION_ACTIVEX_OVERRIDE_DOMAINLIST: UInt = 0x120bu</code></div>
+<div class="d" id="URLACTION_ACTIVEX_ALLOW_TDC"><code>const val URLACTION_ACTIVEX_ALLOW_TDC: UInt = 0x120cu</code></div>
+<div class="d" id="URLACTION_ACTIVEX_CURR_MAX"><code>const val URLACTION_ACTIVEX_CURR_MAX: UInt = 0x120cu</code></div>
+<div class="d" id="URLACTION_ACTIVEX_MAX"><code>const val URLACTION_ACTIVEX_MAX: UInt = 0x13ffu</code></div>
+<div class="d" id="URLACTION_SCRIPT_MIN"><code>const val URLACTION_SCRIPT_MIN: UInt = 0x1400u</code></div>
+<div class="d" id="URLACTION_SCRIPT_RUN"><code>const val URLACTION_SCRIPT_RUN: UInt = 0x1400u</code></div>
+<div class="d" id="URLACTION_SCRIPT_JAVA_USE"><code>const val URLACTION_SCRIPT_JAVA_USE: UInt = 0x1402u</code></div>
+<div class="d" id="URLACTION_SCRIPT_SAFE_ACTIVEX"><code>const val URLACTION_SCRIPT_SAFE_ACTIVEX: UInt = 0x1405u</code></div>
+<div class="d" id="URLACTION_CROSS_DOMAIN_DATA"><code>const val URLACTION_CROSS_DOMAIN_DATA: UInt = 0x1406u</code></div>
+<div class="d" id="URLACTION_SCRIPT_PASTE"><code>const val URLACTION_SCRIPT_PASTE: UInt = 0x1407u</code></div>
+<div class="d" id="URLACTION_ALLOW_XDOMAIN_SUBFRAME_RESIZE"><code>const val URLACTION_ALLOW_XDOMAIN_SUBFRAME_RESIZE: UInt = 0x1408u</code></div>
+<div class="d" id="URLACTION_SCRIPT_XSSFILTER"><code>const val URLACTION_SCRIPT_XSSFILTER: UInt = 0x1409u</code></div>
+<div class="d" id="URLACTION_SCRIPT_NAVIGATE"><code>const val URLACTION_SCRIPT_NAVIGATE: UInt = 0x140au</code></div>
+<div class="d" id="URLACTION_PLUGGABLE_PROTOCOL_XHR"><code>const val URLACTION_PLUGGABLE_PROTOCOL_XHR: UInt = 0x140bu</code></div>
+<div class="d" id="URLACTION_ALLOW_VBSCRIPT_IE"><code>const val URLACTION_ALLOW_VBSCRIPT_IE: UInt = 0x140cu</code></div>
+<div class="d" id="URLACTION_ALLOW_JSCRIPT_IE"><code>const val URLACTION_ALLOW_JSCRIPT_IE: UInt = 0x140du</code></div>
+<div class="d" id="URLACTION_SCRIPT_CURR_MAX"><code>const val URLACTION_SCRIPT_CURR_MAX: UInt = 0x140du</code></div>
+<div class="d" id="URLACTION_SCRIPT_MAX"><code>const val URLACTION_SCRIPT_MAX: UInt = 0x15ffu</code></div>
+<div class="d" id="URLACTION_HTML_MIN"><code>const val URLACTION_HTML_MIN: UInt = 0x1600u</code></div>
+<div class="d" id="URLACTION_HTML_SUBMIT_FORMS"><code>const val URLACTION_HTML_SUBMIT_FORMS: UInt = 0x1601u</code></div>
+<div class="d" id="URLACTION_HTML_SUBMIT_FORMS_FROM"><code>const val URLACTION_HTML_SUBMIT_FORMS_FROM: UInt = 0x1602u</code></div>
+<div class="d" id="URLACTION_HTML_SUBMIT_FORMS_TO"><code>const val URLACTION_HTML_SUBMIT_FORMS_TO: UInt = 0x1603u</code></div>
+<div class="d" id="URLACTION_HTML_FONT_DOWNLOAD"><code>const val URLACTION_HTML_FONT_DOWNLOAD: UInt = 0x1604u</code></div>
+<div class="d" id="URLACTION_HTML_JAVA_RUN"><code>const val URLACTION_HTML_JAVA_RUN: UInt = 0x1605u</code></div>
+<div class="d" id="URLACTION_HTML_USERDATA_SAVE"><code>const val URLACTION_HTML_USERDATA_SAVE: UInt = 0x1606u</code></div>
+<div class="d" id="URLACTION_HTML_SUBFRAME_NAVIGATE"><code>const val URLACTION_HTML_SUBFRAME_NAVIGATE: UInt = 0x1607u</code></div>
+<div class="d" id="URLACTION_HTML_META_REFRESH"><code>const val URLACTION_HTML_META_REFRESH: UInt = 0x1608u</code></div>
+<div class="d" id="URLACTION_HTML_MIXED_CONTENT"><code>const val URLACTION_HTML_MIXED_CONTENT: UInt = 0x1609u</code></div>
+<div class="d" id="URLACTION_HTML_INCLUDE_FILE_PATH"><code>const val URLACTION_HTML_INCLUDE_FILE_PATH: UInt = 0x160au</code></div>
+<div class="d" id="URLACTION_HTML_ALLOW_INJECTED_DYNAMIC_HTML"><code>const val URLACTION_HTML_ALLOW_INJECTED_DYNAMIC_HTML: UInt = 0x160bu</code></div>
+<div class="d" id="URLACTION_HTML_REQUIRE_UTF8_DOCUMENT_CODEPAGE"><code>const val URLACTION_HTML_REQUIRE_UTF8_DOCUMENT_CODEPAGE: UInt = 0x160cu</code></div>
+<div class="d" id="URLACTION_HTML_ALLOW_CROSS_DOMAIN_CANVAS"><code>const val URLACTION_HTML_ALLOW_CROSS_DOMAIN_CANVAS: UInt = 0x160du</code></div>
+<div class="d" id="URLACTION_HTML_ALLOW_WINDOW_CLOSE"><code>const val URLACTION_HTML_ALLOW_WINDOW_CLOSE: UInt = 0x160eu</code></div>
+<div class="d" id="URLACTION_HTML_ALLOW_CROSS_DOMAIN_WEBWORKER"><code>const val URLACTION_HTML_ALLOW_CROSS_DOMAIN_WEBWORKER: UInt = 0x160fu</code></div>
+<div class="d" id="URLACTION_HTML_ALLOW_CROSS_DOMAIN_TEXTTRACK"><code>const val URLACTION_HTML_ALLOW_CROSS_DOMAIN_TEXTTRACK: UInt = 0x1610u</code></div>
+<div class="d" id="URLACTION_HTML_ALLOW_INDEXEDDB"><code>const val URLACTION_HTML_ALLOW_INDEXEDDB: UInt = 0x1611u</code></div>
+<div class="d" id="URLACTION_HTML_MAX"><code>const val URLACTION_HTML_MAX: UInt = 0x17ffu</code></div>
+<div class="d" id="URLACTION_SHELL_MIN"><code>const val URLACTION_SHELL_MIN: UInt = 0x1800u</code></div>
+<div class="d" id="URLACTION_SHELL_INSTALL_DTITEMS"><code>const val URLACTION_SHELL_INSTALL_DTITEMS: UInt = 0x1800u</code></div>
+<div class="d" id="URLACTION_SHELL_MOVE_OR_COPY"><code>const val URLACTION_SHELL_MOVE_OR_COPY: UInt = 0x1802u</code></div>
+<div class="d" id="URLACTION_SHELL_FILE_DOWNLOAD"><code>const val URLACTION_SHELL_FILE_DOWNLOAD: UInt = 0x1803u</code></div>
+<div class="d" id="URLACTION_SHELL_VERB"><code>const val URLACTION_SHELL_VERB: UInt = 0x1804u</code></div>
+<div class="d" id="URLACTION_SHELL_WEBVIEW_VERB"><code>const val URLACTION_SHELL_WEBVIEW_VERB: UInt = 0x1805u</code></div>
+<div class="d" id="URLACTION_SHELL_SHELLEXECUTE"><code>const val URLACTION_SHELL_SHELLEXECUTE: UInt = 0x1806u</code></div>
+<div class="d" id="URLACTION_SHELL_EXECUTE_HIGHRISK"><code>const val URLACTION_SHELL_EXECUTE_HIGHRISK: UInt = 0x1806u</code></div>
+<div class="d" id="URLACTION_SHELL_EXECUTE_MODRISK"><code>const val URLACTION_SHELL_EXECUTE_MODRISK: UInt = 0x1807u</code></div>
+<div class="d" id="URLACTION_SHELL_EXECUTE_LOWRISK"><code>const val URLACTION_SHELL_EXECUTE_LOWRISK: UInt = 0x1808u</code></div>
+<div class="d" id="URLACTION_SHELL_POPUPMGR"><code>const val URLACTION_SHELL_POPUPMGR: UInt = 0x1809u</code></div>
+<div class="d" id="URLACTION_SHELL_RTF_OBJECTS_LOAD"><code>const val URLACTION_SHELL_RTF_OBJECTS_LOAD: UInt = 0x180au</code></div>
+<div class="d" id="URLACTION_SHELL_ENHANCED_DRAGDROP_SECURITY"><code>const val URLACTION_SHELL_ENHANCED_DRAGDROP_SECURITY: UInt = 0x180bu</code></div>
+<div class="d" id="URLACTION_SHELL_EXTENSIONSECURITY"><code>const val URLACTION_SHELL_EXTENSIONSECURITY: UInt = 0x180cu</code></div>
+<div class="d" id="URLACTION_SHELL_SECURE_DRAGSOURCE"><code>const val URLACTION_SHELL_SECURE_DRAGSOURCE: UInt = 0x180du</code></div>
+<div class="d" id="URLACTION_SHELL_REMOTEQUERY"><code>const val URLACTION_SHELL_REMOTEQUERY: UInt = 0x180eu</code></div>
+<div class="d" id="URLACTION_SHELL_PREVIEW"><code>const val URLACTION_SHELL_PREVIEW: UInt = 0x180fu</code></div>
+<div class="d" id="URLACTION_SHELL_SHARE"><code>const val URLACTION_SHELL_SHARE: UInt = 0x1810u</code></div>
+<div class="d" id="URLACTION_SHELL_ALLOW_CROSS_SITE_SHARE"><code>const val URLACTION_SHELL_ALLOW_CROSS_SITE_SHARE: UInt = 0x1811u</code></div>
+<div class="d" id="URLACTION_SHELL_TOCTOU_RISK"><code>const val URLACTION_SHELL_TOCTOU_RISK: UInt = 0x1812u</code></div>
+<div class="d" id="URLACTION_SHELL_CURR_MAX"><code>const val URLACTION_SHELL_CURR_MAX: UInt = 0x1812u</code></div>
+<div class="d" id="URLACTION_SHELL_MAX"><code>const val URLACTION_SHELL_MAX: UInt = 0x19ffu</code></div>
+<div class="d" id="URLACTION_NETWORK_MIN"><code>const val URLACTION_NETWORK_MIN: UInt = 0x1a00u</code></div>
+<div class="d" id="URLACTION_CREDENTIALS_USE"><code>const val URLACTION_CREDENTIALS_USE: UInt = 0x1a00u</code></div>
+<div class="d" id="URLPOLICY_CREDENTIALS_SILENT_LOGON_OK"><code>const val URLPOLICY_CREDENTIALS_SILENT_LOGON_OK: UInt = 0x0u</code></div>
+<div class="d" id="URLPOLICY_CREDENTIALS_MUST_PROMPT_USER"><code>const val URLPOLICY_CREDENTIALS_MUST_PROMPT_USER: UInt = 0x10000u</code></div>
+<div class="d" id="URLPOLICY_CREDENTIALS_CONDITIONAL_PROMPT"><code>const val URLPOLICY_CREDENTIALS_CONDITIONAL_PROMPT: UInt = 0x20000u</code></div>
+<div class="d" id="URLPOLICY_CREDENTIALS_ANONYMOUS_ONLY"><code>const val URLPOLICY_CREDENTIALS_ANONYMOUS_ONLY: UInt = 0x30000u</code></div>
+<div class="d" id="URLACTION_AUTHENTICATE_CLIENT"><code>const val URLACTION_AUTHENTICATE_CLIENT: UInt = 0x1a01u</code></div>
+<div class="d" id="URLPOLICY_AUTHENTICATE_CLEARTEXT_OK"><code>const val URLPOLICY_AUTHENTICATE_CLEARTEXT_OK: UInt = 0x0u</code></div>
+<div class="d" id="URLPOLICY_AUTHENTICATE_CHALLENGE_RESPONSE"><code>const val URLPOLICY_AUTHENTICATE_CHALLENGE_RESPONSE: UInt = 0x10000u</code></div>
+<div class="d" id="URLPOLICY_AUTHENTICATE_MUTUAL_ONLY"><code>const val URLPOLICY_AUTHENTICATE_MUTUAL_ONLY: UInt = 0x30000u</code></div>
+<div class="d" id="URLACTION_COOKIES"><code>const val URLACTION_COOKIES: UInt = 0x1a02u</code></div>
+<div class="d" id="URLACTION_COOKIES_SESSION"><code>const val URLACTION_COOKIES_SESSION: UInt = 0x1a03u</code></div>
+<div class="d" id="URLACTION_CLIENT_CERT_PROMPT"><code>const val URLACTION_CLIENT_CERT_PROMPT: UInt = 0x1a04u</code></div>
+<div class="d" id="URLACTION_COOKIES_THIRD_PARTY"><code>const val URLACTION_COOKIES_THIRD_PARTY: UInt = 0x1a05u</code></div>
+<div class="d" id="URLACTION_COOKIES_SESSION_THIRD_PARTY"><code>const val URLACTION_COOKIES_SESSION_THIRD_PARTY: UInt = 0x1a06u</code></div>
+<div class="d" id="URLACTION_COOKIES_ENABLED"><code>const val URLACTION_COOKIES_ENABLED: UInt = 0x1a10u</code></div>
+<div class="d" id="URLACTION_NETWORK_CURR_MAX"><code>const val URLACTION_NETWORK_CURR_MAX: UInt = 0x1a10u</code></div>
+<div class="d" id="URLACTION_NETWORK_MAX"><code>const val URLACTION_NETWORK_MAX: UInt = 0x1bffu</code></div>
+<div class="d" id="URLACTION_JAVA_MIN"><code>const val URLACTION_JAVA_MIN: UInt = 0x1c00u</code></div>
+<div class="d" id="URLACTION_JAVA_PERMISSIONS"><code>const val URLACTION_JAVA_PERMISSIONS: UInt = 0x1c00u</code></div>
+<div class="d" id="URLPOLICY_JAVA_PROHIBIT"><code>const val URLPOLICY_JAVA_PROHIBIT: UInt = 0x0u</code></div>
+<div class="d" id="URLPOLICY_JAVA_HIGH"><code>const val URLPOLICY_JAVA_HIGH: UInt = 0x10000u</code></div>
+<div class="d" id="URLPOLICY_JAVA_MEDIUM"><code>const val URLPOLICY_JAVA_MEDIUM: UInt = 0x20000u</code></div>
+<div class="d" id="URLPOLICY_JAVA_LOW"><code>const val URLPOLICY_JAVA_LOW: UInt = 0x30000u</code></div>
+<div class="d" id="URLPOLICY_JAVA_CUSTOM"><code>const val URLPOLICY_JAVA_CUSTOM: UInt = 0x800000u</code></div>
+<div class="d" id="URLACTION_JAVA_CURR_MAX"><code>const val URLACTION_JAVA_CURR_MAX: UInt = 0x1c00u</code></div>
+<div class="d" id="URLACTION_JAVA_MAX"><code>const val URLACTION_JAVA_MAX: UInt = 0x1cffu</code></div>
+<div class="d" id="URLACTION_INFODELIVERY_MIN"><code>const val URLACTION_INFODELIVERY_MIN: UInt = 0x1d00u</code></div>
+<div class="d" id="URLACTION_INFODELIVERY_NO_ADDING_CHANNELS"><code>const val URLACTION_INFODELIVERY_NO_ADDING_CHANNELS: UInt = 0x1d00u</code></div>
+<div class="d" id="URLACTION_INFODELIVERY_NO_EDITING_CHANNELS"><code>const val URLACTION_INFODELIVERY_NO_EDITING_CHANNELS: UInt = 0x1d01u</code></div>
+<div class="d" id="URLACTION_INFODELIVERY_NO_REMOVING_CHANNELS"><code>const val URLACTION_INFODELIVERY_NO_REMOVING_CHANNELS: UInt = 0x1d02u</code></div>
+<div class="d" id="URLACTION_INFODELIVERY_NO_ADDING_SUBSCRIPTIONS"><code>const val URLACTION_INFODELIVERY_NO_ADDING_SUBSCRIPTIONS: UInt = 0x1d03u</code></div>
+<div class="d" id="URLACTION_INFODELIVERY_NO_EDITING_SUBSCRIPTIONS"><code>const val URLACTION_INFODELIVERY_NO_EDITING_SUBSCRIPTIONS: UInt = 0x1d04u</code></div>
+<div class="d" id="URLACTION_INFODELIVERY_NO_REMOVING_SUBSCRIPTIONS"><code>const val URLACTION_INFODELIVERY_NO_REMOVING_SUBSCRIPTIONS: UInt = 0x1d05u</code></div>
+<div class="d" id="URLACTION_INFODELIVERY_NO_CHANNEL_LOGGING"><code>const val URLACTION_INFODELIVERY_NO_CHANNEL_LOGGING: UInt = 0x1d06u</code></div>
+<div class="d" id="URLACTION_INFODELIVERY_CURR_MAX"><code>const val URLACTION_INFODELIVERY_CURR_MAX: UInt = 0x1d06u</code></div>
+<div class="d" id="URLACTION_INFODELIVERY_MAX"><code>const val URLACTION_INFODELIVERY_MAX: UInt = 0x1dffu</code></div>
+<div class="d" id="URLACTION_CHANNEL_SOFTDIST_MIN"><code>const val URLACTION_CHANNEL_SOFTDIST_MIN: UInt = 0x1e00u</code></div>
+<div class="d" id="URLACTION_CHANNEL_SOFTDIST_PERMISSIONS"><code>const val URLACTION_CHANNEL_SOFTDIST_PERMISSIONS: UInt = 0x1e05u</code></div>
+<div class="d" id="URLPOLICY_CHANNEL_SOFTDIST_PROHIBIT"><code>const val URLPOLICY_CHANNEL_SOFTDIST_PROHIBIT: UInt = 0x10000u</code></div>
+<div class="d" id="URLPOLICY_CHANNEL_SOFTDIST_PRECACHE"><code>const val URLPOLICY_CHANNEL_SOFTDIST_PRECACHE: UInt = 0x20000u</code></div>
+<div class="d" id="URLPOLICY_CHANNEL_SOFTDIST_AUTOINSTALL"><code>const val URLPOLICY_CHANNEL_SOFTDIST_AUTOINSTALL: UInt = 0x30000u</code></div>
+<div class="d" id="URLACTION_CHANNEL_SOFTDIST_MAX"><code>const val URLACTION_CHANNEL_SOFTDIST_MAX: UInt = 0x1effu</code></div>
+<div class="d" id="URLACTION_DOTNET_USERCONTROLS"><code>const val URLACTION_DOTNET_USERCONTROLS: UInt = 0x2005u</code></div>
+<div class="d" id="URLACTION_BEHAVIOR_MIN"><code>const val URLACTION_BEHAVIOR_MIN: UInt = 0x2000u</code></div>
+<div class="d" id="URLACTION_BEHAVIOR_RUN"><code>const val URLACTION_BEHAVIOR_RUN: UInt = 0x2000u</code></div>
+<div class="d" id="URLPOLICY_BEHAVIOR_CHECK_LIST"><code>const val URLPOLICY_BEHAVIOR_CHECK_LIST: UInt = 0x10000u</code></div>
+<div class="d" id="URLACTION_FEATURE_MIN"><code>const val URLACTION_FEATURE_MIN: UInt = 0x2100u</code></div>
+<div class="d" id="URLACTION_FEATURE_MIME_SNIFFING"><code>const val URLACTION_FEATURE_MIME_SNIFFING: UInt = 0x2100u</code></div>
+<div class="d" id="URLACTION_FEATURE_ZONE_ELEVATION"><code>const val URLACTION_FEATURE_ZONE_ELEVATION: UInt = 0x2101u</code></div>
+<div class="d" id="URLACTION_FEATURE_WINDOW_RESTRICTIONS"><code>const val URLACTION_FEATURE_WINDOW_RESTRICTIONS: UInt = 0x2102u</code></div>
+<div class="d" id="URLACTION_FEATURE_SCRIPT_STATUS_BAR"><code>const val URLACTION_FEATURE_SCRIPT_STATUS_BAR: UInt = 0x2103u</code></div>
+<div class="d" id="URLACTION_FEATURE_FORCE_ADDR_AND_STATUS"><code>const val URLACTION_FEATURE_FORCE_ADDR_AND_STATUS: UInt = 0x2104u</code></div>
+<div class="d" id="URLACTION_FEATURE_BLOCK_INPUT_PROMPTS"><code>const val URLACTION_FEATURE_BLOCK_INPUT_PROMPTS: UInt = 0x2105u</code></div>
+<div class="d" id="URLACTION_FEATURE_DATA_BINDING"><code>const val URLACTION_FEATURE_DATA_BINDING: UInt = 0x2106u</code></div>
+<div class="d" id="URLACTION_FEATURE_CROSSDOMAIN_FOCUS_CHANGE"><code>const val URLACTION_FEATURE_CROSSDOMAIN_FOCUS_CHANGE: UInt = 0x2107u</code></div>
+<div class="d" id="URLACTION_AUTOMATIC_DOWNLOAD_UI_MIN"><code>const val URLACTION_AUTOMATIC_DOWNLOAD_UI_MIN: UInt = 0x2200u</code></div>
+<div class="d" id="URLACTION_AUTOMATIC_DOWNLOAD_UI"><code>const val URLACTION_AUTOMATIC_DOWNLOAD_UI: UInt = 0x2200u</code></div>
+<div class="d" id="URLACTION_AUTOMATIC_ACTIVEX_UI"><code>const val URLACTION_AUTOMATIC_ACTIVEX_UI: UInt = 0x2201u</code></div>
+<div class="d" id="URLACTION_ALLOW_RESTRICTEDPROTOCOLS"><code>const val URLACTION_ALLOW_RESTRICTEDPROTOCOLS: UInt = 0x2300u</code></div>
+<div class="d" id="URLACTION_ALLOW_APEVALUATION"><code>const val URLACTION_ALLOW_APEVALUATION: UInt = 0x2301u</code></div>
+<div class="d" id="URLACTION_ALLOW_XHR_EVALUATION"><code>const val URLACTION_ALLOW_XHR_EVALUATION: UInt = 0x2302u</code></div>
+<div class="d" id="URLACTION_WINDOWS_BROWSER_APPLICATIONS"><code>const val URLACTION_WINDOWS_BROWSER_APPLICATIONS: UInt = 0x2400u</code></div>
+<div class="d" id="URLACTION_XPS_DOCUMENTS"><code>const val URLACTION_XPS_DOCUMENTS: UInt = 0x2401u</code></div>
+<div class="d" id="URLACTION_LOOSE_XAML"><code>const val URLACTION_LOOSE_XAML: UInt = 0x2402u</code></div>
+<div class="d" id="URLACTION_LOWRIGHTS"><code>const val URLACTION_LOWRIGHTS: UInt = 0x2500u</code></div>
+<div class="d" id="URLACTION_WINFX_SETUP"><code>const val URLACTION_WINFX_SETUP: UInt = 0x2600u</code></div>
+<div class="d" id="URLACTION_INPRIVATE_BLOCKING"><code>const val URLACTION_INPRIVATE_BLOCKING: UInt = 0x2700u</code></div>
+<div class="d" id="URLACTION_ALLOW_AUDIO_VIDEO"><code>const val URLACTION_ALLOW_AUDIO_VIDEO: UInt = 0x2701u</code></div>
+<div class="d" id="URLACTION_ALLOW_ACTIVEX_FILTERING"><code>const val URLACTION_ALLOW_ACTIVEX_FILTERING: UInt = 0x2702u</code></div>
+<div class="d" id="URLACTION_ALLOW_STRUCTURED_STORAGE_SNIFFING"><code>const val URLACTION_ALLOW_STRUCTURED_STORAGE_SNIFFING: UInt = 0x2703u</code></div>
+<div class="d" id="URLACTION_ALLOW_AUDIO_VIDEO_PLUGINS"><code>const val URLACTION_ALLOW_AUDIO_VIDEO_PLUGINS: UInt = 0x2704u</code></div>
+<div class="d" id="URLACTION_ALLOW_ZONE_ELEVATION_VIA_OPT_OUT"><code>const val URLACTION_ALLOW_ZONE_ELEVATION_VIA_OPT_OUT: UInt = 0x2705u</code></div>
+<div class="d" id="URLACTION_ALLOW_ZONE_ELEVATION_OPT_OUT_ADDITION"><code>const val URLACTION_ALLOW_ZONE_ELEVATION_OPT_OUT_ADDITION: UInt = 0x2706u</code></div>
+<div class="d" id="URLACTION_ALLOW_CROSSDOMAIN_DROP_WITHIN_WINDOW"><code>const val URLACTION_ALLOW_CROSSDOMAIN_DROP_WITHIN_WINDOW: UInt = 0x2708u</code></div>
+<div class="d" id="URLACTION_ALLOW_CROSSDOMAIN_DROP_ACROSS_WINDOWS"><code>const val URLACTION_ALLOW_CROSSDOMAIN_DROP_ACROSS_WINDOWS: UInt = 0x2709u</code></div>
+<div class="d" id="URLACTION_ALLOW_CROSSDOMAIN_APPCACHE_MANIFEST"><code>const val URLACTION_ALLOW_CROSSDOMAIN_APPCACHE_MANIFEST: UInt = 0x270au</code></div>
+<div class="d" id="URLACTION_ALLOW_RENDER_LEGACY_DXTFILTERS"><code>const val URLACTION_ALLOW_RENDER_LEGACY_DXTFILTERS: UInt = 0x270bu</code></div>
+<div class="d" id="URLACTION_ALLOW_ANTIMALWARE_SCANNING_OF_ACTIVEX"><code>const val URLACTION_ALLOW_ANTIMALWARE_SCANNING_OF_ACTIVEX: UInt = 0x270cu</code></div>
+<div class="d" id="URLACTION_ALLOW_CSS_EXPRESSIONS"><code>const val URLACTION_ALLOW_CSS_EXPRESSIONS: UInt = 0x270du</code></div>
+<div class="d" id="URLPOLICY_ALLOW"><code>const val URLPOLICY_ALLOW: UInt = 0x0u</code></div>
+<div class="d" id="URLPOLICY_QUERY"><code>const val URLPOLICY_QUERY: UInt = 0x1u</code></div>
+<div class="d" id="URLPOLICY_DISALLOW"><code>const val URLPOLICY_DISALLOW: UInt = 0x3u</code></div>
+<div class="d" id="URLPOLICY_NOTIFY_ON_ALLOW"><code>const val URLPOLICY_NOTIFY_ON_ALLOW: UInt = 0x10u</code></div>
+<div class="d" id="URLPOLICY_NOTIFY_ON_DISALLOW"><code>const val URLPOLICY_NOTIFY_ON_DISALLOW: UInt = 0x20u</code></div>
+<div class="d" id="URLPOLICY_LOG_ON_ALLOW"><code>const val URLPOLICY_LOG_ON_ALLOW: UInt = 0x40u</code></div>
+<div class="d" id="URLPOLICY_LOG_ON_DISALLOW"><code>const val URLPOLICY_LOG_ON_DISALLOW: UInt = 0x80u</code></div>
+<div class="d" id="URLPOLICY_MASK_PERMISSIONS"><code>const val URLPOLICY_MASK_PERMISSIONS: UInt = 0xfu</code></div>
+<div class="d" id="URLPOLICY_DONTCHECKDLGBOX"><code>const val URLPOLICY_DONTCHECKDLGBOX: UInt = 0x100u</code></div>
+<div class="d" id="URLZONE_ESC_FLAG"><code>const val URLZONE_ESC_FLAG: UInt = 0x100u</code></div>
+<div class="d" id="SECURITY_IE_STATE_GREEN"><code>const val SECURITY_IE_STATE_GREEN: UInt = 0x0u</code></div>
+<div class="d" id="SECURITY_IE_STATE_RED"><code>const val SECURITY_IE_STATE_RED: UInt = 0x1u</code></div>
+<div class="d" id="SOFTDIST_FLAG_USAGE_EMAIL"><code>const val SOFTDIST_FLAG_USAGE_EMAIL: UInt = 0x1u</code></div>
+<div class="d" id="SOFTDIST_FLAG_USAGE_PRECACHE"><code>const val SOFTDIST_FLAG_USAGE_PRECACHE: UInt = 0x2u</code></div>
+<div class="d" id="SOFTDIST_FLAG_USAGE_AUTOINSTALL"><code>const val SOFTDIST_FLAG_USAGE_AUTOINSTALL: UInt = 0x4u</code></div>
+<div class="d" id="SOFTDIST_FLAG_DELETE_SUBSCRIPTION"><code>const val SOFTDIST_FLAG_DELETE_SUBSCRIPTION: UInt = 0x8u</code></div>
+<div class="d" id="SOFTDIST_ADSTATE_NONE"><code>const val SOFTDIST_ADSTATE_NONE: UInt = 0x0u</code></div>
+<div class="d" id="SOFTDIST_ADSTATE_AVAILABLE"><code>const val SOFTDIST_ADSTATE_AVAILABLE: UInt = 0x1u</code></div>
+<div class="d" id="SOFTDIST_ADSTATE_DOWNLOADED"><code>const val SOFTDIST_ADSTATE_DOWNLOADED: UInt = 0x2u</code></div>
+<div class="d" id="SOFTDIST_ADSTATE_INSTALLED"><code>const val SOFTDIST_ADSTATE_INSTALLED: UInt = 0x3u</code></div>
+<div class="d" id="CONFIRMSAFETYACTION_LOADOBJECT"><code>const val CONFIRMSAFETYACTION_LOADOBJECT: UInt = 0x1u</code></div>
+<div class="d" id="BINDF_ASYNCHRONOUS"><code>const val BINDF_ASYNCHRONOUS: Int = 1</code></div>
+<div class="d" id="BINDF_ASYNCSTORAGE"><code>const val BINDF_ASYNCSTORAGE: Int = 2</code></div>
+<div class="d" id="BINDF_NOPROGRESSIVERENDERING"><code>const val BINDF_NOPROGRESSIVERENDERING: Int = 4</code></div>
+<div class="d" id="BINDF_OFFLINEOPERATION"><code>const val BINDF_OFFLINEOPERATION: Int = 8</code></div>
+<div class="d" id="BINDF_GETNEWESTVERSION"><code>const val BINDF_GETNEWESTVERSION: Int = 16</code></div>
+<div class="d" id="BINDF_NOWRITECACHE"><code>const val BINDF_NOWRITECACHE: Int = 32</code></div>
+<div class="d" id="BINDF_NEEDFILE"><code>const val BINDF_NEEDFILE: Int = 64</code></div>
+<div class="d" id="BINDF_PULLDATA"><code>const val BINDF_PULLDATA: Int = 128</code></div>
+<div class="d" id="BINDF_IGNORESECURITYPROBLEM"><code>const val BINDF_IGNORESECURITYPROBLEM: Int = 256</code></div>
+<div class="d" id="BINDF_RESYNCHRONIZE"><code>const val BINDF_RESYNCHRONIZE: Int = 512</code></div>
+<div class="d" id="BINDF_HYPERLINK"><code>const val BINDF_HYPERLINK: Int = 1024</code></div>
+<div class="d" id="BINDF_NO_UI"><code>const val BINDF_NO_UI: Int = 2048</code></div>
+<div class="d" id="BINDF_SILENTOPERATION"><code>const val BINDF_SILENTOPERATION: Int = 4096</code></div>
+<div class="d" id="BINDF_PRAGMA_NO_CACHE"><code>const val BINDF_PRAGMA_NO_CACHE: Int = 8192</code></div>
+<div class="d" id="BINDF_GETCLASSOBJECT"><code>const val BINDF_GETCLASSOBJECT: Int = 16384</code></div>
+<div class="d" id="BINDF_RESERVED_1"><code>const val BINDF_RESERVED_1: Int = 32768</code></div>
+<div class="d" id="BINDF_FREE_THREADED"><code>const val BINDF_FREE_THREADED: Int = 65536</code></div>
+<div class="d" id="BINDF_DIRECT_READ"><code>const val BINDF_DIRECT_READ: Int = 131072</code></div>
+<div class="d" id="BINDF_FORMS_SUBMIT"><code>const val BINDF_FORMS_SUBMIT: Int = 262144</code></div>
+<div class="d" id="BINDF_GETFROMCACHE_IF_NET_FAIL"><code>const val BINDF_GETFROMCACHE_IF_NET_FAIL: Int = 524288</code></div>
+<div class="d" id="BINDF_FROMURLMON"><code>const val BINDF_FROMURLMON: Int = 1048576</code></div>
+<div class="d" id="BINDF_FWD_BACK"><code>const val BINDF_FWD_BACK: Int = 2097152</code></div>
+<div class="d" id="BINDF_PREFERDEFAULTHANDLER"><code>const val BINDF_PREFERDEFAULTHANDLER: Int = 4194304</code></div>
+<div class="d" id="BINDF_ENFORCERESTRICTED"><code>const val BINDF_ENFORCERESTRICTED: Int = 8388608</code></div>
+<div class="d" id="BINDF_RESERVED_2"><code>const val BINDF_RESERVED_2: Int = -2147483648</code></div>
+<div class="d" id="BINDF_RESERVED_3"><code>const val BINDF_RESERVED_3: Int = 16777216</code></div>
+<div class="d" id="BINDF_RESERVED_4"><code>const val BINDF_RESERVED_4: Int = 33554432</code></div>
+<div class="d" id="BINDF_RESERVED_5"><code>const val BINDF_RESERVED_5: Int = 67108864</code></div>
+<div class="d" id="BINDF_RESERVED_6"><code>const val BINDF_RESERVED_6: Int = 134217728</code></div>
+<div class="d" id="BINDF_RESERVED_7"><code>const val BINDF_RESERVED_7: Int = 1073741824</code></div>
+<div class="d" id="BINDF_RESERVED_8"><code>const val BINDF_RESERVED_8: Int = 536870912</code></div>
+<div class="d" id="BINDF2_DISABLEBASICOVERHTTP"><code>const val BINDF2_DISABLEBASICOVERHTTP: Int = 1</code></div>
+<div class="d" id="BINDF2_DISABLEAUTOCOOKIEHANDLING"><code>const val BINDF2_DISABLEAUTOCOOKIEHANDLING: Int = 2</code></div>
+<div class="d" id="BINDF2_READ_DATA_GREATER_THAN_4GB"><code>const val BINDF2_READ_DATA_GREATER_THAN_4GB: Int = 4</code></div>
+<div class="d" id="BINDF2_DISABLE_HTTP_REDIRECT_XSECURITYID"><code>const val BINDF2_DISABLE_HTTP_REDIRECT_XSECURITYID: Int = 8</code></div>
+<div class="d" id="BINDF2_SETDOWNLOADMODE"><code>const val BINDF2_SETDOWNLOADMODE: Int = 32</code></div>
+<div class="d" id="BINDF2_DISABLE_HTTP_REDIRECT_CACHING"><code>const val BINDF2_DISABLE_HTTP_REDIRECT_CACHING: Int = 64</code></div>
+<div class="d" id="BINDF2_KEEP_CALLBACK_MODULE_LOADED"><code>const val BINDF2_KEEP_CALLBACK_MODULE_LOADED: Int = 128</code></div>
+<div class="d" id="BINDF2_ALLOW_PROXY_CRED_PROMPT"><code>const val BINDF2_ALLOW_PROXY_CRED_PROMPT: Int = 256</code></div>
+<div class="d" id="BINDF2_RESERVED_17"><code>const val BINDF2_RESERVED_17: Int = 512</code></div>
+<div class="d" id="BINDF2_RESERVED_16"><code>const val BINDF2_RESERVED_16: Int = 1024</code></div>
+<div class="d" id="BINDF2_RESERVED_15"><code>const val BINDF2_RESERVED_15: Int = 2048</code></div>
+<div class="d" id="BINDF2_RESERVED_14"><code>const val BINDF2_RESERVED_14: Int = 4096</code></div>
+<div class="d" id="BINDF2_RESERVED_13"><code>const val BINDF2_RESERVED_13: Int = 8192</code></div>
+<div class="d" id="BINDF2_RESERVED_12"><code>const val BINDF2_RESERVED_12: Int = 16384</code></div>
+<div class="d" id="BINDF2_RESERVED_11"><code>const val BINDF2_RESERVED_11: Int = 32768</code></div>
+<div class="d" id="BINDF2_RESERVED_10"><code>const val BINDF2_RESERVED_10: Int = 65536</code></div>
+<div class="d" id="BINDF2_RESERVED_F"><code>const val BINDF2_RESERVED_F: Int = 131072</code></div>
+<div class="d" id="BINDF2_RESERVED_E"><code>const val BINDF2_RESERVED_E: Int = 262144</code></div>
+<div class="d" id="BINDF2_RESERVED_D"><code>const val BINDF2_RESERVED_D: Int = 524288</code></div>
+<div class="d" id="BINDF2_RESERVED_C"><code>const val BINDF2_RESERVED_C: Int = 1048576</code></div>
+<div class="d" id="BINDF2_RESERVED_B"><code>const val BINDF2_RESERVED_B: Int = 2097152</code></div>
+<div class="d" id="BINDF2_RESERVED_A"><code>const val BINDF2_RESERVED_A: Int = 4194304</code></div>
+<div class="d" id="BINDF2_RESERVED_9"><code>const val BINDF2_RESERVED_9: Int = 8388608</code></div>
+<div class="d" id="BINDF2_RESERVED_8"><code>const val BINDF2_RESERVED_8: Int = 16777216</code></div>
+<div class="d" id="BINDF2_RESERVED_7"><code>const val BINDF2_RESERVED_7: Int = 33554432</code></div>
+<div class="d" id="BINDF2_RESERVED_6"><code>const val BINDF2_RESERVED_6: Int = 67108864</code></div>
+<div class="d" id="BINDF2_RESERVED_5"><code>const val BINDF2_RESERVED_5: Int = 134217728</code></div>
+<div class="d" id="BINDF2_RESERVED_4"><code>const val BINDF2_RESERVED_4: Int = 268435456</code></div>
+<div class="d" id="BINDF2_RESERVED_3"><code>const val BINDF2_RESERVED_3: Int = 536870912</code></div>
+<div class="d" id="BINDF2_RESERVED_2"><code>const val BINDF2_RESERVED_2: Int = 1073741824</code></div>
+<div class="d" id="BINDF2_RESERVED_1"><code>const val BINDF2_RESERVED_1: Int = -2147483648</code></div>
+<div class="d" id="BINDHANDLETYPES_APPCACHE"><code>const val BINDHANDLETYPES_APPCACHE: Int = 0</code></div>
+<div class="d" id="BINDHANDLETYPES_DEPENDENCY"><code>const val BINDHANDLETYPES_DEPENDENCY: Int = 1</code></div>
+<div class="d" id="BINDHANDLETYPES_COUNT"><code>const val BINDHANDLETYPES_COUNT: Int = 2</code></div>
+<div class="d" id="BINDINFO_OPTIONS_WININETFLAG"><code>const val BINDINFO_OPTIONS_WININETFLAG: Int = 65536</code></div>
+<div class="d" id="BINDINFO_OPTIONS_ENABLE_UTF8"><code>const val BINDINFO_OPTIONS_ENABLE_UTF8: Int = 131072</code></div>
+<div class="d" id="BINDINFO_OPTIONS_DISABLE_UTF8"><code>const val BINDINFO_OPTIONS_DISABLE_UTF8: Int = 262144</code></div>
+<div class="d" id="BINDINFO_OPTIONS_USE_IE_ENCODING"><code>const val BINDINFO_OPTIONS_USE_IE_ENCODING: Int = 524288</code></div>
+<div class="d" id="BINDINFO_OPTIONS_BINDTOOBJECT"><code>const val BINDINFO_OPTIONS_BINDTOOBJECT: Int = 1048576</code></div>
+<div class="d" id="BINDINFO_OPTIONS_SECURITYOPTOUT"><code>const val BINDINFO_OPTIONS_SECURITYOPTOUT: Int = 2097152</code></div>
+<div class="d" id="BINDINFO_OPTIONS_IGNOREMIMETEXTPLAIN"><code>const val BINDINFO_OPTIONS_IGNOREMIMETEXTPLAIN: Int = 4194304</code></div>
+<div class="d" id="BINDINFO_OPTIONS_USEBINDSTRINGCREDS"><code>const val BINDINFO_OPTIONS_USEBINDSTRINGCREDS: Int = 8388608</code></div>
+<div class="d" id="BINDINFO_OPTIONS_IGNOREHTTPHTTPSREDIRECTS"><code>const val BINDINFO_OPTIONS_IGNOREHTTPHTTPSREDIRECTS: Int = 16777216</code></div>
+<div class="d" id="BINDINFO_OPTIONS_IGNORE_SSLERRORS_ONCE"><code>const val BINDINFO_OPTIONS_IGNORE_SSLERRORS_ONCE: Int = 33554432</code></div>
+<div class="d" id="BINDINFO_WPC_DOWNLOADBLOCKED"><code>const val BINDINFO_WPC_DOWNLOADBLOCKED: Int = 134217728</code></div>
+<div class="d" id="BINDINFO_WPC_LOGGING_ENABLED"><code>const val BINDINFO_WPC_LOGGING_ENABLED: Int = 268435456</code></div>
+<div class="d" id="BINDINFO_OPTIONS_ALLOWCONNECTDATA"><code>const val BINDINFO_OPTIONS_ALLOWCONNECTDATA: Int = 536870912</code></div>
+<div class="d" id="BINDINFO_OPTIONS_DISABLEAUTOREDIRECTS"><code>const val BINDINFO_OPTIONS_DISABLEAUTOREDIRECTS: Int = 1073741824</code></div>
+<div class="d" id="BINDINFO_OPTIONS_SHDOCVW_NAVIGATE"><code>const val BINDINFO_OPTIONS_SHDOCVW_NAVIGATE: Int = -2147483648</code></div>
+<div class="d" id="BINDSTATUS_FINDINGRESOURCE"><code>const val BINDSTATUS_FINDINGRESOURCE: Int = 1</code></div>
+<div class="d" id="BINDSTATUS_CONNECTING"><code>const val BINDSTATUS_CONNECTING: Int = 2</code></div>
+<div class="d" id="BINDSTATUS_REDIRECTING"><code>const val BINDSTATUS_REDIRECTING: Int = 3</code></div>
+<div class="d" id="BINDSTATUS_BEGINDOWNLOADDATA"><code>const val BINDSTATUS_BEGINDOWNLOADDATA: Int = 4</code></div>
+<div class="d" id="BINDSTATUS_DOWNLOADINGDATA"><code>const val BINDSTATUS_DOWNLOADINGDATA: Int = 5</code></div>
+<div class="d" id="BINDSTATUS_ENDDOWNLOADDATA"><code>const val BINDSTATUS_ENDDOWNLOADDATA: Int = 6</code></div>
+<div class="d" id="BINDSTATUS_BEGINDOWNLOADCOMPONENTS"><code>const val BINDSTATUS_BEGINDOWNLOADCOMPONENTS: Int = 7</code></div>
+<div class="d" id="BINDSTATUS_INSTALLINGCOMPONENTS"><code>const val BINDSTATUS_INSTALLINGCOMPONENTS: Int = 8</code></div>
+<div class="d" id="BINDSTATUS_ENDDOWNLOADCOMPONENTS"><code>const val BINDSTATUS_ENDDOWNLOADCOMPONENTS: Int = 9</code></div>
+<div class="d" id="BINDSTATUS_USINGCACHEDCOPY"><code>const val BINDSTATUS_USINGCACHEDCOPY: Int = 10</code></div>
+<div class="d" id="BINDSTATUS_SENDINGREQUEST"><code>const val BINDSTATUS_SENDINGREQUEST: Int = 11</code></div>
+<div class="d" id="BINDSTATUS_CLASSIDAVAILABLE"><code>const val BINDSTATUS_CLASSIDAVAILABLE: Int = 12</code></div>
+<div class="d" id="BINDSTATUS_MIMETYPEAVAILABLE"><code>const val BINDSTATUS_MIMETYPEAVAILABLE: Int = 13</code></div>
+<div class="d" id="BINDSTATUS_CACHEFILENAMEAVAILABLE"><code>const val BINDSTATUS_CACHEFILENAMEAVAILABLE: Int = 14</code></div>
+<div class="d" id="BINDSTATUS_BEGINSYNCOPERATION"><code>const val BINDSTATUS_BEGINSYNCOPERATION: Int = 15</code></div>
+<div class="d" id="BINDSTATUS_ENDSYNCOPERATION"><code>const val BINDSTATUS_ENDSYNCOPERATION: Int = 16</code></div>
+<div class="d" id="BINDSTATUS_BEGINUPLOADDATA"><code>const val BINDSTATUS_BEGINUPLOADDATA: Int = 17</code></div>
+<div class="d" id="BINDSTATUS_UPLOADINGDATA"><code>const val BINDSTATUS_UPLOADINGDATA: Int = 18</code></div>
+<div class="d" id="BINDSTATUS_ENDUPLOADDATA"><code>const val BINDSTATUS_ENDUPLOADDATA: Int = 19</code></div>
+<div class="d" id="BINDSTATUS_PROTOCOLCLASSID"><code>const val BINDSTATUS_PROTOCOLCLASSID: Int = 20</code></div>
+<div class="d" id="BINDSTATUS_ENCODING"><code>const val BINDSTATUS_ENCODING: Int = 21</code></div>
+<div class="d" id="BINDSTATUS_VERIFIEDMIMETYPEAVAILABLE"><code>const val BINDSTATUS_VERIFIEDMIMETYPEAVAILABLE: Int = 22</code></div>
+<div class="d" id="BINDSTATUS_CLASSINSTALLLOCATION"><code>const val BINDSTATUS_CLASSINSTALLLOCATION: Int = 23</code></div>
+<div class="d" id="BINDSTATUS_DECODING"><code>const val BINDSTATUS_DECODING: Int = 24</code></div>
+<div class="d" id="BINDSTATUS_LOADINGMIMEHANDLER"><code>const val BINDSTATUS_LOADINGMIMEHANDLER: Int = 25</code></div>
+<div class="d" id="BINDSTATUS_CONTENTDISPOSITIONATTACH"><code>const val BINDSTATUS_CONTENTDISPOSITIONATTACH: Int = 26</code></div>
+<div class="d" id="BINDSTATUS_FILTERREPORTMIMETYPE"><code>const val BINDSTATUS_FILTERREPORTMIMETYPE: Int = 27</code></div>
+<div class="d" id="BINDSTATUS_CLSIDCANINSTANTIATE"><code>const val BINDSTATUS_CLSIDCANINSTANTIATE: Int = 28</code></div>
+<div class="d" id="BINDSTATUS_IUNKNOWNAVAILABLE"><code>const val BINDSTATUS_IUNKNOWNAVAILABLE: Int = 29</code></div>
+<div class="d" id="BINDSTATUS_DIRECTBIND"><code>const val BINDSTATUS_DIRECTBIND: Int = 30</code></div>
+<div class="d" id="BINDSTATUS_RAWMIMETYPE"><code>const val BINDSTATUS_RAWMIMETYPE: Int = 31</code></div>
+<div class="d" id="BINDSTATUS_PROXYDETECTING"><code>const val BINDSTATUS_PROXYDETECTING: Int = 32</code></div>
+<div class="d" id="BINDSTATUS_ACCEPTRANGES"><code>const val BINDSTATUS_ACCEPTRANGES: Int = 33</code></div>
+<div class="d" id="BINDSTATUS_COOKIE_SENT"><code>const val BINDSTATUS_COOKIE_SENT: Int = 34</code></div>
+<div class="d" id="BINDSTATUS_COMPACT_POLICY_RECEIVED"><code>const val BINDSTATUS_COMPACT_POLICY_RECEIVED: Int = 35</code></div>
+<div class="d" id="BINDSTATUS_COOKIE_SUPPRESSED"><code>const val BINDSTATUS_COOKIE_SUPPRESSED: Int = 36</code></div>
+<div class="d" id="BINDSTATUS_COOKIE_STATE_UNKNOWN"><code>const val BINDSTATUS_COOKIE_STATE_UNKNOWN: Int = 37</code></div>
+<div class="d" id="BINDSTATUS_COOKIE_STATE_ACCEPT"><code>const val BINDSTATUS_COOKIE_STATE_ACCEPT: Int = 38</code></div>
+<div class="d" id="BINDSTATUS_COOKIE_STATE_REJECT"><code>const val BINDSTATUS_COOKIE_STATE_REJECT: Int = 39</code></div>
+<div class="d" id="BINDSTATUS_COOKIE_STATE_PROMPT"><code>const val BINDSTATUS_COOKIE_STATE_PROMPT: Int = 40</code></div>
+<div class="d" id="BINDSTATUS_COOKIE_STATE_LEASH"><code>const val BINDSTATUS_COOKIE_STATE_LEASH: Int = 41</code></div>
+<div class="d" id="BINDSTATUS_COOKIE_STATE_DOWNGRADE"><code>const val BINDSTATUS_COOKIE_STATE_DOWNGRADE: Int = 42</code></div>
+<div class="d" id="BINDSTATUS_POLICY_HREF"><code>const val BINDSTATUS_POLICY_HREF: Int = 43</code></div>
+<div class="d" id="BINDSTATUS_P3P_HEADER"><code>const val BINDSTATUS_P3P_HEADER: Int = 44</code></div>
+<div class="d" id="BINDSTATUS_SESSION_COOKIE_RECEIVED"><code>const val BINDSTATUS_SESSION_COOKIE_RECEIVED: Int = 45</code></div>
+<div class="d" id="BINDSTATUS_PERSISTENT_COOKIE_RECEIVED"><code>const val BINDSTATUS_PERSISTENT_COOKIE_RECEIVED: Int = 46</code></div>
+<div class="d" id="BINDSTATUS_SESSION_COOKIES_ALLOWED"><code>const val BINDSTATUS_SESSION_COOKIES_ALLOWED: Int = 47</code></div>
+<div class="d" id="BINDSTATUS_CACHECONTROL"><code>const val BINDSTATUS_CACHECONTROL: Int = 48</code></div>
+<div class="d" id="BINDSTATUS_CONTENTDISPOSITIONFILENAME"><code>const val BINDSTATUS_CONTENTDISPOSITIONFILENAME: Int = 49</code></div>
+<div class="d" id="BINDSTATUS_MIMETEXTPLAINMISMATCH"><code>const val BINDSTATUS_MIMETEXTPLAINMISMATCH: Int = 50</code></div>
+<div class="d" id="BINDSTATUS_PUBLISHERAVAILABLE"><code>const val BINDSTATUS_PUBLISHERAVAILABLE: Int = 51</code></div>
+<div class="d" id="BINDSTATUS_DISPLAYNAMEAVAILABLE"><code>const val BINDSTATUS_DISPLAYNAMEAVAILABLE: Int = 52</code></div>
+<div class="d" id="BINDSTATUS_SSLUX_NAVBLOCKED"><code>const val BINDSTATUS_SSLUX_NAVBLOCKED: Int = 53</code></div>
+<div class="d" id="BINDSTATUS_SERVER_MIMETYPEAVAILABLE"><code>const val BINDSTATUS_SERVER_MIMETYPEAVAILABLE: Int = 54</code></div>
+<div class="d" id="BINDSTATUS_SNIFFED_CLASSIDAVAILABLE"><code>const val BINDSTATUS_SNIFFED_CLASSIDAVAILABLE: Int = 55</code></div>
+<div class="d" id="BINDSTATUS_64BIT_PROGRESS"><code>const val BINDSTATUS_64BIT_PROGRESS: Int = 56</code></div>
+<div class="d" id="BINDSTATUS_LAST"><code>const val BINDSTATUS_LAST: Int = 56</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_0"><code>const val BINDSTATUS_RESERVED_0: Int = 57</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_1"><code>const val BINDSTATUS_RESERVED_1: Int = 58</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_2"><code>const val BINDSTATUS_RESERVED_2: Int = 59</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_3"><code>const val BINDSTATUS_RESERVED_3: Int = 60</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_4"><code>const val BINDSTATUS_RESERVED_4: Int = 61</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_5"><code>const val BINDSTATUS_RESERVED_5: Int = 62</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_6"><code>const val BINDSTATUS_RESERVED_6: Int = 63</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_7"><code>const val BINDSTATUS_RESERVED_7: Int = 64</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_8"><code>const val BINDSTATUS_RESERVED_8: Int = 65</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_9"><code>const val BINDSTATUS_RESERVED_9: Int = 66</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_A"><code>const val BINDSTATUS_RESERVED_A: Int = 67</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_B"><code>const val BINDSTATUS_RESERVED_B: Int = 68</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_C"><code>const val BINDSTATUS_RESERVED_C: Int = 69</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_D"><code>const val BINDSTATUS_RESERVED_D: Int = 70</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_E"><code>const val BINDSTATUS_RESERVED_E: Int = 71</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_F"><code>const val BINDSTATUS_RESERVED_F: Int = 72</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_10"><code>const val BINDSTATUS_RESERVED_10: Int = 73</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_11"><code>const val BINDSTATUS_RESERVED_11: Int = 74</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_12"><code>const val BINDSTATUS_RESERVED_12: Int = 75</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_13"><code>const val BINDSTATUS_RESERVED_13: Int = 76</code></div>
+<div class="d" id="BINDSTATUS_RESERVED_14"><code>const val BINDSTATUS_RESERVED_14: Int = 77</code></div>
+<div class="d" id="BINDSTATUS_LAST_PRIVATE"><code>const val BINDSTATUS_LAST_PRIVATE: Int = 77</code></div>
+<div class="d" id="BINDSTRING_HEADERS"><code>const val BINDSTRING_HEADERS: Int = 1</code></div>
+<div class="d" id="BINDSTRING_ACCEPT_MIMES"><code>const val BINDSTRING_ACCEPT_MIMES: Int = 2</code></div>
+<div class="d" id="BINDSTRING_EXTRA_URL"><code>const val BINDSTRING_EXTRA_URL: Int = 3</code></div>
+<div class="d" id="BINDSTRING_LANGUAGE"><code>const val BINDSTRING_LANGUAGE: Int = 4</code></div>
+<div class="d" id="BINDSTRING_USERNAME"><code>const val BINDSTRING_USERNAME: Int = 5</code></div>
+<div class="d" id="BINDSTRING_PASSWORD"><code>const val BINDSTRING_PASSWORD: Int = 6</code></div>
+<div class="d" id="BINDSTRING_UA_PIXELS"><code>const val BINDSTRING_UA_PIXELS: Int = 7</code></div>
+<div class="d" id="BINDSTRING_UA_COLOR"><code>const val BINDSTRING_UA_COLOR: Int = 8</code></div>
+<div class="d" id="BINDSTRING_OS"><code>const val BINDSTRING_OS: Int = 9</code></div>
+<div class="d" id="BINDSTRING_USER_AGENT"><code>const val BINDSTRING_USER_AGENT: Int = 10</code></div>
+<div class="d" id="BINDSTRING_ACCEPT_ENCODINGS"><code>const val BINDSTRING_ACCEPT_ENCODINGS: Int = 11</code></div>
+<div class="d" id="BINDSTRING_POST_COOKIE"><code>const val BINDSTRING_POST_COOKIE: Int = 12</code></div>
+<div class="d" id="BINDSTRING_POST_DATA_MIME"><code>const val BINDSTRING_POST_DATA_MIME: Int = 13</code></div>
+<div class="d" id="BINDSTRING_URL"><code>const val BINDSTRING_URL: Int = 14</code></div>
+<div class="d" id="BINDSTRING_IID"><code>const val BINDSTRING_IID: Int = 15</code></div>
+<div class="d" id="BINDSTRING_FLAG_BIND_TO_OBJECT"><code>const val BINDSTRING_FLAG_BIND_TO_OBJECT: Int = 16</code></div>
+<div class="d" id="BINDSTRING_PTR_BIND_CONTEXT"><code>const val BINDSTRING_PTR_BIND_CONTEXT: Int = 17</code></div>
+<div class="d" id="BINDSTRING_XDR_ORIGIN"><code>const val BINDSTRING_XDR_ORIGIN: Int = 18</code></div>
+<div class="d" id="BINDSTRING_DOWNLOADPATH"><code>const val BINDSTRING_DOWNLOADPATH: Int = 19</code></div>
+<div class="d" id="BINDSTRING_ROOTDOC_URL"><code>const val BINDSTRING_ROOTDOC_URL: Int = 20</code></div>
+<div class="d" id="BINDSTRING_INITIAL_FILENAME"><code>const val BINDSTRING_INITIAL_FILENAME: Int = 21</code></div>
+<div class="d" id="BINDSTRING_PROXY_USERNAME"><code>const val BINDSTRING_PROXY_USERNAME: Int = 22</code></div>
+<div class="d" id="BINDSTRING_PROXY_PASSWORD"><code>const val BINDSTRING_PROXY_PASSWORD: Int = 23</code></div>
+<div class="d" id="BINDSTRING_ENTERPRISE_ID"><code>const val BINDSTRING_ENTERPRISE_ID: Int = 24</code></div>
+<div class="d" id="BINDSTRING_DOC_URL"><code>const val BINDSTRING_DOC_URL: Int = 25</code></div>
+<div class="d" id="BINDSTRING_SAMESITE_COOKIE_LEVEL"><code>const val BINDSTRING_SAMESITE_COOKIE_LEVEL: Int = 26</code></div>
+<div class="d" id="BINDVERB_GET"><code>const val BINDVERB_GET: Int = 0</code></div>
+<div class="d" id="BINDVERB_POST"><code>const val BINDVERB_POST: Int = 1</code></div>
+<div class="d" id="BINDVERB_PUT"><code>const val BINDVERB_PUT: Int = 2</code></div>
+<div class="d" id="BINDVERB_CUSTOM"><code>const val BINDVERB_CUSTOM: Int = 3</code></div>
+<div class="d" id="BINDVERB_RESERVED1"><code>const val BINDVERB_RESERVED1: Int = 4</code></div>
+<div class="d" id="BSCF_FIRSTDATANOTIFICATION"><code>const val BSCF_FIRSTDATANOTIFICATION: Int = 1</code></div>
+<div class="d" id="BSCF_INTERMEDIATEDATANOTIFICATION"><code>const val BSCF_INTERMEDIATEDATANOTIFICATION: Int = 2</code></div>
+<div class="d" id="BSCF_LASTDATANOTIFICATION"><code>const val BSCF_LASTDATANOTIFICATION: Int = 4</code></div>
+<div class="d" id="BSCF_DATAFULLYAVAILABLE"><code>const val BSCF_DATAFULLYAVAILABLE: Int = 8</code></div>
+<div class="d" id="BSCF_AVAILABLEDATASIZEUNKNOWN"><code>const val BSCF_AVAILABLEDATASIZEUNKNOWN: Int = 16</code></div>
+<div class="d" id="BSCF_SKIPDRAINDATAFORFILEURLS"><code>const val BSCF_SKIPDRAINDATAFORFILEURLS: Int = 32</code></div>
+<div class="d" id="BSCF_64BITLENGTHDOWNLOAD"><code>const val BSCF_64BITLENGTHDOWNLOAD: Int = 64</code></div>
+<div class="d" id="CIP_DISK_FULL"><code>const val CIP_DISK_FULL: Int = 0</code></div>
+<div class="d" id="CIP_ACCESS_DENIED"><code>const val CIP_ACCESS_DENIED: Int = 1</code></div>
+<div class="d" id="CIP_NEWER_VERSION_EXISTS"><code>const val CIP_NEWER_VERSION_EXISTS: Int = 2</code></div>
+<div class="d" id="CIP_OLDER_VERSION_EXISTS"><code>const val CIP_OLDER_VERSION_EXISTS: Int = 3</code></div>
+<div class="d" id="CIP_NAME_CONFLICT"><code>const val CIP_NAME_CONFLICT: Int = 4</code></div>
+<div class="d" id="CIP_TRUST_VERIFICATION_COMPONENT_MISSING"><code>const val CIP_TRUST_VERIFICATION_COMPONENT_MISSING: Int = 5</code></div>
+<div class="d" id="CIP_EXE_SELF_REGISTERATION_TIMEOUT"><code>const val CIP_EXE_SELF_REGISTERATION_TIMEOUT: Int = 6</code></div>
+<div class="d" id="CIP_UNSAFE_TO_ABORT"><code>const val CIP_UNSAFE_TO_ABORT: Int = 7</code></div>
+<div class="d" id="CIP_NEED_REBOOT"><code>const val CIP_NEED_REBOOT: Int = 8</code></div>
+<div class="d" id="CIP_NEED_REBOOT_UI_PERMISSION"><code>const val CIP_NEED_REBOOT_UI_PERMISSION: Int = 9</code></div>
+<div class="d" id="IE_EPM_OBJECT_EVENT"><code>const val IE_EPM_OBJECT_EVENT: Int = 0</code></div>
+<div class="d" id="IE_EPM_OBJECT_MUTEX"><code>const val IE_EPM_OBJECT_MUTEX: Int = 1</code></div>
+<div class="d" id="IE_EPM_OBJECT_SEMAPHORE"><code>const val IE_EPM_OBJECT_SEMAPHORE: Int = 2</code></div>
+<div class="d" id="IE_EPM_OBJECT_SHARED_MEMORY"><code>const val IE_EPM_OBJECT_SHARED_MEMORY: Int = 3</code></div>
+<div class="d" id="IE_EPM_OBJECT_WAITABLE_TIMER"><code>const val IE_EPM_OBJECT_WAITABLE_TIMER: Int = 4</code></div>
+<div class="d" id="IE_EPM_OBJECT_FILE"><code>const val IE_EPM_OBJECT_FILE: Int = 5</code></div>
+<div class="d" id="IE_EPM_OBJECT_NAMED_PIPE"><code>const val IE_EPM_OBJECT_NAMED_PIPE: Int = 6</code></div>
+<div class="d" id="IE_EPM_OBJECT_REGISTRY"><code>const val IE_EPM_OBJECT_REGISTRY: Int = 7</code></div>
+<div class="d" id="MAX_ZONE_PATH"><code>const val MAX_ZONE_PATH: Int = 260</code></div>
+<div class="d" id="MAX_ZONE_DESCRIPTION"><code>const val MAX_ZONE_DESCRIPTION: Int = 200</code></div>
+<div class="d" id="FEATURE_OBJECT_CACHING"><code>const val FEATURE_OBJECT_CACHING: Int = 0</code></div>
+<div class="d" id="FEATURE_ZONE_ELEVATION"><code>const val FEATURE_ZONE_ELEVATION: Int = 1</code></div>
+<div class="d" id="FEATURE_MIME_HANDLING"><code>const val FEATURE_MIME_HANDLING: Int = 2</code></div>
+<div class="d" id="FEATURE_MIME_SNIFFING"><code>const val FEATURE_MIME_SNIFFING: Int = 3</code></div>
+<div class="d" id="FEATURE_WINDOW_RESTRICTIONS"><code>const val FEATURE_WINDOW_RESTRICTIONS: Int = 4</code></div>
+<div class="d" id="FEATURE_WEBOC_POPUPMANAGEMENT"><code>const val FEATURE_WEBOC_POPUPMANAGEMENT: Int = 5</code></div>
+<div class="d" id="FEATURE_BEHAVIORS"><code>const val FEATURE_BEHAVIORS: Int = 6</code></div>
+<div class="d" id="FEATURE_DISABLE_MK_PROTOCOL"><code>const val FEATURE_DISABLE_MK_PROTOCOL: Int = 7</code></div>
+<div class="d" id="FEATURE_LOCALMACHINE_LOCKDOWN"><code>const val FEATURE_LOCALMACHINE_LOCKDOWN: Int = 8</code></div>
+<div class="d" id="FEATURE_SECURITYBAND"><code>const val FEATURE_SECURITYBAND: Int = 9</code></div>
+<div class="d" id="FEATURE_RESTRICT_ACTIVEXINSTALL"><code>const val FEATURE_RESTRICT_ACTIVEXINSTALL: Int = 10</code></div>
+<div class="d" id="FEATURE_VALIDATE_NAVIGATE_URL"><code>const val FEATURE_VALIDATE_NAVIGATE_URL: Int = 11</code></div>
+<div class="d" id="FEATURE_RESTRICT_FILEDOWNLOAD"><code>const val FEATURE_RESTRICT_FILEDOWNLOAD: Int = 12</code></div>
+<div class="d" id="FEATURE_ADDON_MANAGEMENT"><code>const val FEATURE_ADDON_MANAGEMENT: Int = 13</code></div>
+<div class="d" id="FEATURE_PROTOCOL_LOCKDOWN"><code>const val FEATURE_PROTOCOL_LOCKDOWN: Int = 14</code></div>
+<div class="d" id="FEATURE_HTTP_USERNAME_PASSWORD_DISABLE"><code>const val FEATURE_HTTP_USERNAME_PASSWORD_DISABLE: Int = 15</code></div>
+<div class="d" id="FEATURE_SAFE_BINDTOOBJECT"><code>const val FEATURE_SAFE_BINDTOOBJECT: Int = 16</code></div>
+<div class="d" id="FEATURE_UNC_SAVEDFILECHECK"><code>const val FEATURE_UNC_SAVEDFILECHECK: Int = 17</code></div>
+<div class="d" id="FEATURE_GET_URL_DOM_FILEPATH_UNENCODED"><code>const val FEATURE_GET_URL_DOM_FILEPATH_UNENCODED: Int = 18</code></div>
+<div class="d" id="FEATURE_TABBED_BROWSING"><code>const val FEATURE_TABBED_BROWSING: Int = 19</code></div>
+<div class="d" id="FEATURE_SSLUX"><code>const val FEATURE_SSLUX: Int = 20</code></div>
+<div class="d" id="FEATURE_DISABLE_NAVIGATION_SOUNDS"><code>const val FEATURE_DISABLE_NAVIGATION_SOUNDS: Int = 21</code></div>
+<div class="d" id="FEATURE_DISABLE_LEGACY_COMPRESSION"><code>const val FEATURE_DISABLE_LEGACY_COMPRESSION: Int = 22</code></div>
+<div class="d" id="FEATURE_FORCE_ADDR_AND_STATUS"><code>const val FEATURE_FORCE_ADDR_AND_STATUS: Int = 23</code></div>
+<div class="d" id="FEATURE_XMLHTTP"><code>const val FEATURE_XMLHTTP: Int = 24</code></div>
+<div class="d" id="FEATURE_DISABLE_TELNET_PROTOCOL"><code>const val FEATURE_DISABLE_TELNET_PROTOCOL: Int = 25</code></div>
+<div class="d" id="FEATURE_FEEDS"><code>const val FEATURE_FEEDS: Int = 26</code></div>
+<div class="d" id="FEATURE_BLOCK_INPUT_PROMPTS"><code>const val FEATURE_BLOCK_INPUT_PROMPTS: Int = 27</code></div>
+<div class="d" id="FEATURE_ENTRY_COUNT"><code>const val FEATURE_ENTRY_COUNT: Int = 28</code></div>
+<div class="d" id="MIMETYPEPROP"><code>const val MIMETYPEPROP: Int = 0</code></div>
+<div class="d" id="USE_SRC_URL"><code>const val USE_SRC_URL: Int = 1</code></div>
+<div class="d" id="CLASSIDPROP"><code>const val CLASSIDPROP: Int = 2</code></div>
+<div class="d" id="TRUSTEDDOWNLOADPROP"><code>const val TRUSTEDDOWNLOADPROP: Int = 3</code></div>
+<div class="d" id="POPUPLEVELPROP"><code>const val POPUPLEVELPROP: Int = 4</code></div>
+<div class="d" id="OIBDG_APARTMENTTHREADED"><code>const val OIBDG_APARTMENTTHREADED: Int = 256</code></div>
+<div class="d" id="OIBDG_DATAONLY"><code>const val OIBDG_DATAONLY: Int = 4096</code></div>
+<div class="d" id="PARSE_CANONICALIZE"><code>const val PARSE_CANONICALIZE: Int = 1</code></div>
+<div class="d" id="PARSE_FRIENDLY"><code>const val PARSE_FRIENDLY: Int = 2</code></div>
+<div class="d" id="PARSE_SECURITY_URL"><code>const val PARSE_SECURITY_URL: Int = 3</code></div>
+<div class="d" id="PARSE_ROOTDOCUMENT"><code>const val PARSE_ROOTDOCUMENT: Int = 4</code></div>
+<div class="d" id="PARSE_DOCUMENT"><code>const val PARSE_DOCUMENT: Int = 5</code></div>
+<div class="d" id="PARSE_ANCHOR"><code>const val PARSE_ANCHOR: Int = 6</code></div>
+<div class="d" id="PARSE_ENCODE_IS_UNESCAPE"><code>const val PARSE_ENCODE_IS_UNESCAPE: Int = 7</code></div>
+<div class="d" id="PARSE_DECODE_IS_ESCAPE"><code>const val PARSE_DECODE_IS_ESCAPE: Int = 8</code></div>
+<div class="d" id="PARSE_PATH_FROM_URL"><code>const val PARSE_PATH_FROM_URL: Int = 9</code></div>
+<div class="d" id="PARSE_URL_FROM_PATH"><code>const val PARSE_URL_FROM_PATH: Int = 10</code></div>
+<div class="d" id="PARSE_MIME"><code>const val PARSE_MIME: Int = 11</code></div>
+<div class="d" id="PARSE_SERVER"><code>const val PARSE_SERVER: Int = 12</code></div>
+<div class="d" id="PARSE_SCHEMA"><code>const val PARSE_SCHEMA: Int = 13</code></div>
+<div class="d" id="PARSE_SITE"><code>const val PARSE_SITE: Int = 14</code></div>
+<div class="d" id="PARSE_DOMAIN"><code>const val PARSE_DOMAIN: Int = 15</code></div>
+<div class="d" id="PARSE_LOCATION"><code>const val PARSE_LOCATION: Int = 16</code></div>
+<div class="d" id="PARSE_SECURITY_DOMAIN"><code>const val PARSE_SECURITY_DOMAIN: Int = 17</code></div>
+<div class="d" id="PARSE_ESCAPE"><code>const val PARSE_ESCAPE: Int = 18</code></div>
+<div class="d" id="PARSE_UNESCAPE"><code>const val PARSE_UNESCAPE: Int = 19</code></div>
+<div class="d" id="PI_PARSE_URL"><code>const val PI_PARSE_URL: Int = 1</code></div>
+<div class="d" id="PI_FILTER_MODE"><code>const val PI_FILTER_MODE: Int = 2</code></div>
+<div class="d" id="PI_FORCE_ASYNC"><code>const val PI_FORCE_ASYNC: Int = 4</code></div>
+<div class="d" id="PI_USE_WORKERTHREAD"><code>const val PI_USE_WORKERTHREAD: Int = 8</code></div>
+<div class="d" id="PI_MIMEVERIFICATION"><code>const val PI_MIMEVERIFICATION: Int = 16</code></div>
+<div class="d" id="PI_CLSIDLOOKUP"><code>const val PI_CLSIDLOOKUP: Int = 32</code></div>
+<div class="d" id="PI_DATAPROGRESS"><code>const val PI_DATAPROGRESS: Int = 64</code></div>
+<div class="d" id="PI_SYNCHRONOUS"><code>const val PI_SYNCHRONOUS: Int = 128</code></div>
+<div class="d" id="PI_APARTMENTTHREADED"><code>const val PI_APARTMENTTHREADED: Int = 256</code></div>
+<div class="d" id="PI_CLASSINSTALL"><code>const val PI_CLASSINSTALL: Int = 512</code></div>
+<div class="d" id="PI_PASSONBINDCTX"><code>const val PI_PASSONBINDCTX: Int = 8192</code></div>
+<div class="d" id="PI_NOMIMEHANDLER"><code>const val PI_NOMIMEHANDLER: Int = 32768</code></div>
+<div class="d" id="PI_LOADAPPDIRECT"><code>const val PI_LOADAPPDIRECT: Int = 16384</code></div>
+<div class="d" id="PD_FORCE_SWITCH"><code>const val PD_FORCE_SWITCH: Int = 65536</code></div>
+<div class="d" id="PI_PREFERDEFAULTHANDLER"><code>const val PI_PREFERDEFAULTHANDLER: Int = 131072</code></div>
+<div class="d" id="PSU_DEFAULT"><code>const val PSU_DEFAULT: Int = 1</code></div>
+<div class="d" id="PSU_SECURITY_URL_ONLY"><code>const val PSU_SECURITY_URL_ONLY: Int = 2</code></div>
+<div class="d" id="PUAF_DEFAULT"><code>const val PUAF_DEFAULT: Int = 0</code></div>
+<div class="d" id="PUAF_NOUI"><code>const val PUAF_NOUI: Int = 1</code></div>
+<div class="d" id="PUAF_ISFILE"><code>const val PUAF_ISFILE: Int = 2</code></div>
+<div class="d" id="PUAF_WARN_IF_DENIED"><code>const val PUAF_WARN_IF_DENIED: Int = 4</code></div>
+<div class="d" id="PUAF_FORCEUI_FOREGROUND"><code>const val PUAF_FORCEUI_FOREGROUND: Int = 8</code></div>
+<div class="d" id="PUAF_CHECK_TIFS"><code>const val PUAF_CHECK_TIFS: Int = 16</code></div>
+<div class="d" id="PUAF_DONTCHECKBOXINDIALOG"><code>const val PUAF_DONTCHECKBOXINDIALOG: Int = 32</code></div>
+<div class="d" id="PUAF_TRUSTED"><code>const val PUAF_TRUSTED: Int = 64</code></div>
+<div class="d" id="PUAF_ACCEPT_WILDCARD_SCHEME"><code>const val PUAF_ACCEPT_WILDCARD_SCHEME: Int = 128</code></div>
+<div class="d" id="PUAF_ENFORCERESTRICTED"><code>const val PUAF_ENFORCERESTRICTED: Int = 256</code></div>
+<div class="d" id="PUAF_NOSAVEDFILECHECK"><code>const val PUAF_NOSAVEDFILECHECK: Int = 512</code></div>
+<div class="d" id="PUAF_REQUIRESAVEDFILECHECK"><code>const val PUAF_REQUIRESAVEDFILECHECK: Int = 1024</code></div>
+<div class="d" id="PUAF_DONT_USE_CACHE"><code>const val PUAF_DONT_USE_CACHE: Int = 4096</code></div>
+<div class="d" id="PUAF_RESERVED1"><code>const val PUAF_RESERVED1: Int = 8192</code></div>
+<div class="d" id="PUAF_RESERVED2"><code>const val PUAF_RESERVED2: Int = 16384</code></div>
+<div class="d" id="PUAF_LMZ_UNLOCKED"><code>const val PUAF_LMZ_UNLOCKED: Int = 65536</code></div>
+<div class="d" id="PUAF_LMZ_LOCKED"><code>const val PUAF_LMZ_LOCKED: Int = 131072</code></div>
+<div class="d" id="PUAF_DEFAULTZONEPOL"><code>const val PUAF_DEFAULTZONEPOL: Int = 262144</code></div>
+<div class="d" id="PUAF_NPL_USE_LOCKED_IF_RESTRICTED"><code>const val PUAF_NPL_USE_LOCKED_IF_RESTRICTED: Int = 524288</code></div>
+<div class="d" id="PUAF_NOUIIFLOCKED"><code>const val PUAF_NOUIIFLOCKED: Int = 1048576</code></div>
+<div class="d" id="PUAF_DRAGPROTOCOLCHECK"><code>const val PUAF_DRAGPROTOCOLCHECK: Int = 2097152</code></div>
+<div class="d" id="PUAFOUT_DEFAULT"><code>const val PUAFOUT_DEFAULT: Int = 0</code></div>
+<div class="d" id="PUAFOUT_ISLOCKZONEPOLICY"><code>const val PUAFOUT_ISLOCKZONEPOLICY: Int = 1</code></div>
+<div class="d" id="QUERY_EXPIRATION_DATE"><code>const val QUERY_EXPIRATION_DATE: Int = 1</code></div>
+<div class="d" id="QUERY_TIME_OF_LAST_CHANGE"><code>const val QUERY_TIME_OF_LAST_CHANGE: Int = 2</code></div>
+<div class="d" id="QUERY_CONTENT_ENCODING"><code>const val QUERY_CONTENT_ENCODING: Int = 3</code></div>
+<div class="d" id="QUERY_CONTENT_TYPE"><code>const val QUERY_CONTENT_TYPE: Int = 4</code></div>
+<div class="d" id="QUERY_REFRESH"><code>const val QUERY_REFRESH: Int = 5</code></div>
+<div class="d" id="QUERY_RECOMBINE"><code>const val QUERY_RECOMBINE: Int = 6</code></div>
+<div class="d" id="QUERY_CAN_NAVIGATE"><code>const val QUERY_CAN_NAVIGATE: Int = 7</code></div>
+<div class="d" id="QUERY_USES_NETWORK"><code>const val QUERY_USES_NETWORK: Int = 8</code></div>
+<div class="d" id="QUERY_IS_CACHED"><code>const val QUERY_IS_CACHED: Int = 9</code></div>
+<div class="d" id="QUERY_IS_INSTALLEDENTRY"><code>const val QUERY_IS_INSTALLEDENTRY: Int = 10</code></div>
+<div class="d" id="QUERY_IS_CACHED_OR_MAPPED"><code>const val QUERY_IS_CACHED_OR_MAPPED: Int = 11</code></div>
+<div class="d" id="QUERY_USES_CACHE"><code>const val QUERY_USES_CACHE: Int = 12</code></div>
+<div class="d" id="QUERY_IS_SECURE"><code>const val QUERY_IS_SECURE: Int = 13</code></div>
+<div class="d" id="QUERY_IS_SAFE"><code>const val QUERY_IS_SAFE: Int = 14</code></div>
+<div class="d" id="QUERY_USES_HISTORYFOLDER"><code>const val QUERY_USES_HISTORYFOLDER: Int = 15</code></div>
+<div class="d" id="QUERY_IS_CACHED_AND_USABLE_OFFLINE"><code>const val QUERY_IS_CACHED_AND_USABLE_OFFLINE: Int = 16</code></div>
+<div class="d" id="SZM_CREATE"><code>const val SZM_CREATE: Int = 0</code></div>
+<div class="d" id="SZM_DELETE"><code>const val SZM_DELETE: Int = 1</code></div>
+<div class="d" id="URLTEMPLATE_CUSTOM"><code>const val URLTEMPLATE_CUSTOM: Int = 0</code></div>
+<div class="d" id="URLTEMPLATE_PREDEFINED_MIN"><code>const val URLTEMPLATE_PREDEFINED_MIN: Int = 65536</code></div>
+<div class="d" id="URLTEMPLATE_LOW"><code>const val URLTEMPLATE_LOW: Int = 65536</code></div>
+<div class="d" id="URLTEMPLATE_MEDLOW"><code>const val URLTEMPLATE_MEDLOW: Int = 66816</code></div>
+<div class="d" id="URLTEMPLATE_MEDIUM"><code>const val URLTEMPLATE_MEDIUM: Int = 69632</code></div>
+<div class="d" id="URLTEMPLATE_MEDHIGH"><code>const val URLTEMPLATE_MEDHIGH: Int = 70912</code></div>
+<div class="d" id="URLTEMPLATE_HIGH"><code>const val URLTEMPLATE_HIGH: Int = 73728</code></div>
+<div class="d" id="URLTEMPLATE_PREDEFINED_MAX"><code>const val URLTEMPLATE_PREDEFINED_MAX: Int = 131072</code></div>
+<div class="d" id="URLZONE_INVALID"><code>const val URLZONE_INVALID: Int = -1</code></div>
+<div class="d" id="URLZONE_PREDEFINED_MIN"><code>const val URLZONE_PREDEFINED_MIN: Int = 0</code></div>
+<div class="d" id="URLZONE_LOCAL_MACHINE"><code>const val URLZONE_LOCAL_MACHINE: Int = 0</code></div>
+<div class="d" id="URLZONE_INTRANET"><code>const val URLZONE_INTRANET: Int = 1</code></div>
+<div class="d" id="URLZONE_TRUSTED"><code>const val URLZONE_TRUSTED: Int = 2</code></div>
+<div class="d" id="URLZONE_INTERNET"><code>const val URLZONE_INTERNET: Int = 3</code></div>
+<div class="d" id="URLZONE_UNTRUSTED"><code>const val URLZONE_UNTRUSTED: Int = 4</code></div>
+<div class="d" id="URLZONE_PREDEFINED_MAX"><code>const val URLZONE_PREDEFINED_MAX: Int = 999</code></div>
+<div class="d" id="URLZONE_USER_MIN"><code>const val URLZONE_USER_MIN: Int = 1000</code></div>
+<div class="d" id="URLZONE_USER_MAX"><code>const val URLZONE_USER_MAX: Int = 10000</code></div>
+<div class="d" id="URLZONEREG_DEFAULT"><code>const val URLZONEREG_DEFAULT: Int = 0</code></div>
+<div class="d" id="URLZONEREG_HKLM"><code>const val URLZONEREG_HKLM: Int = 1</code></div>
+<div class="d" id="URLZONEREG_HKCU"><code>const val URLZONEREG_HKCU: Int = 2</code></div>
+<div class="d" id="URL_ENCODING_NONE"><code>const val URL_ENCODING_NONE: Int = 0</code></div>
+<div class="d" id="URL_ENCODING_ENABLE_UTF8"><code>const val URL_ENCODING_ENABLE_UTF8: Int = 268435456</code></div>
+<div class="d" id="URL_ENCODING_DISABLE_UTF8"><code>const val URL_ENCODING_DISABLE_UTF8: Int = 536870912</code></div>
+<div class="d" id="Uri_HOST_UNKNOWN"><code>const val Uri_HOST_UNKNOWN: Int = 0</code></div>
+<div class="d" id="Uri_HOST_DNS"><code>const val Uri_HOST_DNS: Int = 1</code></div>
+<div class="d" id="Uri_HOST_IPV4"><code>const val Uri_HOST_IPV4: Int = 2</code></div>
+<div class="d" id="Uri_HOST_IPV6"><code>const val Uri_HOST_IPV6: Int = 3</code></div>
+<div class="d" id="Uri_HOST_IDN"><code>const val Uri_HOST_IDN: Int = 4</code></div>
+<div class="d" id="ZAFLAGS_CUSTOM_EDIT"><code>const val ZAFLAGS_CUSTOM_EDIT: Int = 1</code></div>
+<div class="d" id="ZAFLAGS_ADD_SITES"><code>const val ZAFLAGS_ADD_SITES: Int = 2</code></div>
+<div class="d" id="ZAFLAGS_REQUIRE_VERIFICATION"><code>const val ZAFLAGS_REQUIRE_VERIFICATION: Int = 4</code></div>
+<div class="d" id="ZAFLAGS_INCLUDE_PROXY_OVERRIDE"><code>const val ZAFLAGS_INCLUDE_PROXY_OVERRIDE: Int = 8</code></div>
+<div class="d" id="ZAFLAGS_INCLUDE_INTRANET_SITES"><code>const val ZAFLAGS_INCLUDE_INTRANET_SITES: Int = 16</code></div>
+<div class="d" id="ZAFLAGS_NO_UI"><code>const val ZAFLAGS_NO_UI: Int = 32</code></div>
+<div class="d" id="ZAFLAGS_SUPPORTS_VERIFICATION"><code>const val ZAFLAGS_SUPPORTS_VERIFICATION: Int = 64</code></div>
+<div class="d" id="ZAFLAGS_UNC_AS_INTRANET"><code>const val ZAFLAGS_UNC_AS_INTRANET: Int = 128</code></div>
+<div class="d" id="ZAFLAGS_DETECT_INTRANET"><code>const val ZAFLAGS_DETECT_INTRANET: Int = 256</code></div>
+<div class="d" id="ZAFLAGS_USE_LOCKED_ZONES"><code>const val ZAFLAGS_USE_LOCKED_ZONES: Int = 65536</code></div>
+<div class="d" id="ZAFLAGS_VERIFY_TEMPLATE_SETTINGS"><code>const val ZAFLAGS_VERIFY_TEMPLATE_SETTINGS: Int = 131072</code></div>
+<div class="d" id="ZAFLAGS_NO_CACHE"><code>const val ZAFLAGS_NO_CACHE: Int = 262144</code></div>
+</main>
+</body>
+</html>

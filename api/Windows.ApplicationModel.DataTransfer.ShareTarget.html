@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.DataTransfer.ShareTarget</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.DataTransfer.ShareTarget</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.datatransfer.sharetarget.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.datatransfer.sharetarget">Microsoft's documentation of Windows.ApplicationModel.DataTransfer.ShareTarget</a></p>
+<h2>Types</h2>
+<div class="d" id="IVectorView_String"><code>class IVectorView_String(ptr: COpaquePointer) : ComVector&lt;String&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): String</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVector_String"><code>class IVector_String(ptr: COpaquePointer) : ComVector&lt;String&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): String</code></li><li><code>override val size: UInt</code></li><li><code>fun getView(): windows.applicationmodel.datatransfer.sharetarget.IVectorView_String?</code></li><li><code>operator fun set(index: UInt, value0: String): Unit</code></li><li><code>fun insertAt(index: UInt, value0: String): Unit</code></li><li><code>fun removeAt(index: UInt): Unit</code></li><li><code>fun append(value0: String): Unit</code></li><li><code>fun removeAtEnd(): Unit</code></li><li><code>fun clear(): Unit</code></li><li><code>IVector_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="QuickLink"><code>class QuickLink(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.DataTransfer.ShareTarget.QuickLink">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var title: String</code></li><li><code>var thumbnail: windows.storage.streams.RandomAccessStreamReference?</code></li><li><code>var id: String</code></li><li><code>val supportedDataFormats: windows.applicationmodel.datatransfer.sharetarget.IVector_String?</code></li><li><code>val supportedFileTypes: windows.applicationmodel.datatransfer.sharetarget.IVector_String?</code></li><li><code>QuickLink.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_Contact"><code>class IVectorView_Contact(ptr: COpaquePointer) : ComVector&lt;windows.applicationmodel.contacts.Contact?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.applicationmodel.contacts.Contact?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_Contact.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ShareOperation"><code>class ShareOperation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.DataTransfer.ShareTarget.ShareOperation">Microsoft</a><ul><li><code>val data: windows.applicationmodel.datatransfer.DataPackageView?</code></li><li><code>val quickLinkId: String</code></li><li><code>fun removeThisQuickLink(): Unit</code></li><li><code>fun reportStarted(): Unit</code></li><li><code>fun reportDataRetrieved(): Unit</code></li><li><code>fun reportSubmittedBackgroundTask(): Unit</code></li><li><code>fun reportCompleted(quicklink: windows.applicationmodel.datatransfer.sharetarget.QuickLink?): Unit</code></li><li><code>fun reportCompleted(): Unit</code></li><li><code>fun reportError(value0: String): Unit</code></li><li><code>fun dismissUI(): Unit</code></li><li><code>val contacts: windows.applicationmodel.datatransfer.sharetarget.IVectorView_Contact?</code></li><li><code>ShareOperation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVector_String"><code>val IID_IVector_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_String"><code>val IID_IVectorView_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_Contact"><code>val IID_IVectorView_Contact: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

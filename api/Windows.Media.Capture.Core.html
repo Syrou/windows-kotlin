@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Media.Capture.Core</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Media.Capture.Core</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-media-audio:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.media.capture.core.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.media.capture.core">Microsoft's documentation of Windows.Media.Capture.Core</a></p>
+<h2>Types</h2>
+<div class="d" id="IReference_UInt32"><code>class IReference_UInt32(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: UInt</code></li><li><code>IReference_UInt32.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="VariablePhotoCapturedEventArgs"><code>class VariablePhotoCapturedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Capture.Core.VariablePhotoCapturedEventArgs">Microsoft</a><ul><li><code>val frame: windows.media.capture.CapturedFrame?</code></li><li><code>val captureTimeOffset: windows.foundation.TimeSpan</code></li><li><code>val usedFrameControllerIndex: windows.media.capture.core.IReference_UInt32?</code></li><li><code>val capturedFrameControlValues: windows.media.capture.CapturedFrameControlValues?</code></li><li><code>VariablePhotoCapturedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="VariablePhotoSequenceCapture"><code>class VariablePhotoSequenceCapture(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.Capture.Core.VariablePhotoSequenceCapture">Microsoft</a><ul><li><code>fun onPhotoCaptured(handler: (windows.media.capture.core.VariablePhotoSequenceCapture?, windows.media.capture.core.VariablePhotoCapturedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun onStopped(handler: (windows.media.capture.core.VariablePhotoSequenceCapture?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>VariablePhotoSequenceCapture.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IReference_UInt32"><code>val IID_IReference_UInt32: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

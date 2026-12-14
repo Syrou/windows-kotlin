@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Custom</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Custom</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-custom:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.custom.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.custom">Microsoft's documentation of Windows.Devices.Custom</a></p>
+<h2>Types</h2>
+<div class="d" id="CustomDevice"><code>class CustomDevice(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Custom.CustomDevice">Microsoft</a><ul><li><code>val inputStream: windows.storage.streams.IInputStream?</code></li><li><code>val outputStream: windows.storage.streams.IOutputStream?</code></li><li><code>CustomDevice.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DeviceAccessMode"><code>object DeviceAccessMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Custom.DeviceAccessMode">Microsoft</a><ul><li><code>const val Read: Int = 0</code></li><li><code>const val Write: Int = 1</code></li><li><code>const val ReadWrite: Int = 2</code></li></ul></div>
+<div class="d" id="DeviceSharingMode"><code>object DeviceSharingMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Custom.DeviceSharingMode">Microsoft</a><ul><li><code>const val Shared: Int = 0</code></li><li><code>const val Exclusive: Int = 1</code></li></ul></div>
+<div class="d" id="IIOControlCode"><code>class IIOControlCode(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Custom.IIOControlCode">Microsoft</a><ul><li><code>val accessMode: Int</code></li><li><code>val bufferingMethod: Int</code></li><li><code>val function: UShort</code></li><li><code>val deviceType: UShort</code></li><li><code>val controlCode: UInt</code></li><li><code>IIOControlCode.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IOControlAccessMode"><code>object IOControlAccessMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Custom.IOControlAccessMode">Microsoft</a><ul><li><code>const val Any: Int = 0</code></li><li><code>const val Read: Int = 1</code></li><li><code>const val Write: Int = 2</code></li><li><code>const val ReadWrite: Int = 3</code></li></ul></div>
+<div class="d" id="IOControlBufferingMethod"><code>object IOControlBufferingMethod</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Custom.IOControlBufferingMethod">Microsoft</a><ul><li><code>const val Buffered: Int = 0</code></li><li><code>const val DirectInput: Int = 1</code></li><li><code>const val DirectOutput: Int = 2</code></li><li><code>const val Neither: Int = 3</code></li></ul></div>
+<div class="d" id="IOControlCode"><code>class IOControlCode(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Custom.IOControlCode">Microsoft</a><ul><li><code>constructor(deviceType: UShort, function: UShort, accessMode: Int, bufferingMethod: Int)</code></li><li><code>val accessMode: Int</code></li><li><code>val bufferingMethod: Int</code></li><li><code>val function: UShort</code></li><li><code>val deviceType: UShort</code></li><li><code>val controlCode: UInt</code></li><li><code>IOControlCode.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="KnownDeviceTypes"><code>class KnownDeviceTypes(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Custom.KnownDeviceTypes">Microsoft</a><ul><li><code>KnownDeviceTypes.unknown: UShort</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_UInt32"><code>val IID_IAsyncOperation_UInt32: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_Boolean"><code>val IID_IAsyncOperation_Boolean: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_CustomDevice"><code>val IID_IAsyncOperation_CustomDevice: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

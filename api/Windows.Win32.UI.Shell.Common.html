@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.Shell.Common</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.Shell.Common</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-shell-common:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.shell.common.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="COMDLG_FILTERSPEC"><code>class COMDLG_FILTERSPEC(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-comdlg_filterspec">Microsoft</a><ul><li><code>var pszName: COpaquePointer?</code></li><li><code>var pszSpec: COpaquePointer?</code></li></ul></div>
+<div class="d" id="DEVICE_SCALE_FACTOR"><code>typealias DEVICE_SCALE_FACTOR = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/shtypes/ne-shtypes-device_scale_factor">Microsoft</a></div>
+<div class="d" id="IObjectArray"><code>open class IObjectArray(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/objectarray/nn-objectarray-iobjectarray">Microsoft</a><ul><li><code>fun GetCount(pcObjects: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCount(pcObjects: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetAt(uiIndex: UInt, riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetAt(uiIndex: UInt, riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IObjectArray.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IObjectArrayImpl"><code>interface IObjectArrayImpl</code><ul><li><code>fun GetCount(pcObjects: COpaquePointer?): Int</code></li><li><code>fun GetAt(uiIndex: UInt, riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>IObjectArrayImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IObjectArrayImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IObjectCollection"><code>open class IObjectCollection(ptr: COpaquePointer) : IObjectArray(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/objectarray/nn-objectarray-iobjectcollection">Microsoft</a><ul><li><code>fun AddObject(punk: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AddObject(punk: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun AddFromArray(poaSource: CPointer&lt;*&gt;?): Int</code></li><li><code>fun AddFromArray(poaSource: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RemoveObjectAt(uiIndex: UInt): Int</code></li><li><code>fun Clear(): Int</code></li><li><code>IObjectCollection.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IObjectCollectionImpl"><code>interface IObjectCollectionImpl : IObjectArrayImpl</code><ul><li><code>fun AddObject(punk: COpaquePointer?): Int</code></li><li><code>fun AddFromArray(poaSource: COpaquePointer?): Int</code></li><li><code>fun RemoveObjectAt(uiIndex: UInt): Int</code></li><li><code>fun Clear(): Int</code></li><li><code>IObjectCollectionImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IObjectCollectionImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="ITEMIDLIST"><code>class ITEMIDLIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-itemidlist">Microsoft</a><ul><li><code>val mkid: SHITEMID</code></li></ul></div>
+<div class="d" id="PERCEIVED"><code>typealias PERCEIVED = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/shtypes/ne-shtypes-perceived">Microsoft</a></div>
+<div class="d" id="SHCOLSTATE"><code>typealias SHCOLSTATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/shtypes/ne-shtypes-shcolstate">Microsoft</a></div>
+<div class="d" id="SHELLDETAILS"><code>class SHELLDETAILS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-shelldetails">Microsoft</a><ul><li><code>var fmt: Int</code></li><li><code>var cxChar: Int</code></li><li><code>val str: STRRET</code></li></ul></div>
+<div class="d" id="SHITEMID"><code>class SHITEMID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-shitemid">Microsoft</a><ul><li><code>var cb: UShort</code></li><li><code>val abID: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="STRRET"><code>class STRRET(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/shtypes/ns-shtypes-strret">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var uType: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="STRRET_TYPE"><code>typealias STRRET_TYPE = Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="PERCEIVEDFLAG_UNDEFINED"><code>const val PERCEIVEDFLAG_UNDEFINED: UInt = 0x0u</code></div>
+<div class="d" id="PERCEIVEDFLAG_SOFTCODED"><code>const val PERCEIVEDFLAG_SOFTCODED: UInt = 0x1u</code></div>
+<div class="d" id="PERCEIVEDFLAG_HARDCODED"><code>const val PERCEIVEDFLAG_HARDCODED: UInt = 0x2u</code></div>
+<div class="d" id="PERCEIVEDFLAG_NATIVESUPPORT"><code>const val PERCEIVEDFLAG_NATIVESUPPORT: UInt = 0x4u</code></div>
+<div class="d" id="PERCEIVEDFLAG_GDIPLUS"><code>const val PERCEIVEDFLAG_GDIPLUS: UInt = 0x10u</code></div>
+<div class="d" id="PERCEIVEDFLAG_WMSDK"><code>const val PERCEIVEDFLAG_WMSDK: UInt = 0x20u</code></div>
+<div class="d" id="PERCEIVEDFLAG_ZIPFOLDER"><code>const val PERCEIVEDFLAG_ZIPFOLDER: UInt = 0x40u</code></div>
+<div class="d" id="DEVICE_SCALE_FACTOR_INVALID"><code>const val DEVICE_SCALE_FACTOR_INVALID: Int = 0</code></div>
+<div class="d" id="SCALE_100_PERCENT"><code>const val SCALE_100_PERCENT: Int = 100</code></div>
+<div class="d" id="SCALE_120_PERCENT"><code>const val SCALE_120_PERCENT: Int = 120</code></div>
+<div class="d" id="SCALE_125_PERCENT"><code>const val SCALE_125_PERCENT: Int = 125</code></div>
+<div class="d" id="SCALE_140_PERCENT"><code>const val SCALE_140_PERCENT: Int = 140</code></div>
+<div class="d" id="SCALE_150_PERCENT"><code>const val SCALE_150_PERCENT: Int = 150</code></div>
+<div class="d" id="SCALE_160_PERCENT"><code>const val SCALE_160_PERCENT: Int = 160</code></div>
+<div class="d" id="SCALE_175_PERCENT"><code>const val SCALE_175_PERCENT: Int = 175</code></div>
+<div class="d" id="SCALE_180_PERCENT"><code>const val SCALE_180_PERCENT: Int = 180</code></div>
+<div class="d" id="SCALE_200_PERCENT"><code>const val SCALE_200_PERCENT: Int = 200</code></div>
+<div class="d" id="SCALE_225_PERCENT"><code>const val SCALE_225_PERCENT: Int = 225</code></div>
+<div class="d" id="SCALE_250_PERCENT"><code>const val SCALE_250_PERCENT: Int = 250</code></div>
+<div class="d" id="SCALE_300_PERCENT"><code>const val SCALE_300_PERCENT: Int = 300</code></div>
+<div class="d" id="SCALE_350_PERCENT"><code>const val SCALE_350_PERCENT: Int = 350</code></div>
+<div class="d" id="SCALE_400_PERCENT"><code>const val SCALE_400_PERCENT: Int = 400</code></div>
+<div class="d" id="SCALE_450_PERCENT"><code>const val SCALE_450_PERCENT: Int = 450</code></div>
+<div class="d" id="SCALE_500_PERCENT"><code>const val SCALE_500_PERCENT: Int = 500</code></div>
+<div class="d" id="PERCEIVED_TYPE_FIRST"><code>const val PERCEIVED_TYPE_FIRST: Int = -3</code></div>
+<div class="d" id="PERCEIVED_TYPE_CUSTOM"><code>const val PERCEIVED_TYPE_CUSTOM: Int = -3</code></div>
+<div class="d" id="PERCEIVED_TYPE_UNSPECIFIED"><code>const val PERCEIVED_TYPE_UNSPECIFIED: Int = -2</code></div>
+<div class="d" id="PERCEIVED_TYPE_FOLDER"><code>const val PERCEIVED_TYPE_FOLDER: Int = -1</code></div>
+<div class="d" id="PERCEIVED_TYPE_UNKNOWN"><code>const val PERCEIVED_TYPE_UNKNOWN: Int = 0</code></div>
+<div class="d" id="PERCEIVED_TYPE_TEXT"><code>const val PERCEIVED_TYPE_TEXT: Int = 1</code></div>
+<div class="d" id="PERCEIVED_TYPE_IMAGE"><code>const val PERCEIVED_TYPE_IMAGE: Int = 2</code></div>
+<div class="d" id="PERCEIVED_TYPE_AUDIO"><code>const val PERCEIVED_TYPE_AUDIO: Int = 3</code></div>
+<div class="d" id="PERCEIVED_TYPE_VIDEO"><code>const val PERCEIVED_TYPE_VIDEO: Int = 4</code></div>
+<div class="d" id="PERCEIVED_TYPE_COMPRESSED"><code>const val PERCEIVED_TYPE_COMPRESSED: Int = 5</code></div>
+<div class="d" id="PERCEIVED_TYPE_DOCUMENT"><code>const val PERCEIVED_TYPE_DOCUMENT: Int = 6</code></div>
+<div class="d" id="PERCEIVED_TYPE_SYSTEM"><code>const val PERCEIVED_TYPE_SYSTEM: Int = 7</code></div>
+<div class="d" id="PERCEIVED_TYPE_APPLICATION"><code>const val PERCEIVED_TYPE_APPLICATION: Int = 8</code></div>
+<div class="d" id="PERCEIVED_TYPE_GAMEMEDIA"><code>const val PERCEIVED_TYPE_GAMEMEDIA: Int = 9</code></div>
+<div class="d" id="PERCEIVED_TYPE_CONTACTS"><code>const val PERCEIVED_TYPE_CONTACTS: Int = 10</code></div>
+<div class="d" id="PERCEIVED_TYPE_LAST"><code>const val PERCEIVED_TYPE_LAST: Int = 10</code></div>
+<div class="d" id="SHCOLSTATE_DEFAULT"><code>const val SHCOLSTATE_DEFAULT: Int = 0</code></div>
+<div class="d" id="SHCOLSTATE_TYPE_STR"><code>const val SHCOLSTATE_TYPE_STR: Int = 1</code></div>
+<div class="d" id="SHCOLSTATE_TYPE_INT"><code>const val SHCOLSTATE_TYPE_INT: Int = 2</code></div>
+<div class="d" id="SHCOLSTATE_TYPE_DATE"><code>const val SHCOLSTATE_TYPE_DATE: Int = 3</code></div>
+<div class="d" id="SHCOLSTATE_TYPEMASK"><code>const val SHCOLSTATE_TYPEMASK: Int = 15</code></div>
+<div class="d" id="SHCOLSTATE_ONBYDEFAULT"><code>const val SHCOLSTATE_ONBYDEFAULT: Int = 16</code></div>
+<div class="d" id="SHCOLSTATE_SLOW"><code>const val SHCOLSTATE_SLOW: Int = 32</code></div>
+<div class="d" id="SHCOLSTATE_EXTENDED"><code>const val SHCOLSTATE_EXTENDED: Int = 64</code></div>
+<div class="d" id="SHCOLSTATE_SECONDARYUI"><code>const val SHCOLSTATE_SECONDARYUI: Int = 128</code></div>
+<div class="d" id="SHCOLSTATE_HIDDEN"><code>const val SHCOLSTATE_HIDDEN: Int = 256</code></div>
+<div class="d" id="SHCOLSTATE_PREFER_VARCMP"><code>const val SHCOLSTATE_PREFER_VARCMP: Int = 512</code></div>
+<div class="d" id="SHCOLSTATE_PREFER_FMTCMP"><code>const val SHCOLSTATE_PREFER_FMTCMP: Int = 1024</code></div>
+<div class="d" id="SHCOLSTATE_NOSORTBYFOLDERNESS"><code>const val SHCOLSTATE_NOSORTBYFOLDERNESS: Int = 2048</code></div>
+<div class="d" id="SHCOLSTATE_VIEWONLY"><code>const val SHCOLSTATE_VIEWONLY: Int = 65536</code></div>
+<div class="d" id="SHCOLSTATE_BATCHREAD"><code>const val SHCOLSTATE_BATCHREAD: Int = 131072</code></div>
+<div class="d" id="SHCOLSTATE_NO_GROUPBY"><code>const val SHCOLSTATE_NO_GROUPBY: Int = 262144</code></div>
+<div class="d" id="SHCOLSTATE_FIXED_WIDTH"><code>const val SHCOLSTATE_FIXED_WIDTH: Int = 4096</code></div>
+<div class="d" id="SHCOLSTATE_NODPISCALE"><code>const val SHCOLSTATE_NODPISCALE: Int = 8192</code></div>
+<div class="d" id="SHCOLSTATE_FIXED_RATIO"><code>const val SHCOLSTATE_FIXED_RATIO: Int = 16384</code></div>
+<div class="d" id="SHCOLSTATE_DISPLAYMASK"><code>const val SHCOLSTATE_DISPLAYMASK: Int = 61440</code></div>
+<div class="d" id="STRRET_WSTR"><code>const val STRRET_WSTR: Int = 0</code></div>
+<div class="d" id="STRRET_OFFSET"><code>const val STRRET_OFFSET: Int = 1</code></div>
+<div class="d" id="STRRET_CSTR"><code>const val STRRET_CSTR: Int = 2</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.NetworkManagement.NetShell</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.NetworkManagement.NetShell</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networkmanagement-netshell:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networkmanagement.netshell.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CMD_ENTRY"><code>class CMD_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/ns-netsh-cmd_entry">Microsoft</a><ul><li><code>var pwszCmdToken: COpaquePointer?</code></li><li><code>var pfnCmdHandler: COpaquePointer?</code></li><li><code>var dwShortCmdHelpToken: UInt</code></li><li><code>var dwCmdHlpToken: UInt</code></li><li><code>var dwFlags: UInt</code></li><li><code>var pOsVersionCheck: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CMD_GROUP_ENTRY"><code>class CMD_GROUP_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/ns-netsh-cmd_group_entry">Microsoft</a><ul><li><code>var pwszCmdGroupToken: COpaquePointer?</code></li><li><code>var dwShortCmdHelpToken: UInt</code></li><li><code>var ulCmdGroupSize: UInt</code></li><li><code>var dwFlags: UInt</code></li><li><code>var pCmdGroup: COpaquePointer?</code></li><li><code>var pOsVersionCheck: COpaquePointer?</code></li></ul></div>
+<div class="d" id="NS_CMD_FLAGS"><code>typealias NS_CMD_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/ne-netsh-ns_cmd_flags">Microsoft</a></div>
+<div class="d" id="NS_CONTEXT_ATTRIBUTES"><code>class NS_CONTEXT_ATTRIBUTES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/ns-netsh-ns_context_attributes">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var pwszContext: COpaquePointer?</code></li><li><code>val guidHelper: GUID</code></li><li><code>var dwFlags: UInt</code></li><li><code>var ulPriority: UInt</code></li><li><code>var ulNumTopCmds: UInt</code></li><li><code>var pTopCmds: COpaquePointer?</code></li><li><code>var ulNumGroups: UInt</code></li><li><code>var pCmdGroups: COpaquePointer?</code></li><li><code>var pfnCommitFn: COpaquePointer?</code></li><li><code>var pfnDumpFn: COpaquePointer?</code></li><li><code>var pfnConnectFn: COpaquePointer?</code></li><li><code>var pReserved: COpaquePointer?</code></li><li><code>var pfnOsVersionCheck: COpaquePointer?</code></li></ul></div>
+<div class="d" id="NS_EVENTS"><code>typealias NS_EVENTS = Int</code></div>
+<div class="d" id="NS_HELPER_ATTRIBUTES"><code>class NS_HELPER_ATTRIBUTES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/ns-netsh-ns_helper_attributes">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>val guidHelper: GUID</code></li><li><code>var pfnStart: COpaquePointer?</code></li><li><code>var pfnStop: COpaquePointer?</code></li></ul></div>
+<div class="d" id="NS_MODE_CHANGE"><code>typealias NS_MODE_CHANGE = Int</code></div>
+<div class="d" id="NS_REQS"><code>typealias NS_REQS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/ne-netsh-ns_reqs">Microsoft</a></div>
+<div class="d" id="TAG_TYPE"><code>class TAG_TYPE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/ns-netsh-tag_type">Microsoft</a><ul><li><code>var pwszTag: COpaquePointer?</code></li><li><code>var dwRequired: UInt</code></li><li><code>var bPresent: Int</code></li></ul></div>
+<div class="d" id="TOKEN_VALUE"><code>class TOKEN_VALUE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pwszToken: COpaquePointer?</code></li><li><code>var dwValue: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="MatchEnumTag"><code>fun MatchEnumTag(hModule: CPointer&lt;*&gt;?, pwcArg: CPointer&lt;*&gt;?, dwNumArg: UInt, pEnumTable: CPointer&lt;*&gt;?, pdwValue: CPointer&lt;*&gt;?): UInt<br>fun MatchEnumTag(hModule: CValuesRef&lt;*&gt;?, pwcArg: CValuesRef&lt;*&gt;?, dwNumArg: UInt, pEnumTable: CValuesRef&lt;*&gt;?, pdwValue: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/nf-netsh-matchenumtag">Microsoft</a></div>
+<div class="d" id="MatchToken"><code>fun MatchToken(pwszUserToken: CPointer&lt;*&gt;?, pwszCmdToken: CPointer&lt;*&gt;?): Int<br>fun MatchToken(pwszUserToken: CValuesRef&lt;*&gt;?, pwszCmdToken: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/nf-netsh-matchtoken">Microsoft</a></div>
+<div class="d" id="PreprocessCommand"><code>fun PreprocessCommand(hModule: CPointer&lt;*&gt;?, ppwcArguments: CPointer&lt;*&gt;?, dwCurrentIndex: UInt, dwArgCount: UInt, pttTags: CPointer&lt;*&gt;?, dwTagCount: UInt, dwMinArgs: UInt, dwMaxArgs: UInt, pdwTagType: CPointer&lt;*&gt;?): UInt<br>fun PreprocessCommand(hModule: CValuesRef&lt;*&gt;?, ppwcArguments: CValuesRef&lt;*&gt;?, dwCurrentIndex: UInt, dwArgCount: UInt, pttTags: CValuesRef&lt;*&gt;?, dwTagCount: UInt, dwMinArgs: UInt, dwMaxArgs: UInt, pdwTagType: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/nf-netsh-preprocesscommand">Microsoft</a></div>
+<div class="d" id="PrintError"><code>fun PrintError(hModule: CPointer&lt;*&gt;?, dwErrId: UInt): UInt<br>fun PrintError(hModule: CValuesRef&lt;*&gt;?, dwErrId: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/nf-netsh-printerror">Microsoft</a></div>
+<div class="d" id="PrintMessageFromModule"><code>fun PrintMessageFromModule(hModule: CPointer&lt;*&gt;?, dwMsgId: UInt): UInt<br>fun PrintMessageFromModule(hModule: CValuesRef&lt;*&gt;?, dwMsgId: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/nf-netsh-printmessagefrommodule">Microsoft</a></div>
+<div class="d" id="PrintMessage"><code>fun PrintMessage(pwszFormat: CPointer&lt;*&gt;?): UInt<br>fun PrintMessage(pwszFormat: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/nf-netsh-printmessage">Microsoft</a></div>
+<div class="d" id="RegisterContext"><code>fun RegisterContext(pChildContext: CPointer&lt;*&gt;?): UInt<br>fun RegisterContext(pChildContext: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/nf-netsh-registercontext">Microsoft</a></div>
+<div class="d" id="RegisterHelper"><code>fun RegisterHelper(pguidParentContext: CPointer&lt;*&gt;?, pfnRegisterSubContext: CPointer&lt;*&gt;?): UInt<br>fun RegisterHelper(pguidParentContext: CValuesRef&lt;*&gt;?, pfnRegisterSubContext: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/netsh/nf-netsh-registerhelper">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="NETSH_ERROR_BASE"><code>const val NETSH_ERROR_BASE: UInt = 0x3a98u</code></div>
+<div class="d" id="ERROR_NO_ENTRIES"><code>const val ERROR_NO_ENTRIES: UInt = 0x3a98u</code></div>
+<div class="d" id="ERROR_INVALID_SYNTAX"><code>const val ERROR_INVALID_SYNTAX: UInt = 0x3a99u</code></div>
+<div class="d" id="ERROR_PROTOCOL_NOT_IN_TRANSPORT"><code>const val ERROR_PROTOCOL_NOT_IN_TRANSPORT: UInt = 0x3a9au</code></div>
+<div class="d" id="ERROR_NO_CHANGE"><code>const val ERROR_NO_CHANGE: UInt = 0x3a9bu</code></div>
+<div class="d" id="ERROR_CMD_NOT_FOUND"><code>const val ERROR_CMD_NOT_FOUND: UInt = 0x3a9cu</code></div>
+<div class="d" id="ERROR_ENTRY_PT_NOT_FOUND"><code>const val ERROR_ENTRY_PT_NOT_FOUND: UInt = 0x3a9du</code></div>
+<div class="d" id="ERROR_DLL_LOAD_FAILED"><code>const val ERROR_DLL_LOAD_FAILED: UInt = 0x3a9eu</code></div>
+<div class="d" id="ERROR_INIT_DISPLAY"><code>const val ERROR_INIT_DISPLAY: UInt = 0x3a9fu</code></div>
+<div class="d" id="ERROR_TAG_ALREADY_PRESENT"><code>const val ERROR_TAG_ALREADY_PRESENT: UInt = 0x3aa0u</code></div>
+<div class="d" id="ERROR_INVALID_OPTION_TAG"><code>const val ERROR_INVALID_OPTION_TAG: UInt = 0x3aa1u</code></div>
+<div class="d" id="ERROR_NO_TAG"><code>const val ERROR_NO_TAG: UInt = 0x3aa2u</code></div>
+<div class="d" id="ERROR_MISSING_OPTION"><code>const val ERROR_MISSING_OPTION: UInt = 0x3aa3u</code></div>
+<div class="d" id="ERROR_TRANSPORT_NOT_PRESENT"><code>const val ERROR_TRANSPORT_NOT_PRESENT: UInt = 0x3aa4u</code></div>
+<div class="d" id="ERROR_SHOW_USAGE"><code>const val ERROR_SHOW_USAGE: UInt = 0x3aa5u</code></div>
+<div class="d" id="ERROR_INVALID_OPTION_VALUE"><code>const val ERROR_INVALID_OPTION_VALUE: UInt = 0x3aa6u</code></div>
+<div class="d" id="ERROR_OKAY"><code>const val ERROR_OKAY: UInt = 0x3aa7u</code></div>
+<div class="d" id="ERROR_CONTINUE_IN_PARENT_CONTEXT"><code>const val ERROR_CONTINUE_IN_PARENT_CONTEXT: UInt = 0x3aa8u</code></div>
+<div class="d" id="ERROR_SUPPRESS_OUTPUT"><code>const val ERROR_SUPPRESS_OUTPUT: UInt = 0x3aa9u</code></div>
+<div class="d" id="ERROR_HELPER_ALREADY_REGISTERED"><code>const val ERROR_HELPER_ALREADY_REGISTERED: UInt = 0x3aaau</code></div>
+<div class="d" id="ERROR_CONTEXT_ALREADY_REGISTERED"><code>const val ERROR_CONTEXT_ALREADY_REGISTERED: UInt = 0x3aabu</code></div>
+<div class="d" id="ERROR_PARSING_FAILURE"><code>const val ERROR_PARSING_FAILURE: UInt = 0x3aacu</code></div>
+<div class="d" id="NETSH_ERROR_END"><code>const val NETSH_ERROR_END: UInt = 0x3aabu</code></div>
+<div class="d" id="NS_GET_EVENT_IDS_FN_NAME"><code>const val NS_GET_EVENT_IDS_FN_NAME: String = &quot;GetEventIds&quot;</code></div>
+<div class="d" id="MAX_NAME_LEN"><code>const val MAX_NAME_LEN: UInt = 0x30u</code></div>
+<div class="d" id="NETSH_VERSION_50"><code>const val NETSH_VERSION_50: UInt = 0x5000u</code></div>
+<div class="d" id="NETSH_ARG_DELIMITER"><code>const val NETSH_ARG_DELIMITER: String = &quot;=&quot;</code></div>
+<div class="d" id="NETSH_CMD_DELIMITER"><code>const val NETSH_CMD_DELIMITER: String = &quot; &quot;</code></div>
+<div class="d" id="NETSH_MAX_TOKEN_LENGTH"><code>const val NETSH_MAX_TOKEN_LENGTH: UInt = 0x40u</code></div>
+<div class="d" id="NETSH_MAX_CMD_TOKEN_LENGTH"><code>const val NETSH_MAX_CMD_TOKEN_LENGTH: UInt = 0x80u</code></div>
+<div class="d" id="DEFAULT_CONTEXT_PRIORITY"><code>const val DEFAULT_CONTEXT_PRIORITY: UInt = 0x64u</code></div>
+<div class="d" id="GET_RESOURCE_STRING_FN_NAME"><code>const val GET_RESOURCE_STRING_FN_NAME: String = &quot;GetResourceString&quot;</code></div>
+<div class="d" id="CMD_FLAG_PRIVATE"><code>const val CMD_FLAG_PRIVATE: Int = 1</code></div>
+<div class="d" id="CMD_FLAG_INTERACTIVE"><code>const val CMD_FLAG_INTERACTIVE: Int = 2</code></div>
+<div class="d" id="CMD_FLAG_LOCAL"><code>const val CMD_FLAG_LOCAL: Int = 8</code></div>
+<div class="d" id="CMD_FLAG_ONLINE"><code>const val CMD_FLAG_ONLINE: Int = 16</code></div>
+<div class="d" id="CMD_FLAG_HIDDEN"><code>const val CMD_FLAG_HIDDEN: Int = 32</code></div>
+<div class="d" id="CMD_FLAG_LIMIT_MASK"><code>const val CMD_FLAG_LIMIT_MASK: Int = 65535</code></div>
+<div class="d" id="CMD_FLAG_PRIORITY"><code>const val CMD_FLAG_PRIORITY: Int = -2147483648</code></div>
+<div class="d" id="NS_EVENT_LOOP"><code>const val NS_EVENT_LOOP: Int = 65536</code></div>
+<div class="d" id="NS_EVENT_LAST_N"><code>const val NS_EVENT_LAST_N: Int = 1</code></div>
+<div class="d" id="NS_EVENT_LAST_SECS"><code>const val NS_EVENT_LAST_SECS: Int = 2</code></div>
+<div class="d" id="NS_EVENT_FROM_N"><code>const val NS_EVENT_FROM_N: Int = 4</code></div>
+<div class="d" id="NS_EVENT_FROM_START"><code>const val NS_EVENT_FROM_START: Int = 8</code></div>
+<div class="d" id="NETSH_COMMIT"><code>const val NETSH_COMMIT: Int = 0</code></div>
+<div class="d" id="NETSH_UNCOMMIT"><code>const val NETSH_UNCOMMIT: Int = 1</code></div>
+<div class="d" id="NETSH_FLUSH"><code>const val NETSH_FLUSH: Int = 2</code></div>
+<div class="d" id="NETSH_COMMIT_STATE"><code>const val NETSH_COMMIT_STATE: Int = 3</code></div>
+<div class="d" id="NETSH_SAVE"><code>const val NETSH_SAVE: Int = 4</code></div>
+<div class="d" id="NS_REQ_ZERO"><code>const val NS_REQ_ZERO: Int = 0</code></div>
+<div class="d" id="NS_REQ_PRESENT"><code>const val NS_REQ_PRESENT: Int = 1</code></div>
+<div class="d" id="NS_REQ_ALLOW_MULTIPLE"><code>const val NS_REQ_ALLOW_MULTIPLE: Int = 2</code></div>
+<div class="d" id="NS_REQ_ONE_OR_MORE"><code>const val NS_REQ_ONE_OR_MORE: Int = 3</code></div>
+</main>
+</body>
+</html>

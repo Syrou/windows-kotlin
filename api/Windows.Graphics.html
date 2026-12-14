@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Graphics</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Graphics</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-graphics:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.graphics.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.graphics">Microsoft's documentation of Windows.Graphics</a></p>
+<h2>Types</h2>
+<div class="d" id="DisplayAdapterId"><code>data class DisplayAdapterId(val lowPart: UInt, val highPart: Int)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.DisplayAdapterId">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>DisplayAdapterId.read(memory: COpaquePointer): DisplayAdapterId</code></li></ul></div>
+<div class="d" id="DisplayId"><code>data class DisplayId(val value: ULong)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.DisplayId">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>DisplayId.read(memory: COpaquePointer): DisplayId</code></li></ul></div>
+<div class="d" id="IGeometrySource2D"><code>class IGeometrySource2D(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.IGeometrySource2D">Microsoft</a><ul><li><code>IGeometrySource2D.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PointInt32"><code>data class PointInt32(val x: Int, val y: Int)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.PointInt32">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>PointInt32.read(memory: COpaquePointer): PointInt32</code></li></ul></div>
+<div class="d" id="RectInt32"><code>data class RectInt32(val x: Int, val y: Int, val width: Int, val height: Int)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.RectInt32">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>RectInt32.read(memory: COpaquePointer): RectInt32</code></li></ul></div>
+<div class="d" id="SizeInt32"><code>data class SizeInt32(val width: Int, val height: Int)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Graphics.SizeInt32">Microsoft</a><ul><li><code>fun write(memory: COpaquePointer)</code></li><li><code>SizeInt32.read(memory: COpaquePointer): SizeInt32</code></li></ul></div>
+</main>
+</body>
+</html>

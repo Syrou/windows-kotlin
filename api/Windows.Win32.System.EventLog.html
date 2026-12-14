@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.EventLog</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.EventLog</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-eventlog:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.eventlog.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="EVENTLOGRECORD"><code>class EVENTLOGRECORD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-eventlogrecord">Microsoft</a><ul><li><code>var Length: UInt</code></li><li><code>var Reserved: UInt</code></li><li><code>var RecordNumber: UInt</code></li><li><code>var TimeGenerated: UInt</code></li><li><code>var TimeWritten: UInt</code></li><li><code>var EventID: UInt</code></li><li><code>var EventType: UShort</code></li><li><code>var NumStrings: UShort</code></li><li><code>var EventCategory: UShort</code></li><li><code>var ReservedFlags: UShort</code></li><li><code>var ClosingRecordNumber: UInt</code></li><li><code>var StringOffset: UInt</code></li><li><code>var UserSidLength: UInt</code></li><li><code>var UserSidOffset: UInt</code></li><li><code>var DataLength: UInt</code></li><li><code>var DataOffset: UInt</code></li></ul></div>
+<div class="d" id="EVENTLOG_FULL_INFORMATION"><code>class EVENTLOG_FULL_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-eventlog_full_information">Microsoft</a><ul><li><code>var dwFull: UInt</code></li></ul></div>
+<div class="d" id="EVENTSFORLOGFILE"><code>class EVENTSFORLOGFILE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ulSize: UInt</code></li><li><code>val szLogicalLogFile: CPointer&lt;UShortVar&gt;</code></li><li><code>var ulNumRecords: UInt</code></li><li><code>val pEventLogRecords: CPointer&lt;EVENTLOGRECORD&gt;</code></li></ul></div>
+<div class="d" id="EVT_CHANNEL_CLOCK_TYPE"><code>typealias EVT_CHANNEL_CLOCK_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_channel_clock_type">Microsoft</a></div>
+<div class="d" id="EVT_CHANNEL_CONFIG_PROPERTY_ID"><code>typealias EVT_CHANNEL_CONFIG_PROPERTY_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_channel_config_property_id">Microsoft</a></div>
+<div class="d" id="EVT_CHANNEL_ISOLATION_TYPE"><code>typealias EVT_CHANNEL_ISOLATION_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_channel_isolation_type">Microsoft</a></div>
+<div class="d" id="EVT_CHANNEL_REFERENCE_FLAGS"><code>typealias EVT_CHANNEL_REFERENCE_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_channel_reference_flags">Microsoft</a></div>
+<div class="d" id="EVT_CHANNEL_SID_TYPE"><code>typealias EVT_CHANNEL_SID_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_channel_sid_type">Microsoft</a></div>
+<div class="d" id="EVT_CHANNEL_TYPE"><code>typealias EVT_CHANNEL_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_channel_type">Microsoft</a></div>
+<div class="d" id="EVT_EVENT_METADATA_PROPERTY_ID"><code>typealias EVT_EVENT_METADATA_PROPERTY_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_event_metadata_property_id">Microsoft</a></div>
+<div class="d" id="EVT_EVENT_PROPERTY_ID"><code>typealias EVT_EVENT_PROPERTY_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_event_property_id">Microsoft</a></div>
+<div class="d" id="EVT_EXPORTLOG_FLAGS"><code>typealias EVT_EXPORTLOG_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_exportlog_flags">Microsoft</a></div>
+<div class="d" id="EVT_FORMAT_MESSAGE_FLAGS"><code>typealias EVT_FORMAT_MESSAGE_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_format_message_flags">Microsoft</a></div>
+<div class="d" id="EVT_HANDLE"><code>typealias EVT_HANDLE = Long</code></div>
+<div class="d" id="EVT_LOGIN_CLASS"><code>typealias EVT_LOGIN_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_login_class">Microsoft</a></div>
+<div class="d" id="EVT_LOG_PROPERTY_ID"><code>typealias EVT_LOG_PROPERTY_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_log_property_id">Microsoft</a></div>
+<div class="d" id="EVT_OPEN_LOG_FLAGS"><code>typealias EVT_OPEN_LOG_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_open_log_flags">Microsoft</a></div>
+<div class="d" id="EVT_PUBLISHER_METADATA_PROPERTY_ID"><code>typealias EVT_PUBLISHER_METADATA_PROPERTY_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_publisher_metadata_property_id">Microsoft</a></div>
+<div class="d" id="EVT_QUERY_FLAGS"><code>typealias EVT_QUERY_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_query_flags">Microsoft</a></div>
+<div class="d" id="EVT_QUERY_PROPERTY_ID"><code>typealias EVT_QUERY_PROPERTY_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_query_property_id">Microsoft</a></div>
+<div class="d" id="EVT_RENDER_CONTEXT_FLAGS"><code>typealias EVT_RENDER_CONTEXT_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_render_context_flags">Microsoft</a></div>
+<div class="d" id="EVT_RENDER_FLAGS"><code>typealias EVT_RENDER_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_render_flags">Microsoft</a></div>
+<div class="d" id="EVT_RPC_LOGIN"><code>class EVT_RPC_LOGIN(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ns-winevt-evt_rpc_login">Microsoft</a><ul><li><code>var Server: COpaquePointer?</code></li><li><code>var User: COpaquePointer?</code></li><li><code>var Domain: COpaquePointer?</code></li><li><code>var Password: COpaquePointer?</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<div class="d" id="EVT_RPC_LOGIN_FLAGS"><code>typealias EVT_RPC_LOGIN_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_rpc_login_flags">Microsoft</a></div>
+<div class="d" id="EVT_SEEK_FLAGS"><code>typealias EVT_SEEK_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_seek_flags">Microsoft</a></div>
+<div class="d" id="EVT_SUBSCRIBE_FLAGS"><code>typealias EVT_SUBSCRIBE_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_subscribe_flags">Microsoft</a></div>
+<div class="d" id="EVT_SUBSCRIBE_NOTIFY_ACTION"><code>typealias EVT_SUBSCRIBE_NOTIFY_ACTION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_subscribe_notify_action">Microsoft</a></div>
+<div class="d" id="EVT_SYSTEM_PROPERTY_ID"><code>typealias EVT_SYSTEM_PROPERTY_ID = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_system_property_id">Microsoft</a></div>
+<div class="d" id="EVT_VARIANT"><code>class EVT_VARIANT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ns-winevt-evt_variant">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var Count: UInt</code></li><li><code>var Type: UInt</code></li></ul></div>
+<div class="d" id="EVT_VARIANT_TYPE"><code>typealias EVT_VARIANT_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/ne-winevt-evt_variant_type">Microsoft</a></div>
+<div class="d" id="READ_EVENT_LOG_READ_FLAGS"><code>typealias READ_EVENT_LOG_READ_FLAGS = UInt</code></div>
+<div class="d" id="REPORT_EVENT_TYPE"><code>typealias REPORT_EVENT_TYPE = UShort</code></div>
+<h2>Functions</h2>
+<div class="d" id="EvtOpenSession"><code>fun EvtOpenSession(LoginClass: Int, Login: CPointer&lt;*&gt;?, Timeout: UInt, Flags: UInt): Long<br>fun EvtOpenSession(LoginClass: Int, Login: CValuesRef&lt;*&gt;?, Timeout: UInt, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopensession">Microsoft</a></div>
+<div class="d" id="EvtClose"><code>fun EvtClose(Object: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtclose">Microsoft</a></div>
+<div class="d" id="EvtCancel"><code>fun EvtCancel(Object: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtcancel">Microsoft</a></div>
+<div class="d" id="EvtGetExtendedStatus"><code>fun EvtGetExtendedStatus(BufferSize: UInt, Buffer: CPointer&lt;*&gt;?, BufferUsed: CPointer&lt;*&gt;?): UInt<br>fun EvtGetExtendedStatus(BufferSize: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferUsed: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgetextendedstatus">Microsoft</a></div>
+<div class="d" id="EvtQuery"><code>fun EvtQuery(Session: Long, Path: CPointer&lt;*&gt;?, Query: CPointer&lt;*&gt;?, Flags: UInt): Long<br>fun EvtQuery(Session: Long, Path: CValuesRef&lt;*&gt;?, Query: CValuesRef&lt;*&gt;?, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtquery">Microsoft</a></div>
+<div class="d" id="EvtNext"><code>fun EvtNext(ResultSet: Long, EventsSize: UInt, Events: CPointer&lt;*&gt;?, Timeout: UInt, Flags: UInt, Returned: CPointer&lt;*&gt;?): Int<br>fun EvtNext(ResultSet: Long, EventsSize: UInt, Events: CValuesRef&lt;*&gt;?, Timeout: UInt, Flags: UInt, Returned: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnext">Microsoft</a></div>
+<div class="d" id="EvtSeek"><code>fun EvtSeek(ResultSet: Long, Position: Long, Bookmark: Long, Timeout: UInt, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtseek">Microsoft</a></div>
+<div class="d" id="EvtSubscribe"><code>fun EvtSubscribe(Session: Long, SignalEvent: CPointer&lt;*&gt;?, ChannelPath: CPointer&lt;*&gt;?, Query: CPointer&lt;*&gt;?, Bookmark: Long, Context: CPointer&lt;*&gt;?, Callback: CPointer&lt;*&gt;?, Flags: UInt): Long<br>fun EvtSubscribe(Session: Long, SignalEvent: CValuesRef&lt;*&gt;?, ChannelPath: CValuesRef&lt;*&gt;?, Query: CValuesRef&lt;*&gt;?, Bookmark: Long, Context: CValuesRef&lt;*&gt;?, Callback: CValuesRef&lt;*&gt;?, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtsubscribe">Microsoft</a></div>
+<div class="d" id="EvtCreateRenderContext"><code>fun EvtCreateRenderContext(ValuePathsCount: UInt, ValuePaths: CPointer&lt;*&gt;?, Flags: UInt): Long<br>fun EvtCreateRenderContext(ValuePathsCount: UInt, ValuePaths: CValuesRef&lt;*&gt;?, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtcreaterendercontext">Microsoft</a></div>
+<div class="d" id="EvtRender"><code>fun EvtRender(Context: Long, Fragment: Long, Flags: UInt, BufferSize: UInt, Buffer: CPointer&lt;*&gt;?, BufferUsed: CPointer&lt;*&gt;?, PropertyCount: CPointer&lt;*&gt;?): Int<br>fun EvtRender(Context: Long, Fragment: Long, Flags: UInt, BufferSize: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferUsed: CValuesRef&lt;*&gt;?, PropertyCount: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtrender">Microsoft</a></div>
+<div class="d" id="EvtFormatMessage"><code>fun EvtFormatMessage(PublisherMetadata: Long, Event: Long, MessageId: UInt, ValueCount: UInt, Values: CPointer&lt;*&gt;?, Flags: UInt, BufferSize: UInt, Buffer: CPointer&lt;*&gt;?, BufferUsed: CPointer&lt;*&gt;?): Int<br>fun EvtFormatMessage(PublisherMetadata: Long, Event: Long, MessageId: UInt, ValueCount: UInt, Values: CValuesRef&lt;*&gt;?, Flags: UInt, BufferSize: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtformatmessage">Microsoft</a></div>
+<div class="d" id="EvtOpenLog"><code>fun EvtOpenLog(Session: Long, Path: CPointer&lt;*&gt;?, Flags: UInt): Long<br>fun EvtOpenLog(Session: Long, Path: CValuesRef&lt;*&gt;?, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopenlog">Microsoft</a></div>
+<div class="d" id="EvtGetLogInfo"><code>fun EvtGetLogInfo(Log: Long, PropertyId: Int, PropertyValueBufferSize: UInt, PropertyValueBuffer: CPointer&lt;*&gt;?, PropertyValueBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EvtGetLogInfo(Log: Long, PropertyId: Int, PropertyValueBufferSize: UInt, PropertyValueBuffer: CValuesRef&lt;*&gt;?, PropertyValueBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgetloginfo">Microsoft</a></div>
+<div class="d" id="EvtClearLog"><code>fun EvtClearLog(Session: Long, ChannelPath: CPointer&lt;*&gt;?, TargetFilePath: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun EvtClearLog(Session: Long, ChannelPath: CValuesRef&lt;*&gt;?, TargetFilePath: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtclearlog">Microsoft</a></div>
+<div class="d" id="EvtExportLog"><code>fun EvtExportLog(Session: Long, Path: CPointer&lt;*&gt;?, Query: CPointer&lt;*&gt;?, TargetFilePath: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun EvtExportLog(Session: Long, Path: CValuesRef&lt;*&gt;?, Query: CValuesRef&lt;*&gt;?, TargetFilePath: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtexportlog">Microsoft</a></div>
+<div class="d" id="EvtArchiveExportedLog"><code>fun EvtArchiveExportedLog(Session: Long, LogFilePath: CPointer&lt;*&gt;?, Locale: UInt, Flags: UInt): Int<br>fun EvtArchiveExportedLog(Session: Long, LogFilePath: CValuesRef&lt;*&gt;?, Locale: UInt, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtarchiveexportedlog">Microsoft</a></div>
+<div class="d" id="EvtOpenChannelEnum"><code>fun EvtOpenChannelEnum(Session: Long, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopenchannelenum">Microsoft</a></div>
+<div class="d" id="EvtNextChannelPath"><code>fun EvtNextChannelPath(ChannelEnum: Long, ChannelPathBufferSize: UInt, ChannelPathBuffer: CPointer&lt;*&gt;?, ChannelPathBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EvtNextChannelPath(ChannelEnum: Long, ChannelPathBufferSize: UInt, ChannelPathBuffer: CValuesRef&lt;*&gt;?, ChannelPathBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnextchannelpath">Microsoft</a></div>
+<div class="d" id="EvtOpenChannelConfig"><code>fun EvtOpenChannelConfig(Session: Long, ChannelPath: CPointer&lt;*&gt;?, Flags: UInt): Long<br>fun EvtOpenChannelConfig(Session: Long, ChannelPath: CValuesRef&lt;*&gt;?, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopenchannelconfig">Microsoft</a></div>
+<div class="d" id="EvtSaveChannelConfig"><code>fun EvtSaveChannelConfig(ChannelConfig: Long, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtsavechannelconfig">Microsoft</a></div>
+<div class="d" id="EvtSetChannelConfigProperty"><code>fun EvtSetChannelConfigProperty(ChannelConfig: Long, PropertyId: Int, Flags: UInt, PropertyValue: CPointer&lt;*&gt;?): Int<br>fun EvtSetChannelConfigProperty(ChannelConfig: Long, PropertyId: Int, Flags: UInt, PropertyValue: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtsetchannelconfigproperty">Microsoft</a></div>
+<div class="d" id="EvtGetChannelConfigProperty"><code>fun EvtGetChannelConfigProperty(ChannelConfig: Long, PropertyId: Int, Flags: UInt, PropertyValueBufferSize: UInt, PropertyValueBuffer: CPointer&lt;*&gt;?, PropertyValueBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EvtGetChannelConfigProperty(ChannelConfig: Long, PropertyId: Int, Flags: UInt, PropertyValueBufferSize: UInt, PropertyValueBuffer: CValuesRef&lt;*&gt;?, PropertyValueBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgetchannelconfigproperty">Microsoft</a></div>
+<div class="d" id="EvtOpenPublisherEnum"><code>fun EvtOpenPublisherEnum(Session: Long, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopenpublisherenum">Microsoft</a></div>
+<div class="d" id="EvtNextPublisherId"><code>fun EvtNextPublisherId(PublisherEnum: Long, PublisherIdBufferSize: UInt, PublisherIdBuffer: CPointer&lt;*&gt;?, PublisherIdBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EvtNextPublisherId(PublisherEnum: Long, PublisherIdBufferSize: UInt, PublisherIdBuffer: CValuesRef&lt;*&gt;?, PublisherIdBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnextpublisherid">Microsoft</a></div>
+<div class="d" id="EvtOpenPublisherMetadata"><code>fun EvtOpenPublisherMetadata(Session: Long, PublisherId: CPointer&lt;*&gt;?, LogFilePath: CPointer&lt;*&gt;?, Locale: UInt, Flags: UInt): Long<br>fun EvtOpenPublisherMetadata(Session: Long, PublisherId: CValuesRef&lt;*&gt;?, LogFilePath: CValuesRef&lt;*&gt;?, Locale: UInt, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopenpublishermetadata">Microsoft</a></div>
+<div class="d" id="EvtGetPublisherMetadataProperty"><code>fun EvtGetPublisherMetadataProperty(PublisherMetadata: Long, PropertyId: Int, Flags: UInt, PublisherMetadataPropertyBufferSize: UInt, PublisherMetadataPropertyBuffer: CPointer&lt;*&gt;?, PublisherMetadataPropertyBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EvtGetPublisherMetadataProperty(PublisherMetadata: Long, PropertyId: Int, Flags: UInt, PublisherMetadataPropertyBufferSize: UInt, PublisherMetadataPropertyBuffer: CValuesRef&lt;*&gt;?, PublisherMetadataPropertyBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgetpublishermetadataproperty">Microsoft</a></div>
+<div class="d" id="EvtOpenEventMetadataEnum"><code>fun EvtOpenEventMetadataEnum(PublisherMetadata: Long, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtopeneventmetadataenum">Microsoft</a></div>
+<div class="d" id="EvtNextEventMetadata"><code>fun EvtNextEventMetadata(EventMetadataEnum: Long, Flags: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtnexteventmetadata">Microsoft</a></div>
+<div class="d" id="EvtGetEventMetadataProperty"><code>fun EvtGetEventMetadataProperty(EventMetadata: Long, PropertyId: Int, Flags: UInt, EventMetadataPropertyBufferSize: UInt, EventMetadataPropertyBuffer: CPointer&lt;*&gt;?, EventMetadataPropertyBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EvtGetEventMetadataProperty(EventMetadata: Long, PropertyId: Int, Flags: UInt, EventMetadataPropertyBufferSize: UInt, EventMetadataPropertyBuffer: CValuesRef&lt;*&gt;?, EventMetadataPropertyBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgeteventmetadataproperty">Microsoft</a></div>
+<div class="d" id="EvtGetObjectArraySize"><code>fun EvtGetObjectArraySize(ObjectArray: Long, ObjectArraySize: CPointer&lt;*&gt;?): Int<br>fun EvtGetObjectArraySize(ObjectArray: Long, ObjectArraySize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgetobjectarraysize">Microsoft</a></div>
+<div class="d" id="EvtGetObjectArrayProperty"><code>fun EvtGetObjectArrayProperty(ObjectArray: Long, PropertyId: UInt, ArrayIndex: UInt, Flags: UInt, PropertyValueBufferSize: UInt, PropertyValueBuffer: CPointer&lt;*&gt;?, PropertyValueBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EvtGetObjectArrayProperty(ObjectArray: Long, PropertyId: UInt, ArrayIndex: UInt, Flags: UInt, PropertyValueBufferSize: UInt, PropertyValueBuffer: CValuesRef&lt;*&gt;?, PropertyValueBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgetobjectarrayproperty">Microsoft</a></div>
+<div class="d" id="EvtGetQueryInfo"><code>fun EvtGetQueryInfo(QueryOrSubscription: Long, PropertyId: Int, PropertyValueBufferSize: UInt, PropertyValueBuffer: CPointer&lt;*&gt;?, PropertyValueBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EvtGetQueryInfo(QueryOrSubscription: Long, PropertyId: Int, PropertyValueBufferSize: UInt, PropertyValueBuffer: CValuesRef&lt;*&gt;?, PropertyValueBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgetqueryinfo">Microsoft</a></div>
+<div class="d" id="EvtCreateBookmark"><code>fun EvtCreateBookmark(BookmarkXml: CPointer&lt;*&gt;?): Long<br>fun EvtCreateBookmark(BookmarkXml: CValuesRef&lt;*&gt;?): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtcreatebookmark">Microsoft</a></div>
+<div class="d" id="EvtUpdateBookmark"><code>fun EvtUpdateBookmark(Bookmark: Long, Event: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtupdatebookmark">Microsoft</a></div>
+<div class="d" id="EvtGetEventInfo"><code>fun EvtGetEventInfo(Event: Long, PropertyId: Int, PropertyValueBufferSize: UInt, PropertyValueBuffer: CPointer&lt;*&gt;?, PropertyValueBufferUsed: CPointer&lt;*&gt;?): Int<br>fun EvtGetEventInfo(Event: Long, PropertyId: Int, PropertyValueBufferSize: UInt, PropertyValueBuffer: CValuesRef&lt;*&gt;?, PropertyValueBufferUsed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winevt/nf-winevt-evtgeteventinfo">Microsoft</a></div>
+<div class="d" id="ClearEventLogA"><code>fun ClearEventLogA(hEventLog: CPointer&lt;*&gt;?, lpBackupFileName: CPointer&lt;*&gt;?): Int<br>fun ClearEventLogA(hEventLog: CValuesRef&lt;*&gt;?, lpBackupFileName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-cleareventloga">Microsoft</a></div>
+<div class="d" id="ClearEventLogW"><code>fun ClearEventLogW(hEventLog: CPointer&lt;*&gt;?, lpBackupFileName: CPointer&lt;*&gt;?): Int<br>fun ClearEventLogW(hEventLog: CValuesRef&lt;*&gt;?, lpBackupFileName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-cleareventlogw">Microsoft</a></div>
+<div class="d" id="BackupEventLogA"><code>fun BackupEventLogA(hEventLog: CPointer&lt;*&gt;?, lpBackupFileName: CPointer&lt;*&gt;?): Int<br>fun BackupEventLogA(hEventLog: CValuesRef&lt;*&gt;?, lpBackupFileName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-backupeventloga">Microsoft</a></div>
+<div class="d" id="BackupEventLogW"><code>fun BackupEventLogW(hEventLog: CPointer&lt;*&gt;?, lpBackupFileName: CPointer&lt;*&gt;?): Int<br>fun BackupEventLogW(hEventLog: CValuesRef&lt;*&gt;?, lpBackupFileName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-backupeventlogw">Microsoft</a></div>
+<div class="d" id="CloseEventLog"><code>fun CloseEventLog(hEventLog: CPointer&lt;*&gt;?): Int<br>fun CloseEventLog(hEventLog: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-closeeventlog">Microsoft</a></div>
+<div class="d" id="DeregisterEventSource"><code>fun DeregisterEventSource(hEventLog: CPointer&lt;*&gt;?): Int<br>fun DeregisterEventSource(hEventLog: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-deregistereventsource">Microsoft</a></div>
+<div class="d" id="NotifyChangeEventLog"><code>fun NotifyChangeEventLog(hEventLog: CPointer&lt;*&gt;?, hEvent: CPointer&lt;*&gt;?): Int<br>fun NotifyChangeEventLog(hEventLog: CValuesRef&lt;*&gt;?, hEvent: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-notifychangeeventlog">Microsoft</a></div>
+<div class="d" id="GetNumberOfEventLogRecords"><code>fun GetNumberOfEventLogRecords(hEventLog: CPointer&lt;*&gt;?, NumberOfRecords: CPointer&lt;*&gt;?): Int<br>fun GetNumberOfEventLogRecords(hEventLog: CValuesRef&lt;*&gt;?, NumberOfRecords: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnumberofeventlogrecords">Microsoft</a></div>
+<div class="d" id="GetOldestEventLogRecord"><code>fun GetOldestEventLogRecord(hEventLog: CPointer&lt;*&gt;?, OldestRecord: CPointer&lt;*&gt;?): Int<br>fun GetOldestEventLogRecord(hEventLog: CValuesRef&lt;*&gt;?, OldestRecord: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getoldesteventlogrecord">Microsoft</a></div>
+<div class="d" id="OpenEventLogA"><code>fun OpenEventLogA(lpUNCServerName: CPointer&lt;*&gt;?, lpSourceName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun OpenEventLogA(lpUNCServerName: CValuesRef&lt;*&gt;?, lpSourceName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-openeventloga">Microsoft</a></div>
+<div class="d" id="OpenEventLogW"><code>fun OpenEventLogW(lpUNCServerName: CPointer&lt;*&gt;?, lpSourceName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun OpenEventLogW(lpUNCServerName: CValuesRef&lt;*&gt;?, lpSourceName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-openeventlogw">Microsoft</a></div>
+<div class="d" id="RegisterEventSourceA"><code>fun RegisterEventSourceA(lpUNCServerName: CPointer&lt;*&gt;?, lpSourceName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun RegisterEventSourceA(lpUNCServerName: CValuesRef&lt;*&gt;?, lpSourceName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-registereventsourcea">Microsoft</a></div>
+<div class="d" id="RegisterEventSourceW"><code>fun RegisterEventSourceW(lpUNCServerName: CPointer&lt;*&gt;?, lpSourceName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun RegisterEventSourceW(lpUNCServerName: CValuesRef&lt;*&gt;?, lpSourceName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-registereventsourcew">Microsoft</a></div>
+<div class="d" id="OpenBackupEventLogA"><code>fun OpenBackupEventLogA(lpUNCServerName: CPointer&lt;*&gt;?, lpFileName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun OpenBackupEventLogA(lpUNCServerName: CValuesRef&lt;*&gt;?, lpFileName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-openbackupeventloga">Microsoft</a></div>
+<div class="d" id="OpenBackupEventLogW"><code>fun OpenBackupEventLogW(lpUNCServerName: CPointer&lt;*&gt;?, lpFileName: CPointer&lt;*&gt;?): COpaquePointer?<br>fun OpenBackupEventLogW(lpUNCServerName: CValuesRef&lt;*&gt;?, lpFileName: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-openbackupeventlogw">Microsoft</a></div>
+<div class="d" id="ReadEventLogA"><code>fun ReadEventLogA(hEventLog: CPointer&lt;*&gt;?, dwReadFlags: UInt, dwRecordOffset: UInt, lpBuffer: CPointer&lt;*&gt;?, nNumberOfBytesToRead: UInt, pnBytesRead: CPointer&lt;*&gt;?, pnMinNumberOfBytesNeeded: CPointer&lt;*&gt;?): Int<br>fun ReadEventLogA(hEventLog: CValuesRef&lt;*&gt;?, dwReadFlags: UInt, dwRecordOffset: UInt, lpBuffer: CValuesRef&lt;*&gt;?, nNumberOfBytesToRead: UInt, pnBytesRead: CValuesRef&lt;*&gt;?, pnMinNumberOfBytesNeeded: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-readeventloga">Microsoft</a></div>
+<div class="d" id="ReadEventLogW"><code>fun ReadEventLogW(hEventLog: CPointer&lt;*&gt;?, dwReadFlags: UInt, dwRecordOffset: UInt, lpBuffer: CPointer&lt;*&gt;?, nNumberOfBytesToRead: UInt, pnBytesRead: CPointer&lt;*&gt;?, pnMinNumberOfBytesNeeded: CPointer&lt;*&gt;?): Int<br>fun ReadEventLogW(hEventLog: CValuesRef&lt;*&gt;?, dwReadFlags: UInt, dwRecordOffset: UInt, lpBuffer: CValuesRef&lt;*&gt;?, nNumberOfBytesToRead: UInt, pnBytesRead: CValuesRef&lt;*&gt;?, pnMinNumberOfBytesNeeded: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-readeventlogw">Microsoft</a></div>
+<div class="d" id="ReportEventA"><code>fun ReportEventA(hEventLog: CPointer&lt;*&gt;?, wType: UShort, wCategory: UShort, dwEventID: UInt, lpUserSid: CPointer&lt;*&gt;?, wNumStrings: UShort, dwDataSize: UInt, lpStrings: CPointer&lt;*&gt;?, lpRawData: CPointer&lt;*&gt;?): Int<br>fun ReportEventA(hEventLog: CValuesRef&lt;*&gt;?, wType: UShort, wCategory: UShort, dwEventID: UInt, lpUserSid: CValuesRef&lt;*&gt;?, wNumStrings: UShort, dwDataSize: UInt, lpStrings: CValuesRef&lt;*&gt;?, lpRawData: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-reporteventa">Microsoft</a></div>
+<div class="d" id="ReportEventW"><code>fun ReportEventW(hEventLog: CPointer&lt;*&gt;?, wType: UShort, wCategory: UShort, dwEventID: UInt, lpUserSid: CPointer&lt;*&gt;?, wNumStrings: UShort, dwDataSize: UInt, lpStrings: CPointer&lt;*&gt;?, lpRawData: CPointer&lt;*&gt;?): Int<br>fun ReportEventW(hEventLog: CValuesRef&lt;*&gt;?, wType: UShort, wCategory: UShort, dwEventID: UInt, lpUserSid: CValuesRef&lt;*&gt;?, wNumStrings: UShort, dwDataSize: UInt, lpStrings: CValuesRef&lt;*&gt;?, lpRawData: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-reporteventw">Microsoft</a></div>
+<div class="d" id="GetEventLogInformation"><code>fun GetEventLogInformation(hEventLog: CPointer&lt;*&gt;?, dwInfoLevel: UInt, lpBuffer: CPointer&lt;*&gt;?, cbBufSize: UInt, pcbBytesNeeded: CPointer&lt;*&gt;?): Int<br>fun GetEventLogInformation(hEventLog: CValuesRef&lt;*&gt;?, dwInfoLevel: UInt, lpBuffer: CValuesRef&lt;*&gt;?, cbBufSize: UInt, pcbBytesNeeded: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-geteventloginformation">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="EVT_VARIANT_TYPE_MASK"><code>const val EVT_VARIANT_TYPE_MASK: UInt = 0x7fu</code></div>
+<div class="d" id="EVT_VARIANT_TYPE_ARRAY"><code>const val EVT_VARIANT_TYPE_ARRAY: UInt = 0x80u</code></div>
+<div class="d" id="EVT_READ_ACCESS"><code>const val EVT_READ_ACCESS: UInt = 0x1u</code></div>
+<div class="d" id="EVT_WRITE_ACCESS"><code>const val EVT_WRITE_ACCESS: UInt = 0x2u</code></div>
+<div class="d" id="EVT_CLEAR_ACCESS"><code>const val EVT_CLEAR_ACCESS: UInt = 0x4u</code></div>
+<div class="d" id="EVT_ALL_ACCESS"><code>const val EVT_ALL_ACCESS: UInt = 0x7u</code></div>
+<div class="d" id="EvtChannelClockTypeSystemTime"><code>const val EvtChannelClockTypeSystemTime: Int = 0</code></div>
+<div class="d" id="EvtChannelClockTypeQPC"><code>const val EvtChannelClockTypeQPC: Int = 1</code></div>
+<div class="d" id="EvtChannelConfigEnabled"><code>const val EvtChannelConfigEnabled: Int = 0</code></div>
+<div class="d" id="EvtChannelConfigIsolation"><code>const val EvtChannelConfigIsolation: Int = 1</code></div>
+<div class="d" id="EvtChannelConfigType"><code>const val EvtChannelConfigType: Int = 2</code></div>
+<div class="d" id="EvtChannelConfigOwningPublisher"><code>const val EvtChannelConfigOwningPublisher: Int = 3</code></div>
+<div class="d" id="EvtChannelConfigClassicEventlog"><code>const val EvtChannelConfigClassicEventlog: Int = 4</code></div>
+<div class="d" id="EvtChannelConfigAccess"><code>const val EvtChannelConfigAccess: Int = 5</code></div>
+<div class="d" id="EvtChannelLoggingConfigRetention"><code>const val EvtChannelLoggingConfigRetention: Int = 6</code></div>
+<div class="d" id="EvtChannelLoggingConfigAutoBackup"><code>const val EvtChannelLoggingConfigAutoBackup: Int = 7</code></div>
+<div class="d" id="EvtChannelLoggingConfigMaxSize"><code>const val EvtChannelLoggingConfigMaxSize: Int = 8</code></div>
+<div class="d" id="EvtChannelLoggingConfigLogFilePath"><code>const val EvtChannelLoggingConfigLogFilePath: Int = 9</code></div>
+<div class="d" id="EvtChannelPublishingConfigLevel"><code>const val EvtChannelPublishingConfigLevel: Int = 10</code></div>
+<div class="d" id="EvtChannelPublishingConfigKeywords"><code>const val EvtChannelPublishingConfigKeywords: Int = 11</code></div>
+<div class="d" id="EvtChannelPublishingConfigControlGuid"><code>const val EvtChannelPublishingConfigControlGuid: Int = 12</code></div>
+<div class="d" id="EvtChannelPublishingConfigBufferSize"><code>const val EvtChannelPublishingConfigBufferSize: Int = 13</code></div>
+<div class="d" id="EvtChannelPublishingConfigMinBuffers"><code>const val EvtChannelPublishingConfigMinBuffers: Int = 14</code></div>
+<div class="d" id="EvtChannelPublishingConfigMaxBuffers"><code>const val EvtChannelPublishingConfigMaxBuffers: Int = 15</code></div>
+<div class="d" id="EvtChannelPublishingConfigLatency"><code>const val EvtChannelPublishingConfigLatency: Int = 16</code></div>
+<div class="d" id="EvtChannelPublishingConfigClockType"><code>const val EvtChannelPublishingConfigClockType: Int = 17</code></div>
+<div class="d" id="EvtChannelPublishingConfigSidType"><code>const val EvtChannelPublishingConfigSidType: Int = 18</code></div>
+<div class="d" id="EvtChannelPublisherList"><code>const val EvtChannelPublisherList: Int = 19</code></div>
+<div class="d" id="EvtChannelPublishingConfigFileMax"><code>const val EvtChannelPublishingConfigFileMax: Int = 20</code></div>
+<div class="d" id="EvtChannelConfigPropertyIdEND"><code>const val EvtChannelConfigPropertyIdEND: Int = 21</code></div>
+<div class="d" id="EvtChannelIsolationTypeApplication"><code>const val EvtChannelIsolationTypeApplication: Int = 0</code></div>
+<div class="d" id="EvtChannelIsolationTypeSystem"><code>const val EvtChannelIsolationTypeSystem: Int = 1</code></div>
+<div class="d" id="EvtChannelIsolationTypeCustom"><code>const val EvtChannelIsolationTypeCustom: Int = 2</code></div>
+<div class="d" id="EvtChannelReferenceImported"><code>const val EvtChannelReferenceImported: UInt = 0x1u</code></div>
+<div class="d" id="EvtChannelSidTypeNone"><code>const val EvtChannelSidTypeNone: Int = 0</code></div>
+<div class="d" id="EvtChannelSidTypePublishing"><code>const val EvtChannelSidTypePublishing: Int = 1</code></div>
+<div class="d" id="EvtChannelTypeAdmin"><code>const val EvtChannelTypeAdmin: Int = 0</code></div>
+<div class="d" id="EvtChannelTypeOperational"><code>const val EvtChannelTypeOperational: Int = 1</code></div>
+<div class="d" id="EvtChannelTypeAnalytic"><code>const val EvtChannelTypeAnalytic: Int = 2</code></div>
+<div class="d" id="EvtChannelTypeDebug"><code>const val EvtChannelTypeDebug: Int = 3</code></div>
+<div class="d" id="EventMetadataEventID"><code>const val EventMetadataEventID: Int = 0</code></div>
+<div class="d" id="EventMetadataEventVersion"><code>const val EventMetadataEventVersion: Int = 1</code></div>
+<div class="d" id="EventMetadataEventChannel"><code>const val EventMetadataEventChannel: Int = 2</code></div>
+<div class="d" id="EventMetadataEventLevel"><code>const val EventMetadataEventLevel: Int = 3</code></div>
+<div class="d" id="EventMetadataEventOpcode"><code>const val EventMetadataEventOpcode: Int = 4</code></div>
+<div class="d" id="EventMetadataEventTask"><code>const val EventMetadataEventTask: Int = 5</code></div>
+<div class="d" id="EventMetadataEventKeyword"><code>const val EventMetadataEventKeyword: Int = 6</code></div>
+<div class="d" id="EventMetadataEventMessageID"><code>const val EventMetadataEventMessageID: Int = 7</code></div>
+<div class="d" id="EventMetadataEventTemplate"><code>const val EventMetadataEventTemplate: Int = 8</code></div>
+<div class="d" id="EvtEventMetadataPropertyIdEND"><code>const val EvtEventMetadataPropertyIdEND: Int = 9</code></div>
+<div class="d" id="EvtEventQueryIDs"><code>const val EvtEventQueryIDs: Int = 0</code></div>
+<div class="d" id="EvtEventPath"><code>const val EvtEventPath: Int = 1</code></div>
+<div class="d" id="EvtEventPropertyIdEND"><code>const val EvtEventPropertyIdEND: Int = 2</code></div>
+<div class="d" id="EvtExportLogChannelPath"><code>const val EvtExportLogChannelPath: UInt = 0x1u</code></div>
+<div class="d" id="EvtExportLogFilePath"><code>const val EvtExportLogFilePath: UInt = 0x2u</code></div>
+<div class="d" id="EvtExportLogTolerateQueryErrors"><code>const val EvtExportLogTolerateQueryErrors: UInt = 0x1000u</code></div>
+<div class="d" id="EvtExportLogOverwrite"><code>const val EvtExportLogOverwrite: UInt = 0x2000u</code></div>
+<div class="d" id="EvtFormatMessageEvent"><code>const val EvtFormatMessageEvent: UInt = 0x1u</code></div>
+<div class="d" id="EvtFormatMessageLevel"><code>const val EvtFormatMessageLevel: UInt = 0x2u</code></div>
+<div class="d" id="EvtFormatMessageTask"><code>const val EvtFormatMessageTask: UInt = 0x3u</code></div>
+<div class="d" id="EvtFormatMessageOpcode"><code>const val EvtFormatMessageOpcode: UInt = 0x4u</code></div>
+<div class="d" id="EvtFormatMessageKeyword"><code>const val EvtFormatMessageKeyword: UInt = 0x5u</code></div>
+<div class="d" id="EvtFormatMessageChannel"><code>const val EvtFormatMessageChannel: UInt = 0x6u</code></div>
+<div class="d" id="EvtFormatMessageProvider"><code>const val EvtFormatMessageProvider: UInt = 0x7u</code></div>
+<div class="d" id="EvtFormatMessageId"><code>const val EvtFormatMessageId: UInt = 0x8u</code></div>
+<div class="d" id="EvtFormatMessageXml"><code>const val EvtFormatMessageXml: UInt = 0x9u</code></div>
+<div class="d" id="EvtRpcLogin"><code>const val EvtRpcLogin: Int = 1</code></div>
+<div class="d" id="EvtLogCreationTime"><code>const val EvtLogCreationTime: Int = 0</code></div>
+<div class="d" id="EvtLogLastAccessTime"><code>const val EvtLogLastAccessTime: Int = 1</code></div>
+<div class="d" id="EvtLogLastWriteTime"><code>const val EvtLogLastWriteTime: Int = 2</code></div>
+<div class="d" id="EvtLogFileSize"><code>const val EvtLogFileSize: Int = 3</code></div>
+<div class="d" id="EvtLogAttributes"><code>const val EvtLogAttributes: Int = 4</code></div>
+<div class="d" id="EvtLogNumberOfLogRecords"><code>const val EvtLogNumberOfLogRecords: Int = 5</code></div>
+<div class="d" id="EvtLogOldestRecordNumber"><code>const val EvtLogOldestRecordNumber: Int = 6</code></div>
+<div class="d" id="EvtLogFull"><code>const val EvtLogFull: Int = 7</code></div>
+<div class="d" id="EvtOpenChannelPath"><code>const val EvtOpenChannelPath: UInt = 0x1u</code></div>
+<div class="d" id="EvtOpenFilePath"><code>const val EvtOpenFilePath: UInt = 0x2u</code></div>
+<div class="d" id="EvtPublisherMetadataPublisherGuid"><code>const val EvtPublisherMetadataPublisherGuid: Int = 0</code></div>
+<div class="d" id="EvtPublisherMetadataResourceFilePath"><code>const val EvtPublisherMetadataResourceFilePath: Int = 1</code></div>
+<div class="d" id="EvtPublisherMetadataParameterFilePath"><code>const val EvtPublisherMetadataParameterFilePath: Int = 2</code></div>
+<div class="d" id="EvtPublisherMetadataMessageFilePath"><code>const val EvtPublisherMetadataMessageFilePath: Int = 3</code></div>
+<div class="d" id="EvtPublisherMetadataHelpLink"><code>const val EvtPublisherMetadataHelpLink: Int = 4</code></div>
+<div class="d" id="EvtPublisherMetadataPublisherMessageID"><code>const val EvtPublisherMetadataPublisherMessageID: Int = 5</code></div>
+<div class="d" id="EvtPublisherMetadataChannelReferences"><code>const val EvtPublisherMetadataChannelReferences: Int = 6</code></div>
+<div class="d" id="EvtPublisherMetadataChannelReferencePath"><code>const val EvtPublisherMetadataChannelReferencePath: Int = 7</code></div>
+<div class="d" id="EvtPublisherMetadataChannelReferenceIndex"><code>const val EvtPublisherMetadataChannelReferenceIndex: Int = 8</code></div>
+<div class="d" id="EvtPublisherMetadataChannelReferenceID"><code>const val EvtPublisherMetadataChannelReferenceID: Int = 9</code></div>
+<div class="d" id="EvtPublisherMetadataChannelReferenceFlags"><code>const val EvtPublisherMetadataChannelReferenceFlags: Int = 10</code></div>
+<div class="d" id="EvtPublisherMetadataChannelReferenceMessageID"><code>const val EvtPublisherMetadataChannelReferenceMessageID: Int = 11</code></div>
+<div class="d" id="EvtPublisherMetadataLevels"><code>const val EvtPublisherMetadataLevels: Int = 12</code></div>
+<div class="d" id="EvtPublisherMetadataLevelName"><code>const val EvtPublisherMetadataLevelName: Int = 13</code></div>
+<div class="d" id="EvtPublisherMetadataLevelValue"><code>const val EvtPublisherMetadataLevelValue: Int = 14</code></div>
+<div class="d" id="EvtPublisherMetadataLevelMessageID"><code>const val EvtPublisherMetadataLevelMessageID: Int = 15</code></div>
+<div class="d" id="EvtPublisherMetadataTasks"><code>const val EvtPublisherMetadataTasks: Int = 16</code></div>
+<div class="d" id="EvtPublisherMetadataTaskName"><code>const val EvtPublisherMetadataTaskName: Int = 17</code></div>
+<div class="d" id="EvtPublisherMetadataTaskEventGuid"><code>const val EvtPublisherMetadataTaskEventGuid: Int = 18</code></div>
+<div class="d" id="EvtPublisherMetadataTaskValue"><code>const val EvtPublisherMetadataTaskValue: Int = 19</code></div>
+<div class="d" id="EvtPublisherMetadataTaskMessageID"><code>const val EvtPublisherMetadataTaskMessageID: Int = 20</code></div>
+<div class="d" id="EvtPublisherMetadataOpcodes"><code>const val EvtPublisherMetadataOpcodes: Int = 21</code></div>
+<div class="d" id="EvtPublisherMetadataOpcodeName"><code>const val EvtPublisherMetadataOpcodeName: Int = 22</code></div>
+<div class="d" id="EvtPublisherMetadataOpcodeValue"><code>const val EvtPublisherMetadataOpcodeValue: Int = 23</code></div>
+<div class="d" id="EvtPublisherMetadataOpcodeMessageID"><code>const val EvtPublisherMetadataOpcodeMessageID: Int = 24</code></div>
+<div class="d" id="EvtPublisherMetadataKeywords"><code>const val EvtPublisherMetadataKeywords: Int = 25</code></div>
+<div class="d" id="EvtPublisherMetadataKeywordName"><code>const val EvtPublisherMetadataKeywordName: Int = 26</code></div>
+<div class="d" id="EvtPublisherMetadataKeywordValue"><code>const val EvtPublisherMetadataKeywordValue: Int = 27</code></div>
+<div class="d" id="EvtPublisherMetadataKeywordMessageID"><code>const val EvtPublisherMetadataKeywordMessageID: Int = 28</code></div>
+<div class="d" id="EvtPublisherMetadataPropertyIdEND"><code>const val EvtPublisherMetadataPropertyIdEND: Int = 29</code></div>
+<div class="d" id="EvtQueryChannelPath"><code>const val EvtQueryChannelPath: UInt = 0x1u</code></div>
+<div class="d" id="EvtQueryFilePath"><code>const val EvtQueryFilePath: UInt = 0x2u</code></div>
+<div class="d" id="EvtQueryForwardDirection"><code>const val EvtQueryForwardDirection: UInt = 0x100u</code></div>
+<div class="d" id="EvtQueryReverseDirection"><code>const val EvtQueryReverseDirection: UInt = 0x200u</code></div>
+<div class="d" id="EvtQueryTolerateQueryErrors"><code>const val EvtQueryTolerateQueryErrors: UInt = 0x1000u</code></div>
+<div class="d" id="EvtQueryNames"><code>const val EvtQueryNames: Int = 0</code></div>
+<div class="d" id="EvtQueryStatuses"><code>const val EvtQueryStatuses: Int = 1</code></div>
+<div class="d" id="EvtQueryPropertyIdEND"><code>const val EvtQueryPropertyIdEND: Int = 2</code></div>
+<div class="d" id="EvtRenderContextValues"><code>const val EvtRenderContextValues: UInt = 0x0u</code></div>
+<div class="d" id="EvtRenderContextSystem"><code>const val EvtRenderContextSystem: UInt = 0x1u</code></div>
+<div class="d" id="EvtRenderContextUser"><code>const val EvtRenderContextUser: UInt = 0x2u</code></div>
+<div class="d" id="EvtRenderEventValues"><code>const val EvtRenderEventValues: UInt = 0x0u</code></div>
+<div class="d" id="EvtRenderEventXml"><code>const val EvtRenderEventXml: UInt = 0x1u</code></div>
+<div class="d" id="EvtRenderBookmark"><code>const val EvtRenderBookmark: UInt = 0x2u</code></div>
+<div class="d" id="EvtRpcLoginAuthDefault"><code>const val EvtRpcLoginAuthDefault: UInt = 0x0u</code></div>
+<div class="d" id="EvtRpcLoginAuthNegotiate"><code>const val EvtRpcLoginAuthNegotiate: UInt = 0x1u</code></div>
+<div class="d" id="EvtRpcLoginAuthKerberos"><code>const val EvtRpcLoginAuthKerberos: UInt = 0x2u</code></div>
+<div class="d" id="EvtRpcLoginAuthNTLM"><code>const val EvtRpcLoginAuthNTLM: UInt = 0x3u</code></div>
+<div class="d" id="EvtSeekRelativeToFirst"><code>const val EvtSeekRelativeToFirst: UInt = 0x1u</code></div>
+<div class="d" id="EvtSeekRelativeToLast"><code>const val EvtSeekRelativeToLast: UInt = 0x2u</code></div>
+<div class="d" id="EvtSeekRelativeToCurrent"><code>const val EvtSeekRelativeToCurrent: UInt = 0x3u</code></div>
+<div class="d" id="EvtSeekRelativeToBookmark"><code>const val EvtSeekRelativeToBookmark: UInt = 0x4u</code></div>
+<div class="d" id="EvtSeekOriginMask"><code>const val EvtSeekOriginMask: UInt = 0x7u</code></div>
+<div class="d" id="EvtSeekStrict"><code>const val EvtSeekStrict: UInt = 0x10000u</code></div>
+<div class="d" id="EvtSubscribeToFutureEvents"><code>const val EvtSubscribeToFutureEvents: UInt = 0x1u</code></div>
+<div class="d" id="EvtSubscribeStartAtOldestRecord"><code>const val EvtSubscribeStartAtOldestRecord: UInt = 0x2u</code></div>
+<div class="d" id="EvtSubscribeStartAfterBookmark"><code>const val EvtSubscribeStartAfterBookmark: UInt = 0x3u</code></div>
+<div class="d" id="EvtSubscribeOriginMask"><code>const val EvtSubscribeOriginMask: UInt = 0x3u</code></div>
+<div class="d" id="EvtSubscribeTolerateQueryErrors"><code>const val EvtSubscribeTolerateQueryErrors: UInt = 0x1000u</code></div>
+<div class="d" id="EvtSubscribeStrict"><code>const val EvtSubscribeStrict: UInt = 0x10000u</code></div>
+<div class="d" id="EvtSubscribeActionError"><code>const val EvtSubscribeActionError: Int = 0</code></div>
+<div class="d" id="EvtSubscribeActionDeliver"><code>const val EvtSubscribeActionDeliver: Int = 1</code></div>
+<div class="d" id="EvtSystemProviderName"><code>const val EvtSystemProviderName: Int = 0</code></div>
+<div class="d" id="EvtSystemProviderGuid"><code>const val EvtSystemProviderGuid: Int = 1</code></div>
+<div class="d" id="EvtSystemEventID"><code>const val EvtSystemEventID: Int = 2</code></div>
+<div class="d" id="EvtSystemQualifiers"><code>const val EvtSystemQualifiers: Int = 3</code></div>
+<div class="d" id="EvtSystemLevel"><code>const val EvtSystemLevel: Int = 4</code></div>
+<div class="d" id="EvtSystemTask"><code>const val EvtSystemTask: Int = 5</code></div>
+<div class="d" id="EvtSystemOpcode"><code>const val EvtSystemOpcode: Int = 6</code></div>
+<div class="d" id="EvtSystemKeywords"><code>const val EvtSystemKeywords: Int = 7</code></div>
+<div class="d" id="EvtSystemTimeCreated"><code>const val EvtSystemTimeCreated: Int = 8</code></div>
+<div class="d" id="EvtSystemEventRecordId"><code>const val EvtSystemEventRecordId: Int = 9</code></div>
+<div class="d" id="EvtSystemActivityID"><code>const val EvtSystemActivityID: Int = 10</code></div>
+<div class="d" id="EvtSystemRelatedActivityID"><code>const val EvtSystemRelatedActivityID: Int = 11</code></div>
+<div class="d" id="EvtSystemProcessID"><code>const val EvtSystemProcessID: Int = 12</code></div>
+<div class="d" id="EvtSystemThreadID"><code>const val EvtSystemThreadID: Int = 13</code></div>
+<div class="d" id="EvtSystemChannel"><code>const val EvtSystemChannel: Int = 14</code></div>
+<div class="d" id="EvtSystemComputer"><code>const val EvtSystemComputer: Int = 15</code></div>
+<div class="d" id="EvtSystemUserID"><code>const val EvtSystemUserID: Int = 16</code></div>
+<div class="d" id="EvtSystemVersion"><code>const val EvtSystemVersion: Int = 17</code></div>
+<div class="d" id="EvtSystemPropertyIdEND"><code>const val EvtSystemPropertyIdEND: Int = 18</code></div>
+<div class="d" id="EvtVarTypeNull"><code>const val EvtVarTypeNull: Int = 0</code></div>
+<div class="d" id="EvtVarTypeString"><code>const val EvtVarTypeString: Int = 1</code></div>
+<div class="d" id="EvtVarTypeAnsiString"><code>const val EvtVarTypeAnsiString: Int = 2</code></div>
+<div class="d" id="EvtVarTypeSByte"><code>const val EvtVarTypeSByte: Int = 3</code></div>
+<div class="d" id="EvtVarTypeByte"><code>const val EvtVarTypeByte: Int = 4</code></div>
+<div class="d" id="EvtVarTypeInt16"><code>const val EvtVarTypeInt16: Int = 5</code></div>
+<div class="d" id="EvtVarTypeUInt16"><code>const val EvtVarTypeUInt16: Int = 6</code></div>
+<div class="d" id="EvtVarTypeInt32"><code>const val EvtVarTypeInt32: Int = 7</code></div>
+<div class="d" id="EvtVarTypeUInt32"><code>const val EvtVarTypeUInt32: Int = 8</code></div>
+<div class="d" id="EvtVarTypeInt64"><code>const val EvtVarTypeInt64: Int = 9</code></div>
+<div class="d" id="EvtVarTypeUInt64"><code>const val EvtVarTypeUInt64: Int = 10</code></div>
+<div class="d" id="EvtVarTypeSingle"><code>const val EvtVarTypeSingle: Int = 11</code></div>
+<div class="d" id="EvtVarTypeDouble"><code>const val EvtVarTypeDouble: Int = 12</code></div>
+<div class="d" id="EvtVarTypeBoolean"><code>const val EvtVarTypeBoolean: Int = 13</code></div>
+<div class="d" id="EvtVarTypeBinary"><code>const val EvtVarTypeBinary: Int = 14</code></div>
+<div class="d" id="EvtVarTypeGuid"><code>const val EvtVarTypeGuid: Int = 15</code></div>
+<div class="d" id="EvtVarTypeSizeT"><code>const val EvtVarTypeSizeT: Int = 16</code></div>
+<div class="d" id="EvtVarTypeFileTime"><code>const val EvtVarTypeFileTime: Int = 17</code></div>
+<div class="d" id="EvtVarTypeSysTime"><code>const val EvtVarTypeSysTime: Int = 18</code></div>
+<div class="d" id="EvtVarTypeSid"><code>const val EvtVarTypeSid: Int = 19</code></div>
+<div class="d" id="EvtVarTypeHexInt32"><code>const val EvtVarTypeHexInt32: Int = 20</code></div>
+<div class="d" id="EvtVarTypeHexInt64"><code>const val EvtVarTypeHexInt64: Int = 21</code></div>
+<div class="d" id="EvtVarTypeEvtHandle"><code>const val EvtVarTypeEvtHandle: Int = 32</code></div>
+<div class="d" id="EvtVarTypeEvtXml"><code>const val EvtVarTypeEvtXml: Int = 35</code></div>
+<div class="d" id="EVENTLOG_SEEK_READ"><code>const val EVENTLOG_SEEK_READ: UInt = 0x2u</code></div>
+<div class="d" id="EVENTLOG_SEQUENTIAL_READ"><code>const val EVENTLOG_SEQUENTIAL_READ: UInt = 0x1u</code></div>
+<div class="d" id="EVENTLOG_FORWARDS_READ"><code>const val EVENTLOG_FORWARDS_READ: UInt = 0x4u</code></div>
+<div class="d" id="EVENTLOG_BACKWARDS_READ"><code>const val EVENTLOG_BACKWARDS_READ: UInt = 0x8u</code></div>
+<div class="d" id="EVENTLOG_SUCCESS"><code>const val EVENTLOG_SUCCESS: UShort = 0u</code></div>
+<div class="d" id="EVENTLOG_AUDIT_FAILURE"><code>const val EVENTLOG_AUDIT_FAILURE: UShort = 16u</code></div>
+<div class="d" id="EVENTLOG_AUDIT_SUCCESS"><code>const val EVENTLOG_AUDIT_SUCCESS: UShort = 8u</code></div>
+<div class="d" id="EVENTLOG_ERROR_TYPE"><code>const val EVENTLOG_ERROR_TYPE: UShort = 1u</code></div>
+<div class="d" id="EVENTLOG_INFORMATION_TYPE"><code>const val EVENTLOG_INFORMATION_TYPE: UShort = 4u</code></div>
+<div class="d" id="EVENTLOG_WARNING_TYPE"><code>const val EVENTLOG_WARNING_TYPE: UShort = 2u</code></div>
+</main>
+</body>
+</html>

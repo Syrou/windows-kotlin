@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Portable</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Portable</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-portable:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.portable.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.portable">Microsoft's documentation of Windows.Devices.Portable</a></p>
+<h2>Types</h2>
+<div class="d" id="ServiceDevice"><code>class ServiceDevice(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Portable.ServiceDevice">Microsoft</a><ul><li><code>ServiceDevice.getDeviceSelector(serviceType: Int): String</code></li></ul></div>
+<div class="d" id="ServiceDeviceType"><code>object ServiceDeviceType</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Portable.ServiceDeviceType">Microsoft</a><ul><li><code>const val CalendarService: Int = 0</code></li><li><code>const val ContactsService: Int = 1</code></li><li><code>const val DeviceStatusService: Int = 2</code></li><li><code>const val NotesService: Int = 3</code></li><li><code>const val RingtonesService: Int = 4</code></li><li><code>const val SmsService: Int = 5</code></li><li><code>const val TasksService: Int = 6</code></li></ul></div>
+<div class="d" id="StorageDevice"><code>class StorageDevice(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Portable.StorageDevice">Microsoft</a><ul><li><code>StorageDevice.fromId(deviceId: String): windows.storage.StorageFolder?</code></li><li><code>StorageDevice.getDeviceSelector(): String</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Globalization.PhoneNumberFormatting</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Globalization.PhoneNumberFormatting</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-globalization-phonenumberformatting:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.globalization.phonenumberformatting.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.globalization.phonenumberformatting">Microsoft's documentation of Windows.Globalization.PhoneNumberFormatting</a></p>
+<h2>Types</h2>
+<div class="d" id="PhoneNumberFormat"><code>object PhoneNumberFormat</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Globalization.PhoneNumberFormatting.PhoneNumberFormat">Microsoft</a><ul><li><code>const val E164: Int = 0</code></li><li><code>const val International: Int = 1</code></li><li><code>const val National: Int = 2</code></li><li><code>const val Rfc3966: Int = 3</code></li></ul></div>
+<div class="d" id="PhoneNumberFormatter"><code>class PhoneNumberFormatter(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Globalization.PhoneNumberFormatting.PhoneNumberFormatter">Microsoft</a><ul><li><code>constructor()</code></li><li><code>fun format(number: windows.globalization.phonenumberformatting.PhoneNumberInfo?): String</code></li><li><code>fun format(number: windows.globalization.phonenumberformatting.PhoneNumberInfo?, numberFormat: Int): String</code></li><li><code>fun formatPartialString(number: String): String</code></li><li><code>fun formatString(number: String): String</code></li><li><code>fun formatStringWithLeftToRightMarkers(number: String): String</code></li><li><code>PhoneNumberFormatter.IID: CValue&lt;GUID&gt;</code></li><li><code>PhoneNumberFormatter.getCountryCodeForRegion(regionCode: String): Int</code></li><li><code>PhoneNumberFormatter.getNationalDirectDialingPrefixForRegion(regionCode: String, stripNonDigit: Boolean): String</code></li><li><code>PhoneNumberFormatter.wrapWithLeftToRightMarkers(number: String): String</code></li></ul></div>
+<div class="d" id="PhoneNumberInfo"><code>class PhoneNumberInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Globalization.PhoneNumberFormatting.PhoneNumberInfo">Microsoft</a><ul><li><code>constructor(number: String)</code></li><li><code>val countryCode: Int</code></li><li><code>val phoneNumber: String</code></li><li><code>fun getLengthOfGeographicalAreaCode(): Int</code></li><li><code>fun getNationalSignificantNumber(): String</code></li><li><code>fun getLengthOfNationalDestinationCode(): Int</code></li><li><code>fun predictNumberKind(): Int</code></li><li><code>fun getGeographicRegionCode(): String</code></li><li><code>fun checkNumberMatch(otherNumber: windows.globalization.phonenumberformatting.PhoneNumberInfo?): Int</code></li><li><code>override fun toString(): String</code></li><li><code>PhoneNumberInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PhoneNumberMatchResult"><code>object PhoneNumberMatchResult</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Globalization.PhoneNumberFormatting.PhoneNumberMatchResult">Microsoft</a><ul><li><code>const val NoMatch: Int = 0</code></li><li><code>const val ShortNationalSignificantNumberMatch: Int = 1</code></li><li><code>const val NationalSignificantNumberMatch: Int = 2</code></li><li><code>const val ExactMatch: Int = 3</code></li></ul></div>
+<div class="d" id="PhoneNumberParseResult"><code>object PhoneNumberParseResult</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Globalization.PhoneNumberFormatting.PhoneNumberParseResult">Microsoft</a><ul><li><code>const val Valid: Int = 0</code></li><li><code>const val NotANumber: Int = 1</code></li><li><code>const val InvalidCountryCode: Int = 2</code></li><li><code>const val TooShort: Int = 3</code></li><li><code>const val TooLong: Int = 4</code></li></ul></div>
+<div class="d" id="PredictedPhoneNumberKind"><code>object PredictedPhoneNumberKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Globalization.PhoneNumberFormatting.PredictedPhoneNumberKind">Microsoft</a><ul><li><code>const val FixedLine: Int = 0</code></li><li><code>const val Mobile: Int = 1</code></li><li><code>const val FixedLineOrMobile: Int = 2</code></li><li><code>const val TollFree: Int = 3</code></li><li><code>const val PremiumRate: Int = 4</code></li><li><code>const val SharedCost: Int = 5</code></li><li><code>const val Voip: Int = 6</code></li><li><code>const val PersonalNumber: Int = 7</code></li><li><code>const val Pager: Int = 8</code></li><li><code>const val UniversalAccountNumber: Int = 9</code></li><li><code>const val Voicemail: Int = 10</code></li><li><code>const val Unknown: Int = 11</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.Media</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.Media</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-media:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.media.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IAudioFrameNative"><code>open class IAudioFrameNative(ptr: COpaquePointer) : windows.win32.system.winrt.IInspectable(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.media.core.interop/nn-windows-media-core-interop-iaudioframenative">Microsoft</a><ul><li><code>fun GetData(riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetData(riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IAudioFrameNative.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IAudioFrameNativeImpl"><code>interface IAudioFrameNativeImpl : windows.win32.system.winrt.IInspectableImpl</code><ul><li><code>fun GetData(riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>IAudioFrameNativeImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IAudioFrameNativeImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IAudioFrameNativeFactory"><code>open class IAudioFrameNativeFactory(ptr: COpaquePointer) : windows.win32.system.winrt.IInspectable(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.media.core.interop/nn-windows-media-core-interop-iaudioframenativefactory">Microsoft</a><ul><li><code>fun CreateFromMFSample(data: CPointer&lt;*&gt;?, forceReadOnly: Int, riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateFromMFSample(data: CValuesRef&lt;*&gt;?, forceReadOnly: Int, riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IAudioFrameNativeFactory.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IAudioFrameNativeFactoryImpl"><code>interface IAudioFrameNativeFactoryImpl : windows.win32.system.winrt.IInspectableImpl</code><ul><li><code>fun CreateFromMFSample(data: COpaquePointer?, forceReadOnly: Int, riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>IAudioFrameNativeFactoryImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IAudioFrameNativeFactoryImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IVideoFrameNative"><code>open class IVideoFrameNative(ptr: COpaquePointer) : windows.win32.system.winrt.IInspectable(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.media.core.interop/nn-windows-media-core-interop-ivideoframenative">Microsoft</a><ul><li><code>fun GetData(riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetData(riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetDevice(riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetDevice(riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IVideoFrameNative.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVideoFrameNativeImpl"><code>interface IVideoFrameNativeImpl : windows.win32.system.winrt.IInspectableImpl</code><ul><li><code>fun GetData(riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>fun GetDevice(riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>IVideoFrameNativeImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IVideoFrameNativeImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IVideoFrameNativeFactory"><code>open class IVideoFrameNativeFactory(ptr: COpaquePointer) : windows.win32.system.winrt.IInspectable(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/windows.media.core.interop/nn-windows-media-core-interop-ivideoframenativefactory">Microsoft</a><ul><li><code>fun CreateFromMFSample(data: CPointer&lt;*&gt;?, subtype: CPointer&lt;*&gt;?, width: UInt, height: UInt, forceReadOnly: Int, minDisplayAperture: CPointer&lt;*&gt;?, device: CPointer&lt;*&gt;?, riid: CPointer&lt;*&gt;?, ppv: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateFromMFSample(data: CValuesRef&lt;*&gt;?, subtype: CValuesRef&lt;*&gt;?, width: UInt, height: UInt, forceReadOnly: Int, minDisplayAperture: CValuesRef&lt;*&gt;?, device: CValuesRef&lt;*&gt;?, riid: CValuesRef&lt;*&gt;?, ppv: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IVideoFrameNativeFactory.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVideoFrameNativeFactoryImpl"><code>interface IVideoFrameNativeFactoryImpl : windows.win32.system.winrt.IInspectableImpl</code><ul><li><code>fun CreateFromMFSample(data: COpaquePointer?, subtype: COpaquePointer?, width: UInt, height: UInt, forceReadOnly: Int, minDisplayAperture: COpaquePointer?, device: COpaquePointer?, riid: COpaquePointer?, ppv: COpaquePointer?): Int</code></li><li><code>IVideoFrameNativeFactoryImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IVideoFrameNativeFactoryImpl.face: ComFace</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="CLSID_AudioFrameNativeFactory"><code>val CLSID_AudioFrameNativeFactory: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="CLSID_VideoFrameNativeFactory"><code>val CLSID_VideoFrameNativeFactory: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Mailslots</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Mailslots</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-mailslots:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.mailslots.*</code></pre>
+<h2>Functions</h2>
+<div class="d" id="CreateMailslotA"><code>fun CreateMailslotA(lpName: CPointer&lt;*&gt;?, nMaxMessageSize: UInt, lReadTimeout: UInt, lpSecurityAttributes: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateMailslotA(lpName: CValuesRef&lt;*&gt;?, nMaxMessageSize: UInt, lReadTimeout: UInt, lpSecurityAttributes: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createmailslota">Microsoft</a></div>
+<div class="d" id="CreateMailslotW"><code>fun CreateMailslotW(lpName: CPointer&lt;*&gt;?, nMaxMessageSize: UInt, lReadTimeout: UInt, lpSecurityAttributes: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateMailslotW(lpName: CValuesRef&lt;*&gt;?, nMaxMessageSize: UInt, lReadTimeout: UInt, lpSecurityAttributes: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createmailslotw">Microsoft</a></div>
+<div class="d" id="GetMailslotInfo"><code>fun GetMailslotInfo(hMailslot: CPointer&lt;*&gt;?, lpMaxMessageSize: CPointer&lt;*&gt;?, lpNextSize: CPointer&lt;*&gt;?, lpMessageCount: CPointer&lt;*&gt;?, lpReadTimeout: CPointer&lt;*&gt;?): Int<br>fun GetMailslotInfo(hMailslot: CValuesRef&lt;*&gt;?, lpMaxMessageSize: CValuesRef&lt;*&gt;?, lpNextSize: CValuesRef&lt;*&gt;?, lpMessageCount: CValuesRef&lt;*&gt;?, lpReadTimeout: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getmailslotinfo">Microsoft</a></div>
+<div class="d" id="SetMailslotInfo"><code>fun SetMailslotInfo(hMailslot: CPointer&lt;*&gt;?, lReadTimeout: UInt): Int<br>fun SetMailslotInfo(hMailslot: CValuesRef&lt;*&gt;?, lReadTimeout: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setmailslotinfo">Microsoft</a></div>
+</main>
+</body>
+</html>

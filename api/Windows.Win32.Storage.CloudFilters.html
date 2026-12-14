@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Storage.CloudFilters</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Storage.CloudFilters</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-storage-cloudfilters:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.storage.cloudfilters.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CF_CALLBACK_CANCEL_FLAGS"><code>typealias CF_CALLBACK_CANCEL_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_cancel_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_CLOSE_COMPLETION_FLAGS"><code>typealias CF_CALLBACK_CLOSE_COMPLETION_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_close_completion_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATE_COMPLETION_FLAGS"><code>typealias CF_CALLBACK_DEHYDRATE_COMPLETION_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_dehydrate_completion_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATE_FLAGS"><code>typealias CF_CALLBACK_DEHYDRATE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_dehydrate_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATION_REASON"><code>typealias CF_CALLBACK_DEHYDRATION_REASON = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_dehydration_reason">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_DELETE_COMPLETION_FLAGS"><code>typealias CF_CALLBACK_DELETE_COMPLETION_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_delete_completion_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_DELETE_FLAGS"><code>typealias CF_CALLBACK_DELETE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_delete_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_FETCH_DATA_FLAGS"><code>typealias CF_CALLBACK_FETCH_DATA_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_fetch_data_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_FETCH_PLACEHOLDERS_FLAGS"><code>typealias CF_CALLBACK_FETCH_PLACEHOLDERS_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_fetch_placeholders_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_INFO"><code>class CF_CALLBACK_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_callback_info">Microsoft</a><ul><li><code>var StructSize: UInt</code></li><li><code>var ConnectionKey: Long</code></li><li><code>var CallbackContext: COpaquePointer?</code></li><li><code>var VolumeGuidName: COpaquePointer?</code></li><li><code>var VolumeDosName: COpaquePointer?</code></li><li><code>var VolumeSerialNumber: UInt</code></li><li><code>var SyncRootFileId: Long</code></li><li><code>var SyncRootIdentity: COpaquePointer?</code></li><li><code>var SyncRootIdentityLength: UInt</code></li><li><code>var FileId: Long</code></li><li><code>var FileSize: Long</code></li><li><code>var FileIdentity: COpaquePointer?</code></li><li><code>var FileIdentityLength: UInt</code></li><li><code>var NormalizedPath: COpaquePointer?</code></li><li><code>var TransferKey: Long</code></li><li><code>var PriorityHint: UByte</code></li><li><code>var CorrelationVector: COpaquePointer?</code></li><li><code>var ProcessInfo: COpaquePointer?</code></li><li><code>var RequestKey: Long</code></li></ul></div>
+<div class="d" id="CF_CALLBACK_OPEN_COMPLETION_FLAGS"><code>typealias CF_CALLBACK_OPEN_COMPLETION_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_open_completion_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_PARAMETERS"><code>class CF_CALLBACK_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_callback_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var ParamSize: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="CF_CALLBACK_REGISTRATION"><code>class CF_CALLBACK_REGISTRATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_callback_registration">Microsoft</a><ul><li><code>var Type: Int</code></li><li><code>var Callback: COpaquePointer?</code></li></ul></div>
+<div class="d" id="CF_CALLBACK_RENAME_COMPLETION_FLAGS"><code>typealias CF_CALLBACK_RENAME_COMPLETION_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_rename_completion_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_RENAME_FLAGS"><code>typealias CF_CALLBACK_RENAME_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_rename_flags">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_TYPE"><code>typealias CF_CALLBACK_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_type">Microsoft</a></div>
+<div class="d" id="CF_CALLBACK_VALIDATE_DATA_FLAGS"><code>typealias CF_CALLBACK_VALIDATE_DATA_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_callback_validate_data_flags">Microsoft</a></div>
+<div class="d" id="CF_CONNECTION_KEY"><code>typealias CF_CONNECTION_KEY = Long</code></div>
+<div class="d" id="CF_CONNECT_FLAGS"><code>typealias CF_CONNECT_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_connect_flags">Microsoft</a></div>
+<div class="d" id="CF_CONVERT_FLAGS"><code>typealias CF_CONVERT_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_convert_flags">Microsoft</a></div>
+<div class="d" id="CF_CREATE_FLAGS"><code>typealias CF_CREATE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_create_flags">Microsoft</a></div>
+<div class="d" id="CF_DEHYDRATE_FLAGS"><code>typealias CF_DEHYDRATE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_dehydrate_flags">Microsoft</a></div>
+<div class="d" id="CF_FILE_RANGE"><code>class CF_FILE_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_file_range">Microsoft</a><ul><li><code>var StartingOffset: Long</code></li><li><code>var Length: Long</code></li></ul></div>
+<div class="d" id="CF_FS_METADATA"><code>class CF_FS_METADATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_fs_metadata">Microsoft</a><ul><li><code>val BasicInfo: windows.win32.storage.filesystem.FILE_BASIC_INFO</code></li><li><code>var FileSize: Long</code></li></ul></div>
+<div class="d" id="CF_HARDLINK_POLICY"><code>typealias CF_HARDLINK_POLICY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_hardlink_policy">Microsoft</a></div>
+<div class="d" id="CF_HYDRATE_FLAGS"><code>typealias CF_HYDRATE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_hydrate_flags">Microsoft</a></div>
+<div class="d" id="CF_HYDRATION_POLICY"><code>class CF_HYDRATION_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_hydration_policy">Microsoft</a><ul><li><code>var Primary: UShort</code></li><li><code>var Modifier: UShort</code></li></ul></div>
+<div class="d" id="CF_HYDRATION_POLICY_MODIFIER"><code>typealias CF_HYDRATION_POLICY_MODIFIER = UShort</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_hydration_policy_modifier">Microsoft</a></div>
+<div class="d" id="CF_HYDRATION_POLICY_PRIMARY"><code>typealias CF_HYDRATION_POLICY_PRIMARY = UShort</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_hydration_policy_primary">Microsoft</a></div>
+<div class="d" id="CF_INSYNC_POLICY"><code>typealias CF_INSYNC_POLICY = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_insync_policy">Microsoft</a></div>
+<div class="d" id="CF_IN_SYNC_STATE"><code>typealias CF_IN_SYNC_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_in_sync_state">Microsoft</a></div>
+<div class="d" id="CF_OPEN_FILE_FLAGS"><code>typealias CF_OPEN_FILE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_open_file_flags">Microsoft</a></div>
+<div class="d" id="CF_OPERATION_ACK_DATA_FLAGS"><code>typealias CF_OPERATION_ACK_DATA_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_operation_ack_data_flags">Microsoft</a></div>
+<div class="d" id="CF_OPERATION_ACK_DEHYDRATE_FLAGS"><code>typealias CF_OPERATION_ACK_DEHYDRATE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_operation_ack_dehydrate_flags">Microsoft</a></div>
+<div class="d" id="CF_OPERATION_ACK_DELETE_FLAGS"><code>typealias CF_OPERATION_ACK_DELETE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_operation_ack_delete_flags">Microsoft</a></div>
+<div class="d" id="CF_OPERATION_ACK_RENAME_FLAGS"><code>typealias CF_OPERATION_ACK_RENAME_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_operation_ack_rename_flags">Microsoft</a></div>
+<div class="d" id="CF_OPERATION_INFO"><code>class CF_OPERATION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_operation_info">Microsoft</a><ul><li><code>var StructSize: UInt</code></li><li><code>var Type: Int</code></li><li><code>var ConnectionKey: Long</code></li><li><code>var TransferKey: Long</code></li><li><code>var CorrelationVector: COpaquePointer?</code></li><li><code>var SyncStatus: COpaquePointer?</code></li><li><code>var RequestKey: Long</code></li></ul></div>
+<div class="d" id="CF_OPERATION_PARAMETERS"><code>class CF_OPERATION_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_operation_parameters">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var ParamSize: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="CF_OPERATION_RESTART_HYDRATION_FLAGS"><code>typealias CF_OPERATION_RESTART_HYDRATION_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_operation_restart_hydration_flags">Microsoft</a></div>
+<div class="d" id="CF_OPERATION_RETRIEVE_DATA_FLAGS"><code>typealias CF_OPERATION_RETRIEVE_DATA_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_operation_retrieve_data_flags">Microsoft</a></div>
+<div class="d" id="CF_OPERATION_TRANSFER_DATA_FLAGS"><code>typealias CF_OPERATION_TRANSFER_DATA_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_operation_transfer_data_flags">Microsoft</a></div>
+<div class="d" id="CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAGS"><code>typealias CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_operation_transfer_placeholders_flags">Microsoft</a></div>
+<div class="d" id="CF_OPERATION_TYPE"><code>typealias CF_OPERATION_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_operation_type">Microsoft</a></div>
+<div class="d" id="CF_PIN_STATE"><code>typealias CF_PIN_STATE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_pin_state">Microsoft</a></div>
+<div class="d" id="CF_PLACEHOLDER_BASIC_INFO"><code>class CF_PLACEHOLDER_BASIC_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_placeholder_basic_info">Microsoft</a><ul><li><code>var PinState: Int</code></li><li><code>var InSyncState: Int</code></li><li><code>var FileId: Long</code></li><li><code>var SyncRootFileId: Long</code></li><li><code>var FileIdentityLength: UInt</code></li><li><code>val FileIdentity: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CF_PLACEHOLDER_CREATE_FLAGS"><code>typealias CF_PLACEHOLDER_CREATE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_placeholder_create_flags">Microsoft</a></div>
+<div class="d" id="CF_PLACEHOLDER_CREATE_INFO"><code>class CF_PLACEHOLDER_CREATE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_placeholder_create_info">Microsoft</a><ul><li><code>var RelativeFileName: COpaquePointer?</code></li><li><code>val FsMetadata: CF_FS_METADATA</code></li><li><code>var FileIdentity: COpaquePointer?</code></li><li><code>var FileIdentityLength: UInt</code></li><li><code>var Flags: Int</code></li><li><code>var Result: Int</code></li><li><code>var CreateUsn: Long</code></li></ul></div>
+<div class="d" id="CF_PLACEHOLDER_INFO_CLASS"><code>typealias CF_PLACEHOLDER_INFO_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_placeholder_info_class">Microsoft</a></div>
+<div class="d" id="CF_PLACEHOLDER_MANAGEMENT_POLICY"><code>typealias CF_PLACEHOLDER_MANAGEMENT_POLICY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_placeholder_management_policy">Microsoft</a></div>
+<div class="d" id="CF_PLACEHOLDER_RANGE_INFO_CLASS"><code>typealias CF_PLACEHOLDER_RANGE_INFO_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_placeholder_range_info_class">Microsoft</a></div>
+<div class="d" id="CF_PLACEHOLDER_STANDARD_INFO"><code>class CF_PLACEHOLDER_STANDARD_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_placeholder_standard_info">Microsoft</a><ul><li><code>var OnDiskDataSize: Long</code></li><li><code>var ValidatedDataSize: Long</code></li><li><code>var ModifiedDataSize: Long</code></li><li><code>var PropertiesSize: Long</code></li><li><code>var PinState: Int</code></li><li><code>var InSyncState: Int</code></li><li><code>var FileId: Long</code></li><li><code>var SyncRootFileId: Long</code></li><li><code>var FileIdentityLength: UInt</code></li><li><code>val FileIdentity: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CF_PLACEHOLDER_STATE"><code>typealias CF_PLACEHOLDER_STATE = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_placeholder_state">Microsoft</a></div>
+<div class="d" id="CF_PLATFORM_INFO"><code>class CF_PLATFORM_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_platform_info">Microsoft</a><ul><li><code>var BuildNumber: UInt</code></li><li><code>var RevisionNumber: UInt</code></li><li><code>var IntegrationNumber: UInt</code></li></ul></div>
+<div class="d" id="CF_POPULATION_POLICY"><code>class CF_POPULATION_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_population_policy">Microsoft</a><ul><li><code>var Primary: UShort</code></li><li><code>var Modifier: UShort</code></li></ul></div>
+<div class="d" id="CF_POPULATION_POLICY_MODIFIER"><code>typealias CF_POPULATION_POLICY_MODIFIER = UShort</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_population_policy_modifier">Microsoft</a></div>
+<div class="d" id="CF_POPULATION_POLICY_PRIMARY"><code>typealias CF_POPULATION_POLICY_PRIMARY = UShort</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_population_policy_primary">Microsoft</a></div>
+<div class="d" id="CF_PROCESS_INFO"><code>class CF_PROCESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_process_info">Microsoft</a><ul><li><code>var StructSize: UInt</code></li><li><code>var ProcessId: UInt</code></li><li><code>var ImagePath: COpaquePointer?</code></li><li><code>var PackageName: COpaquePointer?</code></li><li><code>var ApplicationId: COpaquePointer?</code></li><li><code>var CommandLine: COpaquePointer?</code></li><li><code>var SessionId: UInt</code></li></ul></div>
+<div class="d" id="CF_REGISTER_FLAGS"><code>typealias CF_REGISTER_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_register_flags">Microsoft</a></div>
+<div class="d" id="CF_REVERT_FLAGS"><code>typealias CF_REVERT_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_revert_flags">Microsoft</a></div>
+<div class="d" id="CF_SET_IN_SYNC_FLAGS"><code>typealias CF_SET_IN_SYNC_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_set_in_sync_flags">Microsoft</a></div>
+<div class="d" id="CF_SET_PIN_FLAGS"><code>typealias CF_SET_PIN_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_set_pin_flags">Microsoft</a></div>
+<div class="d" id="CF_SYNC_POLICIES"><code>class CF_SYNC_POLICIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_sync_policies">Microsoft</a><ul><li><code>var StructSize: UInt</code></li><li><code>val Hydration: CF_HYDRATION_POLICY</code></li><li><code>val Population: CF_POPULATION_POLICY</code></li><li><code>var InSync: UInt</code></li><li><code>var HardLink: Int</code></li><li><code>var PlaceholderManagement: Int</code></li></ul></div>
+<div class="d" id="CF_SYNC_PROVIDER_STATUS"><code>typealias CF_SYNC_PROVIDER_STATUS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_sync_provider_status">Microsoft</a></div>
+<div class="d" id="CF_SYNC_REGISTRATION"><code>class CF_SYNC_REGISTRATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_sync_registration">Microsoft</a><ul><li><code>var StructSize: UInt</code></li><li><code>var ProviderName: COpaquePointer?</code></li><li><code>var ProviderVersion: COpaquePointer?</code></li><li><code>var SyncRootIdentity: COpaquePointer?</code></li><li><code>var SyncRootIdentityLength: UInt</code></li><li><code>var FileIdentity: COpaquePointer?</code></li><li><code>var FileIdentityLength: UInt</code></li><li><code>val ProviderId: GUID</code></li></ul></div>
+<div class="d" id="CF_SYNC_ROOT_BASIC_INFO"><code>class CF_SYNC_ROOT_BASIC_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_sync_root_basic_info">Microsoft</a><ul><li><code>var SyncRootFileId: Long</code></li></ul></div>
+<div class="d" id="CF_SYNC_ROOT_INFO_CLASS"><code>typealias CF_SYNC_ROOT_INFO_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_sync_root_info_class">Microsoft</a></div>
+<div class="d" id="CF_SYNC_ROOT_PROVIDER_INFO"><code>class CF_SYNC_ROOT_PROVIDER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_sync_root_provider_info">Microsoft</a><ul><li><code>var ProviderStatus: UInt</code></li><li><code>val ProviderName: CPointer&lt;UShortVar&gt;</code></li><li><code>val ProviderVersion: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="CF_SYNC_ROOT_STANDARD_INFO"><code>class CF_SYNC_ROOT_STANDARD_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_sync_root_standard_info">Microsoft</a><ul><li><code>var SyncRootFileId: Long</code></li><li><code>val HydrationPolicy: CF_HYDRATION_POLICY</code></li><li><code>val PopulationPolicy: CF_POPULATION_POLICY</code></li><li><code>var InSyncPolicy: UInt</code></li><li><code>var HardLinkPolicy: Int</code></li><li><code>var ProviderStatus: UInt</code></li><li><code>val ProviderName: CPointer&lt;UShortVar&gt;</code></li><li><code>val ProviderVersion: CPointer&lt;UShortVar&gt;</code></li><li><code>var SyncRootIdentityLength: UInt</code></li><li><code>val SyncRootIdentity: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CF_SYNC_STATUS"><code>class CF_SYNC_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ns-cfapi-cf_sync_status">Microsoft</a><ul><li><code>var StructSize: UInt</code></li><li><code>var Code: UInt</code></li><li><code>var DescriptionOffset: UInt</code></li><li><code>var DescriptionLength: UInt</code></li><li><code>var DeviceIdOffset: UInt</code></li><li><code>var DeviceIdLength: UInt</code></li></ul></div>
+<div class="d" id="CF_UPDATE_FLAGS"><code>typealias CF_UPDATE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/ne-cfapi-cf_update_flags">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="CfGetPlatformInfo"><code>fun CfGetPlatformInfo(PlatformVersion: CPointer&lt;*&gt;?): Int<br>fun CfGetPlatformInfo(PlatformVersion: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplatforminfo">Microsoft</a></div>
+<div class="d" id="CfRegisterSyncRoot"><code>fun CfRegisterSyncRoot(SyncRootPath: CPointer&lt;*&gt;?, Registration: CPointer&lt;*&gt;?, Policies: CPointer&lt;*&gt;?, RegisterFlags: Int): Int<br>fun CfRegisterSyncRoot(SyncRootPath: CValuesRef&lt;*&gt;?, Registration: CValuesRef&lt;*&gt;?, Policies: CValuesRef&lt;*&gt;?, RegisterFlags: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfregistersyncroot">Microsoft</a></div>
+<div class="d" id="CfUnregisterSyncRoot"><code>fun CfUnregisterSyncRoot(SyncRootPath: CPointer&lt;*&gt;?): Int<br>fun CfUnregisterSyncRoot(SyncRootPath: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfunregistersyncroot">Microsoft</a></div>
+<div class="d" id="CfConnectSyncRoot"><code>fun CfConnectSyncRoot(SyncRootPath: CPointer&lt;*&gt;?, CallbackTable: CPointer&lt;*&gt;?, CallbackContext: CPointer&lt;*&gt;?, ConnectFlags: Int, ConnectionKey: CPointer&lt;*&gt;?): Int<br>fun CfConnectSyncRoot(SyncRootPath: CValuesRef&lt;*&gt;?, CallbackTable: CValuesRef&lt;*&gt;?, CallbackContext: CValuesRef&lt;*&gt;?, ConnectFlags: Int, ConnectionKey: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfconnectsyncroot">Microsoft</a></div>
+<div class="d" id="CfDisconnectSyncRoot"><code>fun CfDisconnectSyncRoot(ConnectionKey: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfdisconnectsyncroot">Microsoft</a></div>
+<div class="d" id="CfGetTransferKey"><code>fun CfGetTransferKey(FileHandle: CPointer&lt;*&gt;?, TransferKey: CPointer&lt;*&gt;?): Int<br>fun CfGetTransferKey(FileHandle: CValuesRef&lt;*&gt;?, TransferKey: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgettransferkey">Microsoft</a></div>
+<div class="d" id="CfReleaseTransferKey"><code>fun CfReleaseTransferKey(FileHandle: CPointer&lt;*&gt;?, TransferKey: CPointer&lt;*&gt;?): Unit<br>fun CfReleaseTransferKey(FileHandle: CValuesRef&lt;*&gt;?, TransferKey: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfreleasetransferkey">Microsoft</a></div>
+<div class="d" id="CfExecute"><code>fun CfExecute(OpInfo: CPointer&lt;*&gt;?, OpParams: CPointer&lt;*&gt;?): Int<br>fun CfExecute(OpInfo: CValuesRef&lt;*&gt;?, OpParams: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfexecute">Microsoft</a></div>
+<div class="d" id="CfUpdateSyncProviderStatus"><code>fun CfUpdateSyncProviderStatus(ConnectionKey: Long, ProviderStatus: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfupdatesyncproviderstatus">Microsoft</a></div>
+<div class="d" id="CfQuerySyncProviderStatus"><code>fun CfQuerySyncProviderStatus(ConnectionKey: Long, ProviderStatus: CPointer&lt;*&gt;?): Int<br>fun CfQuerySyncProviderStatus(ConnectionKey: Long, ProviderStatus: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfquerysyncproviderstatus">Microsoft</a></div>
+<div class="d" id="CfReportSyncStatus"><code>fun CfReportSyncStatus(SyncRootPath: CPointer&lt;*&gt;?, SyncStatus: CPointer&lt;*&gt;?): Int<br>fun CfReportSyncStatus(SyncRootPath: CValuesRef&lt;*&gt;?, SyncStatus: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfreportsyncstatus">Microsoft</a></div>
+<div class="d" id="CfCreatePlaceholders"><code>fun CfCreatePlaceholders(BaseDirectoryPath: CPointer&lt;*&gt;?, PlaceholderArray: CPointer&lt;*&gt;?, PlaceholderCount: UInt, CreateFlags: Int, EntriesProcessed: CPointer&lt;*&gt;?): Int<br>fun CfCreatePlaceholders(BaseDirectoryPath: CValuesRef&lt;*&gt;?, PlaceholderArray: CValuesRef&lt;*&gt;?, PlaceholderCount: UInt, CreateFlags: Int, EntriesProcessed: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfcreateplaceholders">Microsoft</a></div>
+<div class="d" id="CfOpenFileWithOplock"><code>fun CfOpenFileWithOplock(FilePath: CPointer&lt;*&gt;?, Flags: Int, ProtectedHandle: CPointer&lt;*&gt;?): Int<br>fun CfOpenFileWithOplock(FilePath: CValuesRef&lt;*&gt;?, Flags: Int, ProtectedHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfopenfilewithoplock">Microsoft</a></div>
+<div class="d" id="CfReferenceProtectedHandle"><code>fun CfReferenceProtectedHandle(ProtectedHandle: CPointer&lt;*&gt;?): UByte<br>fun CfReferenceProtectedHandle(ProtectedHandle: CValuesRef&lt;*&gt;?): UByte</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfreferenceprotectedhandle">Microsoft</a></div>
+<div class="d" id="CfGetWin32HandleFromProtectedHandle"><code>fun CfGetWin32HandleFromProtectedHandle(ProtectedHandle: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CfGetWin32HandleFromProtectedHandle(ProtectedHandle: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetwin32handlefromprotectedhandle">Microsoft</a></div>
+<div class="d" id="CfReleaseProtectedHandle"><code>fun CfReleaseProtectedHandle(ProtectedHandle: CPointer&lt;*&gt;?): Unit<br>fun CfReleaseProtectedHandle(ProtectedHandle: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfreleaseprotectedhandle">Microsoft</a></div>
+<div class="d" id="CfCloseHandle"><code>fun CfCloseHandle(FileHandle: CPointer&lt;*&gt;?): Unit<br>fun CfCloseHandle(FileHandle: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfclosehandle">Microsoft</a></div>
+<div class="d" id="CfConvertToPlaceholder"><code>fun CfConvertToPlaceholder(FileHandle: CPointer&lt;*&gt;?, FileIdentity: CPointer&lt;*&gt;?, FileIdentityLength: UInt, ConvertFlags: Int, ConvertUsn: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): Int<br>fun CfConvertToPlaceholder(FileHandle: CValuesRef&lt;*&gt;?, FileIdentity: CValuesRef&lt;*&gt;?, FileIdentityLength: UInt, ConvertFlags: Int, ConvertUsn: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfconverttoplaceholder">Microsoft</a></div>
+<div class="d" id="CfUpdatePlaceholder"><code>fun CfUpdatePlaceholder(FileHandle: CPointer&lt;*&gt;?, FsMetadata: CPointer&lt;*&gt;?, FileIdentity: CPointer&lt;*&gt;?, FileIdentityLength: UInt, DehydrateRangeArray: CPointer&lt;*&gt;?, DehydrateRangeCount: UInt, UpdateFlags: Int, UpdateUsn: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): Int<br>fun CfUpdatePlaceholder(FileHandle: CValuesRef&lt;*&gt;?, FsMetadata: CValuesRef&lt;*&gt;?, FileIdentity: CValuesRef&lt;*&gt;?, FileIdentityLength: UInt, DehydrateRangeArray: CValuesRef&lt;*&gt;?, DehydrateRangeCount: UInt, UpdateFlags: Int, UpdateUsn: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfupdateplaceholder">Microsoft</a></div>
+<div class="d" id="CfRevertPlaceholder"><code>fun CfRevertPlaceholder(FileHandle: CPointer&lt;*&gt;?, RevertFlags: Int, Overlapped: CPointer&lt;*&gt;?): Int<br>fun CfRevertPlaceholder(FileHandle: CValuesRef&lt;*&gt;?, RevertFlags: Int, Overlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfrevertplaceholder">Microsoft</a></div>
+<div class="d" id="CfHydratePlaceholder"><code>fun CfHydratePlaceholder(FileHandle: CPointer&lt;*&gt;?, StartingOffset: Long, Length: Long, HydrateFlags: Int, Overlapped: CPointer&lt;*&gt;?): Int<br>fun CfHydratePlaceholder(FileHandle: CValuesRef&lt;*&gt;?, StartingOffset: Long, Length: Long, HydrateFlags: Int, Overlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfhydrateplaceholder">Microsoft</a></div>
+<div class="d" id="CfDehydratePlaceholder"><code>fun CfDehydratePlaceholder(FileHandle: CPointer&lt;*&gt;?, StartingOffset: Long, Length: Long, DehydrateFlags: Int, Overlapped: CPointer&lt;*&gt;?): Int<br>fun CfDehydratePlaceholder(FileHandle: CValuesRef&lt;*&gt;?, StartingOffset: Long, Length: Long, DehydrateFlags: Int, Overlapped: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="CfSetPinState"><code>fun CfSetPinState(FileHandle: CPointer&lt;*&gt;?, PinState: Int, PinFlags: Int, Overlapped: CPointer&lt;*&gt;?): Int<br>fun CfSetPinState(FileHandle: CValuesRef&lt;*&gt;?, PinState: Int, PinFlags: Int, Overlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfsetpinstate">Microsoft</a></div>
+<div class="d" id="CfSetInSyncState"><code>fun CfSetInSyncState(FileHandle: CPointer&lt;*&gt;?, InSyncState: Int, InSyncFlags: Int, InSyncUsn: CPointer&lt;*&gt;?): Int<br>fun CfSetInSyncState(FileHandle: CValuesRef&lt;*&gt;?, InSyncState: Int, InSyncFlags: Int, InSyncUsn: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfsetinsyncstate">Microsoft</a></div>
+<div class="d" id="CfSetCorrelationVector"><code>fun CfSetCorrelationVector(FileHandle: CPointer&lt;*&gt;?, CorrelationVector: CPointer&lt;*&gt;?): Int<br>fun CfSetCorrelationVector(FileHandle: CValuesRef&lt;*&gt;?, CorrelationVector: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfsetcorrelationvector">Microsoft</a></div>
+<div class="d" id="CfGetCorrelationVector"><code>fun CfGetCorrelationVector(FileHandle: CPointer&lt;*&gt;?, CorrelationVector: CPointer&lt;*&gt;?): Int<br>fun CfGetCorrelationVector(FileHandle: CValuesRef&lt;*&gt;?, CorrelationVector: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetcorrelationvector">Microsoft</a></div>
+<div class="d" id="CfGetPlaceholderStateFromAttributeTag"><code>fun CfGetPlaceholderStateFromAttributeTag(FileAttributes: UInt, ReparseTag: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplaceholderstatefromattributetag">Microsoft</a></div>
+<div class="d" id="CfGetPlaceholderStateFromFileInfo"><code>fun CfGetPlaceholderStateFromFileInfo(InfoBuffer: CPointer&lt;*&gt;?, InfoClass: Int): UInt<br>fun CfGetPlaceholderStateFromFileInfo(InfoBuffer: CValuesRef&lt;*&gt;?, InfoClass: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplaceholderstatefromfileinfo">Microsoft</a></div>
+<div class="d" id="CfGetPlaceholderStateFromFindData"><code>fun CfGetPlaceholderStateFromFindData(FindData: CPointer&lt;*&gt;?): UInt<br>fun CfGetPlaceholderStateFromFindData(FindData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplaceholderstatefromfinddata">Microsoft</a></div>
+<div class="d" id="CfGetPlaceholderInfo"><code>fun CfGetPlaceholderInfo(FileHandle: CPointer&lt;*&gt;?, InfoClass: Int, InfoBuffer: CPointer&lt;*&gt;?, InfoBufferLength: UInt, ReturnedLength: CPointer&lt;*&gt;?): Int<br>fun CfGetPlaceholderInfo(FileHandle: CValuesRef&lt;*&gt;?, InfoClass: Int, InfoBuffer: CValuesRef&lt;*&gt;?, InfoBufferLength: UInt, ReturnedLength: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplaceholderinfo">Microsoft</a></div>
+<div class="d" id="CfGetSyncRootInfoByPath"><code>fun CfGetSyncRootInfoByPath(FilePath: CPointer&lt;*&gt;?, InfoClass: Int, InfoBuffer: CPointer&lt;*&gt;?, InfoBufferLength: UInt, ReturnedLength: CPointer&lt;*&gt;?): Int<br>fun CfGetSyncRootInfoByPath(FilePath: CValuesRef&lt;*&gt;?, InfoClass: Int, InfoBuffer: CValuesRef&lt;*&gt;?, InfoBufferLength: UInt, ReturnedLength: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetsyncrootinfobypath">Microsoft</a></div>
+<div class="d" id="CfGetSyncRootInfoByHandle"><code>fun CfGetSyncRootInfoByHandle(FileHandle: CPointer&lt;*&gt;?, InfoClass: Int, InfoBuffer: CPointer&lt;*&gt;?, InfoBufferLength: UInt, ReturnedLength: CPointer&lt;*&gt;?): Int<br>fun CfGetSyncRootInfoByHandle(FileHandle: CValuesRef&lt;*&gt;?, InfoClass: Int, InfoBuffer: CValuesRef&lt;*&gt;?, InfoBufferLength: UInt, ReturnedLength: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetsyncrootinfobyhandle">Microsoft</a></div>
+<div class="d" id="CfGetPlaceholderRangeInfo"><code>fun CfGetPlaceholderRangeInfo(FileHandle: CPointer&lt;*&gt;?, InfoClass: Int, StartingOffset: Long, Length: Long, InfoBuffer: CPointer&lt;*&gt;?, InfoBufferLength: UInt, ReturnedLength: CPointer&lt;*&gt;?): Int<br>fun CfGetPlaceholderRangeInfo(FileHandle: CValuesRef&lt;*&gt;?, InfoClass: Int, StartingOffset: Long, Length: Long, InfoBuffer: CValuesRef&lt;*&gt;?, InfoBufferLength: UInt, ReturnedLength: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplaceholderrangeinfo">Microsoft</a></div>
+<div class="d" id="CfGetPlaceholderRangeInfoForHydration"><code>fun CfGetPlaceholderRangeInfoForHydration(ConnectionKey: Long, TransferKey: Long, FileId: Long, InfoClass: Int, StartingOffset: Long, RangeLength: Long, InfoBuffer: CPointer&lt;*&gt;?, InfoBufferSize: UInt, InfoBufferWritten: CPointer&lt;*&gt;?): Int<br>fun CfGetPlaceholderRangeInfoForHydration(ConnectionKey: Long, TransferKey: Long, FileId: Long, InfoClass: Int, StartingOffset: Long, RangeLength: Long, InfoBuffer: CValuesRef&lt;*&gt;?, InfoBufferSize: UInt, InfoBufferWritten: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfgetplaceholderrangeinfoforhydration">Microsoft</a></div>
+<div class="d" id="CfReportProviderProgress"><code>fun CfReportProviderProgress(ConnectionKey: Long, TransferKey: Long, ProviderProgressTotal: Long, ProviderProgressCompleted: Long): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfreportproviderprogress">Microsoft</a></div>
+<div class="d" id="CfReportProviderProgress2"><code>fun CfReportProviderProgress2(ConnectionKey: Long, TransferKey: Long, RequestKey: Long, ProviderProgressTotal: Long, ProviderProgressCompleted: Long, TargetSessionId: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/cfapi/nf-cfapi-cfreportproviderprogress2">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="CF_REQUEST_KEY_DEFAULT"><code>const val CF_REQUEST_KEY_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="CF_PLACEHOLDER_MAX_FILE_IDENTITY_LENGTH"><code>const val CF_PLACEHOLDER_MAX_FILE_IDENTITY_LENGTH: UInt = 0x1000u</code></div>
+<div class="d" id="CF_MAX_PRIORITY_HINT"><code>const val CF_MAX_PRIORITY_HINT: UInt = 0xfu</code></div>
+<div class="d" id="CF_MAX_PROVIDER_NAME_LENGTH"><code>const val CF_MAX_PROVIDER_NAME_LENGTH: UInt = 0xffu</code></div>
+<div class="d" id="CF_MAX_PROVIDER_VERSION_LENGTH"><code>const val CF_MAX_PROVIDER_VERSION_LENGTH: UInt = 0xffu</code></div>
+<div class="d" id="CF_CALLBACK_CANCEL_FLAG_NONE"><code>const val CF_CALLBACK_CANCEL_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_CANCEL_FLAG_IO_TIMEOUT"><code>const val CF_CALLBACK_CANCEL_FLAG_IO_TIMEOUT: Int = 1</code></div>
+<div class="d" id="CF_CALLBACK_CANCEL_FLAG_IO_ABORTED"><code>const val CF_CALLBACK_CANCEL_FLAG_IO_ABORTED: Int = 2</code></div>
+<div class="d" id="CF_CALLBACK_CLOSE_COMPLETION_FLAG_NONE"><code>const val CF_CALLBACK_CLOSE_COMPLETION_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_CLOSE_COMPLETION_FLAG_DELETED"><code>const val CF_CALLBACK_CLOSE_COMPLETION_FLAG_DELETED: Int = 1</code></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATE_COMPLETION_FLAG_NONE"><code>const val CF_CALLBACK_DEHYDRATE_COMPLETION_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATE_COMPLETION_FLAG_BACKGROUND"><code>const val CF_CALLBACK_DEHYDRATE_COMPLETION_FLAG_BACKGROUND: Int = 1</code></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATE_COMPLETION_FLAG_DEHYDRATED"><code>const val CF_CALLBACK_DEHYDRATE_COMPLETION_FLAG_DEHYDRATED: Int = 2</code></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATE_FLAG_NONE"><code>const val CF_CALLBACK_DEHYDRATE_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATE_FLAG_BACKGROUND"><code>const val CF_CALLBACK_DEHYDRATE_FLAG_BACKGROUND: Int = 1</code></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATION_REASON_NONE"><code>const val CF_CALLBACK_DEHYDRATION_REASON_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATION_REASON_USER_MANUAL"><code>const val CF_CALLBACK_DEHYDRATION_REASON_USER_MANUAL: Int = 1</code></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATION_REASON_SYSTEM_LOW_SPACE"><code>const val CF_CALLBACK_DEHYDRATION_REASON_SYSTEM_LOW_SPACE: Int = 2</code></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATION_REASON_SYSTEM_INACTIVITY"><code>const val CF_CALLBACK_DEHYDRATION_REASON_SYSTEM_INACTIVITY: Int = 3</code></div>
+<div class="d" id="CF_CALLBACK_DEHYDRATION_REASON_SYSTEM_OS_UPGRADE"><code>const val CF_CALLBACK_DEHYDRATION_REASON_SYSTEM_OS_UPGRADE: Int = 4</code></div>
+<div class="d" id="CF_CALLBACK_DELETE_COMPLETION_FLAG_NONE"><code>const val CF_CALLBACK_DELETE_COMPLETION_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_DELETE_FLAG_NONE"><code>const val CF_CALLBACK_DELETE_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_DELETE_FLAG_IS_DIRECTORY"><code>const val CF_CALLBACK_DELETE_FLAG_IS_DIRECTORY: Int = 1</code></div>
+<div class="d" id="CF_CALLBACK_DELETE_FLAG_IS_UNDELETE"><code>const val CF_CALLBACK_DELETE_FLAG_IS_UNDELETE: Int = 2</code></div>
+<div class="d" id="CF_CALLBACK_FETCH_DATA_FLAG_NONE"><code>const val CF_CALLBACK_FETCH_DATA_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_FETCH_DATA_FLAG_RECOVERY"><code>const val CF_CALLBACK_FETCH_DATA_FLAG_RECOVERY: Int = 1</code></div>
+<div class="d" id="CF_CALLBACK_FETCH_DATA_FLAG_EXPLICIT_HYDRATION"><code>const val CF_CALLBACK_FETCH_DATA_FLAG_EXPLICIT_HYDRATION: Int = 2</code></div>
+<div class="d" id="CF_CALLBACK_FETCH_PLACEHOLDERS_FLAG_NONE"><code>const val CF_CALLBACK_FETCH_PLACEHOLDERS_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_OPEN_COMPLETION_FLAG_NONE"><code>const val CF_CALLBACK_OPEN_COMPLETION_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_OPEN_COMPLETION_FLAG_PLACEHOLDER_UNKNOWN"><code>const val CF_CALLBACK_OPEN_COMPLETION_FLAG_PLACEHOLDER_UNKNOWN: Int = 1</code></div>
+<div class="d" id="CF_CALLBACK_OPEN_COMPLETION_FLAG_PLACEHOLDER_UNSUPPORTED"><code>const val CF_CALLBACK_OPEN_COMPLETION_FLAG_PLACEHOLDER_UNSUPPORTED: Int = 2</code></div>
+<div class="d" id="CF_CALLBACK_RENAME_COMPLETION_FLAG_NONE"><code>const val CF_CALLBACK_RENAME_COMPLETION_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_RENAME_FLAG_NONE"><code>const val CF_CALLBACK_RENAME_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_RENAME_FLAG_IS_DIRECTORY"><code>const val CF_CALLBACK_RENAME_FLAG_IS_DIRECTORY: Int = 1</code></div>
+<div class="d" id="CF_CALLBACK_RENAME_FLAG_SOURCE_IN_SCOPE"><code>const val CF_CALLBACK_RENAME_FLAG_SOURCE_IN_SCOPE: Int = 2</code></div>
+<div class="d" id="CF_CALLBACK_RENAME_FLAG_TARGET_IN_SCOPE"><code>const val CF_CALLBACK_RENAME_FLAG_TARGET_IN_SCOPE: Int = 4</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_FETCH_DATA"><code>const val CF_CALLBACK_TYPE_FETCH_DATA: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_VALIDATE_DATA"><code>const val CF_CALLBACK_TYPE_VALIDATE_DATA: Int = 1</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_CANCEL_FETCH_DATA"><code>const val CF_CALLBACK_TYPE_CANCEL_FETCH_DATA: Int = 2</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_FETCH_PLACEHOLDERS"><code>const val CF_CALLBACK_TYPE_FETCH_PLACEHOLDERS: Int = 3</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_CANCEL_FETCH_PLACEHOLDERS"><code>const val CF_CALLBACK_TYPE_CANCEL_FETCH_PLACEHOLDERS: Int = 4</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_NOTIFY_FILE_OPEN_COMPLETION"><code>const val CF_CALLBACK_TYPE_NOTIFY_FILE_OPEN_COMPLETION: Int = 5</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_NOTIFY_FILE_CLOSE_COMPLETION"><code>const val CF_CALLBACK_TYPE_NOTIFY_FILE_CLOSE_COMPLETION: Int = 6</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_NOTIFY_DEHYDRATE"><code>const val CF_CALLBACK_TYPE_NOTIFY_DEHYDRATE: Int = 7</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_NOTIFY_DEHYDRATE_COMPLETION"><code>const val CF_CALLBACK_TYPE_NOTIFY_DEHYDRATE_COMPLETION: Int = 8</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_NOTIFY_DELETE"><code>const val CF_CALLBACK_TYPE_NOTIFY_DELETE: Int = 9</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_NOTIFY_DELETE_COMPLETION"><code>const val CF_CALLBACK_TYPE_NOTIFY_DELETE_COMPLETION: Int = 10</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_NOTIFY_RENAME"><code>const val CF_CALLBACK_TYPE_NOTIFY_RENAME: Int = 11</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_NOTIFY_RENAME_COMPLETION"><code>const val CF_CALLBACK_TYPE_NOTIFY_RENAME_COMPLETION: Int = 12</code></div>
+<div class="d" id="CF_CALLBACK_TYPE_NONE"><code>const val CF_CALLBACK_TYPE_NONE: Int = -1</code></div>
+<div class="d" id="CF_CALLBACK_VALIDATE_DATA_FLAG_NONE"><code>const val CF_CALLBACK_VALIDATE_DATA_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CALLBACK_VALIDATE_DATA_FLAG_EXPLICIT_HYDRATION"><code>const val CF_CALLBACK_VALIDATE_DATA_FLAG_EXPLICIT_HYDRATION: Int = 2</code></div>
+<div class="d" id="CF_CONNECT_FLAG_NONE"><code>const val CF_CONNECT_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CONNECT_FLAG_REQUIRE_PROCESS_INFO"><code>const val CF_CONNECT_FLAG_REQUIRE_PROCESS_INFO: Int = 2</code></div>
+<div class="d" id="CF_CONNECT_FLAG_REQUIRE_FULL_FILE_PATH"><code>const val CF_CONNECT_FLAG_REQUIRE_FULL_FILE_PATH: Int = 4</code></div>
+<div class="d" id="CF_CONNECT_FLAG_BLOCK_SELF_IMPLICIT_HYDRATION"><code>const val CF_CONNECT_FLAG_BLOCK_SELF_IMPLICIT_HYDRATION: Int = 8</code></div>
+<div class="d" id="CF_CONVERT_FLAG_NONE"><code>const val CF_CONVERT_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CONVERT_FLAG_MARK_IN_SYNC"><code>const val CF_CONVERT_FLAG_MARK_IN_SYNC: Int = 1</code></div>
+<div class="d" id="CF_CONVERT_FLAG_DEHYDRATE"><code>const val CF_CONVERT_FLAG_DEHYDRATE: Int = 2</code></div>
+<div class="d" id="CF_CONVERT_FLAG_ENABLE_ON_DEMAND_POPULATION"><code>const val CF_CONVERT_FLAG_ENABLE_ON_DEMAND_POPULATION: Int = 4</code></div>
+<div class="d" id="CF_CONVERT_FLAG_ALWAYS_FULL"><code>const val CF_CONVERT_FLAG_ALWAYS_FULL: Int = 8</code></div>
+<div class="d" id="CF_CONVERT_FLAG_FORCE_CONVERT_TO_CLOUD_FILE"><code>const val CF_CONVERT_FLAG_FORCE_CONVERT_TO_CLOUD_FILE: Int = 16</code></div>
+<div class="d" id="CF_CREATE_FLAG_NONE"><code>const val CF_CREATE_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_CREATE_FLAG_STOP_ON_ERROR"><code>const val CF_CREATE_FLAG_STOP_ON_ERROR: Int = 1</code></div>
+<div class="d" id="CF_DEHYDRATE_FLAG_NONE"><code>const val CF_DEHYDRATE_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_DEHYDRATE_FLAG_BACKGROUND"><code>const val CF_DEHYDRATE_FLAG_BACKGROUND: Int = 1</code></div>
+<div class="d" id="CF_HARDLINK_POLICY_NONE"><code>const val CF_HARDLINK_POLICY_NONE: Int = 0</code></div>
+<div class="d" id="CF_HARDLINK_POLICY_ALLOWED"><code>const val CF_HARDLINK_POLICY_ALLOWED: Int = 1</code></div>
+<div class="d" id="CF_HYDRATE_FLAG_NONE"><code>const val CF_HYDRATE_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_HYDRATION_POLICY_MODIFIER_NONE"><code>const val CF_HYDRATION_POLICY_MODIFIER_NONE: UShort = 0u</code></div>
+<div class="d" id="CF_HYDRATION_POLICY_MODIFIER_VALIDATION_REQUIRED"><code>const val CF_HYDRATION_POLICY_MODIFIER_VALIDATION_REQUIRED: UShort = 1u</code></div>
+<div class="d" id="CF_HYDRATION_POLICY_MODIFIER_STREAMING_ALLOWED"><code>const val CF_HYDRATION_POLICY_MODIFIER_STREAMING_ALLOWED: UShort = 2u</code></div>
+<div class="d" id="CF_HYDRATION_POLICY_MODIFIER_AUTO_DEHYDRATION_ALLOWED"><code>const val CF_HYDRATION_POLICY_MODIFIER_AUTO_DEHYDRATION_ALLOWED: UShort = 4u</code></div>
+<div class="d" id="CF_HYDRATION_POLICY_MODIFIER_ALLOW_FULL_RESTART_HYDRATION"><code>const val CF_HYDRATION_POLICY_MODIFIER_ALLOW_FULL_RESTART_HYDRATION: UShort = 8u</code></div>
+<div class="d" id="CF_HYDRATION_POLICY_PARTIAL"><code>const val CF_HYDRATION_POLICY_PARTIAL: UShort = 0u</code></div>
+<div class="d" id="CF_HYDRATION_POLICY_PROGRESSIVE"><code>const val CF_HYDRATION_POLICY_PROGRESSIVE: UShort = 1u</code></div>
+<div class="d" id="CF_HYDRATION_POLICY_FULL"><code>const val CF_HYDRATION_POLICY_FULL: UShort = 2u</code></div>
+<div class="d" id="CF_HYDRATION_POLICY_ALWAYS_FULL"><code>const val CF_HYDRATION_POLICY_ALWAYS_FULL: UShort = 3u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_NONE"><code>const val CF_INSYNC_POLICY_NONE: UInt = 0x0u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_FILE_CREATION_TIME"><code>const val CF_INSYNC_POLICY_TRACK_FILE_CREATION_TIME: UInt = 0x1u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_FILE_READONLY_ATTRIBUTE"><code>const val CF_INSYNC_POLICY_TRACK_FILE_READONLY_ATTRIBUTE: UInt = 0x2u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_FILE_HIDDEN_ATTRIBUTE"><code>const val CF_INSYNC_POLICY_TRACK_FILE_HIDDEN_ATTRIBUTE: UInt = 0x4u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_FILE_SYSTEM_ATTRIBUTE"><code>const val CF_INSYNC_POLICY_TRACK_FILE_SYSTEM_ATTRIBUTE: UInt = 0x8u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_DIRECTORY_CREATION_TIME"><code>const val CF_INSYNC_POLICY_TRACK_DIRECTORY_CREATION_TIME: UInt = 0x10u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_DIRECTORY_READONLY_ATTRIBUTE"><code>const val CF_INSYNC_POLICY_TRACK_DIRECTORY_READONLY_ATTRIBUTE: UInt = 0x20u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_DIRECTORY_HIDDEN_ATTRIBUTE"><code>const val CF_INSYNC_POLICY_TRACK_DIRECTORY_HIDDEN_ATTRIBUTE: UInt = 0x40u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_DIRECTORY_SYSTEM_ATTRIBUTE"><code>const val CF_INSYNC_POLICY_TRACK_DIRECTORY_SYSTEM_ATTRIBUTE: UInt = 0x80u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_FILE_LAST_WRITE_TIME"><code>const val CF_INSYNC_POLICY_TRACK_FILE_LAST_WRITE_TIME: UInt = 0x100u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_DIRECTORY_LAST_WRITE_TIME"><code>const val CF_INSYNC_POLICY_TRACK_DIRECTORY_LAST_WRITE_TIME: UInt = 0x200u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_FILE_ALL"><code>const val CF_INSYNC_POLICY_TRACK_FILE_ALL: UInt = 0x55550fu</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_DIRECTORY_ALL"><code>const val CF_INSYNC_POLICY_TRACK_DIRECTORY_ALL: UInt = 0xaaaaf0u</code></div>
+<div class="d" id="CF_INSYNC_POLICY_TRACK_ALL"><code>const val CF_INSYNC_POLICY_TRACK_ALL: UInt = 0xffffffu</code></div>
+<div class="d" id="CF_INSYNC_POLICY_PRESERVE_INSYNC_FOR_SYNC_ENGINE"><code>const val CF_INSYNC_POLICY_PRESERVE_INSYNC_FOR_SYNC_ENGINE: UInt = 0x80000000u</code></div>
+<div class="d" id="CF_IN_SYNC_STATE_NOT_IN_SYNC"><code>const val CF_IN_SYNC_STATE_NOT_IN_SYNC: Int = 0</code></div>
+<div class="d" id="CF_IN_SYNC_STATE_IN_SYNC"><code>const val CF_IN_SYNC_STATE_IN_SYNC: Int = 1</code></div>
+<div class="d" id="CF_OPEN_FILE_FLAG_NONE"><code>const val CF_OPEN_FILE_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_OPEN_FILE_FLAG_EXCLUSIVE"><code>const val CF_OPEN_FILE_FLAG_EXCLUSIVE: Int = 1</code></div>
+<div class="d" id="CF_OPEN_FILE_FLAG_WRITE_ACCESS"><code>const val CF_OPEN_FILE_FLAG_WRITE_ACCESS: Int = 2</code></div>
+<div class="d" id="CF_OPEN_FILE_FLAG_DELETE_ACCESS"><code>const val CF_OPEN_FILE_FLAG_DELETE_ACCESS: Int = 4</code></div>
+<div class="d" id="CF_OPEN_FILE_FLAG_FOREGROUND"><code>const val CF_OPEN_FILE_FLAG_FOREGROUND: Int = 8</code></div>
+<div class="d" id="CF_OPERATION_ACK_DATA_FLAG_NONE"><code>const val CF_OPERATION_ACK_DATA_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_OPERATION_ACK_DEHYDRATE_FLAG_NONE"><code>const val CF_OPERATION_ACK_DEHYDRATE_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_OPERATION_ACK_DELETE_FLAG_NONE"><code>const val CF_OPERATION_ACK_DELETE_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_OPERATION_ACK_RENAME_FLAG_NONE"><code>const val CF_OPERATION_ACK_RENAME_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_OPERATION_RESTART_HYDRATION_FLAG_NONE"><code>const val CF_OPERATION_RESTART_HYDRATION_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_OPERATION_RESTART_HYDRATION_FLAG_MARK_IN_SYNC"><code>const val CF_OPERATION_RESTART_HYDRATION_FLAG_MARK_IN_SYNC: Int = 1</code></div>
+<div class="d" id="CF_OPERATION_RETRIEVE_DATA_FLAG_NONE"><code>const val CF_OPERATION_RETRIEVE_DATA_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_OPERATION_TRANSFER_DATA_FLAG_NONE"><code>const val CF_OPERATION_TRANSFER_DATA_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAG_NONE"><code>const val CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAG_STOP_ON_ERROR"><code>const val CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAG_STOP_ON_ERROR: Int = 1</code></div>
+<div class="d" id="CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAG_DISABLE_ON_DEMAND_POPULATION"><code>const val CF_OPERATION_TRANSFER_PLACEHOLDERS_FLAG_DISABLE_ON_DEMAND_POPULATION: Int = 2</code></div>
+<div class="d" id="CF_OPERATION_TYPE_TRANSFER_DATA"><code>const val CF_OPERATION_TYPE_TRANSFER_DATA: Int = 0</code></div>
+<div class="d" id="CF_OPERATION_TYPE_RETRIEVE_DATA"><code>const val CF_OPERATION_TYPE_RETRIEVE_DATA: Int = 1</code></div>
+<div class="d" id="CF_OPERATION_TYPE_ACK_DATA"><code>const val CF_OPERATION_TYPE_ACK_DATA: Int = 2</code></div>
+<div class="d" id="CF_OPERATION_TYPE_RESTART_HYDRATION"><code>const val CF_OPERATION_TYPE_RESTART_HYDRATION: Int = 3</code></div>
+<div class="d" id="CF_OPERATION_TYPE_TRANSFER_PLACEHOLDERS"><code>const val CF_OPERATION_TYPE_TRANSFER_PLACEHOLDERS: Int = 4</code></div>
+<div class="d" id="CF_OPERATION_TYPE_ACK_DEHYDRATE"><code>const val CF_OPERATION_TYPE_ACK_DEHYDRATE: Int = 5</code></div>
+<div class="d" id="CF_OPERATION_TYPE_ACK_DELETE"><code>const val CF_OPERATION_TYPE_ACK_DELETE: Int = 6</code></div>
+<div class="d" id="CF_OPERATION_TYPE_ACK_RENAME"><code>const val CF_OPERATION_TYPE_ACK_RENAME: Int = 7</code></div>
+<div class="d" id="CF_PIN_STATE_UNSPECIFIED"><code>const val CF_PIN_STATE_UNSPECIFIED: Int = 0</code></div>
+<div class="d" id="CF_PIN_STATE_PINNED"><code>const val CF_PIN_STATE_PINNED: Int = 1</code></div>
+<div class="d" id="CF_PIN_STATE_UNPINNED"><code>const val CF_PIN_STATE_UNPINNED: Int = 2</code></div>
+<div class="d" id="CF_PIN_STATE_EXCLUDED"><code>const val CF_PIN_STATE_EXCLUDED: Int = 3</code></div>
+<div class="d" id="CF_PIN_STATE_INHERIT"><code>const val CF_PIN_STATE_INHERIT: Int = 4</code></div>
+<div class="d" id="CF_PLACEHOLDER_CREATE_FLAG_NONE"><code>const val CF_PLACEHOLDER_CREATE_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_PLACEHOLDER_CREATE_FLAG_DISABLE_ON_DEMAND_POPULATION"><code>const val CF_PLACEHOLDER_CREATE_FLAG_DISABLE_ON_DEMAND_POPULATION: Int = 1</code></div>
+<div class="d" id="CF_PLACEHOLDER_CREATE_FLAG_MARK_IN_SYNC"><code>const val CF_PLACEHOLDER_CREATE_FLAG_MARK_IN_SYNC: Int = 2</code></div>
+<div class="d" id="CF_PLACEHOLDER_CREATE_FLAG_SUPERSEDE"><code>const val CF_PLACEHOLDER_CREATE_FLAG_SUPERSEDE: Int = 4</code></div>
+<div class="d" id="CF_PLACEHOLDER_CREATE_FLAG_ALWAYS_FULL"><code>const val CF_PLACEHOLDER_CREATE_FLAG_ALWAYS_FULL: Int = 8</code></div>
+<div class="d" id="CF_PLACEHOLDER_INFO_BASIC"><code>const val CF_PLACEHOLDER_INFO_BASIC: Int = 0</code></div>
+<div class="d" id="CF_PLACEHOLDER_INFO_STANDARD"><code>const val CF_PLACEHOLDER_INFO_STANDARD: Int = 1</code></div>
+<div class="d" id="CF_PLACEHOLDER_MANAGEMENT_POLICY_DEFAULT"><code>const val CF_PLACEHOLDER_MANAGEMENT_POLICY_DEFAULT: Int = 0</code></div>
+<div class="d" id="CF_PLACEHOLDER_MANAGEMENT_POLICY_CREATE_UNRESTRICTED"><code>const val CF_PLACEHOLDER_MANAGEMENT_POLICY_CREATE_UNRESTRICTED: Int = 1</code></div>
+<div class="d" id="CF_PLACEHOLDER_MANAGEMENT_POLICY_CONVERT_TO_UNRESTRICTED"><code>const val CF_PLACEHOLDER_MANAGEMENT_POLICY_CONVERT_TO_UNRESTRICTED: Int = 2</code></div>
+<div class="d" id="CF_PLACEHOLDER_MANAGEMENT_POLICY_UPDATE_UNRESTRICTED"><code>const val CF_PLACEHOLDER_MANAGEMENT_POLICY_UPDATE_UNRESTRICTED: Int = 4</code></div>
+<div class="d" id="CF_PLACEHOLDER_RANGE_INFO_ONDISK"><code>const val CF_PLACEHOLDER_RANGE_INFO_ONDISK: Int = 1</code></div>
+<div class="d" id="CF_PLACEHOLDER_RANGE_INFO_VALIDATED"><code>const val CF_PLACEHOLDER_RANGE_INFO_VALIDATED: Int = 2</code></div>
+<div class="d" id="CF_PLACEHOLDER_RANGE_INFO_MODIFIED"><code>const val CF_PLACEHOLDER_RANGE_INFO_MODIFIED: Int = 3</code></div>
+<div class="d" id="CF_PLACEHOLDER_STATE_NO_STATES"><code>const val CF_PLACEHOLDER_STATE_NO_STATES: UInt = 0x0u</code></div>
+<div class="d" id="CF_PLACEHOLDER_STATE_PLACEHOLDER"><code>const val CF_PLACEHOLDER_STATE_PLACEHOLDER: UInt = 0x1u</code></div>
+<div class="d" id="CF_PLACEHOLDER_STATE_SYNC_ROOT"><code>const val CF_PLACEHOLDER_STATE_SYNC_ROOT: UInt = 0x2u</code></div>
+<div class="d" id="CF_PLACEHOLDER_STATE_ESSENTIAL_PROP_PRESENT"><code>const val CF_PLACEHOLDER_STATE_ESSENTIAL_PROP_PRESENT: UInt = 0x4u</code></div>
+<div class="d" id="CF_PLACEHOLDER_STATE_IN_SYNC"><code>const val CF_PLACEHOLDER_STATE_IN_SYNC: UInt = 0x8u</code></div>
+<div class="d" id="CF_PLACEHOLDER_STATE_PARTIAL"><code>const val CF_PLACEHOLDER_STATE_PARTIAL: UInt = 0x10u</code></div>
+<div class="d" id="CF_PLACEHOLDER_STATE_PARTIALLY_ON_DISK"><code>const val CF_PLACEHOLDER_STATE_PARTIALLY_ON_DISK: UInt = 0x20u</code></div>
+<div class="d" id="CF_PLACEHOLDER_STATE_INVALID"><code>const val CF_PLACEHOLDER_STATE_INVALID: UInt = 0xffffffffu</code></div>
+<div class="d" id="CF_POPULATION_POLICY_MODIFIER_NONE"><code>const val CF_POPULATION_POLICY_MODIFIER_NONE: UShort = 0u</code></div>
+<div class="d" id="CF_POPULATION_POLICY_PARTIAL"><code>const val CF_POPULATION_POLICY_PARTIAL: UShort = 0u</code></div>
+<div class="d" id="CF_POPULATION_POLICY_FULL"><code>const val CF_POPULATION_POLICY_FULL: UShort = 2u</code></div>
+<div class="d" id="CF_POPULATION_POLICY_ALWAYS_FULL"><code>const val CF_POPULATION_POLICY_ALWAYS_FULL: UShort = 3u</code></div>
+<div class="d" id="CF_REGISTER_FLAG_NONE"><code>const val CF_REGISTER_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_REGISTER_FLAG_UPDATE"><code>const val CF_REGISTER_FLAG_UPDATE: Int = 1</code></div>
+<div class="d" id="CF_REGISTER_FLAG_DISABLE_ON_DEMAND_POPULATION_ON_ROOT"><code>const val CF_REGISTER_FLAG_DISABLE_ON_DEMAND_POPULATION_ON_ROOT: Int = 2</code></div>
+<div class="d" id="CF_REGISTER_FLAG_MARK_IN_SYNC_ON_ROOT"><code>const val CF_REGISTER_FLAG_MARK_IN_SYNC_ON_ROOT: Int = 4</code></div>
+<div class="d" id="CF_REVERT_FLAG_NONE"><code>const val CF_REVERT_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_SET_IN_SYNC_FLAG_NONE"><code>const val CF_SET_IN_SYNC_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_SET_PIN_FLAG_NONE"><code>const val CF_SET_PIN_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_SET_PIN_FLAG_RECURSE"><code>const val CF_SET_PIN_FLAG_RECURSE: Int = 1</code></div>
+<div class="d" id="CF_SET_PIN_FLAG_RECURSE_ONLY"><code>const val CF_SET_PIN_FLAG_RECURSE_ONLY: Int = 2</code></div>
+<div class="d" id="CF_SET_PIN_FLAG_RECURSE_STOP_ON_ERROR"><code>const val CF_SET_PIN_FLAG_RECURSE_STOP_ON_ERROR: Int = 4</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_DISCONNECTED"><code>const val CF_PROVIDER_STATUS_DISCONNECTED: UInt = 0x0u</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_IDLE"><code>const val CF_PROVIDER_STATUS_IDLE: UInt = 0x1u</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_POPULATE_NAMESPACE"><code>const val CF_PROVIDER_STATUS_POPULATE_NAMESPACE: UInt = 0x2u</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_POPULATE_METADATA"><code>const val CF_PROVIDER_STATUS_POPULATE_METADATA: UInt = 0x4u</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_POPULATE_CONTENT"><code>const val CF_PROVIDER_STATUS_POPULATE_CONTENT: UInt = 0x8u</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_SYNC_INCREMENTAL"><code>const val CF_PROVIDER_STATUS_SYNC_INCREMENTAL: UInt = 0x10u</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_SYNC_FULL"><code>const val CF_PROVIDER_STATUS_SYNC_FULL: UInt = 0x20u</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_CONNECTIVITY_LOST"><code>const val CF_PROVIDER_STATUS_CONNECTIVITY_LOST: UInt = 0x40u</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_CLEAR_FLAGS"><code>const val CF_PROVIDER_STATUS_CLEAR_FLAGS: UInt = 0x80000000u</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_TERMINATED"><code>const val CF_PROVIDER_STATUS_TERMINATED: UInt = 0xc0000001u</code></div>
+<div class="d" id="CF_PROVIDER_STATUS_ERROR"><code>const val CF_PROVIDER_STATUS_ERROR: UInt = 0xc0000002u</code></div>
+<div class="d" id="CF_SYNC_ROOT_INFO_BASIC"><code>const val CF_SYNC_ROOT_INFO_BASIC: Int = 0</code></div>
+<div class="d" id="CF_SYNC_ROOT_INFO_STANDARD"><code>const val CF_SYNC_ROOT_INFO_STANDARD: Int = 1</code></div>
+<div class="d" id="CF_SYNC_ROOT_INFO_PROVIDER"><code>const val CF_SYNC_ROOT_INFO_PROVIDER: Int = 2</code></div>
+<div class="d" id="CF_UPDATE_FLAG_NONE"><code>const val CF_UPDATE_FLAG_NONE: Int = 0</code></div>
+<div class="d" id="CF_UPDATE_FLAG_VERIFY_IN_SYNC"><code>const val CF_UPDATE_FLAG_VERIFY_IN_SYNC: Int = 1</code></div>
+<div class="d" id="CF_UPDATE_FLAG_MARK_IN_SYNC"><code>const val CF_UPDATE_FLAG_MARK_IN_SYNC: Int = 2</code></div>
+<div class="d" id="CF_UPDATE_FLAG_DEHYDRATE"><code>const val CF_UPDATE_FLAG_DEHYDRATE: Int = 4</code></div>
+<div class="d" id="CF_UPDATE_FLAG_ENABLE_ON_DEMAND_POPULATION"><code>const val CF_UPDATE_FLAG_ENABLE_ON_DEMAND_POPULATION: Int = 8</code></div>
+<div class="d" id="CF_UPDATE_FLAG_DISABLE_ON_DEMAND_POPULATION"><code>const val CF_UPDATE_FLAG_DISABLE_ON_DEMAND_POPULATION: Int = 16</code></div>
+<div class="d" id="CF_UPDATE_FLAG_REMOVE_FILE_IDENTITY"><code>const val CF_UPDATE_FLAG_REMOVE_FILE_IDENTITY: Int = 32</code></div>
+<div class="d" id="CF_UPDATE_FLAG_CLEAR_IN_SYNC"><code>const val CF_UPDATE_FLAG_CLEAR_IN_SYNC: Int = 64</code></div>
+<div class="d" id="CF_UPDATE_FLAG_REMOVE_PROPERTY"><code>const val CF_UPDATE_FLAG_REMOVE_PROPERTY: Int = 128</code></div>
+<div class="d" id="CF_UPDATE_FLAG_PASSTHROUGH_FS_METADATA"><code>const val CF_UPDATE_FLAG_PASSTHROUGH_FS_METADATA: Int = 256</code></div>
+<div class="d" id="CF_UPDATE_FLAG_ALWAYS_FULL"><code>const val CF_UPDATE_FLAG_ALWAYS_FULL: Int = 512</code></div>
+<div class="d" id="CF_UPDATE_FLAG_ALLOW_PARTIAL"><code>const val CF_UPDATE_FLAG_ALLOW_PARTIAL: Int = 1024</code></div>
+</main>
+</body>
+</html>

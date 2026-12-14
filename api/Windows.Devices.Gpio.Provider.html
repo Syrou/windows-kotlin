@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Gpio.Provider</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Gpio.Provider</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-gpio-provider:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.gpio.provider.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.gpio.provider">Microsoft's documentation of Windows.Devices.Gpio.Provider</a></p>
+<h2>Types</h2>
+<div class="d" id="GpioPinProviderValueChangedEventArgs"><code>class GpioPinProviderValueChangedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Gpio.Provider.GpioPinProviderValueChangedEventArgs">Microsoft</a><ul><li><code>constructor(edge: Int)</code></li><li><code>val edge: Int</code></li><li><code>GpioPinProviderValueChangedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGpioControllerProvider"><code>class IGpioControllerProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Gpio.Provider.IGpioControllerProvider">Microsoft</a><ul><li><code>val pinCount: Int</code></li><li><code>fun openPinProvider(pin: Int, sharingMode: Int): windows.devices.gpio.provider.IGpioPinProvider?</code></li><li><code>IGpioControllerProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGpioPinProvider"><code>class IGpioPinProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Gpio.Provider.IGpioPinProvider">Microsoft</a><ul><li><code>fun onValueChanged(handler: (windows.devices.gpio.provider.IGpioPinProvider?, windows.devices.gpio.provider.GpioPinProviderValueChangedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>var debounceTimeout: windows.foundation.TimeSpan</code></li><li><code>val pinNumber: Int</code></li><li><code>val sharingMode: Int</code></li><li><code>fun isDriveModeSupported(driveMode: Int): Boolean</code></li><li><code>fun getDriveMode(): Int</code></li><li><code>fun setDriveMode(value0: Int): Unit</code></li><li><code>fun write(value0: Int): Unit</code></li><li><code>fun read(): Int</code></li><li><code>IGpioPinProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_IGpioControllerProvider"><code>class IVectorView_IGpioControllerProvider(ptr: COpaquePointer) : ComVector&lt;windows.devices.gpio.provider.IGpioControllerProvider?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.gpio.provider.IGpioControllerProvider?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_IGpioControllerProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGpioProvider"><code>class IGpioProvider(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Gpio.Provider.IGpioProvider">Microsoft</a><ul><li><code>fun getControllers(): windows.devices.gpio.provider.IVectorView_IGpioControllerProvider?</code></li><li><code>IGpioProvider.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ProviderGpioPinDriveMode"><code>object ProviderGpioPinDriveMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Gpio.Provider.ProviderGpioPinDriveMode">Microsoft</a><ul><li><code>const val Input: Int = 0</code></li><li><code>const val Output: Int = 1</code></li><li><code>const val InputPullUp: Int = 2</code></li><li><code>const val InputPullDown: Int = 3</code></li><li><code>const val OutputOpenDrain: Int = 4</code></li><li><code>const val OutputOpenDrainPullUp: Int = 5</code></li><li><code>const val OutputOpenSource: Int = 6</code></li><li><code>const val OutputOpenSourcePullDown: Int = 7</code></li></ul></div>
+<div class="d" id="ProviderGpioPinEdge"><code>object ProviderGpioPinEdge</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Gpio.Provider.ProviderGpioPinEdge">Microsoft</a><ul><li><code>const val FallingEdge: Int = 0</code></li><li><code>const val RisingEdge: Int = 1</code></li></ul></div>
+<div class="d" id="ProviderGpioPinValue"><code>object ProviderGpioPinValue</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Gpio.Provider.ProviderGpioPinValue">Microsoft</a><ul><li><code>const val Low: Int = 0</code></li><li><code>const val High: Int = 1</code></li></ul></div>
+<div class="d" id="ProviderGpioSharingMode"><code>object ProviderGpioSharingMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Gpio.Provider.ProviderGpioSharingMode">Microsoft</a><ul><li><code>const val Exclusive: Int = 0</code></li><li><code>const val SharedReadOnly: Int = 1</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_IGpioControllerProvider"><code>val IID_IVectorView_IGpioControllerProvider: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

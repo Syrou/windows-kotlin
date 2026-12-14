@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.Wallet.System</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.Wallet.System</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-wallet-system:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.wallet.system.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.wallet.system">Microsoft's documentation of Windows.ApplicationModel.Wallet.System</a></p>
+<h2>Types</h2>
+<div class="d" id="WalletItemAppAssociation"><code>object WalletItemAppAssociation</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Wallet.System.WalletItemAppAssociation">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val AppInstalled: Int = 1</code></li><li><code>const val AppNotInstalled: Int = 2</code></li></ul></div>
+<div class="d" id="IVectorView_WalletItem"><code>class IVectorView_WalletItem(ptr: COpaquePointer) : ComVector&lt;windows.applicationmodel.wallet.WalletItem?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.applicationmodel.wallet.WalletItem?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_WalletItem.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="WalletItemSystemStore"><code>class WalletItemSystemStore(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Wallet.System.WalletItemSystemStore">Microsoft</a><ul><li><code>fun getAppStatusForItem(item: windows.applicationmodel.wallet.WalletItem?): Int</code></li><li><code>fun onItemsChanged(handler: (windows.applicationmodel.wallet.system.WalletItemSystemStore?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>WalletItemSystemStore.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="WalletManagerSystem"><code>class WalletManagerSystem(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Wallet.System.WalletManagerSystem">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_IVectorView_WalletItem"><code>val IID_IAsyncOperation_IVectorView_WalletItem: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_WalletItem"><code>val IID_IAsyncOperation_WalletItem: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_Boolean"><code>val IID_IAsyncOperation_Boolean: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_WalletItemSystemStore"><code>val IID_IAsyncOperation_WalletItemSystemStore: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

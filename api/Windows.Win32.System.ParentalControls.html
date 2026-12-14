@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.ParentalControls</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.ParentalControls</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-parentalcontrols:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.parentalcontrols.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IWPCGamesSettings"><code>open class IWPCGamesSettings(ptr: COpaquePointer) : IWPCSettings(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcapi/nn-wpcapi-iwpcgamessettings">Microsoft</a><ul><li><code>fun IsBlocked(guidAppID: CValue&lt;GUID&gt;, pdwReasons: CPointer&lt;*&gt;?): Int</code></li><li><code>fun IsBlocked(guidAppID: CValue&lt;GUID&gt;, pdwReasons: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWPCGamesSettings.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWPCGamesSettingsImpl"><code>interface IWPCGamesSettingsImpl : IWPCSettingsImpl</code><ul><li><code>IWPCGamesSettingsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWPCGamesSettingsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWPCProviderConfig"><code>open class IWPCProviderConfig(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcapi/nn-wpcapi-iwpcproviderconfig">Microsoft</a><ul><li><code>fun GetUserSummary(bstrSID: CPointer&lt;*&gt;?, pbstrUserSummary: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetUserSummary(bstrSID: CValuesRef&lt;*&gt;?, pbstrUserSummary: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun Configure(hWnd: CPointer&lt;*&gt;?, bstrSID: CPointer&lt;*&gt;?): Int</code></li><li><code>fun Configure(hWnd: CValuesRef&lt;*&gt;?, bstrSID: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RequestOverride(hWnd: CPointer&lt;*&gt;?, bstrPath: CPointer&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>fun RequestOverride(hWnd: CValuesRef&lt;*&gt;?, bstrPath: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code></li><li><code>IWPCProviderConfig.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWPCProviderConfigImpl"><code>interface IWPCProviderConfigImpl</code><ul><li><code>fun GetUserSummary(bstrSID: COpaquePointer?, pbstrUserSummary: COpaquePointer?): Int</code></li><li><code>fun Configure(hWnd: COpaquePointer?, bstrSID: COpaquePointer?): Int</code></li><li><code>fun RequestOverride(hWnd: COpaquePointer?, bstrPath: COpaquePointer?, dwFlags: UInt): Int</code></li><li><code>IWPCProviderConfigImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWPCProviderConfigImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWPCProviderState"><code>open class IWPCProviderState(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcapi/nn-wpcapi-iwpcproviderstate">Microsoft</a><ul><li><code>fun Enable(): Int</code></li><li><code>fun Disable(): Int</code></li><li><code>IWPCProviderState.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWPCProviderStateImpl"><code>interface IWPCProviderStateImpl</code><ul><li><code>fun Enable(): Int</code></li><li><code>fun Disable(): Int</code></li><li><code>IWPCProviderStateImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWPCProviderStateImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWPCProviderSupport"><code>open class IWPCProviderSupport(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcapi/nn-wpcapi-iwpcprovidersupport">Microsoft</a><ul><li><code>fun GetCurrent(pguidProvider: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCurrent(pguidProvider: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWPCProviderSupport.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWPCProviderSupportImpl"><code>interface IWPCProviderSupportImpl</code><ul><li><code>fun GetCurrent(pguidProvider: COpaquePointer?): Int</code></li><li><code>IWPCProviderSupportImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWPCProviderSupportImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWPCSettings"><code>open class IWPCSettings(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcapi/nn-wpcapi-iwpcsettings">Microsoft</a><ul><li><code>fun IsLoggingRequired(pfRequired: CPointer&lt;*&gt;?): Int</code></li><li><code>fun IsLoggingRequired(pfRequired: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetLastSettingsChangeTime(pTime: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetLastSettingsChangeTime(pTime: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetRestrictions(pdwRestrictions: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetRestrictions(pdwRestrictions: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWPCSettings.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWPCSettingsImpl"><code>interface IWPCSettingsImpl</code><ul><li><code>fun IsLoggingRequired(pfRequired: COpaquePointer?): Int</code></li><li><code>fun GetLastSettingsChangeTime(pTime: COpaquePointer?): Int</code></li><li><code>fun GetRestrictions(pdwRestrictions: COpaquePointer?): Int</code></li><li><code>IWPCSettingsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWPCSettingsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWPCWebSettings"><code>open class IWPCWebSettings(ptr: COpaquePointer) : IWPCSettings(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcapi/nn-wpcapi-iwpcwebsettings">Microsoft</a><ul><li><code>fun GetSettings(pdwSettings: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetSettings(pdwSettings: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RequestURLOverride(hWnd: CPointer&lt;*&gt;?, pcszURL: CPointer&lt;*&gt;?, cURLs: UInt, ppcszSubURLs: CPointer&lt;*&gt;?, pfChanged: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RequestURLOverride(hWnd: CValuesRef&lt;*&gt;?, pcszURL: CValuesRef&lt;*&gt;?, cURLs: UInt, ppcszSubURLs: CValuesRef&lt;*&gt;?, pfChanged: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWPCWebSettings.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWPCWebSettingsImpl"><code>interface IWPCWebSettingsImpl : IWPCSettingsImpl</code><ul><li><code>fun GetSettings(pdwSettings: COpaquePointer?): Int</code></li><li><code>fun RequestURLOverride(hWnd: COpaquePointer?, pcszURL: COpaquePointer?, cURLs: UInt, ppcszSubURLs: COpaquePointer?, pfChanged: COpaquePointer?): Int</code></li><li><code>IWPCWebSettingsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWPCWebSettingsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWindowsParentalControls"><code>open class IWindowsParentalControls(ptr: COpaquePointer) : IWindowsParentalControlsCore(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcapi/nn-wpcapi-iwindowsparentalcontrols">Microsoft</a><ul><li><code>fun GetGamesSettings(pcszSID: CPointer&lt;*&gt;?, ppSettings: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetGamesSettings(pcszSID: CValuesRef&lt;*&gt;?, ppSettings: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWindowsParentalControls.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWindowsParentalControlsImpl"><code>interface IWindowsParentalControlsImpl : IWindowsParentalControlsCoreImpl</code><ul><li><code>fun GetGamesSettings(pcszSID: COpaquePointer?, ppSettings: COpaquePointer?): Int</code></li><li><code>IWindowsParentalControlsImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWindowsParentalControlsImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IWindowsParentalControlsCore"><code>open class IWindowsParentalControlsCore(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcapi/nn-wpcapi-iwindowsparentalcontrolscore">Microsoft</a><ul><li><code>fun GetVisibility(peVisibility: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetVisibility(peVisibility: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetUserSettings(pcszSID: CPointer&lt;*&gt;?, ppSettings: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetUserSettings(pcszSID: CValuesRef&lt;*&gt;?, ppSettings: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetWebSettings(pcszSID: CPointer&lt;*&gt;?, ppSettings: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetWebSettings(pcszSID: CValuesRef&lt;*&gt;?, ppSettings: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetWebFilterInfo(pguidID: CPointer&lt;*&gt;?, ppszName: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetWebFilterInfo(pguidID: CValuesRef&lt;*&gt;?, ppszName: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IWindowsParentalControlsCore.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IWindowsParentalControlsCoreImpl"><code>interface IWindowsParentalControlsCoreImpl</code><ul><li><code>fun GetVisibility(peVisibility: COpaquePointer?): Int</code></li><li><code>fun GetUserSettings(pcszSID: COpaquePointer?, ppSettings: COpaquePointer?): Int</code></li><li><code>fun GetWebSettings(pcszSID: COpaquePointer?, ppSettings: COpaquePointer?): Int</code></li><li><code>fun GetWebFilterInfo(pguidID: COpaquePointer?, ppszName: COpaquePointer?): Int</code></li><li><code>IWindowsParentalControlsCoreImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IWindowsParentalControlsCoreImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="WPCFLAG_IM_FEATURE"><code>typealias WPCFLAG_IM_FEATURE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpcflag_im_feature">Microsoft</a></div>
+<div class="d" id="WPCFLAG_IM_LEAVE"><code>typealias WPCFLAG_IM_LEAVE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpcflag_im_leave">Microsoft</a></div>
+<div class="d" id="WPCFLAG_ISBLOCKED"><code>typealias WPCFLAG_ISBLOCKED = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpcflag_isblocked">Microsoft</a></div>
+<div class="d" id="WPCFLAG_LOGOFF_TYPE"><code>typealias WPCFLAG_LOGOFF_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpcflag_logoff_type">Microsoft</a></div>
+<div class="d" id="WPCFLAG_OVERRIDE"><code>typealias WPCFLAG_OVERRIDE = Int</code></div>
+<div class="d" id="WPCFLAG_RESTRICTION"><code>typealias WPCFLAG_RESTRICTION = Int</code></div>
+<div class="d" id="WPCFLAG_VISIBILITY"><code>typealias WPCFLAG_VISIBILITY = Int</code></div>
+<div class="d" id="WPCFLAG_WEB_SETTING"><code>typealias WPCFLAG_WEB_SETTING = Int</code></div>
+<div class="d" id="WPC_ARGS_APPLICATIONEVENT"><code>typealias WPC_ARGS_APPLICATIONEVENT = Int</code></div>
+<div class="d" id="WPC_ARGS_APPOVERRIDEEVENT"><code>typealias WPC_ARGS_APPOVERRIDEEVENT = Int</code></div>
+<div class="d" id="WPC_ARGS_COMPUTERUSAGEEVENT"><code>typealias WPC_ARGS_COMPUTERUSAGEEVENT = Int</code></div>
+<div class="d" id="WPC_ARGS_CONTENTUSAGEEVENT"><code>typealias WPC_ARGS_CONTENTUSAGEEVENT = Int</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT"><code>typealias WPC_ARGS_CONVERSATIONINITEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_conversationinitevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT"><code>typealias WPC_ARGS_CONVERSATIONJOINEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_conversationjoinevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT"><code>typealias WPC_ARGS_CONVERSATIONLEAVEEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_conversationleaveevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT"><code>typealias WPC_ARGS_CUSTOMEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_customevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_EMAILCONTACTEVENT"><code>typealias WPC_ARGS_EMAILCONTACTEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_emailcontactevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT"><code>typealias WPC_ARGS_EMAILRECEIEVEDEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_emailreceievedevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT"><code>typealias WPC_ARGS_EMAILSENTEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_emailsentevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_FILEDOWNLOADEVENT"><code>typealias WPC_ARGS_FILEDOWNLOADEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_filedownloadevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT"><code>typealias WPC_ARGS_GAMESTARTEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_gamestartevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_IMCONTACTEVENT"><code>typealias WPC_ARGS_IMCONTACTEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_imcontactevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT"><code>typealias WPC_ARGS_IMFEATUREEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_imfeatureevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT"><code>typealias WPC_ARGS_MEDIADOWNLOADEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_mediadownloadevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT"><code>typealias WPC_ARGS_MEDIAPLAYBACKEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_mediaplaybackevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_SAFERAPPBLOCKED"><code>typealias WPC_ARGS_SAFERAPPBLOCKED = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_saferappblocked">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_SETTINGSCHANGEEVENT"><code>typealias WPC_ARGS_SETTINGSCHANGEEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_settingschangeevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_URLVISITEVENT"><code>typealias WPC_ARGS_URLVISITEVENT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_args_urlvisitevent">Microsoft</a></div>
+<div class="d" id="WPC_ARGS_WEBOVERRIDEEVENT"><code>typealias WPC_ARGS_WEBOVERRIDEEVENT = Int</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT"><code>typealias WPC_ARGS_WEBSITEVISITEVENT = Int</code></div>
+<div class="d" id="WPC_MEDIA_EXPLICIT"><code>typealias WPC_MEDIA_EXPLICIT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_media_explicit">Microsoft</a></div>
+<div class="d" id="WPC_MEDIA_TYPE"><code>typealias WPC_MEDIA_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wpcevent/ne-wpcevent-wpc_media_type">Microsoft</a></div>
+<div class="d" id="WPC_SETTINGS"><code>typealias WPC_SETTINGS = Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="ARRAY_SEP_CHAR"><code>const val ARRAY_SEP_CHAR: UInt = 0x9u</code></div>
+<div class="d" id="WPCCHANNEL"><code>const val WPCCHANNEL: UInt = 0x10u</code></div>
+<div class="d" id="WPC_SETTINGS_LOCATE"><code>const val WPC_SETTINGS_LOCATE: UInt = 0x14u</code></div>
+<div class="d" id="WPC_SETTINGS_MODIFY"><code>const val WPC_SETTINGS_MODIFY: UInt = 0x15u</code></div>
+<div class="d" id="WPC_APP_LAUNCH"><code>const val WPC_APP_LAUNCH: UInt = 0x16u</code></div>
+<div class="d" id="WPC_SYSTEM"><code>const val WPC_SYSTEM: UInt = 0x17u</code></div>
+<div class="d" id="WPC_WEB"><code>const val WPC_WEB: UInt = 0x18u</code></div>
+<div class="d" id="WPCPROV_TASK_SettingChange"><code>const val WPCPROV_TASK_SettingChange: UInt = 0x1u</code></div>
+<div class="d" id="WPCPROV_TASK_GameStart"><code>const val WPCPROV_TASK_GameStart: UInt = 0x2u</code></div>
+<div class="d" id="WPCPROV_TASK_UrlVisit"><code>const val WPCPROV_TASK_UrlVisit: UInt = 0x3u</code></div>
+<div class="d" id="WPCPROV_TASK_EmailReceived"><code>const val WPCPROV_TASK_EmailReceived: UInt = 0x4u</code></div>
+<div class="d" id="WPCPROV_TASK_EmailSent"><code>const val WPCPROV_TASK_EmailSent: UInt = 0x5u</code></div>
+<div class="d" id="WPCPROV_TASK_MediaPlayback"><code>const val WPCPROV_TASK_MediaPlayback: UInt = 0x6u</code></div>
+<div class="d" id="WPCPROV_TASK_IMInvitation"><code>const val WPCPROV_TASK_IMInvitation: UInt = 0x7u</code></div>
+<div class="d" id="WPCPROV_TASK_IMJoin"><code>const val WPCPROV_TASK_IMJoin: UInt = 0x8u</code></div>
+<div class="d" id="WPCPROV_TASK_IMLeave"><code>const val WPCPROV_TASK_IMLeave: UInt = 0x9u</code></div>
+<div class="d" id="WPCPROV_TASK_FileDownload"><code>const val WPCPROV_TASK_FileDownload: UInt = 0xau</code></div>
+<div class="d" id="WPCPROV_TASK_IMFeature"><code>const val WPCPROV_TASK_IMFeature: UInt = 0xbu</code></div>
+<div class="d" id="WPCPROV_TASK_Custom"><code>const val WPCPROV_TASK_Custom: UInt = 0xdu</code></div>
+<div class="d" id="WPCPROV_TASK_EmailContact"><code>const val WPCPROV_TASK_EmailContact: UInt = 0xeu</code></div>
+<div class="d" id="WPCPROV_TASK_IMContact"><code>const val WPCPROV_TASK_IMContact: UInt = 0xfu</code></div>
+<div class="d" id="WPCPROV_TASK_AppBlocked"><code>const val WPCPROV_TASK_AppBlocked: UInt = 0x10u</code></div>
+<div class="d" id="WPCPROV_TASK_AppOverride"><code>const val WPCPROV_TASK_AppOverride: UInt = 0x11u</code></div>
+<div class="d" id="WPCPROV_TASK_WebOverride"><code>const val WPCPROV_TASK_WebOverride: UInt = 0x12u</code></div>
+<div class="d" id="WPCPROV_TASK_WebsiteVisit"><code>const val WPCPROV_TASK_WebsiteVisit: UInt = 0x13u</code></div>
+<div class="d" id="WPCPROV_TASK_Application"><code>const val WPCPROV_TASK_Application: UInt = 0x14u</code></div>
+<div class="d" id="WPCPROV_TASK_ComputerUsage"><code>const val WPCPROV_TASK_ComputerUsage: UInt = 0x15u</code></div>
+<div class="d" id="WPCPROV_TASK_ContentUsage"><code>const val WPCPROV_TASK_ContentUsage: UInt = 0x16u</code></div>
+<div class="d" id="WPCPROV_KEYWORD_WPC"><code>const val WPCPROV_KEYWORD_WPC: UInt = 0x10u</code></div>
+<div class="d" id="WPCPROV_KEYWORD_ThirdParty"><code>const val WPCPROV_KEYWORD_ThirdParty: UInt = 0x20u</code></div>
+<div class="d" id="WPCEVENT_SYS_SETTINGCHANGE_value"><code>const val WPCEVENT_SYS_SETTINGCHANGE_value: UInt = 0x1u</code></div>
+<div class="d" id="WPCEVENT_GAME_START_value"><code>const val WPCEVENT_GAME_START_value: UInt = 0x2u</code></div>
+<div class="d" id="WPCEVENT_WEB_URLVISIT_value"><code>const val WPCEVENT_WEB_URLVISIT_value: UInt = 0x3u</code></div>
+<div class="d" id="WPCEVENT_EMAIL_RECEIVED_value"><code>const val WPCEVENT_EMAIL_RECEIVED_value: UInt = 0x4u</code></div>
+<div class="d" id="WPCEVENT_EMAIL_SENT_value"><code>const val WPCEVENT_EMAIL_SENT_value: UInt = 0x5u</code></div>
+<div class="d" id="WPCEVENT_MEDIA_PLAYBACK_value"><code>const val WPCEVENT_MEDIA_PLAYBACK_value: UInt = 0x6u</code></div>
+<div class="d" id="WPCEVENT_IM_INVITATION_value"><code>const val WPCEVENT_IM_INVITATION_value: UInt = 0x7u</code></div>
+<div class="d" id="WPCEVENT_IM_JOIN_value"><code>const val WPCEVENT_IM_JOIN_value: UInt = 0x8u</code></div>
+<div class="d" id="WPCEVENT_IM_LEAVE_value"><code>const val WPCEVENT_IM_LEAVE_value: UInt = 0x9u</code></div>
+<div class="d" id="WPCEVENT_WEB_FILEDOWNLOAD_value"><code>const val WPCEVENT_WEB_FILEDOWNLOAD_value: UInt = 0xau</code></div>
+<div class="d" id="WPCEVENT_IM_FEATURE_value"><code>const val WPCEVENT_IM_FEATURE_value: UInt = 0xbu</code></div>
+<div class="d" id="WPCEVENT_CUSTOM_value"><code>const val WPCEVENT_CUSTOM_value: UInt = 0xdu</code></div>
+<div class="d" id="WPCEVENT_EMAIL_CONTACT_value"><code>const val WPCEVENT_EMAIL_CONTACT_value: UInt = 0xeu</code></div>
+<div class="d" id="WPCEVENT_IM_CONTACT_value"><code>const val WPCEVENT_IM_CONTACT_value: UInt = 0xfu</code></div>
+<div class="d" id="WPCEVENT_SYSTEM_APPBLOCKED_value"><code>const val WPCEVENT_SYSTEM_APPBLOCKED_value: UInt = 0x10u</code></div>
+<div class="d" id="WPCEVENT_APPOVERRIDE_value"><code>const val WPCEVENT_APPOVERRIDE_value: UInt = 0x11u</code></div>
+<div class="d" id="WPCEVENT_WEBOVERRIDE_value"><code>const val WPCEVENT_WEBOVERRIDE_value: UInt = 0x12u</code></div>
+<div class="d" id="WPCEVENT_WEB_WEBSITEVISIT_value"><code>const val WPCEVENT_WEB_WEBSITEVISIT_value: UInt = 0x13u</code></div>
+<div class="d" id="WPCEVENT_APPLICATION_value"><code>const val WPCEVENT_APPLICATION_value: UInt = 0x14u</code></div>
+<div class="d" id="WPCEVENT_COMPUTERUSAGE_value"><code>const val WPCEVENT_COMPUTERUSAGE_value: UInt = 0x15u</code></div>
+<div class="d" id="WPCEVENT_CONTENTUSAGE_value"><code>const val WPCEVENT_CONTENTUSAGE_value: UInt = 0x16u</code></div>
+<div class="d" id="MSG_Keyword_WPC"><code>const val MSG_Keyword_WPC: Int = 268435461</code></div>
+<div class="d" id="MSG_Keyword_ThirdParty"><code>const val MSG_Keyword_ThirdParty: Int = 268435462</code></div>
+<div class="d" id="MSG_Opcode_Locate"><code>const val MSG_Opcode_Locate: Int = 805306388</code></div>
+<div class="d" id="MSG_Opcode_Modify"><code>const val MSG_Opcode_Modify: Int = 805306389</code></div>
+<div class="d" id="MSG_Opcode_Launch"><code>const val MSG_Opcode_Launch: Int = 805306390</code></div>
+<div class="d" id="MSG_Opcode_System"><code>const val MSG_Opcode_System: Int = 805306391</code></div>
+<div class="d" id="MSG_Opcode_Web"><code>const val MSG_Opcode_Web: Int = 805306392</code></div>
+<div class="d" id="MSG_Task_SettingChange"><code>const val MSG_Task_SettingChange: Int = 1879048193</code></div>
+<div class="d" id="MSG_Task_GameStart"><code>const val MSG_Task_GameStart: Int = 1879048194</code></div>
+<div class="d" id="MSG_Task_UrlVisit"><code>const val MSG_Task_UrlVisit: Int = 1879048195</code></div>
+<div class="d" id="MSG_Task_EmailReceived"><code>const val MSG_Task_EmailReceived: Int = 1879048196</code></div>
+<div class="d" id="MSG_Task_EmailSent"><code>const val MSG_Task_EmailSent: Int = 1879048197</code></div>
+<div class="d" id="MSG_Task_MediaPlayback"><code>const val MSG_Task_MediaPlayback: Int = 1879048198</code></div>
+<div class="d" id="MSG_Task_IMInvitation"><code>const val MSG_Task_IMInvitation: Int = 1879048199</code></div>
+<div class="d" id="MSG_Task_IMJoin"><code>const val MSG_Task_IMJoin: Int = 1879048200</code></div>
+<div class="d" id="MSG_Task_IMLeave"><code>const val MSG_Task_IMLeave: Int = 1879048201</code></div>
+<div class="d" id="MSG_Task_FileDownload"><code>const val MSG_Task_FileDownload: Int = 1879048202</code></div>
+<div class="d" id="MSG_Task_IMFeature"><code>const val MSG_Task_IMFeature: Int = 1879048203</code></div>
+<div class="d" id="MSG_Task_Custom"><code>const val MSG_Task_Custom: Int = 1879048205</code></div>
+<div class="d" id="MSG_Task_EmailContact"><code>const val MSG_Task_EmailContact: Int = 1879048206</code></div>
+<div class="d" id="MSG_Task_IMContact"><code>const val MSG_Task_IMContact: Int = 1879048207</code></div>
+<div class="d" id="MSG_Task_AppBlocked"><code>const val MSG_Task_AppBlocked: Int = 1879048208</code></div>
+<div class="d" id="MSG_Task_AppOverride"><code>const val MSG_Task_AppOverride: Int = 1879048209</code></div>
+<div class="d" id="MSG_Task_WebOverride"><code>const val MSG_Task_WebOverride: Int = 1879048210</code></div>
+<div class="d" id="MSG_Task_WebsiteVisit"><code>const val MSG_Task_WebsiteVisit: Int = 1879048211</code></div>
+<div class="d" id="MSG_Task_Application"><code>const val MSG_Task_Application: Int = 1879048212</code></div>
+<div class="d" id="MSG_Task_ComputerUsage"><code>const val MSG_Task_ComputerUsage: Int = 1879048213</code></div>
+<div class="d" id="MSG_Task_ContentUsage"><code>const val MSG_Task_ContentUsage: Int = 1879048214</code></div>
+<div class="d" id="MSG_Publisher_Name"><code>const val MSG_Publisher_Name: Int = -1879048191</code></div>
+<div class="d" id="MSG_Event_SettingChange"><code>const val MSG_Event_SettingChange: Int = -1342177279</code></div>
+<div class="d" id="MSG_Event_GameStart"><code>const val MSG_Event_GameStart: Int = -1342177278</code></div>
+<div class="d" id="MSG_Event_UrlVisit"><code>const val MSG_Event_UrlVisit: Int = -1342177277</code></div>
+<div class="d" id="MSG_Event_EmailReceived"><code>const val MSG_Event_EmailReceived: Int = -1342177276</code></div>
+<div class="d" id="MSG_Event_EmailSent"><code>const val MSG_Event_EmailSent: Int = -1342177275</code></div>
+<div class="d" id="MSG_Event_MediaPlayback"><code>const val MSG_Event_MediaPlayback: Int = -1342177274</code></div>
+<div class="d" id="MSG_Event_IMInvitation"><code>const val MSG_Event_IMInvitation: Int = -1342177273</code></div>
+<div class="d" id="MSG_Event_IMJoin"><code>const val MSG_Event_IMJoin: Int = -1342177272</code></div>
+<div class="d" id="MSG_Event_IMLeave"><code>const val MSG_Event_IMLeave: Int = -1342177271</code></div>
+<div class="d" id="MSG_Event_FileDownload"><code>const val MSG_Event_FileDownload: Int = -1342177270</code></div>
+<div class="d" id="MSG_Event_IMFeature"><code>const val MSG_Event_IMFeature: Int = -1342177269</code></div>
+<div class="d" id="MSG_Event_Custom"><code>const val MSG_Event_Custom: Int = -1342177267</code></div>
+<div class="d" id="MSG_Event_EmailContact"><code>const val MSG_Event_EmailContact: Int = -1342177266</code></div>
+<div class="d" id="MSG_Event_IMContact"><code>const val MSG_Event_IMContact: Int = -1342177265</code></div>
+<div class="d" id="MSG_Event_AppBlocked"><code>const val MSG_Event_AppBlocked: Int = -1342177264</code></div>
+<div class="d" id="MSG_Event_AppOverride"><code>const val MSG_Event_AppOverride: Int = -1342177263</code></div>
+<div class="d" id="MSG_Event_WebOverride"><code>const val MSG_Event_WebOverride: Int = -1342177262</code></div>
+<div class="d" id="MSG_Event_WebsiteVisit"><code>const val MSG_Event_WebsiteVisit: Int = -1342177261</code></div>
+<div class="d" id="MSG_Event_Application"><code>const val MSG_Event_Application: Int = -1342177260</code></div>
+<div class="d" id="MSG_Event_ComputerUsage"><code>const val MSG_Event_ComputerUsage: Int = -1342177259</code></div>
+<div class="d" id="MSG_Event_ContentUsage"><code>const val MSG_Event_ContentUsage: Int = -1342177258</code></div>
+<div class="d" id="FACILITY_WPC"><code>const val FACILITY_WPC: UInt = 0x999u</code></div>
+<div class="d" id="WPCPROV"><code>val WPCPROV: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WPCFLAG_IM_FEATURE_NONE"><code>const val WPCFLAG_IM_FEATURE_NONE: Int = 0</code></div>
+<div class="d" id="WPCFLAG_IM_FEATURE_VIDEO"><code>const val WPCFLAG_IM_FEATURE_VIDEO: Int = 1</code></div>
+<div class="d" id="WPCFLAG_IM_FEATURE_AUDIO"><code>const val WPCFLAG_IM_FEATURE_AUDIO: Int = 2</code></div>
+<div class="d" id="WPCFLAG_IM_FEATURE_GAME"><code>const val WPCFLAG_IM_FEATURE_GAME: Int = 4</code></div>
+<div class="d" id="WPCFLAG_IM_FEATURE_SMS"><code>const val WPCFLAG_IM_FEATURE_SMS: Int = 8</code></div>
+<div class="d" id="WPCFLAG_IM_FEATURE_FILESWAP"><code>const val WPCFLAG_IM_FEATURE_FILESWAP: Int = 16</code></div>
+<div class="d" id="WPCFLAG_IM_FEATURE_URLSWAP"><code>const val WPCFLAG_IM_FEATURE_URLSWAP: Int = 32</code></div>
+<div class="d" id="WPCFLAG_IM_FEATURE_SENDING"><code>const val WPCFLAG_IM_FEATURE_SENDING: Int = -2147483648</code></div>
+<div class="d" id="WPCFLAG_IM_FEATURE_ALL"><code>const val WPCFLAG_IM_FEATURE_ALL: Int = -1</code></div>
+<div class="d" id="WPCFLAG_IM_LEAVE_NORMAL"><code>const val WPCFLAG_IM_LEAVE_NORMAL: Int = 0</code></div>
+<div class="d" id="WPCFLAG_IM_LEAVE_FORCED"><code>const val WPCFLAG_IM_LEAVE_FORCED: Int = 1</code></div>
+<div class="d" id="WPCFLAG_IM_LEAVE_CONVERSATION_END"><code>const val WPCFLAG_IM_LEAVE_CONVERSATION_END: Int = 2</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_NOTBLOCKED"><code>const val WPCFLAG_ISBLOCKED_NOTBLOCKED: Int = 0</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_IMBLOCKED"><code>const val WPCFLAG_ISBLOCKED_IMBLOCKED: Int = 1</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_EMAILBLOCKED"><code>const val WPCFLAG_ISBLOCKED_EMAILBLOCKED: Int = 2</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_MEDIAPLAYBACKBLOCKED"><code>const val WPCFLAG_ISBLOCKED_MEDIAPLAYBACKBLOCKED: Int = 4</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_WEBBLOCKED"><code>const val WPCFLAG_ISBLOCKED_WEBBLOCKED: Int = 8</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_GAMESBLOCKED"><code>const val WPCFLAG_ISBLOCKED_GAMESBLOCKED: Int = 16</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_CONTACTBLOCKED"><code>const val WPCFLAG_ISBLOCKED_CONTACTBLOCKED: Int = 32</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_FEATUREBLOCKED"><code>const val WPCFLAG_ISBLOCKED_FEATUREBLOCKED: Int = 64</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_DOWNLOADBLOCKED"><code>const val WPCFLAG_ISBLOCKED_DOWNLOADBLOCKED: Int = 128</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_RATINGBLOCKED"><code>const val WPCFLAG_ISBLOCKED_RATINGBLOCKED: Int = 256</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_DESCRIPTORBLOCKED"><code>const val WPCFLAG_ISBLOCKED_DESCRIPTORBLOCKED: Int = 512</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_EXPLICITBLOCK"><code>const val WPCFLAG_ISBLOCKED_EXPLICITBLOCK: Int = 1024</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_BADPASS"><code>const val WPCFLAG_ISBLOCKED_BADPASS: Int = 2048</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_MAXHOURS"><code>const val WPCFLAG_ISBLOCKED_MAXHOURS: Int = 4096</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_SPECHOURS"><code>const val WPCFLAG_ISBLOCKED_SPECHOURS: Int = 8192</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_SETTINGSCHANGEBLOCKED"><code>const val WPCFLAG_ISBLOCKED_SETTINGSCHANGEBLOCKED: Int = 16384</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_ATTACHMENTBLOCKED"><code>const val WPCFLAG_ISBLOCKED_ATTACHMENTBLOCKED: Int = 32768</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_SENDERBLOCKED"><code>const val WPCFLAG_ISBLOCKED_SENDERBLOCKED: Int = 65536</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_RECEIVERBLOCKED"><code>const val WPCFLAG_ISBLOCKED_RECEIVERBLOCKED: Int = 131072</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_NOTEXPLICITLYALLOWED"><code>const val WPCFLAG_ISBLOCKED_NOTEXPLICITLYALLOWED: Int = 262144</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_NOTINLIST"><code>const val WPCFLAG_ISBLOCKED_NOTINLIST: Int = 524288</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_CATEGORYBLOCKED"><code>const val WPCFLAG_ISBLOCKED_CATEGORYBLOCKED: Int = 1048576</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_CATEGORYNOTINLIST"><code>const val WPCFLAG_ISBLOCKED_CATEGORYNOTINLIST: Int = 2097152</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_NOTKIDS"><code>const val WPCFLAG_ISBLOCKED_NOTKIDS: Int = 4194304</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_UNRATED"><code>const val WPCFLAG_ISBLOCKED_UNRATED: Int = 8388608</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_NOACCESS"><code>const val WPCFLAG_ISBLOCKED_NOACCESS: Int = 16777216</code></div>
+<div class="d" id="WPCFLAG_ISBLOCKED_INTERNALERROR"><code>const val WPCFLAG_ISBLOCKED_INTERNALERROR: Int = -1</code></div>
+<div class="d" id="WPCFLAG_LOGOFF_TYPE_LOGOUT"><code>const val WPCFLAG_LOGOFF_TYPE_LOGOUT: Int = 0</code></div>
+<div class="d" id="WPCFLAG_LOGOFF_TYPE_RESTART"><code>const val WPCFLAG_LOGOFF_TYPE_RESTART: Int = 1</code></div>
+<div class="d" id="WPCFLAG_LOGOFF_TYPE_SHUTDOWN"><code>const val WPCFLAG_LOGOFF_TYPE_SHUTDOWN: Int = 2</code></div>
+<div class="d" id="WPCFLAG_LOGOFF_TYPE_FUS"><code>const val WPCFLAG_LOGOFF_TYPE_FUS: Int = 4</code></div>
+<div class="d" id="WPCFLAG_LOGOFF_TYPE_FORCEDFUS"><code>const val WPCFLAG_LOGOFF_TYPE_FORCEDFUS: Int = 8</code></div>
+<div class="d" id="WPCFLAG_APPLICATION"><code>const val WPCFLAG_APPLICATION: Int = 1</code></div>
+<div class="d" id="WPCFLAG_NO_RESTRICTION"><code>const val WPCFLAG_NO_RESTRICTION: Int = 0</code></div>
+<div class="d" id="WPCFLAG_LOGGING_REQUIRED"><code>const val WPCFLAG_LOGGING_REQUIRED: Int = 1</code></div>
+<div class="d" id="WPCFLAG_WEB_FILTERED"><code>const val WPCFLAG_WEB_FILTERED: Int = 2</code></div>
+<div class="d" id="WPCFLAG_HOURS_RESTRICTED"><code>const val WPCFLAG_HOURS_RESTRICTED: Int = 4</code></div>
+<div class="d" id="WPCFLAG_GAMES_BLOCKED"><code>const val WPCFLAG_GAMES_BLOCKED: Int = 8</code></div>
+<div class="d" id="WPCFLAG_APPS_RESTRICTED"><code>const val WPCFLAG_APPS_RESTRICTED: Int = 16</code></div>
+<div class="d" id="WPCFLAG_TIME_ALLOWANCE_RESTRICTED"><code>const val WPCFLAG_TIME_ALLOWANCE_RESTRICTED: Int = 32</code></div>
+<div class="d" id="WPCFLAG_GAMES_RESTRICTED"><code>const val WPCFLAG_GAMES_RESTRICTED: Int = 64</code></div>
+<div class="d" id="WPCFLAG_WPC_VISIBLE"><code>const val WPCFLAG_WPC_VISIBLE: Int = 0</code></div>
+<div class="d" id="WPCFLAG_WPC_HIDDEN"><code>const val WPCFLAG_WPC_HIDDEN: Int = 1</code></div>
+<div class="d" id="WPCFLAG_WEB_SETTING_NOTBLOCKED"><code>const val WPCFLAG_WEB_SETTING_NOTBLOCKED: Int = 0</code></div>
+<div class="d" id="WPCFLAG_WEB_SETTING_DOWNLOADSBLOCKED"><code>const val WPCFLAG_WEB_SETTING_DOWNLOADSBLOCKED: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_APPLICATIONEVENT_SERIALIZEDAPPLICATION"><code>const val WPC_ARGS_APPLICATIONEVENT_SERIALIZEDAPPLICATION: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_APPLICATIONEVENT_DECISION"><code>const val WPC_ARGS_APPLICATIONEVENT_DECISION: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_APPLICATIONEVENT_PROCESSID"><code>const val WPC_ARGS_APPLICATIONEVENT_PROCESSID: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_APPLICATIONEVENT_CREATIONTIME"><code>const val WPC_ARGS_APPLICATIONEVENT_CREATIONTIME: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_APPLICATIONEVENT_TIMEUSED"><code>const val WPC_ARGS_APPLICATIONEVENT_TIMEUSED: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_APPLICATIONEVENT_CARGS"><code>const val WPC_ARGS_APPLICATIONEVENT_CARGS: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_APPOVERRIDEEVENT_USERID"><code>const val WPC_ARGS_APPOVERRIDEEVENT_USERID: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_APPOVERRIDEEVENT_PATH"><code>const val WPC_ARGS_APPOVERRIDEEVENT_PATH: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_APPOVERRIDEEVENT_REASON"><code>const val WPC_ARGS_APPOVERRIDEEVENT_REASON: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_APPOVERRIDEEVENT_CARGS"><code>const val WPC_ARGS_APPOVERRIDEEVENT_CARGS: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_COMPUTERUSAGEEVENT_ID"><code>const val WPC_ARGS_COMPUTERUSAGEEVENT_ID: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_COMPUTERUSAGEEVENT_TIMEUSED"><code>const val WPC_ARGS_COMPUTERUSAGEEVENT_TIMEUSED: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_COMPUTERUSAGEEVENT_CARGS"><code>const val WPC_ARGS_COMPUTERUSAGEEVENT_CARGS: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_CONTENTUSAGEEVENT_CONTENTPROVIDERID"><code>const val WPC_ARGS_CONTENTUSAGEEVENT_CONTENTPROVIDERID: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_CONTENTUSAGEEVENT_CONTENTPROVIDERTITLE"><code>const val WPC_ARGS_CONTENTUSAGEEVENT_CONTENTPROVIDERTITLE: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_CONTENTUSAGEEVENT_ID"><code>const val WPC_ARGS_CONTENTUSAGEEVENT_ID: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_CONTENTUSAGEEVENT_TITLE"><code>const val WPC_ARGS_CONTENTUSAGEEVENT_TITLE: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_CONTENTUSAGEEVENT_CATEGORY"><code>const val WPC_ARGS_CONTENTUSAGEEVENT_CATEGORY: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_CONTENTUSAGEEVENT_RATINGS"><code>const val WPC_ARGS_CONTENTUSAGEEVENT_RATINGS: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_CONTENTUSAGEEVENT_DECISION"><code>const val WPC_ARGS_CONTENTUSAGEEVENT_DECISION: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_CONTENTUSAGEEVENT_CARGS"><code>const val WPC_ARGS_CONTENTUSAGEEVENT_CARGS: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT_APPNAME"><code>const val WPC_ARGS_CONVERSATIONINITEVENT_APPNAME: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT_APPVERSION"><code>const val WPC_ARGS_CONVERSATIONINITEVENT_APPVERSION: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT_ACCOUNTNAME"><code>const val WPC_ARGS_CONVERSATIONINITEVENT_ACCOUNTNAME: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT_CONVID"><code>const val WPC_ARGS_CONVERSATIONINITEVENT_CONVID: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT_REQUESTINGIP"><code>const val WPC_ARGS_CONVERSATIONINITEVENT_REQUESTINGIP: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT_SENDER"><code>const val WPC_ARGS_CONVERSATIONINITEVENT_SENDER: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT_REASON"><code>const val WPC_ARGS_CONVERSATIONINITEVENT_REASON: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT_RECIPCOUNT"><code>const val WPC_ARGS_CONVERSATIONINITEVENT_RECIPCOUNT: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT_RECIPIENT"><code>const val WPC_ARGS_CONVERSATIONINITEVENT_RECIPIENT: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONINITEVENT_CARGS"><code>const val WPC_ARGS_CONVERSATIONINITEVENT_CARGS: Int = 9</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_APPNAME"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_APPNAME: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_APPVERSION"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_APPVERSION: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_ACCOUNTNAME"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_ACCOUNTNAME: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_CONVID"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_CONVID: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_JOININGIP"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_JOININGIP: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_JOININGUSER"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_JOININGUSER: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_REASON"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_REASON: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_MEMBERCOUNT"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_MEMBERCOUNT: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_MEMBER"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_MEMBER: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_SENDER"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_SENDER: Int = 9</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONJOINEVENT_CARGS"><code>const val WPC_ARGS_CONVERSATIONJOINEVENT_CARGS: Int = 10</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_APPNAME"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_APPNAME: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_APPVERSION"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_APPVERSION: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_ACCOUNTNAME"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_ACCOUNTNAME: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_CONVID"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_CONVID: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_LEAVINGIP"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_LEAVINGIP: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_LEAVINGUSER"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_LEAVINGUSER: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_REASON"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_REASON: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_MEMBERCOUNT"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_MEMBERCOUNT: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_MEMBER"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_MEMBER: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_FLAGS"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_FLAGS: Int = 9</code></div>
+<div class="d" id="WPC_ARGS_CONVERSATIONLEAVEEVENT_CARGS"><code>const val WPC_ARGS_CONVERSATIONLEAVEEVENT_CARGS: Int = 10</code></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT_PUBLISHER"><code>const val WPC_ARGS_CUSTOMEVENT_PUBLISHER: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT_APPNAME"><code>const val WPC_ARGS_CUSTOMEVENT_APPNAME: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT_APPVERSION"><code>const val WPC_ARGS_CUSTOMEVENT_APPVERSION: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT_EVENT"><code>const val WPC_ARGS_CUSTOMEVENT_EVENT: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT_VALUE1"><code>const val WPC_ARGS_CUSTOMEVENT_VALUE1: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT_VALUE2"><code>const val WPC_ARGS_CUSTOMEVENT_VALUE2: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT_VALUE3"><code>const val WPC_ARGS_CUSTOMEVENT_VALUE3: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT_BLOCKED"><code>const val WPC_ARGS_CUSTOMEVENT_BLOCKED: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT_REASON"><code>const val WPC_ARGS_CUSTOMEVENT_REASON: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_CUSTOMEVENT_CARGS"><code>const val WPC_ARGS_CUSTOMEVENT_CARGS: Int = 9</code></div>
+<div class="d" id="WPC_ARGS_EMAILCONTACTEVENT_APPNAME"><code>const val WPC_ARGS_EMAILCONTACTEVENT_APPNAME: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_EMAILCONTACTEVENT_APPVERSION"><code>const val WPC_ARGS_EMAILCONTACTEVENT_APPVERSION: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_EMAILCONTACTEVENT_OLDNAME"><code>const val WPC_ARGS_EMAILCONTACTEVENT_OLDNAME: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_EMAILCONTACTEVENT_OLDID"><code>const val WPC_ARGS_EMAILCONTACTEVENT_OLDID: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_EMAILCONTACTEVENT_NEWNAME"><code>const val WPC_ARGS_EMAILCONTACTEVENT_NEWNAME: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_EMAILCONTACTEVENT_NEWID"><code>const val WPC_ARGS_EMAILCONTACTEVENT_NEWID: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_EMAILCONTACTEVENT_REASON"><code>const val WPC_ARGS_EMAILCONTACTEVENT_REASON: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_EMAILCONTACTEVENT_EMAILACCOUNT"><code>const val WPC_ARGS_EMAILCONTACTEVENT_EMAILACCOUNT: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_EMAILCONTACTEVENT_CARGS"><code>const val WPC_ARGS_EMAILCONTACTEVENT_CARGS: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_SENDER"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_SENDER: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_APPNAME"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_APPNAME: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_APPVERSION"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_APPVERSION: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_SUBJECT"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_SUBJECT: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_REASON"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_REASON: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_RECIPCOUNT"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_RECIPCOUNT: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_RECIPIENT"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_RECIPIENT: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_ATTACHCOUNT"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_ATTACHCOUNT: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_ATTACHMENTNAME"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_ATTACHMENTNAME: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_RECEIVEDTIME"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_RECEIVEDTIME: Int = 9</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_EMAILACCOUNT"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_EMAILACCOUNT: Int = 10</code></div>
+<div class="d" id="WPC_ARGS_EMAILRECEIEVEDEVENT_CARGS"><code>const val WPC_ARGS_EMAILRECEIEVEDEVENT_CARGS: Int = 11</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_SENDER"><code>const val WPC_ARGS_EMAILSENTEVENT_SENDER: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_APPNAME"><code>const val WPC_ARGS_EMAILSENTEVENT_APPNAME: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_APPVERSION"><code>const val WPC_ARGS_EMAILSENTEVENT_APPVERSION: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_SUBJECT"><code>const val WPC_ARGS_EMAILSENTEVENT_SUBJECT: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_REASON"><code>const val WPC_ARGS_EMAILSENTEVENT_REASON: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_RECIPCOUNT"><code>const val WPC_ARGS_EMAILSENTEVENT_RECIPCOUNT: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_RECIPIENT"><code>const val WPC_ARGS_EMAILSENTEVENT_RECIPIENT: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_ATTACHCOUNT"><code>const val WPC_ARGS_EMAILSENTEVENT_ATTACHCOUNT: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_ATTACHMENTNAME"><code>const val WPC_ARGS_EMAILSENTEVENT_ATTACHMENTNAME: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_EMAILACCOUNT"><code>const val WPC_ARGS_EMAILSENTEVENT_EMAILACCOUNT: Int = 9</code></div>
+<div class="d" id="WPC_ARGS_EMAILSENTEVENT_CARGS"><code>const val WPC_ARGS_EMAILSENTEVENT_CARGS: Int = 10</code></div>
+<div class="d" id="WPC_ARGS_FILEDOWNLOADEVENT_URL"><code>const val WPC_ARGS_FILEDOWNLOADEVENT_URL: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_FILEDOWNLOADEVENT_APPNAME"><code>const val WPC_ARGS_FILEDOWNLOADEVENT_APPNAME: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_FILEDOWNLOADEVENT_VERSION"><code>const val WPC_ARGS_FILEDOWNLOADEVENT_VERSION: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_FILEDOWNLOADEVENT_BLOCKED"><code>const val WPC_ARGS_FILEDOWNLOADEVENT_BLOCKED: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_FILEDOWNLOADEVENT_PATH"><code>const val WPC_ARGS_FILEDOWNLOADEVENT_PATH: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_FILEDOWNLOADEVENT_CARGS"><code>const val WPC_ARGS_FILEDOWNLOADEVENT_CARGS: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_APPID"><code>const val WPC_ARGS_GAMESTARTEVENT_APPID: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_INSTANCEID"><code>const val WPC_ARGS_GAMESTARTEVENT_INSTANCEID: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_APPVERSION"><code>const val WPC_ARGS_GAMESTARTEVENT_APPVERSION: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_PATH"><code>const val WPC_ARGS_GAMESTARTEVENT_PATH: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_RATING"><code>const val WPC_ARGS_GAMESTARTEVENT_RATING: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_RATINGSYSTEM"><code>const val WPC_ARGS_GAMESTARTEVENT_RATINGSYSTEM: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_REASON"><code>const val WPC_ARGS_GAMESTARTEVENT_REASON: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_DESCCOUNT"><code>const val WPC_ARGS_GAMESTARTEVENT_DESCCOUNT: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_DESCRIPTOR"><code>const val WPC_ARGS_GAMESTARTEVENT_DESCRIPTOR: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_PID"><code>const val WPC_ARGS_GAMESTARTEVENT_PID: Int = 9</code></div>
+<div class="d" id="WPC_ARGS_GAMESTARTEVENT_CARGS"><code>const val WPC_ARGS_GAMESTARTEVENT_CARGS: Int = 10</code></div>
+<div class="d" id="WPC_ARGS_IMCONTACTEVENT_APPNAME"><code>const val WPC_ARGS_IMCONTACTEVENT_APPNAME: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_IMCONTACTEVENT_APPVERSION"><code>const val WPC_ARGS_IMCONTACTEVENT_APPVERSION: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_IMCONTACTEVENT_ACCOUNTNAME"><code>const val WPC_ARGS_IMCONTACTEVENT_ACCOUNTNAME: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_IMCONTACTEVENT_OLDNAME"><code>const val WPC_ARGS_IMCONTACTEVENT_OLDNAME: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_IMCONTACTEVENT_OLDID"><code>const val WPC_ARGS_IMCONTACTEVENT_OLDID: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_IMCONTACTEVENT_NEWNAME"><code>const val WPC_ARGS_IMCONTACTEVENT_NEWNAME: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_IMCONTACTEVENT_NEWID"><code>const val WPC_ARGS_IMCONTACTEVENT_NEWID: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_IMCONTACTEVENT_REASON"><code>const val WPC_ARGS_IMCONTACTEVENT_REASON: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_IMCONTACTEVENT_CARGS"><code>const val WPC_ARGS_IMCONTACTEVENT_CARGS: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_APPNAME"><code>const val WPC_ARGS_IMFEATUREEVENT_APPNAME: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_APPVERSION"><code>const val WPC_ARGS_IMFEATUREEVENT_APPVERSION: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_ACCOUNTNAME"><code>const val WPC_ARGS_IMFEATUREEVENT_ACCOUNTNAME: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_CONVID"><code>const val WPC_ARGS_IMFEATUREEVENT_CONVID: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_MEDIATYPE"><code>const val WPC_ARGS_IMFEATUREEVENT_MEDIATYPE: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_REASON"><code>const val WPC_ARGS_IMFEATUREEVENT_REASON: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_RECIPCOUNT"><code>const val WPC_ARGS_IMFEATUREEVENT_RECIPCOUNT: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_RECIPIENT"><code>const val WPC_ARGS_IMFEATUREEVENT_RECIPIENT: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_SENDER"><code>const val WPC_ARGS_IMFEATUREEVENT_SENDER: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_SENDERIP"><code>const val WPC_ARGS_IMFEATUREEVENT_SENDERIP: Int = 9</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_DATA"><code>const val WPC_ARGS_IMFEATUREEVENT_DATA: Int = 10</code></div>
+<div class="d" id="WPC_ARGS_IMFEATUREEVENT_CARGS"><code>const val WPC_ARGS_IMFEATUREEVENT_CARGS: Int = 11</code></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT_APPNAME"><code>const val WPC_ARGS_MEDIADOWNLOADEVENT_APPNAME: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT_APPVERSION"><code>const val WPC_ARGS_MEDIADOWNLOADEVENT_APPVERSION: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT_MEDIATYPE"><code>const val WPC_ARGS_MEDIADOWNLOADEVENT_MEDIATYPE: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT_PATH"><code>const val WPC_ARGS_MEDIADOWNLOADEVENT_PATH: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT_TITLE"><code>const val WPC_ARGS_MEDIADOWNLOADEVENT_TITLE: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT_PML"><code>const val WPC_ARGS_MEDIADOWNLOADEVENT_PML: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT_ALBUM"><code>const val WPC_ARGS_MEDIADOWNLOADEVENT_ALBUM: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT_EXPLICIT"><code>const val WPC_ARGS_MEDIADOWNLOADEVENT_EXPLICIT: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT_REASON"><code>const val WPC_ARGS_MEDIADOWNLOADEVENT_REASON: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_MEDIADOWNLOADEVENT_CARGS"><code>const val WPC_ARGS_MEDIADOWNLOADEVENT_CARGS: Int = 9</code></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT_APPNAME"><code>const val WPC_ARGS_MEDIAPLAYBACKEVENT_APPNAME: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT_APPVERSION"><code>const val WPC_ARGS_MEDIAPLAYBACKEVENT_APPVERSION: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT_MEDIATYPE"><code>const val WPC_ARGS_MEDIAPLAYBACKEVENT_MEDIATYPE: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT_PATH"><code>const val WPC_ARGS_MEDIAPLAYBACKEVENT_PATH: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT_TITLE"><code>const val WPC_ARGS_MEDIAPLAYBACKEVENT_TITLE: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT_PML"><code>const val WPC_ARGS_MEDIAPLAYBACKEVENT_PML: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT_ALBUM"><code>const val WPC_ARGS_MEDIAPLAYBACKEVENT_ALBUM: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT_EXPLICIT"><code>const val WPC_ARGS_MEDIAPLAYBACKEVENT_EXPLICIT: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT_REASON"><code>const val WPC_ARGS_MEDIAPLAYBACKEVENT_REASON: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_MEDIAPLAYBACKEVENT_CARGS"><code>const val WPC_ARGS_MEDIAPLAYBACKEVENT_CARGS: Int = 9</code></div>
+<div class="d" id="WPC_ARGS_SAFERAPPBLOCKED_TIMESTAMP"><code>const val WPC_ARGS_SAFERAPPBLOCKED_TIMESTAMP: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_SAFERAPPBLOCKED_USERID"><code>const val WPC_ARGS_SAFERAPPBLOCKED_USERID: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_SAFERAPPBLOCKED_PATH"><code>const val WPC_ARGS_SAFERAPPBLOCKED_PATH: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_SAFERAPPBLOCKED_RULEID"><code>const val WPC_ARGS_SAFERAPPBLOCKED_RULEID: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_SAFERAPPBLOCKED_CARGS"><code>const val WPC_ARGS_SAFERAPPBLOCKED_CARGS: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_SETTINGSCHANGEEVENT_CLASS"><code>const val WPC_ARGS_SETTINGSCHANGEEVENT_CLASS: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_SETTINGSCHANGEEVENT_SETTING"><code>const val WPC_ARGS_SETTINGSCHANGEEVENT_SETTING: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_SETTINGSCHANGEEVENT_OWNER"><code>const val WPC_ARGS_SETTINGSCHANGEEVENT_OWNER: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_SETTINGSCHANGEEVENT_OLDVAL"><code>const val WPC_ARGS_SETTINGSCHANGEEVENT_OLDVAL: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_SETTINGSCHANGEEVENT_NEWVAL"><code>const val WPC_ARGS_SETTINGSCHANGEEVENT_NEWVAL: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_SETTINGSCHANGEEVENT_REASON"><code>const val WPC_ARGS_SETTINGSCHANGEEVENT_REASON: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_SETTINGSCHANGEEVENT_OPTIONAL"><code>const val WPC_ARGS_SETTINGSCHANGEEVENT_OPTIONAL: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_SETTINGSCHANGEEVENT_CARGS"><code>const val WPC_ARGS_SETTINGSCHANGEEVENT_CARGS: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_URLVISITEVENT_URL"><code>const val WPC_ARGS_URLVISITEVENT_URL: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_URLVISITEVENT_APPNAME"><code>const val WPC_ARGS_URLVISITEVENT_APPNAME: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_URLVISITEVENT_VERSION"><code>const val WPC_ARGS_URLVISITEVENT_VERSION: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_URLVISITEVENT_REASON"><code>const val WPC_ARGS_URLVISITEVENT_REASON: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_URLVISITEVENT_RATINGSYSTEMID"><code>const val WPC_ARGS_URLVISITEVENT_RATINGSYSTEMID: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_URLVISITEVENT_CATCOUNT"><code>const val WPC_ARGS_URLVISITEVENT_CATCOUNT: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_URLVISITEVENT_CATEGORY"><code>const val WPC_ARGS_URLVISITEVENT_CATEGORY: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_URLVISITEVENT_CARGS"><code>const val WPC_ARGS_URLVISITEVENT_CARGS: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_WEBOVERRIDEEVENT_USERID"><code>const val WPC_ARGS_WEBOVERRIDEEVENT_USERID: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_WEBOVERRIDEEVENT_URL"><code>const val WPC_ARGS_WEBOVERRIDEEVENT_URL: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_WEBOVERRIDEEVENT_REASON"><code>const val WPC_ARGS_WEBOVERRIDEEVENT_REASON: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_WEBOVERRIDEEVENT_CARGS"><code>const val WPC_ARGS_WEBOVERRIDEEVENT_CARGS: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT_URL"><code>const val WPC_ARGS_WEBSITEVISITEVENT_URL: Int = 0</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT_DECISION"><code>const val WPC_ARGS_WEBSITEVISITEVENT_DECISION: Int = 1</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT_CATEGORIES"><code>const val WPC_ARGS_WEBSITEVISITEVENT_CATEGORIES: Int = 2</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT_BLOCKEDCATEGORIES"><code>const val WPC_ARGS_WEBSITEVISITEVENT_BLOCKEDCATEGORIES: Int = 3</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT_SERIALIZEDAPPLICATION"><code>const val WPC_ARGS_WEBSITEVISITEVENT_SERIALIZEDAPPLICATION: Int = 4</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT_TITLE"><code>const val WPC_ARGS_WEBSITEVISITEVENT_TITLE: Int = 5</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT_CONTENTTYPE"><code>const val WPC_ARGS_WEBSITEVISITEVENT_CONTENTTYPE: Int = 6</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT_REFERRER"><code>const val WPC_ARGS_WEBSITEVISITEVENT_REFERRER: Int = 7</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT_TELEMETRY"><code>const val WPC_ARGS_WEBSITEVISITEVENT_TELEMETRY: Int = 8</code></div>
+<div class="d" id="WPC_ARGS_WEBSITEVISITEVENT_CARGS"><code>const val WPC_ARGS_WEBSITEVISITEVENT_CARGS: Int = 9</code></div>
+<div class="d" id="WPC_MEDIA_EXPLICIT_FALSE"><code>const val WPC_MEDIA_EXPLICIT_FALSE: Int = 0</code></div>
+<div class="d" id="WPC_MEDIA_EXPLICIT_TRUE"><code>const val WPC_MEDIA_EXPLICIT_TRUE: Int = 1</code></div>
+<div class="d" id="WPC_MEDIA_EXPLICIT_UNKNOWN"><code>const val WPC_MEDIA_EXPLICIT_UNKNOWN: Int = 2</code></div>
+<div class="d" id="WPC_MEDIA_TYPE_OTHER"><code>const val WPC_MEDIA_TYPE_OTHER: Int = 0</code></div>
+<div class="d" id="WPC_MEDIA_TYPE_DVD"><code>const val WPC_MEDIA_TYPE_DVD: Int = 1</code></div>
+<div class="d" id="WPC_MEDIA_TYPE_RECORDED_TV"><code>const val WPC_MEDIA_TYPE_RECORDED_TV: Int = 2</code></div>
+<div class="d" id="WPC_MEDIA_TYPE_AUDIO_FILE"><code>const val WPC_MEDIA_TYPE_AUDIO_FILE: Int = 3</code></div>
+<div class="d" id="WPC_MEDIA_TYPE_CD_AUDIO"><code>const val WPC_MEDIA_TYPE_CD_AUDIO: Int = 4</code></div>
+<div class="d" id="WPC_MEDIA_TYPE_VIDEO_FILE"><code>const val WPC_MEDIA_TYPE_VIDEO_FILE: Int = 5</code></div>
+<div class="d" id="WPC_MEDIA_TYPE_PICTURE_FILE"><code>const val WPC_MEDIA_TYPE_PICTURE_FILE: Int = 6</code></div>
+<div class="d" id="WPC_MEDIA_TYPE_MAX"><code>const val WPC_MEDIA_TYPE_MAX: Int = 7</code></div>
+<div class="d" id="WPC_SETTINGS_WPC_EXTENSION_PATH"><code>const val WPC_SETTINGS_WPC_EXTENSION_PATH: Int = 0</code></div>
+<div class="d" id="WPC_SETTINGS_WPC_EXTENSION_SILO"><code>const val WPC_SETTINGS_WPC_EXTENSION_SILO: Int = 1</code></div>
+<div class="d" id="WPC_SETTINGS_WPC_EXTENSION_IMAGE_PATH"><code>const val WPC_SETTINGS_WPC_EXTENSION_IMAGE_PATH: Int = 2</code></div>
+<div class="d" id="WPC_SETTINGS_WPC_EXTENSION_DISABLEDIMAGE_PATH"><code>const val WPC_SETTINGS_WPC_EXTENSION_DISABLEDIMAGE_PATH: Int = 3</code></div>
+<div class="d" id="WPC_SETTINGS_WPC_EXTENSION_NAME"><code>const val WPC_SETTINGS_WPC_EXTENSION_NAME: Int = 4</code></div>
+<div class="d" id="WPC_SETTINGS_WPC_EXTENSION_SUB_TITLE"><code>const val WPC_SETTINGS_WPC_EXTENSION_SUB_TITLE: Int = 5</code></div>
+<div class="d" id="WPC_SETTINGS_SYSTEM_CURRENT_RATING_SYSTEM"><code>const val WPC_SETTINGS_SYSTEM_CURRENT_RATING_SYSTEM: Int = 6</code></div>
+<div class="d" id="WPC_SETTINGS_SYSTEM_LAST_LOG_VIEW"><code>const val WPC_SETTINGS_SYSTEM_LAST_LOG_VIEW: Int = 7</code></div>
+<div class="d" id="WPC_SETTINGS_SYSTEM_LOG_VIEW_REMINDER_INTERVAL"><code>const val WPC_SETTINGS_SYSTEM_LOG_VIEW_REMINDER_INTERVAL: Int = 8</code></div>
+<div class="d" id="WPC_SETTINGS_SYSTEM_HTTP_EXEMPTION_LIST"><code>const val WPC_SETTINGS_SYSTEM_HTTP_EXEMPTION_LIST: Int = 9</code></div>
+<div class="d" id="WPC_SETTINGS_SYSTEM_URL_EXEMPTION_LIST"><code>const val WPC_SETTINGS_SYSTEM_URL_EXEMPTION_LIST: Int = 10</code></div>
+<div class="d" id="WPC_SETTINGS_SYSTEM_FILTER_ID"><code>const val WPC_SETTINGS_SYSTEM_FILTER_ID: Int = 11</code></div>
+<div class="d" id="WPC_SETTINGS_SYSTEM_FILTER_NAME"><code>const val WPC_SETTINGS_SYSTEM_FILTER_NAME: Int = 12</code></div>
+<div class="d" id="WPC_SETTINGS_SYSTEM_LOCALE"><code>const val WPC_SETTINGS_SYSTEM_LOCALE: Int = 13</code></div>
+<div class="d" id="WPC_SETTINGS_ALLOW_BLOCK"><code>const val WPC_SETTINGS_ALLOW_BLOCK: Int = 14</code></div>
+<div class="d" id="WPC_SETTINGS_GAME_BLOCKED"><code>const val WPC_SETTINGS_GAME_BLOCKED: Int = 15</code></div>
+<div class="d" id="WPC_SETTINGS_GAME_ALLOW_UNRATED"><code>const val WPC_SETTINGS_GAME_ALLOW_UNRATED: Int = 16</code></div>
+<div class="d" id="WPC_SETTINGS_GAME_MAX_ALLOWED"><code>const val WPC_SETTINGS_GAME_MAX_ALLOWED: Int = 17</code></div>
+<div class="d" id="WPC_SETTINGS_GAME_DENIED_DESCRIPTORS"><code>const val WPC_SETTINGS_GAME_DENIED_DESCRIPTORS: Int = 18</code></div>
+<div class="d" id="WPC_SETTINGS_USER_WPC_ENABLED"><code>const val WPC_SETTINGS_USER_WPC_ENABLED: Int = 19</code></div>
+<div class="d" id="WPC_SETTINGS_USER_LOGGING_REQUIRED"><code>const val WPC_SETTINGS_USER_LOGGING_REQUIRED: Int = 20</code></div>
+<div class="d" id="WPC_SETTINGS_USER_HOURLY_RESTRICTIONS"><code>const val WPC_SETTINGS_USER_HOURLY_RESTRICTIONS: Int = 21</code></div>
+<div class="d" id="WPC_SETTINGS_USER_OVERRRIDE_REQUESTS"><code>const val WPC_SETTINGS_USER_OVERRRIDE_REQUESTS: Int = 22</code></div>
+<div class="d" id="WPC_SETTINGS_USER_LOGON_HOURS"><code>const val WPC_SETTINGS_USER_LOGON_HOURS: Int = 23</code></div>
+<div class="d" id="WPC_SETTINGS_USER_APP_RESTRICTIONS"><code>const val WPC_SETTINGS_USER_APP_RESTRICTIONS: Int = 24</code></div>
+<div class="d" id="WPC_SETTINGS_WEB_FILTER_ON"><code>const val WPC_SETTINGS_WEB_FILTER_ON: Int = 25</code></div>
+<div class="d" id="WPC_SETTINGS_WEB_DOWNLOAD_BLOCKED"><code>const val WPC_SETTINGS_WEB_DOWNLOAD_BLOCKED: Int = 26</code></div>
+<div class="d" id="WPC_SETTINGS_WEB_FILTER_LEVEL"><code>const val WPC_SETTINGS_WEB_FILTER_LEVEL: Int = 27</code></div>
+<div class="d" id="WPC_SETTINGS_WEB_BLOCKED_CATEGORY_LIST"><code>const val WPC_SETTINGS_WEB_BLOCKED_CATEGORY_LIST: Int = 28</code></div>
+<div class="d" id="WPC_SETTINGS_WEB_BLOCK_UNRATED"><code>const val WPC_SETTINGS_WEB_BLOCK_UNRATED: Int = 29</code></div>
+<div class="d" id="WPC_SETTINGS_WPC_ENABLED"><code>const val WPC_SETTINGS_WPC_ENABLED: Int = 30</code></div>
+<div class="d" id="WPC_SETTINGS_WPC_LOGGING_REQUIRED"><code>const val WPC_SETTINGS_WPC_LOGGING_REQUIRED: Int = 31</code></div>
+<div class="d" id="WPC_SETTINGS_RATING_SYSTEM_PATH"><code>const val WPC_SETTINGS_RATING_SYSTEM_PATH: Int = 32</code></div>
+<div class="d" id="WPC_SETTINGS_WPC_PROVIDER_CURRENT"><code>const val WPC_SETTINGS_WPC_PROVIDER_CURRENT: Int = 33</code></div>
+<div class="d" id="WPC_SETTINGS_USER_TIME_ALLOWANCE"><code>const val WPC_SETTINGS_USER_TIME_ALLOWANCE: Int = 34</code></div>
+<div class="d" id="WPC_SETTINGS_USER_TIME_ALLOWANCE_RESTRICTIONS"><code>const val WPC_SETTINGS_USER_TIME_ALLOWANCE_RESTRICTIONS: Int = 35</code></div>
+<div class="d" id="WPC_SETTINGS_GAME_RESTRICTED"><code>const val WPC_SETTINGS_GAME_RESTRICTED: Int = 36</code></div>
+<div class="d" id="WPC_SETTING_COUNT"><code>const val WPC_SETTING_COUNT: Int = 37</code></div>
+<div class="d" id="WindowsParentalControls"><code>val WindowsParentalControls: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WpcProviderSupport"><code>val WpcProviderSupport: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="WpcSettingsProvider"><code>val WpcSettingsProvider: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Adc</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Adc</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-adc:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.adc.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.adc">Microsoft's documentation of Windows.Devices.Adc</a></p>
+<h2>Types</h2>
+<div class="d" id="AdcChannel"><code>class AdcChannel(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Adc.AdcChannel">Microsoft</a><ul><li><code>val controller: windows.devices.adc.AdcController?</code></li><li><code>fun readValue(): Int</code></li><li><code>fun readRatio(): Double</code></li><li><code>fun close(): Unit</code></li><li><code>AdcChannel.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AdcChannelMode"><code>object AdcChannelMode</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Adc.AdcChannelMode">Microsoft</a><ul><li><code>const val SingleEnded: Int = 0</code></li><li><code>const val Differential: Int = 1</code></li></ul></div>
+<div class="d" id="IVectorView_AdcController"><code>class IVectorView_AdcController(ptr: COpaquePointer) : ComVector&lt;windows.devices.adc.AdcController?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.devices.adc.AdcController?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_AdcController.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AdcController"><code>class AdcController(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Adc.AdcController">Microsoft</a><ul><li><code>val channelCount: Int</code></li><li><code>val resolutionInBits: Int</code></li><li><code>val minValue: Int</code></li><li><code>val maxValue: Int</code></li><li><code>var channelMode: Int</code></li><li><code>fun isChannelModeSupported(channelMode: Int): Boolean</code></li><li><code>fun openChannel(channelNumber: Int): windows.devices.adc.AdcChannel?</code></li><li><code>AdcController.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_AdcController"><code>val IID_IAsyncOperation_AdcController: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_IVectorView_AdcController"><code>val IID_IAsyncOperation_IVectorView_AdcController: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

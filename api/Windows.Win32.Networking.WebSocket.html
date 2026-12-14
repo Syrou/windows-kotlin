@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Networking.WebSocket</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Networking.WebSocket</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networking-websocket:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networking.websocket.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="WEB_SOCKET_ACTION"><code>typealias WEB_SOCKET_ACTION = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/ne-websocket-web_socket_action">Microsoft</a></div>
+<div class="d" id="WEB_SOCKET_ACTION_QUEUE"><code>typealias WEB_SOCKET_ACTION_QUEUE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/ne-websocket-web_socket_action_queue">Microsoft</a></div>
+<div class="d" id="WEB_SOCKET_BUFFER"><code>class WEB_SOCKET_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/ns-websocket-web_socket_buffer">Microsoft</a><ul><li><code>class _Data_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _CloseStatus_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Data: _Data_e__Struct</code></li><li><code>val CloseStatus: _CloseStatus_e__Struct</code></li></ul></div>
+<div class="d" id="WEB_SOCKET_BUFFER_TYPE"><code>typealias WEB_SOCKET_BUFFER_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/ne-websocket-web_socket_buffer_type">Microsoft</a></div>
+<div class="d" id="WEB_SOCKET_CLOSE_STATUS"><code>typealias WEB_SOCKET_CLOSE_STATUS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/ne-websocket-web_socket_close_status">Microsoft</a></div>
+<div class="d" id="WEB_SOCKET_HANDLE"><code>typealias WEB_SOCKET_HANDLE = COpaquePointer?</code></div>
+<div class="d" id="WEB_SOCKET_HTTP_HEADER"><code>class WEB_SOCKET_HTTP_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/ns-websocket-web_socket_http_header">Microsoft</a><ul><li><code>var pcName: COpaquePointer?</code></li><li><code>var ulNameLength: UInt</code></li><li><code>var pcValue: COpaquePointer?</code></li><li><code>var ulValueLength: UInt</code></li></ul></div>
+<div class="d" id="WEB_SOCKET_PROPERTY"><code>class WEB_SOCKET_PROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/ns-websocket-web_socket_property">Microsoft</a><ul><li><code>var Type: Int</code></li><li><code>var pvValue: COpaquePointer?</code></li><li><code>var ulValueSize: UInt</code></li></ul></div>
+<div class="d" id="WEB_SOCKET_PROPERTY_TYPE"><code>typealias WEB_SOCKET_PROPERTY_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/ne-websocket-web_socket_property_type">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="WebSocketCreateClientHandle"><code>fun WebSocketCreateClientHandle(pProperties: CPointer&lt;*&gt;?, ulPropertyCount: UInt, phWebSocket: CPointer&lt;*&gt;?): Int<br>fun WebSocketCreateClientHandle(pProperties: CValuesRef&lt;*&gt;?, ulPropertyCount: UInt, phWebSocket: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketcreateclienthandle">Microsoft</a></div>
+<div class="d" id="WebSocketBeginClientHandshake"><code>fun WebSocketBeginClientHandshake(hWebSocket: CPointer&lt;*&gt;?, pszSubprotocols: CPointer&lt;*&gt;?, ulSubprotocolCount: UInt, pszExtensions: CPointer&lt;*&gt;?, ulExtensionCount: UInt, pInitialHeaders: CPointer&lt;*&gt;?, ulInitialHeaderCount: UInt, pAdditionalHeaders: CPointer&lt;*&gt;?, pulAdditionalHeaderCount: CPointer&lt;*&gt;?): Int<br>fun WebSocketBeginClientHandshake(hWebSocket: CValuesRef&lt;*&gt;?, pszSubprotocols: CValuesRef&lt;*&gt;?, ulSubprotocolCount: UInt, pszExtensions: CValuesRef&lt;*&gt;?, ulExtensionCount: UInt, pInitialHeaders: CValuesRef&lt;*&gt;?, ulInitialHeaderCount: UInt, pAdditionalHeaders: CValuesRef&lt;*&gt;?, pulAdditionalHeaderCount: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketbeginclienthandshake">Microsoft</a></div>
+<div class="d" id="WebSocketEndClientHandshake"><code>fun WebSocketEndClientHandshake(hWebSocket: CPointer&lt;*&gt;?, pResponseHeaders: CPointer&lt;*&gt;?, ulReponseHeaderCount: UInt, pulSelectedExtensions: CPointer&lt;*&gt;?, pulSelectedExtensionCount: CPointer&lt;*&gt;?, pulSelectedSubprotocol: CPointer&lt;*&gt;?): Int<br>fun WebSocketEndClientHandshake(hWebSocket: CValuesRef&lt;*&gt;?, pResponseHeaders: CValuesRef&lt;*&gt;?, ulReponseHeaderCount: UInt, pulSelectedExtensions: CValuesRef&lt;*&gt;?, pulSelectedExtensionCount: CValuesRef&lt;*&gt;?, pulSelectedSubprotocol: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketendclienthandshake">Microsoft</a></div>
+<div class="d" id="WebSocketCreateServerHandle"><code>fun WebSocketCreateServerHandle(pProperties: CPointer&lt;*&gt;?, ulPropertyCount: UInt, phWebSocket: CPointer&lt;*&gt;?): Int<br>fun WebSocketCreateServerHandle(pProperties: CValuesRef&lt;*&gt;?, ulPropertyCount: UInt, phWebSocket: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketcreateserverhandle">Microsoft</a></div>
+<div class="d" id="WebSocketBeginServerHandshake"><code>fun WebSocketBeginServerHandshake(hWebSocket: CPointer&lt;*&gt;?, pszSubprotocolSelected: CPointer&lt;*&gt;?, pszExtensionSelected: CPointer&lt;*&gt;?, ulExtensionSelectedCount: UInt, pRequestHeaders: CPointer&lt;*&gt;?, ulRequestHeaderCount: UInt, pResponseHeaders: CPointer&lt;*&gt;?, pulResponseHeaderCount: CPointer&lt;*&gt;?): Int<br>fun WebSocketBeginServerHandshake(hWebSocket: CValuesRef&lt;*&gt;?, pszSubprotocolSelected: CValuesRef&lt;*&gt;?, pszExtensionSelected: CValuesRef&lt;*&gt;?, ulExtensionSelectedCount: UInt, pRequestHeaders: CValuesRef&lt;*&gt;?, ulRequestHeaderCount: UInt, pResponseHeaders: CValuesRef&lt;*&gt;?, pulResponseHeaderCount: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketbeginserverhandshake">Microsoft</a></div>
+<div class="d" id="WebSocketEndServerHandshake"><code>fun WebSocketEndServerHandshake(hWebSocket: CPointer&lt;*&gt;?): Int<br>fun WebSocketEndServerHandshake(hWebSocket: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketendserverhandshake">Microsoft</a></div>
+<div class="d" id="WebSocketSend"><code>fun WebSocketSend(hWebSocket: CPointer&lt;*&gt;?, BufferType: Int, pBuffer: CPointer&lt;*&gt;?, Context: CPointer&lt;*&gt;?): Int<br>fun WebSocketSend(hWebSocket: CValuesRef&lt;*&gt;?, BufferType: Int, pBuffer: CValuesRef&lt;*&gt;?, Context: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketsend">Microsoft</a></div>
+<div class="d" id="WebSocketReceive"><code>fun WebSocketReceive(hWebSocket: CPointer&lt;*&gt;?, pBuffer: CPointer&lt;*&gt;?, pvContext: CPointer&lt;*&gt;?): Int<br>fun WebSocketReceive(hWebSocket: CValuesRef&lt;*&gt;?, pBuffer: CValuesRef&lt;*&gt;?, pvContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketreceive">Microsoft</a></div>
+<div class="d" id="WebSocketGetAction"><code>fun WebSocketGetAction(hWebSocket: CPointer&lt;*&gt;?, eActionQueue: Int, pDataBuffers: CPointer&lt;*&gt;?, pulDataBufferCount: CPointer&lt;*&gt;?, pAction: CPointer&lt;*&gt;?, pBufferType: CPointer&lt;*&gt;?, pvApplicationContext: CPointer&lt;*&gt;?, pvActionContext: CPointer&lt;*&gt;?): Int<br>fun WebSocketGetAction(hWebSocket: CValuesRef&lt;*&gt;?, eActionQueue: Int, pDataBuffers: CValuesRef&lt;*&gt;?, pulDataBufferCount: CValuesRef&lt;*&gt;?, pAction: CValuesRef&lt;*&gt;?, pBufferType: CValuesRef&lt;*&gt;?, pvApplicationContext: CValuesRef&lt;*&gt;?, pvActionContext: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketgetaction">Microsoft</a></div>
+<div class="d" id="WebSocketCompleteAction"><code>fun WebSocketCompleteAction(hWebSocket: CPointer&lt;*&gt;?, pvActionContext: CPointer&lt;*&gt;?, ulBytesTransferred: UInt): Unit<br>fun WebSocketCompleteAction(hWebSocket: CValuesRef&lt;*&gt;?, pvActionContext: CValuesRef&lt;*&gt;?, ulBytesTransferred: UInt): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketcompleteaction">Microsoft</a></div>
+<div class="d" id="WebSocketAbortHandle"><code>fun WebSocketAbortHandle(hWebSocket: CPointer&lt;*&gt;?): Unit<br>fun WebSocketAbortHandle(hWebSocket: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketaborthandle">Microsoft</a></div>
+<div class="d" id="WebSocketDeleteHandle"><code>fun WebSocketDeleteHandle(hWebSocket: CPointer&lt;*&gt;?): Unit<br>fun WebSocketDeleteHandle(hWebSocket: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketdeletehandle">Microsoft</a></div>
+<div class="d" id="WebSocketGetGlobalProperty"><code>fun WebSocketGetGlobalProperty(eType: Int, pvValue: CPointer&lt;*&gt;?, ulSize: CPointer&lt;*&gt;?): Int<br>fun WebSocketGetGlobalProperty(eType: Int, pvValue: CValuesRef&lt;*&gt;?, ulSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/websocket/nf-websocket-websocketgetglobalproperty">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="WEB_SOCKET_MAX_CLOSE_REASON_LENGTH"><code>const val WEB_SOCKET_MAX_CLOSE_REASON_LENGTH: UInt = 0x7bu</code></div>
+<div class="d" id="WEB_SOCKET_NO_ACTION"><code>const val WEB_SOCKET_NO_ACTION: Int = 0</code></div>
+<div class="d" id="WEB_SOCKET_SEND_TO_NETWORK_ACTION"><code>const val WEB_SOCKET_SEND_TO_NETWORK_ACTION: Int = 1</code></div>
+<div class="d" id="WEB_SOCKET_INDICATE_SEND_COMPLETE_ACTION"><code>const val WEB_SOCKET_INDICATE_SEND_COMPLETE_ACTION: Int = 2</code></div>
+<div class="d" id="WEB_SOCKET_RECEIVE_FROM_NETWORK_ACTION"><code>const val WEB_SOCKET_RECEIVE_FROM_NETWORK_ACTION: Int = 3</code></div>
+<div class="d" id="WEB_SOCKET_INDICATE_RECEIVE_COMPLETE_ACTION"><code>const val WEB_SOCKET_INDICATE_RECEIVE_COMPLETE_ACTION: Int = 4</code></div>
+<div class="d" id="WEB_SOCKET_SEND_ACTION_QUEUE"><code>const val WEB_SOCKET_SEND_ACTION_QUEUE: Int = 1</code></div>
+<div class="d" id="WEB_SOCKET_RECEIVE_ACTION_QUEUE"><code>const val WEB_SOCKET_RECEIVE_ACTION_QUEUE: Int = 2</code></div>
+<div class="d" id="WEB_SOCKET_ALL_ACTION_QUEUE"><code>const val WEB_SOCKET_ALL_ACTION_QUEUE: Int = 3</code></div>
+<div class="d" id="WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE"><code>const val WEB_SOCKET_UTF8_MESSAGE_BUFFER_TYPE: Int = -2147483648</code></div>
+<div class="d" id="WEB_SOCKET_UTF8_FRAGMENT_BUFFER_TYPE"><code>const val WEB_SOCKET_UTF8_FRAGMENT_BUFFER_TYPE: Int = -2147483647</code></div>
+<div class="d" id="WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE"><code>const val WEB_SOCKET_BINARY_MESSAGE_BUFFER_TYPE: Int = -2147483646</code></div>
+<div class="d" id="WEB_SOCKET_BINARY_FRAGMENT_BUFFER_TYPE"><code>const val WEB_SOCKET_BINARY_FRAGMENT_BUFFER_TYPE: Int = -2147483645</code></div>
+<div class="d" id="WEB_SOCKET_CLOSE_BUFFER_TYPE"><code>const val WEB_SOCKET_CLOSE_BUFFER_TYPE: Int = -2147483644</code></div>
+<div class="d" id="WEB_SOCKET_PING_PONG_BUFFER_TYPE"><code>const val WEB_SOCKET_PING_PONG_BUFFER_TYPE: Int = -2147483643</code></div>
+<div class="d" id="WEB_SOCKET_UNSOLICITED_PONG_BUFFER_TYPE"><code>const val WEB_SOCKET_UNSOLICITED_PONG_BUFFER_TYPE: Int = -2147483642</code></div>
+<div class="d" id="WEB_SOCKET_SUCCESS_CLOSE_STATUS"><code>const val WEB_SOCKET_SUCCESS_CLOSE_STATUS: Int = 1000</code></div>
+<div class="d" id="WEB_SOCKET_ENDPOINT_UNAVAILABLE_CLOSE_STATUS"><code>const val WEB_SOCKET_ENDPOINT_UNAVAILABLE_CLOSE_STATUS: Int = 1001</code></div>
+<div class="d" id="WEB_SOCKET_PROTOCOL_ERROR_CLOSE_STATUS"><code>const val WEB_SOCKET_PROTOCOL_ERROR_CLOSE_STATUS: Int = 1002</code></div>
+<div class="d" id="WEB_SOCKET_INVALID_DATA_TYPE_CLOSE_STATUS"><code>const val WEB_SOCKET_INVALID_DATA_TYPE_CLOSE_STATUS: Int = 1003</code></div>
+<div class="d" id="WEB_SOCKET_EMPTY_CLOSE_STATUS"><code>const val WEB_SOCKET_EMPTY_CLOSE_STATUS: Int = 1005</code></div>
+<div class="d" id="WEB_SOCKET_ABORTED_CLOSE_STATUS"><code>const val WEB_SOCKET_ABORTED_CLOSE_STATUS: Int = 1006</code></div>
+<div class="d" id="WEB_SOCKET_INVALID_PAYLOAD_CLOSE_STATUS"><code>const val WEB_SOCKET_INVALID_PAYLOAD_CLOSE_STATUS: Int = 1007</code></div>
+<div class="d" id="WEB_SOCKET_POLICY_VIOLATION_CLOSE_STATUS"><code>const val WEB_SOCKET_POLICY_VIOLATION_CLOSE_STATUS: Int = 1008</code></div>
+<div class="d" id="WEB_SOCKET_MESSAGE_TOO_BIG_CLOSE_STATUS"><code>const val WEB_SOCKET_MESSAGE_TOO_BIG_CLOSE_STATUS: Int = 1009</code></div>
+<div class="d" id="WEB_SOCKET_UNSUPPORTED_EXTENSIONS_CLOSE_STATUS"><code>const val WEB_SOCKET_UNSUPPORTED_EXTENSIONS_CLOSE_STATUS: Int = 1010</code></div>
+<div class="d" id="WEB_SOCKET_SERVER_ERROR_CLOSE_STATUS"><code>const val WEB_SOCKET_SERVER_ERROR_CLOSE_STATUS: Int = 1011</code></div>
+<div class="d" id="WEB_SOCKET_SECURE_HANDSHAKE_ERROR_CLOSE_STATUS"><code>const val WEB_SOCKET_SECURE_HANDSHAKE_ERROR_CLOSE_STATUS: Int = 1015</code></div>
+<div class="d" id="WEB_SOCKET_RECEIVE_BUFFER_SIZE_PROPERTY_TYPE"><code>const val WEB_SOCKET_RECEIVE_BUFFER_SIZE_PROPERTY_TYPE: Int = 0</code></div>
+<div class="d" id="WEB_SOCKET_SEND_BUFFER_SIZE_PROPERTY_TYPE"><code>const val WEB_SOCKET_SEND_BUFFER_SIZE_PROPERTY_TYPE: Int = 1</code></div>
+<div class="d" id="WEB_SOCKET_DISABLE_MASKING_PROPERTY_TYPE"><code>const val WEB_SOCKET_DISABLE_MASKING_PROPERTY_TYPE: Int = 2</code></div>
+<div class="d" id="WEB_SOCKET_ALLOCATED_BUFFER_PROPERTY_TYPE"><code>const val WEB_SOCKET_ALLOCATED_BUFFER_PROPERTY_TYPE: Int = 3</code></div>
+<div class="d" id="WEB_SOCKET_DISABLE_UTF8_VERIFICATION_PROPERTY_TYPE"><code>const val WEB_SOCKET_DISABLE_UTF8_VERIFICATION_PROPERTY_TYPE: Int = 4</code></div>
+<div class="d" id="WEB_SOCKET_KEEPALIVE_INTERVAL_PROPERTY_TYPE"><code>const val WEB_SOCKET_KEEPALIVE_INTERVAL_PROPERTY_TYPE: Int = 5</code></div>
+<div class="d" id="WEB_SOCKET_SUPPORTED_VERSIONS_PROPERTY_TYPE"><code>const val WEB_SOCKET_SUPPORTED_VERSIONS_PROPERTY_TYPE: Int = 6</code></div>
+</main>
+</body>
+</html>

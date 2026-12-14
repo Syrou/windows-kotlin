@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.HiDpi</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.HiDpi</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-hidpi:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-graphics-gdi:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.hidpi.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.graphics.gdi.GetMonitorInfoW
+import windows.win32.graphics.gdi.MONITORINFO
+import windows.win32.graphics.gdi.MONITOR_DEFAULTTOPRIMARY
+import windows.win32.graphics.gdi.MonitorFromPoint
+import windows.win32.ui.hidpi.DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2
+import windows.win32.ui.hidpi.GetDpiForMonitor
+import windows.win32.ui.hidpi.MDT_EFFECTIVE_DPI
+import windows.win32.ui.hidpi.SetProcessDpiAwarenessContext
+
+fun main() {
+    val primary = MonitorFromPoint(cValue(), MONITOR_DEFAULTTOPRIMARY)
+    println(&quot;before: the primary monitor is ${size(primary)}&quot;)
+    if (SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2) == 0) {
+        println(&quot;cannot become per-monitor DPI aware&quot;)
+        return
+    }
+    memScoped {
+        val dpiX = alloc&lt;UIntVar&gt;()
+        val dpiY = alloc&lt;UIntVar&gt;()
+        if (GetDpiForMonitor(primary, MDT_EFFECTIVE_DPI, dpiX.ptr, dpiY.ptr) &lt; 0) {
+            println(&quot;cannot read the monitor's DPI&quot;)
+            return
+        }
+        println(&quot;after: ${size(primary)} at ${dpiX.value} dpi, a scale of ${dpiX.value * 100u / 96u}%&quot;)
+    }
+}
+
+fun size(monitor: COpaquePointer?): String = memScoped {
+    val info = alloc&lt;MONITORINFO&gt; { cbSize = sizeOf&lt;MONITORINFO&gt;().toUInt() }
+    check(GetMonitorInfoW(monitor, info.ptr) != 0) { &quot;cannot read the monitor's size&quot; }
+    &quot;${info.rcMonitor.right - info.rcMonitor.left} x ${info.rcMonitor.bottom - info.rcMonitor.top} pixels&quot;
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS"><code>typealias DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-dialog_control_dpi_change_behaviors">Microsoft</a></div>
+<div class="d" id="DIALOG_DPI_CHANGE_BEHAVIORS"><code>typealias DIALOG_DPI_CHANGE_BEHAVIORS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-dialog_dpi_change_behaviors">Microsoft</a></div>
+<div class="d" id="DPI_AWARENESS"><code>typealias DPI_AWARENESS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windef/ne-windef-dpi_awareness">Microsoft</a></div>
+<div class="d" id="DPI_AWARENESS_CONTEXT"><code>typealias DPI_AWARENESS_CONTEXT = COpaquePointer?</code></div>
+<div class="d" id="DPI_HOSTING_BEHAVIOR"><code>typealias DPI_HOSTING_BEHAVIOR = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/windef/ne-windef-dpi_hosting_behavior">Microsoft</a></div>
+<div class="d" id="MONITOR_DPI_TYPE"><code>typealias MONITOR_DPI_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/shellscalingapi/ne-shellscalingapi-monitor_dpi_type">Microsoft</a></div>
+<div class="d" id="PROCESS_DPI_AWARENESS"><code>typealias PROCESS_DPI_AWARENESS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/shellscalingapi/ne-shellscalingapi-process_dpi_awareness">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="OpenThemeDataForDpi"><code>fun OpenThemeDataForDpi(hwnd: CPointer&lt;*&gt;?, pszClassList: CPointer&lt;*&gt;?, dpi: UInt): Long<br>fun OpenThemeDataForDpi(hwnd: CValuesRef&lt;*&gt;?, pszClassList: CValuesRef&lt;*&gt;?, dpi: UInt): Long</code> <a href="https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedatafordpi">Microsoft</a></div>
+<div class="d" id="SetDialogControlDpiChangeBehavior"><code>fun SetDialogControlDpiChangeBehavior(hWnd: CPointer&lt;*&gt;?, mask: Int, values: Int): Int<br>fun SetDialogControlDpiChangeBehavior(hWnd: CValuesRef&lt;*&gt;?, mask: Int, values: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setdialogcontroldpichangebehavior">Microsoft</a></div>
+<div class="d" id="GetDialogControlDpiChangeBehavior"><code>fun GetDialogControlDpiChangeBehavior(hWnd: CPointer&lt;*&gt;?): Int<br>fun GetDialogControlDpiChangeBehavior(hWnd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdialogcontroldpichangebehavior">Microsoft</a></div>
+<div class="d" id="SetDialogDpiChangeBehavior"><code>fun SetDialogDpiChangeBehavior(hDlg: CPointer&lt;*&gt;?, mask: Int, values: Int): Int<br>fun SetDialogDpiChangeBehavior(hDlg: CValuesRef&lt;*&gt;?, mask: Int, values: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setdialogdpichangebehavior">Microsoft</a></div>
+<div class="d" id="GetDialogDpiChangeBehavior"><code>fun GetDialogDpiChangeBehavior(hDlg: CPointer&lt;*&gt;?): Int<br>fun GetDialogDpiChangeBehavior(hDlg: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdialogdpichangebehavior">Microsoft</a></div>
+<div class="d" id="GetSystemMetricsForDpi"><code>fun GetSystemMetricsForDpi(nIndex: Int, dpi: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getsystemmetricsfordpi">Microsoft</a></div>
+<div class="d" id="AdjustWindowRectExForDpi"><code>fun AdjustWindowRectExForDpi(lpRect: CPointer&lt;*&gt;?, dwStyle: UInt, bMenu: Int, dwExStyle: UInt, dpi: UInt): Int<br>fun AdjustWindowRectExForDpi(lpRect: CValuesRef&lt;*&gt;?, dwStyle: UInt, bMenu: Int, dwExStyle: UInt, dpi: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-adjustwindowrectexfordpi">Microsoft</a></div>
+<div class="d" id="LogicalToPhysicalPointForPerMonitorDPI"><code>fun LogicalToPhysicalPointForPerMonitorDPI(hWnd: CPointer&lt;*&gt;?, lpPoint: CPointer&lt;*&gt;?): Int<br>fun LogicalToPhysicalPointForPerMonitorDPI(hWnd: CValuesRef&lt;*&gt;?, lpPoint: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-logicaltophysicalpointforpermonitordpi">Microsoft</a></div>
+<div class="d" id="PhysicalToLogicalPointForPerMonitorDPI"><code>fun PhysicalToLogicalPointForPerMonitorDPI(hWnd: CPointer&lt;*&gt;?, lpPoint: CPointer&lt;*&gt;?): Int<br>fun PhysicalToLogicalPointForPerMonitorDPI(hWnd: CValuesRef&lt;*&gt;?, lpPoint: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-physicaltologicalpointforpermonitordpi">Microsoft</a></div>
+<div class="d" id="SystemParametersInfoForDpi"><code>fun SystemParametersInfoForDpi(uiAction: UInt, uiParam: UInt, pvParam: CPointer&lt;*&gt;?, fWinIni: UInt, dpi: UInt): Int<br>fun SystemParametersInfoForDpi(uiAction: UInt, uiParam: UInt, pvParam: CValuesRef&lt;*&gt;?, fWinIni: UInt, dpi: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-systemparametersinfofordpi">Microsoft</a></div>
+<div class="d" id="SetThreadDpiAwarenessContext"><code>fun SetThreadDpiAwarenessContext(dpiContext: CPointer&lt;*&gt;?): COpaquePointer?<br>fun SetThreadDpiAwarenessContext(dpiContext: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setthreaddpiawarenesscontext">Microsoft</a></div>
+<div class="d" id="GetThreadDpiAwarenessContext"><code>fun GetThreadDpiAwarenessContext(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getthreaddpiawarenesscontext">Microsoft</a></div>
+<div class="d" id="GetWindowDpiAwarenessContext"><code>fun GetWindowDpiAwarenessContext(hwnd: CPointer&lt;*&gt;?): COpaquePointer?<br>fun GetWindowDpiAwarenessContext(hwnd: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowdpiawarenesscontext">Microsoft</a></div>
+<div class="d" id="GetAwarenessFromDpiAwarenessContext"><code>fun GetAwarenessFromDpiAwarenessContext(value0: CPointer&lt;*&gt;?): Int<br>fun GetAwarenessFromDpiAwarenessContext(value0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getawarenessfromdpiawarenesscontext">Microsoft</a></div>
+<div class="d" id="GetDpiFromDpiAwarenessContext"><code>fun GetDpiFromDpiAwarenessContext(value0: CPointer&lt;*&gt;?): UInt<br>fun GetDpiFromDpiAwarenessContext(value0: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdpifromdpiawarenesscontext">Microsoft</a></div>
+<div class="d" id="AreDpiAwarenessContextsEqual"><code>fun AreDpiAwarenessContextsEqual(dpiContextA: CPointer&lt;*&gt;?, dpiContextB: CPointer&lt;*&gt;?): Int<br>fun AreDpiAwarenessContextsEqual(dpiContextA: CValuesRef&lt;*&gt;?, dpiContextB: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-aredpiawarenesscontextsequal">Microsoft</a></div>
+<div class="d" id="IsValidDpiAwarenessContext"><code>fun IsValidDpiAwarenessContext(value0: CPointer&lt;*&gt;?): Int<br>fun IsValidDpiAwarenessContext(value0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-isvaliddpiawarenesscontext">Microsoft</a></div>
+<div class="d" id="GetDpiForWindow"><code>fun GetDpiForWindow(hwnd: CPointer&lt;*&gt;?): UInt<br>fun GetDpiForWindow(hwnd: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdpiforwindow">Microsoft</a></div>
+<div class="d" id="GetDpiForSystem"><code>fun GetDpiForSystem(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdpiforsystem">Microsoft</a></div>
+<div class="d" id="GetSystemDpiForProcess"><code>fun GetSystemDpiForProcess(hProcess: CPointer&lt;*&gt;?): UInt<br>fun GetSystemDpiForProcess(hProcess: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getsystemdpiforprocess">Microsoft</a></div>
+<div class="d" id="EnableNonClientDpiScaling"><code>fun EnableNonClientDpiScaling(hwnd: CPointer&lt;*&gt;?): Int<br>fun EnableNonClientDpiScaling(hwnd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enablenonclientdpiscaling">Microsoft</a></div>
+<div class="d" id="SetProcessDpiAwarenessContext"><code>fun SetProcessDpiAwarenessContext(value0: CPointer&lt;*&gt;?): Int<br>fun SetProcessDpiAwarenessContext(value0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setprocessdpiawarenesscontext">Microsoft</a></div>
+<div class="d" id="GetDpiAwarenessContextForProcess"><code>fun GetDpiAwarenessContextForProcess(hProcess: CPointer&lt;*&gt;?): COpaquePointer?<br>fun GetDpiAwarenessContextForProcess(hProcess: CValuesRef&lt;*&gt;?): COpaquePointer?</code></div>
+<div class="d" id="SetThreadDpiHostingBehavior"><code>fun SetThreadDpiHostingBehavior(value0: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setthreaddpihostingbehavior">Microsoft</a></div>
+<div class="d" id="GetThreadDpiHostingBehavior"><code>fun GetThreadDpiHostingBehavior(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getthreaddpihostingbehavior">Microsoft</a></div>
+<div class="d" id="GetWindowDpiHostingBehavior"><code>fun GetWindowDpiHostingBehavior(hwnd: CPointer&lt;*&gt;?): Int<br>fun GetWindowDpiHostingBehavior(hwnd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowdpihostingbehavior">Microsoft</a></div>
+<div class="d" id="SetProcessDpiAwareness"><code>fun SetProcessDpiAwareness(value0: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-setprocessdpiawareness">Microsoft</a></div>
+<div class="d" id="GetProcessDpiAwareness"><code>fun GetProcessDpiAwareness(hprocess: CPointer&lt;*&gt;?, value0: CPointer&lt;*&gt;?): Int<br>fun GetProcessDpiAwareness(hprocess: CValuesRef&lt;*&gt;?, value0: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getprocessdpiawareness">Microsoft</a></div>
+<div class="d" id="GetDpiForMonitor"><code>fun GetDpiForMonitor(hmonitor: CPointer&lt;*&gt;?, dpiType: Int, dpiX: CPointer&lt;*&gt;?, dpiY: CPointer&lt;*&gt;?): Int<br>fun GetDpiForMonitor(hmonitor: CValuesRef&lt;*&gt;?, dpiType: Int, dpiX: CValuesRef&lt;*&gt;?, dpiY: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getdpiformonitor">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="DPI_AWARENESS_CONTEXT_UNAWARE"><code>val DPI_AWARENESS_CONTEXT_UNAWARE: COpaquePointer?</code></div>
+<div class="d" id="DPI_AWARENESS_CONTEXT_SYSTEM_AWARE"><code>val DPI_AWARENESS_CONTEXT_SYSTEM_AWARE: COpaquePointer?</code></div>
+<div class="d" id="DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE"><code>val DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE: COpaquePointer?</code></div>
+<div class="d" id="DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2"><code>val DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2: COpaquePointer?</code></div>
+<div class="d" id="DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED"><code>val DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED: COpaquePointer?</code></div>
+<div class="d" id="DCDC_DEFAULT"><code>const val DCDC_DEFAULT: Int = 0</code></div>
+<div class="d" id="DCDC_DISABLE_FONT_UPDATE"><code>const val DCDC_DISABLE_FONT_UPDATE: Int = 1</code></div>
+<div class="d" id="DCDC_DISABLE_RELAYOUT"><code>const val DCDC_DISABLE_RELAYOUT: Int = 2</code></div>
+<div class="d" id="DDC_DEFAULT"><code>const val DDC_DEFAULT: Int = 0</code></div>
+<div class="d" id="DDC_DISABLE_ALL"><code>const val DDC_DISABLE_ALL: Int = 1</code></div>
+<div class="d" id="DDC_DISABLE_RESIZE"><code>const val DDC_DISABLE_RESIZE: Int = 2</code></div>
+<div class="d" id="DDC_DISABLE_CONTROL_RELAYOUT"><code>const val DDC_DISABLE_CONTROL_RELAYOUT: Int = 4</code></div>
+<div class="d" id="DPI_AWARENESS_INVALID"><code>const val DPI_AWARENESS_INVALID: Int = -1</code></div>
+<div class="d" id="DPI_AWARENESS_UNAWARE"><code>const val DPI_AWARENESS_UNAWARE: Int = 0</code></div>
+<div class="d" id="DPI_AWARENESS_SYSTEM_AWARE"><code>const val DPI_AWARENESS_SYSTEM_AWARE: Int = 1</code></div>
+<div class="d" id="DPI_AWARENESS_PER_MONITOR_AWARE"><code>const val DPI_AWARENESS_PER_MONITOR_AWARE: Int = 2</code></div>
+<div class="d" id="DPI_HOSTING_BEHAVIOR_INVALID"><code>const val DPI_HOSTING_BEHAVIOR_INVALID: Int = -1</code></div>
+<div class="d" id="DPI_HOSTING_BEHAVIOR_DEFAULT"><code>const val DPI_HOSTING_BEHAVIOR_DEFAULT: Int = 0</code></div>
+<div class="d" id="DPI_HOSTING_BEHAVIOR_MIXED"><code>const val DPI_HOSTING_BEHAVIOR_MIXED: Int = 1</code></div>
+<div class="d" id="MDT_EFFECTIVE_DPI"><code>const val MDT_EFFECTIVE_DPI: Int = 0</code></div>
+<div class="d" id="MDT_ANGULAR_DPI"><code>const val MDT_ANGULAR_DPI: Int = 1</code></div>
+<div class="d" id="MDT_RAW_DPI"><code>const val MDT_RAW_DPI: Int = 2</code></div>
+<div class="d" id="MDT_DEFAULT"><code>const val MDT_DEFAULT: Int = 0</code></div>
+<div class="d" id="PROCESS_DPI_UNAWARE"><code>const val PROCESS_DPI_UNAWARE: Int = 0</code></div>
+<div class="d" id="PROCESS_SYSTEM_DPI_AWARE"><code>const val PROCESS_SYSTEM_DPI_AWARE: Int = 1</code></div>
+<div class="d" id="PROCESS_PER_MONITOR_DPI_AWARE"><code>const val PROCESS_PER_MONITOR_DPI_AWARE: Int = 2</code></div>
+</main>
+</body>
+</html>

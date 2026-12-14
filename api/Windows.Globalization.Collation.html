@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Globalization.Collation</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Globalization.Collation</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-globalization-collation:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.globalization.collation.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.globalization.collation">Microsoft's documentation of Windows.Globalization.Collation</a></p>
+<h2>Types</h2>
+<div class="d" id="CharacterGrouping"><code>class CharacterGrouping(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Globalization.Collation.CharacterGrouping">Microsoft</a><ul><li><code>val first: String</code></li><li><code>val label: String</code></li><li><code>CharacterGrouping.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterator_CharacterGrouping"><code>class IIterator_CharacterGrouping(ptr: COpaquePointer) : ComIterator&lt;windows.globalization.collation.CharacterGrouping?&gt;(ptr)</code><ul><li><code>override val current: windows.globalization.collation.CharacterGrouping?</code></li><li><code>override val hasCurrent: Boolean</code></li><li><code>override fun moveNext(): Boolean</code></li><li><code>IIterator_CharacterGrouping.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="CharacterGroupings"><code>class CharacterGroupings(ptr: COpaquePointer) : ComVector&lt;windows.globalization.collation.CharacterGrouping?&gt;(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Globalization.Collation.CharacterGroupings">Microsoft</a><ul><li><code>constructor()</code></li><li><code>constructor(language: String)</code></li><li><code>fun lookup(text: String): String</code></li><li><code>override operator fun get(index: UInt): windows.globalization.collation.CharacterGrouping?</code></li><li><code>override val size: UInt</code></li><li><code>fun first(): windows.globalization.collation.IIterator_CharacterGrouping?</code></li><li><code>CharacterGroupings.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IIterator_CharacterGrouping"><code>val IID_IIterator_CharacterGrouping: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Performance.HardwareCounterProfiling</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Performance.HardwareCounterProfiling</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-performance-hardwarecounterprofiling:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.performance.hardwarecounterprofiling.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="HARDWARE_COUNTER_DATA"><code>class HARDWARE_COUNTER_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-hardware_counter_data">Microsoft</a><ul><li><code>var Type: Int</code></li><li><code>var Reserved: UInt</code></li><li><code>var Value: ULong</code></li></ul></div>
+<div class="d" id="HARDWARE_COUNTER_TYPE"><code>typealias HARDWARE_COUNTER_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-hardware_counter_type">Microsoft</a></div>
+<div class="d" id="PERFORMANCE_DATA"><code>class PERFORMANCE_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-performance_data">Microsoft</a><ul><li><code>var Size: UShort</code></li><li><code>var Version: UByte</code></li><li><code>var HwCountersCount: UByte</code></li><li><code>var ContextSwitchCount: UInt</code></li><li><code>var WaitReasonBitMap: ULong</code></li><li><code>var CycleTime: ULong</code></li><li><code>var RetryCount: UInt</code></li><li><code>var Reserved: UInt</code></li><li><code>val HwCounters: CPointer&lt;HARDWARE_COUNTER_DATA&gt;</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="EnableThreadProfiling"><code>fun EnableThreadProfiling(ThreadHandle: CPointer&lt;*&gt;?, Flags: UInt, HardwareCounters: ULong, PerformanceDataHandle: CPointer&lt;*&gt;?): UInt<br>fun EnableThreadProfiling(ThreadHandle: CValuesRef&lt;*&gt;?, Flags: UInt, HardwareCounters: ULong, PerformanceDataHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-enablethreadprofiling">Microsoft</a></div>
+<div class="d" id="DisableThreadProfiling"><code>fun DisableThreadProfiling(PerformanceDataHandle: CPointer&lt;*&gt;?): UInt<br>fun DisableThreadProfiling(PerformanceDataHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-disablethreadprofiling">Microsoft</a></div>
+<div class="d" id="QueryThreadProfiling"><code>fun QueryThreadProfiling(ThreadHandle: CPointer&lt;*&gt;?, Enabled: CPointer&lt;*&gt;?): UInt<br>fun QueryThreadProfiling(ThreadHandle: CValuesRef&lt;*&gt;?, Enabled: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-querythreadprofiling">Microsoft</a></div>
+<div class="d" id="ReadThreadProfilingData"><code>fun ReadThreadProfilingData(PerformanceDataHandle: CPointer&lt;*&gt;?, Flags: UInt, PerformanceData: CPointer&lt;*&gt;?): UInt<br>fun ReadThreadProfilingData(PerformanceDataHandle: CValuesRef&lt;*&gt;?, Flags: UInt, PerformanceData: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-readthreadprofilingdata">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="PMCCounter"><code>const val PMCCounter: Int = 0</code></div>
+<div class="d" id="MaxHardwareCounterType"><code>const val MaxHardwareCounterType: Int = 1</code></div>
+</main>
+</body>
+</html>

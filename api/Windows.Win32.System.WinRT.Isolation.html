@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.WinRT.Isolation</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.WinRT.Isolation</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-winrt-isolation:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.winrt.isolation.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="IIsolatedEnvironmentInterop"><code>open class IIsolatedEnvironmentInterop(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetHostHwndInterop(containerHwnd: CPointer&lt;*&gt;?, hostHwnd: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetHostHwndInterop(containerHwnd: CValuesRef&lt;*&gt;?, hostHwnd: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IIsolatedEnvironmentInterop.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIsolatedEnvironmentInteropImpl"><code>interface IIsolatedEnvironmentInteropImpl</code><ul><li><code>fun GetHostHwndInterop(containerHwnd: COpaquePointer?, hostHwnd: COpaquePointer?): Int</code></li><li><code>IIsolatedEnvironmentInteropImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IIsolatedEnvironmentInteropImpl.face: ComFace</code></li></ul></div>
+</main>
+</body>
+</html>

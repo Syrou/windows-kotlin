@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.Pwm</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.Pwm</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-pwm:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.pwm.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="PWM_CONTROLLER_GET_ACTUAL_PERIOD_OUTPUT"><code>class PWM_CONTROLLER_GET_ACTUAL_PERIOD_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/DevIO/pwm-controller-get-actual-period-output">Microsoft</a><ul><li><code>var ActualPeriod: ULong</code></li></ul></div>
+<div class="d" id="PWM_CONTROLLER_INFO"><code>class PWM_CONTROLLER_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ns-pwm-pwm_controller_info">Microsoft</a><ul><li><code>var Size: ULong</code></li><li><code>var PinCount: UInt</code></li><li><code>var MinimumPeriod: ULong</code></li><li><code>var MaximumPeriod: ULong</code></li></ul></div>
+<div class="d" id="PWM_CONTROLLER_SET_DESIRED_PERIOD_INPUT"><code>class PWM_CONTROLLER_SET_DESIRED_PERIOD_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ns-pwm-pwm_controller_set_desired_period_input">Microsoft</a><ul><li><code>var DesiredPeriod: ULong</code></li></ul></div>
+<div class="d" id="PWM_CONTROLLER_SET_DESIRED_PERIOD_OUTPUT"><code>class PWM_CONTROLLER_SET_DESIRED_PERIOD_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ns-pwm-pwm_controller_set_desired_period_output">Microsoft</a><ul><li><code>var ActualPeriod: ULong</code></li></ul></div>
+<div class="d" id="PWM_PIN_GET_ACTIVE_DUTY_CYCLE_PERCENTAGE_OUTPUT"><code>class PWM_PIN_GET_ACTIVE_DUTY_CYCLE_PERCENTAGE_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/DevIO/pwm-pin-get-active-duty-cycle-percentage-output">Microsoft</a><ul><li><code>var Percentage: ULong</code></li></ul></div>
+<div class="d" id="PWM_PIN_GET_POLARITY_OUTPUT"><code>class PWM_PIN_GET_POLARITY_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/DevIO/pwm-pin-get-polarity-output">Microsoft</a><ul><li><code>var Polarity: Int</code></li></ul></div>
+<div class="d" id="PWM_PIN_IS_STARTED_OUTPUT"><code>class PWM_PIN_IS_STARTED_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/DevIO/pwm-pin-is-started-output">Microsoft</a><ul><li><code>var IsStarted: UByte</code></li></ul></div>
+<div class="d" id="PWM_PIN_SET_ACTIVE_DUTY_CYCLE_PERCENTAGE_INPUT"><code>class PWM_PIN_SET_ACTIVE_DUTY_CYCLE_PERCENTAGE_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/DevIO/pwm-pin-set-active-duty-cycle-percentage-input">Microsoft</a><ul><li><code>var Percentage: ULong</code></li></ul></div>
+<div class="d" id="PWM_PIN_SET_POLARITY_INPUT"><code>class PWM_PIN_SET_POLARITY_INPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ns-pwm-pwm_pin_set_polarity_input">Microsoft</a><ul><li><code>var Polarity: Int</code></li></ul></div>
+<div class="d" id="PWM_POLARITY"><code>typealias PWM_POLARITY = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ne-pwm-pwm_polarity">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="GUID_DEVINTERFACE_PWM_CONTROLLER"><code>val GUID_DEVINTERFACE_PWM_CONTROLLER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVINTERFACE_PWM_CONTROLLER_WSZ"><code>const val GUID_DEVINTERFACE_PWM_CONTROLLER_WSZ: String = &quot;{60824B4C-EED1-4C9C-B49C-1B961461A819}&quot;</code></div>
+<div class="d" id="IOCTL_PWM_CONTROLLER_GET_INFO"><code>const val IOCTL_PWM_CONTROLLER_GET_INFO: UInt = 0x40000u</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ni-pwm-ioctl_pwm_controller_get_info">Microsoft</a></div>
+<div class="d" id="IOCTL_PWM_CONTROLLER_GET_ACTUAL_PERIOD"><code>const val IOCTL_PWM_CONTROLLER_GET_ACTUAL_PERIOD: UInt = 0x40004u</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ni-pwm-ioctl_pwm_controller_get_actual_period">Microsoft</a></div>
+<div class="d" id="IOCTL_PWM_CONTROLLER_SET_DESIRED_PERIOD"><code>const val IOCTL_PWM_CONTROLLER_SET_DESIRED_PERIOD: UInt = 0x48008u</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ni-pwm-ioctl_pwm_controller_set_desired_period">Microsoft</a></div>
+<div class="d" id="IOCTL_PWM_PIN_GET_ACTIVE_DUTY_CYCLE_PERCENTAGE"><code>const val IOCTL_PWM_PIN_GET_ACTIVE_DUTY_CYCLE_PERCENTAGE: UInt = 0x40190u</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ni-pwm-ioctl_pwm_pin_get_active_duty_cycle_percentage">Microsoft</a></div>
+<div class="d" id="IOCTL_PWM_PIN_SET_ACTIVE_DUTY_CYCLE_PERCENTAGE"><code>const val IOCTL_PWM_PIN_SET_ACTIVE_DUTY_CYCLE_PERCENTAGE: UInt = 0x48194u</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ni-pwm-ioctl_pwm_pin_set_active_duty_cycle_percentage">Microsoft</a></div>
+<div class="d" id="IOCTL_PWM_PIN_GET_POLARITY"><code>const val IOCTL_PWM_PIN_GET_POLARITY: UInt = 0x40198u</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ni-pwm-ioctl_pwm_pin_get_polarity">Microsoft</a></div>
+<div class="d" id="IOCTL_PWM_PIN_SET_POLARITY"><code>const val IOCTL_PWM_PIN_SET_POLARITY: UInt = 0x4819cu</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ni-pwm-ioctl_pwm_pin_set_polarity">Microsoft</a></div>
+<div class="d" id="IOCTL_PWM_PIN_START"><code>const val IOCTL_PWM_PIN_START: UInt = 0x481a3u</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ni-pwm-ioctl_pwm_pin_start">Microsoft</a></div>
+<div class="d" id="IOCTL_PWM_PIN_STOP"><code>const val IOCTL_PWM_PIN_STOP: UInt = 0x481a7u</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ni-pwm-ioctl_pwm_pin_stop">Microsoft</a></div>
+<div class="d" id="IOCTL_PWM_PIN_IS_STARTED"><code>const val IOCTL_PWM_PIN_IS_STARTED: UInt = 0x401a8u</code> <a href="https://learn.microsoft.com/windows/win32/api/pwm/ni-pwm-ioctl_pwm_pin_is_started">Microsoft</a></div>
+<div class="d" id="PWM_IOCTL_ID_CONTROLLER_GET_INFO"><code>const val PWM_IOCTL_ID_CONTROLLER_GET_INFO: Int = 0</code></div>
+<div class="d" id="PWM_IOCTL_ID_CONTROLLER_GET_ACTUAL_PERIOD"><code>const val PWM_IOCTL_ID_CONTROLLER_GET_ACTUAL_PERIOD: Int = 1</code></div>
+<div class="d" id="PWM_IOCTL_ID_CONTROLLER_SET_DESIRED_PERIOD"><code>const val PWM_IOCTL_ID_CONTROLLER_SET_DESIRED_PERIOD: Int = 2</code></div>
+<div class="d" id="PWM_IOCTL_ID_PIN_GET_ACTIVE_DUTY_CYCLE_PERCENTAGE"><code>const val PWM_IOCTL_ID_PIN_GET_ACTIVE_DUTY_CYCLE_PERCENTAGE: Int = 100</code></div>
+<div class="d" id="PWM_IOCTL_ID_PIN_SET_ACTIVE_DUTY_CYCLE_PERCENTAGE"><code>const val PWM_IOCTL_ID_PIN_SET_ACTIVE_DUTY_CYCLE_PERCENTAGE: Int = 101</code></div>
+<div class="d" id="PWM_IOCTL_ID_PIN_GET_POLARITY"><code>const val PWM_IOCTL_ID_PIN_GET_POLARITY: Int = 102</code></div>
+<div class="d" id="PWM_IOCTL_ID_PIN_SET_POLARITY"><code>const val PWM_IOCTL_ID_PIN_SET_POLARITY: Int = 103</code></div>
+<div class="d" id="PWM_IOCTL_ID_PIN_START"><code>const val PWM_IOCTL_ID_PIN_START: Int = 104</code></div>
+<div class="d" id="PWM_IOCTL_ID_PIN_STOP"><code>const val PWM_IOCTL_ID_PIN_STOP: Int = 105</code></div>
+<div class="d" id="PWM_IOCTL_ID_PIN_IS_STARTED"><code>const val PWM_IOCTL_ID_PIN_IS_STARTED: Int = 106</code></div>
+<div class="d" id="PWM_ACTIVE_HIGH"><code>const val PWM_ACTIVE_HIGH: Int = 0</code></div>
+<div class="d" id="PWM_ACTIVE_LOW"><code>const val PWM_ACTIVE_LOW: Int = 1</code></div>
+</main>
+</body>
+</html>

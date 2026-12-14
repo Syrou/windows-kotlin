@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.NetworkManagement.WindowsNetworkVirtualization</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.NetworkManagement.WindowsNetworkVirtualization</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networkmanagement-windowsnetworkvirtualization:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networkmanagement.windowsnetworkvirtualization.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="WNV_CA_NOTIFICATION_TYPE"><code>typealias WNV_CA_NOTIFICATION_TYPE = Int</code></div>
+<div class="d" id="WNV_CUSTOMER_ADDRESS_CHANGE_PARAM"><code>class WNV_CUSTOMER_ADDRESS_CHANGE_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val MACAddress: windows.win32.networking.winsock.DL_EUI48</code></li><li><code>var CAFamily: UShort</code></li><li><code>val CA: WNV_IP_ADDRESS</code></li><li><code>var VirtualSubnetId: UInt</code></li><li><code>var PAFamily: UShort</code></li><li><code>val PA: WNV_IP_ADDRESS</code></li><li><code>var NotificationReason: Int</code></li></ul></div>
+<div class="d" id="WNV_IP_ADDRESS"><code>class WNV_IP_ADDRESS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/ns-wnvapi-wnv_ip_address">Microsoft</a><ul><li><code>class _IP_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val IP: _IP_e__Union</code></li></ul></div>
+<div class="d" id="WNV_NOTIFICATION_PARAM"><code>class WNV_NOTIFICATION_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/ns-wnvapi-wnv_notification_param">Microsoft</a><ul><li><code>val Header: WNV_OBJECT_HEADER</code></li><li><code>var NotificationType: Int</code></li><li><code>var PendingNotifications: UInt</code></li><li><code>var Buffer: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WNV_NOTIFICATION_TYPE"><code>typealias WNV_NOTIFICATION_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/ne-wnvapi-wnv_notification_type">Microsoft</a></div>
+<div class="d" id="WNV_OBJECT_CHANGE_PARAM"><code>class WNV_OBJECT_CHANGE_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/ns-wnvapi-wnv_object_change_param">Microsoft</a><ul><li><code>class _ObjectParam_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var ObjectType: Int</code></li><li><code>val ObjectParam: _ObjectParam_e__Union</code></li></ul></div>
+<div class="d" id="WNV_OBJECT_HEADER"><code>class WNV_OBJECT_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/ns-wnvapi-wnv_object_header">Microsoft</a><ul><li><code>var MajorVersion: UByte</code></li><li><code>var MinorVersion: UByte</code></li><li><code>var Size: UInt</code></li></ul></div>
+<div class="d" id="WNV_OBJECT_TYPE"><code>typealias WNV_OBJECT_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/ne-wnvapi-wnv_object_type">Microsoft</a></div>
+<div class="d" id="WNV_POLICY_MISMATCH_PARAM"><code>class WNV_POLICY_MISMATCH_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/ns-wnvapi-wnv_policy_mismatch_param">Microsoft</a><ul><li><code>var CAFamily: UShort</code></li><li><code>var PAFamily: UShort</code></li><li><code>var VirtualSubnetId: UInt</code></li><li><code>val CA: WNV_IP_ADDRESS</code></li><li><code>val PA: WNV_IP_ADDRESS</code></li></ul></div>
+<div class="d" id="WNV_PROVIDER_ADDRESS_CHANGE_PARAM"><code>class WNV_PROVIDER_ADDRESS_CHANGE_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/ns-wnvapi-wnv_provider_address_change_param">Microsoft</a><ul><li><code>var PAFamily: UShort</code></li><li><code>val PA: WNV_IP_ADDRESS</code></li><li><code>var AddressState: Int</code></li></ul></div>
+<div class="d" id="WNV_REDIRECT_PARAM"><code>class WNV_REDIRECT_PARAM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/ns-wnvapi-wnv_redirect_param">Microsoft</a><ul><li><code>var CAFamily: UShort</code></li><li><code>var PAFamily: UShort</code></li><li><code>var NewPAFamily: UShort</code></li><li><code>var VirtualSubnetId: UInt</code></li><li><code>val CA: WNV_IP_ADDRESS</code></li><li><code>val PA: WNV_IP_ADDRESS</code></li><li><code>val NewPA: WNV_IP_ADDRESS</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="WnvOpen"><code>fun WnvOpen(): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/nf-wnvapi-wnvopen">Microsoft</a></div>
+<div class="d" id="WnvRequestNotification"><code>fun WnvRequestNotification(WnvHandle: CPointer&lt;*&gt;?, NotificationParam: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?, BytesTransferred: CPointer&lt;*&gt;?): UInt<br>fun WnvRequestNotification(WnvHandle: CValuesRef&lt;*&gt;?, NotificationParam: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?, BytesTransferred: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wnvapi/nf-wnvapi-wnvrequestnotification">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="WNV_API_MAJOR_VERSION_1"><code>const val WNV_API_MAJOR_VERSION_1: UInt = 0x1u</code></div>
+<div class="d" id="WNV_API_MINOR_VERSION_0"><code>const val WNV_API_MINOR_VERSION_0: UInt = 0x0u</code></div>
+<div class="d" id="WnvCustomerAddressAdded"><code>const val WnvCustomerAddressAdded: Int = 0</code></div>
+<div class="d" id="WnvCustomerAddressDeleted"><code>const val WnvCustomerAddressDeleted: Int = 1</code></div>
+<div class="d" id="WnvCustomerAddressMoved"><code>const val WnvCustomerAddressMoved: Int = 2</code></div>
+<div class="d" id="WnvCustomerAddressMax"><code>const val WnvCustomerAddressMax: Int = 3</code></div>
+<div class="d" id="WnvPolicyMismatchType"><code>const val WnvPolicyMismatchType: Int = 0</code></div>
+<div class="d" id="WnvRedirectType"><code>const val WnvRedirectType: Int = 1</code></div>
+<div class="d" id="WnvObjectChangeType"><code>const val WnvObjectChangeType: Int = 2</code></div>
+<div class="d" id="WnvNotificationTypeMax"><code>const val WnvNotificationTypeMax: Int = 3</code></div>
+<div class="d" id="WnvProviderAddressType"><code>const val WnvProviderAddressType: Int = 0</code></div>
+<div class="d" id="WnvCustomerAddressType"><code>const val WnvCustomerAddressType: Int = 1</code></div>
+<div class="d" id="WnvObjectTypeMax"><code>const val WnvObjectTypeMax: Int = 2</code></div>
+</main>
+</body>
+</html>

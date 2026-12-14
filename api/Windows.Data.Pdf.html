@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Data.Pdf</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Data.Pdf</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-data-pdf:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.data.pdf.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.data.pdf">Microsoft's documentation of Windows.Data.Pdf</a></p>
+<h2>Types</h2>
+<div class="d" id="PdfDocument"><code>class PdfDocument(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Data.Pdf.PdfDocument">Microsoft</a><ul><li><code>fun getPage(pageIndex: UInt): windows.data.pdf.PdfPage?</code></li><li><code>val pageCount: UInt</code></li><li><code>val isPasswordProtected: Boolean</code></li><li><code>PdfDocument.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PdfPage"><code>class PdfPage(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Data.Pdf.PdfPage">Microsoft</a><ul><li><code>val index: UInt</code></li><li><code>val size: windows.foundation.Size</code></li><li><code>val dimensions: windows.data.pdf.PdfPageDimensions?</code></li><li><code>val rotation: Int</code></li><li><code>val preferredZoom: Float</code></li><li><code>fun close(): Unit</code></li><li><code>PdfPage.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PdfPageDimensions"><code>class PdfPageDimensions(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Data.Pdf.PdfPageDimensions">Microsoft</a><ul><li><code>val mediaBox: windows.foundation.Rect</code></li><li><code>val cropBox: windows.foundation.Rect</code></li><li><code>val bleedBox: windows.foundation.Rect</code></li><li><code>val trimBox: windows.foundation.Rect</code></li><li><code>val artBox: windows.foundation.Rect</code></li><li><code>PdfPageDimensions.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PdfPageRenderOptions"><code>class PdfPageRenderOptions(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Data.Pdf.PdfPageRenderOptions">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var sourceRect: windows.foundation.Rect</code></li><li><code>var destinationWidth: UInt</code></li><li><code>var destinationHeight: UInt</code></li><li><code>var backgroundColor: windows.ui.Color</code></li><li><code>var isIgnoringHighContrast: Boolean</code></li><li><code>PdfPageRenderOptions.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PdfPageRotation"><code>object PdfPageRotation</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Data.Pdf.PdfPageRotation">Microsoft</a><ul><li><code>const val Normal: Int = 0</code></li><li><code>const val Rotate90: Int = 1</code></li><li><code>const val Rotate180: Int = 2</code></li><li><code>const val Rotate270: Int = 3</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_PdfDocument"><code>val IID_IAsyncOperation_PdfDocument: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

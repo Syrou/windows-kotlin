@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.Communication</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.Communication</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-communication:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.communication.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CLEAR_COMM_ERROR_FLAGS"><code>typealias CLEAR_COMM_ERROR_FLAGS = UInt</code></div>
+<div class="d" id="COMMCONFIG"><code>class COMMCONFIG(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-commconfig">Microsoft</a><ul><li><code>var dwSize: UInt</code></li><li><code>var wVersion: UShort</code></li><li><code>var wReserved: UShort</code></li><li><code>val dcb: DCB</code></li><li><code>var dwProviderSubType: UInt</code></li><li><code>var dwProviderOffset: UInt</code></li><li><code>var dwProviderSize: UInt</code></li><li><code>val wcProviderData: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="COMMPROP"><code>class COMMPROP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-commprop">Microsoft</a><ul><li><code>var wPacketLength: UShort</code></li><li><code>var wPacketVersion: UShort</code></li><li><code>var dwServiceMask: UInt</code></li><li><code>var dwReserved1: UInt</code></li><li><code>var dwMaxTxQueue: UInt</code></li><li><code>var dwMaxRxQueue: UInt</code></li><li><code>var dwMaxBaud: UInt</code></li><li><code>var dwProvSubType: UInt</code></li><li><code>var dwProvCapabilities: UInt</code></li><li><code>var dwSettableParams: UInt</code></li><li><code>var dwSettableBaud: UInt</code></li><li><code>var wSettableData: UShort</code></li><li><code>var wSettableStopParity: UShort</code></li><li><code>var dwCurrentTxQueue: UInt</code></li><li><code>var dwCurrentRxQueue: UInt</code></li><li><code>var dwProvSpec1: UInt</code></li><li><code>var dwProvSpec2: UInt</code></li><li><code>val wcProvChar: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="COMMPROP_STOP_PARITY"><code>typealias COMMPROP_STOP_PARITY = UShort</code></div>
+<div class="d" id="COMMTIMEOUTS"><code>class COMMTIMEOUTS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-commtimeouts">Microsoft</a><ul><li><code>var ReadIntervalTimeout: UInt</code></li><li><code>var ReadTotalTimeoutMultiplier: UInt</code></li><li><code>var ReadTotalTimeoutConstant: UInt</code></li><li><code>var WriteTotalTimeoutMultiplier: UInt</code></li><li><code>var WriteTotalTimeoutConstant: UInt</code></li></ul></div>
+<div class="d" id="COMM_EVENT_MASK"><code>typealias COMM_EVENT_MASK = UInt</code></div>
+<div class="d" id="COMSTAT"><code>class COMSTAT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-comstat">Microsoft</a><ul><li><code>var _bitfield: UInt</code></li><li><code>var cbInQue: UInt</code></li><li><code>var cbOutQue: UInt</code></li></ul></div>
+<div class="d" id="DCB"><code>class DCB(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-dcb">Microsoft</a><ul><li><code>var DCBlength: UInt</code></li><li><code>var BaudRate: UInt</code></li><li><code>var _bitfield: UInt</code></li><li><code>var wReserved: UShort</code></li><li><code>var XonLim: UShort</code></li><li><code>var XoffLim: UShort</code></li><li><code>var ByteSize: UByte</code></li><li><code>var Parity: UByte</code></li><li><code>var StopBits: UByte</code></li><li><code>var XonChar: Byte</code></li><li><code>var XoffChar: Byte</code></li><li><code>var ErrorChar: Byte</code></li><li><code>var EofChar: Byte</code></li><li><code>var EvtChar: Byte</code></li><li><code>var wReserved1: UShort</code></li></ul></div>
+<div class="d" id="DCB_PARITY"><code>typealias DCB_PARITY = UByte</code></div>
+<div class="d" id="DCB_STOP_BITS"><code>typealias DCB_STOP_BITS = UByte</code></div>
+<div class="d" id="ESCAPE_COMM_FUNCTION"><code>typealias ESCAPE_COMM_FUNCTION = UInt</code></div>
+<div class="d" id="MODEMDEVCAPS"><code>class MODEMDEVCAPS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mcx/ns-mcx-modemdevcaps">Microsoft</a><ul><li><code>var dwActualSize: UInt</code></li><li><code>var dwRequiredSize: UInt</code></li><li><code>var dwDevSpecificOffset: UInt</code></li><li><code>var dwDevSpecificSize: UInt</code></li><li><code>var dwModemProviderVersion: UInt</code></li><li><code>var dwModemManufacturerOffset: UInt</code></li><li><code>var dwModemManufacturerSize: UInt</code></li><li><code>var dwModemModelOffset: UInt</code></li><li><code>var dwModemModelSize: UInt</code></li><li><code>var dwModemVersionOffset: UInt</code></li><li><code>var dwModemVersionSize: UInt</code></li><li><code>var dwDialOptions: UInt</code></li><li><code>var dwCallSetupFailTimer: UInt</code></li><li><code>var dwInactivityTimeout: UInt</code></li><li><code>var dwSpeakerVolume: UInt</code></li><li><code>var dwSpeakerMode: UInt</code></li><li><code>var dwModemOptions: UInt</code></li><li><code>var dwMaxDTERate: UInt</code></li><li><code>var dwMaxDCERate: UInt</code></li><li><code>val abVariablePortion: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="MODEMDEVCAPS_DIAL_OPTIONS"><code>typealias MODEMDEVCAPS_DIAL_OPTIONS = UInt</code></div>
+<div class="d" id="MODEMDEVCAPS_SPEAKER_MODE"><code>typealias MODEMDEVCAPS_SPEAKER_MODE = UInt</code></div>
+<div class="d" id="MODEMDEVCAPS_SPEAKER_VOLUME"><code>typealias MODEMDEVCAPS_SPEAKER_VOLUME = UInt</code></div>
+<div class="d" id="MODEMSETTINGS"><code>class MODEMSETTINGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/mcx/ns-mcx-modemsettings">Microsoft</a><ul><li><code>var dwActualSize: UInt</code></li><li><code>var dwRequiredSize: UInt</code></li><li><code>var dwDevSpecificOffset: UInt</code></li><li><code>var dwDevSpecificSize: UInt</code></li><li><code>var dwCallSetupFailTimer: UInt</code></li><li><code>var dwInactivityTimeout: UInt</code></li><li><code>var dwSpeakerVolume: UInt</code></li><li><code>var dwSpeakerMode: UInt</code></li><li><code>var dwPreferredModemOptions: UInt</code></li><li><code>var dwNegotiatedModemOptions: UInt</code></li><li><code>var dwNegotiatedDCERate: UInt</code></li><li><code>val abVariablePortion: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="MODEMSETTINGS_SPEAKER_MODE"><code>typealias MODEMSETTINGS_SPEAKER_MODE = UInt</code></div>
+<div class="d" id="MODEM_SPEAKER_VOLUME"><code>typealias MODEM_SPEAKER_VOLUME = UInt</code></div>
+<div class="d" id="MODEM_STATUS_FLAGS"><code>typealias MODEM_STATUS_FLAGS = UInt</code></div>
+<div class="d" id="PURGE_COMM_FLAGS"><code>typealias PURGE_COMM_FLAGS = UInt</code></div>
+<h2>Functions</h2>
+<div class="d" id="ClearCommBreak"><code>fun ClearCommBreak(hFile: CPointer&lt;*&gt;?): Int<br>fun ClearCommBreak(hFile: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-clearcommbreak">Microsoft</a></div>
+<div class="d" id="ClearCommError"><code>fun ClearCommError(hFile: CPointer&lt;*&gt;?, lpErrors: CPointer&lt;*&gt;?, lpStat: CPointer&lt;*&gt;?): Int<br>fun ClearCommError(hFile: CValuesRef&lt;*&gt;?, lpErrors: CValuesRef&lt;*&gt;?, lpStat: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-clearcommerror">Microsoft</a></div>
+<div class="d" id="SetupComm"><code>fun SetupComm(hFile: CPointer&lt;*&gt;?, dwInQueue: UInt, dwOutQueue: UInt): Int<br>fun SetupComm(hFile: CValuesRef&lt;*&gt;?, dwInQueue: UInt, dwOutQueue: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setupcomm">Microsoft</a></div>
+<div class="d" id="EscapeCommFunction"><code>fun EscapeCommFunction(hFile: CPointer&lt;*&gt;?, dwFunc: UInt): Int<br>fun EscapeCommFunction(hFile: CValuesRef&lt;*&gt;?, dwFunc: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-escapecommfunction">Microsoft</a></div>
+<div class="d" id="GetCommConfig"><code>fun GetCommConfig(hCommDev: CPointer&lt;*&gt;?, lpCC: CPointer&lt;*&gt;?, lpdwSize: CPointer&lt;*&gt;?): Int<br>fun GetCommConfig(hCommDev: CValuesRef&lt;*&gt;?, lpCC: CValuesRef&lt;*&gt;?, lpdwSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcommconfig">Microsoft</a></div>
+<div class="d" id="GetCommMask"><code>fun GetCommMask(hFile: CPointer&lt;*&gt;?, lpEvtMask: CPointer&lt;*&gt;?): Int<br>fun GetCommMask(hFile: CValuesRef&lt;*&gt;?, lpEvtMask: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcommmask">Microsoft</a></div>
+<div class="d" id="GetCommProperties"><code>fun GetCommProperties(hFile: CPointer&lt;*&gt;?, lpCommProp: CPointer&lt;*&gt;?): Int<br>fun GetCommProperties(hFile: CValuesRef&lt;*&gt;?, lpCommProp: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcommproperties">Microsoft</a></div>
+<div class="d" id="GetCommModemStatus"><code>fun GetCommModemStatus(hFile: CPointer&lt;*&gt;?, lpModemStat: CPointer&lt;*&gt;?): Int<br>fun GetCommModemStatus(hFile: CValuesRef&lt;*&gt;?, lpModemStat: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcommmodemstatus">Microsoft</a></div>
+<div class="d" id="GetCommState"><code>fun GetCommState(hFile: CPointer&lt;*&gt;?, lpDCB: CPointer&lt;*&gt;?): Int<br>fun GetCommState(hFile: CValuesRef&lt;*&gt;?, lpDCB: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcommstate">Microsoft</a></div>
+<div class="d" id="GetCommTimeouts"><code>fun GetCommTimeouts(hFile: CPointer&lt;*&gt;?, lpCommTimeouts: CPointer&lt;*&gt;?): Int<br>fun GetCommTimeouts(hFile: CValuesRef&lt;*&gt;?, lpCommTimeouts: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcommtimeouts">Microsoft</a></div>
+<div class="d" id="PurgeComm"><code>fun PurgeComm(hFile: CPointer&lt;*&gt;?, dwFlags: UInt): Int<br>fun PurgeComm(hFile: CValuesRef&lt;*&gt;?, dwFlags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-purgecomm">Microsoft</a></div>
+<div class="d" id="SetCommBreak"><code>fun SetCommBreak(hFile: CPointer&lt;*&gt;?): Int<br>fun SetCommBreak(hFile: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setcommbreak">Microsoft</a></div>
+<div class="d" id="SetCommConfig"><code>fun SetCommConfig(hCommDev: CPointer&lt;*&gt;?, lpCC: CPointer&lt;*&gt;?, dwSize: UInt): Int<br>fun SetCommConfig(hCommDev: CValuesRef&lt;*&gt;?, lpCC: CValuesRef&lt;*&gt;?, dwSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setcommconfig">Microsoft</a></div>
+<div class="d" id="SetCommMask"><code>fun SetCommMask(hFile: CPointer&lt;*&gt;?, dwEvtMask: UInt): Int<br>fun SetCommMask(hFile: CValuesRef&lt;*&gt;?, dwEvtMask: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setcommmask">Microsoft</a></div>
+<div class="d" id="SetCommState"><code>fun SetCommState(hFile: CPointer&lt;*&gt;?, lpDCB: CPointer&lt;*&gt;?): Int<br>fun SetCommState(hFile: CValuesRef&lt;*&gt;?, lpDCB: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setcommstate">Microsoft</a></div>
+<div class="d" id="SetCommTimeouts"><code>fun SetCommTimeouts(hFile: CPointer&lt;*&gt;?, lpCommTimeouts: CPointer&lt;*&gt;?): Int<br>fun SetCommTimeouts(hFile: CValuesRef&lt;*&gt;?, lpCommTimeouts: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setcommtimeouts">Microsoft</a></div>
+<div class="d" id="TransmitCommChar"><code>fun TransmitCommChar(hFile: CPointer&lt;*&gt;?, cChar: Byte): Int<br>fun TransmitCommChar(hFile: CValuesRef&lt;*&gt;?, cChar: Byte): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-transmitcommchar">Microsoft</a></div>
+<div class="d" id="WaitCommEvent"><code>fun WaitCommEvent(hFile: CPointer&lt;*&gt;?, lpEvtMask: CPointer&lt;*&gt;?, lpOverlapped: CPointer&lt;*&gt;?): Int<br>fun WaitCommEvent(hFile: CValuesRef&lt;*&gt;?, lpEvtMask: CValuesRef&lt;*&gt;?, lpOverlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-waitcommevent">Microsoft</a></div>
+<div class="d" id="OpenCommPort"><code>fun OpenCommPort(uPortNumber: UInt, dwDesiredAccess: UInt, dwFlagsAndAttributes: UInt): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-opencommport">Microsoft</a></div>
+<div class="d" id="GetCommPorts"><code>fun GetCommPorts(lpPortNumbers: CPointer&lt;*&gt;?, uPortNumbersCount: UInt, puPortNumbersFound: CPointer&lt;*&gt;?): UInt<br>fun GetCommPorts(lpPortNumbers: CValuesRef&lt;*&gt;?, uPortNumbersCount: UInt, puPortNumbersFound: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcommports">Microsoft</a></div>
+<div class="d" id="BuildCommDCBA"><code>fun BuildCommDCBA(lpDef: CPointer&lt;*&gt;?, lpDCB: CPointer&lt;*&gt;?): Int<br>fun BuildCommDCBA(lpDef: CValuesRef&lt;*&gt;?, lpDCB: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-buildcommdcba">Microsoft</a></div>
+<div class="d" id="BuildCommDCBW"><code>fun BuildCommDCBW(lpDef: CPointer&lt;*&gt;?, lpDCB: CPointer&lt;*&gt;?): Int<br>fun BuildCommDCBW(lpDef: CValuesRef&lt;*&gt;?, lpDCB: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-buildcommdcbw">Microsoft</a></div>
+<div class="d" id="BuildCommDCBAndTimeoutsA"><code>fun BuildCommDCBAndTimeoutsA(lpDef: CPointer&lt;*&gt;?, lpDCB: CPointer&lt;*&gt;?, lpCommTimeouts: CPointer&lt;*&gt;?): Int<br>fun BuildCommDCBAndTimeoutsA(lpDef: CValuesRef&lt;*&gt;?, lpDCB: CValuesRef&lt;*&gt;?, lpCommTimeouts: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-buildcommdcbandtimeoutsa">Microsoft</a></div>
+<div class="d" id="BuildCommDCBAndTimeoutsW"><code>fun BuildCommDCBAndTimeoutsW(lpDef: CPointer&lt;*&gt;?, lpDCB: CPointer&lt;*&gt;?, lpCommTimeouts: CPointer&lt;*&gt;?): Int<br>fun BuildCommDCBAndTimeoutsW(lpDef: CValuesRef&lt;*&gt;?, lpDCB: CValuesRef&lt;*&gt;?, lpCommTimeouts: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-buildcommdcbandtimeoutsw">Microsoft</a></div>
+<div class="d" id="CommConfigDialogA"><code>fun CommConfigDialogA(lpszName: CPointer&lt;*&gt;?, hWnd: CPointer&lt;*&gt;?, lpCC: CPointer&lt;*&gt;?): Int<br>fun CommConfigDialogA(lpszName: CValuesRef&lt;*&gt;?, hWnd: CValuesRef&lt;*&gt;?, lpCC: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-commconfigdialoga">Microsoft</a></div>
+<div class="d" id="CommConfigDialogW"><code>fun CommConfigDialogW(lpszName: CPointer&lt;*&gt;?, hWnd: CPointer&lt;*&gt;?, lpCC: CPointer&lt;*&gt;?): Int<br>fun CommConfigDialogW(lpszName: CValuesRef&lt;*&gt;?, hWnd: CValuesRef&lt;*&gt;?, lpCC: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-commconfigdialogw">Microsoft</a></div>
+<div class="d" id="GetDefaultCommConfigA"><code>fun GetDefaultCommConfigA(lpszName: CPointer&lt;*&gt;?, lpCC: CPointer&lt;*&gt;?, lpdwSize: CPointer&lt;*&gt;?): Int<br>fun GetDefaultCommConfigA(lpszName: CValuesRef&lt;*&gt;?, lpCC: CValuesRef&lt;*&gt;?, lpdwSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getdefaultcommconfiga">Microsoft</a></div>
+<div class="d" id="GetDefaultCommConfigW"><code>fun GetDefaultCommConfigW(lpszName: CPointer&lt;*&gt;?, lpCC: CPointer&lt;*&gt;?, lpdwSize: CPointer&lt;*&gt;?): Int<br>fun GetDefaultCommConfigW(lpszName: CValuesRef&lt;*&gt;?, lpCC: CValuesRef&lt;*&gt;?, lpdwSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getdefaultcommconfigw">Microsoft</a></div>
+<div class="d" id="SetDefaultCommConfigA"><code>fun SetDefaultCommConfigA(lpszName: CPointer&lt;*&gt;?, lpCC: CPointer&lt;*&gt;?, dwSize: UInt): Int<br>fun SetDefaultCommConfigA(lpszName: CValuesRef&lt;*&gt;?, lpCC: CValuesRef&lt;*&gt;?, dwSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setdefaultcommconfiga">Microsoft</a></div>
+<div class="d" id="SetDefaultCommConfigW"><code>fun SetDefaultCommConfigW(lpszName: CPointer&lt;*&gt;?, lpCC: CPointer&lt;*&gt;?, dwSize: UInt): Int<br>fun SetDefaultCommConfigW(lpszName: CValuesRef&lt;*&gt;?, lpCC: CValuesRef&lt;*&gt;?, dwSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setdefaultcommconfigw">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="MDM_COMPRESSION"><code>const val MDM_COMPRESSION: UInt = 0x1u</code></div>
+<div class="d" id="MDM_ERROR_CONTROL"><code>const val MDM_ERROR_CONTROL: UInt = 0x2u</code></div>
+<div class="d" id="MDM_FORCED_EC"><code>const val MDM_FORCED_EC: UInt = 0x4u</code></div>
+<div class="d" id="MDM_CELLULAR"><code>const val MDM_CELLULAR: UInt = 0x8u</code></div>
+<div class="d" id="MDM_FLOWCONTROL_HARD"><code>const val MDM_FLOWCONTROL_HARD: UInt = 0x10u</code></div>
+<div class="d" id="MDM_FLOWCONTROL_SOFT"><code>const val MDM_FLOWCONTROL_SOFT: UInt = 0x20u</code></div>
+<div class="d" id="MDM_CCITT_OVERRIDE"><code>const val MDM_CCITT_OVERRIDE: UInt = 0x40u</code></div>
+<div class="d" id="MDM_SPEED_ADJUST"><code>const val MDM_SPEED_ADJUST: UInt = 0x80u</code></div>
+<div class="d" id="MDM_TONE_DIAL"><code>const val MDM_TONE_DIAL: UInt = 0x100u</code></div>
+<div class="d" id="MDM_BLIND_DIAL"><code>const val MDM_BLIND_DIAL: UInt = 0x200u</code></div>
+<div class="d" id="MDM_V23_OVERRIDE"><code>const val MDM_V23_OVERRIDE: UInt = 0x400u</code></div>
+<div class="d" id="MDM_DIAGNOSTICS"><code>const val MDM_DIAGNOSTICS: UInt = 0x800u</code></div>
+<div class="d" id="MDM_MASK_BEARERMODE"><code>const val MDM_MASK_BEARERMODE: UInt = 0xf000u</code></div>
+<div class="d" id="MDM_SHIFT_BEARERMODE"><code>const val MDM_SHIFT_BEARERMODE: UInt = 0xcu</code></div>
+<div class="d" id="MDM_MASK_PROTOCOLID"><code>const val MDM_MASK_PROTOCOLID: UInt = 0xf0000u</code></div>
+<div class="d" id="MDM_SHIFT_PROTOCOLID"><code>const val MDM_SHIFT_PROTOCOLID: UInt = 0x10u</code></div>
+<div class="d" id="MDM_MASK_PROTOCOLDATA"><code>const val MDM_MASK_PROTOCOLDATA: UInt = 0xff00000u</code></div>
+<div class="d" id="MDM_SHIFT_PROTOCOLDATA"><code>const val MDM_SHIFT_PROTOCOLDATA: UInt = 0x14u</code></div>
+<div class="d" id="MDM_SHIFT_PROTOCOLINFO"><code>const val MDM_SHIFT_PROTOCOLINFO: UInt = 0x10u</code></div>
+<div class="d" id="MDM_SHIFT_EXTENDEDINFO"><code>const val MDM_SHIFT_EXTENDEDINFO: UInt = 0xcu</code></div>
+<div class="d" id="MDM_BEARERMODE_ANALOG"><code>const val MDM_BEARERMODE_ANALOG: UInt = 0x0u</code></div>
+<div class="d" id="MDM_BEARERMODE_ISDN"><code>const val MDM_BEARERMODE_ISDN: UInt = 0x1u</code></div>
+<div class="d" id="MDM_BEARERMODE_GSM"><code>const val MDM_BEARERMODE_GSM: UInt = 0x2u</code></div>
+<div class="d" id="MDM_PROTOCOLID_DEFAULT"><code>const val MDM_PROTOCOLID_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MDM_PROTOCOLID_HDLCPPP"><code>const val MDM_PROTOCOLID_HDLCPPP: UInt = 0x1u</code></div>
+<div class="d" id="MDM_PROTOCOLID_V128"><code>const val MDM_PROTOCOLID_V128: UInt = 0x2u</code></div>
+<div class="d" id="MDM_PROTOCOLID_X75"><code>const val MDM_PROTOCOLID_X75: UInt = 0x3u</code></div>
+<div class="d" id="MDM_PROTOCOLID_V110"><code>const val MDM_PROTOCOLID_V110: UInt = 0x4u</code></div>
+<div class="d" id="MDM_PROTOCOLID_V120"><code>const val MDM_PROTOCOLID_V120: UInt = 0x5u</code></div>
+<div class="d" id="MDM_PROTOCOLID_AUTO"><code>const val MDM_PROTOCOLID_AUTO: UInt = 0x6u</code></div>
+<div class="d" id="MDM_PROTOCOLID_ANALOG"><code>const val MDM_PROTOCOLID_ANALOG: UInt = 0x7u</code></div>
+<div class="d" id="MDM_PROTOCOLID_GPRS"><code>const val MDM_PROTOCOLID_GPRS: UInt = 0x8u</code></div>
+<div class="d" id="MDM_PROTOCOLID_PIAFS"><code>const val MDM_PROTOCOLID_PIAFS: UInt = 0x9u</code></div>
+<div class="d" id="MDM_SHIFT_HDLCPPP_SPEED"><code>const val MDM_SHIFT_HDLCPPP_SPEED: UInt = 0x0u</code></div>
+<div class="d" id="MDM_MASK_HDLCPPP_SPEED"><code>const val MDM_MASK_HDLCPPP_SPEED: UInt = 0x7u</code></div>
+<div class="d" id="MDM_HDLCPPP_SPEED_DEFAULT"><code>const val MDM_HDLCPPP_SPEED_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MDM_HDLCPPP_SPEED_64K"><code>const val MDM_HDLCPPP_SPEED_64K: UInt = 0x1u</code></div>
+<div class="d" id="MDM_HDLCPPP_SPEED_56K"><code>const val MDM_HDLCPPP_SPEED_56K: UInt = 0x2u</code></div>
+<div class="d" id="MDM_SHIFT_HDLCPPP_AUTH"><code>const val MDM_SHIFT_HDLCPPP_AUTH: UInt = 0x3u</code></div>
+<div class="d" id="MDM_MASK_HDLCPPP_AUTH"><code>const val MDM_MASK_HDLCPPP_AUTH: UInt = 0x38u</code></div>
+<div class="d" id="MDM_HDLCPPP_AUTH_DEFAULT"><code>const val MDM_HDLCPPP_AUTH_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MDM_HDLCPPP_AUTH_NONE"><code>const val MDM_HDLCPPP_AUTH_NONE: UInt = 0x1u</code></div>
+<div class="d" id="MDM_HDLCPPP_AUTH_PAP"><code>const val MDM_HDLCPPP_AUTH_PAP: UInt = 0x2u</code></div>
+<div class="d" id="MDM_HDLCPPP_AUTH_CHAP"><code>const val MDM_HDLCPPP_AUTH_CHAP: UInt = 0x3u</code></div>
+<div class="d" id="MDM_HDLCPPP_AUTH_MSCHAP"><code>const val MDM_HDLCPPP_AUTH_MSCHAP: UInt = 0x4u</code></div>
+<div class="d" id="MDM_SHIFT_HDLCPPP_ML"><code>const val MDM_SHIFT_HDLCPPP_ML: UInt = 0x6u</code></div>
+<div class="d" id="MDM_MASK_HDLCPPP_ML"><code>const val MDM_MASK_HDLCPPP_ML: UInt = 0xc0u</code></div>
+<div class="d" id="MDM_HDLCPPP_ML_DEFAULT"><code>const val MDM_HDLCPPP_ML_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MDM_HDLCPPP_ML_NONE"><code>const val MDM_HDLCPPP_ML_NONE: UInt = 0x1u</code></div>
+<div class="d" id="MDM_HDLCPPP_ML_2"><code>const val MDM_HDLCPPP_ML_2: UInt = 0x2u</code></div>
+<div class="d" id="MDM_SHIFT_V120_SPEED"><code>const val MDM_SHIFT_V120_SPEED: UInt = 0x0u</code></div>
+<div class="d" id="MDM_MASK_V120_SPEED"><code>const val MDM_MASK_V120_SPEED: UInt = 0x7u</code></div>
+<div class="d" id="MDM_V120_SPEED_DEFAULT"><code>const val MDM_V120_SPEED_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MDM_V120_SPEED_64K"><code>const val MDM_V120_SPEED_64K: UInt = 0x1u</code></div>
+<div class="d" id="MDM_V120_SPEED_56K"><code>const val MDM_V120_SPEED_56K: UInt = 0x2u</code></div>
+<div class="d" id="MDM_SHIFT_V120_ML"><code>const val MDM_SHIFT_V120_ML: UInt = 0x6u</code></div>
+<div class="d" id="MDM_MASK_V120_ML"><code>const val MDM_MASK_V120_ML: UInt = 0xc0u</code></div>
+<div class="d" id="MDM_V120_ML_DEFAULT"><code>const val MDM_V120_ML_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MDM_V120_ML_NONE"><code>const val MDM_V120_ML_NONE: UInt = 0x1u</code></div>
+<div class="d" id="MDM_V120_ML_2"><code>const val MDM_V120_ML_2: UInt = 0x2u</code></div>
+<div class="d" id="MDM_SHIFT_X75_DATA"><code>const val MDM_SHIFT_X75_DATA: UInt = 0x0u</code></div>
+<div class="d" id="MDM_MASK_X75_DATA"><code>const val MDM_MASK_X75_DATA: UInt = 0x7u</code></div>
+<div class="d" id="MDM_X75_DATA_DEFAULT"><code>const val MDM_X75_DATA_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MDM_X75_DATA_64K"><code>const val MDM_X75_DATA_64K: UInt = 0x1u</code></div>
+<div class="d" id="MDM_X75_DATA_128K"><code>const val MDM_X75_DATA_128K: UInt = 0x2u</code></div>
+<div class="d" id="MDM_X75_DATA_T_70"><code>const val MDM_X75_DATA_T_70: UInt = 0x3u</code></div>
+<div class="d" id="MDM_X75_DATA_BTX"><code>const val MDM_X75_DATA_BTX: UInt = 0x4u</code></div>
+<div class="d" id="MDM_SHIFT_V110_SPEED"><code>const val MDM_SHIFT_V110_SPEED: UInt = 0x0u</code></div>
+<div class="d" id="MDM_MASK_V110_SPEED"><code>const val MDM_MASK_V110_SPEED: UInt = 0xfu</code></div>
+<div class="d" id="MDM_V110_SPEED_DEFAULT"><code>const val MDM_V110_SPEED_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MDM_V110_SPEED_1DOT2K"><code>const val MDM_V110_SPEED_1DOT2K: UInt = 0x1u</code></div>
+<div class="d" id="MDM_V110_SPEED_2DOT4K"><code>const val MDM_V110_SPEED_2DOT4K: UInt = 0x2u</code></div>
+<div class="d" id="MDM_V110_SPEED_4DOT8K"><code>const val MDM_V110_SPEED_4DOT8K: UInt = 0x3u</code></div>
+<div class="d" id="MDM_V110_SPEED_9DOT6K"><code>const val MDM_V110_SPEED_9DOT6K: UInt = 0x4u</code></div>
+<div class="d" id="MDM_V110_SPEED_12DOT0K"><code>const val MDM_V110_SPEED_12DOT0K: UInt = 0x5u</code></div>
+<div class="d" id="MDM_V110_SPEED_14DOT4K"><code>const val MDM_V110_SPEED_14DOT4K: UInt = 0x6u</code></div>
+<div class="d" id="MDM_V110_SPEED_19DOT2K"><code>const val MDM_V110_SPEED_19DOT2K: UInt = 0x7u</code></div>
+<div class="d" id="MDM_V110_SPEED_28DOT8K"><code>const val MDM_V110_SPEED_28DOT8K: UInt = 0x8u</code></div>
+<div class="d" id="MDM_V110_SPEED_38DOT4K"><code>const val MDM_V110_SPEED_38DOT4K: UInt = 0x9u</code></div>
+<div class="d" id="MDM_V110_SPEED_57DOT6K"><code>const val MDM_V110_SPEED_57DOT6K: UInt = 0xau</code></div>
+<div class="d" id="MDM_SHIFT_AUTO_SPEED"><code>const val MDM_SHIFT_AUTO_SPEED: UInt = 0x0u</code></div>
+<div class="d" id="MDM_MASK_AUTO_SPEED"><code>const val MDM_MASK_AUTO_SPEED: UInt = 0x7u</code></div>
+<div class="d" id="MDM_AUTO_SPEED_DEFAULT"><code>const val MDM_AUTO_SPEED_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MDM_SHIFT_AUTO_ML"><code>const val MDM_SHIFT_AUTO_ML: UInt = 0x6u</code></div>
+<div class="d" id="MDM_MASK_AUTO_ML"><code>const val MDM_MASK_AUTO_ML: UInt = 0xc0u</code></div>
+<div class="d" id="MDM_AUTO_ML_DEFAULT"><code>const val MDM_AUTO_ML_DEFAULT: UInt = 0x0u</code></div>
+<div class="d" id="MDM_AUTO_ML_NONE"><code>const val MDM_AUTO_ML_NONE: UInt = 0x1u</code></div>
+<div class="d" id="MDM_AUTO_ML_2"><code>const val MDM_AUTO_ML_2: UInt = 0x2u</code></div>
+<div class="d" id="MDM_ANALOG_RLP_ON"><code>const val MDM_ANALOG_RLP_ON: UInt = 0x0u</code></div>
+<div class="d" id="MDM_ANALOG_RLP_OFF"><code>const val MDM_ANALOG_RLP_OFF: UInt = 0x1u</code></div>
+<div class="d" id="MDM_ANALOG_V34"><code>const val MDM_ANALOG_V34: UInt = 0x2u</code></div>
+<div class="d" id="MDM_PIAFS_INCOMING"><code>const val MDM_PIAFS_INCOMING: UInt = 0x0u</code></div>
+<div class="d" id="MDM_PIAFS_OUTGOING"><code>const val MDM_PIAFS_OUTGOING: UInt = 0x1u</code></div>
+<div class="d" id="SID_3GPP_SUPSVCMODEL"><code>val SID_3GPP_SUPSVCMODEL: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="MAXLENGTH_NAI"><code>const val MAXLENGTH_NAI: UInt = 0x48u</code></div>
+<div class="d" id="MAXLENGTH_UICCDATASTORE"><code>const val MAXLENGTH_UICCDATASTORE: UInt = 0xau</code></div>
+<div class="d" id="CE_BREAK"><code>const val CE_BREAK: UInt = 0x10u</code></div>
+<div class="d" id="CE_FRAME"><code>const val CE_FRAME: UInt = 0x8u</code></div>
+<div class="d" id="CE_OVERRUN"><code>const val CE_OVERRUN: UInt = 0x2u</code></div>
+<div class="d" id="CE_RXOVER"><code>const val CE_RXOVER: UInt = 0x1u</code></div>
+<div class="d" id="CE_RXPARITY"><code>const val CE_RXPARITY: UInt = 0x4u</code></div>
+<div class="d" id="STOPBITS_10"><code>const val STOPBITS_10: UShort = 1u</code></div>
+<div class="d" id="STOPBITS_15"><code>const val STOPBITS_15: UShort = 2u</code></div>
+<div class="d" id="STOPBITS_20"><code>const val STOPBITS_20: UShort = 4u</code></div>
+<div class="d" id="PARITY_NONE"><code>const val PARITY_NONE: UShort = 256u</code></div>
+<div class="d" id="PARITY_ODD"><code>const val PARITY_ODD: UShort = 512u</code></div>
+<div class="d" id="PARITY_EVEN"><code>const val PARITY_EVEN: UShort = 1024u</code></div>
+<div class="d" id="PARITY_MARK"><code>const val PARITY_MARK: UShort = 2048u</code></div>
+<div class="d" id="PARITY_SPACE"><code>const val PARITY_SPACE: UShort = 4096u</code></div>
+<div class="d" id="EV_BREAK"><code>const val EV_BREAK: UInt = 0x40u</code></div>
+<div class="d" id="EV_CTS"><code>const val EV_CTS: UInt = 0x8u</code></div>
+<div class="d" id="EV_DSR"><code>const val EV_DSR: UInt = 0x10u</code></div>
+<div class="d" id="EV_ERR"><code>const val EV_ERR: UInt = 0x80u</code></div>
+<div class="d" id="EV_EVENT1"><code>const val EV_EVENT1: UInt = 0x800u</code></div>
+<div class="d" id="EV_EVENT2"><code>const val EV_EVENT2: UInt = 0x1000u</code></div>
+<div class="d" id="EV_PERR"><code>const val EV_PERR: UInt = 0x200u</code></div>
+<div class="d" id="EV_RING"><code>const val EV_RING: UInt = 0x100u</code></div>
+<div class="d" id="EV_RLSD"><code>const val EV_RLSD: UInt = 0x20u</code></div>
+<div class="d" id="EV_RX80FULL"><code>const val EV_RX80FULL: UInt = 0x400u</code></div>
+<div class="d" id="EV_RXCHAR"><code>const val EV_RXCHAR: UInt = 0x1u</code></div>
+<div class="d" id="EV_RXFLAG"><code>const val EV_RXFLAG: UInt = 0x2u</code></div>
+<div class="d" id="EV_TXEMPTY"><code>const val EV_TXEMPTY: UInt = 0x4u</code></div>
+<div class="d" id="EVENPARITY"><code>const val EVENPARITY: UByte = 2u</code></div>
+<div class="d" id="MARKPARITY"><code>const val MARKPARITY: UByte = 3u</code></div>
+<div class="d" id="NOPARITY"><code>const val NOPARITY: UByte = 0u</code></div>
+<div class="d" id="ODDPARITY"><code>const val ODDPARITY: UByte = 1u</code></div>
+<div class="d" id="SPACEPARITY"><code>const val SPACEPARITY: UByte = 4u</code></div>
+<div class="d" id="ONESTOPBIT"><code>const val ONESTOPBIT: UByte = 0u</code></div>
+<div class="d" id="ONE5STOPBITS"><code>const val ONE5STOPBITS: UByte = 1u</code></div>
+<div class="d" id="TWOSTOPBITS"><code>const val TWOSTOPBITS: UByte = 2u</code></div>
+<div class="d" id="CLRBREAK"><code>const val CLRBREAK: UInt = 0x9u</code></div>
+<div class="d" id="CLRDTR"><code>const val CLRDTR: UInt = 0x6u</code></div>
+<div class="d" id="CLRRTS"><code>const val CLRRTS: UInt = 0x4u</code></div>
+<div class="d" id="SETBREAK"><code>const val SETBREAK: UInt = 0x8u</code></div>
+<div class="d" id="SETDTR"><code>const val SETDTR: UInt = 0x5u</code></div>
+<div class="d" id="SETRTS"><code>const val SETRTS: UInt = 0x3u</code></div>
+<div class="d" id="SETXOFF"><code>const val SETXOFF: UInt = 0x1u</code></div>
+<div class="d" id="SETXON"><code>const val SETXON: UInt = 0x2u</code></div>
+<div class="d" id="DIALOPTION_BILLING"><code>const val DIALOPTION_BILLING: UInt = 0x40u</code></div>
+<div class="d" id="DIALOPTION_DIALTONE"><code>const val DIALOPTION_DIALTONE: UInt = 0x100u</code></div>
+<div class="d" id="DIALOPTION_QUIET"><code>const val DIALOPTION_QUIET: UInt = 0x80u</code></div>
+<div class="d" id="MDMSPKRFLAG_CALLSETUP"><code>const val MDMSPKRFLAG_CALLSETUP: UInt = 0x8u</code></div>
+<div class="d" id="MDMSPKRFLAG_DIAL"><code>const val MDMSPKRFLAG_DIAL: UInt = 0x2u</code></div>
+<div class="d" id="MDMSPKRFLAG_OFF"><code>const val MDMSPKRFLAG_OFF: UInt = 0x1u</code></div>
+<div class="d" id="MDMSPKRFLAG_ON"><code>const val MDMSPKRFLAG_ON: UInt = 0x4u</code></div>
+<div class="d" id="MDMVOLFLAG_HIGH"><code>const val MDMVOLFLAG_HIGH: UInt = 0x4u</code></div>
+<div class="d" id="MDMVOLFLAG_LOW"><code>const val MDMVOLFLAG_LOW: UInt = 0x1u</code></div>
+<div class="d" id="MDMVOLFLAG_MEDIUM"><code>const val MDMVOLFLAG_MEDIUM: UInt = 0x2u</code></div>
+<div class="d" id="MDMSPKR_CALLSETUP"><code>const val MDMSPKR_CALLSETUP: UInt = 0x8u</code></div>
+<div class="d" id="MDMSPKR_DIAL"><code>const val MDMSPKR_DIAL: UInt = 0x2u</code></div>
+<div class="d" id="MDMSPKR_OFF"><code>const val MDMSPKR_OFF: UInt = 0x1u</code></div>
+<div class="d" id="MDMSPKR_ON"><code>const val MDMSPKR_ON: UInt = 0x4u</code></div>
+<div class="d" id="MDMVOL_HIGH"><code>const val MDMVOL_HIGH: UInt = 0x2u</code></div>
+<div class="d" id="MDMVOL_LOW"><code>const val MDMVOL_LOW: UInt = 0x0u</code></div>
+<div class="d" id="MDMVOL_MEDIUM"><code>const val MDMVOL_MEDIUM: UInt = 0x1u</code></div>
+<div class="d" id="MS_CTS_ON"><code>const val MS_CTS_ON: UInt = 0x10u</code></div>
+<div class="d" id="MS_DSR_ON"><code>const val MS_DSR_ON: UInt = 0x20u</code></div>
+<div class="d" id="MS_RING_ON"><code>const val MS_RING_ON: UInt = 0x40u</code></div>
+<div class="d" id="MS_RLSD_ON"><code>const val MS_RLSD_ON: UInt = 0x80u</code></div>
+<div class="d" id="PURGE_RXABORT"><code>const val PURGE_RXABORT: UInt = 0x2u</code></div>
+<div class="d" id="PURGE_RXCLEAR"><code>const val PURGE_RXCLEAR: UInt = 0x8u</code></div>
+<div class="d" id="PURGE_TXABORT"><code>const val PURGE_TXABORT: UInt = 0x1u</code></div>
+<div class="d" id="PURGE_TXCLEAR"><code>const val PURGE_TXCLEAR: UInt = 0x4u</code></div>
+</main>
+</body>
+</html>

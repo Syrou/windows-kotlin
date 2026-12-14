@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.SystemInformation</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.SystemInformation</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-systeminformation:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.systeminformation.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.system.systeminformation.*
+
+fun main() = memScoped {
+    val system = alloc&lt;SYSTEM_INFO&gt;()
+    GetSystemInfo(system.ptr)
+    val memory = alloc&lt;MEMORYSTATUSEX&gt; { dwLength = sizeOf&lt;MEMORYSTATUSEX&gt;().toUInt() }
+    GlobalMemoryStatusEx(memory.ptr)
+    println(&quot;${system.dwNumberOfProcessors} processors, ${system.dwPageSize} byte pages&quot;)
+    println(&quot;${memory.ullTotalPhys shr 20} MB of memory, ${memory.dwMemoryLoad}% in use&quot;)
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="CACHE_DESCRIPTOR"><code>class CACHE_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-cache_descriptor">Microsoft</a><ul><li><code>var Level: UByte</code></li><li><code>var Associativity: UByte</code></li><li><code>var LineSize: UShort</code></li><li><code>var Size: UInt</code></li><li><code>var Type: Int</code></li></ul></div>
+<div class="d" id="CACHE_RELATIONSHIP"><code>class CACHE_RELATIONSHIP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-cache_relationship">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Level: UByte</code></li><li><code>var Associativity: UByte</code></li><li><code>var LineSize: UShort</code></li><li><code>var CacheSize: UInt</code></li><li><code>var Type: Int</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>var GroupCount: UShort</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="COMPUTER_NAME_FORMAT"><code>typealias COMPUTER_NAME_FORMAT = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/ne-sysinfoapi-computer_name_format">Microsoft</a></div>
+<div class="d" id="CPU_SET_INFORMATION_TYPE"><code>typealias CPU_SET_INFORMATION_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/ProcThread/cpu-set-information-type">Microsoft</a></div>
+<div class="d" id="DEP_SYSTEM_POLICY_TYPE"><code>typealias DEP_SYSTEM_POLICY_TYPE = Int</code></div>
+<div class="d" id="DEVELOPER_DRIVE_ENABLEMENT_STATE"><code>typealias DEVELOPER_DRIVE_ENABLEMENT_STATE = Int</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM"><code>typealias DEVICEFAMILYDEVICEFORM = UInt</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM"><code>typealias DEVICEFAMILYINFOENUM = UInt</code></div>
+<div class="d" id="FIRMWARE_TABLE_PROVIDER"><code>typealias FIRMWARE_TABLE_PROVIDER = UInt</code></div>
+<div class="d" id="FIRMWARE_TYPE"><code>typealias FIRMWARE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-firmware_type">Microsoft</a></div>
+<div class="d" id="GROUP_AFFINITY"><code>class GROUP_AFFINITY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-group_affinity">Microsoft</a><ul><li><code>var Mask: ULong</code></li><li><code>var Group: UShort</code></li><li><code>val Reserved: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="GROUP_AFFINITY32"><code>class GROUP_AFFINITY32(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Mask: UInt</code></li><li><code>var Group: UShort</code></li><li><code>val Reserved: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="GROUP_AFFINITY64"><code>class GROUP_AFFINITY64(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Mask: ULong</code></li><li><code>var Group: UShort</code></li><li><code>val Reserved: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="GROUP_RELATIONSHIP"><code>class GROUP_RELATIONSHIP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-group_relationship">Microsoft</a><ul><li><code>var MaximumGroupCount: UShort</code></li><li><code>var ActiveGroupCount: UShort</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>val GroupInfo: CPointer&lt;PROCESSOR_GROUP_INFO&gt;</code></li></ul></div>
+<div class="d" id="IMAGE_FILE_MACHINE"><code>typealias IMAGE_FILE_MACHINE = UShort</code></div>
+<div class="d" id="LOGICAL_PROCESSOR_RELATIONSHIP"><code>typealias LOGICAL_PROCESSOR_RELATIONSHIP = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-logical_processor_relationship">Microsoft</a></div>
+<div class="d" id="MEMORYSTATUS"><code>class MEMORYSTATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/ns-winbase-memorystatus">Microsoft</a><ul><li><code>var dwLength: UInt</code></li><li><code>var dwMemoryLoad: UInt</code></li><li><code>var dwTotalPhys: ULong</code></li><li><code>var dwAvailPhys: ULong</code></li><li><code>var dwTotalPageFile: ULong</code></li><li><code>var dwAvailPageFile: ULong</code></li><li><code>var dwTotalVirtual: ULong</code></li><li><code>var dwAvailVirtual: ULong</code></li></ul></div>
+<div class="d" id="MEMORYSTATUSEX"><code>class MEMORYSTATUSEX(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/ns-sysinfoapi-memorystatusex">Microsoft</a><ul><li><code>var dwLength: UInt</code></li><li><code>var dwMemoryLoad: UInt</code></li><li><code>var ullTotalPhys: ULong</code></li><li><code>var ullAvailPhys: ULong</code></li><li><code>var ullTotalPageFile: ULong</code></li><li><code>var ullAvailPageFile: ULong</code></li><li><code>var ullTotalVirtual: ULong</code></li><li><code>var ullAvailVirtual: ULong</code></li><li><code>var ullAvailExtendedVirtual: ULong</code></li></ul></div>
+<div class="d" id="NUMA_NODE_RELATIONSHIP"><code>class NUMA_NODE_RELATIONSHIP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-numa_node_relationship">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var NodeNumber: UInt</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>var GroupCount: UShort</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="OSVERSIONINFOA"><code>class OSVERSIONINFOA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-osversioninfoa">Microsoft</a><ul><li><code>var dwOSVersionInfoSize: UInt</code></li><li><code>var dwMajorVersion: UInt</code></li><li><code>var dwMinorVersion: UInt</code></li><li><code>var dwBuildNumber: UInt</code></li><li><code>var dwPlatformId: UInt</code></li><li><code>val szCSDVersion: CPointer&lt;ByteVar&gt;</code></li></ul></div>
+<div class="d" id="OSVERSIONINFOEXA"><code>class OSVERSIONINFOEXA(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-osversioninfoexa">Microsoft</a><ul><li><code>var dwOSVersionInfoSize: UInt</code></li><li><code>var dwMajorVersion: UInt</code></li><li><code>var dwMinorVersion: UInt</code></li><li><code>var dwBuildNumber: UInt</code></li><li><code>var dwPlatformId: UInt</code></li><li><code>val szCSDVersion: CPointer&lt;ByteVar&gt;</code></li><li><code>var wServicePackMajor: UShort</code></li><li><code>var wServicePackMinor: UShort</code></li><li><code>var wSuiteMask: UShort</code></li><li><code>var wProductType: UByte</code></li><li><code>var wReserved: UByte</code></li></ul></div>
+<div class="d" id="OSVERSIONINFOEXW"><code>class OSVERSIONINFOEXW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-osversioninfoexw">Microsoft</a><ul><li><code>var dwOSVersionInfoSize: UInt</code></li><li><code>var dwMajorVersion: UInt</code></li><li><code>var dwMinorVersion: UInt</code></li><li><code>var dwBuildNumber: UInt</code></li><li><code>var dwPlatformId: UInt</code></li><li><code>val szCSDVersion: CPointer&lt;UShortVar&gt;</code></li><li><code>var wServicePackMajor: UShort</code></li><li><code>var wServicePackMinor: UShort</code></li><li><code>var wSuiteMask: UShort</code></li><li><code>var wProductType: UByte</code></li><li><code>var wReserved: UByte</code></li></ul></div>
+<div class="d" id="OSVERSIONINFOW"><code>class OSVERSIONINFOW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-osversioninfow">Microsoft</a><ul><li><code>var dwOSVersionInfoSize: UInt</code></li><li><code>var dwMajorVersion: UInt</code></li><li><code>var dwMinorVersion: UInt</code></li><li><code>var dwBuildNumber: UInt</code></li><li><code>var dwPlatformId: UInt</code></li><li><code>val szCSDVersion: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="OS_DEPLOYEMENT_STATE_VALUES"><code>typealias OS_DEPLOYEMENT_STATE_VALUES = Int</code></div>
+<div class="d" id="OS_PRODUCT_TYPE"><code>typealias OS_PRODUCT_TYPE = UInt</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE"><code>typealias PROCESSOR_ARCHITECTURE = UShort</code></div>
+<div class="d" id="PROCESSOR_CACHE_TYPE"><code>typealias PROCESSOR_CACHE_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-processor_cache_type">Microsoft</a></div>
+<div class="d" id="PROCESSOR_GROUP_INFO"><code>class PROCESSOR_GROUP_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-processor_group_info">Microsoft</a><ul><li><code>var MaximumProcessorCount: UByte</code></li><li><code>var ActiveProcessorCount: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>var ActiveProcessorMask: ULong</code></li></ul></div>
+<div class="d" id="PROCESSOR_RELATIONSHIP"><code>class PROCESSOR_RELATIONSHIP(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-processor_relationship">Microsoft</a><ul><li><code>var Flags: UByte</code></li><li><code>var EfficiencyClass: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>var GroupCount: UShort</code></li><li><code>val GroupMask: CPointer&lt;GROUP_AFFINITY&gt;</code></li></ul></div>
+<div class="d" id="RTL_SYSTEM_GLOBAL_DATA_ID"><code>typealias RTL_SYSTEM_GLOBAL_DATA_ID = Int</code></div>
+<div class="d" id="SYSTEM_CPU_SET_INFORMATION"><code>class SYSTEM_CPU_SET_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_cpu_set_information">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Size: UInt</code></li><li><code>var Type: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="SYSTEM_INFO"><code>class SYSTEM_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/ns-sysinfoapi-system_info">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>var dwPageSize: UInt</code></li><li><code>var lpMinimumApplicationAddress: COpaquePointer?</code></li><li><code>var lpMaximumApplicationAddress: COpaquePointer?</code></li><li><code>var dwActiveProcessorMask: ULong</code></li><li><code>var dwNumberOfProcessors: UInt</code></li><li><code>var dwProcessorType: UInt</code></li><li><code>var dwAllocationGranularity: UInt</code></li><li><code>var wProcessorLevel: UShort</code></li><li><code>var wProcessorRevision: UShort</code></li></ul></div>
+<div class="d" id="SYSTEM_LOGICAL_PROCESSOR_INFORMATION"><code>class SYSTEM_LOGICAL_PROCESSOR_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_logical_processor_information">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var ProcessorMask: ULong</code></li><li><code>var Relationship: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX"><code>class SYSTEM_LOGICAL_PROCESSOR_INFORMATION_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_logical_processor_information_ex">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Relationship: Int</code></li><li><code>var Size: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="SYSTEM_POOL_ZEROING_INFORMATION"><code>class SYSTEM_POOL_ZEROING_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PoolZeroingSupportPresent: UByte</code></li></ul></div>
+<div class="d" id="SYSTEM_PROCESSOR_CYCLE_TIME_INFORMATION"><code>class SYSTEM_PROCESSOR_CYCLE_TIME_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var CycleTime: ULong</code></li></ul></div>
+<div class="d" id="SYSTEM_SUPPORTED_PROCESSOR_ARCHITECTURES_INFORMATION"><code>class SYSTEM_SUPPORTED_PROCESSOR_ARCHITECTURES_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UInt</code></li></ul></div>
+<div class="d" id="USER_CET_ENVIRONMENT"><code>typealias USER_CET_ENVIRONMENT = UInt</code></div>
+<div class="d" id="VER_FLAGS"><code>typealias VER_FLAGS = UInt</code></div>
+<h2>Functions</h2>
+<div class="d" id="GlobalMemoryStatusEx"><code>fun GlobalMemoryStatusEx(lpBuffer: CPointer&lt;*&gt;?): Int<br>fun GlobalMemoryStatusEx(lpBuffer: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-globalmemorystatusex">Microsoft</a></div>
+<div class="d" id="GetSystemInfo"><code>fun GetSystemInfo(lpSystemInfo: CPointer&lt;*&gt;?): Unit<br>fun GetSystemInfo(lpSystemInfo: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsysteminfo">Microsoft</a></div>
+<div class="d" id="GetSystemTime"><code>fun GetSystemTime(lpSystemTime: CPointer&lt;*&gt;?): Unit<br>fun GetSystemTime(lpSystemTime: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtime">Microsoft</a></div>
+<div class="d" id="GetSystemTimeAsFileTime"><code>fun GetSystemTimeAsFileTime(lpSystemTimeAsFileTime: CPointer&lt;*&gt;?): Unit<br>fun GetSystemTimeAsFileTime(lpSystemTimeAsFileTime: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimeasfiletime">Microsoft</a></div>
+<div class="d" id="GetLocalTime"><code>fun GetLocalTime(lpSystemTime: CPointer&lt;*&gt;?): Unit<br>fun GetLocalTime(lpSystemTime: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlocaltime">Microsoft</a></div>
+<div class="d" id="IsUserCetAvailableInEnvironment"><code>fun IsUserCetAvailableInEnvironment(UserCetEnvironment: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-isusercetavailableinenvironment">Microsoft</a></div>
+<div class="d" id="GetSystemLeapSecondInformation"><code>fun GetSystemLeapSecondInformation(Enabled: CPointer&lt;*&gt;?, Flags: CPointer&lt;*&gt;?): Int<br>fun GetSystemLeapSecondInformation(Enabled: CValuesRef&lt;*&gt;?, Flags: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetVersion"><code>fun GetVersion(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getversion">Microsoft</a></div>
+<div class="d" id="SetLocalTime"><code>fun SetLocalTime(lpSystemTime: CPointer&lt;*&gt;?): Int<br>fun SetLocalTime(lpSystemTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setlocaltime">Microsoft</a></div>
+<div class="d" id="GetTickCount"><code>fun GetTickCount(): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount">Microsoft</a></div>
+<div class="d" id="GetTickCount64"><code>fun GetTickCount64(): ULong</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount64">Microsoft</a></div>
+<div class="d" id="GetSystemTimeAdjustment"><code>fun GetSystemTimeAdjustment(lpTimeAdjustment: CPointer&lt;*&gt;?, lpTimeIncrement: CPointer&lt;*&gt;?, lpTimeAdjustmentDisabled: CPointer&lt;*&gt;?): Int<br>fun GetSystemTimeAdjustment(lpTimeAdjustment: CValuesRef&lt;*&gt;?, lpTimeIncrement: CValuesRef&lt;*&gt;?, lpTimeAdjustmentDisabled: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimeadjustment">Microsoft</a></div>
+<div class="d" id="GetSystemTimeAdjustmentPrecise"><code>fun GetSystemTimeAdjustmentPrecise(lpTimeAdjustment: CPointer&lt;*&gt;?, lpTimeIncrement: CPointer&lt;*&gt;?, lpTimeAdjustmentDisabled: CPointer&lt;*&gt;?): Int<br>fun GetSystemTimeAdjustmentPrecise(lpTimeAdjustment: CValuesRef&lt;*&gt;?, lpTimeIncrement: CValuesRef&lt;*&gt;?, lpTimeAdjustmentDisabled: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimeadjustmentprecise">Microsoft</a></div>
+<div class="d" id="GetSystemDirectoryA"><code>fun GetSystemDirectoryA(lpBuffer: CPointer&lt;*&gt;?, uSize: UInt): UInt<br>fun GetSystemDirectoryA(lpBuffer: CValuesRef&lt;*&gt;?, uSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemdirectorya">Microsoft</a></div>
+<div class="d" id="GetSystemDirectoryW"><code>fun GetSystemDirectoryW(lpBuffer: CPointer&lt;*&gt;?, uSize: UInt): UInt<br>fun GetSystemDirectoryW(lpBuffer: CValuesRef&lt;*&gt;?, uSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemdirectoryw">Microsoft</a></div>
+<div class="d" id="GetWindowsDirectoryA"><code>fun GetWindowsDirectoryA(lpBuffer: CPointer&lt;*&gt;?, uSize: UInt): UInt<br>fun GetWindowsDirectoryA(lpBuffer: CValuesRef&lt;*&gt;?, uSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getwindowsdirectorya">Microsoft</a></div>
+<div class="d" id="GetWindowsDirectoryW"><code>fun GetWindowsDirectoryW(lpBuffer: CPointer&lt;*&gt;?, uSize: UInt): UInt<br>fun GetWindowsDirectoryW(lpBuffer: CValuesRef&lt;*&gt;?, uSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getwindowsdirectoryw">Microsoft</a></div>
+<div class="d" id="GetSystemWindowsDirectoryA"><code>fun GetSystemWindowsDirectoryA(lpBuffer: CPointer&lt;*&gt;?, uSize: UInt): UInt<br>fun GetSystemWindowsDirectoryA(lpBuffer: CValuesRef&lt;*&gt;?, uSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemwindowsdirectorya">Microsoft</a></div>
+<div class="d" id="GetSystemWindowsDirectoryW"><code>fun GetSystemWindowsDirectoryW(lpBuffer: CPointer&lt;*&gt;?, uSize: UInt): UInt<br>fun GetSystemWindowsDirectoryW(lpBuffer: CValuesRef&lt;*&gt;?, uSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemwindowsdirectoryw">Microsoft</a></div>
+<div class="d" id="GetComputerNameExA"><code>fun GetComputerNameExA(NameType: Int, lpBuffer: CPointer&lt;*&gt;?, nSize: CPointer&lt;*&gt;?): Int<br>fun GetComputerNameExA(NameType: Int, lpBuffer: CValuesRef&lt;*&gt;?, nSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getcomputernameexa">Microsoft</a></div>
+<div class="d" id="GetComputerNameExW"><code>fun GetComputerNameExW(NameType: Int, lpBuffer: CPointer&lt;*&gt;?, nSize: CPointer&lt;*&gt;?): Int<br>fun GetComputerNameExW(NameType: Int, lpBuffer: CValuesRef&lt;*&gt;?, nSize: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getcomputernameexw">Microsoft</a></div>
+<div class="d" id="SetComputerNameExW"><code>fun SetComputerNameExW(NameType: Int, lpBuffer: CPointer&lt;*&gt;?): Int<br>fun SetComputerNameExW(NameType: Int, lpBuffer: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setcomputernameexw">Microsoft</a></div>
+<div class="d" id="SetSystemTime"><code>fun SetSystemTime(lpSystemTime: CPointer&lt;*&gt;?): Int<br>fun SetSystemTime(lpSystemTime: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setsystemtime">Microsoft</a></div>
+<div class="d" id="GetVersionExA"><code>fun GetVersionExA(lpVersionInformation: CPointer&lt;*&gt;?): Int<br>fun GetVersionExA(lpVersionInformation: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getversionexa">Microsoft</a></div>
+<div class="d" id="GetVersionExW"><code>fun GetVersionExW(lpVersionInformation: CPointer&lt;*&gt;?): Int<br>fun GetVersionExW(lpVersionInformation: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getversionexw">Microsoft</a></div>
+<div class="d" id="GetLogicalProcessorInformation"><code>fun GetLogicalProcessorInformation(Buffer: CPointer&lt;*&gt;?, ReturnedLength: CPointer&lt;*&gt;?): Int<br>fun GetLogicalProcessorInformation(Buffer: CValuesRef&lt;*&gt;?, ReturnedLength: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlogicalprocessorinformation">Microsoft</a></div>
+<div class="d" id="GetLogicalProcessorInformationEx"><code>fun GetLogicalProcessorInformationEx(RelationshipType: Int, Buffer: CPointer&lt;*&gt;?, ReturnedLength: CPointer&lt;*&gt;?): Int<br>fun GetLogicalProcessorInformationEx(RelationshipType: Int, Buffer: CValuesRef&lt;*&gt;?, ReturnedLength: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getlogicalprocessorinformationex">Microsoft</a></div>
+<div class="d" id="GetNativeSystemInfo"><code>fun GetNativeSystemInfo(lpSystemInfo: CPointer&lt;*&gt;?): Unit<br>fun GetNativeSystemInfo(lpSystemInfo: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getnativesysteminfo">Microsoft</a></div>
+<div class="d" id="GetSystemTimePreciseAsFileTime"><code>fun GetSystemTimePreciseAsFileTime(lpSystemTimeAsFileTime: CPointer&lt;*&gt;?): Unit<br>fun GetSystemTimePreciseAsFileTime(lpSystemTimeAsFileTime: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimepreciseasfiletime">Microsoft</a></div>
+<div class="d" id="GetProductInfo"><code>fun GetProductInfo(dwOSMajorVersion: UInt, dwOSMinorVersion: UInt, dwSpMajorVersion: UInt, dwSpMinorVersion: UInt, pdwReturnedProductType: CPointer&lt;*&gt;?): Int<br>fun GetProductInfo(dwOSMajorVersion: UInt, dwOSMinorVersion: UInt, dwSpMajorVersion: UInt, dwSpMinorVersion: UInt, pdwReturnedProductType: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getproductinfo">Microsoft</a></div>
+<div class="d" id="VerSetConditionMask"><code>fun VerSetConditionMask(ConditionMask: ULong, TypeMask: UInt, Condition: UByte): ULong</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-versetconditionmask">Microsoft</a></div>
+<div class="d" id="GetOsSafeBootMode"><code>fun GetOsSafeBootMode(Flags: CPointer&lt;*&gt;?): Int<br>fun GetOsSafeBootMode(Flags: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="EnumSystemFirmwareTables"><code>fun EnumSystemFirmwareTables(FirmwareTableProviderSignature: UInt, pFirmwareTableEnumBuffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun EnumSystemFirmwareTables(FirmwareTableProviderSignature: UInt, pFirmwareTableEnumBuffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-enumsystemfirmwaretables">Microsoft</a></div>
+<div class="d" id="GetSystemFirmwareTable"><code>fun GetSystemFirmwareTable(FirmwareTableProviderSignature: UInt, FirmwareTableID: UInt, pFirmwareTableBuffer: CPointer&lt;*&gt;?, BufferSize: UInt): UInt<br>fun GetSystemFirmwareTable(FirmwareTableProviderSignature: UInt, FirmwareTableID: UInt, pFirmwareTableBuffer: CValuesRef&lt;*&gt;?, BufferSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemfirmwaretable">Microsoft</a></div>
+<div class="d" id="DnsHostnameToComputerNameExW"><code>fun DnsHostnameToComputerNameExW(Hostname: CPointer&lt;*&gt;?, ComputerName: CPointer&lt;*&gt;?, nSize: CPointer&lt;*&gt;?): Int<br>fun DnsHostnameToComputerNameExW(Hostname: CValuesRef&lt;*&gt;?, ComputerName: CValuesRef&lt;*&gt;?, nSize: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetPhysicallyInstalledSystemMemory"><code>fun GetPhysicallyInstalledSystemMemory(TotalMemoryInKilobytes: CPointer&lt;*&gt;?): Int<br>fun GetPhysicallyInstalledSystemMemory(TotalMemoryInKilobytes: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getphysicallyinstalledsystemmemory">Microsoft</a></div>
+<div class="d" id="SetComputerNameEx2W"><code>fun SetComputerNameEx2W(NameType: Int, Flags: UInt, lpBuffer: CPointer&lt;*&gt;?): Int<br>fun SetComputerNameEx2W(NameType: Int, Flags: UInt, lpBuffer: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetSystemTimeAdjustment"><code>fun SetSystemTimeAdjustment(dwTimeAdjustment: UInt, bTimeAdjustmentDisabled: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setsystemtimeadjustment">Microsoft</a></div>
+<div class="d" id="SetSystemTimeAdjustmentPrecise"><code>fun SetSystemTimeAdjustmentPrecise(dwTimeAdjustment: ULong, bTimeAdjustmentDisabled: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setsystemtimeadjustmentprecise">Microsoft</a></div>
+<div class="d" id="GetProcessorSystemCycleTime"><code>fun GetProcessorSystemCycleTime(Group: UShort, Buffer: CPointer&lt;*&gt;?, ReturnedLength: CPointer&lt;*&gt;?): Int<br>fun GetProcessorSystemCycleTime(Group: UShort, Buffer: CValuesRef&lt;*&gt;?, ReturnedLength: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getprocessorsystemcycletime">Microsoft</a></div>
+<div class="d" id="GetOsManufacturingMode"><code>fun GetOsManufacturingMode(pbEnabled: CPointer&lt;*&gt;?): Int<br>fun GetOsManufacturingMode(pbEnabled: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetIntegratedDisplaySize"><code>fun GetIntegratedDisplaySize(sizeInInches: CPointer&lt;*&gt;?): Int<br>fun GetIntegratedDisplaySize(sizeInInches: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-getintegrateddisplaysize">Microsoft</a></div>
+<div class="d" id="SetComputerNameA"><code>fun SetComputerNameA(lpComputerName: CPointer&lt;*&gt;?): Int<br>fun SetComputerNameA(lpComputerName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setcomputernamea">Microsoft</a></div>
+<div class="d" id="SetComputerNameW"><code>fun SetComputerNameW(lpComputerName: CPointer&lt;*&gt;?): Int<br>fun SetComputerNameW(lpComputerName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setcomputernamew">Microsoft</a></div>
+<div class="d" id="SetComputerNameExA"><code>fun SetComputerNameExA(NameType: Int, lpBuffer: CPointer&lt;*&gt;?): Int<br>fun SetComputerNameExA(NameType: Int, lpBuffer: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-setcomputernameexa">Microsoft</a></div>
+<div class="d" id="GetDeveloperDriveEnablementState"><code>fun GetDeveloperDriveEnablementState(): Int</code></div>
+<div class="d" id="GetRuntimeAttestationReport"><code>fun GetRuntimeAttestationReport(Nonce: CPointer&lt;*&gt;?, PackageVersion: UShort, ReportTypesBitmap: ULong, ReportBuffer: CPointer&lt;*&gt;?, ReportBufferSize: CPointer&lt;*&gt;?): Int<br>fun GetRuntimeAttestationReport(Nonce: CValuesRef&lt;*&gt;?, PackageVersion: UShort, ReportTypesBitmap: ULong, ReportBuffer: CValuesRef&lt;*&gt;?, ReportBufferSize: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetSystemCpuSetInformation"><code>fun GetSystemCpuSetInformation(Information: CPointer&lt;*&gt;?, BufferLength: UInt, ReturnedLength: CPointer&lt;*&gt;?, Process: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun GetSystemCpuSetInformation(Information: CValuesRef&lt;*&gt;?, BufferLength: UInt, ReturnedLength: CValuesRef&lt;*&gt;?, Process: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/ProcThread/getsystemcpusetinformation">Microsoft</a></div>
+<div class="d" id="GetSystemWow64DirectoryA"><code>fun GetSystemWow64DirectoryA(lpBuffer: CPointer&lt;*&gt;?, uSize: UInt): UInt<br>fun GetSystemWow64DirectoryA(lpBuffer: CValuesRef&lt;*&gt;?, uSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directorya">Microsoft</a></div>
+<div class="d" id="GetSystemWow64DirectoryW"><code>fun GetSystemWow64DirectoryW(lpBuffer: CPointer&lt;*&gt;?, uSize: UInt): UInt<br>fun GetSystemWow64DirectoryW(lpBuffer: CValuesRef&lt;*&gt;?, uSize: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directoryw">Microsoft</a></div>
+<div class="d" id="GetSystemWow64Directory2A"><code>fun GetSystemWow64Directory2A(lpBuffer: CPointer&lt;*&gt;?, uSize: UInt, ImageFileMachineType: UShort): UInt<br>fun GetSystemWow64Directory2A(lpBuffer: CValuesRef&lt;*&gt;?, uSize: UInt, ImageFileMachineType: UShort): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directory2a">Microsoft</a></div>
+<div class="d" id="GetSystemWow64Directory2W"><code>fun GetSystemWow64Directory2W(lpBuffer: CPointer&lt;*&gt;?, uSize: UInt, ImageFileMachineType: UShort): UInt<br>fun GetSystemWow64Directory2W(lpBuffer: CValuesRef&lt;*&gt;?, uSize: UInt, ImageFileMachineType: UShort): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-getsystemwow64directory2w">Microsoft</a></div>
+<div class="d" id="IsWow64GuestMachineSupported"><code>fun IsWow64GuestMachineSupported(WowGuestMachine: UShort, MachineIsSupported: CPointer&lt;*&gt;?): Int<br>fun IsWow64GuestMachineSupported(WowGuestMachine: UShort, MachineIsSupported: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/wow64apiset/nf-wow64apiset-iswow64guestmachinesupported">Microsoft</a></div>
+<div class="d" id="RtlGetProductInfo"><code>fun RtlGetProductInfo(OSMajorVersion: UInt, OSMinorVersion: UInt, SpMajorVersion: UInt, SpMinorVersion: UInt, ReturnedProductType: CPointer&lt;*&gt;?): UByte<br>fun RtlGetProductInfo(OSMajorVersion: UInt, OSMinorVersion: UInt, SpMajorVersion: UInt, SpMinorVersion: UInt, ReturnedProductType: CValuesRef&lt;*&gt;?): UByte</code></div>
+<div class="d" id="RtlOsDeploymentState"><code>fun RtlOsDeploymentState(Flags: UInt): Int</code></div>
+<div class="d" id="RtlGetSystemGlobalData"><code>fun RtlGetSystemGlobalData(DataId: Int, Buffer: CPointer&lt;*&gt;?, Size: UInt): UInt<br>fun RtlGetSystemGlobalData(DataId: Int, Buffer: CValuesRef&lt;*&gt;?, Size: UInt): UInt</code></div>
+<div class="d" id="RtlGetDeviceFamilyInfoEnum"><code>fun RtlGetDeviceFamilyInfoEnum(pullUAPInfo: CPointer&lt;*&gt;?, pulDeviceFamily: CPointer&lt;*&gt;?, pulDeviceForm: CPointer&lt;*&gt;?): Unit<br>fun RtlGetDeviceFamilyInfoEnum(pullUAPInfo: CValuesRef&lt;*&gt;?, pulDeviceFamily: CValuesRef&lt;*&gt;?, pulDeviceForm: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/DevNotes/rtlgetdevicefamilyinfoenum">Microsoft</a></div>
+<div class="d" id="RtlConvertDeviceFamilyInfoToString"><code>fun RtlConvertDeviceFamilyInfoToString(pulDeviceFamilyBufferSize: CPointer&lt;*&gt;?, pulDeviceFormBufferSize: CPointer&lt;*&gt;?, DeviceFamily: CPointer&lt;*&gt;?, DeviceForm: CPointer&lt;*&gt;?): UInt<br>fun RtlConvertDeviceFamilyInfoToString(pulDeviceFamilyBufferSize: CValuesRef&lt;*&gt;?, pulDeviceFormBufferSize: CValuesRef&lt;*&gt;?, DeviceFamily: CValuesRef&lt;*&gt;?, DeviceForm: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlconvertdevicefamilyinfotostring">Microsoft</a></div>
+<div class="d" id="RtlSwitchedVVI"><code>fun RtlSwitchedVVI(VersionInfo: CPointer&lt;*&gt;?, TypeMask: UInt, ConditionMask: ULong): UInt<br>fun RtlSwitchedVVI(VersionInfo: CValuesRef&lt;*&gt;?, TypeMask: UInt, ConditionMask: ULong): UInt</code></div>
+<div class="d" id="GlobalMemoryStatus"><code>fun GlobalMemoryStatus(lpBuffer: CPointer&lt;*&gt;?): Unit<br>fun GlobalMemoryStatus(lpBuffer: CValuesRef&lt;*&gt;?): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalmemorystatus">Microsoft</a></div>
+<div class="d" id="GetSystemDEPPolicy"><code>fun GetSystemDEPPolicy(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getsystemdeppolicy">Microsoft</a></div>
+<div class="d" id="GetFirmwareType"><code>fun GetFirmwareType(FirmwareType: CPointer&lt;*&gt;?): Int<br>fun GetFirmwareType(FirmwareType: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getfirmwaretype">Microsoft</a></div>
+<div class="d" id="VerifyVersionInfoA"><code>fun VerifyVersionInfoA(lpVersionInformation: CPointer&lt;*&gt;?, dwTypeMask: UInt, dwlConditionMask: ULong): Int<br>fun VerifyVersionInfoA(lpVersionInformation: CValuesRef&lt;*&gt;?, dwTypeMask: UInt, dwlConditionMask: ULong): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-verifyversioninfoa">Microsoft</a></div>
+<div class="d" id="VerifyVersionInfoW"><code>fun VerifyVersionInfoW(lpVersionInformation: CPointer&lt;*&gt;?, dwTypeMask: UInt, dwlConditionMask: ULong): Int<br>fun VerifyVersionInfoW(lpVersionInformation: CValuesRef&lt;*&gt;?, dwTypeMask: UInt, dwlConditionMask: ULong): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-verifyversioninfow">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="NTDDI_WIN2K"><code>const val NTDDI_WIN2K: UInt = 0x5000000u</code></div>
+<div class="d" id="NTDDI_WINXP"><code>const val NTDDI_WINXP: UInt = 0x5010000u</code></div>
+<div class="d" id="NTDDI_WINXPSP2"><code>const val NTDDI_WINXPSP2: UInt = 0x5010200u</code></div>
+<div class="d" id="NTDDI_WS03SP1"><code>const val NTDDI_WS03SP1: UInt = 0x5020100u</code></div>
+<div class="d" id="NTDDI_VISTA"><code>const val NTDDI_VISTA: UInt = 0x6000000u</code></div>
+<div class="d" id="NTDDI_VISTASP1"><code>const val NTDDI_VISTASP1: UInt = 0x6000100u</code></div>
+<div class="d" id="NTDDI_WIN7"><code>const val NTDDI_WIN7: UInt = 0x6010000u</code></div>
+<div class="d" id="NTDDI_WIN8"><code>const val NTDDI_WIN8: UInt = 0x6020000u</code></div>
+<div class="d" id="NTDDI_WINBLUE"><code>const val NTDDI_WINBLUE: UInt = 0x6030000u</code></div>
+<div class="d" id="NTDDI_WINTHRESHOLD"><code>const val NTDDI_WINTHRESHOLD: UInt = 0xa000000u</code></div>
+<div class="d" id="SYSTEM_CPU_SET_INFORMATION_PARKED"><code>const val SYSTEM_CPU_SET_INFORMATION_PARKED: UInt = 0x1u</code></div>
+<div class="d" id="SYSTEM_CPU_SET_INFORMATION_ALLOCATED"><code>const val SYSTEM_CPU_SET_INFORMATION_ALLOCATED: UInt = 0x2u</code></div>
+<div class="d" id="SYSTEM_CPU_SET_INFORMATION_ALLOCATED_TO_TARGET_PROCESS"><code>const val SYSTEM_CPU_SET_INFORMATION_ALLOCATED_TO_TARGET_PROCESS: UInt = 0x4u</code></div>
+<div class="d" id="SYSTEM_CPU_SET_INFORMATION_REALTIME"><code>const val SYSTEM_CPU_SET_INFORMATION_REALTIME: UInt = 0x8u</code></div>
+<div class="d" id="_WIN32_WINNT_NT4"><code>const val _WIN32_WINNT_NT4: UInt = 0x400u</code></div>
+<div class="d" id="_WIN32_WINNT_WIN2K"><code>const val _WIN32_WINNT_WIN2K: UInt = 0x500u</code></div>
+<div class="d" id="_WIN32_WINNT_WINXP"><code>const val _WIN32_WINNT_WINXP: UInt = 0x501u</code></div>
+<div class="d" id="_WIN32_WINNT_WS03"><code>const val _WIN32_WINNT_WS03: UInt = 0x502u</code></div>
+<div class="d" id="_WIN32_WINNT_WIN6"><code>const val _WIN32_WINNT_WIN6: UInt = 0x600u</code></div>
+<div class="d" id="_WIN32_WINNT_VISTA"><code>const val _WIN32_WINNT_VISTA: UInt = 0x600u</code></div>
+<div class="d" id="_WIN32_WINNT_WS08"><code>const val _WIN32_WINNT_WS08: UInt = 0x600u</code></div>
+<div class="d" id="_WIN32_WINNT_LONGHORN"><code>const val _WIN32_WINNT_LONGHORN: UInt = 0x600u</code></div>
+<div class="d" id="_WIN32_WINNT_WIN7"><code>const val _WIN32_WINNT_WIN7: UInt = 0x601u</code></div>
+<div class="d" id="_WIN32_WINNT_WIN8"><code>const val _WIN32_WINNT_WIN8: UInt = 0x602u</code></div>
+<div class="d" id="_WIN32_WINNT_WINBLUE"><code>const val _WIN32_WINNT_WINBLUE: UInt = 0x603u</code></div>
+<div class="d" id="_WIN32_WINNT_WINTHRESHOLD"><code>const val _WIN32_WINNT_WINTHRESHOLD: UInt = 0xa00u</code></div>
+<div class="d" id="_WIN32_WINNT_WIN10"><code>const val _WIN32_WINNT_WIN10: UInt = 0xa00u</code></div>
+<div class="d" id="_WIN32_IE_IE20"><code>const val _WIN32_IE_IE20: UInt = 0x200u</code></div>
+<div class="d" id="_WIN32_IE_IE30"><code>const val _WIN32_IE_IE30: UInt = 0x300u</code></div>
+<div class="d" id="_WIN32_IE_IE302"><code>const val _WIN32_IE_IE302: UInt = 0x302u</code></div>
+<div class="d" id="_WIN32_IE_IE40"><code>const val _WIN32_IE_IE40: UInt = 0x400u</code></div>
+<div class="d" id="_WIN32_IE_IE401"><code>const val _WIN32_IE_IE401: UInt = 0x401u</code></div>
+<div class="d" id="_WIN32_IE_IE50"><code>const val _WIN32_IE_IE50: UInt = 0x500u</code></div>
+<div class="d" id="_WIN32_IE_IE501"><code>const val _WIN32_IE_IE501: UInt = 0x501u</code></div>
+<div class="d" id="_WIN32_IE_IE55"><code>const val _WIN32_IE_IE55: UInt = 0x550u</code></div>
+<div class="d" id="_WIN32_IE_IE60"><code>const val _WIN32_IE_IE60: UInt = 0x600u</code></div>
+<div class="d" id="_WIN32_IE_IE60SP1"><code>const val _WIN32_IE_IE60SP1: UInt = 0x601u</code></div>
+<div class="d" id="_WIN32_IE_IE60SP2"><code>const val _WIN32_IE_IE60SP2: UInt = 0x603u</code></div>
+<div class="d" id="_WIN32_IE_IE70"><code>const val _WIN32_IE_IE70: UInt = 0x700u</code></div>
+<div class="d" id="_WIN32_IE_IE80"><code>const val _WIN32_IE_IE80: UInt = 0x800u</code></div>
+<div class="d" id="_WIN32_IE_IE90"><code>const val _WIN32_IE_IE90: UInt = 0x900u</code></div>
+<div class="d" id="_WIN32_IE_IE100"><code>const val _WIN32_IE_IE100: UInt = 0xa00u</code></div>
+<div class="d" id="_WIN32_IE_IE110"><code>const val _WIN32_IE_IE110: UInt = 0xa00u</code></div>
+<div class="d" id="_WIN32_IE_NT4"><code>const val _WIN32_IE_NT4: UInt = 0x200u</code></div>
+<div class="d" id="_WIN32_IE_NT4SP1"><code>const val _WIN32_IE_NT4SP1: UInt = 0x200u</code></div>
+<div class="d" id="_WIN32_IE_NT4SP2"><code>const val _WIN32_IE_NT4SP2: UInt = 0x200u</code></div>
+<div class="d" id="_WIN32_IE_NT4SP3"><code>const val _WIN32_IE_NT4SP3: UInt = 0x302u</code></div>
+<div class="d" id="_WIN32_IE_NT4SP4"><code>const val _WIN32_IE_NT4SP4: UInt = 0x401u</code></div>
+<div class="d" id="_WIN32_IE_NT4SP5"><code>const val _WIN32_IE_NT4SP5: UInt = 0x401u</code></div>
+<div class="d" id="_WIN32_IE_NT4SP6"><code>const val _WIN32_IE_NT4SP6: UInt = 0x500u</code></div>
+<div class="d" id="_WIN32_IE_WIN98"><code>const val _WIN32_IE_WIN98: UInt = 0x401u</code></div>
+<div class="d" id="_WIN32_IE_WIN98SE"><code>const val _WIN32_IE_WIN98SE: UInt = 0x500u</code></div>
+<div class="d" id="_WIN32_IE_WINME"><code>const val _WIN32_IE_WINME: UInt = 0x550u</code></div>
+<div class="d" id="_WIN32_IE_WIN2K"><code>const val _WIN32_IE_WIN2K: UInt = 0x501u</code></div>
+<div class="d" id="_WIN32_IE_WIN2KSP1"><code>const val _WIN32_IE_WIN2KSP1: UInt = 0x501u</code></div>
+<div class="d" id="_WIN32_IE_WIN2KSP2"><code>const val _WIN32_IE_WIN2KSP2: UInt = 0x501u</code></div>
+<div class="d" id="_WIN32_IE_WIN2KSP3"><code>const val _WIN32_IE_WIN2KSP3: UInt = 0x501u</code></div>
+<div class="d" id="_WIN32_IE_WIN2KSP4"><code>const val _WIN32_IE_WIN2KSP4: UInt = 0x501u</code></div>
+<div class="d" id="_WIN32_IE_XP"><code>const val _WIN32_IE_XP: UInt = 0x600u</code></div>
+<div class="d" id="_WIN32_IE_XPSP1"><code>const val _WIN32_IE_XPSP1: UInt = 0x601u</code></div>
+<div class="d" id="_WIN32_IE_XPSP2"><code>const val _WIN32_IE_XPSP2: UInt = 0x603u</code></div>
+<div class="d" id="_WIN32_IE_WS03"><code>const val _WIN32_IE_WS03: UInt = 0x602u</code></div>
+<div class="d" id="_WIN32_IE_WS03SP1"><code>const val _WIN32_IE_WS03SP1: UInt = 0x603u</code></div>
+<div class="d" id="_WIN32_IE_WIN6"><code>const val _WIN32_IE_WIN6: UInt = 0x700u</code></div>
+<div class="d" id="_WIN32_IE_LONGHORN"><code>const val _WIN32_IE_LONGHORN: UInt = 0x700u</code></div>
+<div class="d" id="_WIN32_IE_WIN7"><code>const val _WIN32_IE_WIN7: UInt = 0x800u</code></div>
+<div class="d" id="_WIN32_IE_WIN8"><code>const val _WIN32_IE_WIN8: UInt = 0xa00u</code></div>
+<div class="d" id="_WIN32_IE_WINBLUE"><code>const val _WIN32_IE_WINBLUE: UInt = 0xa00u</code></div>
+<div class="d" id="_WIN32_IE_WINTHRESHOLD"><code>const val _WIN32_IE_WINTHRESHOLD: UInt = 0xa00u</code></div>
+<div class="d" id="_WIN32_IE_WIN10"><code>const val _WIN32_IE_WIN10: UInt = 0xa00u</code></div>
+<div class="d" id="NTDDI_WIN4"><code>const val NTDDI_WIN4: UInt = 0x4000000u</code></div>
+<div class="d" id="NTDDI_WIN2KSP1"><code>const val NTDDI_WIN2KSP1: UInt = 0x5000100u</code></div>
+<div class="d" id="NTDDI_WIN2KSP2"><code>const val NTDDI_WIN2KSP2: UInt = 0x5000200u</code></div>
+<div class="d" id="NTDDI_WIN2KSP3"><code>const val NTDDI_WIN2KSP3: UInt = 0x5000300u</code></div>
+<div class="d" id="NTDDI_WIN2KSP4"><code>const val NTDDI_WIN2KSP4: UInt = 0x5000400u</code></div>
+<div class="d" id="NTDDI_WINXPSP1"><code>const val NTDDI_WINXPSP1: UInt = 0x5010100u</code></div>
+<div class="d" id="NTDDI_WINXPSP3"><code>const val NTDDI_WINXPSP3: UInt = 0x5010300u</code></div>
+<div class="d" id="NTDDI_WINXPSP4"><code>const val NTDDI_WINXPSP4: UInt = 0x5010400u</code></div>
+<div class="d" id="NTDDI_WS03"><code>const val NTDDI_WS03: UInt = 0x5020000u</code></div>
+<div class="d" id="NTDDI_WS03SP2"><code>const val NTDDI_WS03SP2: UInt = 0x5020200u</code></div>
+<div class="d" id="NTDDI_WS03SP3"><code>const val NTDDI_WS03SP3: UInt = 0x5020300u</code></div>
+<div class="d" id="NTDDI_WS03SP4"><code>const val NTDDI_WS03SP4: UInt = 0x5020400u</code></div>
+<div class="d" id="NTDDI_WIN6"><code>const val NTDDI_WIN6: UInt = 0x6000000u</code></div>
+<div class="d" id="NTDDI_WIN6SP1"><code>const val NTDDI_WIN6SP1: UInt = 0x6000100u</code></div>
+<div class="d" id="NTDDI_WIN6SP2"><code>const val NTDDI_WIN6SP2: UInt = 0x6000200u</code></div>
+<div class="d" id="NTDDI_WIN6SP3"><code>const val NTDDI_WIN6SP3: UInt = 0x6000300u</code></div>
+<div class="d" id="NTDDI_WIN6SP4"><code>const val NTDDI_WIN6SP4: UInt = 0x6000400u</code></div>
+<div class="d" id="NTDDI_VISTASP2"><code>const val NTDDI_VISTASP2: UInt = 0x6000200u</code></div>
+<div class="d" id="NTDDI_VISTASP3"><code>const val NTDDI_VISTASP3: UInt = 0x6000300u</code></div>
+<div class="d" id="NTDDI_VISTASP4"><code>const val NTDDI_VISTASP4: UInt = 0x6000400u</code></div>
+<div class="d" id="NTDDI_LONGHORN"><code>const val NTDDI_LONGHORN: UInt = 0x6000000u</code></div>
+<div class="d" id="NTDDI_WS08"><code>const val NTDDI_WS08: UInt = 0x6000100u</code></div>
+<div class="d" id="NTDDI_WS08SP2"><code>const val NTDDI_WS08SP2: UInt = 0x6000200u</code></div>
+<div class="d" id="NTDDI_WS08SP3"><code>const val NTDDI_WS08SP3: UInt = 0x6000300u</code></div>
+<div class="d" id="NTDDI_WS08SP4"><code>const val NTDDI_WS08SP4: UInt = 0x6000400u</code></div>
+<div class="d" id="NTDDI_WIN10"><code>const val NTDDI_WIN10: UInt = 0xa000000u</code></div>
+<div class="d" id="NTDDI_WIN10_TH2"><code>const val NTDDI_WIN10_TH2: UInt = 0xa000001u</code></div>
+<div class="d" id="NTDDI_WIN10_RS1"><code>const val NTDDI_WIN10_RS1: UInt = 0xa000002u</code></div>
+<div class="d" id="NTDDI_WIN10_RS2"><code>const val NTDDI_WIN10_RS2: UInt = 0xa000003u</code></div>
+<div class="d" id="NTDDI_WIN10_RS3"><code>const val NTDDI_WIN10_RS3: UInt = 0xa000004u</code></div>
+<div class="d" id="NTDDI_WIN10_RS4"><code>const val NTDDI_WIN10_RS4: UInt = 0xa000005u</code></div>
+<div class="d" id="NTDDI_WIN10_RS5"><code>const val NTDDI_WIN10_RS5: UInt = 0xa000006u</code></div>
+<div class="d" id="NTDDI_WIN10_19H1"><code>const val NTDDI_WIN10_19H1: UInt = 0xa000007u</code></div>
+<div class="d" id="NTDDI_WIN10_VB"><code>const val NTDDI_WIN10_VB: UInt = 0xa000008u</code></div>
+<div class="d" id="NTDDI_WIN10_MN"><code>const val NTDDI_WIN10_MN: UInt = 0xa000009u</code></div>
+<div class="d" id="NTDDI_WIN10_FE"><code>const val NTDDI_WIN10_FE: UInt = 0xa00000au</code></div>
+<div class="d" id="NTDDI_WIN10_CO"><code>const val NTDDI_WIN10_CO: UInt = 0xa00000bu</code></div>
+<div class="d" id="NTDDI_WIN10_NI"><code>const val NTDDI_WIN10_NI: UInt = 0xa00000cu</code></div>
+<div class="d" id="NTDDI_WIN10_CU"><code>const val NTDDI_WIN10_CU: UInt = 0xa00000du</code></div>
+<div class="d" id="NTDDI_WIN11_ZN"><code>const val NTDDI_WIN11_ZN: UInt = 0xa00000eu</code></div>
+<div class="d" id="NTDDI_WIN11_GA"><code>const val NTDDI_WIN11_GA: UInt = 0xa00000fu</code></div>
+<div class="d" id="NTDDI_WIN11_GE"><code>const val NTDDI_WIN11_GE: UInt = 0xa000010u</code></div>
+<div class="d" id="NTDDI_WIN11_DT"><code>const val NTDDI_WIN11_DT: UInt = 0xa000011u</code></div>
+<div class="d" id="NTDDI_WIN11_BR"><code>const val NTDDI_WIN11_BR: UInt = 0xa000012u</code></div>
+<div class="d" id="WDK_NTDDI_VERSION"><code>const val WDK_NTDDI_VERSION: UInt = 0xa000012u</code></div>
+<div class="d" id="OSVERSION_MASK"><code>const val OSVERSION_MASK: UInt = 0xffff0000u</code></div>
+<div class="d" id="SPVERSION_MASK"><code>const val SPVERSION_MASK: UInt = 0xff00u</code></div>
+<div class="d" id="SUBVERSION_MASK"><code>const val SUBVERSION_MASK: UInt = 0xffu</code></div>
+<div class="d" id="NTDDI_VERSION"><code>const val NTDDI_VERSION: UInt = 0xa000012u</code></div>
+<div class="d" id="SCEX2_ALT_NETBIOS_NAME"><code>const val SCEX2_ALT_NETBIOS_NAME: UInt = 0x1u</code></div>
+<div class="d" id="ComputerNameNetBIOS"><code>const val ComputerNameNetBIOS: Int = 0</code></div>
+<div class="d" id="ComputerNameDnsHostname"><code>const val ComputerNameDnsHostname: Int = 1</code></div>
+<div class="d" id="ComputerNameDnsDomain"><code>const val ComputerNameDnsDomain: Int = 2</code></div>
+<div class="d" id="ComputerNameDnsFullyQualified"><code>const val ComputerNameDnsFullyQualified: Int = 3</code></div>
+<div class="d" id="ComputerNamePhysicalNetBIOS"><code>const val ComputerNamePhysicalNetBIOS: Int = 4</code></div>
+<div class="d" id="ComputerNamePhysicalDnsHostname"><code>const val ComputerNamePhysicalDnsHostname: Int = 5</code></div>
+<div class="d" id="ComputerNamePhysicalDnsDomain"><code>const val ComputerNamePhysicalDnsDomain: Int = 6</code></div>
+<div class="d" id="ComputerNamePhysicalDnsFullyQualified"><code>const val ComputerNamePhysicalDnsFullyQualified: Int = 7</code></div>
+<div class="d" id="ComputerNameMax"><code>const val ComputerNameMax: Int = 8</code></div>
+<div class="d" id="CpuSetInformation"><code>const val CpuSetInformation: Int = 0</code></div>
+<div class="d" id="DEPPolicyAlwaysOff"><code>const val DEPPolicyAlwaysOff: Int = 0</code></div>
+<div class="d" id="DEPPolicyAlwaysOn"><code>const val DEPPolicyAlwaysOn: Int = 1</code></div>
+<div class="d" id="DEPPolicyOptIn"><code>const val DEPPolicyOptIn: Int = 2</code></div>
+<div class="d" id="DEPPolicyOptOut"><code>const val DEPPolicyOptOut: Int = 3</code></div>
+<div class="d" id="DEPTotalPolicyCount"><code>const val DEPTotalPolicyCount: Int = 4</code></div>
+<div class="d" id="DeveloperDriveEnablementStateError"><code>const val DeveloperDriveEnablementStateError: Int = 0</code></div>
+<div class="d" id="DeveloperDriveEnabled"><code>const val DeveloperDriveEnabled: Int = 1</code></div>
+<div class="d" id="DeveloperDriveDisabledBySystemPolicy"><code>const val DeveloperDriveDisabledBySystemPolicy: Int = 2</code></div>
+<div class="d" id="DeveloperDriveDisabledByGroupPolicy"><code>const val DeveloperDriveDisabledByGroupPolicy: Int = 3</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_UNKNOWN"><code>const val DEVICEFAMILYDEVICEFORM_UNKNOWN: UInt = 0x0u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_PHONE"><code>const val DEVICEFAMILYDEVICEFORM_PHONE: UInt = 0x1u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_TABLET"><code>const val DEVICEFAMILYDEVICEFORM_TABLET: UInt = 0x2u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_DESKTOP"><code>const val DEVICEFAMILYDEVICEFORM_DESKTOP: UInt = 0x3u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_NOTEBOOK"><code>const val DEVICEFAMILYDEVICEFORM_NOTEBOOK: UInt = 0x4u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_CONVERTIBLE"><code>const val DEVICEFAMILYDEVICEFORM_CONVERTIBLE: UInt = 0x5u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_DETACHABLE"><code>const val DEVICEFAMILYDEVICEFORM_DETACHABLE: UInt = 0x6u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_ALLINONE"><code>const val DEVICEFAMILYDEVICEFORM_ALLINONE: UInt = 0x7u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_STICKPC"><code>const val DEVICEFAMILYDEVICEFORM_STICKPC: UInt = 0x8u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_PUCK"><code>const val DEVICEFAMILYDEVICEFORM_PUCK: UInt = 0x9u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_LARGESCREEN"><code>const val DEVICEFAMILYDEVICEFORM_LARGESCREEN: UInt = 0xau</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_HMD"><code>const val DEVICEFAMILYDEVICEFORM_HMD: UInt = 0xbu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_INDUSTRY_HANDHELD"><code>const val DEVICEFAMILYDEVICEFORM_INDUSTRY_HANDHELD: UInt = 0xcu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_INDUSTRY_TABLET"><code>const val DEVICEFAMILYDEVICEFORM_INDUSTRY_TABLET: UInt = 0xdu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_BANKING"><code>const val DEVICEFAMILYDEVICEFORM_BANKING: UInt = 0xeu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_BUILDING_AUTOMATION"><code>const val DEVICEFAMILYDEVICEFORM_BUILDING_AUTOMATION: UInt = 0xfu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_DIGITAL_SIGNAGE"><code>const val DEVICEFAMILYDEVICEFORM_DIGITAL_SIGNAGE: UInt = 0x10u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_GAMING"><code>const val DEVICEFAMILYDEVICEFORM_GAMING: UInt = 0x11u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_HOME_AUTOMATION"><code>const val DEVICEFAMILYDEVICEFORM_HOME_AUTOMATION: UInt = 0x12u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_INDUSTRIAL_AUTOMATION"><code>const val DEVICEFAMILYDEVICEFORM_INDUSTRIAL_AUTOMATION: UInt = 0x13u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_KIOSK"><code>const val DEVICEFAMILYDEVICEFORM_KIOSK: UInt = 0x14u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_MAKER_BOARD"><code>const val DEVICEFAMILYDEVICEFORM_MAKER_BOARD: UInt = 0x15u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_MEDICAL"><code>const val DEVICEFAMILYDEVICEFORM_MEDICAL: UInt = 0x16u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_NETWORKING"><code>const val DEVICEFAMILYDEVICEFORM_NETWORKING: UInt = 0x17u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_POINT_OF_SERVICE"><code>const val DEVICEFAMILYDEVICEFORM_POINT_OF_SERVICE: UInt = 0x18u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_PRINTING"><code>const val DEVICEFAMILYDEVICEFORM_PRINTING: UInt = 0x19u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_THIN_CLIENT"><code>const val DEVICEFAMILYDEVICEFORM_THIN_CLIENT: UInt = 0x1au</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_TOY"><code>const val DEVICEFAMILYDEVICEFORM_TOY: UInt = 0x1bu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_VENDING"><code>const val DEVICEFAMILYDEVICEFORM_VENDING: UInt = 0x1cu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_INDUSTRY_OTHER"><code>const val DEVICEFAMILYDEVICEFORM_INDUSTRY_OTHER: UInt = 0x1du</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_ONE"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_ONE: UInt = 0x1eu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_ONE_S"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_ONE_S: UInt = 0x1fu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_ONE_X"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_ONE_X: UInt = 0x20u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_ONE_X_DEVKIT"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_ONE_X_DEVKIT: UInt = 0x21u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_SERIES_X"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_SERIES_X: UInt = 0x22u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_SERIES_X_DEVKIT"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_SERIES_X_DEVKIT: UInt = 0x23u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_SERIES_S"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_SERIES_S: UInt = 0x24u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_01"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_01: UInt = 0x25u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_02"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_02: UInt = 0x26u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_03"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_03: UInt = 0x27u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_04"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_04: UInt = 0x28u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_05"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_05: UInt = 0x29u</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_06"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_06: UInt = 0x2au</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_07"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_07: UInt = 0x2bu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_08"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_08: UInt = 0x2cu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_09"><code>const val DEVICEFAMILYDEVICEFORM_XBOX_RESERVED_09: UInt = 0x2du</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_GAMING_HANDHELD"><code>const val DEVICEFAMILYDEVICEFORM_GAMING_HANDHELD: UInt = 0x2eu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_GAMING_CONSOLE"><code>const val DEVICEFAMILYDEVICEFORM_GAMING_CONSOLE: UInt = 0x2fu</code></div>
+<div class="d" id="DEVICEFAMILYDEVICEFORM_MAX"><code>const val DEVICEFAMILYDEVICEFORM_MAX: UInt = 0x2fu</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_UAP"><code>const val DEVICEFAMILYINFOENUM_UAP: UInt = 0x0u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_WINDOWS_8X"><code>const val DEVICEFAMILYINFOENUM_WINDOWS_8X: UInt = 0x1u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_WINDOWS_PHONE_8X"><code>const val DEVICEFAMILYINFOENUM_WINDOWS_PHONE_8X: UInt = 0x2u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_DESKTOP"><code>const val DEVICEFAMILYINFOENUM_DESKTOP: UInt = 0x3u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_MOBILE"><code>const val DEVICEFAMILYINFOENUM_MOBILE: UInt = 0x4u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_XBOX"><code>const val DEVICEFAMILYINFOENUM_XBOX: UInt = 0x5u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_TEAM"><code>const val DEVICEFAMILYINFOENUM_TEAM: UInt = 0x6u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_IOT"><code>const val DEVICEFAMILYINFOENUM_IOT: UInt = 0x7u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_IOT_HEADLESS"><code>const val DEVICEFAMILYINFOENUM_IOT_HEADLESS: UInt = 0x8u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_SERVER"><code>const val DEVICEFAMILYINFOENUM_SERVER: UInt = 0x9u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_HOLOGRAPHIC"><code>const val DEVICEFAMILYINFOENUM_HOLOGRAPHIC: UInt = 0xau</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_XBOXSRA"><code>const val DEVICEFAMILYINFOENUM_XBOXSRA: UInt = 0xbu</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_XBOXERA"><code>const val DEVICEFAMILYINFOENUM_XBOXERA: UInt = 0xcu</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_SERVER_NANO"><code>const val DEVICEFAMILYINFOENUM_SERVER_NANO: UInt = 0xdu</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_8828080"><code>const val DEVICEFAMILYINFOENUM_8828080: UInt = 0xeu</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_7067329"><code>const val DEVICEFAMILYINFOENUM_7067329: UInt = 0xfu</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_WINDOWS_CORE"><code>const val DEVICEFAMILYINFOENUM_WINDOWS_CORE: UInt = 0x10u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_WINDOWS_CORE_HEADLESS"><code>const val DEVICEFAMILYINFOENUM_WINDOWS_CORE_HEADLESS: UInt = 0x11u</code></div>
+<div class="d" id="DEVICEFAMILYINFOENUM_MAX"><code>const val DEVICEFAMILYINFOENUM_MAX: UInt = 0x11u</code></div>
+<div class="d" id="ACPI"><code>const val ACPI: UInt = 0x41435049u</code></div>
+<div class="d" id="FIRM"><code>const val FIRM: UInt = 0x4649524du</code></div>
+<div class="d" id="RSMB"><code>const val RSMB: UInt = 0x52534d42u</code></div>
+<div class="d" id="FirmwareTypeUnknown"><code>const val FirmwareTypeUnknown: Int = 0</code></div>
+<div class="d" id="FirmwareTypeBios"><code>const val FirmwareTypeBios: Int = 1</code></div>
+<div class="d" id="FirmwareTypeUefi"><code>const val FirmwareTypeUefi: Int = 2</code></div>
+<div class="d" id="FirmwareTypeMax"><code>const val FirmwareTypeMax: Int = 3</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_AXP64"><code>const val IMAGE_FILE_MACHINE_AXP64: UShort = 644u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_I386"><code>const val IMAGE_FILE_MACHINE_I386: UShort = 332u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_IA64"><code>const val IMAGE_FILE_MACHINE_IA64: UShort = 512u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_AMD64"><code>const val IMAGE_FILE_MACHINE_AMD64: UShort = 34404u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_UNKNOWN"><code>const val IMAGE_FILE_MACHINE_UNKNOWN: UShort = 0u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_TARGET_HOST"><code>const val IMAGE_FILE_MACHINE_TARGET_HOST: UShort = 1u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_R3000"><code>const val IMAGE_FILE_MACHINE_R3000: UShort = 354u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_R4000"><code>const val IMAGE_FILE_MACHINE_R4000: UShort = 358u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_R10000"><code>const val IMAGE_FILE_MACHINE_R10000: UShort = 360u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_WCEMIPSV2"><code>const val IMAGE_FILE_MACHINE_WCEMIPSV2: UShort = 361u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_ALPHA"><code>const val IMAGE_FILE_MACHINE_ALPHA: UShort = 388u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_SH3"><code>const val IMAGE_FILE_MACHINE_SH3: UShort = 418u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_SH3DSP"><code>const val IMAGE_FILE_MACHINE_SH3DSP: UShort = 419u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_SH3E"><code>const val IMAGE_FILE_MACHINE_SH3E: UShort = 420u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_SH4"><code>const val IMAGE_FILE_MACHINE_SH4: UShort = 422u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_SH5"><code>const val IMAGE_FILE_MACHINE_SH5: UShort = 424u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_ARM"><code>const val IMAGE_FILE_MACHINE_ARM: UShort = 448u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_THUMB"><code>const val IMAGE_FILE_MACHINE_THUMB: UShort = 450u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_ARMNT"><code>const val IMAGE_FILE_MACHINE_ARMNT: UShort = 452u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_AM33"><code>const val IMAGE_FILE_MACHINE_AM33: UShort = 467u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_POWERPC"><code>const val IMAGE_FILE_MACHINE_POWERPC: UShort = 496u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_POWERPCFP"><code>const val IMAGE_FILE_MACHINE_POWERPCFP: UShort = 497u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_MIPS16"><code>const val IMAGE_FILE_MACHINE_MIPS16: UShort = 614u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_ALPHA64"><code>const val IMAGE_FILE_MACHINE_ALPHA64: UShort = 644u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_MIPSFPU"><code>const val IMAGE_FILE_MACHINE_MIPSFPU: UShort = 870u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_MIPSFPU16"><code>const val IMAGE_FILE_MACHINE_MIPSFPU16: UShort = 1126u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_TRICORE"><code>const val IMAGE_FILE_MACHINE_TRICORE: UShort = 1312u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_CEF"><code>const val IMAGE_FILE_MACHINE_CEF: UShort = 3311u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_EBC"><code>const val IMAGE_FILE_MACHINE_EBC: UShort = 3772u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_M32R"><code>const val IMAGE_FILE_MACHINE_M32R: UShort = 36929u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_ARM64"><code>const val IMAGE_FILE_MACHINE_ARM64: UShort = 43620u</code></div>
+<div class="d" id="IMAGE_FILE_MACHINE_CEE"><code>const val IMAGE_FILE_MACHINE_CEE: UShort = 49390u</code></div>
+<div class="d" id="RelationProcessorCore"><code>const val RelationProcessorCore: Int = 0</code></div>
+<div class="d" id="RelationNumaNode"><code>const val RelationNumaNode: Int = 1</code></div>
+<div class="d" id="RelationCache"><code>const val RelationCache: Int = 2</code></div>
+<div class="d" id="RelationProcessorPackage"><code>const val RelationProcessorPackage: Int = 3</code></div>
+<div class="d" id="RelationGroup"><code>const val RelationGroup: Int = 4</code></div>
+<div class="d" id="RelationProcessorDie"><code>const val RelationProcessorDie: Int = 5</code></div>
+<div class="d" id="RelationNumaNodeEx"><code>const val RelationNumaNodeEx: Int = 6</code></div>
+<div class="d" id="RelationProcessorModule"><code>const val RelationProcessorModule: Int = 7</code></div>
+<div class="d" id="RelationProcessorSharedComputeUnit"><code>const val RelationProcessorSharedComputeUnit: Int = 8</code></div>
+<div class="d" id="RelationAll"><code>const val RelationAll: Int = 65535</code></div>
+<div class="d" id="OS_DEPLOYMENT_STANDARD"><code>const val OS_DEPLOYMENT_STANDARD: Int = 1</code></div>
+<div class="d" id="OS_DEPLOYMENT_COMPACT"><code>const val OS_DEPLOYMENT_COMPACT: Int = 2</code></div>
+<div class="d" id="PRODUCT_UNDEFINED"><code>const val PRODUCT_UNDEFINED: UInt = 0x0u</code></div>
+<div class="d" id="PRODUCT_ULTIMATE"><code>const val PRODUCT_ULTIMATE: UInt = 0x1u</code></div>
+<div class="d" id="PRODUCT_HOME_BASIC"><code>const val PRODUCT_HOME_BASIC: UInt = 0x2u</code></div>
+<div class="d" id="PRODUCT_HOME_PREMIUM"><code>const val PRODUCT_HOME_PREMIUM: UInt = 0x3u</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE"><code>const val PRODUCT_ENTERPRISE: UInt = 0x4u</code></div>
+<div class="d" id="PRODUCT_HOME_BASIC_N"><code>const val PRODUCT_HOME_BASIC_N: UInt = 0x5u</code></div>
+<div class="d" id="PRODUCT_BUSINESS"><code>const val PRODUCT_BUSINESS: UInt = 0x6u</code></div>
+<div class="d" id="PRODUCT_STANDARD_SERVER"><code>const val PRODUCT_STANDARD_SERVER: UInt = 0x7u</code></div>
+<div class="d" id="PRODUCT_DATACENTER_SERVER"><code>const val PRODUCT_DATACENTER_SERVER: UInt = 0x8u</code></div>
+<div class="d" id="PRODUCT_SMALLBUSINESS_SERVER"><code>const val PRODUCT_SMALLBUSINESS_SERVER: UInt = 0x9u</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_SERVER"><code>const val PRODUCT_ENTERPRISE_SERVER: UInt = 0xau</code></div>
+<div class="d" id="PRODUCT_STARTER"><code>const val PRODUCT_STARTER: UInt = 0xbu</code></div>
+<div class="d" id="PRODUCT_DATACENTER_SERVER_CORE"><code>const val PRODUCT_DATACENTER_SERVER_CORE: UInt = 0xcu</code></div>
+<div class="d" id="PRODUCT_STANDARD_SERVER_CORE"><code>const val PRODUCT_STANDARD_SERVER_CORE: UInt = 0xdu</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_SERVER_CORE"><code>const val PRODUCT_ENTERPRISE_SERVER_CORE: UInt = 0xeu</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_SERVER_IA64"><code>const val PRODUCT_ENTERPRISE_SERVER_IA64: UInt = 0xfu</code></div>
+<div class="d" id="PRODUCT_BUSINESS_N"><code>const val PRODUCT_BUSINESS_N: UInt = 0x10u</code></div>
+<div class="d" id="PRODUCT_WEB_SERVER"><code>const val PRODUCT_WEB_SERVER: UInt = 0x11u</code></div>
+<div class="d" id="PRODUCT_CLUSTER_SERVER"><code>const val PRODUCT_CLUSTER_SERVER: UInt = 0x12u</code></div>
+<div class="d" id="PRODUCT_HOME_SERVER"><code>const val PRODUCT_HOME_SERVER: UInt = 0x13u</code></div>
+<div class="d" id="PRODUCT_STORAGE_EXPRESS_SERVER"><code>const val PRODUCT_STORAGE_EXPRESS_SERVER: UInt = 0x14u</code></div>
+<div class="d" id="PRODUCT_STORAGE_STANDARD_SERVER"><code>const val PRODUCT_STORAGE_STANDARD_SERVER: UInt = 0x15u</code></div>
+<div class="d" id="PRODUCT_STORAGE_WORKGROUP_SERVER"><code>const val PRODUCT_STORAGE_WORKGROUP_SERVER: UInt = 0x16u</code></div>
+<div class="d" id="PRODUCT_STORAGE_ENTERPRISE_SERVER"><code>const val PRODUCT_STORAGE_ENTERPRISE_SERVER: UInt = 0x17u</code></div>
+<div class="d" id="PRODUCT_SERVER_FOR_SMALLBUSINESS"><code>const val PRODUCT_SERVER_FOR_SMALLBUSINESS: UInt = 0x18u</code></div>
+<div class="d" id="PRODUCT_SMALLBUSINESS_SERVER_PREMIUM"><code>const val PRODUCT_SMALLBUSINESS_SERVER_PREMIUM: UInt = 0x19u</code></div>
+<div class="d" id="PRODUCT_HOME_PREMIUM_N"><code>const val PRODUCT_HOME_PREMIUM_N: UInt = 0x1au</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_N"><code>const val PRODUCT_ENTERPRISE_N: UInt = 0x1bu</code></div>
+<div class="d" id="PRODUCT_ULTIMATE_N"><code>const val PRODUCT_ULTIMATE_N: UInt = 0x1cu</code></div>
+<div class="d" id="PRODUCT_WEB_SERVER_CORE"><code>const val PRODUCT_WEB_SERVER_CORE: UInt = 0x1du</code></div>
+<div class="d" id="PRODUCT_MEDIUMBUSINESS_SERVER_MANAGEMENT"><code>const val PRODUCT_MEDIUMBUSINESS_SERVER_MANAGEMENT: UInt = 0x1eu</code></div>
+<div class="d" id="PRODUCT_MEDIUMBUSINESS_SERVER_SECURITY"><code>const val PRODUCT_MEDIUMBUSINESS_SERVER_SECURITY: UInt = 0x1fu</code></div>
+<div class="d" id="PRODUCT_MEDIUMBUSINESS_SERVER_MESSAGING"><code>const val PRODUCT_MEDIUMBUSINESS_SERVER_MESSAGING: UInt = 0x20u</code></div>
+<div class="d" id="PRODUCT_SERVER_FOUNDATION"><code>const val PRODUCT_SERVER_FOUNDATION: UInt = 0x21u</code></div>
+<div class="d" id="PRODUCT_HOME_PREMIUM_SERVER"><code>const val PRODUCT_HOME_PREMIUM_SERVER: UInt = 0x22u</code></div>
+<div class="d" id="PRODUCT_SERVER_FOR_SMALLBUSINESS_V"><code>const val PRODUCT_SERVER_FOR_SMALLBUSINESS_V: UInt = 0x23u</code></div>
+<div class="d" id="PRODUCT_STANDARD_SERVER_V"><code>const val PRODUCT_STANDARD_SERVER_V: UInt = 0x24u</code></div>
+<div class="d" id="PRODUCT_DATACENTER_SERVER_V"><code>const val PRODUCT_DATACENTER_SERVER_V: UInt = 0x25u</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_SERVER_V"><code>const val PRODUCT_ENTERPRISE_SERVER_V: UInt = 0x26u</code></div>
+<div class="d" id="PRODUCT_DATACENTER_SERVER_CORE_V"><code>const val PRODUCT_DATACENTER_SERVER_CORE_V: UInt = 0x27u</code></div>
+<div class="d" id="PRODUCT_STANDARD_SERVER_CORE_V"><code>const val PRODUCT_STANDARD_SERVER_CORE_V: UInt = 0x28u</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_SERVER_CORE_V"><code>const val PRODUCT_ENTERPRISE_SERVER_CORE_V: UInt = 0x29u</code></div>
+<div class="d" id="PRODUCT_HYPERV"><code>const val PRODUCT_HYPERV: UInt = 0x2au</code></div>
+<div class="d" id="PRODUCT_STORAGE_EXPRESS_SERVER_CORE"><code>const val PRODUCT_STORAGE_EXPRESS_SERVER_CORE: UInt = 0x2bu</code></div>
+<div class="d" id="PRODUCT_STORAGE_STANDARD_SERVER_CORE"><code>const val PRODUCT_STORAGE_STANDARD_SERVER_CORE: UInt = 0x2cu</code></div>
+<div class="d" id="PRODUCT_STORAGE_WORKGROUP_SERVER_CORE"><code>const val PRODUCT_STORAGE_WORKGROUP_SERVER_CORE: UInt = 0x2du</code></div>
+<div class="d" id="PRODUCT_STORAGE_ENTERPRISE_SERVER_CORE"><code>const val PRODUCT_STORAGE_ENTERPRISE_SERVER_CORE: UInt = 0x2eu</code></div>
+<div class="d" id="PRODUCT_STARTER_N"><code>const val PRODUCT_STARTER_N: UInt = 0x2fu</code></div>
+<div class="d" id="PRODUCT_PROFESSIONAL"><code>const val PRODUCT_PROFESSIONAL: UInt = 0x30u</code></div>
+<div class="d" id="PRODUCT_PROFESSIONAL_N"><code>const val PRODUCT_PROFESSIONAL_N: UInt = 0x31u</code></div>
+<div class="d" id="PRODUCT_SB_SOLUTION_SERVER"><code>const val PRODUCT_SB_SOLUTION_SERVER: UInt = 0x32u</code></div>
+<div class="d" id="PRODUCT_SERVER_FOR_SB_SOLUTIONS"><code>const val PRODUCT_SERVER_FOR_SB_SOLUTIONS: UInt = 0x33u</code></div>
+<div class="d" id="PRODUCT_STANDARD_SERVER_SOLUTIONS"><code>const val PRODUCT_STANDARD_SERVER_SOLUTIONS: UInt = 0x34u</code></div>
+<div class="d" id="PRODUCT_STANDARD_SERVER_SOLUTIONS_CORE"><code>const val PRODUCT_STANDARD_SERVER_SOLUTIONS_CORE: UInt = 0x35u</code></div>
+<div class="d" id="PRODUCT_SB_SOLUTION_SERVER_EM"><code>const val PRODUCT_SB_SOLUTION_SERVER_EM: UInt = 0x36u</code></div>
+<div class="d" id="PRODUCT_SERVER_FOR_SB_SOLUTIONS_EM"><code>const val PRODUCT_SERVER_FOR_SB_SOLUTIONS_EM: UInt = 0x37u</code></div>
+<div class="d" id="PRODUCT_SOLUTION_EMBEDDEDSERVER"><code>const val PRODUCT_SOLUTION_EMBEDDEDSERVER: UInt = 0x38u</code></div>
+<div class="d" id="PRODUCT_SOLUTION_EMBEDDEDSERVER_CORE"><code>const val PRODUCT_SOLUTION_EMBEDDEDSERVER_CORE: UInt = 0x39u</code></div>
+<div class="d" id="PRODUCT_PROFESSIONAL_EMBEDDED"><code>const val PRODUCT_PROFESSIONAL_EMBEDDED: UInt = 0x3au</code></div>
+<div class="d" id="PRODUCT_ESSENTIALBUSINESS_SERVER_MGMT"><code>const val PRODUCT_ESSENTIALBUSINESS_SERVER_MGMT: UInt = 0x3bu</code></div>
+<div class="d" id="PRODUCT_ESSENTIALBUSINESS_SERVER_ADDL"><code>const val PRODUCT_ESSENTIALBUSINESS_SERVER_ADDL: UInt = 0x3cu</code></div>
+<div class="d" id="PRODUCT_ESSENTIALBUSINESS_SERVER_MGMTSVC"><code>const val PRODUCT_ESSENTIALBUSINESS_SERVER_MGMTSVC: UInt = 0x3du</code></div>
+<div class="d" id="PRODUCT_ESSENTIALBUSINESS_SERVER_ADDLSVC"><code>const val PRODUCT_ESSENTIALBUSINESS_SERVER_ADDLSVC: UInt = 0x3eu</code></div>
+<div class="d" id="PRODUCT_SMALLBUSINESS_SERVER_PREMIUM_CORE"><code>const val PRODUCT_SMALLBUSINESS_SERVER_PREMIUM_CORE: UInt = 0x3fu</code></div>
+<div class="d" id="PRODUCT_CLUSTER_SERVER_V"><code>const val PRODUCT_CLUSTER_SERVER_V: UInt = 0x40u</code></div>
+<div class="d" id="PRODUCT_EMBEDDED"><code>const val PRODUCT_EMBEDDED: UInt = 0x41u</code></div>
+<div class="d" id="PRODUCT_STARTER_E"><code>const val PRODUCT_STARTER_E: UInt = 0x42u</code></div>
+<div class="d" id="PRODUCT_HOME_BASIC_E"><code>const val PRODUCT_HOME_BASIC_E: UInt = 0x43u</code></div>
+<div class="d" id="PRODUCT_HOME_PREMIUM_E"><code>const val PRODUCT_HOME_PREMIUM_E: UInt = 0x44u</code></div>
+<div class="d" id="PRODUCT_PROFESSIONAL_E"><code>const val PRODUCT_PROFESSIONAL_E: UInt = 0x45u</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_E"><code>const val PRODUCT_ENTERPRISE_E: UInt = 0x46u</code></div>
+<div class="d" id="PRODUCT_ULTIMATE_E"><code>const val PRODUCT_ULTIMATE_E: UInt = 0x47u</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_EVALUATION"><code>const val PRODUCT_ENTERPRISE_EVALUATION: UInt = 0x48u</code></div>
+<div class="d" id="PRODUCT_MULTIPOINT_STANDARD_SERVER"><code>const val PRODUCT_MULTIPOINT_STANDARD_SERVER: UInt = 0x4cu</code></div>
+<div class="d" id="PRODUCT_MULTIPOINT_PREMIUM_SERVER"><code>const val PRODUCT_MULTIPOINT_PREMIUM_SERVER: UInt = 0x4du</code></div>
+<div class="d" id="PRODUCT_STANDARD_EVALUATION_SERVER"><code>const val PRODUCT_STANDARD_EVALUATION_SERVER: UInt = 0x4fu</code></div>
+<div class="d" id="PRODUCT_DATACENTER_EVALUATION_SERVER"><code>const val PRODUCT_DATACENTER_EVALUATION_SERVER: UInt = 0x50u</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_N_EVALUATION"><code>const val PRODUCT_ENTERPRISE_N_EVALUATION: UInt = 0x54u</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_AUTOMOTIVE"><code>const val PRODUCT_EMBEDDED_AUTOMOTIVE: UInt = 0x55u</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_INDUSTRY_A"><code>const val PRODUCT_EMBEDDED_INDUSTRY_A: UInt = 0x56u</code></div>
+<div class="d" id="PRODUCT_THINPC"><code>const val PRODUCT_THINPC: UInt = 0x57u</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_A"><code>const val PRODUCT_EMBEDDED_A: UInt = 0x58u</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_INDUSTRY"><code>const val PRODUCT_EMBEDDED_INDUSTRY: UInt = 0x59u</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_E"><code>const val PRODUCT_EMBEDDED_E: UInt = 0x5au</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_INDUSTRY_E"><code>const val PRODUCT_EMBEDDED_INDUSTRY_E: UInt = 0x5bu</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_INDUSTRY_A_E"><code>const val PRODUCT_EMBEDDED_INDUSTRY_A_E: UInt = 0x5cu</code></div>
+<div class="d" id="PRODUCT_STORAGE_WORKGROUP_EVALUATION_SERVER"><code>const val PRODUCT_STORAGE_WORKGROUP_EVALUATION_SERVER: UInt = 0x5fu</code></div>
+<div class="d" id="PRODUCT_STORAGE_STANDARD_EVALUATION_SERVER"><code>const val PRODUCT_STORAGE_STANDARD_EVALUATION_SERVER: UInt = 0x60u</code></div>
+<div class="d" id="PRODUCT_CORE_ARM"><code>const val PRODUCT_CORE_ARM: UInt = 0x61u</code></div>
+<div class="d" id="PRODUCT_CORE_N"><code>const val PRODUCT_CORE_N: UInt = 0x62u</code></div>
+<div class="d" id="PRODUCT_CORE_COUNTRYSPECIFIC"><code>const val PRODUCT_CORE_COUNTRYSPECIFIC: UInt = 0x63u</code></div>
+<div class="d" id="PRODUCT_CORE_SINGLELANGUAGE"><code>const val PRODUCT_CORE_SINGLELANGUAGE: UInt = 0x64u</code></div>
+<div class="d" id="PRODUCT_CORE"><code>const val PRODUCT_CORE: UInt = 0x65u</code></div>
+<div class="d" id="PRODUCT_PROFESSIONAL_WMC"><code>const val PRODUCT_PROFESSIONAL_WMC: UInt = 0x67u</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_INDUSTRY_EVAL"><code>const val PRODUCT_EMBEDDED_INDUSTRY_EVAL: UInt = 0x69u</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_INDUSTRY_E_EVAL"><code>const val PRODUCT_EMBEDDED_INDUSTRY_E_EVAL: UInt = 0x6au</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_EVAL"><code>const val PRODUCT_EMBEDDED_EVAL: UInt = 0x6bu</code></div>
+<div class="d" id="PRODUCT_EMBEDDED_E_EVAL"><code>const val PRODUCT_EMBEDDED_E_EVAL: UInt = 0x6cu</code></div>
+<div class="d" id="PRODUCT_NANO_SERVER"><code>const val PRODUCT_NANO_SERVER: UInt = 0x6du</code></div>
+<div class="d" id="PRODUCT_CLOUD_STORAGE_SERVER"><code>const val PRODUCT_CLOUD_STORAGE_SERVER: UInt = 0x6eu</code></div>
+<div class="d" id="PRODUCT_CORE_CONNECTED"><code>const val PRODUCT_CORE_CONNECTED: UInt = 0x6fu</code></div>
+<div class="d" id="PRODUCT_PROFESSIONAL_STUDENT"><code>const val PRODUCT_PROFESSIONAL_STUDENT: UInt = 0x70u</code></div>
+<div class="d" id="PRODUCT_CORE_CONNECTED_N"><code>const val PRODUCT_CORE_CONNECTED_N: UInt = 0x71u</code></div>
+<div class="d" id="PRODUCT_PROFESSIONAL_STUDENT_N"><code>const val PRODUCT_PROFESSIONAL_STUDENT_N: UInt = 0x72u</code></div>
+<div class="d" id="PRODUCT_CORE_CONNECTED_SINGLELANGUAGE"><code>const val PRODUCT_CORE_CONNECTED_SINGLELANGUAGE: UInt = 0x73u</code></div>
+<div class="d" id="PRODUCT_CORE_CONNECTED_COUNTRYSPECIFIC"><code>const val PRODUCT_CORE_CONNECTED_COUNTRYSPECIFIC: UInt = 0x74u</code></div>
+<div class="d" id="PRODUCT_CONNECTED_CAR"><code>const val PRODUCT_CONNECTED_CAR: UInt = 0x75u</code></div>
+<div class="d" id="PRODUCT_INDUSTRY_HANDHELD"><code>const val PRODUCT_INDUSTRY_HANDHELD: UInt = 0x76u</code></div>
+<div class="d" id="PRODUCT_PPI_PRO"><code>const val PRODUCT_PPI_PRO: UInt = 0x77u</code></div>
+<div class="d" id="PRODUCT_ARM64_SERVER"><code>const val PRODUCT_ARM64_SERVER: UInt = 0x78u</code></div>
+<div class="d" id="PRODUCT_EDUCATION"><code>const val PRODUCT_EDUCATION: UInt = 0x79u</code></div>
+<div class="d" id="PRODUCT_EDUCATION_N"><code>const val PRODUCT_EDUCATION_N: UInt = 0x7au</code></div>
+<div class="d" id="PRODUCT_IOTUAP"><code>const val PRODUCT_IOTUAP: UInt = 0x7bu</code></div>
+<div class="d" id="PRODUCT_CLOUD_HOST_INFRASTRUCTURE_SERVER"><code>const val PRODUCT_CLOUD_HOST_INFRASTRUCTURE_SERVER: UInt = 0x7cu</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_S"><code>const val PRODUCT_ENTERPRISE_S: UInt = 0x7du</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_S_N"><code>const val PRODUCT_ENTERPRISE_S_N: UInt = 0x7eu</code></div>
+<div class="d" id="PRODUCT_PROFESSIONAL_S"><code>const val PRODUCT_PROFESSIONAL_S: UInt = 0x7fu</code></div>
+<div class="d" id="PRODUCT_PROFESSIONAL_S_N"><code>const val PRODUCT_PROFESSIONAL_S_N: UInt = 0x80u</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_S_EVALUATION"><code>const val PRODUCT_ENTERPRISE_S_EVALUATION: UInt = 0x81u</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_S_N_EVALUATION"><code>const val PRODUCT_ENTERPRISE_S_N_EVALUATION: UInt = 0x82u</code></div>
+<div class="d" id="PRODUCT_HOLOGRAPHIC"><code>const val PRODUCT_HOLOGRAPHIC: UInt = 0x87u</code></div>
+<div class="d" id="PRODUCT_HOLOGRAPHIC_BUSINESS"><code>const val PRODUCT_HOLOGRAPHIC_BUSINESS: UInt = 0x88u</code></div>
+<div class="d" id="PRODUCT_PRO_SINGLE_LANGUAGE"><code>const val PRODUCT_PRO_SINGLE_LANGUAGE: UInt = 0x8au</code></div>
+<div class="d" id="PRODUCT_PRO_CHINA"><code>const val PRODUCT_PRO_CHINA: UInt = 0x8bu</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_SUBSCRIPTION"><code>const val PRODUCT_ENTERPRISE_SUBSCRIPTION: UInt = 0x8cu</code></div>
+<div class="d" id="PRODUCT_ENTERPRISE_SUBSCRIPTION_N"><code>const val PRODUCT_ENTERPRISE_SUBSCRIPTION_N: UInt = 0x8du</code></div>
+<div class="d" id="PRODUCT_DATACENTER_NANO_SERVER"><code>const val PRODUCT_DATACENTER_NANO_SERVER: UInt = 0x8fu</code></div>
+<div class="d" id="PRODUCT_STANDARD_NANO_SERVER"><code>const val PRODUCT_STANDARD_NANO_SERVER: UInt = 0x90u</code></div>
+<div class="d" id="PRODUCT_DATACENTER_A_SERVER_CORE"><code>const val PRODUCT_DATACENTER_A_SERVER_CORE: UInt = 0x91u</code></div>
+<div class="d" id="PRODUCT_STANDARD_A_SERVER_CORE"><code>const val PRODUCT_STANDARD_A_SERVER_CORE: UInt = 0x92u</code></div>
+<div class="d" id="PRODUCT_DATACENTER_WS_SERVER_CORE"><code>const val PRODUCT_DATACENTER_WS_SERVER_CORE: UInt = 0x93u</code></div>
+<div class="d" id="PRODUCT_STANDARD_WS_SERVER_CORE"><code>const val PRODUCT_STANDARD_WS_SERVER_CORE: UInt = 0x94u</code></div>
+<div class="d" id="PRODUCT_UTILITY_VM"><code>const val PRODUCT_UTILITY_VM: UInt = 0x95u</code></div>
+<div class="d" id="PRODUCT_DATACENTER_EVALUATION_SERVER_CORE"><code>const val PRODUCT_DATACENTER_EVALUATION_SERVER_CORE: UInt = 0x9fu</code></div>
+<div class="d" id="PRODUCT_STANDARD_EVALUATION_SERVER_CORE"><code>const val PRODUCT_STANDARD_EVALUATION_SERVER_CORE: UInt = 0xa0u</code></div>
+<div class="d" id="PRODUCT_PRO_WORKSTATION"><code>const val PRODUCT_PRO_WORKSTATION: UInt = 0xa1u</code></div>
+<div class="d" id="PRODUCT_PRO_WORKSTATION_N"><code>const val PRODUCT_PRO_WORKSTATION_N: UInt = 0xa2u</code></div>
+<div class="d" id="PRODUCT_PRO_FOR_EDUCATION"><code>const val PRODUCT_PRO_FOR_EDUCATION: UInt = 0xa4u</code></div>
+<div class="d" id="PRODUCT_PRO_FOR_EDUCATION_N"><code>const val PRODUCT_PRO_FOR_EDUCATION_N: UInt = 0xa5u</code></div>
+<div class="d" id="PRODUCT_AZURE_SERVER_CORE"><code>const val PRODUCT_AZURE_SERVER_CORE: UInt = 0xa8u</code></div>
+<div class="d" id="PRODUCT_AZURE_NANO_SERVER"><code>const val PRODUCT_AZURE_NANO_SERVER: UInt = 0xa9u</code></div>
+<div class="d" id="PRODUCT_ENTERPRISEG"><code>const val PRODUCT_ENTERPRISEG: UInt = 0xabu</code></div>
+<div class="d" id="PRODUCT_ENTERPRISEGN"><code>const val PRODUCT_ENTERPRISEGN: UInt = 0xacu</code></div>
+<div class="d" id="PRODUCT_SERVERRDSH"><code>const val PRODUCT_SERVERRDSH: UInt = 0xafu</code></div>
+<div class="d" id="PRODUCT_CLOUD"><code>const val PRODUCT_CLOUD: UInt = 0xb2u</code></div>
+<div class="d" id="PRODUCT_CLOUDN"><code>const val PRODUCT_CLOUDN: UInt = 0xb3u</code></div>
+<div class="d" id="PRODUCT_HUBOS"><code>const val PRODUCT_HUBOS: UInt = 0xb4u</code></div>
+<div class="d" id="PRODUCT_ONECOREUPDATEOS"><code>const val PRODUCT_ONECOREUPDATEOS: UInt = 0xb6u</code></div>
+<div class="d" id="PRODUCT_CLOUDE"><code>const val PRODUCT_CLOUDE: UInt = 0xb7u</code></div>
+<div class="d" id="PRODUCT_IOTOS"><code>const val PRODUCT_IOTOS: UInt = 0xb9u</code></div>
+<div class="d" id="PRODUCT_CLOUDEN"><code>const val PRODUCT_CLOUDEN: UInt = 0xbau</code></div>
+<div class="d" id="PRODUCT_IOTEDGEOS"><code>const val PRODUCT_IOTEDGEOS: UInt = 0xbbu</code></div>
+<div class="d" id="PRODUCT_IOTENTERPRISE"><code>const val PRODUCT_IOTENTERPRISE: UInt = 0xbcu</code></div>
+<div class="d" id="PRODUCT_LITE"><code>const val PRODUCT_LITE: UInt = 0xbdu</code></div>
+<div class="d" id="PRODUCT_IOTENTERPRISES"><code>const val PRODUCT_IOTENTERPRISES: UInt = 0xbfu</code></div>
+<div class="d" id="PRODUCT_XBOX_SYSTEMOS"><code>const val PRODUCT_XBOX_SYSTEMOS: UInt = 0xc0u</code></div>
+<div class="d" id="PRODUCT_XBOX_GAMEOS"><code>const val PRODUCT_XBOX_GAMEOS: UInt = 0xc2u</code></div>
+<div class="d" id="PRODUCT_XBOX_ERAOS"><code>const val PRODUCT_XBOX_ERAOS: UInt = 0xc3u</code></div>
+<div class="d" id="PRODUCT_XBOX_DURANGOHOSTOS"><code>const val PRODUCT_XBOX_DURANGOHOSTOS: UInt = 0xc4u</code></div>
+<div class="d" id="PRODUCT_XBOX_SCARLETTHOSTOS"><code>const val PRODUCT_XBOX_SCARLETTHOSTOS: UInt = 0xc5u</code></div>
+<div class="d" id="PRODUCT_XBOX_KEYSTONE"><code>const val PRODUCT_XBOX_KEYSTONE: UInt = 0xc6u</code></div>
+<div class="d" id="PRODUCT_AZURE_SERVER_CLOUDHOST"><code>const val PRODUCT_AZURE_SERVER_CLOUDHOST: UInt = 0xc7u</code></div>
+<div class="d" id="PRODUCT_AZURE_SERVER_CLOUDMOS"><code>const val PRODUCT_AZURE_SERVER_CLOUDMOS: UInt = 0xc8u</code></div>
+<div class="d" id="PRODUCT_CLOUDEDITIONN"><code>const val PRODUCT_CLOUDEDITIONN: UInt = 0xcau</code></div>
+<div class="d" id="PRODUCT_CLOUDEDITION"><code>const val PRODUCT_CLOUDEDITION: UInt = 0xcbu</code></div>
+<div class="d" id="PRODUCT_VALIDATION"><code>const val PRODUCT_VALIDATION: UInt = 0xccu</code></div>
+<div class="d" id="PRODUCT_IOTENTERPRISESK"><code>const val PRODUCT_IOTENTERPRISESK: UInt = 0xcdu</code></div>
+<div class="d" id="PRODUCT_IOTENTERPRISEK"><code>const val PRODUCT_IOTENTERPRISEK: UInt = 0xceu</code></div>
+<div class="d" id="PRODUCT_IOTENTERPRISESEVAL"><code>const val PRODUCT_IOTENTERPRISESEVAL: UInt = 0xcfu</code></div>
+<div class="d" id="PRODUCT_AZURE_SERVER_AGENTBRIDGE"><code>const val PRODUCT_AZURE_SERVER_AGENTBRIDGE: UInt = 0xd0u</code></div>
+<div class="d" id="PRODUCT_AZURE_SERVER_NANOHOST"><code>const val PRODUCT_AZURE_SERVER_NANOHOST: UInt = 0xd1u</code></div>
+<div class="d" id="PRODUCT_WNC"><code>const val PRODUCT_WNC: UInt = 0xd2u</code></div>
+<div class="d" id="PRODUCT_AZURESTACKHCI_SERVER_CORE"><code>const val PRODUCT_AZURESTACKHCI_SERVER_CORE: UInt = 0x196u</code></div>
+<div class="d" id="PRODUCT_DATACENTER_SERVER_AZURE_EDITION"><code>const val PRODUCT_DATACENTER_SERVER_AZURE_EDITION: UInt = 0x197u</code></div>
+<div class="d" id="PRODUCT_DATACENTER_SERVER_CORE_AZURE_EDITION"><code>const val PRODUCT_DATACENTER_SERVER_CORE_AZURE_EDITION: UInt = 0x198u</code></div>
+<div class="d" id="PRODUCT_DATACENTER_WS_SERVER_CORE_AZURE_EDITION"><code>const val PRODUCT_DATACENTER_WS_SERVER_CORE_AZURE_EDITION: UInt = 0x199u</code></div>
+<div class="d" id="PRODUCT_UNLICENSED"><code>const val PRODUCT_UNLICENSED: UInt = 0xabcdabcdu</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_INTEL"><code>const val PROCESSOR_ARCHITECTURE_INTEL: UShort = 0u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_MIPS"><code>const val PROCESSOR_ARCHITECTURE_MIPS: UShort = 1u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_ALPHA"><code>const val PROCESSOR_ARCHITECTURE_ALPHA: UShort = 2u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_PPC"><code>const val PROCESSOR_ARCHITECTURE_PPC: UShort = 3u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_SHX"><code>const val PROCESSOR_ARCHITECTURE_SHX: UShort = 4u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_ARM"><code>const val PROCESSOR_ARCHITECTURE_ARM: UShort = 5u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_IA64"><code>const val PROCESSOR_ARCHITECTURE_IA64: UShort = 6u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_ALPHA64"><code>const val PROCESSOR_ARCHITECTURE_ALPHA64: UShort = 7u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_MSIL"><code>const val PROCESSOR_ARCHITECTURE_MSIL: UShort = 8u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_AMD64"><code>const val PROCESSOR_ARCHITECTURE_AMD64: UShort = 9u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_IA32_ON_WIN64"><code>const val PROCESSOR_ARCHITECTURE_IA32_ON_WIN64: UShort = 10u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_NEUTRAL"><code>const val PROCESSOR_ARCHITECTURE_NEUTRAL: UShort = 11u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_ARM64"><code>const val PROCESSOR_ARCHITECTURE_ARM64: UShort = 12u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_ARM32_ON_WIN64"><code>const val PROCESSOR_ARCHITECTURE_ARM32_ON_WIN64: UShort = 13u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_IA32_ON_ARM64"><code>const val PROCESSOR_ARCHITECTURE_IA32_ON_ARM64: UShort = 14u</code></div>
+<div class="d" id="PROCESSOR_ARCHITECTURE_UNKNOWN"><code>const val PROCESSOR_ARCHITECTURE_UNKNOWN: UShort = 65535u</code></div>
+<div class="d" id="CacheUnified"><code>const val CacheUnified: Int = 0</code></div>
+<div class="d" id="CacheInstruction"><code>const val CacheInstruction: Int = 1</code></div>
+<div class="d" id="CacheData"><code>const val CacheData: Int = 2</code></div>
+<div class="d" id="CacheTrace"><code>const val CacheTrace: Int = 3</code></div>
+<div class="d" id="CacheUnknown"><code>const val CacheUnknown: Int = 4</code></div>
+<div class="d" id="GlobalDataIdUnknown"><code>const val GlobalDataIdUnknown: Int = 0</code></div>
+<div class="d" id="GlobalDataIdRngSeedVersion"><code>const val GlobalDataIdRngSeedVersion: Int = 1</code></div>
+<div class="d" id="GlobalDataIdInterruptTime"><code>const val GlobalDataIdInterruptTime: Int = 2</code></div>
+<div class="d" id="GlobalDataIdTimeZoneBias"><code>const val GlobalDataIdTimeZoneBias: Int = 3</code></div>
+<div class="d" id="GlobalDataIdImageNumberLow"><code>const val GlobalDataIdImageNumberLow: Int = 4</code></div>
+<div class="d" id="GlobalDataIdImageNumberHigh"><code>const val GlobalDataIdImageNumberHigh: Int = 5</code></div>
+<div class="d" id="GlobalDataIdTimeZoneId"><code>const val GlobalDataIdTimeZoneId: Int = 6</code></div>
+<div class="d" id="GlobalDataIdNtMajorVersion"><code>const val GlobalDataIdNtMajorVersion: Int = 7</code></div>
+<div class="d" id="GlobalDataIdNtMinorVersion"><code>const val GlobalDataIdNtMinorVersion: Int = 8</code></div>
+<div class="d" id="GlobalDataIdSystemExpirationDate"><code>const val GlobalDataIdSystemExpirationDate: Int = 9</code></div>
+<div class="d" id="GlobalDataIdKdDebuggerEnabled"><code>const val GlobalDataIdKdDebuggerEnabled: Int = 10</code></div>
+<div class="d" id="GlobalDataIdCyclesPerYield"><code>const val GlobalDataIdCyclesPerYield: Int = 11</code></div>
+<div class="d" id="GlobalDataIdSafeBootMode"><code>const val GlobalDataIdSafeBootMode: Int = 12</code></div>
+<div class="d" id="GlobalDataIdLastSystemRITEventTickCount"><code>const val GlobalDataIdLastSystemRITEventTickCount: Int = 13</code></div>
+<div class="d" id="GlobalDataIdConsoleSharedDataFlags"><code>const val GlobalDataIdConsoleSharedDataFlags: Int = 14</code></div>
+<div class="d" id="GlobalDataIdNtSystemRootDrive"><code>const val GlobalDataIdNtSystemRootDrive: Int = 15</code></div>
+<div class="d" id="GlobalDataIdQpcBypassEnabled"><code>const val GlobalDataIdQpcBypassEnabled: Int = 16</code></div>
+<div class="d" id="GlobalDataIdQpcData"><code>const val GlobalDataIdQpcData: Int = 17</code></div>
+<div class="d" id="GlobalDataIdQpcBias"><code>const val GlobalDataIdQpcBias: Int = 18</code></div>
+<div class="d" id="USER_CET_ENVIRONMENT_WIN32_PROCESS"><code>const val USER_CET_ENVIRONMENT_WIN32_PROCESS: UInt = 0x0u</code></div>
+<div class="d" id="USER_CET_ENVIRONMENT_SGX2_ENCLAVE"><code>const val USER_CET_ENVIRONMENT_SGX2_ENCLAVE: UInt = 0x2u</code></div>
+<div class="d" id="USER_CET_ENVIRONMENT_VBS_ENCLAVE"><code>const val USER_CET_ENVIRONMENT_VBS_ENCLAVE: UInt = 0x10u</code></div>
+<div class="d" id="USER_CET_ENVIRONMENT_VBS_BASIC_ENCLAVE"><code>const val USER_CET_ENVIRONMENT_VBS_BASIC_ENCLAVE: UInt = 0x11u</code></div>
+<div class="d" id="VER_MINORVERSION"><code>const val VER_MINORVERSION: UInt = 0x1u</code></div>
+<div class="d" id="VER_MAJORVERSION"><code>const val VER_MAJORVERSION: UInt = 0x2u</code></div>
+<div class="d" id="VER_BUILDNUMBER"><code>const val VER_BUILDNUMBER: UInt = 0x4u</code></div>
+<div class="d" id="VER_PLATFORMID"><code>const val VER_PLATFORMID: UInt = 0x8u</code></div>
+<div class="d" id="VER_SERVICEPACKMINOR"><code>const val VER_SERVICEPACKMINOR: UInt = 0x10u</code></div>
+<div class="d" id="VER_SERVICEPACKMAJOR"><code>const val VER_SERVICEPACKMAJOR: UInt = 0x20u</code></div>
+<div class="d" id="VER_SUITENAME"><code>const val VER_SUITENAME: UInt = 0x40u</code></div>
+<div class="d" id="VER_PRODUCT_TYPE"><code>const val VER_PRODUCT_TYPE: UInt = 0x80u</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.SetupAndMigration</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.SetupAndMigration</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-setupandmigration:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.setupandmigration.*</code></pre>
+<h2>Functions</h2>
+<div class="d" id="OOBEComplete"><code>fun OOBEComplete(isOOBEComplete: CPointer&lt;*&gt;?): Int<br>fun OOBEComplete(isOOBEComplete: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/oobenotification/nf-oobenotification-oobecomplete">Microsoft</a></div>
+<div class="d" id="RegisterWaitUntilOOBECompleted"><code>fun RegisterWaitUntilOOBECompleted(OOBECompletedCallback: CPointer&lt;*&gt;?, CallbackContext: CPointer&lt;*&gt;?, WaitHandle: CPointer&lt;*&gt;?): Int<br>fun RegisterWaitUntilOOBECompleted(OOBECompletedCallback: CValuesRef&lt;*&gt;?, CallbackContext: CValuesRef&lt;*&gt;?, WaitHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/oobenotification/nf-oobenotification-registerwaituntiloobecompleted">Microsoft</a></div>
+<div class="d" id="UnregisterWaitUntilOOBECompleted"><code>fun UnregisterWaitUntilOOBECompleted(WaitHandle: CPointer&lt;*&gt;?): Int<br>fun UnregisterWaitUntilOOBECompleted(WaitHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/oobenotification/nf-oobenotification-unregisterwaituntiloobecompleted">Microsoft</a></div>
+</main>
+</body>
+</html>

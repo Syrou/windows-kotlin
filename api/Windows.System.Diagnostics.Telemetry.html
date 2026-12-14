@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.System.Diagnostics.Telemetry</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.System.Diagnostics.Telemetry</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-system-diagnostics-telemetry:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.system.diagnostics.telemetry.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.system.diagnostics.telemetry">Microsoft's documentation of Windows.System.Diagnostics.Telemetry</a></p>
+<h2>Types</h2>
+<div class="d" id="PlatformTelemetryClient"><code>class PlatformTelemetryClient(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.Telemetry.PlatformTelemetryClient">Microsoft</a><ul><li><code>PlatformTelemetryClient.register(id: String): windows.system.diagnostics.telemetry.PlatformTelemetryRegistrationResult?</code></li><li><code>PlatformTelemetryClient.register(id: String, settings: windows.system.diagnostics.telemetry.PlatformTelemetryRegistrationSettings?): windows.system.diagnostics.telemetry.PlatformTelemetryRegistrationResult?</code></li></ul></div>
+<div class="d" id="PlatformTelemetryRegistrationResult"><code>class PlatformTelemetryRegistrationResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.Telemetry.PlatformTelemetryRegistrationResult">Microsoft</a><ul><li><code>val status: Int</code></li><li><code>PlatformTelemetryRegistrationResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PlatformTelemetryRegistrationSettings"><code>class PlatformTelemetryRegistrationSettings(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.Telemetry.PlatformTelemetryRegistrationSettings">Microsoft</a><ul><li><code>constructor()</code></li><li><code>var storageSize: UInt</code></li><li><code>var uploadQuotaSize: UInt</code></li><li><code>PlatformTelemetryRegistrationSettings.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PlatformTelemetryRegistrationStatus"><code>object PlatformTelemetryRegistrationStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.System.Diagnostics.Telemetry.PlatformTelemetryRegistrationStatus">Microsoft</a><ul><li><code>const val Success: Int = 0</code></li><li><code>const val SettingsOutOfRange: Int = 1</code></li><li><code>const val UnknownFailure: Int = 2</code></li></ul></div>
+</main>
+</body>
+</html>

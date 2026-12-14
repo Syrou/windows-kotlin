@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.Devices.Cdrom</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.Devices.Cdrom</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-devices-cdrom:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.devices.cdrom.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="CDROM_DISK_DATA"><code>class CDROM_DISK_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var DiskData: UInt</code></li></ul></div>
+<div class="d" id="CDROM_EXCEPTION_PERFORMANCE_DESCRIPTOR"><code>class CDROM_EXCEPTION_PERFORMANCE_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Lba: CPointer&lt;UByteVar&gt;</code></li><li><code>val Time: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CDROM_EXCLUSIVE_ACCESS"><code>class CDROM_EXCLUSIVE_ACCESS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RequestType: Int</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<div class="d" id="CDROM_EXCLUSIVE_LOCK"><code>class CDROM_EXCLUSIVE_LOCK(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Access: CDROM_EXCLUSIVE_ACCESS</code></li><li><code>val CallerName: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CDROM_EXCLUSIVE_LOCK_STATE"><code>class CDROM_EXCLUSIVE_LOCK_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var LockState: UByte</code></li><li><code>val CallerName: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CDROM_NOMINAL_PERFORMANCE_DESCRIPTOR"><code>class CDROM_NOMINAL_PERFORMANCE_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val StartLba: CPointer&lt;UByteVar&gt;</code></li><li><code>val StartPerformance: CPointer&lt;UByteVar&gt;</code></li><li><code>val EndLba: CPointer&lt;UByteVar&gt;</code></li><li><code>val EndPerformance: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CDROM_OPC_INFO_TYPE"><code>typealias CDROM_OPC_INFO_TYPE = Int</code></div>
+<div class="d" id="CDROM_PERFORMANCE_EXCEPTION_TYPE"><code>typealias CDROM_PERFORMANCE_EXCEPTION_TYPE = Int</code></div>
+<div class="d" id="CDROM_PERFORMANCE_HEADER"><code>class CDROM_PERFORMANCE_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val DataLength: CPointer&lt;UByteVar&gt;</code></li><li><code>var _bitfield: UByte</code></li><li><code>val Reserved2: CPointer&lt;UByteVar&gt;</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CDROM_PERFORMANCE_REQUEST"><code>class CDROM_PERFORMANCE_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RequestType: Int</code></li><li><code>var PerformanceType: Int</code></li><li><code>var Exceptions: Int</code></li><li><code>var Tolerance: Int</code></li><li><code>var StaringLba: UInt</code></li></ul></div>
+<div class="d" id="CDROM_PERFORMANCE_REQUEST_TYPE"><code>typealias CDROM_PERFORMANCE_REQUEST_TYPE = Int</code></div>
+<div class="d" id="CDROM_PERFORMANCE_TOLERANCE_TYPE"><code>typealias CDROM_PERFORMANCE_TOLERANCE_TYPE = Int</code></div>
+<div class="d" id="CDROM_PERFORMANCE_TYPE"><code>typealias CDROM_PERFORMANCE_TYPE = Int</code></div>
+<div class="d" id="CDROM_PLAY_AUDIO_MSF"><code>class CDROM_PLAY_AUDIO_MSF(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var StartingM: UByte</code></li><li><code>var StartingS: UByte</code></li><li><code>var StartingF: UByte</code></li><li><code>var EndingM: UByte</code></li><li><code>var EndingS: UByte</code></li><li><code>var EndingF: UByte</code></li></ul></div>
+<div class="d" id="CDROM_READ_TOC_EX"><code>class CDROM_READ_TOC_EX(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UByte</code></li><li><code>var SessionTrack: UByte</code></li><li><code>var Reserved2: UByte</code></li><li><code>var Reserved3: UByte</code></li></ul></div>
+<div class="d" id="CDROM_SEEK_AUDIO_MSF"><code>class CDROM_SEEK_AUDIO_MSF(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var M: UByte</code></li><li><code>var S: UByte</code></li><li><code>var F: UByte</code></li></ul></div>
+<div class="d" id="CDROM_SET_SPEED"><code>class CDROM_SET_SPEED(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RequestType: Int</code></li><li><code>var ReadSpeed: UShort</code></li><li><code>var WriteSpeed: UShort</code></li><li><code>var RotationControl: Int</code></li></ul></div>
+<div class="d" id="CDROM_SET_STREAMING"><code>class CDROM_SET_STREAMING(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RequestType: Int</code></li><li><code>var ReadSize: UInt</code></li><li><code>var ReadTime: UInt</code></li><li><code>var WriteSize: UInt</code></li><li><code>var WriteTime: UInt</code></li><li><code>var StartLba: UInt</code></li><li><code>var EndLba: UInt</code></li><li><code>var RotationControl: Int</code></li><li><code>var RestoreDefaults: UByte</code></li><li><code>var SetExact: UByte</code></li><li><code>var RandomAccess: UByte</code></li><li><code>var Persistent: UByte</code></li></ul></div>
+<div class="d" id="CDROM_SIMPLE_OPC_INFO"><code>class CDROM_SIMPLE_OPC_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RequestType: Int</code></li><li><code>var Exclude0: UByte</code></li><li><code>var Exclude1: UByte</code></li></ul></div>
+<div class="d" id="CDROM_SPEED_REQUEST"><code>typealias CDROM_SPEED_REQUEST = Int</code></div>
+<div class="d" id="CDROM_STREAMING_CONTROL"><code>class CDROM_STREAMING_CONTROL(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RequestType: Int</code></li></ul></div>
+<div class="d" id="CDROM_SUB_Q_DATA_FORMAT"><code>class CDROM_SUB_Q_DATA_FORMAT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Format: UByte</code></li><li><code>var Track: UByte</code></li></ul></div>
+<div class="d" id="CDROM_TOC"><code>class CDROM_TOC(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Length: CPointer&lt;UByteVar&gt;</code></li><li><code>var FirstTrack: UByte</code></li><li><code>var LastTrack: UByte</code></li><li><code>val TrackData: CPointer&lt;TRACK_DATA&gt;</code></li></ul></div>
+<div class="d" id="CDROM_TOC_ATIP_DATA"><code>class CDROM_TOC_ATIP_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Length: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved1: UByte</code></li><li><code>var Reserved2: UByte</code></li><li><code>val Descriptors: CPointer&lt;CDROM_TOC_ATIP_DATA_BLOCK&gt;</code></li></ul></div>
+<div class="d" id="CDROM_TOC_ATIP_DATA_BLOCK"><code>class CDROM_TOC_ATIP_DATA_BLOCK(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield1: UByte</code></li><li><code>var _bitfield2: UByte</code></li><li><code>var _bitfield3: UByte</code></li><li><code>var Reserved7: UByte</code></li><li><code>val LeadInMsf: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved8: UByte</code></li><li><code>val LeadOutMsf: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved9: UByte</code></li><li><code>val A1Values: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved10: UByte</code></li><li><code>val A2Values: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved11: UByte</code></li><li><code>val A3Values: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved12: UByte</code></li></ul></div>
+<div class="d" id="CDROM_TOC_CD_TEXT_DATA"><code>class CDROM_TOC_CD_TEXT_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Length: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved1: UByte</code></li><li><code>var Reserved2: UByte</code></li><li><code>val Descriptors: CPointer&lt;CDROM_TOC_CD_TEXT_DATA_BLOCK&gt;</code></li></ul></div>
+<div class="d" id="CDROM_TOC_CD_TEXT_DATA_BLOCK"><code>class CDROM_TOC_CD_TEXT_DATA_BLOCK(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var PackType: UByte</code></li><li><code>var _bitfield1: UByte</code></li><li><code>var SequenceNumber: UByte</code></li><li><code>var _bitfield2: UByte</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>val CRC: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CDROM_TOC_FULL_TOC_DATA"><code>class CDROM_TOC_FULL_TOC_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Length: CPointer&lt;UByteVar&gt;</code></li><li><code>var FirstCompleteSession: UByte</code></li><li><code>var LastCompleteSession: UByte</code></li><li><code>val Descriptors: CPointer&lt;CDROM_TOC_FULL_TOC_DATA_BLOCK&gt;</code></li></ul></div>
+<div class="d" id="CDROM_TOC_FULL_TOC_DATA_BLOCK"><code>class CDROM_TOC_FULL_TOC_DATA_BLOCK(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var SessionNumber: UByte</code></li><li><code>var _bitfield: UByte</code></li><li><code>var Reserved1: UByte</code></li><li><code>var Point: UByte</code></li><li><code>val MsfExtra: CPointer&lt;UByteVar&gt;</code></li><li><code>var Zero: UByte</code></li><li><code>val Msf: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CDROM_TOC_PMA_DATA"><code>class CDROM_TOC_PMA_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Length: CPointer&lt;UByteVar&gt;</code></li><li><code>var Reserved1: UByte</code></li><li><code>var Reserved2: UByte</code></li><li><code>val Descriptors: CPointer&lt;CDROM_TOC_FULL_TOC_DATA_BLOCK&gt;</code></li></ul></div>
+<div class="d" id="CDROM_TOC_SESSION_DATA"><code>class CDROM_TOC_SESSION_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Length: CPointer&lt;UByteVar&gt;</code></li><li><code>var FirstCompleteSession: UByte</code></li><li><code>var LastCompleteSession: UByte</code></li><li><code>val TrackData: CPointer&lt;TRACK_DATA&gt;</code></li></ul></div>
+<div class="d" id="CDROM_WRITE_SPEED_DESCRIPTOR"><code>class CDROM_WRITE_SPEED_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UByte</code></li><li><code>val Reserved3: CPointer&lt;UByteVar&gt;</code></li><li><code>val EndLba: CPointer&lt;UByteVar&gt;</code></li><li><code>val ReadSpeed: CPointer&lt;UByteVar&gt;</code></li><li><code>val WriteSpeed: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="CDROM_WRITE_SPEED_REQUEST"><code>class CDROM_WRITE_SPEED_REQUEST(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RequestType: Int</code></li></ul></div>
+<div class="d" id="EXCLUSIVE_ACCESS_REQUEST_TYPE"><code>typealias EXCLUSIVE_ACCESS_REQUEST_TYPE = Int</code></div>
+<div class="d" id="MEDIA_BLANK_TYPE"><code>typealias MEDIA_BLANK_TYPE = Int</code></div>
+<div class="d" id="RAW_READ_INFO"><code>class RAW_READ_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var DiskOffset: Long</code></li><li><code>var SectorCount: UInt</code></li><li><code>var TrackMode: Int</code></li></ul></div>
+<div class="d" id="STREAMING_CONTROL_REQUEST_TYPE"><code>typealias STREAMING_CONTROL_REQUEST_TYPE = Int</code></div>
+<div class="d" id="SUB_Q_CHANNEL_DATA"><code>class SUB_Q_CHANNEL_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val CurrentPosition: SUB_Q_CURRENT_POSITION</code></li><li><code>val MediaCatalog: SUB_Q_MEDIA_CATALOG_NUMBER</code></li><li><code>val TrackIsrc: SUB_Q_TRACK_ISRC</code></li></ul></div>
+<div class="d" id="SUB_Q_CURRENT_POSITION"><code>class SUB_Q_CURRENT_POSITION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Header: SUB_Q_HEADER</code></li><li><code>var FormatCode: UByte</code></li><li><code>var _bitfield: UByte</code></li><li><code>var TrackNumber: UByte</code></li><li><code>var IndexNumber: UByte</code></li><li><code>val AbsoluteAddress: CPointer&lt;UByteVar&gt;</code></li><li><code>val TrackRelativeAddress: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SUB_Q_HEADER"><code>class SUB_Q_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Reserved: UByte</code></li><li><code>var AudioStatus: UByte</code></li><li><code>val DataLength: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SUB_Q_MEDIA_CATALOG_NUMBER"><code>class SUB_Q_MEDIA_CATALOG_NUMBER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Header: SUB_Q_HEADER</code></li><li><code>var FormatCode: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>var _bitfield: UByte</code></li><li><code>val MediaCatalog: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SUB_Q_TRACK_ISRC"><code>class SUB_Q_TRACK_ISRC(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Header: SUB_Q_HEADER</code></li><li><code>var FormatCode: UByte</code></li><li><code>var Reserved0: UByte</code></li><li><code>var Track: UByte</code></li><li><code>var Reserved1: UByte</code></li><li><code>var _bitfield: UByte</code></li><li><code>val TrackIsrc: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="TRACK_DATA"><code>class TRACK_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Reserved: UByte</code></li><li><code>var _bitfield: UByte</code></li><li><code>var TrackNumber: UByte</code></li><li><code>var Reserved1: UByte</code></li><li><code>val Address: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="TRACK_MODE_TYPE"><code>typealias TRACK_MODE_TYPE = Int</code></div>
+<div class="d" id="VOLUME_CONTROL"><code>class VOLUME_CONTROL(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val PortVolume: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="WRITE_ROTATION"><code>typealias WRITE_ROTATION = Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="IOCTL_CDROM_BASE"><code>const val IOCTL_CDROM_BASE: Int = 2</code></div>
+<div class="d" id="IOCTL_CDROM_UNLOAD_DRIVER"><code>const val IOCTL_CDROM_UNLOAD_DRIVER: UInt = 0x25008u</code></div>
+<div class="d" id="IOCTL_CDROM_READ_TOC"><code>const val IOCTL_CDROM_READ_TOC: UInt = 0x24000u</code></div>
+<div class="d" id="IOCTL_CDROM_SEEK_AUDIO_MSF"><code>const val IOCTL_CDROM_SEEK_AUDIO_MSF: UInt = 0x24004u</code></div>
+<div class="d" id="IOCTL_CDROM_STOP_AUDIO"><code>const val IOCTL_CDROM_STOP_AUDIO: UInt = 0x24008u</code></div>
+<div class="d" id="IOCTL_CDROM_PAUSE_AUDIO"><code>const val IOCTL_CDROM_PAUSE_AUDIO: UInt = 0x2400cu</code></div>
+<div class="d" id="IOCTL_CDROM_RESUME_AUDIO"><code>const val IOCTL_CDROM_RESUME_AUDIO: UInt = 0x24010u</code></div>
+<div class="d" id="IOCTL_CDROM_GET_VOLUME"><code>const val IOCTL_CDROM_GET_VOLUME: UInt = 0x24014u</code></div>
+<div class="d" id="IOCTL_CDROM_PLAY_AUDIO_MSF"><code>const val IOCTL_CDROM_PLAY_AUDIO_MSF: UInt = 0x24018u</code></div>
+<div class="d" id="IOCTL_CDROM_SET_VOLUME"><code>const val IOCTL_CDROM_SET_VOLUME: UInt = 0x24028u</code></div>
+<div class="d" id="IOCTL_CDROM_READ_Q_CHANNEL"><code>const val IOCTL_CDROM_READ_Q_CHANNEL: UInt = 0x2402cu</code></div>
+<div class="d" id="IOCTL_CDROM_GET_CONTROL"><code>const val IOCTL_CDROM_GET_CONTROL: UInt = 0x24034u</code></div>
+<div class="d" id="OBSOLETE_IOCTL_CDROM_GET_CONTROL"><code>const val OBSOLETE_IOCTL_CDROM_GET_CONTROL: UInt = 0x24034u</code></div>
+<div class="d" id="IOCTL_CDROM_GET_LAST_SESSION"><code>const val IOCTL_CDROM_GET_LAST_SESSION: UInt = 0x24038u</code></div>
+<div class="d" id="IOCTL_CDROM_RAW_READ"><code>const val IOCTL_CDROM_RAW_READ: UInt = 0x2403eu</code></div>
+<div class="d" id="IOCTL_CDROM_DISK_TYPE"><code>const val IOCTL_CDROM_DISK_TYPE: UInt = 0x20040u</code></div>
+<div class="d" id="IOCTL_CDROM_GET_DRIVE_GEOMETRY"><code>const val IOCTL_CDROM_GET_DRIVE_GEOMETRY: UInt = 0x2404cu</code></div>
+<div class="d" id="IOCTL_CDROM_GET_DRIVE_GEOMETRY_EX"><code>const val IOCTL_CDROM_GET_DRIVE_GEOMETRY_EX: UInt = 0x24050u</code></div>
+<div class="d" id="IOCTL_CDROM_READ_TOC_EX"><code>const val IOCTL_CDROM_READ_TOC_EX: UInt = 0x24054u</code></div>
+<div class="d" id="IOCTL_CDROM_GET_CONFIGURATION"><code>const val IOCTL_CDROM_GET_CONFIGURATION: UInt = 0x24058u</code></div>
+<div class="d" id="IOCTL_CDROM_EXCLUSIVE_ACCESS"><code>const val IOCTL_CDROM_EXCLUSIVE_ACCESS: UInt = 0x2c05cu</code></div>
+<div class="d" id="IOCTL_CDROM_SET_SPEED"><code>const val IOCTL_CDROM_SET_SPEED: UInt = 0x24060u</code></div>
+<div class="d" id="IOCTL_CDROM_GET_INQUIRY_DATA"><code>const val IOCTL_CDROM_GET_INQUIRY_DATA: UInt = 0x24064u</code></div>
+<div class="d" id="IOCTL_CDROM_ENABLE_STREAMING"><code>const val IOCTL_CDROM_ENABLE_STREAMING: UInt = 0x24068u</code></div>
+<div class="d" id="IOCTL_CDROM_SEND_OPC_INFORMATION"><code>const val IOCTL_CDROM_SEND_OPC_INFORMATION: UInt = 0x2c06cu</code></div>
+<div class="d" id="IOCTL_CDROM_GET_PERFORMANCE"><code>const val IOCTL_CDROM_GET_PERFORMANCE: UInt = 0x24070u</code></div>
+<div class="d" id="IOCTL_CDROM_CHECK_VERIFY"><code>const val IOCTL_CDROM_CHECK_VERIFY: UInt = 0x24800u</code></div>
+<div class="d" id="IOCTL_CDROM_MEDIA_REMOVAL"><code>const val IOCTL_CDROM_MEDIA_REMOVAL: UInt = 0x24804u</code></div>
+<div class="d" id="IOCTL_CDROM_EJECT_MEDIA"><code>const val IOCTL_CDROM_EJECT_MEDIA: UInt = 0x24808u</code></div>
+<div class="d" id="IOCTL_CDROM_LOAD_MEDIA"><code>const val IOCTL_CDROM_LOAD_MEDIA: UInt = 0x2480cu</code></div>
+<div class="d" id="IOCTL_CDROM_RESERVE"><code>const val IOCTL_CDROM_RESERVE: UInt = 0x24810u</code></div>
+<div class="d" id="IOCTL_CDROM_RELEASE"><code>const val IOCTL_CDROM_RELEASE: UInt = 0x24814u</code></div>
+<div class="d" id="IOCTL_CDROM_FIND_NEW_DEVICES"><code>const val IOCTL_CDROM_FIND_NEW_DEVICES: UInt = 0x24818u</code></div>
+<div class="d" id="MINIMUM_CDROM_INQUIRY_SIZE"><code>const val MINIMUM_CDROM_INQUIRY_SIZE: UInt = 0x24u</code></div>
+<div class="d" id="MAXIMUM_CDROM_INQUIRY_SIZE"><code>const val MAXIMUM_CDROM_INQUIRY_SIZE: UInt = 0x104u</code></div>
+<div class="d" id="IOCTL_CDROM_SIMBAD"><code>const val IOCTL_CDROM_SIMBAD: UInt = 0x2400cu</code></div>
+<div class="d" id="MAXIMUM_NUMBER_TRACKS"><code>const val MAXIMUM_NUMBER_TRACKS: UInt = 0x64u</code></div>
+<div class="d" id="MAXIMUM_CDROM_SIZE"><code>const val MAXIMUM_CDROM_SIZE: UInt = 0x324u</code></div>
+<div class="d" id="MINIMUM_CDROM_READ_TOC_EX_SIZE"><code>const val MINIMUM_CDROM_READ_TOC_EX_SIZE: UInt = 0x2u</code></div>
+<div class="d" id="CDROM_READ_TOC_EX_FORMAT_TOC"><code>const val CDROM_READ_TOC_EX_FORMAT_TOC: UInt = 0x0u</code></div>
+<div class="d" id="CDROM_READ_TOC_EX_FORMAT_SESSION"><code>const val CDROM_READ_TOC_EX_FORMAT_SESSION: UInt = 0x1u</code></div>
+<div class="d" id="CDROM_READ_TOC_EX_FORMAT_FULL_TOC"><code>const val CDROM_READ_TOC_EX_FORMAT_FULL_TOC: UInt = 0x2u</code></div>
+<div class="d" id="CDROM_READ_TOC_EX_FORMAT_PMA"><code>const val CDROM_READ_TOC_EX_FORMAT_PMA: UInt = 0x3u</code></div>
+<div class="d" id="CDROM_READ_TOC_EX_FORMAT_ATIP"><code>const val CDROM_READ_TOC_EX_FORMAT_ATIP: UInt = 0x4u</code></div>
+<div class="d" id="CDROM_READ_TOC_EX_FORMAT_CDTEXT"><code>const val CDROM_READ_TOC_EX_FORMAT_CDTEXT: UInt = 0x5u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_ALBUM_NAME"><code>const val CDROM_CD_TEXT_PACK_ALBUM_NAME: UInt = 0x80u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_PERFORMER"><code>const val CDROM_CD_TEXT_PACK_PERFORMER: UInt = 0x81u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_SONGWRITER"><code>const val CDROM_CD_TEXT_PACK_SONGWRITER: UInt = 0x82u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_COMPOSER"><code>const val CDROM_CD_TEXT_PACK_COMPOSER: UInt = 0x83u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_ARRANGER"><code>const val CDROM_CD_TEXT_PACK_ARRANGER: UInt = 0x84u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_MESSAGES"><code>const val CDROM_CD_TEXT_PACK_MESSAGES: UInt = 0x85u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_DISC_ID"><code>const val CDROM_CD_TEXT_PACK_DISC_ID: UInt = 0x86u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_GENRE"><code>const val CDROM_CD_TEXT_PACK_GENRE: UInt = 0x87u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_TOC_INFO"><code>const val CDROM_CD_TEXT_PACK_TOC_INFO: UInt = 0x88u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_TOC_INFO2"><code>const val CDROM_CD_TEXT_PACK_TOC_INFO2: UInt = 0x89u</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_UPC_EAN"><code>const val CDROM_CD_TEXT_PACK_UPC_EAN: UInt = 0x8eu</code></div>
+<div class="d" id="CDROM_CD_TEXT_PACK_SIZE_INFO"><code>const val CDROM_CD_TEXT_PACK_SIZE_INFO: UInt = 0x8fu</code></div>
+<div class="d" id="CDROM_DISK_AUDIO_TRACK"><code>const val CDROM_DISK_AUDIO_TRACK: UInt = 0x1u</code></div>
+<div class="d" id="CDROM_DISK_DATA_TRACK"><code>const val CDROM_DISK_DATA_TRACK: UInt = 0x2u</code></div>
+<div class="d" id="IOCTL_CDROM_SUB_Q_CHANNEL"><code>const val IOCTL_CDROM_SUB_Q_CHANNEL: UInt = 0x0u</code></div>
+<div class="d" id="IOCTL_CDROM_CURRENT_POSITION"><code>const val IOCTL_CDROM_CURRENT_POSITION: UInt = 0x1u</code></div>
+<div class="d" id="IOCTL_CDROM_MEDIA_CATALOG"><code>const val IOCTL_CDROM_MEDIA_CATALOG: UInt = 0x2u</code></div>
+<div class="d" id="IOCTL_CDROM_TRACK_ISRC"><code>const val IOCTL_CDROM_TRACK_ISRC: UInt = 0x3u</code></div>
+<div class="d" id="AUDIO_STATUS_NOT_SUPPORTED"><code>const val AUDIO_STATUS_NOT_SUPPORTED: UInt = 0x0u</code></div>
+<div class="d" id="AUDIO_STATUS_IN_PROGRESS"><code>const val AUDIO_STATUS_IN_PROGRESS: UInt = 0x11u</code></div>
+<div class="d" id="AUDIO_STATUS_PAUSED"><code>const val AUDIO_STATUS_PAUSED: UInt = 0x12u</code></div>
+<div class="d" id="AUDIO_STATUS_PLAY_COMPLETE"><code>const val AUDIO_STATUS_PLAY_COMPLETE: UInt = 0x13u</code></div>
+<div class="d" id="AUDIO_STATUS_PLAY_ERROR"><code>const val AUDIO_STATUS_PLAY_ERROR: UInt = 0x14u</code></div>
+<div class="d" id="AUDIO_STATUS_NO_STATUS"><code>const val AUDIO_STATUS_NO_STATUS: UInt = 0x15u</code></div>
+<div class="d" id="ADR_NO_MODE_INFORMATION"><code>const val ADR_NO_MODE_INFORMATION: UInt = 0x0u</code></div>
+<div class="d" id="ADR_ENCODES_CURRENT_POSITION"><code>const val ADR_ENCODES_CURRENT_POSITION: UInt = 0x1u</code></div>
+<div class="d" id="ADR_ENCODES_MEDIA_CATALOG"><code>const val ADR_ENCODES_MEDIA_CATALOG: UInt = 0x2u</code></div>
+<div class="d" id="ADR_ENCODES_ISRC"><code>const val ADR_ENCODES_ISRC: UInt = 0x3u</code></div>
+<div class="d" id="AUDIO_WITH_PREEMPHASIS"><code>const val AUDIO_WITH_PREEMPHASIS: UInt = 0x1u</code></div>
+<div class="d" id="DIGITAL_COPY_PERMITTED"><code>const val DIGITAL_COPY_PERMITTED: UInt = 0x2u</code></div>
+<div class="d" id="AUDIO_DATA_TRACK"><code>const val AUDIO_DATA_TRACK: UInt = 0x4u</code></div>
+<div class="d" id="TWO_FOUR_CHANNEL_AUDIO"><code>const val TWO_FOUR_CHANNEL_AUDIO: UInt = 0x8u</code></div>
+<div class="d" id="CD_RAW_READ_C2_SIZE"><code>const val CD_RAW_READ_C2_SIZE: UInt = 0x128u</code></div>
+<div class="d" id="CD_RAW_READ_SUBCODE_SIZE"><code>const val CD_RAW_READ_SUBCODE_SIZE: UInt = 0x60u</code></div>
+<div class="d" id="CD_RAW_SECTOR_WITH_C2_SIZE"><code>const val CD_RAW_SECTOR_WITH_C2_SIZE: UInt = 0xa58u</code></div>
+<div class="d" id="CD_RAW_SECTOR_WITH_SUBCODE_SIZE"><code>const val CD_RAW_SECTOR_WITH_SUBCODE_SIZE: UInt = 0x990u</code></div>
+<div class="d" id="CDROM_EXCLUSIVE_CALLER_LENGTH"><code>const val CDROM_EXCLUSIVE_CALLER_LENGTH: UInt = 0x40u</code></div>
+<div class="d" id="CDROM_LOCK_IGNORE_VOLUME"><code>const val CDROM_LOCK_IGNORE_VOLUME: UInt = 0x1u</code></div>
+<div class="d" id="CDROM_NO_MEDIA_NOTIFICATIONS"><code>const val CDROM_NO_MEDIA_NOTIFICATIONS: UInt = 0x2u</code></div>
+<div class="d" id="CDROM_NOT_IN_EXCLUSIVE_MODE"><code>const val CDROM_NOT_IN_EXCLUSIVE_MODE: UInt = 0x0u</code></div>
+<div class="d" id="CDROM_IN_EXCLUSIVE_MODE"><code>const val CDROM_IN_EXCLUSIVE_MODE: UInt = 0x1u</code></div>
+<div class="d" id="SimpleOpcInfo"><code>const val SimpleOpcInfo: Int = 1</code></div>
+<div class="d" id="CdromNominalPerformance"><code>const val CdromNominalPerformance: Int = 1</code></div>
+<div class="d" id="CdromEntirePerformanceList"><code>const val CdromEntirePerformanceList: Int = 2</code></div>
+<div class="d" id="CdromPerformanceExceptionsOnly"><code>const val CdromPerformanceExceptionsOnly: Int = 3</code></div>
+<div class="d" id="CdromPerformanceRequest"><code>const val CdromPerformanceRequest: Int = 1</code></div>
+<div class="d" id="CdromWriteSpeedRequest"><code>const val CdromWriteSpeedRequest: Int = 2</code></div>
+<div class="d" id="Cdrom10Nominal20Exceptions"><code>const val Cdrom10Nominal20Exceptions: Int = 1</code></div>
+<div class="d" id="CdromReadPerformance"><code>const val CdromReadPerformance: Int = 1</code></div>
+<div class="d" id="CdromWritePerformance"><code>const val CdromWritePerformance: Int = 2</code></div>
+<div class="d" id="CdromSetSpeed"><code>const val CdromSetSpeed: Int = 0</code></div>
+<div class="d" id="CdromSetStreaming"><code>const val CdromSetStreaming: Int = 1</code></div>
+<div class="d" id="ExclusiveAccessQueryState"><code>const val ExclusiveAccessQueryState: Int = 0</code></div>
+<div class="d" id="ExclusiveAccessLockDevice"><code>const val ExclusiveAccessLockDevice: Int = 1</code></div>
+<div class="d" id="ExclusiveAccessUnlockDevice"><code>const val ExclusiveAccessUnlockDevice: Int = 2</code></div>
+<div class="d" id="MediaBlankTypeFull"><code>const val MediaBlankTypeFull: Int = 0</code></div>
+<div class="d" id="MediaBlankTypeMinimal"><code>const val MediaBlankTypeMinimal: Int = 1</code></div>
+<div class="d" id="MediaBlankTypeIncompleteTrack"><code>const val MediaBlankTypeIncompleteTrack: Int = 2</code></div>
+<div class="d" id="MediaBlankTypeUnreserveLastTrack"><code>const val MediaBlankTypeUnreserveLastTrack: Int = 3</code></div>
+<div class="d" id="MediaBlankTypeTrackTail"><code>const val MediaBlankTypeTrackTail: Int = 4</code></div>
+<div class="d" id="MediaBlankTypeUncloseLastSession"><code>const val MediaBlankTypeUncloseLastSession: Int = 5</code></div>
+<div class="d" id="MediaBlankTypeEraseLastSession"><code>const val MediaBlankTypeEraseLastSession: Int = 6</code></div>
+<div class="d" id="CdromStreamingDisable"><code>const val CdromStreamingDisable: Int = 1</code></div>
+<div class="d" id="CdromStreamingEnableForReadOnly"><code>const val CdromStreamingEnableForReadOnly: Int = 2</code></div>
+<div class="d" id="CdromStreamingEnableForWriteOnly"><code>const val CdromStreamingEnableForWriteOnly: Int = 3</code></div>
+<div class="d" id="CdromStreamingEnableForReadWrite"><code>const val CdromStreamingEnableForReadWrite: Int = 4</code></div>
+<div class="d" id="YellowMode2"><code>const val YellowMode2: Int = 0</code></div>
+<div class="d" id="XAForm2"><code>const val XAForm2: Int = 1</code></div>
+<div class="d" id="CDDA"><code>const val CDDA: Int = 2</code></div>
+<div class="d" id="RawWithC2AndSubCode"><code>const val RawWithC2AndSubCode: Int = 3</code></div>
+<div class="d" id="RawWithC2"><code>const val RawWithC2: Int = 4</code></div>
+<div class="d" id="RawWithSubCode"><code>const val RawWithSubCode: Int = 5</code></div>
+<div class="d" id="CdromDefaultRotation"><code>const val CdromDefaultRotation: Int = 0</code></div>
+<div class="d" id="CdromCAVRotation"><code>const val CdromCAVRotation: Int = 1</code></div>
+</main>
+</body>
+</html>

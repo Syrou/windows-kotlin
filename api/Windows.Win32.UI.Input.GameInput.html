@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.Input.GameInput</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.Input.GameInput</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-input-gameinput:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.input.gameinput.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="GameInputArcadeStickButtons"><code>typealias GameInputArcadeStickButtons = Int</code></div>
+<div class="d" id="GameInputArcadeStickInfo"><code>class GameInputArcadeStickInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var menuButtonLabel: Int</code></li><li><code>var viewButtonLabel: Int</code></li><li><code>var stickUpLabel: Int</code></li><li><code>var stickDownLabel: Int</code></li><li><code>var stickLeftLabel: Int</code></li><li><code>var stickRightLabel: Int</code></li><li><code>var actionButton1Label: Int</code></li><li><code>var actionButton2Label: Int</code></li><li><code>var actionButton3Label: Int</code></li><li><code>var actionButton4Label: Int</code></li><li><code>var actionButton5Label: Int</code></li><li><code>var actionButton6Label: Int</code></li><li><code>var specialButton1Label: Int</code></li><li><code>var specialButton2Label: Int</code></li></ul></div>
+<div class="d" id="GameInputArcadeStickState"><code>class GameInputArcadeStickState(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var buttons: Int</code></li></ul></div>
+<div class="d" id="GameInputBatteryState"><code>class GameInputBatteryState(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var chargeRate: Float</code></li><li><code>var maxChargeRate: Float</code></li><li><code>var remainingCapacity: Float</code></li><li><code>var fullChargeCapacity: Float</code></li><li><code>var status: Int</code></li></ul></div>
+<div class="d" id="GameInputBatteryStatus"><code>typealias GameInputBatteryStatus = Int</code></div>
+<div class="d" id="GameInputControllerAxisInfo"><code>class GameInputControllerAxisInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var mappedInputKinds: Int</code></li><li><code>var label: Int</code></li><li><code>var isContinuous: UByte</code></li><li><code>var isNonlinear: UByte</code></li><li><code>var isQuantized: UByte</code></li><li><code>var hasRestValue: UByte</code></li><li><code>var restValue: Float</code></li><li><code>var resolution: ULong</code></li><li><code>var legacyDInputIndex: UShort</code></li><li><code>var legacyHidIndex: UShort</code></li><li><code>var rawReportIndex: UInt</code></li><li><code>var inputReport: COpaquePointer?</code></li><li><code>var inputReportItem: COpaquePointer?</code></li></ul></div>
+<div class="d" id="GameInputControllerButtonInfo"><code>class GameInputControllerButtonInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var mappedInputKinds: Int</code></li><li><code>var label: Int</code></li><li><code>var legacyDInputIndex: UShort</code></li><li><code>var legacyHidIndex: UShort</code></li><li><code>var rawReportIndex: UInt</code></li><li><code>var inputReport: COpaquePointer?</code></li><li><code>var inputReportItem: COpaquePointer?</code></li></ul></div>
+<div class="d" id="GameInputControllerSwitchInfo"><code>class GameInputControllerSwitchInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var mappedInputKinds: Int</code></li><li><code>var label: Int</code></li><li><code>val positionLabels: CPointer&lt;IntVar&gt;</code></li><li><code>var kind: Int</code></li><li><code>var legacyDInputIndex: UShort</code></li><li><code>var legacyHidIndex: UShort</code></li><li><code>var rawReportIndex: UInt</code></li><li><code>var inputReport: COpaquePointer?</code></li><li><code>var inputReportItem: COpaquePointer?</code></li></ul></div>
+<div class="d" id="GameInputDeviceCapabilities"><code>typealias GameInputDeviceCapabilities = Int</code></div>
+<div class="d" id="GameInputDeviceFamily"><code>typealias GameInputDeviceFamily = Int</code></div>
+<div class="d" id="GameInputDeviceInfo"><code>class GameInputDeviceInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var infoSize: UInt</code></li><li><code>var vendorId: UShort</code></li><li><code>var productId: UShort</code></li><li><code>var revisionNumber: UShort</code></li><li><code>var interfaceNumber: UByte</code></li><li><code>var collectionNumber: UByte</code></li><li><code>val usage: GameInputUsage</code></li><li><code>val hardwareVersion: GameInputVersion</code></li><li><code>val firmwareVersion: GameInputVersion</code></li><li><code>val deviceId: windows.win32.foundation.APP_LOCAL_DEVICE_ID</code></li><li><code>val deviceRootId: windows.win32.foundation.APP_LOCAL_DEVICE_ID</code></li><li><code>var deviceFamily: Int</code></li><li><code>var capabilities: Int</code></li><li><code>var supportedInput: Int</code></li><li><code>var supportedRumbleMotors: Int</code></li><li><code>var inputReportCount: UInt</code></li><li><code>var outputReportCount: UInt</code></li><li><code>var featureReportCount: UInt</code></li><li><code>var controllerAxisCount: UInt</code></li><li><code>var controllerButtonCount: UInt</code></li><li><code>var controllerSwitchCount: UInt</code></li><li><code>var touchPointCount: UInt</code></li><li><code>var touchSensorCount: UInt</code></li><li><code>var forceFeedbackMotorCount: UInt</code></li><li><code>var hapticFeedbackMotorCount: UInt</code></li><li><code>var deviceStringCount: UInt</code></li><li><code>var deviceDescriptorSize: UInt</code></li><li><code>var inputReportInfo: COpaquePointer?</code></li><li><code>var outputReportInfo: COpaquePointer?</code></li><li><code>var featureReportInfo: COpaquePointer?</code></li><li><code>var controllerAxisInfo: COpaquePointer?</code></li><li><code>var controllerButtonInfo: COpaquePointer?</code></li><li><code>var controllerSwitchInfo: COpaquePointer?</code></li><li><code>var keyboardInfo: COpaquePointer?</code></li><li><code>var mouseInfo: COpaquePointer?</code></li><li><code>var touchSensorInfo: COpaquePointer?</code></li><li><code>var motionInfo: COpaquePointer?</code></li><li><code>var arcadeStickInfo: COpaquePointer?</code></li><li><code>var flightStickInfo: COpaquePointer?</code></li><li><code>var gamepadInfo: COpaquePointer?</code></li><li><code>var racingWheelInfo: COpaquePointer?</code></li><li><code>var uiNavigationInfo: COpaquePointer?</code></li><li><code>var forceFeedbackMotorInfo: COpaquePointer?</code></li><li><code>var hapticFeedbackMotorInfo: COpaquePointer?</code></li><li><code>var displayName: COpaquePointer?</code></li><li><code>var deviceStrings: COpaquePointer?</code></li><li><code>var deviceDescriptorData: COpaquePointer?</code></li><li><code>var supportedSystemButtons: Int</code></li></ul></div>
+<div class="d" id="GameInputDeviceStatus"><code>typealias GameInputDeviceStatus = Int</code></div>
+<div class="d" id="GameInputEnumerationKind"><code>typealias GameInputEnumerationKind = Int</code></div>
+<div class="d" id="GameInputFeedbackAxes"><code>typealias GameInputFeedbackAxes = Int</code></div>
+<div class="d" id="GameInputFeedbackEffectState"><code>typealias GameInputFeedbackEffectState = Int</code></div>
+<div class="d" id="GameInputFlightStickButtons"><code>typealias GameInputFlightStickButtons = Int</code></div>
+<div class="d" id="GameInputFlightStickInfo"><code>class GameInputFlightStickInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var menuButtonLabel: Int</code></li><li><code>var viewButtonLabel: Int</code></li><li><code>var firePrimaryButtonLabel: Int</code></li><li><code>var fireSecondaryButtonLabel: Int</code></li><li><code>var hatSwitchKind: Int</code></li></ul></div>
+<div class="d" id="GameInputFlightStickState"><code>class GameInputFlightStickState(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var buttons: Int</code></li><li><code>var hatSwitch: Int</code></li><li><code>var roll: Float</code></li><li><code>var pitch: Float</code></li><li><code>var yaw: Float</code></li><li><code>var throttle: Float</code></li></ul></div>
+<div class="d" id="GameInputFocusPolicy"><code>typealias GameInputFocusPolicy = Int</code></div>
+<div class="d" id="GameInputForceFeedbackConditionParams"><code>class GameInputForceFeedbackConditionParams(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val magnitude: GameInputForceFeedbackMagnitude</code></li><li><code>var positiveCoefficient: Float</code></li><li><code>var negativeCoefficient: Float</code></li><li><code>var maxPositiveMagnitude: Float</code></li><li><code>var maxNegativeMagnitude: Float</code></li><li><code>var deadZone: Float</code></li><li><code>var bias: Float</code></li></ul></div>
+<div class="d" id="GameInputForceFeedbackConstantParams"><code>class GameInputForceFeedbackConstantParams(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val envelope: GameInputForceFeedbackEnvelope</code></li><li><code>val magnitude: GameInputForceFeedbackMagnitude</code></li></ul></div>
+<div class="d" id="GameInputForceFeedbackEffectKind"><code>typealias GameInputForceFeedbackEffectKind = Int</code></div>
+<div class="d" id="GameInputForceFeedbackEnvelope"><code>class GameInputForceFeedbackEnvelope(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var attackDuration: ULong</code></li><li><code>var sustainDuration: ULong</code></li><li><code>var releaseDuration: ULong</code></li><li><code>var attackGain: Float</code></li><li><code>var sustainGain: Float</code></li><li><code>var releaseGain: Float</code></li><li><code>var playCount: UInt</code></li><li><code>var repeatDelay: ULong</code></li></ul></div>
+<div class="d" id="GameInputForceFeedbackMagnitude"><code>class GameInputForceFeedbackMagnitude(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var linearX: Float</code></li><li><code>var linearY: Float</code></li><li><code>var linearZ: Float</code></li><li><code>var angularX: Float</code></li><li><code>var angularY: Float</code></li><li><code>var angularZ: Float</code></li><li><code>var normal: Float</code></li></ul></div>
+<div class="d" id="GameInputForceFeedbackMotorInfo"><code>class GameInputForceFeedbackMotorInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var supportedAxes: Int</code></li><li><code>var location: Int</code></li><li><code>var locationId: UInt</code></li><li><code>var maxSimultaneousEffects: UInt</code></li><li><code>var isConstantEffectSupported: UByte</code></li><li><code>var isRampEffectSupported: UByte</code></li><li><code>var isSineWaveEffectSupported: UByte</code></li><li><code>var isSquareWaveEffectSupported: UByte</code></li><li><code>var isTriangleWaveEffectSupported: UByte</code></li><li><code>var isSawtoothUpWaveEffectSupported: UByte</code></li><li><code>var isSawtoothDownWaveEffectSupported: UByte</code></li><li><code>var isSpringEffectSupported: UByte</code></li><li><code>var isFrictionEffectSupported: UByte</code></li><li><code>var isDamperEffectSupported: UByte</code></li><li><code>var isInertiaEffectSupported: UByte</code></li></ul></div>
+<div class="d" id="GameInputForceFeedbackParams"><code>class GameInputForceFeedbackParams(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _data_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var kind: Int</code></li><li><code>val data: _data_e__Union</code></li></ul></div>
+<div class="d" id="GameInputForceFeedbackPeriodicParams"><code>class GameInputForceFeedbackPeriodicParams(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val envelope: GameInputForceFeedbackEnvelope</code></li><li><code>val magnitude: GameInputForceFeedbackMagnitude</code></li><li><code>var frequency: Float</code></li><li><code>var phase: Float</code></li><li><code>var bias: Float</code></li></ul></div>
+<div class="d" id="GameInputForceFeedbackRampParams"><code>class GameInputForceFeedbackRampParams(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val envelope: GameInputForceFeedbackEnvelope</code></li><li><code>val startMagnitude: GameInputForceFeedbackMagnitude</code></li><li><code>val endMagnitude: GameInputForceFeedbackMagnitude</code></li></ul></div>
+<div class="d" id="GameInputGamepadButtons"><code>typealias GameInputGamepadButtons = Int</code></div>
+<div class="d" id="GameInputGamepadInfo"><code>class GameInputGamepadInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var menuButtonLabel: Int</code></li><li><code>var viewButtonLabel: Int</code></li><li><code>var aButtonLabel: Int</code></li><li><code>var bButtonLabel: Int</code></li><li><code>var xButtonLabel: Int</code></li><li><code>var yButtonLabel: Int</code></li><li><code>var dpadUpLabel: Int</code></li><li><code>var dpadDownLabel: Int</code></li><li><code>var dpadLeftLabel: Int</code></li><li><code>var dpadRightLabel: Int</code></li><li><code>var leftShoulderButtonLabel: Int</code></li><li><code>var rightShoulderButtonLabel: Int</code></li><li><code>var leftThumbstickButtonLabel: Int</code></li><li><code>var rightThumbstickButtonLabel: Int</code></li></ul></div>
+<div class="d" id="GameInputGamepadState"><code>class GameInputGamepadState(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var buttons: Int</code></li><li><code>var leftTrigger: Float</code></li><li><code>var rightTrigger: Float</code></li><li><code>var leftThumbstickX: Float</code></li><li><code>var leftThumbstickY: Float</code></li><li><code>var rightThumbstickX: Float</code></li><li><code>var rightThumbstickY: Float</code></li></ul></div>
+<div class="d" id="GameInputHapticFeedbackMotorInfo"><code>class GameInputHapticFeedbackMotorInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var mappedRumbleMotors: Int</code></li><li><code>var location: Int</code></li><li><code>var locationId: UInt</code></li><li><code>var waveformCount: UInt</code></li><li><code>var waveformInfo: COpaquePointer?</code></li></ul></div>
+<div class="d" id="GameInputHapticFeedbackParams"><code>class GameInputHapticFeedbackParams(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var waveformIndex: UInt</code></li><li><code>var duration: ULong</code></li><li><code>var intensity: Float</code></li><li><code>var playCount: UInt</code></li><li><code>var repeatDelay: ULong</code></li></ul></div>
+<div class="d" id="GameInputHapticWaveformInfo"><code>class GameInputHapticWaveformInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val usage: GameInputUsage</code></li><li><code>var isDurationSupported: UByte</code></li><li><code>var isIntensitySupported: UByte</code></li><li><code>var isRepeatSupported: UByte</code></li><li><code>var isRepeatDelaySupported: UByte</code></li><li><code>var defaultDuration: ULong</code></li></ul></div>
+<div class="d" id="GameInputKeyState"><code>class GameInputKeyState(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var scanCode: UInt</code></li><li><code>var codePoint: UInt</code></li><li><code>var virtualKey: UByte</code></li><li><code>var isDeadKey: UByte</code></li></ul></div>
+<div class="d" id="GameInputKeyboardInfo"><code>class GameInputKeyboardInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var kind: Int</code></li><li><code>var layout: UInt</code></li><li><code>var keyCount: UInt</code></li><li><code>var functionKeyCount: UInt</code></li><li><code>var maxSimultaneousKeys: UInt</code></li><li><code>var platformType: UInt</code></li><li><code>var platformSubtype: UInt</code></li><li><code>var nativeLanguage: COpaquePointer?</code></li></ul></div>
+<div class="d" id="GameInputKeyboardKind"><code>typealias GameInputKeyboardKind = Int</code></div>
+<div class="d" id="GameInputKind"><code>typealias GameInputKind = Int</code></div>
+<div class="d" id="GameInputLabel"><code>typealias GameInputLabel = Int</code></div>
+<div class="d" id="GameInputLocation"><code>typealias GameInputLocation = Int</code></div>
+<div class="d" id="GameInputMotionAccuracy"><code>typealias GameInputMotionAccuracy = Int</code></div>
+<div class="d" id="GameInputMotionInfo"><code>class GameInputMotionInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var maxAcceleration: Float</code></li><li><code>var maxAngularVelocity: Float</code></li><li><code>var maxMagneticFieldStrength: Float</code></li></ul></div>
+<div class="d" id="GameInputMotionState"><code>class GameInputMotionState(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var accelerationX: Float</code></li><li><code>var accelerationY: Float</code></li><li><code>var accelerationZ: Float</code></li><li><code>var angularVelocityX: Float</code></li><li><code>var angularVelocityY: Float</code></li><li><code>var angularVelocityZ: Float</code></li><li><code>var magneticFieldX: Float</code></li><li><code>var magneticFieldY: Float</code></li><li><code>var magneticFieldZ: Float</code></li><li><code>var orientationW: Float</code></li><li><code>var orientationX: Float</code></li><li><code>var orientationY: Float</code></li><li><code>var orientationZ: Float</code></li><li><code>var accelerometerAccuracy: Int</code></li><li><code>var gyroscopeAccuracy: Int</code></li><li><code>var magnetometerAccuracy: Int</code></li><li><code>var orientationAccuracy: Int</code></li></ul></div>
+<div class="d" id="GameInputMouseButtons"><code>typealias GameInputMouseButtons = Int</code></div>
+<div class="d" id="GameInputMouseInfo"><code>class GameInputMouseInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var supportedButtons: Int</code></li><li><code>var sampleRate: UInt</code></li><li><code>var sensorDpi: UInt</code></li><li><code>var hasWheelX: UByte</code></li><li><code>var hasWheelY: UByte</code></li></ul></div>
+<div class="d" id="GameInputMouseState"><code>class GameInputMouseState(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var buttons: Int</code></li><li><code>var positionX: Long</code></li><li><code>var positionY: Long</code></li><li><code>var wheelX: Long</code></li><li><code>var wheelY: Long</code></li></ul></div>
+<div class="d" id="GameInputRacingWheelButtons"><code>typealias GameInputRacingWheelButtons = Int</code></div>
+<div class="d" id="GameInputRacingWheelInfo"><code>class GameInputRacingWheelInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var menuButtonLabel: Int</code></li><li><code>var viewButtonLabel: Int</code></li><li><code>var previousGearButtonLabel: Int</code></li><li><code>var nextGearButtonLabel: Int</code></li><li><code>var dpadUpLabel: Int</code></li><li><code>var dpadDownLabel: Int</code></li><li><code>var dpadLeftLabel: Int</code></li><li><code>var dpadRightLabel: Int</code></li><li><code>var hasClutch: UByte</code></li><li><code>var hasHandbrake: UByte</code></li><li><code>var hasPatternShifter: UByte</code></li><li><code>var minPatternShifterGear: Int</code></li><li><code>var maxPatternShifterGear: Int</code></li><li><code>var maxWheelAngle: Float</code></li></ul></div>
+<div class="d" id="GameInputRacingWheelState"><code>class GameInputRacingWheelState(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var buttons: Int</code></li><li><code>var patternShifterGear: Int</code></li><li><code>var wheel: Float</code></li><li><code>var throttle: Float</code></li><li><code>var brake: Float</code></li><li><code>var clutch: Float</code></li><li><code>var handbrake: Float</code></li></ul></div>
+<div class="d" id="GameInputRawDeviceItemCollectionInfo"><code>class GameInputRawDeviceItemCollectionInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var kind: Int</code></li><li><code>var childCount: UInt</code></li><li><code>var siblingCount: UInt</code></li><li><code>var usageCount: UInt</code></li><li><code>var usages: COpaquePointer?</code></li><li><code>var parent: COpaquePointer?</code></li><li><code>var firstSibling: COpaquePointer?</code></li><li><code>var previousSibling: COpaquePointer?</code></li><li><code>var nextSibling: COpaquePointer?</code></li><li><code>var lastSibling: COpaquePointer?</code></li><li><code>var firstChild: COpaquePointer?</code></li><li><code>var lastChild: COpaquePointer?</code></li></ul></div>
+<div class="d" id="GameInputRawDeviceItemCollectionKind"><code>typealias GameInputRawDeviceItemCollectionKind = Int</code></div>
+<div class="d" id="GameInputRawDevicePhysicalUnitKind"><code>typealias GameInputRawDevicePhysicalUnitKind = Int</code></div>
+<div class="d" id="GameInputRawDeviceReportInfo"><code>class GameInputRawDeviceReportInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var kind: Int</code></li><li><code>var id: UInt</code></li><li><code>var size: UInt</code></li><li><code>var itemCount: UInt</code></li><li><code>var items: COpaquePointer?</code></li></ul></div>
+<div class="d" id="GameInputRawDeviceReportItemFlags"><code>typealias GameInputRawDeviceReportItemFlags = Int</code></div>
+<div class="d" id="GameInputRawDeviceReportItemInfo"><code>class GameInputRawDeviceReportItemInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var bitOffset: UInt</code></li><li><code>var bitSize: UInt</code></li><li><code>var logicalMin: Long</code></li><li><code>var logicalMax: Long</code></li><li><code>var physicalMin: Double</code></li><li><code>var physicalMax: Double</code></li><li><code>var physicalUnits: Int</code></li><li><code>var rawPhysicalUnits: UInt</code></li><li><code>var rawPhysicalUnitsExponent: Int</code></li><li><code>var flags: Int</code></li><li><code>var usageCount: UInt</code></li><li><code>var usages: COpaquePointer?</code></li><li><code>var collection: COpaquePointer?</code></li><li><code>var itemString: COpaquePointer?</code></li></ul></div>
+<div class="d" id="GameInputRawDeviceReportKind"><code>typealias GameInputRawDeviceReportKind = Int</code></div>
+<div class="d" id="GameInputRumbleMotors"><code>typealias GameInputRumbleMotors = Int</code></div>
+<div class="d" id="GameInputRumbleParams"><code>class GameInputRumbleParams(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var lowFrequency: Float</code></li><li><code>var highFrequency: Float</code></li><li><code>var leftTrigger: Float</code></li><li><code>var rightTrigger: Float</code></li></ul></div>
+<div class="d" id="GameInputString"><code>class GameInputString(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var sizeInBytes: UInt</code></li><li><code>var codePointCount: UInt</code></li><li><code>var data: COpaquePointer?</code></li></ul></div>
+<div class="d" id="GameInputSwitchKind"><code>typealias GameInputSwitchKind = Int</code></div>
+<div class="d" id="GameInputSwitchPosition"><code>typealias GameInputSwitchPosition = Int</code></div>
+<div class="d" id="GameInputSystemButtons"><code>typealias GameInputSystemButtons = Int</code></div>
+<div class="d" id="GameInputTouchSensorInfo"><code>class GameInputTouchSensorInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var mappedInputKinds: Int</code></li><li><code>var label: Int</code></li><li><code>var location: Int</code></li><li><code>var locationId: UInt</code></li><li><code>var resolutionX: ULong</code></li><li><code>var resolutionY: ULong</code></li><li><code>var shape: Int</code></li><li><code>var aspectRatio: Float</code></li><li><code>var orientation: Float</code></li><li><code>var physicalWidth: Float</code></li><li><code>var physicalHeight: Float</code></li><li><code>var maxPressure: Float</code></li><li><code>var maxProximity: Float</code></li><li><code>var maxTouchPoints: UInt</code></li></ul></div>
+<div class="d" id="GameInputTouchShape"><code>typealias GameInputTouchShape = Int</code></div>
+<div class="d" id="GameInputTouchState"><code>class GameInputTouchState(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var touchId: ULong</code></li><li><code>var sensorIndex: UInt</code></li><li><code>var positionX: Float</code></li><li><code>var positionY: Float</code></li><li><code>var pressure: Float</code></li><li><code>var proximity: Float</code></li><li><code>var contactRectTop: Float</code></li><li><code>var contactRectLeft: Float</code></li><li><code>var contactRectRight: Float</code></li><li><code>var contactRectBottom: Float</code></li></ul></div>
+<div class="d" id="GameInputUiNavigationButtons"><code>typealias GameInputUiNavigationButtons = Int</code></div>
+<div class="d" id="GameInputUiNavigationInfo"><code>class GameInputUiNavigationInfo(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var menuButtonLabel: Int</code></li><li><code>var viewButtonLabel: Int</code></li><li><code>var acceptButtonLabel: Int</code></li><li><code>var cancelButtonLabel: Int</code></li><li><code>var upButtonLabel: Int</code></li><li><code>var downButtonLabel: Int</code></li><li><code>var leftButtonLabel: Int</code></li><li><code>var rightButtonLabel: Int</code></li><li><code>var contextButton1Label: Int</code></li><li><code>var contextButton2Label: Int</code></li><li><code>var contextButton3Label: Int</code></li><li><code>var contextButton4Label: Int</code></li><li><code>var pageUpButtonLabel: Int</code></li><li><code>var pageDownButtonLabel: Int</code></li><li><code>var pageLeftButtonLabel: Int</code></li><li><code>var pageRightButtonLabel: Int</code></li><li><code>var scrollUpButtonLabel: Int</code></li><li><code>var scrollDownButtonLabel: Int</code></li><li><code>var scrollLeftButtonLabel: Int</code></li><li><code>var scrollRightButtonLabel: Int</code></li><li><code>var guideButtonLabel: Int</code></li></ul></div>
+<div class="d" id="GameInputUiNavigationState"><code>class GameInputUiNavigationState(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var buttons: Int</code></li></ul></div>
+<div class="d" id="GameInputUsage"><code>class GameInputUsage(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var page: UShort</code></li><li><code>var id: UShort</code></li></ul></div>
+<div class="d" id="GameInputVersion"><code>class GameInputVersion(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var major: UShort</code></li><li><code>var minor: UShort</code></li><li><code>var build: UShort</code></li><li><code>var revision: UShort</code></li></ul></div>
+<div class="d" id="IGameInput"><code>open class IGameInput(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetCurrentTimestamp(): ULong</code></li><li><code>fun GetCurrentReading(inputKind: Int, device: CPointer&lt;*&gt;?, reading: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetCurrentReading(inputKind: Int, device: CValuesRef&lt;*&gt;?, reading: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetNextReading(referenceReading: CPointer&lt;*&gt;?, inputKind: Int, device: CPointer&lt;*&gt;?, reading: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetNextReading(referenceReading: CValuesRef&lt;*&gt;?, inputKind: Int, device: CValuesRef&lt;*&gt;?, reading: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetPreviousReading(referenceReading: CPointer&lt;*&gt;?, inputKind: Int, device: CPointer&lt;*&gt;?, reading: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetPreviousReading(referenceReading: CValuesRef&lt;*&gt;?, inputKind: Int, device: CValuesRef&lt;*&gt;?, reading: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetTemporalReading(timestamp: ULong, device: CPointer&lt;*&gt;?, reading: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetTemporalReading(timestamp: ULong, device: CValuesRef&lt;*&gt;?, reading: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RegisterReadingCallback(device: CPointer&lt;*&gt;?, inputKind: Int, analogThreshold: Float, context: CPointer&lt;*&gt;?, callbackFunc: CPointer&lt;*&gt;?, callbackToken: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RegisterReadingCallback(device: CValuesRef&lt;*&gt;?, inputKind: Int, analogThreshold: Float, context: CValuesRef&lt;*&gt;?, callbackFunc: CValuesRef&lt;*&gt;?, callbackToken: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RegisterDeviceCallback(device: CPointer&lt;*&gt;?, inputKind: Int, statusFilter: Int, enumerationKind: Int, context: CPointer&lt;*&gt;?, callbackFunc: CPointer&lt;*&gt;?, callbackToken: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RegisterDeviceCallback(device: CValuesRef&lt;*&gt;?, inputKind: Int, statusFilter: Int, enumerationKind: Int, context: CValuesRef&lt;*&gt;?, callbackFunc: CValuesRef&lt;*&gt;?, callbackToken: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RegisterSystemButtonCallback(device: CPointer&lt;*&gt;?, buttonFilter: Int, context: CPointer&lt;*&gt;?, callbackFunc: CPointer&lt;*&gt;?, callbackToken: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RegisterSystemButtonCallback(device: CValuesRef&lt;*&gt;?, buttonFilter: Int, context: CValuesRef&lt;*&gt;?, callbackFunc: CValuesRef&lt;*&gt;?, callbackToken: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun RegisterKeyboardLayoutCallback(device: CPointer&lt;*&gt;?, context: CPointer&lt;*&gt;?, callbackFunc: CPointer&lt;*&gt;?, callbackToken: CPointer&lt;*&gt;?): Int</code></li><li><code>fun RegisterKeyboardLayoutCallback(device: CValuesRef&lt;*&gt;?, context: CValuesRef&lt;*&gt;?, callbackFunc: CValuesRef&lt;*&gt;?, callbackToken: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun StopCallback(callbackToken: ULong): Unit</code></li><li><code>fun UnregisterCallback(callbackToken: ULong, timeoutInMicroseconds: ULong): UByte</code></li><li><code>fun CreateDispatcher(dispatcher: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateDispatcher(dispatcher: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun CreateAggregateDevice(inputKind: Int, device: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateAggregateDevice(inputKind: Int, device: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun FindDeviceFromId(value0: CPointer&lt;*&gt;?, device: CPointer&lt;*&gt;?): Int</code></li><li><code>fun FindDeviceFromId(value0: CValuesRef&lt;*&gt;?, device: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun FindDeviceFromObject(value0: CPointer&lt;*&gt;?, device: CPointer&lt;*&gt;?): Int</code></li><li><code>fun FindDeviceFromObject(value0: CValuesRef&lt;*&gt;?, device: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun FindDeviceFromPlatformHandle(value0: CPointer&lt;*&gt;?, device: CPointer&lt;*&gt;?): Int</code></li><li><code>fun FindDeviceFromPlatformHandle(value0: CValuesRef&lt;*&gt;?, device: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun FindDeviceFromPlatformString(value0: CPointer&lt;*&gt;?, device: CPointer&lt;*&gt;?): Int</code></li><li><code>fun FindDeviceFromPlatformString(value0: CValuesRef&lt;*&gt;?, device: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun EnableOemDeviceSupport(vendorId: UShort, productId: UShort, interfaceNumber: UByte, collectionNumber: UByte): Int</code></li><li><code>fun SetFocusPolicy(policy: Int): Unit</code></li><li><code>IGameInput.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGameInputImpl"><code>interface IGameInputImpl</code><ul><li><code>fun GetCurrentReading(inputKind: Int, device: COpaquePointer?, reading: COpaquePointer?): Int</code></li><li><code>fun GetNextReading(referenceReading: COpaquePointer?, inputKind: Int, device: COpaquePointer?, reading: COpaquePointer?): Int</code></li><li><code>fun GetPreviousReading(referenceReading: COpaquePointer?, inputKind: Int, device: COpaquePointer?, reading: COpaquePointer?): Int</code></li><li><code>fun GetTemporalReading(timestamp: ULong, device: COpaquePointer?, reading: COpaquePointer?): Int</code></li><li><code>fun RegisterReadingCallback(device: COpaquePointer?, inputKind: Int, analogThreshold: Float, context: COpaquePointer?, callbackFunc: COpaquePointer?, callbackToken: COpaquePointer?): Int</code></li><li><code>fun RegisterDeviceCallback(device: COpaquePointer?, inputKind: Int, statusFilter: Int, enumerationKind: Int, context: COpaquePointer?, callbackFunc: COpaquePointer?, callbackToken: COpaquePointer?): Int</code></li><li><code>fun RegisterSystemButtonCallback(device: COpaquePointer?, buttonFilter: Int, context: COpaquePointer?, callbackFunc: COpaquePointer?, callbackToken: COpaquePointer?): Int</code></li><li><code>fun RegisterKeyboardLayoutCallback(device: COpaquePointer?, context: COpaquePointer?, callbackFunc: COpaquePointer?, callbackToken: COpaquePointer?): Int</code></li><li><code>fun CreateDispatcher(dispatcher: COpaquePointer?): Int</code></li><li><code>fun CreateAggregateDevice(inputKind: Int, device: COpaquePointer?): Int</code></li><li><code>fun FindDeviceFromId(value0: COpaquePointer?, device: COpaquePointer?): Int</code></li><li><code>fun FindDeviceFromObject(value0: COpaquePointer?, device: COpaquePointer?): Int</code></li><li><code>fun FindDeviceFromPlatformHandle(value0: COpaquePointer?, device: COpaquePointer?): Int</code></li><li><code>fun FindDeviceFromPlatformString(value0: COpaquePointer?, device: COpaquePointer?): Int</code></li><li><code>fun EnableOemDeviceSupport(vendorId: UShort, productId: UShort, interfaceNumber: UByte, collectionNumber: UByte): Int</code></li><li><code>IGameInputImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IGameInputImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IGameInputDevice"><code>open class IGameInputDevice(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetDeviceInfo(): COpaquePointer?</code></li><li><code>fun GetDeviceStatus(): Int</code></li><li><code>fun GetBatteryState(state: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetBatteryState(state: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun CreateForceFeedbackEffect(motorIndex: UInt, params: CPointer&lt;*&gt;?, effect: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateForceFeedbackEffect(motorIndex: UInt, params: CValuesRef&lt;*&gt;?, effect: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun IsForceFeedbackMotorPoweredOn(motorIndex: UInt): UByte</code></li><li><code>fun SetForceFeedbackMotorGain(motorIndex: UInt, masterGain: Float): Unit</code></li><li><code>fun SetHapticMotorState(motorIndex: UInt, params: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetHapticMotorState(motorIndex: UInt, params: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetRumbleState(params: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun SetRumbleState(params: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun SetInputSynchronizationState(enabled: UByte): Unit</code></li><li><code>fun SendInputSynchronizationHint(): Unit</code></li><li><code>fun PowerOff(): Unit</code></li><li><code>fun CreateRawDeviceReport(reportId: UInt, reportKind: Int, report: CPointer&lt;*&gt;?): Int</code></li><li><code>fun CreateRawDeviceReport(reportId: UInt, reportKind: Int, report: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun GetRawDeviceFeature(reportId: UInt, report: CPointer&lt;*&gt;?): Int</code></li><li><code>fun GetRawDeviceFeature(reportId: UInt, report: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SetRawDeviceFeature(report: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SetRawDeviceFeature(report: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SendRawDeviceOutput(report: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SendRawDeviceOutput(report: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun SendRawDeviceOutputWithResponse(requestReport: CPointer&lt;*&gt;?, responseReport: CPointer&lt;*&gt;?): Int</code></li><li><code>fun SendRawDeviceOutputWithResponse(requestReport: CValuesRef&lt;*&gt;?, responseReport: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun ExecuteRawDeviceIoControl(controlCode: UInt, inputBufferSize: ULong, inputBuffer: CPointer&lt;*&gt;?, outputBufferSize: ULong, outputBuffer: CPointer&lt;*&gt;?, outputSize: CPointer&lt;*&gt;?): Int</code></li><li><code>fun ExecuteRawDeviceIoControl(controlCode: UInt, inputBufferSize: ULong, inputBuffer: CValuesRef&lt;*&gt;?, outputBufferSize: ULong, outputBuffer: CValuesRef&lt;*&gt;?, outputSize: CValuesRef&lt;*&gt;?): Int</code></li><li><code>fun AcquireExclusiveRawDeviceAccess(timeoutInMicroseconds: ULong): UByte</code></li><li><code>fun ReleaseExclusiveRawDeviceAccess(): Unit</code></li><li><code>IGameInputDevice.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGameInputDeviceImpl"><code>interface IGameInputDeviceImpl</code><ul><li><code>fun GetDeviceStatus(): Int</code></li><li><code>fun CreateForceFeedbackEffect(motorIndex: UInt, params: COpaquePointer?, effect: COpaquePointer?): Int</code></li><li><code>fun SetHapticMotorState(motorIndex: UInt, params: COpaquePointer?): Int</code></li><li><code>fun CreateRawDeviceReport(reportId: UInt, reportKind: Int, report: COpaquePointer?): Int</code></li><li><code>fun GetRawDeviceFeature(reportId: UInt, report: COpaquePointer?): Int</code></li><li><code>fun SetRawDeviceFeature(report: COpaquePointer?): Int</code></li><li><code>fun SendRawDeviceOutput(report: COpaquePointer?): Int</code></li><li><code>fun SendRawDeviceOutputWithResponse(requestReport: COpaquePointer?, responseReport: COpaquePointer?): Int</code></li><li><code>fun ExecuteRawDeviceIoControl(controlCode: UInt, inputBufferSize: ULong, inputBuffer: COpaquePointer?, outputBufferSize: ULong, outputBuffer: COpaquePointer?, outputSize: COpaquePointer?): Int</code></li><li><code>IGameInputDeviceImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IGameInputDeviceImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IGameInputDispatcher"><code>open class IGameInputDispatcher(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun Dispatch(quotaInMicroseconds: ULong): UByte</code></li><li><code>fun OpenWaitHandle(waitHandle: CPointer&lt;*&gt;?): Int</code></li><li><code>fun OpenWaitHandle(waitHandle: CValuesRef&lt;*&gt;?): Int</code></li><li><code>IGameInputDispatcher.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGameInputDispatcherImpl"><code>interface IGameInputDispatcherImpl</code><ul><li><code>fun OpenWaitHandle(waitHandle: COpaquePointer?): Int</code></li><li><code>IGameInputDispatcherImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IGameInputDispatcherImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IGameInputForceFeedbackEffect"><code>open class IGameInputForceFeedbackEffect(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetDevice(device: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetDevice(device: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun GetMotorIndex(): UInt</code></li><li><code>fun GetGain(): Float</code></li><li><code>fun SetGain(gain: Float): Unit</code></li><li><code>fun GetParams(params: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetParams(params: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun SetParams(params: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun SetParams(params: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun GetState(): Int</code></li><li><code>fun SetState(state: Int): Unit</code></li><li><code>IGameInputForceFeedbackEffect.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGameInputForceFeedbackEffectImpl"><code>interface IGameInputForceFeedbackEffectImpl</code><ul><li><code>fun GetState(): Int</code></li><li><code>IGameInputForceFeedbackEffectImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IGameInputForceFeedbackEffectImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IGameInputRawDeviceReport"><code>open class IGameInputRawDeviceReport(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetDevice(device: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetDevice(device: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun GetReportInfo(): COpaquePointer?</code></li><li><code>fun GetRawDataSize(): ULong</code></li><li><code>fun GetRawData(bufferSize: ULong, buffer: CPointer&lt;*&gt;?): ULong</code></li><li><code>fun GetRawData(bufferSize: ULong, buffer: CValuesRef&lt;*&gt;?): ULong</code></li><li><code>fun SetRawData(bufferSize: ULong, buffer: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun SetRawData(bufferSize: ULong, buffer: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun GetItemValue(itemIndex: UInt, value0: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun GetItemValue(itemIndex: UInt, value0: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun SetItemValue(itemIndex: UInt, value0: Long): UByte</code></li><li><code>fun ResetItemValue(itemIndex: UInt): UByte</code></li><li><code>fun ResetAllItems(): UByte</code></li><li><code>IGameInputRawDeviceReport.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGameInputRawDeviceReportImpl"><code>interface IGameInputRawDeviceReportImpl</code><ul><li><code>IGameInputRawDeviceReportImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IGameInputRawDeviceReportImpl.face: ComFace</code></li></ul></div>
+<div class="d" id="IGameInputReading"><code>open class IGameInputReading(ptr: COpaquePointer) : windows.win32.system.com.IUnknown(ptr)</code><ul><li><code>fun GetInputKind(): Int</code></li><li><code>fun GetSequenceNumber(inputKind: Int): ULong</code></li><li><code>fun GetTimestamp(): ULong</code></li><li><code>fun GetDevice(device: CPointer&lt;*&gt;?): Unit</code></li><li><code>fun GetDevice(device: CValuesRef&lt;*&gt;?): Unit</code></li><li><code>fun GetRawReport(report: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun GetRawReport(report: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun GetControllerAxisCount(): UInt</code></li><li><code>fun GetControllerAxisState(stateArrayCount: UInt, stateArray: CPointer&lt;*&gt;?): UInt</code></li><li><code>fun GetControllerAxisState(stateArrayCount: UInt, stateArray: CValuesRef&lt;*&gt;?): UInt</code></li><li><code>fun GetControllerButtonCount(): UInt</code></li><li><code>fun GetControllerButtonState(stateArrayCount: UInt, stateArray: CPointer&lt;*&gt;?): UInt</code></li><li><code>fun GetControllerButtonState(stateArrayCount: UInt, stateArray: CValuesRef&lt;*&gt;?): UInt</code></li><li><code>fun GetControllerSwitchCount(): UInt</code></li><li><code>fun GetControllerSwitchState(stateArrayCount: UInt, stateArray: CPointer&lt;*&gt;?): UInt</code></li><li><code>fun GetControllerSwitchState(stateArrayCount: UInt, stateArray: CValuesRef&lt;*&gt;?): UInt</code></li><li><code>fun GetKeyCount(): UInt</code></li><li><code>fun GetKeyState(stateArrayCount: UInt, stateArray: CPointer&lt;*&gt;?): UInt</code></li><li><code>fun GetKeyState(stateArrayCount: UInt, stateArray: CValuesRef&lt;*&gt;?): UInt</code></li><li><code>fun GetMouseState(state: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun GetMouseState(state: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun GetTouchCount(): UInt</code></li><li><code>fun GetTouchState(stateArrayCount: UInt, stateArray: CPointer&lt;*&gt;?): UInt</code></li><li><code>fun GetTouchState(stateArrayCount: UInt, stateArray: CValuesRef&lt;*&gt;?): UInt</code></li><li><code>fun GetMotionState(state: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun GetMotionState(state: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun GetArcadeStickState(state: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun GetArcadeStickState(state: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun GetFlightStickState(state: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun GetFlightStickState(state: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun GetGamepadState(state: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun GetGamepadState(state: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun GetRacingWheelState(state: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun GetRacingWheelState(state: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>fun GetUiNavigationState(state: CPointer&lt;*&gt;?): UByte</code></li><li><code>fun GetUiNavigationState(state: CValuesRef&lt;*&gt;?): UByte</code></li><li><code>IGameInputReading.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IGameInputReadingImpl"><code>interface IGameInputReadingImpl</code><ul><li><code>fun GetInputKind(): Int</code></li><li><code>IGameInputReadingImpl.IID: CValue&lt;GUID&gt;</code></li><li><code>IGameInputReadingImpl.face: ComFace</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="GameInputCreate"><code>fun GameInputCreate(gameInput: CPointer&lt;*&gt;?): Int<br>fun GameInputCreate(gameInput: CValuesRef&lt;*&gt;?): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="FACILITY_GAMEINPUT"><code>const val FACILITY_GAMEINPUT: UInt = 0x38au</code></div>
+<div class="d" id="GAMEINPUT_E_DEVICE_DISCONNECTED"><code>const val GAMEINPUT_E_DEVICE_DISCONNECTED: Int = -2088108031</code></div>
+<div class="d" id="GAMEINPUT_E_DEVICE_NOT_FOUND"><code>const val GAMEINPUT_E_DEVICE_NOT_FOUND: Int = -2088108030</code></div>
+<div class="d" id="GAMEINPUT_E_READING_NOT_FOUND"><code>const val GAMEINPUT_E_READING_NOT_FOUND: Int = -2088108029</code></div>
+<div class="d" id="GAMEINPUT_E_REFERENCE_READING_TOO_OLD"><code>const val GAMEINPUT_E_REFERENCE_READING_TOO_OLD: Int = -2088108028</code></div>
+<div class="d" id="GAMEINPUT_E_TIMESTAMP_OUT_OF_RANGE"><code>const val GAMEINPUT_E_TIMESTAMP_OUT_OF_RANGE: Int = -2088108027</code></div>
+<div class="d" id="GAMEINPUT_E_INSUFFICIENT_FORCE_FEEDBACK_RESOURCES"><code>const val GAMEINPUT_E_INSUFFICIENT_FORCE_FEEDBACK_RESOURCES: Int = -2088108026</code></div>
+<div class="d" id="GameInputArcadeStickNone"><code>const val GameInputArcadeStickNone: Int = 0</code></div>
+<div class="d" id="GameInputArcadeStickMenu"><code>const val GameInputArcadeStickMenu: Int = 1</code></div>
+<div class="d" id="GameInputArcadeStickView"><code>const val GameInputArcadeStickView: Int = 2</code></div>
+<div class="d" id="GameInputArcadeStickUp"><code>const val GameInputArcadeStickUp: Int = 4</code></div>
+<div class="d" id="GameInputArcadeStickDown"><code>const val GameInputArcadeStickDown: Int = 8</code></div>
+<div class="d" id="GameInputArcadeStickLeft"><code>const val GameInputArcadeStickLeft: Int = 16</code></div>
+<div class="d" id="GameInputArcadeStickRight"><code>const val GameInputArcadeStickRight: Int = 32</code></div>
+<div class="d" id="GameInputArcadeStickAction1"><code>const val GameInputArcadeStickAction1: Int = 64</code></div>
+<div class="d" id="GameInputArcadeStickAction2"><code>const val GameInputArcadeStickAction2: Int = 128</code></div>
+<div class="d" id="GameInputArcadeStickAction3"><code>const val GameInputArcadeStickAction3: Int = 256</code></div>
+<div class="d" id="GameInputArcadeStickAction4"><code>const val GameInputArcadeStickAction4: Int = 512</code></div>
+<div class="d" id="GameInputArcadeStickAction5"><code>const val GameInputArcadeStickAction5: Int = 1024</code></div>
+<div class="d" id="GameInputArcadeStickAction6"><code>const val GameInputArcadeStickAction6: Int = 2048</code></div>
+<div class="d" id="GameInputArcadeStickSpecial1"><code>const val GameInputArcadeStickSpecial1: Int = 4096</code></div>
+<div class="d" id="GameInputArcadeStickSpecial2"><code>const val GameInputArcadeStickSpecial2: Int = 8192</code></div>
+<div class="d" id="GameInputBatteryUnknown"><code>const val GameInputBatteryUnknown: Int = -1</code></div>
+<div class="d" id="GameInputBatteryNotPresent"><code>const val GameInputBatteryNotPresent: Int = 0</code></div>
+<div class="d" id="GameInputBatteryDischarging"><code>const val GameInputBatteryDischarging: Int = 1</code></div>
+<div class="d" id="GameInputBatteryIdle"><code>const val GameInputBatteryIdle: Int = 2</code></div>
+<div class="d" id="GameInputBatteryCharging"><code>const val GameInputBatteryCharging: Int = 3</code></div>
+<div class="d" id="GameInputDeviceCapabilityNone"><code>const val GameInputDeviceCapabilityNone: Int = 0</code></div>
+<div class="d" id="GameInputDeviceCapabilityAudio"><code>const val GameInputDeviceCapabilityAudio: Int = 1</code></div>
+<div class="d" id="GameInputDeviceCapabilityPluginModule"><code>const val GameInputDeviceCapabilityPluginModule: Int = 2</code></div>
+<div class="d" id="GameInputDeviceCapabilityPowerOff"><code>const val GameInputDeviceCapabilityPowerOff: Int = 4</code></div>
+<div class="d" id="GameInputDeviceCapabilitySynchronization"><code>const val GameInputDeviceCapabilitySynchronization: Int = 8</code></div>
+<div class="d" id="GameInputDeviceCapabilityWireless"><code>const val GameInputDeviceCapabilityWireless: Int = 16</code></div>
+<div class="d" id="GameInputFamilyVirtual"><code>const val GameInputFamilyVirtual: Int = -1</code></div>
+<div class="d" id="GameInputFamilyAggregate"><code>const val GameInputFamilyAggregate: Int = 0</code></div>
+<div class="d" id="GameInputFamilyXboxOne"><code>const val GameInputFamilyXboxOne: Int = 1</code></div>
+<div class="d" id="GameInputFamilyXbox360"><code>const val GameInputFamilyXbox360: Int = 2</code></div>
+<div class="d" id="GameInputFamilyHid"><code>const val GameInputFamilyHid: Int = 3</code></div>
+<div class="d" id="GameInputFamilyI8042"><code>const val GameInputFamilyI8042: Int = 4</code></div>
+<div class="d" id="GameInputDeviceNoStatus"><code>const val GameInputDeviceNoStatus: Int = 0</code></div>
+<div class="d" id="GameInputDeviceConnected"><code>const val GameInputDeviceConnected: Int = 1</code></div>
+<div class="d" id="GameInputDeviceInputEnabled"><code>const val GameInputDeviceInputEnabled: Int = 2</code></div>
+<div class="d" id="GameInputDeviceOutputEnabled"><code>const val GameInputDeviceOutputEnabled: Int = 4</code></div>
+<div class="d" id="GameInputDeviceRawIoEnabled"><code>const val GameInputDeviceRawIoEnabled: Int = 8</code></div>
+<div class="d" id="GameInputDeviceAudioCapture"><code>const val GameInputDeviceAudioCapture: Int = 16</code></div>
+<div class="d" id="GameInputDeviceAudioRender"><code>const val GameInputDeviceAudioRender: Int = 32</code></div>
+<div class="d" id="GameInputDeviceSynchronized"><code>const val GameInputDeviceSynchronized: Int = 64</code></div>
+<div class="d" id="GameInputDeviceWireless"><code>const val GameInputDeviceWireless: Int = 128</code></div>
+<div class="d" id="GameInputDeviceUserIdle"><code>const val GameInputDeviceUserIdle: Int = 1048576</code></div>
+<div class="d" id="GameInputDeviceAnyStatus"><code>const val GameInputDeviceAnyStatus: Int = 16777215</code></div>
+<div class="d" id="GameInputNoEnumeration"><code>const val GameInputNoEnumeration: Int = 0</code></div>
+<div class="d" id="GameInputAsyncEnumeration"><code>const val GameInputAsyncEnumeration: Int = 1</code></div>
+<div class="d" id="GameInputBlockingEnumeration"><code>const val GameInputBlockingEnumeration: Int = 2</code></div>
+<div class="d" id="GameInputFeedbackAxisNone"><code>const val GameInputFeedbackAxisNone: Int = 0</code></div>
+<div class="d" id="GameInputFeedbackAxisLinearX"><code>const val GameInputFeedbackAxisLinearX: Int = 1</code></div>
+<div class="d" id="GameInputFeedbackAxisLinearY"><code>const val GameInputFeedbackAxisLinearY: Int = 2</code></div>
+<div class="d" id="GameInputFeedbackAxisLinearZ"><code>const val GameInputFeedbackAxisLinearZ: Int = 4</code></div>
+<div class="d" id="GameInputFeedbackAxisAngularX"><code>const val GameInputFeedbackAxisAngularX: Int = 8</code></div>
+<div class="d" id="GameInputFeedbackAxisAngularY"><code>const val GameInputFeedbackAxisAngularY: Int = 16</code></div>
+<div class="d" id="GameInputFeedbackAxisAngularZ"><code>const val GameInputFeedbackAxisAngularZ: Int = 32</code></div>
+<div class="d" id="GameInputFeedbackAxisNormal"><code>const val GameInputFeedbackAxisNormal: Int = 64</code></div>
+<div class="d" id="GameInputFeedbackStopped"><code>const val GameInputFeedbackStopped: Int = 0</code></div>
+<div class="d" id="GameInputFeedbackRunning"><code>const val GameInputFeedbackRunning: Int = 1</code></div>
+<div class="d" id="GameInputFeedbackPaused"><code>const val GameInputFeedbackPaused: Int = 2</code></div>
+<div class="d" id="GameInputFlightStickNone"><code>const val GameInputFlightStickNone: Int = 0</code></div>
+<div class="d" id="GameInputFlightStickMenu"><code>const val GameInputFlightStickMenu: Int = 1</code></div>
+<div class="d" id="GameInputFlightStickView"><code>const val GameInputFlightStickView: Int = 2</code></div>
+<div class="d" id="GameInputFlightStickFirePrimary"><code>const val GameInputFlightStickFirePrimary: Int = 4</code></div>
+<div class="d" id="GameInputFlightStickFireSecondary"><code>const val GameInputFlightStickFireSecondary: Int = 8</code></div>
+<div class="d" id="GameInputDefaultFocusPolicy"><code>const val GameInputDefaultFocusPolicy: Int = 0</code></div>
+<div class="d" id="GameInputDisableBackgroundInput"><code>const val GameInputDisableBackgroundInput: Int = 1</code></div>
+<div class="d" id="GameInputExclusiveForegroundInput"><code>const val GameInputExclusiveForegroundInput: Int = 2</code></div>
+<div class="d" id="GameInputDisableBackgroundGuideButton"><code>const val GameInputDisableBackgroundGuideButton: Int = 4</code></div>
+<div class="d" id="GameInputExclusiveForegroundGuideButton"><code>const val GameInputExclusiveForegroundGuideButton: Int = 8</code></div>
+<div class="d" id="GameInputDisableBackgroundShareButton"><code>const val GameInputDisableBackgroundShareButton: Int = 16</code></div>
+<div class="d" id="GameInputExclusiveForegroundShareButton"><code>const val GameInputExclusiveForegroundShareButton: Int = 32</code></div>
+<div class="d" id="GameInputForceFeedbackConstant"><code>const val GameInputForceFeedbackConstant: Int = 0</code></div>
+<div class="d" id="GameInputForceFeedbackRamp"><code>const val GameInputForceFeedbackRamp: Int = 1</code></div>
+<div class="d" id="GameInputForceFeedbackSineWave"><code>const val GameInputForceFeedbackSineWave: Int = 2</code></div>
+<div class="d" id="GameInputForceFeedbackSquareWave"><code>const val GameInputForceFeedbackSquareWave: Int = 3</code></div>
+<div class="d" id="GameInputForceFeedbackTriangleWave"><code>const val GameInputForceFeedbackTriangleWave: Int = 4</code></div>
+<div class="d" id="GameInputForceFeedbackSawtoothUpWave"><code>const val GameInputForceFeedbackSawtoothUpWave: Int = 5</code></div>
+<div class="d" id="GameInputForceFeedbackSawtoothDownWave"><code>const val GameInputForceFeedbackSawtoothDownWave: Int = 6</code></div>
+<div class="d" id="GameInputForceFeedbackSpring"><code>const val GameInputForceFeedbackSpring: Int = 7</code></div>
+<div class="d" id="GameInputForceFeedbackFriction"><code>const val GameInputForceFeedbackFriction: Int = 8</code></div>
+<div class="d" id="GameInputForceFeedbackDamper"><code>const val GameInputForceFeedbackDamper: Int = 9</code></div>
+<div class="d" id="GameInputForceFeedbackInertia"><code>const val GameInputForceFeedbackInertia: Int = 10</code></div>
+<div class="d" id="GameInputGamepadNone"><code>const val GameInputGamepadNone: Int = 0</code></div>
+<div class="d" id="GameInputGamepadMenu"><code>const val GameInputGamepadMenu: Int = 1</code></div>
+<div class="d" id="GameInputGamepadView"><code>const val GameInputGamepadView: Int = 2</code></div>
+<div class="d" id="GameInputGamepadA"><code>const val GameInputGamepadA: Int = 4</code></div>
+<div class="d" id="GameInputGamepadB"><code>const val GameInputGamepadB: Int = 8</code></div>
+<div class="d" id="GameInputGamepadX"><code>const val GameInputGamepadX: Int = 16</code></div>
+<div class="d" id="GameInputGamepadY"><code>const val GameInputGamepadY: Int = 32</code></div>
+<div class="d" id="GameInputGamepadDPadUp"><code>const val GameInputGamepadDPadUp: Int = 64</code></div>
+<div class="d" id="GameInputGamepadDPadDown"><code>const val GameInputGamepadDPadDown: Int = 128</code></div>
+<div class="d" id="GameInputGamepadDPadLeft"><code>const val GameInputGamepadDPadLeft: Int = 256</code></div>
+<div class="d" id="GameInputGamepadDPadRight"><code>const val GameInputGamepadDPadRight: Int = 512</code></div>
+<div class="d" id="GameInputGamepadLeftShoulder"><code>const val GameInputGamepadLeftShoulder: Int = 1024</code></div>
+<div class="d" id="GameInputGamepadRightShoulder"><code>const val GameInputGamepadRightShoulder: Int = 2048</code></div>
+<div class="d" id="GameInputGamepadLeftThumbstick"><code>const val GameInputGamepadLeftThumbstick: Int = 4096</code></div>
+<div class="d" id="GameInputGamepadRightThumbstick"><code>const val GameInputGamepadRightThumbstick: Int = 8192</code></div>
+<div class="d" id="GameInputUnknownKeyboard"><code>const val GameInputUnknownKeyboard: Int = -1</code></div>
+<div class="d" id="GameInputAnsiKeyboard"><code>const val GameInputAnsiKeyboard: Int = 0</code></div>
+<div class="d" id="GameInputIsoKeyboard"><code>const val GameInputIsoKeyboard: Int = 1</code></div>
+<div class="d" id="GameInputKsKeyboard"><code>const val GameInputKsKeyboard: Int = 2</code></div>
+<div class="d" id="GameInputAbntKeyboard"><code>const val GameInputAbntKeyboard: Int = 3</code></div>
+<div class="d" id="GameInputJisKeyboard"><code>const val GameInputJisKeyboard: Int = 4</code></div>
+<div class="d" id="GameInputKindUnknown"><code>const val GameInputKindUnknown: Int = 0</code></div>
+<div class="d" id="GameInputKindRawDeviceReport"><code>const val GameInputKindRawDeviceReport: Int = 1</code></div>
+<div class="d" id="GameInputKindControllerAxis"><code>const val GameInputKindControllerAxis: Int = 2</code></div>
+<div class="d" id="GameInputKindControllerButton"><code>const val GameInputKindControllerButton: Int = 4</code></div>
+<div class="d" id="GameInputKindControllerSwitch"><code>const val GameInputKindControllerSwitch: Int = 8</code></div>
+<div class="d" id="GameInputKindController"><code>const val GameInputKindController: Int = 14</code></div>
+<div class="d" id="GameInputKindKeyboard"><code>const val GameInputKindKeyboard: Int = 16</code></div>
+<div class="d" id="GameInputKindMouse"><code>const val GameInputKindMouse: Int = 32</code></div>
+<div class="d" id="GameInputKindTouch"><code>const val GameInputKindTouch: Int = 256</code></div>
+<div class="d" id="GameInputKindMotion"><code>const val GameInputKindMotion: Int = 4096</code></div>
+<div class="d" id="GameInputKindArcadeStick"><code>const val GameInputKindArcadeStick: Int = 65536</code></div>
+<div class="d" id="GameInputKindFlightStick"><code>const val GameInputKindFlightStick: Int = 131072</code></div>
+<div class="d" id="GameInputKindGamepad"><code>const val GameInputKindGamepad: Int = 262144</code></div>
+<div class="d" id="GameInputKindRacingWheel"><code>const val GameInputKindRacingWheel: Int = 524288</code></div>
+<div class="d" id="GameInputKindUiNavigation"><code>const val GameInputKindUiNavigation: Int = 16777216</code></div>
+<div class="d" id="GameInputLabelUnknown"><code>const val GameInputLabelUnknown: Int = -1</code></div>
+<div class="d" id="GameInputLabelNone"><code>const val GameInputLabelNone: Int = 0</code></div>
+<div class="d" id="GameInputLabelXboxGuide"><code>const val GameInputLabelXboxGuide: Int = 1</code></div>
+<div class="d" id="GameInputLabelXboxBack"><code>const val GameInputLabelXboxBack: Int = 2</code></div>
+<div class="d" id="GameInputLabelXboxStart"><code>const val GameInputLabelXboxStart: Int = 3</code></div>
+<div class="d" id="GameInputLabelXboxMenu"><code>const val GameInputLabelXboxMenu: Int = 4</code></div>
+<div class="d" id="GameInputLabelXboxView"><code>const val GameInputLabelXboxView: Int = 5</code></div>
+<div class="d" id="GameInputLabelXboxA"><code>const val GameInputLabelXboxA: Int = 7</code></div>
+<div class="d" id="GameInputLabelXboxB"><code>const val GameInputLabelXboxB: Int = 8</code></div>
+<div class="d" id="GameInputLabelXboxX"><code>const val GameInputLabelXboxX: Int = 9</code></div>
+<div class="d" id="GameInputLabelXboxY"><code>const val GameInputLabelXboxY: Int = 10</code></div>
+<div class="d" id="GameInputLabelXboxDPadUp"><code>const val GameInputLabelXboxDPadUp: Int = 11</code></div>
+<div class="d" id="GameInputLabelXboxDPadDown"><code>const val GameInputLabelXboxDPadDown: Int = 12</code></div>
+<div class="d" id="GameInputLabelXboxDPadLeft"><code>const val GameInputLabelXboxDPadLeft: Int = 13</code></div>
+<div class="d" id="GameInputLabelXboxDPadRight"><code>const val GameInputLabelXboxDPadRight: Int = 14</code></div>
+<div class="d" id="GameInputLabelXboxLeftShoulder"><code>const val GameInputLabelXboxLeftShoulder: Int = 15</code></div>
+<div class="d" id="GameInputLabelXboxLeftTrigger"><code>const val GameInputLabelXboxLeftTrigger: Int = 16</code></div>
+<div class="d" id="GameInputLabelXboxLeftStickButton"><code>const val GameInputLabelXboxLeftStickButton: Int = 17</code></div>
+<div class="d" id="GameInputLabelXboxRightShoulder"><code>const val GameInputLabelXboxRightShoulder: Int = 18</code></div>
+<div class="d" id="GameInputLabelXboxRightTrigger"><code>const val GameInputLabelXboxRightTrigger: Int = 19</code></div>
+<div class="d" id="GameInputLabelXboxRightStickButton"><code>const val GameInputLabelXboxRightStickButton: Int = 20</code></div>
+<div class="d" id="GameInputLabelXboxPaddle1"><code>const val GameInputLabelXboxPaddle1: Int = 21</code></div>
+<div class="d" id="GameInputLabelXboxPaddle2"><code>const val GameInputLabelXboxPaddle2: Int = 22</code></div>
+<div class="d" id="GameInputLabelXboxPaddle3"><code>const val GameInputLabelXboxPaddle3: Int = 23</code></div>
+<div class="d" id="GameInputLabelXboxPaddle4"><code>const val GameInputLabelXboxPaddle4: Int = 24</code></div>
+<div class="d" id="GameInputLabelLetterA"><code>const val GameInputLabelLetterA: Int = 25</code></div>
+<div class="d" id="GameInputLabelLetterB"><code>const val GameInputLabelLetterB: Int = 26</code></div>
+<div class="d" id="GameInputLabelLetterC"><code>const val GameInputLabelLetterC: Int = 27</code></div>
+<div class="d" id="GameInputLabelLetterD"><code>const val GameInputLabelLetterD: Int = 28</code></div>
+<div class="d" id="GameInputLabelLetterE"><code>const val GameInputLabelLetterE: Int = 29</code></div>
+<div class="d" id="GameInputLabelLetterF"><code>const val GameInputLabelLetterF: Int = 30</code></div>
+<div class="d" id="GameInputLabelLetterG"><code>const val GameInputLabelLetterG: Int = 31</code></div>
+<div class="d" id="GameInputLabelLetterH"><code>const val GameInputLabelLetterH: Int = 32</code></div>
+<div class="d" id="GameInputLabelLetterI"><code>const val GameInputLabelLetterI: Int = 33</code></div>
+<div class="d" id="GameInputLabelLetterJ"><code>const val GameInputLabelLetterJ: Int = 34</code></div>
+<div class="d" id="GameInputLabelLetterK"><code>const val GameInputLabelLetterK: Int = 35</code></div>
+<div class="d" id="GameInputLabelLetterL"><code>const val GameInputLabelLetterL: Int = 36</code></div>
+<div class="d" id="GameInputLabelLetterM"><code>const val GameInputLabelLetterM: Int = 37</code></div>
+<div class="d" id="GameInputLabelLetterN"><code>const val GameInputLabelLetterN: Int = 38</code></div>
+<div class="d" id="GameInputLabelLetterO"><code>const val GameInputLabelLetterO: Int = 39</code></div>
+<div class="d" id="GameInputLabelLetterP"><code>const val GameInputLabelLetterP: Int = 40</code></div>
+<div class="d" id="GameInputLabelLetterQ"><code>const val GameInputLabelLetterQ: Int = 41</code></div>
+<div class="d" id="GameInputLabelLetterR"><code>const val GameInputLabelLetterR: Int = 42</code></div>
+<div class="d" id="GameInputLabelLetterS"><code>const val GameInputLabelLetterS: Int = 43</code></div>
+<div class="d" id="GameInputLabelLetterT"><code>const val GameInputLabelLetterT: Int = 44</code></div>
+<div class="d" id="GameInputLabelLetterU"><code>const val GameInputLabelLetterU: Int = 45</code></div>
+<div class="d" id="GameInputLabelLetterV"><code>const val GameInputLabelLetterV: Int = 46</code></div>
+<div class="d" id="GameInputLabelLetterW"><code>const val GameInputLabelLetterW: Int = 47</code></div>
+<div class="d" id="GameInputLabelLetterX"><code>const val GameInputLabelLetterX: Int = 48</code></div>
+<div class="d" id="GameInputLabelLetterY"><code>const val GameInputLabelLetterY: Int = 49</code></div>
+<div class="d" id="GameInputLabelLetterZ"><code>const val GameInputLabelLetterZ: Int = 50</code></div>
+<div class="d" id="GameInputLabelNumber0"><code>const val GameInputLabelNumber0: Int = 51</code></div>
+<div class="d" id="GameInputLabelNumber1"><code>const val GameInputLabelNumber1: Int = 52</code></div>
+<div class="d" id="GameInputLabelNumber2"><code>const val GameInputLabelNumber2: Int = 53</code></div>
+<div class="d" id="GameInputLabelNumber3"><code>const val GameInputLabelNumber3: Int = 54</code></div>
+<div class="d" id="GameInputLabelNumber4"><code>const val GameInputLabelNumber4: Int = 55</code></div>
+<div class="d" id="GameInputLabelNumber5"><code>const val GameInputLabelNumber5: Int = 56</code></div>
+<div class="d" id="GameInputLabelNumber6"><code>const val GameInputLabelNumber6: Int = 57</code></div>
+<div class="d" id="GameInputLabelNumber7"><code>const val GameInputLabelNumber7: Int = 58</code></div>
+<div class="d" id="GameInputLabelNumber8"><code>const val GameInputLabelNumber8: Int = 59</code></div>
+<div class="d" id="GameInputLabelNumber9"><code>const val GameInputLabelNumber9: Int = 60</code></div>
+<div class="d" id="GameInputLabelArrowUp"><code>const val GameInputLabelArrowUp: Int = 61</code></div>
+<div class="d" id="GameInputLabelArrowUpRight"><code>const val GameInputLabelArrowUpRight: Int = 62</code></div>
+<div class="d" id="GameInputLabelArrowRight"><code>const val GameInputLabelArrowRight: Int = 63</code></div>
+<div class="d" id="GameInputLabelArrowDownRight"><code>const val GameInputLabelArrowDownRight: Int = 64</code></div>
+<div class="d" id="GameInputLabelArrowDown"><code>const val GameInputLabelArrowDown: Int = 65</code></div>
+<div class="d" id="GameInputLabelArrowDownLLeft"><code>const val GameInputLabelArrowDownLLeft: Int = 66</code></div>
+<div class="d" id="GameInputLabelArrowLeft"><code>const val GameInputLabelArrowLeft: Int = 67</code></div>
+<div class="d" id="GameInputLabelArrowUpLeft"><code>const val GameInputLabelArrowUpLeft: Int = 68</code></div>
+<div class="d" id="GameInputLabelArrowUpDown"><code>const val GameInputLabelArrowUpDown: Int = 69</code></div>
+<div class="d" id="GameInputLabelArrowLeftRight"><code>const val GameInputLabelArrowLeftRight: Int = 70</code></div>
+<div class="d" id="GameInputLabelArrowUpDownLeftRight"><code>const val GameInputLabelArrowUpDownLeftRight: Int = 71</code></div>
+<div class="d" id="GameInputLabelArrowClockwise"><code>const val GameInputLabelArrowClockwise: Int = 72</code></div>
+<div class="d" id="GameInputLabelArrowCounterClockwise"><code>const val GameInputLabelArrowCounterClockwise: Int = 73</code></div>
+<div class="d" id="GameInputLabelArrowReturn"><code>const val GameInputLabelArrowReturn: Int = 74</code></div>
+<div class="d" id="GameInputLabelIconBranding"><code>const val GameInputLabelIconBranding: Int = 75</code></div>
+<div class="d" id="GameInputLabelIconHome"><code>const val GameInputLabelIconHome: Int = 76</code></div>
+<div class="d" id="GameInputLabelIconMenu"><code>const val GameInputLabelIconMenu: Int = 77</code></div>
+<div class="d" id="GameInputLabelIconCross"><code>const val GameInputLabelIconCross: Int = 78</code></div>
+<div class="d" id="GameInputLabelIconCircle"><code>const val GameInputLabelIconCircle: Int = 79</code></div>
+<div class="d" id="GameInputLabelIconSquare"><code>const val GameInputLabelIconSquare: Int = 80</code></div>
+<div class="d" id="GameInputLabelIconTriangle"><code>const val GameInputLabelIconTriangle: Int = 81</code></div>
+<div class="d" id="GameInputLabelIconStar"><code>const val GameInputLabelIconStar: Int = 82</code></div>
+<div class="d" id="GameInputLabelIconDPadUp"><code>const val GameInputLabelIconDPadUp: Int = 83</code></div>
+<div class="d" id="GameInputLabelIconDPadDown"><code>const val GameInputLabelIconDPadDown: Int = 84</code></div>
+<div class="d" id="GameInputLabelIconDPadLeft"><code>const val GameInputLabelIconDPadLeft: Int = 85</code></div>
+<div class="d" id="GameInputLabelIconDPadRight"><code>const val GameInputLabelIconDPadRight: Int = 86</code></div>
+<div class="d" id="GameInputLabelIconDialClockwise"><code>const val GameInputLabelIconDialClockwise: Int = 87</code></div>
+<div class="d" id="GameInputLabelIconDialCounterClockwise"><code>const val GameInputLabelIconDialCounterClockwise: Int = 88</code></div>
+<div class="d" id="GameInputLabelIconSliderLeftRight"><code>const val GameInputLabelIconSliderLeftRight: Int = 89</code></div>
+<div class="d" id="GameInputLabelIconSliderUpDown"><code>const val GameInputLabelIconSliderUpDown: Int = 90</code></div>
+<div class="d" id="GameInputLabelIconWheelUpDown"><code>const val GameInputLabelIconWheelUpDown: Int = 91</code></div>
+<div class="d" id="GameInputLabelIconPlus"><code>const val GameInputLabelIconPlus: Int = 92</code></div>
+<div class="d" id="GameInputLabelIconMinus"><code>const val GameInputLabelIconMinus: Int = 93</code></div>
+<div class="d" id="GameInputLabelIconSuspension"><code>const val GameInputLabelIconSuspension: Int = 94</code></div>
+<div class="d" id="GameInputLabelHome"><code>const val GameInputLabelHome: Int = 95</code></div>
+<div class="d" id="GameInputLabelGuide"><code>const val GameInputLabelGuide: Int = 96</code></div>
+<div class="d" id="GameInputLabelMode"><code>const val GameInputLabelMode: Int = 97</code></div>
+<div class="d" id="GameInputLabelSelect"><code>const val GameInputLabelSelect: Int = 98</code></div>
+<div class="d" id="GameInputLabelMenu"><code>const val GameInputLabelMenu: Int = 99</code></div>
+<div class="d" id="GameInputLabelView"><code>const val GameInputLabelView: Int = 100</code></div>
+<div class="d" id="GameInputLabelBack"><code>const val GameInputLabelBack: Int = 101</code></div>
+<div class="d" id="GameInputLabelStart"><code>const val GameInputLabelStart: Int = 102</code></div>
+<div class="d" id="GameInputLabelOptions"><code>const val GameInputLabelOptions: Int = 103</code></div>
+<div class="d" id="GameInputLabelShare"><code>const val GameInputLabelShare: Int = 104</code></div>
+<div class="d" id="GameInputLabelUp"><code>const val GameInputLabelUp: Int = 105</code></div>
+<div class="d" id="GameInputLabelDown"><code>const val GameInputLabelDown: Int = 106</code></div>
+<div class="d" id="GameInputLabelLeft"><code>const val GameInputLabelLeft: Int = 107</code></div>
+<div class="d" id="GameInputLabelRight"><code>const val GameInputLabelRight: Int = 108</code></div>
+<div class="d" id="GameInputLabelLB"><code>const val GameInputLabelLB: Int = 109</code></div>
+<div class="d" id="GameInputLabelLT"><code>const val GameInputLabelLT: Int = 110</code></div>
+<div class="d" id="GameInputLabelLSB"><code>const val GameInputLabelLSB: Int = 111</code></div>
+<div class="d" id="GameInputLabelL1"><code>const val GameInputLabelL1: Int = 112</code></div>
+<div class="d" id="GameInputLabelL2"><code>const val GameInputLabelL2: Int = 113</code></div>
+<div class="d" id="GameInputLabelL3"><code>const val GameInputLabelL3: Int = 114</code></div>
+<div class="d" id="GameInputLabelRB"><code>const val GameInputLabelRB: Int = 115</code></div>
+<div class="d" id="GameInputLabelRT"><code>const val GameInputLabelRT: Int = 116</code></div>
+<div class="d" id="GameInputLabelRSB"><code>const val GameInputLabelRSB: Int = 117</code></div>
+<div class="d" id="GameInputLabelR1"><code>const val GameInputLabelR1: Int = 118</code></div>
+<div class="d" id="GameInputLabelR2"><code>const val GameInputLabelR2: Int = 119</code></div>
+<div class="d" id="GameInputLabelR3"><code>const val GameInputLabelR3: Int = 120</code></div>
+<div class="d" id="GameInputLabelP1"><code>const val GameInputLabelP1: Int = 121</code></div>
+<div class="d" id="GameInputLabelP2"><code>const val GameInputLabelP2: Int = 122</code></div>
+<div class="d" id="GameInputLabelP3"><code>const val GameInputLabelP3: Int = 123</code></div>
+<div class="d" id="GameInputLabelP4"><code>const val GameInputLabelP4: Int = 124</code></div>
+<div class="d" id="GameInputLocationUnknown"><code>const val GameInputLocationUnknown: Int = -1</code></div>
+<div class="d" id="GameInputLocationChassis"><code>const val GameInputLocationChassis: Int = 0</code></div>
+<div class="d" id="GameInputLocationDisplay"><code>const val GameInputLocationDisplay: Int = 1</code></div>
+<div class="d" id="GameInputLocationAxis"><code>const val GameInputLocationAxis: Int = 2</code></div>
+<div class="d" id="GameInputLocationButton"><code>const val GameInputLocationButton: Int = 3</code></div>
+<div class="d" id="GameInputLocationSwitch"><code>const val GameInputLocationSwitch: Int = 4</code></div>
+<div class="d" id="GameInputLocationKey"><code>const val GameInputLocationKey: Int = 5</code></div>
+<div class="d" id="GameInputLocationTouchPad"><code>const val GameInputLocationTouchPad: Int = 6</code></div>
+<div class="d" id="GameInputMotionAccuracyUnknown"><code>const val GameInputMotionAccuracyUnknown: Int = -1</code></div>
+<div class="d" id="GameInputMotionUnavailable"><code>const val GameInputMotionUnavailable: Int = 0</code></div>
+<div class="d" id="GameInputMotionUnreliable"><code>const val GameInputMotionUnreliable: Int = 1</code></div>
+<div class="d" id="GameInputMotionApproximate"><code>const val GameInputMotionApproximate: Int = 2</code></div>
+<div class="d" id="GameInputMotionAccurate"><code>const val GameInputMotionAccurate: Int = 3</code></div>
+<div class="d" id="GameInputMouseNone"><code>const val GameInputMouseNone: Int = 0</code></div>
+<div class="d" id="GameInputMouseLeftButton"><code>const val GameInputMouseLeftButton: Int = 1</code></div>
+<div class="d" id="GameInputMouseRightButton"><code>const val GameInputMouseRightButton: Int = 2</code></div>
+<div class="d" id="GameInputMouseMiddleButton"><code>const val GameInputMouseMiddleButton: Int = 4</code></div>
+<div class="d" id="GameInputMouseButton4"><code>const val GameInputMouseButton4: Int = 8</code></div>
+<div class="d" id="GameInputMouseButton5"><code>const val GameInputMouseButton5: Int = 16</code></div>
+<div class="d" id="GameInputMouseWheelTiltLeft"><code>const val GameInputMouseWheelTiltLeft: Int = 32</code></div>
+<div class="d" id="GameInputMouseWheelTiltRight"><code>const val GameInputMouseWheelTiltRight: Int = 64</code></div>
+<div class="d" id="GameInputRacingWheelNone"><code>const val GameInputRacingWheelNone: Int = 0</code></div>
+<div class="d" id="GameInputRacingWheelMenu"><code>const val GameInputRacingWheelMenu: Int = 1</code></div>
+<div class="d" id="GameInputRacingWheelView"><code>const val GameInputRacingWheelView: Int = 2</code></div>
+<div class="d" id="GameInputRacingWheelPreviousGear"><code>const val GameInputRacingWheelPreviousGear: Int = 4</code></div>
+<div class="d" id="GameInputRacingWheelNextGear"><code>const val GameInputRacingWheelNextGear: Int = 8</code></div>
+<div class="d" id="GameInputRacingWheelDpadUp"><code>const val GameInputRacingWheelDpadUp: Int = 16</code></div>
+<div class="d" id="GameInputRacingWheelDpadDown"><code>const val GameInputRacingWheelDpadDown: Int = 32</code></div>
+<div class="d" id="GameInputRacingWheelDpadLeft"><code>const val GameInputRacingWheelDpadLeft: Int = 64</code></div>
+<div class="d" id="GameInputRacingWheelDpadRight"><code>const val GameInputRacingWheelDpadRight: Int = 128</code></div>
+<div class="d" id="GameInputUnknownItemCollection"><code>const val GameInputUnknownItemCollection: Int = -1</code></div>
+<div class="d" id="GameInputPhysicalItemCollection"><code>const val GameInputPhysicalItemCollection: Int = 0</code></div>
+<div class="d" id="GameInputApplicationItemCollection"><code>const val GameInputApplicationItemCollection: Int = 1</code></div>
+<div class="d" id="GameInputLogicalItemCollection"><code>const val GameInputLogicalItemCollection: Int = 2</code></div>
+<div class="d" id="GameInputReportItemCollection"><code>const val GameInputReportItemCollection: Int = 3</code></div>
+<div class="d" id="GameInputNamedArrayItemCollection"><code>const val GameInputNamedArrayItemCollection: Int = 4</code></div>
+<div class="d" id="GameInputUsageSwitchItemCollection"><code>const val GameInputUsageSwitchItemCollection: Int = 5</code></div>
+<div class="d" id="GameInputUsageModifierItemCollection"><code>const val GameInputUsageModifierItemCollection: Int = 6</code></div>
+<div class="d" id="GameInputPhysicalUnitUnknown"><code>const val GameInputPhysicalUnitUnknown: Int = -1</code></div>
+<div class="d" id="GameInputPhysicalUnitNone"><code>const val GameInputPhysicalUnitNone: Int = 0</code></div>
+<div class="d" id="GameInputPhysicalUnitTime"><code>const val GameInputPhysicalUnitTime: Int = 1</code></div>
+<div class="d" id="GameInputPhysicalUnitFrequency"><code>const val GameInputPhysicalUnitFrequency: Int = 2</code></div>
+<div class="d" id="GameInputPhysicalUnitLength"><code>const val GameInputPhysicalUnitLength: Int = 3</code></div>
+<div class="d" id="GameInputPhysicalUnitVelocity"><code>const val GameInputPhysicalUnitVelocity: Int = 4</code></div>
+<div class="d" id="GameInputPhysicalUnitAcceleration"><code>const val GameInputPhysicalUnitAcceleration: Int = 5</code></div>
+<div class="d" id="GameInputPhysicalUnitMass"><code>const val GameInputPhysicalUnitMass: Int = 6</code></div>
+<div class="d" id="GameInputPhysicalUnitMomentum"><code>const val GameInputPhysicalUnitMomentum: Int = 7</code></div>
+<div class="d" id="GameInputPhysicalUnitForce"><code>const val GameInputPhysicalUnitForce: Int = 8</code></div>
+<div class="d" id="GameInputPhysicalUnitPressure"><code>const val GameInputPhysicalUnitPressure: Int = 9</code></div>
+<div class="d" id="GameInputPhysicalUnitAngle"><code>const val GameInputPhysicalUnitAngle: Int = 10</code></div>
+<div class="d" id="GameInputPhysicalUnitAngularVelocity"><code>const val GameInputPhysicalUnitAngularVelocity: Int = 11</code></div>
+<div class="d" id="GameInputPhysicalUnitAngularAcceleration"><code>const val GameInputPhysicalUnitAngularAcceleration: Int = 12</code></div>
+<div class="d" id="GameInputPhysicalUnitAngularMass"><code>const val GameInputPhysicalUnitAngularMass: Int = 13</code></div>
+<div class="d" id="GameInputPhysicalUnitAngularMomentum"><code>const val GameInputPhysicalUnitAngularMomentum: Int = 14</code></div>
+<div class="d" id="GameInputPhysicalUnitAngularTorque"><code>const val GameInputPhysicalUnitAngularTorque: Int = 15</code></div>
+<div class="d" id="GameInputPhysicalUnitElectricCurrent"><code>const val GameInputPhysicalUnitElectricCurrent: Int = 16</code></div>
+<div class="d" id="GameInputPhysicalUnitElectricCharge"><code>const val GameInputPhysicalUnitElectricCharge: Int = 17</code></div>
+<div class="d" id="GameInputPhysicalUnitElectricPotential"><code>const val GameInputPhysicalUnitElectricPotential: Int = 18</code></div>
+<div class="d" id="GameInputPhysicalUnitEnergy"><code>const val GameInputPhysicalUnitEnergy: Int = 19</code></div>
+<div class="d" id="GameInputPhysicalUnitPower"><code>const val GameInputPhysicalUnitPower: Int = 20</code></div>
+<div class="d" id="GameInputPhysicalUnitTemperature"><code>const val GameInputPhysicalUnitTemperature: Int = 21</code></div>
+<div class="d" id="GameInputPhysicalUnitLuminousIntensity"><code>const val GameInputPhysicalUnitLuminousIntensity: Int = 22</code></div>
+<div class="d" id="GameInputPhysicalUnitLuminousFlux"><code>const val GameInputPhysicalUnitLuminousFlux: Int = 23</code></div>
+<div class="d" id="GameInputPhysicalUnitIlluminance"><code>const val GameInputPhysicalUnitIlluminance: Int = 24</code></div>
+<div class="d" id="GameInputDefaultItem"><code>const val GameInputDefaultItem: Int = 0</code></div>
+<div class="d" id="GameInputConstantItem"><code>const val GameInputConstantItem: Int = 1</code></div>
+<div class="d" id="GameInputArrayItem"><code>const val GameInputArrayItem: Int = 2</code></div>
+<div class="d" id="GameInputRelativeItem"><code>const val GameInputRelativeItem: Int = 4</code></div>
+<div class="d" id="GameInputWraparoundItem"><code>const val GameInputWraparoundItem: Int = 8</code></div>
+<div class="d" id="GameInputNonlinearItem"><code>const val GameInputNonlinearItem: Int = 16</code></div>
+<div class="d" id="GameInputStableItem"><code>const val GameInputStableItem: Int = 32</code></div>
+<div class="d" id="GameInputNullableItem"><code>const val GameInputNullableItem: Int = 64</code></div>
+<div class="d" id="GameInputVolatileItem"><code>const val GameInputVolatileItem: Int = 128</code></div>
+<div class="d" id="GameInputBufferedItem"><code>const val GameInputBufferedItem: Int = 256</code></div>
+<div class="d" id="GameInputRawInputReport"><code>const val GameInputRawInputReport: Int = 0</code></div>
+<div class="d" id="GameInputRawOutputReport"><code>const val GameInputRawOutputReport: Int = 1</code></div>
+<div class="d" id="GameInputRawFeatureReport"><code>const val GameInputRawFeatureReport: Int = 2</code></div>
+<div class="d" id="GameInputRumbleNone"><code>const val GameInputRumbleNone: Int = 0</code></div>
+<div class="d" id="GameInputRumbleLowFrequency"><code>const val GameInputRumbleLowFrequency: Int = 1</code></div>
+<div class="d" id="GameInputRumbleHighFrequency"><code>const val GameInputRumbleHighFrequency: Int = 2</code></div>
+<div class="d" id="GameInputRumbleLeftTrigger"><code>const val GameInputRumbleLeftTrigger: Int = 4</code></div>
+<div class="d" id="GameInputRumbleRightTrigger"><code>const val GameInputRumbleRightTrigger: Int = 8</code></div>
+<div class="d" id="GameInputUnknownSwitchKind"><code>const val GameInputUnknownSwitchKind: Int = -1</code></div>
+<div class="d" id="GameInput2WaySwitch"><code>const val GameInput2WaySwitch: Int = 0</code></div>
+<div class="d" id="GameInput4WaySwitch"><code>const val GameInput4WaySwitch: Int = 1</code></div>
+<div class="d" id="GameInput8WaySwitch"><code>const val GameInput8WaySwitch: Int = 2</code></div>
+<div class="d" id="GameInputSwitchCenter"><code>const val GameInputSwitchCenter: Int = 0</code></div>
+<div class="d" id="GameInputSwitchUp"><code>const val GameInputSwitchUp: Int = 1</code></div>
+<div class="d" id="GameInputSwitchUpRight"><code>const val GameInputSwitchUpRight: Int = 2</code></div>
+<div class="d" id="GameInputSwitchRight"><code>const val GameInputSwitchRight: Int = 3</code></div>
+<div class="d" id="GameInputSwitchDownRight"><code>const val GameInputSwitchDownRight: Int = 4</code></div>
+<div class="d" id="GameInputSwitchDown"><code>const val GameInputSwitchDown: Int = 5</code></div>
+<div class="d" id="GameInputSwitchDownLeft"><code>const val GameInputSwitchDownLeft: Int = 6</code></div>
+<div class="d" id="GameInputSwitchLeft"><code>const val GameInputSwitchLeft: Int = 7</code></div>
+<div class="d" id="GameInputSwitchUpLeft"><code>const val GameInputSwitchUpLeft: Int = 8</code></div>
+<div class="d" id="GameInputSystemButtonNone"><code>const val GameInputSystemButtonNone: Int = 0</code></div>
+<div class="d" id="GameInputSystemButtonGuide"><code>const val GameInputSystemButtonGuide: Int = 1</code></div>
+<div class="d" id="GameInputSystemButtonShare"><code>const val GameInputSystemButtonShare: Int = 2</code></div>
+<div class="d" id="GameInputTouchShapeUnknown"><code>const val GameInputTouchShapeUnknown: Int = -1</code></div>
+<div class="d" id="GameInputTouchShapePoint"><code>const val GameInputTouchShapePoint: Int = 0</code></div>
+<div class="d" id="GameInputTouchShape1DLinear"><code>const val GameInputTouchShape1DLinear: Int = 1</code></div>
+<div class="d" id="GameInputTouchShape1DRadial"><code>const val GameInputTouchShape1DRadial: Int = 2</code></div>
+<div class="d" id="GameInputTouchShape1DIrregular"><code>const val GameInputTouchShape1DIrregular: Int = 3</code></div>
+<div class="d" id="GameInputTouchShape2DRectangular"><code>const val GameInputTouchShape2DRectangular: Int = 4</code></div>
+<div class="d" id="GameInputTouchShape2DElliptical"><code>const val GameInputTouchShape2DElliptical: Int = 5</code></div>
+<div class="d" id="GameInputTouchShape2DIrregular"><code>const val GameInputTouchShape2DIrregular: Int = 6</code></div>
+<div class="d" id="GameInputUiNavigationNone"><code>const val GameInputUiNavigationNone: Int = 0</code></div>
+<div class="d" id="GameInputUiNavigationMenu"><code>const val GameInputUiNavigationMenu: Int = 1</code></div>
+<div class="d" id="GameInputUiNavigationView"><code>const val GameInputUiNavigationView: Int = 2</code></div>
+<div class="d" id="GameInputUiNavigationAccept"><code>const val GameInputUiNavigationAccept: Int = 4</code></div>
+<div class="d" id="GameInputUiNavigationCancel"><code>const val GameInputUiNavigationCancel: Int = 8</code></div>
+<div class="d" id="GameInputUiNavigationUp"><code>const val GameInputUiNavigationUp: Int = 16</code></div>
+<div class="d" id="GameInputUiNavigationDown"><code>const val GameInputUiNavigationDown: Int = 32</code></div>
+<div class="d" id="GameInputUiNavigationLeft"><code>const val GameInputUiNavigationLeft: Int = 64</code></div>
+<div class="d" id="GameInputUiNavigationRight"><code>const val GameInputUiNavigationRight: Int = 128</code></div>
+<div class="d" id="GameInputUiNavigationContext1"><code>const val GameInputUiNavigationContext1: Int = 256</code></div>
+<div class="d" id="GameInputUiNavigationContext2"><code>const val GameInputUiNavigationContext2: Int = 512</code></div>
+<div class="d" id="GameInputUiNavigationContext3"><code>const val GameInputUiNavigationContext3: Int = 1024</code></div>
+<div class="d" id="GameInputUiNavigationContext4"><code>const val GameInputUiNavigationContext4: Int = 2048</code></div>
+<div class="d" id="GameInputUiNavigationPageUp"><code>const val GameInputUiNavigationPageUp: Int = 4096</code></div>
+<div class="d" id="GameInputUiNavigationPageDown"><code>const val GameInputUiNavigationPageDown: Int = 8192</code></div>
+<div class="d" id="GameInputUiNavigationPageLeft"><code>const val GameInputUiNavigationPageLeft: Int = 16384</code></div>
+<div class="d" id="GameInputUiNavigationPageRight"><code>const val GameInputUiNavigationPageRight: Int = 32768</code></div>
+<div class="d" id="GameInputUiNavigationScrollUp"><code>const val GameInputUiNavigationScrollUp: Int = 65536</code></div>
+<div class="d" id="GameInputUiNavigationScrollDown"><code>const val GameInputUiNavigationScrollDown: Int = 131072</code></div>
+<div class="d" id="GameInputUiNavigationScrollLeft"><code>const val GameInputUiNavigationScrollLeft: Int = 262144</code></div>
+<div class="d" id="GameInputUiNavigationScrollRight"><code>const val GameInputUiNavigationScrollRight: Int = 524288</code></div>
+</main>
+</body>
+</html>

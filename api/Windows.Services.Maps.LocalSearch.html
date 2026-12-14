@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Services.Maps.LocalSearch</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Services.Maps.LocalSearch</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-services-maps-localsearch:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.services.maps.localsearch.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.services.maps.localsearch">Microsoft's documentation of Windows.Services.Maps.LocalSearch</a></p>
+<h2>Types</h2>
+<div class="d" id="LocalCategories"><code>class LocalCategories(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.LocalSearch.LocalCategories">Microsoft</a><ul><li><code>LocalCategories.bankAndCreditUnions: String</code></li><li><code>LocalCategories.eatDrink: String</code></li><li><code>LocalCategories.hospitals: String</code></li><li><code>LocalCategories.hotelsAndMotels: String</code></li><li><code>LocalCategories.all: String</code></li><li><code>LocalCategories.parking: String</code></li><li><code>LocalCategories.seeDo: String</code></li><li><code>LocalCategories.shop: String</code></li></ul></div>
+<div class="d" id="IVectorView_LocalLocationHoursOfOperationItem"><code>class IVectorView_LocalLocationHoursOfOperationItem(ptr: COpaquePointer) : ComVector&lt;windows.services.maps.localsearch.LocalLocationHoursOfOperationItem?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.services.maps.localsearch.LocalLocationHoursOfOperationItem?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_LocalLocationHoursOfOperationItem.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LocalLocation"><code>class LocalLocation(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.LocalSearch.LocalLocation">Microsoft</a><ul><li><code>val address: windows.services.maps.MapAddress?</code></li><li><code>val identifier: String</code></li><li><code>val description: String</code></li><li><code>val displayName: String</code></li><li><code>val point: windows.devices.geolocation.Geopoint?</code></li><li><code>val phoneNumber: String</code></li><li><code>val dataAttribution: String</code></li><li><code>val category: String</code></li><li><code>val ratingInfo: windows.services.maps.localsearch.LocalLocationRatingInfo?</code></li><li><code>val hoursOfOperation: windows.services.maps.localsearch.IVectorView_LocalLocationHoursOfOperationItem?</code></li><li><code>LocalLocation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LocalLocationFinder"><code>class LocalLocationFinder(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.LocalSearch.LocalLocationFinder">Microsoft</a></div>
+<div class="d" id="IVectorView_LocalLocation"><code>class IVectorView_LocalLocation(ptr: COpaquePointer) : ComVector&lt;windows.services.maps.localsearch.LocalLocation?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.services.maps.localsearch.LocalLocation?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_LocalLocation.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LocalLocationFinderResult"><code>class LocalLocationFinderResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.LocalSearch.LocalLocationFinderResult">Microsoft</a><ul><li><code>val localLocations: windows.services.maps.localsearch.IVectorView_LocalLocation?</code></li><li><code>val status: Int</code></li><li><code>LocalLocationFinderResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LocalLocationFinderStatus"><code>object LocalLocationFinderStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.LocalSearch.LocalLocationFinderStatus">Microsoft</a><ul><li><code>const val Success: Int = 0</code></li><li><code>const val UnknownError: Int = 1</code></li><li><code>const val InvalidCredentials: Int = 2</code></li><li><code>const val InvalidCategory: Int = 3</code></li><li><code>const val InvalidSearchTerm: Int = 4</code></li><li><code>const val InvalidSearchArea: Int = 5</code></li><li><code>const val NetworkFailure: Int = 6</code></li><li><code>const val NotSupported: Int = 7</code></li></ul></div>
+<div class="d" id="LocalLocationHoursOfOperationItem"><code>class LocalLocationHoursOfOperationItem(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.LocalSearch.LocalLocationHoursOfOperationItem">Microsoft</a><ul><li><code>val day: Int</code></li><li><code>val start: windows.foundation.TimeSpan</code></li><li><code>val span: windows.foundation.TimeSpan</code></li><li><code>LocalLocationHoursOfOperationItem.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IReference_Double"><code>class IReference_Double(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: Double</code></li><li><code>IReference_Double.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IReference_Int32"><code>class IReference_Int32(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: Int</code></li><li><code>IReference_Int32.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LocalLocationRatingInfo"><code>class LocalLocationRatingInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.LocalSearch.LocalLocationRatingInfo">Microsoft</a><ul><li><code>val aggregateRating: windows.services.maps.localsearch.IReference_Double?</code></li><li><code>val ratingCount: windows.services.maps.localsearch.IReference_Int32?</code></li><li><code>val providerIdentifier: String</code></li><li><code>LocalLocationRatingInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="PlaceInfoHelper"><code>class PlaceInfoHelper(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.LocalSearch.PlaceInfoHelper">Microsoft</a><ul><li><code>PlaceInfoHelper.createFromLocalLocation(location: windows.services.maps.localsearch.LocalLocation?): windows.services.maps.PlaceInfo?</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IVectorView_LocalLocationHoursOfOperationItem"><code>val IID_IVectorView_LocalLocationHoursOfOperationItem: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_LocalLocationFinderResult"><code>val IID_IAsyncOperation_LocalLocationFinderResult: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_LocalLocation"><code>val IID_IVectorView_LocalLocation: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IReference_Double"><code>val IID_IReference_Double: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IReference_Int32"><code>val IID_IReference_Int32: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.UI.Shell.CompanionWindows</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.UI.Shell.CompanionWindows</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ui-shell-companionwindows:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ui.shell.companionwindows.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ui.shell.companionwindows">Microsoft's documentation of Windows.UI.Shell.CompanionWindows</a></p>
+<h2>Types</h2>
+<div class="d" id="CompanionWindowCoordinator"><code>class CompanionWindowCoordinator(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Shell.CompanionWindows.CompanionWindowCoordinator">Microsoft</a><ul><li><code>fun detachCompanionWindow(): Unit</code></li><li><code>val companionWindowId: windows.ui.WindowId</code></li><li><code>fun onChanged(handler: (windows.ui.shell.companionwindows.CompanionWindowCoordinator?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>CompanionWindowCoordinator.IID: CValue&lt;GUID&gt;</code></li><li><code>CompanionWindowCoordinator.getForWindow(windowId: windows.ui.WindowId): windows.ui.shell.companionwindows.CompanionWindowCoordinator?</code></li></ul></div>
+<div class="d" id="CompanionWindowRequest"><code>class CompanionWindowRequest(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Shell.CompanionWindows.CompanionWindowRequest">Microsoft</a><ul><li><code>fun accept(windowId: windows.ui.WindowId): windows.ui.shell.companionwindows.CompanionWindowCoordinator?</code></li><li><code>fun reject(): Unit</code></li><li><code>fun getDeferral(): windows.foundation.Deferral?</code></li><li><code>val requestingWindowId: windows.ui.WindowId</code></li><li><code>CompanionWindowRequest.IID: CValue&lt;GUID&gt;</code></li><li><code>CompanionWindowRequest.getFromLaunchUri(launchUri: windows.foundation.Uri?): windows.ui.shell.companionwindows.CompanionWindowRequest?</code></li></ul></div>
+<div class="d" id="CompanionWindowRequestResult"><code>class CompanionWindowRequestResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Shell.CompanionWindows.CompanionWindowRequestResult">Microsoft</a><ul><li><code>val succeeded: Boolean</code></li><li><code>val status: Int</code></li><li><code>val extendedError: windows.foundation.HResult</code></li><li><code>val companionWindowId: windows.ui.WindowId</code></li><li><code>CompanionWindowRequestResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="CompanionWindowRequestResultStatus"><code>object CompanionWindowRequestResultStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.UI.Shell.CompanionWindows.CompanionWindowRequestResultStatus">Microsoft</a><ul><li><code>const val Success: Int = 0</code></li><li><code>const val UnknownFailure: Int = 1</code></li><li><code>const val RegistrationNotFound: Int = 2</code></li><li><code>const val ActivationTimedOut: Int = 3</code></li><li><code>const val RejectedByCompanionApp: Int = 4</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_CompanionWindowRequestResult"><code>val IID_IAsyncOperation_CompanionWindowRequestResult: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

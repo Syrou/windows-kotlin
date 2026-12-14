@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Management.Deployment.Preview</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Management.Deployment.Preview</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-management-deployment-preview:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.management.deployment.preview.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.management.deployment.preview">Microsoft's documentation of Windows.Management.Deployment.Preview</a></p>
+<h2>Types</h2>
+<div class="d" id="ClassicAppManager"><code>class ClassicAppManager(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Management.Deployment.Preview.ClassicAppManager">Microsoft</a><ul><li><code>ClassicAppManager.findInstalledApp(appUninstallKey: String): windows.management.deployment.preview.InstalledClassicAppInfo?</code></li></ul></div>
+<div class="d" id="InstalledClassicAppInfo"><code>class InstalledClassicAppInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Management.Deployment.Preview.InstalledClassicAppInfo">Microsoft</a><ul><li><code>val displayName: String</code></li><li><code>val displayVersion: String</code></li><li><code>InstalledClassicAppInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+</main>
+</body>
+</html>

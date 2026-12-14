@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Services.Maps.OfflineMaps</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Services.Maps.OfflineMaps</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-services-maps-offlinemaps:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.services.maps.offlinemaps.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.services.maps.offlinemaps">Microsoft's documentation of Windows.Services.Maps.OfflineMaps</a></p>
+<h2>Types</h2>
+<div class="d" id="OfflineMapPackage"><code>class OfflineMapPackage(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.OfflineMaps.OfflineMapPackage">Microsoft</a><ul><li><code>val status: Int</code></li><li><code>val displayName: String</code></li><li><code>val enclosingRegionName: String</code></li><li><code>val estimatedSizeInBytes: ULong</code></li><li><code>fun onStatusChanged(handler: (windows.services.maps.offlinemaps.OfflineMapPackage?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>OfflineMapPackage.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IVectorView_OfflineMapPackage"><code>class IVectorView_OfflineMapPackage(ptr: COpaquePointer) : ComVector&lt;windows.services.maps.offlinemaps.OfflineMapPackage?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.services.maps.offlinemaps.OfflineMapPackage?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_OfflineMapPackage.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="OfflineMapPackageQueryResult"><code>class OfflineMapPackageQueryResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.OfflineMaps.OfflineMapPackageQueryResult">Microsoft</a><ul><li><code>val status: Int</code></li><li><code>val packages: windows.services.maps.offlinemaps.IVectorView_OfflineMapPackage?</code></li><li><code>OfflineMapPackageQueryResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="OfflineMapPackageQueryStatus"><code>object OfflineMapPackageQueryStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.OfflineMaps.OfflineMapPackageQueryStatus">Microsoft</a><ul><li><code>const val Success: Int = 0</code></li><li><code>const val UnknownError: Int = 1</code></li><li><code>const val InvalidCredentials: Int = 2</code></li><li><code>const val NetworkFailure: Int = 3</code></li></ul></div>
+<div class="d" id="OfflineMapPackageStartDownloadResult"><code>class OfflineMapPackageStartDownloadResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.OfflineMaps.OfflineMapPackageStartDownloadResult">Microsoft</a><ul><li><code>val status: Int</code></li><li><code>OfflineMapPackageStartDownloadResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="OfflineMapPackageStartDownloadStatus"><code>object OfflineMapPackageStartDownloadStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.OfflineMaps.OfflineMapPackageStartDownloadStatus">Microsoft</a><ul><li><code>const val Success: Int = 0</code></li><li><code>const val UnknownError: Int = 1</code></li><li><code>const val InvalidCredentials: Int = 2</code></li><li><code>const val DeniedWithoutCapability: Int = 3</code></li></ul></div>
+<div class="d" id="OfflineMapPackageStatus"><code>object OfflineMapPackageStatus</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Services.Maps.OfflineMaps.OfflineMapPackageStatus">Microsoft</a><ul><li><code>const val NotDownloaded: Int = 0</code></li><li><code>const val Downloading: Int = 1</code></li><li><code>const val Downloaded: Int = 2</code></li><li><code>const val Deleting: Int = 3</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_OfflineMapPackageStartDownloadResult"><code>val IID_IAsyncOperation_OfflineMapPackageStartDownloadResult: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_OfflineMapPackageQueryResult"><code>val IID_IAsyncOperation_OfflineMapPackageQueryResult: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_OfflineMapPackage"><code>val IID_IVectorView_OfflineMapPackage: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

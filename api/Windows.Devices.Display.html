@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Display</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Display</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-display:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.display.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.display">Microsoft's documentation of Windows.Devices.Display</a></p>
+<h2>Types</h2>
+<div class="d" id="IReference_Size"><code>class IReference_Size(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: windows.foundation.Size</code></li><li><code>IReference_Size.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="DisplayMonitor"><code>class DisplayMonitor(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Display.DisplayMonitor">Microsoft</a><ul><li><code>val deviceId: String</code></li><li><code>val displayName: String</code></li><li><code>val connectionKind: Int</code></li><li><code>val physicalConnector: Int</code></li><li><code>val displayAdapterDeviceId: String</code></li><li><code>val displayAdapterId: windows.graphics.DisplayAdapterId</code></li><li><code>val displayAdapterTargetId: UInt</code></li><li><code>val usageKind: Int</code></li><li><code>val nativeResolutionInRawPixels: windows.graphics.SizeInt32</code></li><li><code>val physicalSizeInInches: windows.devices.display.IReference_Size?</code></li><li><code>val rawDpiX: Float</code></li><li><code>val rawDpiY: Float</code></li><li><code>val redPrimary: windows.foundation.Point</code></li><li><code>val greenPrimary: windows.foundation.Point</code></li><li><code>val bluePrimary: windows.foundation.Point</code></li><li><code>val whitePoint: windows.foundation.Point</code></li><li><code>val maxLuminanceInNits: Float</code></li><li><code>val minLuminanceInNits: Float</code></li><li><code>val maxAverageFullFrameLuminanceInNits: Float</code></li><li><code>val isDolbyVisionSupportedInHdrMode: Boolean</code></li><li><code>DisplayMonitor.IID: CValue&lt;GUID&gt;</code></li><li><code>DisplayMonitor.getDeviceSelector(): String</code></li></ul></div>
+<div class="d" id="DisplayMonitorConnectionKind"><code>object DisplayMonitorConnectionKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Display.DisplayMonitorConnectionKind">Microsoft</a><ul><li><code>const val Internal: Int = 0</code></li><li><code>const val Wired: Int = 1</code></li><li><code>const val Wireless: Int = 2</code></li><li><code>const val Virtual: Int = 3</code></li></ul></div>
+<div class="d" id="DisplayMonitorDescriptorKind"><code>object DisplayMonitorDescriptorKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Display.DisplayMonitorDescriptorKind">Microsoft</a><ul><li><code>const val Edid: Int = 0</code></li><li><code>const val DisplayId: Int = 1</code></li></ul></div>
+<div class="d" id="DisplayMonitorPhysicalConnectorKind"><code>object DisplayMonitorPhysicalConnectorKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Display.DisplayMonitorPhysicalConnectorKind">Microsoft</a><ul><li><code>const val Unknown: Int = 0</code></li><li><code>const val HD15: Int = 1</code></li><li><code>const val AnalogTV: Int = 2</code></li><li><code>const val Dvi: Int = 3</code></li><li><code>const val Hdmi: Int = 4</code></li><li><code>const val Lvds: Int = 5</code></li><li><code>const val Sdi: Int = 6</code></li><li><code>const val DisplayPort: Int = 7</code></li></ul></div>
+<div class="d" id="DisplayMonitorUsageKind"><code>object DisplayMonitorUsageKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Display.DisplayMonitorUsageKind">Microsoft</a><ul><li><code>const val Standard: Int = 0</code></li><li><code>const val HeadMounted: Int = 1</code></li><li><code>const val SpecialPurpose: Int = 2</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IReference_Size"><code>val IID_IReference_Size: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_DisplayMonitor"><code>val IID_IAsyncOperation_DisplayMonitor: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

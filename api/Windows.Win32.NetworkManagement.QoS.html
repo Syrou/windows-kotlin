@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.NetworkManagement.QoS</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.NetworkManagement.QoS</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-networkmanagement-qos:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.networkmanagement.qos.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="ADDRESS_LIST_DESCRIPTOR"><code>class ADDRESS_LIST_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-address_list_descriptor">Microsoft</a><ul><li><code>var MediaType: UInt</code></li><li><code>val AddressList: windows.win32.networkmanagement.ndis.NETWORK_ADDRESS_LIST</code></li></ul></div>
+<div class="d" id="AD_GENERAL_PARAMS"><code>class AD_GENERAL_PARAMS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-ad_general_params">Microsoft</a><ul><li><code>var IntServAwareHopCount: UInt</code></li><li><code>var PathBandwidthEstimate: UInt</code></li><li><code>var MinimumLatency: UInt</code></li><li><code>var PathMTU: UInt</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<div class="d" id="AD_GUARANTEED"><code>class AD_GUARANTEED(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var CTotal: UInt</code></li><li><code>var DTotal: UInt</code></li><li><code>var CSum: UInt</code></li><li><code>var DSum: UInt</code></li></ul></div>
+<div class="d" id="CONTROL_SERVICE"><code>class CONTROL_SERVICE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-control_service">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Length: UInt</code></li><li><code>var Service: UInt</code></li><li><code>val Overrides: AD_GENERAL_PARAMS</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="ENUMERATION_BUFFER"><code>class ENUMERATION_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-enumeration_buffer">Microsoft</a><ul><li><code>var Length: UInt</code></li><li><code>var OwnerProcessId: UInt</code></li><li><code>var FlowNameLength: UShort</code></li><li><code>val FlowName: CPointer&lt;UShortVar&gt;</code></li><li><code>var pFlow: COpaquePointer?</code></li><li><code>var NumberOfFilters: UInt</code></li><li><code>val GenericFilter: CPointer&lt;TC_GEN_FILTER&gt;</code></li></ul></div>
+<div class="d" id="FLOWDESCRIPTOR"><code>class FLOWDESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-flowdescriptor">Microsoft</a><ul><li><code>val FlowSpec: windows.win32.networking.winsock.FLOWSPEC</code></li><li><code>var NumFilters: UInt</code></li><li><code>var FilterList: COpaquePointer?</code></li></ul></div>
+<div class="d" id="FilterType"><code>typealias FilterType = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ne-qossp-filtertype">Microsoft</a></div>
+<div class="d" id="IDPE_ATTR"><code>class IDPE_ATTR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qospol/ns-qospol-idpe_attr">Microsoft</a><ul><li><code>var PeAttribLength: UShort</code></li><li><code>var PeAttribType: UByte</code></li><li><code>var PeAttribSubType: UByte</code></li><li><code>val PeAttribValue: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="IN_ADDR_IPV4"><code>class IN_ADDR_IPV4(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-in_addr_ipv4">Microsoft</a><ul><li><code>var Addr: UInt</code></li><li><code>val AddrBytes: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="IN_ADDR_IPV6"><code>class IN_ADDR_IPV6(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-in_addr_ipv6">Microsoft</a><ul><li><code>val Addr: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="IPX_PATTERN"><code>class IPX_PATTERN(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-ipx_pattern">Microsoft</a><ul><li><code>class _Src_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Src: _Src_e__Struct</code></li><li><code>val Dest: _Src_e__Struct</code></li></ul></div>
+<div class="d" id="IP_PATTERN"><code>class IP_PATTERN(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-ip_pattern">Microsoft</a><ul><li><code>class _S_un_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Reserved1: UInt</code></li><li><code>var Reserved2: UInt</code></li><li><code>var SrcAddr: UInt</code></li><li><code>var DstAddr: UInt</code></li><li><code>val S_un: _S_un_e__Union</code></li><li><code>var ProtocolId: UByte</code></li><li><code>val Reserved3: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="PARAM_BUFFER"><code>class PARAM_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-param_buffer">Microsoft</a><ul><li><code>var ParameterId: UInt</code></li><li><code>var Length: UInt</code></li><li><code>val Buffer: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="PLUTON_UPGRADE_IMAGEDATA"><code>class PLUTON_UPGRADE_IMAGEDATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var hashAlgID: UShort</code></li><li><code>var digestSize: UShort</code></li><li><code>val digest: CPointer&lt;UByteVar&gt;</code></li><li><code>val fileName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="QOS_DESTADDR"><code>class QOS_DESTADDR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-qos_destaddr">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>var SocketAddress: COpaquePointer?</code></li><li><code>var SocketAddressLength: UInt</code></li></ul></div>
+<div class="d" id="QOS_DIFFSERV"><code>class QOS_DIFFSERV(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qosobjs/ns-qosobjs-qos_diffserv">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>var DSFieldCount: UInt</code></li><li><code>val DiffservRule: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="QOS_DIFFSERV_RULE"><code>class QOS_DIFFSERV_RULE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qosobjs/ns-qosobjs-qos_diffserv_rule">Microsoft</a><ul><li><code>var InboundDSField: UByte</code></li><li><code>var ConformingOutboundDSField: UByte</code></li><li><code>var NonConformingOutboundDSField: UByte</code></li><li><code>var ConformingUserPriority: UByte</code></li><li><code>var NonConformingUserPriority: UByte</code></li></ul></div>
+<div class="d" id="QOS_DS_CLASS"><code>class QOS_DS_CLASS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qosobjs/ns-qosobjs-qos_ds_class">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>var DSField: UInt</code></li></ul></div>
+<div class="d" id="QOS_FLOWRATE_OUTGOING"><code>class QOS_FLOWRATE_OUTGOING(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/ns-qos2-qos_flowrate_outgoing">Microsoft</a><ul><li><code>var Bandwidth: ULong</code></li><li><code>var ShapingBehavior: Int</code></li><li><code>var Reason: Int</code></li></ul></div>
+<div class="d" id="QOS_FLOWRATE_REASON"><code>typealias QOS_FLOWRATE_REASON = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/ne-qos2-qos_flowrate_reason">Microsoft</a></div>
+<div class="d" id="QOS_FLOW_FUNDAMENTALS"><code>class QOS_FLOW_FUNDAMENTALS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/ns-qos2-qos_flow_fundamentals">Microsoft</a><ul><li><code>var BottleneckBandwidthSet: Int</code></li><li><code>var BottleneckBandwidth: ULong</code></li><li><code>var AvailableBandwidthSet: Int</code></li><li><code>var AvailableBandwidth: ULong</code></li><li><code>var RTTSet: Int</code></li><li><code>var RTT: UInt</code></li></ul></div>
+<div class="d" id="QOS_FRIENDLY_NAME"><code>class QOS_FRIENDLY_NAME(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qosobjs/ns-qosobjs-qos_friendly_name">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>val FriendlyName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="QOS_NOTIFY_FLOW"><code>typealias QOS_NOTIFY_FLOW = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/ne-qos2-qos_notify_flow">Microsoft</a></div>
+<div class="d" id="QOS_OBJECT_HDR"><code>class QOS_OBJECT_HDR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qos/ns-qos-qos_object_hdr">Microsoft</a><ul><li><code>var ObjectType: UInt</code></li><li><code>var ObjectLength: UInt</code></li></ul></div>
+<div class="d" id="QOS_PACKET_PRIORITY"><code>class QOS_PACKET_PRIORITY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/ns-qos2-qos_packet_priority">Microsoft</a><ul><li><code>var ConformantDSCPValue: UInt</code></li><li><code>var NonConformantDSCPValue: UInt</code></li><li><code>var ConformantL2Value: UInt</code></li><li><code>var NonConformantL2Value: UInt</code></li></ul></div>
+<div class="d" id="QOS_QUERY_FLOW"><code>typealias QOS_QUERY_FLOW = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/ne-qos2-qos_query_flow">Microsoft</a></div>
+<div class="d" id="QOS_SD_MODE"><code>class QOS_SD_MODE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qos/ns-qos-qos_sd_mode">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>var ShapeDiscardMode: UInt</code></li></ul></div>
+<div class="d" id="QOS_SET_FLOW"><code>typealias QOS_SET_FLOW = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/ne-qos2-qos_set_flow">Microsoft</a></div>
+<div class="d" id="QOS_SHAPING"><code>typealias QOS_SHAPING = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/ne-qos2-qos_shaping">Microsoft</a></div>
+<div class="d" id="QOS_SHAPING_RATE"><code>class QOS_SHAPING_RATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qos/ns-qos-qos_shaping_rate">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>var ShapingRate: UInt</code></li></ul></div>
+<div class="d" id="QOS_TCP_TRAFFIC"><code>class QOS_TCP_TRAFFIC(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qosobjs/ns-qosobjs-qos_tcp_traffic">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li></ul></div>
+<div class="d" id="QOS_TRAFFIC_CLASS"><code>class QOS_TRAFFIC_CLASS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qosobjs/ns-qosobjs-qos_traffic_class">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>var TrafficClass: UInt</code></li></ul></div>
+<div class="d" id="QOS_TRAFFIC_TYPE"><code>typealias QOS_TRAFFIC_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/ne-qos2-qos_traffic_type">Microsoft</a></div>
+<div class="d" id="QOS_VERSION"><code>class QOS_VERSION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/ns-qos2-qos_version">Microsoft</a><ul><li><code>var MajorVersion: UShort</code></li><li><code>var MinorVersion: UShort</code></li></ul></div>
+<div class="d" id="RHANDLE"><code>typealias RHANDLE = COpaquePointer?</code></div>
+<div class="d" id="RSVP_ADSPEC"><code>class RSVP_ADSPEC(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_adspec">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>val GeneralParams: AD_GENERAL_PARAMS</code></li><li><code>var NumberOfServices: UInt</code></li><li><code>val Services: CPointer&lt;CONTROL_SERVICE&gt;</code></li></ul></div>
+<div class="d" id="RSVP_FILTERSPEC"><code>class RSVP_FILTERSPEC(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_filterspec">Microsoft</a><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Type: Int</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="RSVP_FILTERSPEC_V4"><code>class RSVP_FILTERSPEC_V4(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_filterspec_v4">Microsoft</a><ul><li><code>val Address: IN_ADDR_IPV4</code></li><li><code>var Unused: UShort</code></li><li><code>var Port: UShort</code></li></ul></div>
+<div class="d" id="RSVP_FILTERSPEC_V4_GPI"><code>class RSVP_FILTERSPEC_V4_GPI(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_filterspec_v4_gpi">Microsoft</a><ul><li><code>val Address: IN_ADDR_IPV4</code></li><li><code>var GeneralPortId: UInt</code></li></ul></div>
+<div class="d" id="RSVP_FILTERSPEC_V6"><code>class RSVP_FILTERSPEC_V6(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_filterspec_v6">Microsoft</a><ul><li><code>val Address: IN_ADDR_IPV6</code></li><li><code>var UnUsed: UShort</code></li><li><code>var Port: UShort</code></li></ul></div>
+<div class="d" id="RSVP_FILTERSPEC_V6_FLOW"><code>class RSVP_FILTERSPEC_V6_FLOW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_filterspec_v6_flow">Microsoft</a><ul><li><code>val Address: IN_ADDR_IPV6</code></li><li><code>var UnUsed: UByte</code></li><li><code>val FlowLabel: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="RSVP_FILTERSPEC_V6_GPI"><code>class RSVP_FILTERSPEC_V6_GPI(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_filterspec_v6_gpi">Microsoft</a><ul><li><code>val Address: IN_ADDR_IPV6</code></li><li><code>var GeneralPortId: UInt</code></li></ul></div>
+<div class="d" id="RSVP_POLICY"><code>class RSVP_POLICY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_policy">Microsoft</a><ul><li><code>var Len: UShort</code></li><li><code>var Type: UShort</code></li><li><code>val Info: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="RSVP_POLICY_INFO"><code>class RSVP_POLICY_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_policy_info">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>var NumPolicyElement: UInt</code></li><li><code>val PolicyElement: CPointer&lt;RSVP_POLICY&gt;</code></li></ul></div>
+<div class="d" id="RSVP_RESERVE_INFO"><code>class RSVP_RESERVE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_reserve_info">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>var Style: UInt</code></li><li><code>var ConfirmRequest: UInt</code></li><li><code>var PolicyElementList: COpaquePointer?</code></li><li><code>var NumFlowDesc: UInt</code></li><li><code>var FlowDescList: COpaquePointer?</code></li></ul></div>
+<div class="d" id="RSVP_STATUS_INFO"><code>class RSVP_STATUS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/qossp/ns-qossp-rsvp_status_info">Microsoft</a><ul><li><code>val ObjectHdr: QOS_OBJECT_HDR</code></li><li><code>var StatusCode: UInt</code></li><li><code>var ExtendedStatus1: UInt</code></li><li><code>var ExtendedStatus2: UInt</code></li></ul></div>
+<div class="d" id="SIPAEVENT_KSR_SIGNATURE_PAYLOAD"><code>class SIPAEVENT_KSR_SIGNATURE_PAYLOAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var SignAlgID: UInt</code></li><li><code>var SignatureLength: UInt</code></li><li><code>val Signature: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SIPAEVENT_REFS_ATTESTATION_ATTESTED_TYPE"><code>typealias SIPAEVENT_REFS_ATTESTATION_ATTESTED_TYPE = Int</code></div>
+<div class="d" id="SIPAEVENT_REFS_ATTESTATION_CERTIFICATE_HEADER"><code>class SIPAEVENT_REFS_ATTESTATION_CERTIFICATE_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Size: UInt</code></li><li><code>var Version: UInt</code></li><li><code>var LeafCertificateFingerprintSize: UInt</code></li><li><code>val LeafCertificateFingerprint: CPointer&lt;UByteVar&gt;</code></li><li><code>var RootCertificateFingerprintSize: UInt</code></li><li><code>val RootCertificateFingerprint: CPointer&lt;UByteVar&gt;</code></li><li><code>var AttestedHashSize: UInt</code></li><li><code>val AttestedHash: CPointer&lt;UByteVar&gt;</code></li><li><code>var UserPayloadOffset: UInt</code></li><li><code>var UserPayloadSize: UInt</code></li><li><code>var LeafCertificateIssuerBlobOffset: UInt</code></li><li><code>var LeafCertificateIssuerBlobSize: UInt</code></li><li><code>var LeafCertificateSubjectBlobOffset: UInt</code></li><li><code>var LeafCertificateSubjectBlobSize: UInt</code></li><li><code>val Reserved: CPointer&lt;ULongVar&gt;</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SIPAEVENT_REFS_ATTESTATION_SUMMARY_HEADER"><code>class SIPAEVENT_REFS_ATTESTATION_SUMMARY_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Size: UInt</code></li><li><code>var Version: UInt</code></li><li><code>var AttestedType: Int</code></li><li><code>var AttestedHashSize: UInt</code></li><li><code>val AttestedHash: CPointer&lt;UByteVar&gt;</code></li><li><code>var ProofOfOriginHashSize: UInt</code></li><li><code>val ProofOfOriginHash: CPointer&lt;UByteVar&gt;</code></li><li><code>val Reserved: CPointer&lt;ULongVar&gt;</code></li><li><code>val CertificateHeader: SIPAEVENT_REFS_ATTESTATION_CERTIFICATE_HEADER</code></li></ul></div>
+<div class="d" id="SIPAEVENT_REFS_ROLLBACK_PROTECTION_USER_PAYLOAD_HASH_DATA"><code>class SIPAEVENT_REFS_ROLLBACK_PROTECTION_USER_PAYLOAD_HASH_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ChecksumType: UShort</code></li><li><code>val ChecksumBuffer: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SIPAEVENT_REVOCATION_LIST_PAYLOAD"><code>class SIPAEVENT_REVOCATION_LIST_PAYLOAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var CreationTime: Long</code></li><li><code>var DigestLength: UInt</code></li><li><code>var HashAlgID: UShort</code></li><li><code>val Digest: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SIPAEVENT_SBCP_INFO_PAYLOAD_V1"><code>class SIPAEVENT_SBCP_INFO_PAYLOAD_V1(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PayloadVersion: UInt</code></li><li><code>var VarDataOffset: UInt</code></li><li><code>var HashAlgID: UShort</code></li><li><code>var DigestLength: UShort</code></li><li><code>var Options: UInt</code></li><li><code>var SignersCount: UInt</code></li><li><code>val VarData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SIPAEVENT_SI_POLICY_CERTIFICATE_PAYLOAD"><code>class SIPAEVENT_SI_POLICY_CERTIFICATE_PAYLOAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PublisherCommonNameLength: UShort</code></li><li><code>var IssuerCommonNameLength: UShort</code></li><li><code>var HashAlgID: UInt</code></li><li><code>var DigestLength: UShort</code></li><li><code>val VarLengthData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SIPAEVENT_SI_POLICY_PAYLOAD"><code>class SIPAEVENT_SI_POLICY_PAYLOAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PolicyVersion: ULong</code></li><li><code>var PolicyNameLength: UShort</code></li><li><code>var HashAlgID: UShort</code></li><li><code>var DigestLength: UInt</code></li><li><code>val VarLengthData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SIPAEVENT_SI_POLICY_SIGNER_PAYLOAD"><code>class SIPAEVENT_SI_POLICY_SIGNER_PAYLOAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var RootID: UInt</code></li><li><code>var CertificatesLength: UInt</code></li><li><code>var CertificatesCount: UShort</code></li><li><code>var PolicyNameLength: UShort</code></li><li><code>var EKUsLength: UShort</code></li><li><code>var EKUsCount: UShort</code></li><li><code>val VarLengthData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="SIPAEVENT_SI_POLICY_SUPPLEMENTAL_POLICY_INFO_V1"><code>class SIPAEVENT_SI_POLICY_SUPPLEMENTAL_POLICY_INFO_V1(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PayloadVersion: UInt</code></li><li><code>var VarDataOffset: UInt</code></li><li><code>var PolicyNameLength: UShort</code></li><li><code>var BasePolicyIDLength: UShort</code></li></ul></div>
+<div class="d" id="SIPAEVENT_VSM_IDK_INFO_PAYLOAD"><code>class SIPAEVENT_VSM_IDK_INFO_PAYLOAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var KeyAlgID: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="SIPAEVENT_VSM_IDK_RSA_INFO"><code>class SIPAEVENT_VSM_IDK_RSA_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var KeyBitLength: UInt</code></li><li><code>var PublicExpLengthBytes: UInt</code></li><li><code>var ModulusSizeBytes: UInt</code></li><li><code>val PublicKeyData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="TCG_PCClientPCREventStruct"><code>class TCG_PCClientPCREventStruct(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var pcrIndex: UInt</code></li><li><code>var eventType: UInt</code></li><li><code>val digest: CPointer&lt;UByteVar&gt;</code></li><li><code>var eventDataSize: UInt</code></li><li><code>val event: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="TCG_PCClientTaggedEventStruct"><code>class TCG_PCClientTaggedEventStruct(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var EventID: UInt</code></li><li><code>var EventDataSize: UInt</code></li><li><code>val EventData: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="TCI_CLIENT_FUNC_LIST"><code>class TCI_CLIENT_FUNC_LIST(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-tci_client_func_list">Microsoft</a><ul><li><code>var ClNotifyHandler: COpaquePointer?</code></li><li><code>var ClAddFlowCompleteHandler: COpaquePointer?</code></li><li><code>var ClModifyFlowCompleteHandler: COpaquePointer?</code></li><li><code>var ClDeleteFlowCompleteHandler: COpaquePointer?</code></li></ul></div>
+<div class="d" id="TC_GEN_FILTER"><code>class TC_GEN_FILTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-tc_gen_filter">Microsoft</a><ul><li><code>var AddressType: UShort</code></li><li><code>var PatternSize: UInt</code></li><li><code>var Pattern: COpaquePointer?</code></li><li><code>var Mask: COpaquePointer?</code></li></ul></div>
+<div class="d" id="TC_GEN_FLOW"><code>class TC_GEN_FLOW(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-tc_gen_flow">Microsoft</a><ul><li><code>val SendingFlowspec: windows.win32.networking.winsock.FLOWSPEC</code></li><li><code>val ReceivingFlowspec: windows.win32.networking.winsock.FLOWSPEC</code></li><li><code>var TcObjectsLength: UInt</code></li><li><code>val TcObjects: CPointer&lt;QOS_OBJECT_HDR&gt;</code></li></ul></div>
+<div class="d" id="TC_IFC_DESCRIPTOR"><code>class TC_IFC_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/ns-traffic-tc_ifc_descriptor">Microsoft</a><ul><li><code>var Length: UInt</code></li><li><code>var pInterfaceName: COpaquePointer?</code></li><li><code>var pInterfaceID: COpaquePointer?</code></li><li><code>val AddressListDesc: ADDRESS_LIST_DESCRIPTOR</code></li></ul></div>
+<div class="d" id="TC_SUPPORTED_INFO_BUFFER"><code>class TC_SUPPORTED_INFO_BUFFER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var InstanceIDLength: UShort</code></li><li><code>val InstanceID: CPointer&lt;UShortVar&gt;</code></li><li><code>var InterfaceLuid: ULong</code></li><li><code>val AddrListDesc: ADDRESS_LIST_DESCRIPTOR</code></li></ul></div>
+<div class="d" id="WBCL_Iterator"><code>class WBCL_Iterator(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var firstElementPtr: COpaquePointer?</code></li><li><code>var logSize: UInt</code></li><li><code>var currentElementPtr: COpaquePointer?</code></li><li><code>var currentElementSize: UInt</code></li><li><code>var digestSize: UShort</code></li><li><code>var logFormat: UShort</code></li><li><code>var numberOfDigests: UInt</code></li><li><code>var digestSizes: COpaquePointer?</code></li><li><code>var supportedAlgorithms: UInt</code></li><li><code>var hashAlgorithm: UShort</code></li></ul></div>
+<div class="d" id="WBCL_LogHdr"><code>class WBCL_LogHdr(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var signature: UInt</code></li><li><code>var version: UInt</code></li><li><code>var entries: UInt</code></li><li><code>var length: UInt</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="QOSCreateHandle"><code>fun QOSCreateHandle(Version: CPointer&lt;*&gt;?, QOSHandle: CPointer&lt;*&gt;?): Int<br>fun QOSCreateHandle(Version: CValuesRef&lt;*&gt;?, QOSHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qoscreatehandle">Microsoft</a></div>
+<div class="d" id="QOSCloseHandle"><code>fun QOSCloseHandle(QOSHandle: CPointer&lt;*&gt;?): Int<br>fun QOSCloseHandle(QOSHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosclosehandle">Microsoft</a></div>
+<div class="d" id="QOSStartTrackingClient"><code>fun QOSStartTrackingClient(QOSHandle: CPointer&lt;*&gt;?, DestAddr: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun QOSStartTrackingClient(QOSHandle: CValuesRef&lt;*&gt;?, DestAddr: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosstarttrackingclient">Microsoft</a></div>
+<div class="d" id="QOSStopTrackingClient"><code>fun QOSStopTrackingClient(QOSHandle: CPointer&lt;*&gt;?, DestAddr: CPointer&lt;*&gt;?, Flags: UInt): Int<br>fun QOSStopTrackingClient(QOSHandle: CValuesRef&lt;*&gt;?, DestAddr: CValuesRef&lt;*&gt;?, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosstoptrackingclient">Microsoft</a></div>
+<div class="d" id="QOSEnumerateFlows"><code>fun QOSEnumerateFlows(QOSHandle: CPointer&lt;*&gt;?, Size: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?): Int<br>fun QOSEnumerateFlows(QOSHandle: CValuesRef&lt;*&gt;?, Size: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosenumerateflows">Microsoft</a></div>
+<div class="d" id="QOSAddSocketToFlow"><code>fun QOSAddSocketToFlow(QOSHandle: CPointer&lt;*&gt;?, Socket: ULong, DestAddr: CPointer&lt;*&gt;?, TrafficType: Int, Flags: UInt, FlowId: CPointer&lt;*&gt;?): Int<br>fun QOSAddSocketToFlow(QOSHandle: CValuesRef&lt;*&gt;?, Socket: ULong, DestAddr: CValuesRef&lt;*&gt;?, TrafficType: Int, Flags: UInt, FlowId: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosaddsockettoflow">Microsoft</a></div>
+<div class="d" id="QOSRemoveSocketFromFlow"><code>fun QOSRemoveSocketFromFlow(QOSHandle: CPointer&lt;*&gt;?, Socket: ULong, FlowId: UInt, Flags: UInt): Int<br>fun QOSRemoveSocketFromFlow(QOSHandle: CValuesRef&lt;*&gt;?, Socket: ULong, FlowId: UInt, Flags: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosremovesocketfromflow">Microsoft</a></div>
+<div class="d" id="QOSSetFlow"><code>fun QOSSetFlow(QOSHandle: CPointer&lt;*&gt;?, FlowId: UInt, Operation: Int, Size: UInt, Buffer: CPointer&lt;*&gt;?, Flags: UInt, Overlapped: CPointer&lt;*&gt;?): Int<br>fun QOSSetFlow(QOSHandle: CValuesRef&lt;*&gt;?, FlowId: UInt, Operation: Int, Size: UInt, Buffer: CValuesRef&lt;*&gt;?, Flags: UInt, Overlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qossetflow">Microsoft</a></div>
+<div class="d" id="QOSQueryFlow"><code>fun QOSQueryFlow(QOSHandle: CPointer&lt;*&gt;?, FlowId: UInt, Operation: Int, Size: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, Flags: UInt, Overlapped: CPointer&lt;*&gt;?): Int<br>fun QOSQueryFlow(QOSHandle: CValuesRef&lt;*&gt;?, FlowId: UInt, Operation: Int, Size: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, Flags: UInt, Overlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosqueryflow">Microsoft</a></div>
+<div class="d" id="QOSNotifyFlow"><code>fun QOSNotifyFlow(QOSHandle: CPointer&lt;*&gt;?, FlowId: UInt, Operation: Int, Size: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, Flags: UInt, Overlapped: CPointer&lt;*&gt;?): Int<br>fun QOSNotifyFlow(QOSHandle: CValuesRef&lt;*&gt;?, FlowId: UInt, Operation: Int, Size: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, Flags: UInt, Overlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qosnotifyflow">Microsoft</a></div>
+<div class="d" id="QOSCancel"><code>fun QOSCancel(QOSHandle: CPointer&lt;*&gt;?, Overlapped: CPointer&lt;*&gt;?): Int<br>fun QOSCancel(QOSHandle: CValuesRef&lt;*&gt;?, Overlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/qos2/nf-qos2-qoscancel">Microsoft</a></div>
+<div class="d" id="TcRegisterClient"><code>fun TcRegisterClient(TciVersion: UInt, ClRegCtx: CPointer&lt;*&gt;?, ClientHandlerList: CPointer&lt;*&gt;?, pClientHandle: CPointer&lt;*&gt;?): UInt<br>fun TcRegisterClient(TciVersion: UInt, ClRegCtx: CValuesRef&lt;*&gt;?, ClientHandlerList: CValuesRef&lt;*&gt;?, pClientHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcregisterclient">Microsoft</a></div>
+<div class="d" id="TcEnumerateInterfaces"><code>fun TcEnumerateInterfaces(ClientHandle: CPointer&lt;*&gt;?, pBufferSize: CPointer&lt;*&gt;?, InterfaceBuffer: CPointer&lt;*&gt;?): UInt<br>fun TcEnumerateInterfaces(ClientHandle: CValuesRef&lt;*&gt;?, pBufferSize: CValuesRef&lt;*&gt;?, InterfaceBuffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcenumerateinterfaces">Microsoft</a></div>
+<div class="d" id="TcOpenInterfaceA"><code>fun TcOpenInterfaceA(pInterfaceName: CPointer&lt;*&gt;?, ClientHandle: CPointer&lt;*&gt;?, ClIfcCtx: CPointer&lt;*&gt;?, pIfcHandle: CPointer&lt;*&gt;?): UInt<br>fun TcOpenInterfaceA(pInterfaceName: CValuesRef&lt;*&gt;?, ClientHandle: CValuesRef&lt;*&gt;?, ClIfcCtx: CValuesRef&lt;*&gt;?, pIfcHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcopeninterfacea">Microsoft</a></div>
+<div class="d" id="TcOpenInterfaceW"><code>fun TcOpenInterfaceW(pInterfaceName: CPointer&lt;*&gt;?, ClientHandle: CPointer&lt;*&gt;?, ClIfcCtx: CPointer&lt;*&gt;?, pIfcHandle: CPointer&lt;*&gt;?): UInt<br>fun TcOpenInterfaceW(pInterfaceName: CValuesRef&lt;*&gt;?, ClientHandle: CValuesRef&lt;*&gt;?, ClIfcCtx: CValuesRef&lt;*&gt;?, pIfcHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcopeninterfacew">Microsoft</a></div>
+<div class="d" id="TcCloseInterface"><code>fun TcCloseInterface(IfcHandle: CPointer&lt;*&gt;?): UInt<br>fun TcCloseInterface(IfcHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tccloseinterface">Microsoft</a></div>
+<div class="d" id="TcQueryInterface"><code>fun TcQueryInterface(IfcHandle: CPointer&lt;*&gt;?, pGuidParam: CPointer&lt;*&gt;?, NotifyChange: UByte, pBufferSize: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?): UInt<br>fun TcQueryInterface(IfcHandle: CValuesRef&lt;*&gt;?, pGuidParam: CValuesRef&lt;*&gt;?, NotifyChange: UByte, pBufferSize: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcqueryinterface">Microsoft</a></div>
+<div class="d" id="TcSetInterface"><code>fun TcSetInterface(IfcHandle: CPointer&lt;*&gt;?, pGuidParam: CPointer&lt;*&gt;?, BufferSize: UInt, Buffer: CPointer&lt;*&gt;?): UInt<br>fun TcSetInterface(IfcHandle: CValuesRef&lt;*&gt;?, pGuidParam: CValuesRef&lt;*&gt;?, BufferSize: UInt, Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcsetinterface">Microsoft</a></div>
+<div class="d" id="TcQueryFlowA"><code>fun TcQueryFlowA(pFlowName: CPointer&lt;*&gt;?, pGuidParam: CPointer&lt;*&gt;?, pBufferSize: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?): UInt<br>fun TcQueryFlowA(pFlowName: CValuesRef&lt;*&gt;?, pGuidParam: CValuesRef&lt;*&gt;?, pBufferSize: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcqueryflowa">Microsoft</a></div>
+<div class="d" id="TcQueryFlowW"><code>fun TcQueryFlowW(pFlowName: CPointer&lt;*&gt;?, pGuidParam: CPointer&lt;*&gt;?, pBufferSize: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?): UInt<br>fun TcQueryFlowW(pFlowName: CValuesRef&lt;*&gt;?, pGuidParam: CValuesRef&lt;*&gt;?, pBufferSize: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcqueryfloww">Microsoft</a></div>
+<div class="d" id="TcSetFlowA"><code>fun TcSetFlowA(pFlowName: CPointer&lt;*&gt;?, pGuidParam: CPointer&lt;*&gt;?, BufferSize: UInt, Buffer: CPointer&lt;*&gt;?): UInt<br>fun TcSetFlowA(pFlowName: CValuesRef&lt;*&gt;?, pGuidParam: CValuesRef&lt;*&gt;?, BufferSize: UInt, Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcsetflowa">Microsoft</a></div>
+<div class="d" id="TcSetFlowW"><code>fun TcSetFlowW(pFlowName: CPointer&lt;*&gt;?, pGuidParam: CPointer&lt;*&gt;?, BufferSize: UInt, Buffer: CPointer&lt;*&gt;?): UInt<br>fun TcSetFlowW(pFlowName: CValuesRef&lt;*&gt;?, pGuidParam: CValuesRef&lt;*&gt;?, BufferSize: UInt, Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcsetfloww">Microsoft</a></div>
+<div class="d" id="TcAddFlow"><code>fun TcAddFlow(IfcHandle: CPointer&lt;*&gt;?, ClFlowCtx: CPointer&lt;*&gt;?, Flags: UInt, pGenericFlow: CPointer&lt;*&gt;?, pFlowHandle: CPointer&lt;*&gt;?): UInt<br>fun TcAddFlow(IfcHandle: CValuesRef&lt;*&gt;?, ClFlowCtx: CValuesRef&lt;*&gt;?, Flags: UInt, pGenericFlow: CValuesRef&lt;*&gt;?, pFlowHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcaddflow">Microsoft</a></div>
+<div class="d" id="TcGetFlowNameA"><code>fun TcGetFlowNameA(FlowHandle: CPointer&lt;*&gt;?, StrSize: UInt, pFlowName: CPointer&lt;*&gt;?): UInt<br>fun TcGetFlowNameA(FlowHandle: CValuesRef&lt;*&gt;?, StrSize: UInt, pFlowName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcgetflownamea">Microsoft</a></div>
+<div class="d" id="TcGetFlowNameW"><code>fun TcGetFlowNameW(FlowHandle: CPointer&lt;*&gt;?, StrSize: UInt, pFlowName: CPointer&lt;*&gt;?): UInt<br>fun TcGetFlowNameW(FlowHandle: CValuesRef&lt;*&gt;?, StrSize: UInt, pFlowName: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcgetflownamew">Microsoft</a></div>
+<div class="d" id="TcModifyFlow"><code>fun TcModifyFlow(FlowHandle: CPointer&lt;*&gt;?, pGenericFlow: CPointer&lt;*&gt;?): UInt<br>fun TcModifyFlow(FlowHandle: CValuesRef&lt;*&gt;?, pGenericFlow: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcmodifyflow">Microsoft</a></div>
+<div class="d" id="TcAddFilter"><code>fun TcAddFilter(FlowHandle: CPointer&lt;*&gt;?, pGenericFilter: CPointer&lt;*&gt;?, pFilterHandle: CPointer&lt;*&gt;?): UInt<br>fun TcAddFilter(FlowHandle: CValuesRef&lt;*&gt;?, pGenericFilter: CValuesRef&lt;*&gt;?, pFilterHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcaddfilter">Microsoft</a></div>
+<div class="d" id="TcDeregisterClient"><code>fun TcDeregisterClient(ClientHandle: CPointer&lt;*&gt;?): UInt<br>fun TcDeregisterClient(ClientHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcderegisterclient">Microsoft</a></div>
+<div class="d" id="TcDeleteFlow"><code>fun TcDeleteFlow(FlowHandle: CPointer&lt;*&gt;?): UInt<br>fun TcDeleteFlow(FlowHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcdeleteflow">Microsoft</a></div>
+<div class="d" id="TcDeleteFilter"><code>fun TcDeleteFilter(FilterHandle: CPointer&lt;*&gt;?): UInt<br>fun TcDeleteFilter(FilterHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcdeletefilter">Microsoft</a></div>
+<div class="d" id="TcEnumerateFlows"><code>fun TcEnumerateFlows(IfcHandle: CPointer&lt;*&gt;?, pEnumHandle: CPointer&lt;*&gt;?, pFlowCount: CPointer&lt;*&gt;?, pBufSize: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?): UInt<br>fun TcEnumerateFlows(IfcHandle: CValuesRef&lt;*&gt;?, pEnumHandle: CValuesRef&lt;*&gt;?, pFlowCount: CValuesRef&lt;*&gt;?, pBufSize: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/traffic/nf-traffic-tcenumerateflows">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="QOS_MAX_OBJECT_STRING_LENGTH"><code>const val QOS_MAX_OBJECT_STRING_LENGTH: UInt = 0x100u</code></div>
+<div class="d" id="QOS_TRAFFIC_GENERAL_ID_BASE"><code>const val QOS_TRAFFIC_GENERAL_ID_BASE: UInt = 0xfa0u</code></div>
+<div class="d" id="SERVICETYPE_NOTRAFFIC"><code>const val SERVICETYPE_NOTRAFFIC: UInt = 0x0u</code></div>
+<div class="d" id="SERVICETYPE_BESTEFFORT"><code>const val SERVICETYPE_BESTEFFORT: UInt = 0x1u</code></div>
+<div class="d" id="SERVICETYPE_CONTROLLEDLOAD"><code>const val SERVICETYPE_CONTROLLEDLOAD: UInt = 0x2u</code></div>
+<div class="d" id="SERVICETYPE_GUARANTEED"><code>const val SERVICETYPE_GUARANTEED: UInt = 0x3u</code></div>
+<div class="d" id="SERVICETYPE_NETWORK_UNAVAILABLE"><code>const val SERVICETYPE_NETWORK_UNAVAILABLE: UInt = 0x4u</code></div>
+<div class="d" id="SERVICETYPE_GENERAL_INFORMATION"><code>const val SERVICETYPE_GENERAL_INFORMATION: UInt = 0x5u</code></div>
+<div class="d" id="SERVICETYPE_NOCHANGE"><code>const val SERVICETYPE_NOCHANGE: UInt = 0x6u</code></div>
+<div class="d" id="SERVICETYPE_NONCONFORMING"><code>const val SERVICETYPE_NONCONFORMING: UInt = 0x9u</code></div>
+<div class="d" id="SERVICETYPE_NETWORK_CONTROL"><code>const val SERVICETYPE_NETWORK_CONTROL: UInt = 0xau</code></div>
+<div class="d" id="SERVICETYPE_QUALITATIVE"><code>const val SERVICETYPE_QUALITATIVE: UInt = 0xdu</code></div>
+<div class="d" id="SERVICE_BESTEFFORT"><code>const val SERVICE_BESTEFFORT: UInt = 0x80010000u</code></div>
+<div class="d" id="SERVICE_CONTROLLEDLOAD"><code>const val SERVICE_CONTROLLEDLOAD: UInt = 0x80020000u</code></div>
+<div class="d" id="SERVICE_GUARANTEED"><code>const val SERVICE_GUARANTEED: UInt = 0x80040000u</code></div>
+<div class="d" id="SERVICE_QUALITATIVE"><code>const val SERVICE_QUALITATIVE: UInt = 0x80200000u</code></div>
+<div class="d" id="SERVICE_NO_TRAFFIC_CONTROL"><code>const val SERVICE_NO_TRAFFIC_CONTROL: UInt = 0x81000000u</code></div>
+<div class="d" id="SERVICE_NO_QOS_SIGNALING"><code>const val SERVICE_NO_QOS_SIGNALING: UInt = 0x40000000u</code></div>
+<div class="d" id="QOS_NOT_SPECIFIED"><code>const val QOS_NOT_SPECIFIED: UInt = 0xffffffffu</code></div>
+<div class="d" id="POSITIVE_INFINITY_RATE"><code>const val POSITIVE_INFINITY_RATE: UInt = 0xfffffffeu</code></div>
+<div class="d" id="QOS_GENERAL_ID_BASE"><code>const val QOS_GENERAL_ID_BASE: UInt = 0x7d0u</code></div>
+<div class="d" id="TC_NONCONF_BORROW"><code>const val TC_NONCONF_BORROW: UInt = 0x0u</code></div>
+<div class="d" id="TC_NONCONF_SHAPE"><code>const val TC_NONCONF_SHAPE: UInt = 0x1u</code></div>
+<div class="d" id="TC_NONCONF_DISCARD"><code>const val TC_NONCONF_DISCARD: UInt = 0x2u</code></div>
+<div class="d" id="TC_NONCONF_BORROW_PLUS"><code>const val TC_NONCONF_BORROW_PLUS: UInt = 0x3u</code></div>
+<div class="d" id="CURRENT_TCI_VERSION"><code>const val CURRENT_TCI_VERSION: UInt = 0x2u</code></div>
+<div class="d" id="TC_NOTIFY_IFC_UP"><code>const val TC_NOTIFY_IFC_UP: UInt = 0x1u</code></div>
+<div class="d" id="TC_NOTIFY_IFC_CLOSE"><code>const val TC_NOTIFY_IFC_CLOSE: UInt = 0x2u</code></div>
+<div class="d" id="TC_NOTIFY_IFC_CHANGE"><code>const val TC_NOTIFY_IFC_CHANGE: UInt = 0x3u</code></div>
+<div class="d" id="TC_NOTIFY_PARAM_CHANGED"><code>const val TC_NOTIFY_PARAM_CHANGED: UInt = 0x4u</code></div>
+<div class="d" id="TC_NOTIFY_FLOW_CLOSE"><code>const val TC_NOTIFY_FLOW_CLOSE: UInt = 0x5u</code></div>
+<div class="d" id="MAX_STRING_LENGTH"><code>const val MAX_STRING_LENGTH: UInt = 0x100u</code></div>
+<div class="d" id="QOS_OUTGOING_DEFAULT_MINIMUM_BANDWIDTH"><code>const val QOS_OUTGOING_DEFAULT_MINIMUM_BANDWIDTH: UInt = 0xffffffffu</code></div>
+<div class="d" id="QOS_QUERYFLOW_FRESH"><code>const val QOS_QUERYFLOW_FRESH: UInt = 0x1u</code></div>
+<div class="d" id="QOS_NON_ADAPTIVE_FLOW"><code>const val QOS_NON_ADAPTIVE_FLOW: UInt = 0x2u</code></div>
+<div class="d" id="RSVP_OBJECT_ID_BASE"><code>const val RSVP_OBJECT_ID_BASE: UInt = 0x3e8u</code></div>
+<div class="d" id="RSVP_DEFAULT_STYLE"><code>const val RSVP_DEFAULT_STYLE: UInt = 0x0u</code></div>
+<div class="d" id="RSVP_WILDCARD_STYLE"><code>const val RSVP_WILDCARD_STYLE: UInt = 0x1u</code></div>
+<div class="d" id="RSVP_FIXED_FILTER_STYLE"><code>const val RSVP_FIXED_FILTER_STYLE: UInt = 0x2u</code></div>
+<div class="d" id="RSVP_SHARED_EXPLICIT_STYLE"><code>const val RSVP_SHARED_EXPLICIT_STYLE: UInt = 0x3u</code></div>
+<div class="d" id="AD_FLAG_BREAK_BIT"><code>const val AD_FLAG_BREAK_BIT: UInt = 0x1u</code></div>
+<div class="d" id="mIOC_IN"><code>const val mIOC_IN: UInt = 0x80000000u</code></div>
+<div class="d" id="mIOC_OUT"><code>const val mIOC_OUT: UInt = 0x40000000u</code></div>
+<div class="d" id="mIOC_VENDOR"><code>const val mIOC_VENDOR: UInt = 0x4000000u</code></div>
+<div class="d" id="mCOMPANY"><code>const val mCOMPANY: UInt = 0x18000000u</code></div>
+<div class="d" id="ioctl_code"><code>const val ioctl_code: UInt = 0x1u</code></div>
+<div class="d" id="QOSSPBASE"><code>const val QOSSPBASE: UInt = 0xc350u</code></div>
+<div class="d" id="ALLOWED_TO_SEND_DATA"><code>const val ALLOWED_TO_SEND_DATA: UInt = 0xc351u</code></div>
+<div class="d" id="ABLE_TO_RECV_RSVP"><code>const val ABLE_TO_RECV_RSVP: UInt = 0xc352u</code></div>
+<div class="d" id="LINE_RATE"><code>const val LINE_RATE: UInt = 0xc353u</code></div>
+<div class="d" id="LOCAL_TRAFFIC_CONTROL"><code>const val LOCAL_TRAFFIC_CONTROL: UInt = 0xc354u</code></div>
+<div class="d" id="LOCAL_QOSABILITY"><code>const val LOCAL_QOSABILITY: UInt = 0xc355u</code></div>
+<div class="d" id="END_TO_END_QOSABILITY"><code>const val END_TO_END_QOSABILITY: UInt = 0xc356u</code></div>
+<div class="d" id="INFO_NOT_AVAILABLE"><code>const val INFO_NOT_AVAILABLE: UInt = 0xffffffffu</code></div>
+<div class="d" id="ANY_DEST_ADDR"><code>const val ANY_DEST_ADDR: UInt = 0xffffffffu</code></div>
+<div class="d" id="MODERATELY_DELAY_SENSITIVE"><code>const val MODERATELY_DELAY_SENSITIVE: UInt = 0xfffffffdu</code></div>
+<div class="d" id="HIGHLY_DELAY_SENSITIVE"><code>const val HIGHLY_DELAY_SENSITIVE: UInt = 0xfffffffeu</code></div>
+<div class="d" id="QOSSP_ERR_BASE"><code>const val QOSSP_ERR_BASE: UInt = 0xdac0u</code></div>
+<div class="d" id="GQOS_NO_ERRORCODE"><code>const val GQOS_NO_ERRORCODE: UInt = 0x0u</code></div>
+<div class="d" id="GQOS_NO_ERRORVALUE"><code>const val GQOS_NO_ERRORVALUE: UInt = 0x0u</code></div>
+<div class="d" id="GQOS_ERRORCODE_UNKNOWN"><code>const val GQOS_ERRORCODE_UNKNOWN: UInt = 0xffffffffu</code></div>
+<div class="d" id="GQOS_ERRORVALUE_UNKNOWN"><code>const val GQOS_ERRORVALUE_UNKNOWN: UInt = 0xffffffffu</code></div>
+<div class="d" id="GQOS_NET_ADMISSION"><code>const val GQOS_NET_ADMISSION: UInt = 0xdb24u</code></div>
+<div class="d" id="GQOS_NET_POLICY"><code>const val GQOS_NET_POLICY: UInt = 0xdb88u</code></div>
+<div class="d" id="GQOS_RSVP"><code>const val GQOS_RSVP: UInt = 0xdbecu</code></div>
+<div class="d" id="GQOS_API"><code>const val GQOS_API: UInt = 0xdc50u</code></div>
+<div class="d" id="GQOS_KERNEL_TC_SYS"><code>const val GQOS_KERNEL_TC_SYS: UInt = 0xdcb4u</code></div>
+<div class="d" id="GQOS_RSVP_SYS"><code>const val GQOS_RSVP_SYS: UInt = 0xdd18u</code></div>
+<div class="d" id="GQOS_KERNEL_TC"><code>const val GQOS_KERNEL_TC: UInt = 0xdd7cu</code></div>
+<div class="d" id="PE_TYPE_APPID"><code>const val PE_TYPE_APPID: UInt = 0x3u</code></div>
+<div class="d" id="PE_ATTRIB_TYPE_POLICY_LOCATOR"><code>const val PE_ATTRIB_TYPE_POLICY_LOCATOR: UInt = 0x1u</code></div>
+<div class="d" id="POLICY_LOCATOR_SUB_TYPE_ASCII_DN"><code>const val POLICY_LOCATOR_SUB_TYPE_ASCII_DN: UInt = 0x1u</code></div>
+<div class="d" id="POLICY_LOCATOR_SUB_TYPE_UNICODE_DN"><code>const val POLICY_LOCATOR_SUB_TYPE_UNICODE_DN: UInt = 0x2u</code></div>
+<div class="d" id="POLICY_LOCATOR_SUB_TYPE_ASCII_DN_ENC"><code>const val POLICY_LOCATOR_SUB_TYPE_ASCII_DN_ENC: UInt = 0x3u</code></div>
+<div class="d" id="POLICY_LOCATOR_SUB_TYPE_UNICODE_DN_ENC"><code>const val POLICY_LOCATOR_SUB_TYPE_UNICODE_DN_ENC: UInt = 0x4u</code></div>
+<div class="d" id="PE_ATTRIB_TYPE_CREDENTIAL"><code>const val PE_ATTRIB_TYPE_CREDENTIAL: UInt = 0x2u</code></div>
+<div class="d" id="CREDENTIAL_SUB_TYPE_ASCII_ID"><code>const val CREDENTIAL_SUB_TYPE_ASCII_ID: UInt = 0x1u</code></div>
+<div class="d" id="CREDENTIAL_SUB_TYPE_UNICODE_ID"><code>const val CREDENTIAL_SUB_TYPE_UNICODE_ID: UInt = 0x2u</code></div>
+<div class="d" id="CREDENTIAL_SUB_TYPE_KERBEROS_TKT"><code>const val CREDENTIAL_SUB_TYPE_KERBEROS_TKT: UInt = 0x3u</code></div>
+<div class="d" id="CREDENTIAL_SUB_TYPE_X509_V3_CERT"><code>const val CREDENTIAL_SUB_TYPE_X509_V3_CERT: UInt = 0x4u</code></div>
+<div class="d" id="CREDENTIAL_SUB_TYPE_PGP_CERT"><code>const val CREDENTIAL_SUB_TYPE_PGP_CERT: UInt = 0x5u</code></div>
+<div class="d" id="TCBASE"><code>const val TCBASE: UInt = 0x1d4cu</code></div>
+<div class="d" id="ERROR_INCOMPATIBLE_TCI_VERSION"><code>const val ERROR_INCOMPATIBLE_TCI_VERSION: UInt = 0x1d4du</code></div>
+<div class="d" id="ERROR_INVALID_SERVICE_TYPE"><code>const val ERROR_INVALID_SERVICE_TYPE: UInt = 0x1d4eu</code></div>
+<div class="d" id="ERROR_INVALID_TOKEN_RATE"><code>const val ERROR_INVALID_TOKEN_RATE: UInt = 0x1d4fu</code></div>
+<div class="d" id="ERROR_INVALID_PEAK_RATE"><code>const val ERROR_INVALID_PEAK_RATE: UInt = 0x1d50u</code></div>
+<div class="d" id="ERROR_INVALID_SD_MODE"><code>const val ERROR_INVALID_SD_MODE: UInt = 0x1d51u</code></div>
+<div class="d" id="ERROR_INVALID_QOS_PRIORITY"><code>const val ERROR_INVALID_QOS_PRIORITY: UInt = 0x1d52u</code></div>
+<div class="d" id="ERROR_INVALID_TRAFFIC_CLASS"><code>const val ERROR_INVALID_TRAFFIC_CLASS: UInt = 0x1d53u</code></div>
+<div class="d" id="ERROR_INVALID_ADDRESS_TYPE"><code>const val ERROR_INVALID_ADDRESS_TYPE: UInt = 0x1d54u</code></div>
+<div class="d" id="ERROR_DUPLICATE_FILTER"><code>const val ERROR_DUPLICATE_FILTER: UInt = 0x1d55u</code></div>
+<div class="d" id="ERROR_FILTER_CONFLICT"><code>const val ERROR_FILTER_CONFLICT: UInt = 0x1d56u</code></div>
+<div class="d" id="ERROR_ADDRESS_TYPE_NOT_SUPPORTED"><code>const val ERROR_ADDRESS_TYPE_NOT_SUPPORTED: UInt = 0x1d57u</code></div>
+<div class="d" id="ERROR_TC_SUPPORTED_OBJECTS_EXIST"><code>const val ERROR_TC_SUPPORTED_OBJECTS_EXIST: UInt = 0x1d58u</code></div>
+<div class="d" id="ERROR_INCOMPATABLE_QOS"><code>const val ERROR_INCOMPATABLE_QOS: UInt = 0x1d59u</code></div>
+<div class="d" id="ERROR_TC_NOT_SUPPORTED"><code>const val ERROR_TC_NOT_SUPPORTED: UInt = 0x1d5au</code></div>
+<div class="d" id="ERROR_TC_OBJECT_LENGTH_INVALID"><code>const val ERROR_TC_OBJECT_LENGTH_INVALID: UInt = 0x1d5bu</code></div>
+<div class="d" id="ERROR_INVALID_FLOW_MODE"><code>const val ERROR_INVALID_FLOW_MODE: UInt = 0x1d5cu</code></div>
+<div class="d" id="ERROR_INVALID_DIFFSERV_FLOW"><code>const val ERROR_INVALID_DIFFSERV_FLOW: UInt = 0x1d5du</code></div>
+<div class="d" id="ERROR_DS_MAPPING_EXISTS"><code>const val ERROR_DS_MAPPING_EXISTS: UInt = 0x1d5eu</code></div>
+<div class="d" id="ERROR_INVALID_SHAPE_RATE"><code>const val ERROR_INVALID_SHAPE_RATE: UInt = 0x1d5fu</code></div>
+<div class="d" id="ERROR_INVALID_DS_CLASS"><code>const val ERROR_INVALID_DS_CLASS: UInt = 0x1d60u</code></div>
+<div class="d" id="ERROR_TOO_MANY_CLIENTS"><code>const val ERROR_TOO_MANY_CLIENTS: UInt = 0x1d61u</code></div>
+<div class="d" id="GUID_QOS_REMAINING_BANDWIDTH"><code>val GUID_QOS_REMAINING_BANDWIDTH: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_BESTEFFORT_BANDWIDTH"><code>val GUID_QOS_BESTEFFORT_BANDWIDTH: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_LATENCY"><code>val GUID_QOS_LATENCY: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_FLOW_COUNT"><code>val GUID_QOS_FLOW_COUNT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_NON_BESTEFFORT_LIMIT"><code>val GUID_QOS_NON_BESTEFFORT_LIMIT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_MAX_OUTSTANDING_SENDS"><code>val GUID_QOS_MAX_OUTSTANDING_SENDS: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_STATISTICS_BUFFER"><code>val GUID_QOS_STATISTICS_BUFFER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_FLOW_MODE"><code>val GUID_QOS_FLOW_MODE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_ISSLOW_FLOW"><code>val GUID_QOS_ISSLOW_FLOW: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_TIMER_RESOLUTION"><code>val GUID_QOS_TIMER_RESOLUTION: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_FLOW_IP_CONFORMING"><code>val GUID_QOS_FLOW_IP_CONFORMING: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_FLOW_IP_NONCONFORMING"><code>val GUID_QOS_FLOW_IP_NONCONFORMING: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_FLOW_8021P_CONFORMING"><code>val GUID_QOS_FLOW_8021P_CONFORMING: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_FLOW_8021P_NONCONFORMING"><code>val GUID_QOS_FLOW_8021P_NONCONFORMING: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_ENABLE_AVG_STATS"><code>val GUID_QOS_ENABLE_AVG_STATS: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_QOS_ENABLE_WINDOW_ADJUSTMENT"><code>val GUID_QOS_ENABLE_WINDOW_ADJUSTMENT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="FSCTL_TCP_BASE"><code>const val FSCTL_TCP_BASE: UInt = 0x12u</code></div>
+<div class="d" id="DD_TCP_DEVICE_NAME"><code>const val DD_TCP_DEVICE_NAME: String = &quot;\\Device\\Tcp&quot;</code></div>
+<div class="d" id="IF_MIB_STATS_ID"><code>const val IF_MIB_STATS_ID: UInt = 0x1u</code></div>
+<div class="d" id="IP_MIB_STATS_ID"><code>const val IP_MIB_STATS_ID: UInt = 0x1u</code></div>
+<div class="d" id="IP_MIB_ADDRTABLE_ENTRY_ID"><code>const val IP_MIB_ADDRTABLE_ENTRY_ID: UInt = 0x102u</code></div>
+<div class="d" id="IP_INTFC_INFO_ID"><code>const val IP_INTFC_INFO_ID: UInt = 0x103u</code></div>
+<div class="d" id="MAX_PHYSADDR_SIZE"><code>const val MAX_PHYSADDR_SIZE: UInt = 0x8u</code></div>
+<div class="d" id="SIPAEV_PREBOOT_CERT"><code>const val SIPAEV_PREBOOT_CERT: UInt = 0x0u</code></div>
+<div class="d" id="SIPAEV_POST_CODE"><code>const val SIPAEV_POST_CODE: UInt = 0x1u</code></div>
+<div class="d" id="SIPAEV_UNUSED"><code>const val SIPAEV_UNUSED: UInt = 0x2u</code></div>
+<div class="d" id="SIPAEV_NO_ACTION"><code>const val SIPAEV_NO_ACTION: UInt = 0x3u</code></div>
+<div class="d" id="SIPAEV_SEPARATOR"><code>const val SIPAEV_SEPARATOR: UInt = 0x4u</code></div>
+<div class="d" id="SIPAEV_ACTION"><code>const val SIPAEV_ACTION: UInt = 0x5u</code></div>
+<div class="d" id="SIPAEV_EVENT_TAG"><code>const val SIPAEV_EVENT_TAG: UInt = 0x6u</code></div>
+<div class="d" id="SIPAEV_S_CRTM_CONTENTS"><code>const val SIPAEV_S_CRTM_CONTENTS: UInt = 0x7u</code></div>
+<div class="d" id="SIPAEV_S_CRTM_VERSION"><code>const val SIPAEV_S_CRTM_VERSION: UInt = 0x8u</code></div>
+<div class="d" id="SIPAEV_CPU_MICROCODE"><code>const val SIPAEV_CPU_MICROCODE: UInt = 0x9u</code></div>
+<div class="d" id="SIPAEV_PLATFORM_CONFIG_FLAGS"><code>const val SIPAEV_PLATFORM_CONFIG_FLAGS: UInt = 0xau</code></div>
+<div class="d" id="SIPAEV_TABLE_OF_DEVICES"><code>const val SIPAEV_TABLE_OF_DEVICES: UInt = 0xbu</code></div>
+<div class="d" id="SIPAEV_COMPACT_HASH"><code>const val SIPAEV_COMPACT_HASH: UInt = 0xcu</code></div>
+<div class="d" id="SIPAEV_IPL"><code>const val SIPAEV_IPL: UInt = 0xdu</code></div>
+<div class="d" id="SIPAEV_IPL_PARTITION_DATA"><code>const val SIPAEV_IPL_PARTITION_DATA: UInt = 0xeu</code></div>
+<div class="d" id="SIPAEV_NONHOST_CODE"><code>const val SIPAEV_NONHOST_CODE: UInt = 0xfu</code></div>
+<div class="d" id="SIPAEV_NONHOST_CONFIG"><code>const val SIPAEV_NONHOST_CONFIG: UInt = 0x10u</code></div>
+<div class="d" id="SIPAEV_NONHOST_INFO"><code>const val SIPAEV_NONHOST_INFO: UInt = 0x11u</code></div>
+<div class="d" id="SIPAEV_OMIT_BOOT_DEVICE_EVENTS"><code>const val SIPAEV_OMIT_BOOT_DEVICE_EVENTS: UInt = 0x12u</code></div>
+<div class="d" id="SIPAEV_EFI_EVENT_BASE"><code>const val SIPAEV_EFI_EVENT_BASE: UInt = 0x80000000u</code></div>
+<div class="d" id="SIPAEV_EFI_VARIABLE_DRIVER_CONFIG"><code>const val SIPAEV_EFI_VARIABLE_DRIVER_CONFIG: UInt = 0x80000001u</code></div>
+<div class="d" id="SIPAEV_EFI_VARIABLE_BOOT"><code>const val SIPAEV_EFI_VARIABLE_BOOT: UInt = 0x80000002u</code></div>
+<div class="d" id="SIPAEV_EFI_BOOT_SERVICES_APPLICATION"><code>const val SIPAEV_EFI_BOOT_SERVICES_APPLICATION: UInt = 0x80000003u</code></div>
+<div class="d" id="SIPAEV_EFI_BOOT_SERVICES_DRIVER"><code>const val SIPAEV_EFI_BOOT_SERVICES_DRIVER: UInt = 0x80000004u</code></div>
+<div class="d" id="SIPAEV_EFI_RUNTIME_SERVICES_DRIVER"><code>const val SIPAEV_EFI_RUNTIME_SERVICES_DRIVER: UInt = 0x80000005u</code></div>
+<div class="d" id="SIPAEV_EFI_GPT_EVENT"><code>const val SIPAEV_EFI_GPT_EVENT: UInt = 0x80000006u</code></div>
+<div class="d" id="SIPAEV_EFI_ACTION"><code>const val SIPAEV_EFI_ACTION: UInt = 0x80000007u</code></div>
+<div class="d" id="SIPAEV_EFI_PLATFORM_FIRMWARE_BLOB"><code>const val SIPAEV_EFI_PLATFORM_FIRMWARE_BLOB: UInt = 0x80000008u</code></div>
+<div class="d" id="SIPAEV_EFI_HANDOFF_TABLES"><code>const val SIPAEV_EFI_HANDOFF_TABLES: UInt = 0x80000009u</code></div>
+<div class="d" id="SIPAEV_EFI_PLATFORM_FIRMWARE_BLOB2"><code>const val SIPAEV_EFI_PLATFORM_FIRMWARE_BLOB2: UInt = 0x8000000au</code></div>
+<div class="d" id="SIPAEV_EFI_HANDOFF_TABLES2"><code>const val SIPAEV_EFI_HANDOFF_TABLES2: UInt = 0x8000000bu</code></div>
+<div class="d" id="SIPAEV_EFI_VARIABLE_BOOT2"><code>const val SIPAEV_EFI_VARIABLE_BOOT2: UInt = 0x8000000cu</code></div>
+<div class="d" id="SIPAEV_EFI_HCRTM_EVENT"><code>const val SIPAEV_EFI_HCRTM_EVENT: UInt = 0x80000010u</code></div>
+<div class="d" id="SIPAEV_EFI_VARIABLE_AUTHORITY"><code>const val SIPAEV_EFI_VARIABLE_AUTHORITY: UInt = 0x800000e0u</code></div>
+<div class="d" id="SIPAEV_EFI_SPDM_FIRMWARE_BLOB"><code>const val SIPAEV_EFI_SPDM_FIRMWARE_BLOB: UInt = 0x800000e1u</code></div>
+<div class="d" id="SIPAEV_EFI_SPDM_FIRMWARE_CONFIG"><code>const val SIPAEV_EFI_SPDM_FIRMWARE_CONFIG: UInt = 0x800000e2u</code></div>
+<div class="d" id="SIPAEV_TXT_EVENT_BASE"><code>const val SIPAEV_TXT_EVENT_BASE: UInt = 0x400u</code></div>
+<div class="d" id="SIPAEV_TXT_PCR_MAPPING"><code>const val SIPAEV_TXT_PCR_MAPPING: UInt = 0x401u</code></div>
+<div class="d" id="SIPAEV_TXT_HASH_START"><code>const val SIPAEV_TXT_HASH_START: UInt = 0x402u</code></div>
+<div class="d" id="SIPAEV_TXT_COMBINED_HASH"><code>const val SIPAEV_TXT_COMBINED_HASH: UInt = 0x403u</code></div>
+<div class="d" id="SIPAEV_TXT_MLE_HASH"><code>const val SIPAEV_TXT_MLE_HASH: UInt = 0x404u</code></div>
+<div class="d" id="SIPAEV_TXT_BIOSAC_REG_DATA"><code>const val SIPAEV_TXT_BIOSAC_REG_DATA: UInt = 0x40au</code></div>
+<div class="d" id="SIPAEV_TXT_CPU_SCRTM_STAT"><code>const val SIPAEV_TXT_CPU_SCRTM_STAT: UInt = 0x40bu</code></div>
+<div class="d" id="SIPAEV_TXT_LCP_CONTROL_HASH"><code>const val SIPAEV_TXT_LCP_CONTROL_HASH: UInt = 0x40cu</code></div>
+<div class="d" id="SIPAEV_TXT_ELEMENTS_HASH"><code>const val SIPAEV_TXT_ELEMENTS_HASH: UInt = 0x40du</code></div>
+<div class="d" id="SIPAEV_TXT_STM_HASH"><code>const val SIPAEV_TXT_STM_HASH: UInt = 0x40eu</code></div>
+<div class="d" id="SIPAEV_TXT_OSSINITDATA_CAP_HASH"><code>const val SIPAEV_TXT_OSSINITDATA_CAP_HASH: UInt = 0x40fu</code></div>
+<div class="d" id="SIPAEV_TXT_SINIT_PUBKEY_HASH"><code>const val SIPAEV_TXT_SINIT_PUBKEY_HASH: UInt = 0x410u</code></div>
+<div class="d" id="SIPAEV_TXT_LCP_HASH"><code>const val SIPAEV_TXT_LCP_HASH: UInt = 0x411u</code></div>
+<div class="d" id="SIPAEV_TXT_LCP_DETAILS_HASH"><code>const val SIPAEV_TXT_LCP_DETAILS_HASH: UInt = 0x412u</code></div>
+<div class="d" id="SIPAEV_TXT_LCP_AUTHORITIES_HASH"><code>const val SIPAEV_TXT_LCP_AUTHORITIES_HASH: UInt = 0x413u</code></div>
+<div class="d" id="SIPAEV_TXT_NV_INFO_HASH"><code>const val SIPAEV_TXT_NV_INFO_HASH: UInt = 0x414u</code></div>
+<div class="d" id="SIPAEV_TXT_COLD_BOOT_BIOS_HASH"><code>const val SIPAEV_TXT_COLD_BOOT_BIOS_HASH: UInt = 0x415u</code></div>
+<div class="d" id="SIPAEV_TXT_KM_HASH"><code>const val SIPAEV_TXT_KM_HASH: UInt = 0x416u</code></div>
+<div class="d" id="SIPAEV_TXT_BPM_HASH"><code>const val SIPAEV_TXT_BPM_HASH: UInt = 0x417u</code></div>
+<div class="d" id="SIPAEV_TXT_KM_INFO_HASH"><code>const val SIPAEV_TXT_KM_INFO_HASH: UInt = 0x418u</code></div>
+<div class="d" id="SIPAEV_TXT_BPM_INFO_HASH"><code>const val SIPAEV_TXT_BPM_INFO_HASH: UInt = 0x419u</code></div>
+<div class="d" id="SIPAEV_TXT_BOOT_POL_HASH"><code>const val SIPAEV_TXT_BOOT_POL_HASH: UInt = 0x41au</code></div>
+<div class="d" id="SIPAEV_TXT_RANDOM_VALUE"><code>const val SIPAEV_TXT_RANDOM_VALUE: UInt = 0x4feu</code></div>
+<div class="d" id="SIPAEV_TXT_CAP_VALUE"><code>const val SIPAEV_TXT_CAP_VALUE: UInt = 0x4ffu</code></div>
+<div class="d" id="SIPAEV_AMD_SL_EVENT_BASE"><code>const val SIPAEV_AMD_SL_EVENT_BASE: UInt = 0x8000u</code></div>
+<div class="d" id="SIPAEV_AMD_SL_LOAD"><code>const val SIPAEV_AMD_SL_LOAD: UInt = 0x8001u</code></div>
+<div class="d" id="SIPAEV_AMD_SL_PSP_FW_SPLT"><code>const val SIPAEV_AMD_SL_PSP_FW_SPLT: UInt = 0x8002u</code></div>
+<div class="d" id="SIPAEV_AMD_SL_TSME_RB_FUSE"><code>const val SIPAEV_AMD_SL_TSME_RB_FUSE: UInt = 0x8003u</code></div>
+<div class="d" id="SIPAEV_AMD_SL_PUB_KEY"><code>const val SIPAEV_AMD_SL_PUB_KEY: UInt = 0x8004u</code></div>
+<div class="d" id="SIPAEV_AMD_SL_SVN"><code>const val SIPAEV_AMD_SL_SVN: UInt = 0x8005u</code></div>
+<div class="d" id="SIPAEV_AMD_SL_LOAD_1"><code>const val SIPAEV_AMD_SL_LOAD_1: UInt = 0x8006u</code></div>
+<div class="d" id="SIPAEV_AMD_SL_SEPARATOR"><code>const val SIPAEV_AMD_SL_SEPARATOR: UInt = 0x8007u</code></div>
+<div class="d" id="SIPAEV_AMD_NO_ACTION"><code>const val SIPAEV_AMD_NO_ACTION: UInt = 0x3u</code></div>
+<div class="d" id="SIPAEV_AMD_BASE_2"><code>const val SIPAEV_AMD_BASE_2: UInt = 0x8200u</code></div>
+<div class="d" id="SIPAEV_AMD_SPL_TABLE_ROM"><code>const val SIPAEV_AMD_SPL_TABLE_ROM: UInt = 0x8201u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_BL_STAGE_1"><code>const val SIPAEV_AMD_PSP_BL_STAGE_1: UInt = 0x8202u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_KEYDB"><code>const val SIPAEV_AMD_PSP_KEYDB: UInt = 0x8203u</code></div>
+<div class="d" id="SIPAEV_AMD_SPL_TABLE_FW"><code>const val SIPAEV_AMD_SPL_TABLE_FW: UInt = 0x8204u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_BL_STAGE_2"><code>const val SIPAEV_AMD_PSP_BL_STAGE_2: UInt = 0x8205u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_L0_SEC_POL"><code>const val SIPAEV_AMD_PSP_L0_SEC_POL: UInt = 0x8206u</code></div>
+<div class="d" id="SIPAEV_AMD_PMFW0"><code>const val SIPAEV_AMD_PMFW0: UInt = 0x8207u</code></div>
+<div class="d" id="SIPAEV_AMD_MP2_CONFIG"><code>const val SIPAEV_AMD_MP2_CONFIG: UInt = 0x8208u</code></div>
+<div class="d" id="SIPAEV_AMD_MP2_FW"><code>const val SIPAEV_AMD_MP2_FW: UInt = 0x8209u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_1"><code>const val SIPAEV_AMD_ABL_1: UInt = 0x820au</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_2"><code>const val SIPAEV_AMD_ABL_2: UInt = 0x820bu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_3"><code>const val SIPAEV_AMD_ABL_3: UInt = 0x820cu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_4"><code>const val SIPAEV_AMD_ABL_4: UInt = 0x820du</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_5"><code>const val SIPAEV_AMD_ABL_5: UInt = 0x820eu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_6"><code>const val SIPAEV_AMD_ABL_6: UInt = 0x820fu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_7"><code>const val SIPAEV_AMD_ABL_7: UInt = 0x8210u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_8"><code>const val SIPAEV_AMD_ABL_8: UInt = 0x8211u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_9"><code>const val SIPAEV_AMD_ABL_9: UInt = 0x8212u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_10"><code>const val SIPAEV_AMD_ABL_10: UInt = 0x8213u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_11"><code>const val SIPAEV_AMD_ABL_11: UInt = 0x8214u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_12"><code>const val SIPAEV_AMD_ABL_12: UInt = 0x8215u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_13"><code>const val SIPAEV_AMD_ABL_13: UInt = 0x8216u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_14"><code>const val SIPAEV_AMD_ABL_14: UInt = 0x8217u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_15"><code>const val SIPAEV_AMD_ABL_15: UInt = 0x8218u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_16"><code>const val SIPAEV_AMD_ABL_16: UInt = 0x8219u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_17"><code>const val SIPAEV_AMD_ABL_17: UInt = 0x821au</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_18"><code>const val SIPAEV_AMD_ABL_18: UInt = 0x821bu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_19"><code>const val SIPAEV_AMD_ABL_19: UInt = 0x821cu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_20"><code>const val SIPAEV_AMD_ABL_20: UInt = 0x821du</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_21"><code>const val SIPAEV_AMD_ABL_21: UInt = 0x821eu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_22"><code>const val SIPAEV_AMD_ABL_22: UInt = 0x821fu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_23"><code>const val SIPAEV_AMD_ABL_23: UInt = 0x8220u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_24"><code>const val SIPAEV_AMD_ABL_24: UInt = 0x8221u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_25"><code>const val SIPAEV_AMD_ABL_25: UInt = 0x8222u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_26"><code>const val SIPAEV_AMD_ABL_26: UInt = 0x8223u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_27"><code>const val SIPAEV_AMD_ABL_27: UInt = 0x8224u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_28"><code>const val SIPAEV_AMD_ABL_28: UInt = 0x8225u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_29"><code>const val SIPAEV_AMD_ABL_29: UInt = 0x8226u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_30"><code>const val SIPAEV_AMD_ABL_30: UInt = 0x8227u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_31"><code>const val SIPAEV_AMD_ABL_31: UInt = 0x8228u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_32"><code>const val SIPAEV_AMD_ABL_32: UInt = 0x8229u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_33"><code>const val SIPAEV_AMD_ABL_33: UInt = 0x822au</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_34"><code>const val SIPAEV_AMD_ABL_34: UInt = 0x822bu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_35"><code>const val SIPAEV_AMD_ABL_35: UInt = 0x822cu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_36"><code>const val SIPAEV_AMD_ABL_36: UInt = 0x822du</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_37"><code>const val SIPAEV_AMD_ABL_37: UInt = 0x822eu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_38"><code>const val SIPAEV_AMD_ABL_38: UInt = 0x822fu</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_39"><code>const val SIPAEV_AMD_ABL_39: UInt = 0x8230u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_40"><code>const val SIPAEV_AMD_ABL_40: UInt = 0x8231u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_41"><code>const val SIPAEV_AMD_ABL_41: UInt = 0x8232u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_42"><code>const val SIPAEV_AMD_ABL_42: UInt = 0x8233u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_43"><code>const val SIPAEV_AMD_ABL_43: UInt = 0x8234u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_44"><code>const val SIPAEV_AMD_ABL_44: UInt = 0x8235u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_45"><code>const val SIPAEV_AMD_ABL_45: UInt = 0x8236u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_46"><code>const val SIPAEV_AMD_ABL_46: UInt = 0x8237u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_47"><code>const val SIPAEV_AMD_ABL_47: UInt = 0x8238u</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_48"><code>const val SIPAEV_AMD_ABL_48: UInt = 0x8239u</code></div>
+<div class="d" id="SIPAEV_AMD_MID_SMU"><code>const val SIPAEV_AMD_MID_SMU: UInt = 0x823au</code></div>
+<div class="d" id="SIPAEV_AMD_PM_FW1"><code>const val SIPAEV_AMD_PM_FW1: UInt = 0x823bu</code></div>
+<div class="d" id="SIPAEV_AMD_VBL_1"><code>const val SIPAEV_AMD_VBL_1: UInt = 0x823cu</code></div>
+<div class="d" id="SIPAEV_AMD_VBL_2"><code>const val SIPAEV_AMD_VBL_2: UInt = 0x823du</code></div>
+<div class="d" id="SIPAEV_AMD_VBL_3"><code>const val SIPAEV_AMD_VBL_3: UInt = 0x823eu</code></div>
+<div class="d" id="SIPAEV_AMD_VBL_4"><code>const val SIPAEV_AMD_VBL_4: UInt = 0x823fu</code></div>
+<div class="d" id="SIPAEV_AMD_VBL_5"><code>const val SIPAEV_AMD_VBL_5: UInt = 0x8240u</code></div>
+<div class="d" id="SIPAEV_AMD_VBL_6"><code>const val SIPAEV_AMD_VBL_6: UInt = 0x8241u</code></div>
+<div class="d" id="SIPAEV_AMD_VBL_7"><code>const val SIPAEV_AMD_VBL_7: UInt = 0x8242u</code></div>
+<div class="d" id="SIPAEV_AMD_VBL_8"><code>const val SIPAEV_AMD_VBL_8: UInt = 0x8243u</code></div>
+<div class="d" id="SIPAEV_AMD_VBL_9"><code>const val SIPAEV_AMD_VBL_9: UInt = 0x8244u</code></div>
+<div class="d" id="SIPAEV_AMD_VBL_10"><code>const val SIPAEV_AMD_VBL_10: UInt = 0x8245u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_L1_SEC_POL"><code>const val SIPAEV_AMD_PSP_L1_SEC_POL: UInt = 0x8246u</code></div>
+<div class="d" id="SIPAEV_AMD_IP_DISCOVERY"><code>const val SIPAEV_AMD_IP_DISCOVERY: UInt = 0x8247u</code></div>
+<div class="d" id="SIPAEV_AMD_SYS_DRV"><code>const val SIPAEV_AMD_SYS_DRV: UInt = 0x8248u</code></div>
+<div class="d" id="SIPAEV_AMD_TOS"><code>const val SIPAEV_AMD_TOS: UInt = 0x8249u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_TOS_KEYDB"><code>const val SIPAEV_AMD_PSP_TOS_KEYDB: UInt = 0x824au</code></div>
+<div class="d" id="SIPAEV_AMD_ABL_TOC"><code>const val SIPAEV_AMD_ABL_TOC: UInt = 0x824bu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU1_DATA"><code>const val SIPAEV_AMD_PMU1_DATA: UInt = 0x824cu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU2_DATA"><code>const val SIPAEV_AMD_PMU2_DATA: UInt = 0x824du</code></div>
+<div class="d" id="SIPAEV_AMD_PMU1"><code>const val SIPAEV_AMD_PMU1: UInt = 0x824eu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU2"><code>const val SIPAEV_AMD_PMU2: UInt = 0x824fu</code></div>
+<div class="d" id="SIPAEV_AMD_MPIO_FW"><code>const val SIPAEV_AMD_MPIO_FW: UInt = 0x8250u</code></div>
+<div class="d" id="SIPAEV_AMD_MP5"><code>const val SIPAEV_AMD_MP5: UInt = 0x8251u</code></div>
+<div class="d" id="SIPAEV_AMD_MPCCX"><code>const val SIPAEV_AMD_MPCCX: UInt = 0x8252u</code></div>
+<div class="d" id="SIPAEV_AMD_GMI3"><code>const val SIPAEV_AMD_GMI3: UInt = 0x8253u</code></div>
+<div class="d" id="SIPAEV_AMD_TPMLITE"><code>const val SIPAEV_AMD_TPMLITE: UInt = 0x8254u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_SPIROM_CONFIG"><code>const val SIPAEV_AMD_PSP_SPIROM_CONFIG: UInt = 0x8255u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB_TOC"><code>const val SIPAEV_AMD_PSP_DF_RIB_TOC: UInt = 0x8256u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB0"><code>const val SIPAEV_AMD_PSP_DF_RIB0: UInt = 0x8257u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB1"><code>const val SIPAEV_AMD_PSP_DF_RIB1: UInt = 0x8258u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB2"><code>const val SIPAEV_AMD_PSP_DF_RIB2: UInt = 0x8259u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB3"><code>const val SIPAEV_AMD_PSP_DF_RIB3: UInt = 0x825au</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB4"><code>const val SIPAEV_AMD_PSP_DF_RIB4: UInt = 0x825bu</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB5"><code>const val SIPAEV_AMD_PSP_DF_RIB5: UInt = 0x825cu</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB6"><code>const val SIPAEV_AMD_PSP_DF_RIB6: UInt = 0x825du</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB7"><code>const val SIPAEV_AMD_PSP_DF_RIB7: UInt = 0x825eu</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB8"><code>const val SIPAEV_AMD_PSP_DF_RIB8: UInt = 0x825fu</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB9"><code>const val SIPAEV_AMD_PSP_DF_RIB9: UInt = 0x8260u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB10"><code>const val SIPAEV_AMD_PSP_DF_RIB10: UInt = 0x8261u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB11"><code>const val SIPAEV_AMD_PSP_DF_RIB11: UInt = 0x8262u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB12"><code>const val SIPAEV_AMD_PSP_DF_RIB12: UInt = 0x8263u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB13"><code>const val SIPAEV_AMD_PSP_DF_RIB13: UInt = 0x8264u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB14"><code>const val SIPAEV_AMD_PSP_DF_RIB14: UInt = 0x8265u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_DF_RIB15"><code>const val SIPAEV_AMD_PSP_DF_RIB15: UInt = 0x8266u</code></div>
+<div class="d" id="SIPAEV_AMD_SECURE_DEBUG_UNLOCK"><code>const val SIPAEV_AMD_SECURE_DEBUG_UNLOCK: UInt = 0x8267u</code></div>
+<div class="d" id="SIPAEV_AMD_PROMONTORY_21"><code>const val SIPAEV_AMD_PROMONTORY_21: UInt = 0x8268u</code></div>
+<div class="d" id="SIPAEV_AMD_MPIO_E32_PHY_FW"><code>const val SIPAEV_AMD_MPIO_E32_PHY_FW: UInt = 0x8269u</code></div>
+<div class="d" id="SIPAEV_AMD_MPIO_C20_PHY_FW"><code>const val SIPAEV_AMD_MPIO_C20_PHY_FW: UInt = 0x826au</code></div>
+<div class="d" id="SIPAEV_AMD_PMU3_DATA"><code>const val SIPAEV_AMD_PMU3_DATA: UInt = 0x826bu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU4_DATA"><code>const val SIPAEV_AMD_PMU4_DATA: UInt = 0x826cu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU5_DATA"><code>const val SIPAEV_AMD_PMU5_DATA: UInt = 0x826du</code></div>
+<div class="d" id="SIPAEV_AMD_PMU6_DATA"><code>const val SIPAEV_AMD_PMU6_DATA: UInt = 0x826eu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU7_DATA"><code>const val SIPAEV_AMD_PMU7_DATA: UInt = 0x826fu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU8_DATA"><code>const val SIPAEV_AMD_PMU8_DATA: UInt = 0x8270u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU9_DATA"><code>const val SIPAEV_AMD_PMU9_DATA: UInt = 0x8271u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU10_DATA"><code>const val SIPAEV_AMD_PMU10_DATA: UInt = 0x8272u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU11_DATA"><code>const val SIPAEV_AMD_PMU11_DATA: UInt = 0x8273u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU12_DATA"><code>const val SIPAEV_AMD_PMU12_DATA: UInt = 0x8274u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU13_DATA"><code>const val SIPAEV_AMD_PMU13_DATA: UInt = 0x8275u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU14_DATA"><code>const val SIPAEV_AMD_PMU14_DATA: UInt = 0x8276u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU15_DATA"><code>const val SIPAEV_AMD_PMU15_DATA: UInt = 0x8277u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU3"><code>const val SIPAEV_AMD_PMU3: UInt = 0x8278u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU4"><code>const val SIPAEV_AMD_PMU4: UInt = 0x8279u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU5"><code>const val SIPAEV_AMD_PMU5: UInt = 0x827au</code></div>
+<div class="d" id="SIPAEV_AMD_PMU6"><code>const val SIPAEV_AMD_PMU6: UInt = 0x827bu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU7"><code>const val SIPAEV_AMD_PMU7: UInt = 0x827cu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU8"><code>const val SIPAEV_AMD_PMU8: UInt = 0x827du</code></div>
+<div class="d" id="SIPAEV_AMD_PMU9"><code>const val SIPAEV_AMD_PMU9: UInt = 0x827eu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU10"><code>const val SIPAEV_AMD_PMU10: UInt = 0x827fu</code></div>
+<div class="d" id="SIPAEV_AMD_PMU11"><code>const val SIPAEV_AMD_PMU11: UInt = 0x8280u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU12"><code>const val SIPAEV_AMD_PMU12: UInt = 0x8281u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU13"><code>const val SIPAEV_AMD_PMU13: UInt = 0x8282u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU14"><code>const val SIPAEV_AMD_PMU14: UInt = 0x8283u</code></div>
+<div class="d" id="SIPAEV_AMD_PMU15"><code>const val SIPAEV_AMD_PMU15: UInt = 0x8284u</code></div>
+<div class="d" id="SIPAEV_AMD_MINIZSC_MSMU"><code>const val SIPAEV_AMD_MINIZSC_MSMU: UInt = 0x8285u</code></div>
+<div class="d" id="SIPAEV_AMD_DMCU_ERAM"><code>const val SIPAEV_AMD_DMCU_ERAM: UInt = 0x8286u</code></div>
+<div class="d" id="SIPAEV_AMD_DMCU_ISR"><code>const val SIPAEV_AMD_DMCU_ISR: UInt = 0x8287u</code></div>
+<div class="d" id="SIPAEV_AMD_DMUB_ERAM"><code>const val SIPAEV_AMD_DMUB_ERAM: UInt = 0x8288u</code></div>
+<div class="d" id="SIPAEV_AMD_DMUB_ISR"><code>const val SIPAEV_AMD_DMUB_ISR: UInt = 0x8289u</code></div>
+<div class="d" id="SIPAEV_AMD_UZSC_MSMU"><code>const val SIPAEV_AMD_UZSC_MSMU: UInt = 0x828au</code></div>
+<div class="d" id="SIPAEV_AMD_MINIZSC_MSMU_1"><code>const val SIPAEV_AMD_MINIZSC_MSMU_1: UInt = 0x828bu</code></div>
+<div class="d" id="SIPAEV_AMD_S3_IMAGE"><code>const val SIPAEV_AMD_S3_IMAGE: UInt = 0x828cu</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_BL_END"><code>const val SIPAEV_AMD_PSP_BL_END: UInt = 0x82ffu</code></div>
+<div class="d" id="SIPAEV_AMD_FTPM_DRV"><code>const val SIPAEV_AMD_FTPM_DRV: UInt = 0x8300u</code></div>
+<div class="d" id="SIPAEV_AMD_DRTM_DRV"><code>const val SIPAEV_AMD_DRTM_DRV: UInt = 0x8301u</code></div>
+<div class="d" id="SIPAEV_AMD_AGESA_DRV"><code>const val SIPAEV_AMD_AGESA_DRV: UInt = 0x8302u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_SOC_DRIVER"><code>const val SIPAEV_AMD_PSP_SOC_DRIVER: UInt = 0x8303u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_HAD_DRIVER"><code>const val SIPAEV_AMD_PSP_HAD_DRIVER: UInt = 0x8304u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_BOOT_DRIVER"><code>const val SIPAEV_AMD_PSP_BOOT_DRIVER: UInt = 0x8305u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_INTERFACE_DRIVER"><code>const val SIPAEV_AMD_PSP_INTERFACE_DRIVER: UInt = 0x8306u</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_SFDR_DRIVER"><code>const val SIPAEV_AMD_PSP_SFDR_DRIVER: UInt = 0x8307u</code></div>
+<div class="d" id="SIPAEV_AMD_DRV_SEV"><code>const val SIPAEV_AMD_DRV_SEV: UInt = 0x8308u</code></div>
+<div class="d" id="SIPAEV_AMD_DRV_RAS"><code>const val SIPAEV_AMD_DRV_RAS: UInt = 0x8309u</code></div>
+<div class="d" id="SIPAEV_AMD_DRV_ASD"><code>const val SIPAEV_AMD_DRV_ASD: UInt = 0x830au</code></div>
+<div class="d" id="SIPAEV_AMD_DRV_MFD"><code>const val SIPAEV_AMD_DRV_MFD: UInt = 0x830bu</code></div>
+<div class="d" id="SIPAEV_AMD_DRV_FHP"><code>const val SIPAEV_AMD_DRV_FHP: UInt = 0x830cu</code></div>
+<div class="d" id="SIPAEV_AMD_DRV_SPDM"><code>const val SIPAEV_AMD_DRV_SPDM: UInt = 0x830du</code></div>
+<div class="d" id="SIPAEV_AMD_DRV_PLAT"><code>const val SIPAEV_AMD_DRV_PLAT: UInt = 0x830eu</code></div>
+<div class="d" id="SIPAEV_AMD_DRV_IPKEYMGR"><code>const val SIPAEV_AMD_DRV_IPKEYMGR: UInt = 0x830fu</code></div>
+<div class="d" id="SIPAEV_AMD_PSP_END"><code>const val SIPAEV_AMD_PSP_END: UInt = 0x83ffu</code></div>
+<div class="d" id="SIPAEV_ARM_BASE"><code>const val SIPAEV_ARM_BASE: UInt = 0x9000u</code></div>
+<div class="d" id="SIPAEV_ARM_PCR_SCHEMA"><code>const val SIPAEV_ARM_PCR_SCHEMA: UInt = 0x9001u</code></div>
+<div class="d" id="SIPAEV_ARM_DCE"><code>const val SIPAEV_ARM_DCE: UInt = 0x9002u</code></div>
+<div class="d" id="SIPAEV_ARM_DCE_PUBKEY"><code>const val SIPAEV_ARM_DCE_PUBKEY: UInt = 0x9003u</code></div>
+<div class="d" id="SIPAEV_ARM_DLME"><code>const val SIPAEV_ARM_DLME: UInt = 0x9004u</code></div>
+<div class="d" id="SIPAEV_ARM_DLME_ENTRY_POINT"><code>const val SIPAEV_ARM_DLME_ENTRY_POINT: UInt = 0x9005u</code></div>
+<div class="d" id="SIPAEV_ARM_DEBUG_CONFIG"><code>const val SIPAEV_ARM_DEBUG_CONFIG: UInt = 0x9006u</code></div>
+<div class="d" id="SIPAEV_ARM_NONSECURE_CONFIG"><code>const val SIPAEV_ARM_NONSECURE_CONFIG: UInt = 0x9007u</code></div>
+<div class="d" id="SIPAEV_ARM_DCE_SECONDARY"><code>const val SIPAEV_ARM_DCE_SECONDARY: UInt = 0x9008u</code></div>
+<div class="d" id="SIPAEV_ARM_TZFW"><code>const val SIPAEV_ARM_TZFW: UInt = 0x9009u</code></div>
+<div class="d" id="SIPAEV_ARM_SEPARATOR"><code>const val SIPAEV_ARM_SEPARATOR: UInt = 0x900au</code></div>
+<div class="d" id="SIPAEV_ARM_DLME_PUBKEY"><code>const val SIPAEV_ARM_DLME_PUBKEY: UInt = 0x900bu</code></div>
+<div class="d" id="SIPAEV_ARM_DLME_SVN"><code>const val SIPAEV_ARM_DLME_SVN: UInt = 0x900cu</code></div>
+<div class="d" id="SIPAEV_ARM_NO_ACTION"><code>const val SIPAEV_ARM_NO_ACTION: UInt = 0x900du</code></div>
+<div class="d" id="SIPAEV_ARM_SECURE_INT_DISABLE"><code>const val SIPAEV_ARM_SECURE_INT_DISABLE: UInt = 0x900eu</code></div>
+<div class="d" id="SIPAEVENTTYPE_NONMEASURED"><code>const val SIPAEVENTTYPE_NONMEASURED: UInt = 0x80000000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_AGGREGATION"><code>const val SIPAEVENTTYPE_AGGREGATION: UInt = 0x40000000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_CONTAINER"><code>const val SIPAEVENTTYPE_CONTAINER: UInt = 0x10000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_INFORMATION"><code>const val SIPAEVENTTYPE_INFORMATION: UInt = 0x20000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_ERROR"><code>const val SIPAEVENTTYPE_ERROR: UInt = 0x30000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_PREOSPARAMETER"><code>const val SIPAEVENTTYPE_PREOSPARAMETER: UInt = 0x40000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_OSPARAMETER"><code>const val SIPAEVENTTYPE_OSPARAMETER: UInt = 0x50000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_AUTHORITY"><code>const val SIPAEVENTTYPE_AUTHORITY: UInt = 0x60000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_LOADEDMODULE"><code>const val SIPAEVENTTYPE_LOADEDMODULE: UInt = 0x70000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_TRUSTPOINT"><code>const val SIPAEVENTTYPE_TRUSTPOINT: UInt = 0x80000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_ELAM"><code>const val SIPAEVENTTYPE_ELAM: UInt = 0x90000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_VBS"><code>const val SIPAEVENTTYPE_VBS: UInt = 0xa0000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_KSR"><code>const val SIPAEVENTTYPE_KSR: UInt = 0xb0000u</code></div>
+<div class="d" id="SIPAEVENTTYPE_DRTM"><code>const val SIPAEVENTTYPE_DRTM: UInt = 0xc0000u</code></div>
+<div class="d" id="SIPAERROR_FIRMWAREFAILURE"><code>const val SIPAERROR_FIRMWAREFAILURE: UInt = 0x30001u</code></div>
+<div class="d" id="SIPAERROR_INTERNALFAILURE"><code>const val SIPAERROR_INTERNALFAILURE: UInt = 0x30003u</code></div>
+<div class="d" id="SIPAERROR_HYPERVISORFAILURE"><code>const val SIPAERROR_HYPERVISORFAILURE: UInt = 0x30005u</code></div>
+<div class="d" id="SIPAEVENT_INFORMATION"><code>const val SIPAEVENT_INFORMATION: UInt = 0x20001u</code></div>
+<div class="d" id="SIPAEVENT_BOOTCOUNTER"><code>const val SIPAEVENT_BOOTCOUNTER: UInt = 0x20002u</code></div>
+<div class="d" id="SIPAEVENT_TRANSFER_CONTROL"><code>const val SIPAEVENT_TRANSFER_CONTROL: UInt = 0x20003u</code></div>
+<div class="d" id="SIPAEVENT_APPLICATION_RETURN"><code>const val SIPAEVENT_APPLICATION_RETURN: UInt = 0x20004u</code></div>
+<div class="d" id="SIPAEVENT_BITLOCKER_UNLOCK"><code>const val SIPAEVENT_BITLOCKER_UNLOCK: UInt = 0x20005u</code></div>
+<div class="d" id="SIPAEVENT_EVENTCOUNTER"><code>const val SIPAEVENT_EVENTCOUNTER: UInt = 0x20006u</code></div>
+<div class="d" id="SIPAEVENT_COUNTERID"><code>const val SIPAEVENT_COUNTERID: UInt = 0x20007u</code></div>
+<div class="d" id="SIPAEVENT_MORBIT_NOT_CANCELABLE"><code>const val SIPAEVENT_MORBIT_NOT_CANCELABLE: UInt = 0x20008u</code></div>
+<div class="d" id="SIPAEVENT_APPLICATION_SVN"><code>const val SIPAEVENT_APPLICATION_SVN: UInt = 0x20009u</code></div>
+<div class="d" id="SIPAEVENT_SVN_CHAIN_STATUS"><code>const val SIPAEVENT_SVN_CHAIN_STATUS: UInt = 0x2000au</code></div>
+<div class="d" id="SIPAEVENT_IDK_GENERATION_STATUS"><code>const val SIPAEVENT_IDK_GENERATION_STATUS: UInt = 0x2000cu</code></div>
+<div class="d" id="SIPAEVENT_MORBIT_API_STATUS"><code>const val SIPAEVENT_MORBIT_API_STATUS: UInt = 0x2000bu</code></div>
+<div class="d" id="SIPAEVENT_BOOTDEBUGGING"><code>const val SIPAEVENT_BOOTDEBUGGING: UInt = 0x40001u</code></div>
+<div class="d" id="SIPAEVENT_BOOT_REVOCATION_LIST"><code>const val SIPAEVENT_BOOT_REVOCATION_LIST: UInt = 0x40002u</code></div>
+<div class="d" id="SIPAEVENT_OSKERNELDEBUG"><code>const val SIPAEVENT_OSKERNELDEBUG: UInt = 0x50001u</code></div>
+<div class="d" id="SIPAEVENT_CODEINTEGRITY"><code>const val SIPAEVENT_CODEINTEGRITY: UInt = 0x50002u</code></div>
+<div class="d" id="SIPAEVENT_TESTSIGNING"><code>const val SIPAEVENT_TESTSIGNING: UInt = 0x50003u</code></div>
+<div class="d" id="SIPAEVENT_DATAEXECUTIONPREVENTION"><code>const val SIPAEVENT_DATAEXECUTIONPREVENTION: UInt = 0x50004u</code></div>
+<div class="d" id="SIPAEVENT_SAFEMODE"><code>const val SIPAEVENT_SAFEMODE: UInt = 0x50005u</code></div>
+<div class="d" id="SIPAEVENT_WINPE"><code>const val SIPAEVENT_WINPE: UInt = 0x50006u</code></div>
+<div class="d" id="SIPAEVENT_PHYSICALADDRESSEXTENSION"><code>const val SIPAEVENT_PHYSICALADDRESSEXTENSION: UInt = 0x50007u</code></div>
+<div class="d" id="SIPAEVENT_OSDEVICE"><code>const val SIPAEVENT_OSDEVICE: UInt = 0x50008u</code></div>
+<div class="d" id="SIPAEVENT_SYSTEMROOT"><code>const val SIPAEVENT_SYSTEMROOT: UInt = 0x50009u</code></div>
+<div class="d" id="SIPAEVENT_HYPERVISOR_LAUNCH_TYPE"><code>const val SIPAEVENT_HYPERVISOR_LAUNCH_TYPE: UInt = 0x5000au</code></div>
+<div class="d" id="SIPAEVENT_HYPERVISOR_PATH"><code>const val SIPAEVENT_HYPERVISOR_PATH: UInt = 0x5000bu</code></div>
+<div class="d" id="SIPAEVENT_HYPERVISOR_IOMMU_POLICY"><code>const val SIPAEVENT_HYPERVISOR_IOMMU_POLICY: UInt = 0x5000cu</code></div>
+<div class="d" id="SIPAEVENT_HYPERVISOR_DEBUG"><code>const val SIPAEVENT_HYPERVISOR_DEBUG: UInt = 0x5000du</code></div>
+<div class="d" id="SIPAEVENT_DRIVER_LOAD_POLICY"><code>const val SIPAEVENT_DRIVER_LOAD_POLICY: UInt = 0x5000eu</code></div>
+<div class="d" id="SIPAEVENT_SI_POLICY"><code>const val SIPAEVENT_SI_POLICY: UInt = 0x5000fu</code></div>
+<div class="d" id="SIPAEVENT_HYPERVISOR_MMIO_NX_POLICY"><code>const val SIPAEVENT_HYPERVISOR_MMIO_NX_POLICY: UInt = 0x50010u</code></div>
+<div class="d" id="SIPAEVENT_HYPERVISOR_MSR_FILTER_POLICY"><code>const val SIPAEVENT_HYPERVISOR_MSR_FILTER_POLICY: UInt = 0x50011u</code></div>
+<div class="d" id="SIPAEVENT_VSM_LAUNCH_TYPE"><code>const val SIPAEVENT_VSM_LAUNCH_TYPE: UInt = 0x50012u</code></div>
+<div class="d" id="SIPAEVENT_OS_REVOCATION_LIST"><code>const val SIPAEVENT_OS_REVOCATION_LIST: UInt = 0x50013u</code></div>
+<div class="d" id="SIPAEVENT_SMT_STATUS"><code>const val SIPAEVENT_SMT_STATUS: UInt = 0x50014u</code></div>
+<div class="d" id="SIPAEVENT_VSM_IDK_INFO"><code>const val SIPAEVENT_VSM_IDK_INFO: UInt = 0x50020u</code></div>
+<div class="d" id="SIPAEVENT_FLIGHTSIGNING"><code>const val SIPAEVENT_FLIGHTSIGNING: UInt = 0x50021u</code></div>
+<div class="d" id="SIPAEVENT_PAGEFILE_ENCRYPTION_ENABLED"><code>const val SIPAEVENT_PAGEFILE_ENCRYPTION_ENABLED: UInt = 0x50022u</code></div>
+<div class="d" id="SIPAEVENT_VSM_IDKS_INFO"><code>const val SIPAEVENT_VSM_IDKS_INFO: UInt = 0x50023u</code></div>
+<div class="d" id="SIPAEVENT_HIBERNATION_DISABLED"><code>const val SIPAEVENT_HIBERNATION_DISABLED: UInt = 0x50024u</code></div>
+<div class="d" id="SIPAEVENT_DUMPS_DISABLED"><code>const val SIPAEVENT_DUMPS_DISABLED: UInt = 0x50025u</code></div>
+<div class="d" id="SIPAEVENT_DUMP_ENCRYPTION_ENABLED"><code>const val SIPAEVENT_DUMP_ENCRYPTION_ENABLED: UInt = 0x50026u</code></div>
+<div class="d" id="SIPAEVENT_DUMP_ENCRYPTION_KEY_DIGEST"><code>const val SIPAEVENT_DUMP_ENCRYPTION_KEY_DIGEST: UInt = 0x50027u</code></div>
+<div class="d" id="SIPAEVENT_LSAISO_CONFIG"><code>const val SIPAEVENT_LSAISO_CONFIG: UInt = 0x50028u</code></div>
+<div class="d" id="SIPAEVENT_SBCP_INFO"><code>const val SIPAEVENT_SBCP_INFO: UInt = 0x50029u</code></div>
+<div class="d" id="SIPAEVENT_HYPERVISOR_BOOT_DMA_PROTECTION"><code>const val SIPAEVENT_HYPERVISOR_BOOT_DMA_PROTECTION: UInt = 0x50030u</code></div>
+<div class="d" id="SIPAEVENT_SI_POLICY_SIGNER"><code>const val SIPAEVENT_SI_POLICY_SIGNER: UInt = 0x50031u</code></div>
+<div class="d" id="SIPAEVENT_SI_POLICY_UPDATE_SIGNER"><code>const val SIPAEVENT_SI_POLICY_UPDATE_SIGNER: UInt = 0x50032u</code></div>
+<div class="d" id="SIPAEVENT_REFS_VOLUME_CHECKPOINT_RECORD_CHECKSUM"><code>const val SIPAEVENT_REFS_VOLUME_CHECKPOINT_RECORD_CHECKSUM: UInt = 0x50033u</code></div>
+<div class="d" id="SIPAEVENT_REFS_ROLLBACK_PROTECTION_FROZEN_VOLUME_CHECKSUM"><code>const val SIPAEVENT_REFS_ROLLBACK_PROTECTION_FROZEN_VOLUME_CHECKSUM: UInt = 0x50034u</code></div>
+<div class="d" id="SIPAEVENT_REFS_ROLLBACK_PROTECTION_USER_PAYLOAD_HASH"><code>const val SIPAEVENT_REFS_ROLLBACK_PROTECTION_USER_PAYLOAD_HASH: UInt = 0x50035u</code></div>
+<div class="d" id="SIPAEVENT_REFS_ROLLBACK_PROTECTION_VERIFICATION_SUCCEEDED"><code>const val SIPAEVENT_REFS_ROLLBACK_PROTECTION_VERIFICATION_SUCCEEDED: UInt = 0x50036u</code></div>
+<div class="d" id="SIPAEVENT_REFS_ROLLBACK_PROTECTION_VOLUME_FIRST_EVER_MOUNT"><code>const val SIPAEVENT_REFS_ROLLBACK_PROTECTION_VOLUME_FIRST_EVER_MOUNT: UInt = 0x50037u</code></div>
+<div class="d" id="SIPAEVENT_SI_POLICY_SUPPLEMENTAL_SIGNER"><code>const val SIPAEVENT_SI_POLICY_SUPPLEMENTAL_SIGNER: UInt = 0x50038u</code></div>
+<div class="d" id="SIPAEVENT_SI_POLICY_SUPPLEMENTAL_POLICY"><code>const val SIPAEVENT_SI_POLICY_SUPPLEMENTAL_POLICY: UInt = 0x50039u</code></div>
+<div class="d" id="SIPAEVENT_VSM_SEALED_SI_POLICY"><code>const val SIPAEVENT_VSM_SEALED_SI_POLICY: UInt = 0x5003au</code></div>
+<div class="d" id="SIPAEVENT_VSM_DRTM_KEYROLL_DETECTED"><code>const val SIPAEVENT_VSM_DRTM_KEYROLL_DETECTED: UInt = 0x5003bu</code></div>
+<div class="d" id="SIPAEVENT_VSM_SRTM_UNSEAL_POLICY"><code>const val SIPAEVENT_VSM_SRTM_UNSEAL_POLICY: UInt = 0x5003cu</code></div>
+<div class="d" id="SIPAEVENT_VSM_SRTM_ANTI_ROLLBACK_COUNTER"><code>const val SIPAEVENT_VSM_SRTM_ANTI_ROLLBACK_COUNTER: UInt = 0x5003du</code></div>
+<div class="d" id="SIPAEVENT_REFS_ATTESTATION_SUMMARY"><code>const val SIPAEVENT_REFS_ATTESTATION_SUMMARY: UInt = 0x5003eu</code></div>
+<div class="d" id="SIPAEVENT_VTL1_DUMP_CONFIG"><code>const val SIPAEVENT_VTL1_DUMP_CONFIG: UInt = 0x50040u</code></div>
+<div class="d" id="SIPAEVENT_REFS_ATTESTATION_CERTIFICATE_HEADER_VERSION"><code>const val SIPAEVENT_REFS_ATTESTATION_CERTIFICATE_HEADER_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="SIPAEVENT_REFS_ATTESTATION_SUMMARY_HEADER_VERSION"><code>const val SIPAEVENT_REFS_ATTESTATION_SUMMARY_HEADER_VERSION: UInt = 0x1u</code></div>
+<div class="d" id="SIPAEVENT_NOAUTHORITY"><code>const val SIPAEVENT_NOAUTHORITY: UInt = 0x60001u</code></div>
+<div class="d" id="SIPAEVENT_AUTHORITYPUBKEY"><code>const val SIPAEVENT_AUTHORITYPUBKEY: UInt = 0x60002u</code></div>
+<div class="d" id="SIPAEVENT_FILEPATH"><code>const val SIPAEVENT_FILEPATH: UInt = 0x70001u</code></div>
+<div class="d" id="SIPAEVENT_IMAGESIZE"><code>const val SIPAEVENT_IMAGESIZE: UInt = 0x70002u</code></div>
+<div class="d" id="SIPAEVENT_HASHALGORITHMID"><code>const val SIPAEVENT_HASHALGORITHMID: UInt = 0x70003u</code></div>
+<div class="d" id="SIPAEVENT_AUTHENTICODEHASH"><code>const val SIPAEVENT_AUTHENTICODEHASH: UInt = 0x70004u</code></div>
+<div class="d" id="SIPAEVENT_AUTHORITYISSUER"><code>const val SIPAEVENT_AUTHORITYISSUER: UInt = 0x70005u</code></div>
+<div class="d" id="SIPAEVENT_AUTHORITYSERIAL"><code>const val SIPAEVENT_AUTHORITYSERIAL: UInt = 0x70006u</code></div>
+<div class="d" id="SIPAEVENT_IMAGEBASE"><code>const val SIPAEVENT_IMAGEBASE: UInt = 0x70007u</code></div>
+<div class="d" id="SIPAEVENT_AUTHORITYPUBLISHER"><code>const val SIPAEVENT_AUTHORITYPUBLISHER: UInt = 0x70008u</code></div>
+<div class="d" id="SIPAEVENT_AUTHORITYSHA1THUMBPRINT"><code>const val SIPAEVENT_AUTHORITYSHA1THUMBPRINT: UInt = 0x70009u</code></div>
+<div class="d" id="SIPAEVENT_IMAGEVALIDATED"><code>const val SIPAEVENT_IMAGEVALIDATED: UInt = 0x7000au</code></div>
+<div class="d" id="SIPAEVENT_MODULE_SVN"><code>const val SIPAEVENT_MODULE_SVN: UInt = 0x7000bu</code></div>
+<div class="d" id="SIPAEVENT_MODULE_PLUTON"><code>const val SIPAEVENT_MODULE_PLUTON: UInt = 0x7000cu</code></div>
+<div class="d" id="SIPAEVENT_MODULE_ORIGINAL_FILENAME"><code>const val SIPAEVENT_MODULE_ORIGINAL_FILENAME: UInt = 0x7000du</code></div>
+<div class="d" id="SIPAEVENT_MODULE_VERSION"><code>const val SIPAEVENT_MODULE_VERSION: UInt = 0x7000eu</code></div>
+<div class="d" id="SIPAEVENT_PUBLISHER_OEMNAME"><code>const val SIPAEVENT_PUBLISHER_OEMNAME: UInt = 0x7000fu</code></div>
+<div class="d" id="SIPAEVENT_ELAM_KEYNAME"><code>const val SIPAEVENT_ELAM_KEYNAME: UInt = 0x90001u</code></div>
+<div class="d" id="SIPAEVENT_ELAM_CONFIGURATION"><code>const val SIPAEVENT_ELAM_CONFIGURATION: UInt = 0x90002u</code></div>
+<div class="d" id="SIPAEVENT_ELAM_POLICY"><code>const val SIPAEVENT_ELAM_POLICY: UInt = 0x90003u</code></div>
+<div class="d" id="SIPAEVENT_ELAM_MEASURED"><code>const val SIPAEVENT_ELAM_MEASURED: UInt = 0x90004u</code></div>
+<div class="d" id="SIPAEVENT_VBS_VSM_REQUIRED"><code>const val SIPAEVENT_VBS_VSM_REQUIRED: UInt = 0xa0001u</code></div>
+<div class="d" id="SIPAEVENT_VBS_SECUREBOOT_REQUIRED"><code>const val SIPAEVENT_VBS_SECUREBOOT_REQUIRED: UInt = 0xa0002u</code></div>
+<div class="d" id="SIPAEVENT_VBS_IOMMU_REQUIRED"><code>const val SIPAEVENT_VBS_IOMMU_REQUIRED: UInt = 0xa0003u</code></div>
+<div class="d" id="SIPAEVENT_VBS_MMIO_NX_REQUIRED"><code>const val SIPAEVENT_VBS_MMIO_NX_REQUIRED: UInt = 0xa0004u</code></div>
+<div class="d" id="SIPAEVENT_VBS_MSR_FILTERING_REQUIRED"><code>const val SIPAEVENT_VBS_MSR_FILTERING_REQUIRED: UInt = 0xa0005u</code></div>
+<div class="d" id="SIPAEVENT_VBS_MANDATORY_ENFORCEMENT"><code>const val SIPAEVENT_VBS_MANDATORY_ENFORCEMENT: UInt = 0xa0006u</code></div>
+<div class="d" id="SIPAEVENT_VBS_HVCI_POLICY"><code>const val SIPAEVENT_VBS_HVCI_POLICY: UInt = 0xa0007u</code></div>
+<div class="d" id="SIPAEVENT_VBS_MICROSOFT_BOOT_CHAIN_REQUIRED"><code>const val SIPAEVENT_VBS_MICROSOFT_BOOT_CHAIN_REQUIRED: UInt = 0xa0008u</code></div>
+<div class="d" id="SIPAEVENT_VBS_DUMP_USES_AMEROOT"><code>const val SIPAEVENT_VBS_DUMP_USES_AMEROOT: UInt = 0xa0009u</code></div>
+<div class="d" id="SIPAEVENT_VBS_VSM_NOSECRETS_ENFORCED"><code>const val SIPAEVENT_VBS_VSM_NOSECRETS_ENFORCED: UInt = 0xa000au</code></div>
+<div class="d" id="SIPAEVENT_KSR_SIGNATURE"><code>const val SIPAEVENT_KSR_SIGNATURE: UInt = 0xb0001u</code></div>
+<div class="d" id="SIPAEVENT_DRTM_STATE_AUTH"><code>const val SIPAEVENT_DRTM_STATE_AUTH: UInt = 0xc0001u</code></div>
+<div class="d" id="SIPAEVENT_DRTM_SMM_LEVEL"><code>const val SIPAEVENT_DRTM_SMM_LEVEL: UInt = 0xc0002u</code></div>
+<div class="d" id="SIPAEVENT_DRTM_AMD_SMM_HASH"><code>const val SIPAEVENT_DRTM_AMD_SMM_HASH: UInt = 0xc0003u</code></div>
+<div class="d" id="SIPAEVENT_DRTM_AMD_SMM_SIGNER_KEY"><code>const val SIPAEVENT_DRTM_AMD_SMM_SIGNER_KEY: UInt = 0xc0004u</code></div>
+<div class="d" id="FVEB_UNLOCK_FLAG_NONE"><code>const val FVEB_UNLOCK_FLAG_NONE: UInt = 0x0u</code></div>
+<div class="d" id="FVEB_UNLOCK_FLAG_CACHED"><code>const val FVEB_UNLOCK_FLAG_CACHED: UInt = 0x1u</code></div>
+<div class="d" id="FVEB_UNLOCK_FLAG_MEDIA"><code>const val FVEB_UNLOCK_FLAG_MEDIA: UInt = 0x2u</code></div>
+<div class="d" id="FVEB_UNLOCK_FLAG_TPM"><code>const val FVEB_UNLOCK_FLAG_TPM: UInt = 0x4u</code></div>
+<div class="d" id="FVEB_UNLOCK_FLAG_PIN"><code>const val FVEB_UNLOCK_FLAG_PIN: UInt = 0x10u</code></div>
+<div class="d" id="FVEB_UNLOCK_FLAG_EXTERNAL"><code>const val FVEB_UNLOCK_FLAG_EXTERNAL: UInt = 0x20u</code></div>
+<div class="d" id="FVEB_UNLOCK_FLAG_RECOVERY"><code>const val FVEB_UNLOCK_FLAG_RECOVERY: UInt = 0x40u</code></div>
+<div class="d" id="FVEB_UNLOCK_FLAG_PASSPHRASE"><code>const val FVEB_UNLOCK_FLAG_PASSPHRASE: UInt = 0x80u</code></div>
+<div class="d" id="FVEB_UNLOCK_FLAG_NBP"><code>const val FVEB_UNLOCK_FLAG_NBP: UInt = 0x100u</code></div>
+<div class="d" id="FVEB_UNLOCK_FLAG_AUK_OSFVEINFO"><code>const val FVEB_UNLOCK_FLAG_AUK_OSFVEINFO: UInt = 0x200u</code></div>
+<div class="d" id="OSDEVICE_TYPE_UNKNOWN"><code>const val OSDEVICE_TYPE_UNKNOWN: UInt = 0x0u</code></div>
+<div class="d" id="OSDEVICE_TYPE_BLOCKIO_HARDDISK"><code>const val OSDEVICE_TYPE_BLOCKIO_HARDDISK: UInt = 0x10001u</code></div>
+<div class="d" id="OSDEVICE_TYPE_BLOCKIO_REMOVABLEDISK"><code>const val OSDEVICE_TYPE_BLOCKIO_REMOVABLEDISK: UInt = 0x10002u</code></div>
+<div class="d" id="OSDEVICE_TYPE_BLOCKIO_CDROM"><code>const val OSDEVICE_TYPE_BLOCKIO_CDROM: UInt = 0x10003u</code></div>
+<div class="d" id="OSDEVICE_TYPE_BLOCKIO_PARTITION"><code>const val OSDEVICE_TYPE_BLOCKIO_PARTITION: UInt = 0x10004u</code></div>
+<div class="d" id="OSDEVICE_TYPE_BLOCKIO_FILE"><code>const val OSDEVICE_TYPE_BLOCKIO_FILE: UInt = 0x10005u</code></div>
+<div class="d" id="OSDEVICE_TYPE_BLOCKIO_RAMDISK"><code>const val OSDEVICE_TYPE_BLOCKIO_RAMDISK: UInt = 0x10006u</code></div>
+<div class="d" id="OSDEVICE_TYPE_BLOCKIO_VIRTUALHARDDISK"><code>const val OSDEVICE_TYPE_BLOCKIO_VIRTUALHARDDISK: UInt = 0x10007u</code></div>
+<div class="d" id="OSDEVICE_TYPE_SERIAL"><code>const val OSDEVICE_TYPE_SERIAL: UInt = 0x20000u</code></div>
+<div class="d" id="OSDEVICE_TYPE_UDP"><code>const val OSDEVICE_TYPE_UDP: UInt = 0x30000u</code></div>
+<div class="d" id="OSDEVICE_TYPE_VMBUS"><code>const val OSDEVICE_TYPE_VMBUS: UInt = 0x40000u</code></div>
+<div class="d" id="OSDEVICE_TYPE_COMPOSITE"><code>const val OSDEVICE_TYPE_COMPOSITE: UInt = 0x50000u</code></div>
+<div class="d" id="OSDEVICE_TYPE_CIMFS"><code>const val OSDEVICE_TYPE_CIMFS: UInt = 0x60000u</code></div>
+<div class="d" id="SIPAHDRSIGNATURE"><code>const val SIPAHDRSIGNATURE: UInt = 0x4c434257u</code></div>
+<div class="d" id="SIPALOGVERSION"><code>const val SIPALOGVERSION: UInt = 0x1u</code></div>
+<div class="d" id="SIPAKSRHDRSIGNATURE"><code>const val SIPAKSRHDRSIGNATURE: UInt = 0x4d52534bu</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_ID_SHA_1"><code>const val WBCL_DIGEST_ALG_ID_SHA_1: UInt = 0x4u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_ID_SHA_2_256"><code>const val WBCL_DIGEST_ALG_ID_SHA_2_256: UInt = 0xbu</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_ID_SHA_2_384"><code>const val WBCL_DIGEST_ALG_ID_SHA_2_384: UInt = 0xcu</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_ID_SHA_2_512"><code>const val WBCL_DIGEST_ALG_ID_SHA_2_512: UInt = 0xdu</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_ID_SM3_256"><code>const val WBCL_DIGEST_ALG_ID_SM3_256: UInt = 0x12u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_ID_SHA3_256"><code>const val WBCL_DIGEST_ALG_ID_SHA3_256: UInt = 0x27u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_ID_SHA3_384"><code>const val WBCL_DIGEST_ALG_ID_SHA3_384: UInt = 0x28u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_ID_SHA3_512"><code>const val WBCL_DIGEST_ALG_ID_SHA3_512: UInt = 0x29u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_BITMAP_SHA_1"><code>const val WBCL_DIGEST_ALG_BITMAP_SHA_1: UInt = 0x1u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_BITMAP_SHA_2_256"><code>const val WBCL_DIGEST_ALG_BITMAP_SHA_2_256: UInt = 0x2u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_BITMAP_SHA_2_384"><code>const val WBCL_DIGEST_ALG_BITMAP_SHA_2_384: UInt = 0x4u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_BITMAP_SHA_2_512"><code>const val WBCL_DIGEST_ALG_BITMAP_SHA_2_512: UInt = 0x8u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_BITMAP_SM3_256"><code>const val WBCL_DIGEST_ALG_BITMAP_SM3_256: UInt = 0x10u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_BITMAP_SHA3_256"><code>const val WBCL_DIGEST_ALG_BITMAP_SHA3_256: UInt = 0x20u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_BITMAP_SHA3_384"><code>const val WBCL_DIGEST_ALG_BITMAP_SHA3_384: UInt = 0x40u</code></div>
+<div class="d" id="WBCL_DIGEST_ALG_BITMAP_SHA3_512"><code>const val WBCL_DIGEST_ALG_BITMAP_SHA3_512: UInt = 0x80u</code></div>
+<div class="d" id="MAX_PLUTON_UPGRADE_FILENAME_LENGTH"><code>const val MAX_PLUTON_UPGRADE_FILENAME_LENGTH: UInt = 0x40u</code></div>
+<div class="d" id="WBCL_MAX_PLUTON_UPGRADE_HASH_LEN"><code>const val WBCL_MAX_PLUTON_UPGRADE_HASH_LEN: UInt = 0x40u</code></div>
+<div class="d" id="WBCL_HASH_LEN_SHA1"><code>const val WBCL_HASH_LEN_SHA1: UInt = 0x14u</code></div>
+<div class="d" id="FILTERSPECV4"><code>const val FILTERSPECV4: Int = 1</code></div>
+<div class="d" id="FILTERSPECV6"><code>const val FILTERSPECV6: Int = 2</code></div>
+<div class="d" id="FILTERSPECV6_FLOW"><code>const val FILTERSPECV6_FLOW: Int = 3</code></div>
+<div class="d" id="FILTERSPECV4_GPI"><code>const val FILTERSPECV4_GPI: Int = 4</code></div>
+<div class="d" id="FILTERSPECV6_GPI"><code>const val FILTERSPECV6_GPI: Int = 5</code></div>
+<div class="d" id="FILTERSPEC_END"><code>const val FILTERSPEC_END: Int = 6</code></div>
+<div class="d" id="QOSFlowRateNotApplicable"><code>const val QOSFlowRateNotApplicable: Int = 0</code></div>
+<div class="d" id="QOSFlowRateContentChange"><code>const val QOSFlowRateContentChange: Int = 1</code></div>
+<div class="d" id="QOSFlowRateCongestion"><code>const val QOSFlowRateCongestion: Int = 2</code></div>
+<div class="d" id="QOSFlowRateHigherContentEncoding"><code>const val QOSFlowRateHigherContentEncoding: Int = 3</code></div>
+<div class="d" id="QOSFlowRateUserCaused"><code>const val QOSFlowRateUserCaused: Int = 4</code></div>
+<div class="d" id="QOSNotifyCongested"><code>const val QOSNotifyCongested: Int = 0</code></div>
+<div class="d" id="QOSNotifyUncongested"><code>const val QOSNotifyUncongested: Int = 1</code></div>
+<div class="d" id="QOSNotifyAvailable"><code>const val QOSNotifyAvailable: Int = 2</code></div>
+<div class="d" id="QOSQueryFlowFundamentals"><code>const val QOSQueryFlowFundamentals: Int = 0</code></div>
+<div class="d" id="QOSQueryPacketPriority"><code>const val QOSQueryPacketPriority: Int = 1</code></div>
+<div class="d" id="QOSQueryOutgoingRate"><code>const val QOSQueryOutgoingRate: Int = 2</code></div>
+<div class="d" id="QOSSetTrafficType"><code>const val QOSSetTrafficType: Int = 0</code></div>
+<div class="d" id="QOSSetOutgoingRate"><code>const val QOSSetOutgoingRate: Int = 1</code></div>
+<div class="d" id="QOSSetOutgoingDSCPValue"><code>const val QOSSetOutgoingDSCPValue: Int = 2</code></div>
+<div class="d" id="QOSShapeOnly"><code>const val QOSShapeOnly: Int = 0</code></div>
+<div class="d" id="QOSShapeAndMark"><code>const val QOSShapeAndMark: Int = 1</code></div>
+<div class="d" id="QOSUseNonConformantMarkings"><code>const val QOSUseNonConformantMarkings: Int = 2</code></div>
+<div class="d" id="QOSTrafficTypeBestEffort"><code>const val QOSTrafficTypeBestEffort: Int = 0</code></div>
+<div class="d" id="QOSTrafficTypeBackground"><code>const val QOSTrafficTypeBackground: Int = 1</code></div>
+<div class="d" id="QOSTrafficTypeExcellentEffort"><code>const val QOSTrafficTypeExcellentEffort: Int = 2</code></div>
+<div class="d" id="QOSTrafficTypeAudioVideo"><code>const val QOSTrafficTypeAudioVideo: Int = 3</code></div>
+<div class="d" id="QOSTrafficTypeVoice"><code>const val QOSTrafficTypeVoice: Int = 4</code></div>
+<div class="d" id="QOSTrafficTypeControl"><code>const val QOSTrafficTypeControl: Int = 5</code></div>
+<div class="d" id="SIPAEVENT_REFS_ATTESTATION_ATTESTED_TYPE_NONE"><code>const val SIPAEVENT_REFS_ATTESTATION_ATTESTED_TYPE_NONE: Int = 0</code></div>
+<div class="d" id="SIPAEVENT_REFS_ATTESTATION_ATTESTED_TYPE_CERTIFICATE"><code>const val SIPAEVENT_REFS_ATTESTATION_ATTESTED_TYPE_CERTIFICATE: Int = 1</code></div>
+<div class="d" id="SIPAEVENT_REFS_ATTESTATION_ATTESTED_TYPE_TPM"><code>const val SIPAEVENT_REFS_ATTESTATION_ATTESTED_TYPE_TPM: Int = 2</code></div>
+<div class="d" id="SIPAEVENT_REFS_ATTESTATION_ATTESTED_TYPE_KEY_RING"><code>const val SIPAEVENT_REFS_ATTESTATION_ATTESTED_TYPE_KEY_RING: Int = 4</code></div>
+</main>
+</body>
+</html>

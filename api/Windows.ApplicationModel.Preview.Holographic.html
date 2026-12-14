@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.ApplicationModel.Preview.Holographic</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.ApplicationModel.Preview.Holographic</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-applicationmodel-preview-holographic:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.applicationmodel.preview.holographic.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.applicationmodel.preview.holographic">Microsoft's documentation of Windows.ApplicationModel.Preview.Holographic</a></p>
+<h2>Types</h2>
+<div class="d" id="HolographicApplicationPreview"><code>class HolographicApplicationPreview(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Preview.Holographic.HolographicApplicationPreview">Microsoft</a><ul><li><code>HolographicApplicationPreview.isCurrentViewPresentedOnHolographicDisplay(): Boolean</code></li><li><code>HolographicApplicationPreview.isHolographicActivation(activatedEventArgs: Inspectable?): Boolean</code></li></ul></div>
+<div class="d" id="HolographicKeyboardPlacementOverridePreview"><code>class HolographicKeyboardPlacementOverridePreview(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.ApplicationModel.Preview.Holographic.HolographicKeyboardPlacementOverridePreview">Microsoft</a><ul><li><code>fun setPlacementOverride(coordinateSystem: windows.perception.spatial.SpatialCoordinateSystem?, topCenterPosition: windows.foundation.numerics.Vector3, normal: windows.foundation.numerics.Vector3): Unit</code></li><li><code>fun setPlacementOverride(coordinateSystem: windows.perception.spatial.SpatialCoordinateSystem?, topCenterPosition: windows.foundation.numerics.Vector3, normal: windows.foundation.numerics.Vector3, maxSize: windows.foundation.numerics.Vector2): Unit</code></li><li><code>fun resetPlacementOverride(): Unit</code></li><li><code>HolographicKeyboardPlacementOverridePreview.IID: CValue&lt;GUID&gt;</code></li><li><code>HolographicKeyboardPlacementOverridePreview.getForCurrentView(): windows.applicationmodel.preview.holographic.HolographicKeyboardPlacementOverridePreview?</code></li></ul></div>
+</main>
+</body>
+</html>

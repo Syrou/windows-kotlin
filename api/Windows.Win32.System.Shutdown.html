@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Shutdown</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Shutdown</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-shutdown:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.shutdown.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="EXIT_WINDOWS_FLAGS"><code>typealias EXIT_WINDOWS_FLAGS = UInt</code></div>
+<div class="d" id="SHUTDOWN_FLAGS"><code>typealias SHUTDOWN_FLAGS = UInt</code></div>
+<div class="d" id="SHUTDOWN_REASON"><code>typealias SHUTDOWN_REASON = UInt</code></div>
+<h2>Functions</h2>
+<div class="d" id="InitiateSystemShutdownA"><code>fun InitiateSystemShutdownA(lpMachineName: CPointer&lt;*&gt;?, lpMessage: CPointer&lt;*&gt;?, dwTimeout: UInt, bForceAppsClosed: Int, bRebootAfterShutdown: Int): Int<br>fun InitiateSystemShutdownA(lpMachineName: CValuesRef&lt;*&gt;?, lpMessage: CValuesRef&lt;*&gt;?, dwTimeout: UInt, bForceAppsClosed: Int, bRebootAfterShutdown: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-initiatesystemshutdowna">Microsoft</a></div>
+<div class="d" id="InitiateSystemShutdownW"><code>fun InitiateSystemShutdownW(lpMachineName: CPointer&lt;*&gt;?, lpMessage: CPointer&lt;*&gt;?, dwTimeout: UInt, bForceAppsClosed: Int, bRebootAfterShutdown: Int): Int<br>fun InitiateSystemShutdownW(lpMachineName: CValuesRef&lt;*&gt;?, lpMessage: CValuesRef&lt;*&gt;?, dwTimeout: UInt, bForceAppsClosed: Int, bRebootAfterShutdown: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-initiatesystemshutdownw">Microsoft</a></div>
+<div class="d" id="AbortSystemShutdownA"><code>fun AbortSystemShutdownA(lpMachineName: CPointer&lt;*&gt;?): Int<br>fun AbortSystemShutdownA(lpMachineName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-abortsystemshutdowna">Microsoft</a></div>
+<div class="d" id="AbortSystemShutdownW"><code>fun AbortSystemShutdownW(lpMachineName: CPointer&lt;*&gt;?): Int<br>fun AbortSystemShutdownW(lpMachineName: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-abortsystemshutdownw">Microsoft</a></div>
+<div class="d" id="InitiateSystemShutdownExA"><code>fun InitiateSystemShutdownExA(lpMachineName: CPointer&lt;*&gt;?, lpMessage: CPointer&lt;*&gt;?, dwTimeout: UInt, bForceAppsClosed: Int, bRebootAfterShutdown: Int, dwReason: UInt): Int<br>fun InitiateSystemShutdownExA(lpMachineName: CValuesRef&lt;*&gt;?, lpMessage: CValuesRef&lt;*&gt;?, dwTimeout: UInt, bForceAppsClosed: Int, bRebootAfterShutdown: Int, dwReason: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-initiatesystemshutdownexa">Microsoft</a></div>
+<div class="d" id="InitiateSystemShutdownExW"><code>fun InitiateSystemShutdownExW(lpMachineName: CPointer&lt;*&gt;?, lpMessage: CPointer&lt;*&gt;?, dwTimeout: UInt, bForceAppsClosed: Int, bRebootAfterShutdown: Int, dwReason: UInt): Int<br>fun InitiateSystemShutdownExW(lpMachineName: CValuesRef&lt;*&gt;?, lpMessage: CValuesRef&lt;*&gt;?, dwTimeout: UInt, bForceAppsClosed: Int, bRebootAfterShutdown: Int, dwReason: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-initiatesystemshutdownexw">Microsoft</a></div>
+<div class="d" id="InitiateShutdownA"><code>fun InitiateShutdownA(lpMachineName: CPointer&lt;*&gt;?, lpMessage: CPointer&lt;*&gt;?, dwGracePeriod: UInt, dwShutdownFlags: UInt, dwReason: UInt): UInt<br>fun InitiateShutdownA(lpMachineName: CValuesRef&lt;*&gt;?, lpMessage: CValuesRef&lt;*&gt;?, dwGracePeriod: UInt, dwShutdownFlags: UInt, dwReason: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-initiateshutdowna">Microsoft</a></div>
+<div class="d" id="InitiateShutdownW"><code>fun InitiateShutdownW(lpMachineName: CPointer&lt;*&gt;?, lpMessage: CPointer&lt;*&gt;?, dwGracePeriod: UInt, dwShutdownFlags: UInt, dwReason: UInt): UInt<br>fun InitiateShutdownW(lpMachineName: CValuesRef&lt;*&gt;?, lpMessage: CValuesRef&lt;*&gt;?, dwGracePeriod: UInt, dwShutdownFlags: UInt, dwReason: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-initiateshutdownw">Microsoft</a></div>
+<div class="d" id="CheckForHiberboot"><code>fun CheckForHiberboot(pHiberboot: CPointer&lt;*&gt;?, bClearFlag: UByte): UInt<br>fun CheckForHiberboot(pHiberboot: CValuesRef&lt;*&gt;?, bClearFlag: UByte): UInt</code></div>
+<div class="d" id="ExitWindowsEx"><code>fun ExitWindowsEx(uFlags: UInt, dwReason: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-exitwindowsex">Microsoft</a></div>
+<div class="d" id="LockWorkStation"><code>fun LockWorkStation(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-lockworkstation">Microsoft</a></div>
+<div class="d" id="ShutdownBlockReasonCreate"><code>fun ShutdownBlockReasonCreate(hWnd: CPointer&lt;*&gt;?, pwszReason: CPointer&lt;*&gt;?): Int<br>fun ShutdownBlockReasonCreate(hWnd: CValuesRef&lt;*&gt;?, pwszReason: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-shutdownblockreasoncreate">Microsoft</a></div>
+<div class="d" id="ShutdownBlockReasonQuery"><code>fun ShutdownBlockReasonQuery(hWnd: CPointer&lt;*&gt;?, pwszBuff: CPointer&lt;*&gt;?, pcchBuff: CPointer&lt;*&gt;?): Int<br>fun ShutdownBlockReasonQuery(hWnd: CValuesRef&lt;*&gt;?, pwszBuff: CValuesRef&lt;*&gt;?, pcchBuff: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-shutdownblockreasonquery">Microsoft</a></div>
+<div class="d" id="ShutdownBlockReasonDestroy"><code>fun ShutdownBlockReasonDestroy(hWnd: CPointer&lt;*&gt;?): Int<br>fun ShutdownBlockReasonDestroy(hWnd: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-shutdownblockreasondestroy">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="MAX_REASON_NAME_LEN"><code>const val MAX_REASON_NAME_LEN: UInt = 0x40u</code></div>
+<div class="d" id="MAX_REASON_DESC_LEN"><code>const val MAX_REASON_DESC_LEN: UInt = 0x100u</code></div>
+<div class="d" id="MAX_REASON_BUGID_LEN"><code>const val MAX_REASON_BUGID_LEN: UInt = 0x20u</code></div>
+<div class="d" id="MAX_REASON_COMMENT_LEN"><code>const val MAX_REASON_COMMENT_LEN: UInt = 0x200u</code></div>
+<div class="d" id="SHUTDOWN_TYPE_LEN"><code>const val SHUTDOWN_TYPE_LEN: UInt = 0x20u</code></div>
+<div class="d" id="POLICY_SHOWREASONUI_NEVER"><code>const val POLICY_SHOWREASONUI_NEVER: UInt = 0x0u</code></div>
+<div class="d" id="POLICY_SHOWREASONUI_ALWAYS"><code>const val POLICY_SHOWREASONUI_ALWAYS: UInt = 0x1u</code></div>
+<div class="d" id="POLICY_SHOWREASONUI_WORKSTATIONONLY"><code>const val POLICY_SHOWREASONUI_WORKSTATIONONLY: UInt = 0x2u</code></div>
+<div class="d" id="POLICY_SHOWREASONUI_SERVERONLY"><code>const val POLICY_SHOWREASONUI_SERVERONLY: UInt = 0x3u</code></div>
+<div class="d" id="SNAPSHOT_POLICY_NEVER"><code>const val SNAPSHOT_POLICY_NEVER: UInt = 0x0u</code></div>
+<div class="d" id="SNAPSHOT_POLICY_ALWAYS"><code>const val SNAPSHOT_POLICY_ALWAYS: UInt = 0x1u</code></div>
+<div class="d" id="SNAPSHOT_POLICY_UNPLANNED"><code>const val SNAPSHOT_POLICY_UNPLANNED: UInt = 0x2u</code></div>
+<div class="d" id="MAX_NUM_REASONS"><code>const val MAX_NUM_REASONS: UInt = 0x100u</code></div>
+<div class="d" id="EWX_LOGOFF"><code>const val EWX_LOGOFF: UInt = 0x0u</code></div>
+<div class="d" id="EWX_SHUTDOWN"><code>const val EWX_SHUTDOWN: UInt = 0x1u</code></div>
+<div class="d" id="EWX_REBOOT"><code>const val EWX_REBOOT: UInt = 0x2u</code></div>
+<div class="d" id="EWX_FORCE"><code>const val EWX_FORCE: UInt = 0x4u</code></div>
+<div class="d" id="EWX_POWEROFF"><code>const val EWX_POWEROFF: UInt = 0x8u</code></div>
+<div class="d" id="EWX_FORCEIFHUNG"><code>const val EWX_FORCEIFHUNG: UInt = 0x10u</code></div>
+<div class="d" id="EWX_QUICKRESOLVE"><code>const val EWX_QUICKRESOLVE: UInt = 0x20u</code></div>
+<div class="d" id="EWX_RESTARTAPPS"><code>const val EWX_RESTARTAPPS: UInt = 0x40u</code></div>
+<div class="d" id="EWX_HYBRID_SHUTDOWN"><code>const val EWX_HYBRID_SHUTDOWN: UInt = 0x400000u</code></div>
+<div class="d" id="EWX_BOOTOPTIONS"><code>const val EWX_BOOTOPTIONS: UInt = 0x1000000u</code></div>
+<div class="d" id="EWX_ARSO"><code>const val EWX_ARSO: UInt = 0x4000000u</code></div>
+<div class="d" id="EWX_CHECK_SAFE_FOR_SERVER"><code>const val EWX_CHECK_SAFE_FOR_SERVER: UInt = 0x8000000u</code></div>
+<div class="d" id="EWX_SYSTEM_INITIATED"><code>const val EWX_SYSTEM_INITIATED: UInt = 0x10000000u</code></div>
+<div class="d" id="SHUTDOWN_FORCE_OTHERS"><code>const val SHUTDOWN_FORCE_OTHERS: UInt = 0x1u</code></div>
+<div class="d" id="SHUTDOWN_FORCE_SELF"><code>const val SHUTDOWN_FORCE_SELF: UInt = 0x2u</code></div>
+<div class="d" id="SHUTDOWN_RESTART"><code>const val SHUTDOWN_RESTART: UInt = 0x4u</code></div>
+<div class="d" id="SHUTDOWN_POWEROFF"><code>const val SHUTDOWN_POWEROFF: UInt = 0x8u</code></div>
+<div class="d" id="SHUTDOWN_NOREBOOT"><code>const val SHUTDOWN_NOREBOOT: UInt = 0x10u</code></div>
+<div class="d" id="SHUTDOWN_GRACE_OVERRIDE"><code>const val SHUTDOWN_GRACE_OVERRIDE: UInt = 0x20u</code></div>
+<div class="d" id="SHUTDOWN_INSTALL_UPDATES"><code>const val SHUTDOWN_INSTALL_UPDATES: UInt = 0x40u</code></div>
+<div class="d" id="SHUTDOWN_RESTARTAPPS"><code>const val SHUTDOWN_RESTARTAPPS: UInt = 0x80u</code></div>
+<div class="d" id="SHUTDOWN_SKIP_SVC_PRESHUTDOWN"><code>const val SHUTDOWN_SKIP_SVC_PRESHUTDOWN: UInt = 0x100u</code></div>
+<div class="d" id="SHUTDOWN_HYBRID"><code>const val SHUTDOWN_HYBRID: UInt = 0x200u</code></div>
+<div class="d" id="SHUTDOWN_RESTART_BOOTOPTIONS"><code>const val SHUTDOWN_RESTART_BOOTOPTIONS: UInt = 0x400u</code></div>
+<div class="d" id="SHUTDOWN_SOFT_REBOOT"><code>const val SHUTDOWN_SOFT_REBOOT: UInt = 0x800u</code></div>
+<div class="d" id="SHUTDOWN_MOBILE_UI"><code>const val SHUTDOWN_MOBILE_UI: UInt = 0x1000u</code></div>
+<div class="d" id="SHUTDOWN_ARSO"><code>const val SHUTDOWN_ARSO: UInt = 0x2000u</code></div>
+<div class="d" id="SHUTDOWN_CHECK_SAFE_FOR_SERVER"><code>const val SHUTDOWN_CHECK_SAFE_FOR_SERVER: UInt = 0x4000u</code></div>
+<div class="d" id="SHUTDOWN_VAIL_CONTAINER"><code>const val SHUTDOWN_VAIL_CONTAINER: UInt = 0x8000u</code></div>
+<div class="d" id="SHUTDOWN_SYSTEM_INITIATED"><code>const val SHUTDOWN_SYSTEM_INITIATED: UInt = 0x10000u</code></div>
+<div class="d" id="SHUTDOWN_UPDATE_POWEROFF"><code>const val SHUTDOWN_UPDATE_POWEROFF: UInt = 0x20000u</code></div>
+<div class="d" id="SHTDN_REASON_NONE"><code>const val SHTDN_REASON_NONE: UInt = 0x0u</code></div>
+<div class="d" id="SHTDN_REASON_FLAG_COMMENT_REQUIRED"><code>const val SHTDN_REASON_FLAG_COMMENT_REQUIRED: UInt = 0x1000000u</code></div>
+<div class="d" id="SHTDN_REASON_FLAG_DIRTY_PROBLEM_ID_REQUIRED"><code>const val SHTDN_REASON_FLAG_DIRTY_PROBLEM_ID_REQUIRED: UInt = 0x2000000u</code></div>
+<div class="d" id="SHTDN_REASON_FLAG_CLEAN_UI"><code>const val SHTDN_REASON_FLAG_CLEAN_UI: UInt = 0x4000000u</code></div>
+<div class="d" id="SHTDN_REASON_FLAG_DIRTY_UI"><code>const val SHTDN_REASON_FLAG_DIRTY_UI: UInt = 0x8000000u</code></div>
+<div class="d" id="SHTDN_REASON_FLAG_MOBILE_UI_RESERVED"><code>const val SHTDN_REASON_FLAG_MOBILE_UI_RESERVED: UInt = 0x10000000u</code></div>
+<div class="d" id="SHTDN_REASON_FLAG_USER_DEFINED"><code>const val SHTDN_REASON_FLAG_USER_DEFINED: UInt = 0x40000000u</code></div>
+<div class="d" id="SHTDN_REASON_FLAG_PLANNED"><code>const val SHTDN_REASON_FLAG_PLANNED: UInt = 0x80000000u</code></div>
+<div class="d" id="SHTDN_REASON_MAJOR_OTHER"><code>const val SHTDN_REASON_MAJOR_OTHER: UInt = 0x0u</code></div>
+<div class="d" id="SHTDN_REASON_MAJOR_NONE"><code>const val SHTDN_REASON_MAJOR_NONE: UInt = 0x0u</code></div>
+<div class="d" id="SHTDN_REASON_MAJOR_HARDWARE"><code>const val SHTDN_REASON_MAJOR_HARDWARE: UInt = 0x10000u</code></div>
+<div class="d" id="SHTDN_REASON_MAJOR_OPERATINGSYSTEM"><code>const val SHTDN_REASON_MAJOR_OPERATINGSYSTEM: UInt = 0x20000u</code></div>
+<div class="d" id="SHTDN_REASON_MAJOR_SOFTWARE"><code>const val SHTDN_REASON_MAJOR_SOFTWARE: UInt = 0x30000u</code></div>
+<div class="d" id="SHTDN_REASON_MAJOR_APPLICATION"><code>const val SHTDN_REASON_MAJOR_APPLICATION: UInt = 0x40000u</code></div>
+<div class="d" id="SHTDN_REASON_MAJOR_SYSTEM"><code>const val SHTDN_REASON_MAJOR_SYSTEM: UInt = 0x50000u</code></div>
+<div class="d" id="SHTDN_REASON_MAJOR_POWER"><code>const val SHTDN_REASON_MAJOR_POWER: UInt = 0x60000u</code></div>
+<div class="d" id="SHTDN_REASON_MAJOR_LEGACY_API"><code>const val SHTDN_REASON_MAJOR_LEGACY_API: UInt = 0x70000u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_OTHER"><code>const val SHTDN_REASON_MINOR_OTHER: UInt = 0x0u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_NONE"><code>const val SHTDN_REASON_MINOR_NONE: UInt = 0xffu</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_MAINTENANCE"><code>const val SHTDN_REASON_MINOR_MAINTENANCE: UInt = 0x1u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_INSTALLATION"><code>const val SHTDN_REASON_MINOR_INSTALLATION: UInt = 0x2u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_UPGRADE"><code>const val SHTDN_REASON_MINOR_UPGRADE: UInt = 0x3u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_RECONFIG"><code>const val SHTDN_REASON_MINOR_RECONFIG: UInt = 0x4u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_HUNG"><code>const val SHTDN_REASON_MINOR_HUNG: UInt = 0x5u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_UNSTABLE"><code>const val SHTDN_REASON_MINOR_UNSTABLE: UInt = 0x6u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_DISK"><code>const val SHTDN_REASON_MINOR_DISK: UInt = 0x7u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_PROCESSOR"><code>const val SHTDN_REASON_MINOR_PROCESSOR: UInt = 0x8u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_NETWORKCARD"><code>const val SHTDN_REASON_MINOR_NETWORKCARD: UInt = 0x9u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_POWER_SUPPLY"><code>const val SHTDN_REASON_MINOR_POWER_SUPPLY: UInt = 0xau</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_CORDUNPLUGGED"><code>const val SHTDN_REASON_MINOR_CORDUNPLUGGED: UInt = 0xbu</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_ENVIRONMENT"><code>const val SHTDN_REASON_MINOR_ENVIRONMENT: UInt = 0xcu</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_HARDWARE_DRIVER"><code>const val SHTDN_REASON_MINOR_HARDWARE_DRIVER: UInt = 0xdu</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_OTHERDRIVER"><code>const val SHTDN_REASON_MINOR_OTHERDRIVER: UInt = 0xeu</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_BLUESCREEN"><code>const val SHTDN_REASON_MINOR_BLUESCREEN: UInt = 0xfu</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_SERVICEPACK"><code>const val SHTDN_REASON_MINOR_SERVICEPACK: UInt = 0x10u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_HOTFIX"><code>const val SHTDN_REASON_MINOR_HOTFIX: UInt = 0x11u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_SECURITYFIX"><code>const val SHTDN_REASON_MINOR_SECURITYFIX: UInt = 0x12u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_SECURITY"><code>const val SHTDN_REASON_MINOR_SECURITY: UInt = 0x13u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_NETWORK_CONNECTIVITY"><code>const val SHTDN_REASON_MINOR_NETWORK_CONNECTIVITY: UInt = 0x14u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_WMI"><code>const val SHTDN_REASON_MINOR_WMI: UInt = 0x15u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_SERVICEPACK_UNINSTALL"><code>const val SHTDN_REASON_MINOR_SERVICEPACK_UNINSTALL: UInt = 0x16u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_HOTFIX_UNINSTALL"><code>const val SHTDN_REASON_MINOR_HOTFIX_UNINSTALL: UInt = 0x17u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_SECURITYFIX_UNINSTALL"><code>const val SHTDN_REASON_MINOR_SECURITYFIX_UNINSTALL: UInt = 0x18u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_MMC"><code>const val SHTDN_REASON_MINOR_MMC: UInt = 0x19u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_SYSTEMRESTORE"><code>const val SHTDN_REASON_MINOR_SYSTEMRESTORE: UInt = 0x1au</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_TERMSRV"><code>const val SHTDN_REASON_MINOR_TERMSRV: UInt = 0x20u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_DC_PROMOTION"><code>const val SHTDN_REASON_MINOR_DC_PROMOTION: UInt = 0x21u</code></div>
+<div class="d" id="SHTDN_REASON_MINOR_DC_DEMOTION"><code>const val SHTDN_REASON_MINOR_DC_DEMOTION: UInt = 0x22u</code></div>
+<div class="d" id="SHTDN_REASON_UNKNOWN"><code>const val SHTDN_REASON_UNKNOWN: UInt = 0xffu</code></div>
+<div class="d" id="SHTDN_REASON_LEGACY_API"><code>const val SHTDN_REASON_LEGACY_API: UInt = 0x80070000u</code></div>
+<div class="d" id="SHTDN_REASON_VALID_BIT_MASK"><code>const val SHTDN_REASON_VALID_BIT_MASK: UInt = 0xc0ffffffu</code></div>
+</main>
+</body>
+</html>

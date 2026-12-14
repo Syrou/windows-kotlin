@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Management.Workplace</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Management.Workplace</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-management-workplace:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.management.workplace.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.management.workplace">Microsoft's documentation of Windows.Management.Workplace</a></p>
+<h2>Types</h2>
+<div class="d" id="MdmPolicy"><code>class MdmPolicy(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Management.Workplace.MdmPolicy">Microsoft</a><ul><li><code>MdmPolicy.getMessagingSyncPolicy(): Int</code></li><li><code>MdmPolicy.isBrowserAllowed(): Boolean</code></li><li><code>MdmPolicy.isCameraAllowed(): Boolean</code></li><li><code>MdmPolicy.isMicrosoftAccountAllowed(): Boolean</code></li><li><code>MdmPolicy.isStoreAllowed(): Boolean</code></li></ul></div>
+<div class="d" id="MessagingSyncPolicy"><code>object MessagingSyncPolicy</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Management.Workplace.MessagingSyncPolicy">Microsoft</a><ul><li><code>const val Disallowed: Int = 0</code></li><li><code>const val Allowed: Int = 1</code></li><li><code>const val Required: Int = 2</code></li></ul></div>
+<div class="d" id="WorkplaceSettings"><code>class WorkplaceSettings(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Management.Workplace.WorkplaceSettings">Microsoft</a><ul><li><code>WorkplaceSettings.isMicrosoftAccountOptional: Boolean</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.AI.Actions.Hosting</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.AI.Actions.Hosting</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-ai-actions:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.ai.actions.hosting.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.ai.actions.hosting">Microsoft's documentation of Windows.AI.Actions.Hosting</a></p>
+<h2>Types</h2>
+<div class="d" id="ActionCatalog"><code>class ActionCatalog(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Actions.Hosting.ActionCatalog">Microsoft</a><ul><li><code>fun onChanged(handler: (windows.ai.actions.hosting.ActionCatalog?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>fun close(): Unit</code></li><li><code>ActionCatalog.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ActionDefinition"><code>class ActionDefinition(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Actions.Hosting.ActionDefinition">Microsoft</a><ul><li><code>val id: String</code></li><li><code>val description: String</code></li><li><code>val iconFullPath: String</code></li><li><code>val packageFamilyName: String</code></li><li><code>val displaysUI: Boolean</code></li><li><code>val usesGenerativeAI: Boolean</code></li><li><code>val schemaVersion: UInt</code></li><li><code>val packageRelativeApplicationId: String</code></li><li><code>val isCurrentlyAvailable: Boolean</code></li><li><code>fun getIconFullPath(qualifierValues: windows.foundation.collections.PropertySet?): String</code></li><li><code>fun close(): Unit</code></li><li><code>ActionDefinition.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ActionEntityRegistrationInfo"><code>class ActionEntityRegistrationInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Actions.Hosting.ActionEntityRegistrationInfo">Microsoft</a><ul><li><code>var name: String</code></li><li><code>var kind: Int</code></li><li><code>fun close(): Unit</code></li><li><code>ActionEntityRegistrationInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ActionInstance"><code>class ActionInstance(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Actions.Hosting.ActionInstance">Microsoft</a><ul><li><code>val displayInfo: windows.ai.actions.hosting.ActionInstanceDisplayInfo?</code></li><li><code>val definition: windows.ai.actions.hosting.ActionDefinition?</code></li><li><code>val context: windows.ai.actions.ActionInvocationContext?</code></li><li><code>ActionInstance.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ActionInstanceDisplayInfo"><code>class ActionInstanceDisplayInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Actions.Hosting.ActionInstanceDisplayInfo">Microsoft</a><ul><li><code>val description: String</code></li><li><code>ActionInstanceDisplayInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="ActionOverload"><code>class ActionOverload(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.AI.Actions.Hosting.ActionOverload">Microsoft</a><ul><li><code>val descriptionTemplate: String</code></li><li><code>fun getSupportsFeedback(): Boolean</code></li><li><code>fun close(): Unit</code></li><li><code>ActionOverload.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Devices.Lights</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Devices.Lights</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-devices-lights:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.devices.lights.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.devices.lights">Microsoft's documentation of Windows.Devices.Lights</a></p>
+<h2>Types</h2>
+<div class="d" id="Lamp"><code>class Lamp(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Lights.Lamp">Microsoft</a><ul><li><code>val deviceId: String</code></li><li><code>var isEnabled: Boolean</code></li><li><code>var brightnessLevel: Float</code></li><li><code>val isColorSettable: Boolean</code></li><li><code>var color: windows.ui.Color</code></li><li><code>fun onAvailabilityChanged(handler: (windows.devices.lights.Lamp?, windows.devices.lights.LampAvailabilityChangedEventArgs?) -&gt; Unit): AutoCloseable</code></li><li><code>fun close(): Unit</code></li><li><code>Lamp.IID: CValue&lt;GUID&gt;</code></li><li><code>Lamp.getDeviceSelector(): String</code></li></ul></div>
+<div class="d" id="LampArray"><code>class LampArray(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Lights.LampArray">Microsoft</a><ul><li><code>val deviceId: String</code></li><li><code>val hardwareVendorId: UShort</code></li><li><code>val hardwareProductId: UShort</code></li><li><code>val hardwareVersion: UShort</code></li><li><code>val lampArrayKind: Int</code></li><li><code>val lampCount: Int</code></li><li><code>val minUpdateInterval: windows.foundation.TimeSpan</code></li><li><code>val boundingBox: windows.foundation.numerics.Vector3</code></li><li><code>var isEnabled: Boolean</code></li><li><code>var brightnessLevel: Double</code></li><li><code>val isConnected: Boolean</code></li><li><code>val supportsVirtualKeys: Boolean</code></li><li><code>fun getLampInfo(lampIndex: Int): windows.devices.lights.LampInfo?</code></li><li><code>fun setColor(desiredColor: windows.ui.Color): Unit</code></li><li><code>fun setColorForIndex(lampIndex: Int, desiredColor: windows.ui.Color): Unit</code></li><li><code>fun setColorsForKey(desiredColor: windows.ui.Color, key: Int): Unit</code></li><li><code>fun setColorsForPurposes(desiredColor: windows.ui.Color, purposes: UInt): Unit</code></li><li><code>val isAvailable: Boolean</code></li><li><code>fun onAvailabilityChanged(handler: (windows.devices.lights.LampArray?, Inspectable?) -&gt; Unit): AutoCloseable</code></li><li><code>LampArray.IID: CValue&lt;GUID&gt;</code></li><li><code>LampArray.getDeviceSelector(): String</code></li></ul></div>
+<div class="d" id="LampArrayKind"><code>object LampArrayKind</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Lights.LampArrayKind">Microsoft</a><ul><li><code>const val Undefined: Int = 0</code></li><li><code>const val Keyboard: Int = 1</code></li><li><code>const val Mouse: Int = 2</code></li><li><code>const val GameController: Int = 3</code></li><li><code>const val Peripheral: Int = 4</code></li><li><code>const val Scene: Int = 5</code></li><li><code>const val Notification: Int = 6</code></li><li><code>const val Chassis: Int = 7</code></li><li><code>const val Wearable: Int = 8</code></li><li><code>const val Furniture: Int = 9</code></li><li><code>const val Art: Int = 10</code></li><li><code>const val Headset: Int = 11</code></li><li><code>const val Microphone: Int = 12</code></li><li><code>const val Speaker: Int = 13</code></li></ul></div>
+<div class="d" id="LampAvailabilityChangedEventArgs"><code>class LampAvailabilityChangedEventArgs(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Lights.LampAvailabilityChangedEventArgs">Microsoft</a><ul><li><code>val isAvailable: Boolean</code></li><li><code>LampAvailabilityChangedEventArgs.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IReference_Color"><code>class IReference_Color(ptr: COpaquePointer) : Inspectable(ptr)</code><ul><li><code>val value: windows.ui.Color</code></li><li><code>IReference_Color.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LampInfo"><code>class LampInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Lights.LampInfo">Microsoft</a><ul><li><code>val index: Int</code></li><li><code>val purposes: UInt</code></li><li><code>val position: windows.foundation.numerics.Vector3</code></li><li><code>val redLevelCount: Int</code></li><li><code>val greenLevelCount: Int</code></li><li><code>val blueLevelCount: Int</code></li><li><code>val gainLevelCount: Int</code></li><li><code>val fixedColor: windows.devices.lights.IReference_Color?</code></li><li><code>fun getNearestSupportedColor(desiredColor: windows.ui.Color): windows.ui.Color</code></li><li><code>val updateLatency: windows.foundation.TimeSpan</code></li><li><code>LampInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="LampPurposes"><code>object LampPurposes</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Devices.Lights.LampPurposes">Microsoft</a><ul><li><code>const val Undefined: Int = 0</code></li><li><code>const val Control: Int = 1</code></li><li><code>const val Accent: Int = 2</code></li><li><code>const val Branding: Int = 4</code></li><li><code>const val Status: Int = 8</code></li><li><code>const val Illumination: Int = 16</code></li><li><code>const val Presentation: Int = 32</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_Lamp"><code>val IID_IAsyncOperation_Lamp: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_IBuffer"><code>val IID_IAsyncOperation_IBuffer: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_LampArray"><code>val IID_IAsyncOperation_LampArray: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IReference_Color"><code>val IID_IReference_Color: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

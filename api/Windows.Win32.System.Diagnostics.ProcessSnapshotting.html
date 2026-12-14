@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Diagnostics.ProcessSnapshotting</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Diagnostics.ProcessSnapshotting</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-diagnostics-processsnapshotting:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.diagnostics.processsnapshotting.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="HPSS"><code>typealias HPSS = COpaquePointer?</code></div>
+<div class="d" id="HPSSWALK"><code>typealias HPSSWALK = COpaquePointer?</code></div>
+<div class="d" id="PSS_ALLOCATOR"><code>class PSS_ALLOCATOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_allocator">Microsoft</a><ul><li><code>var Context: COpaquePointer?</code></li><li><code>var AllocRoutine: Long</code></li><li><code>var FreeRoutine: Long</code></li></ul></div>
+<div class="d" id="PSS_AUXILIARY_PAGES_INFORMATION"><code>class PSS_AUXILIARY_PAGES_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_auxiliary_pages_information">Microsoft</a><ul><li><code>var AuxPagesCaptured: UInt</code></li></ul></div>
+<div class="d" id="PSS_AUXILIARY_PAGE_ENTRY"><code>class PSS_AUXILIARY_PAGE_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_auxiliary_page_entry">Microsoft</a><ul><li><code>var Address: COpaquePointer?</code></li><li><code>val BasicInformation: windows.win32.system.memory.MEMORY_BASIC_INFORMATION</code></li><li><code>val CaptureTime: platform.windows.FILETIME</code></li><li><code>var PageContents: COpaquePointer?</code></li><li><code>var PageSize: UInt</code></li></ul></div>
+<div class="d" id="PSS_CAPTURE_FLAGS"><code>typealias PSS_CAPTURE_FLAGS = UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ne-processsnapshot-pss_capture_flags">Microsoft</a></div>
+<div class="d" id="PSS_DUPLICATE_FLAGS"><code>typealias PSS_DUPLICATE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ne-processsnapshot-pss_duplicate_flags">Microsoft</a></div>
+<div class="d" id="PSS_HANDLE_ENTRY"><code>class PSS_HANDLE_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_handle_entry">Microsoft</a><ul><li><code>class _TypeSpecificInformation_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Handle: COpaquePointer?</code></li><li><code>var Flags: Int</code></li><li><code>var ObjectType: Int</code></li><li><code>val CaptureTime: platform.windows.FILETIME</code></li><li><code>var Attributes: UInt</code></li><li><code>var GrantedAccess: UInt</code></li><li><code>var HandleCount: UInt</code></li><li><code>var PointerCount: UInt</code></li><li><code>var PagedPoolCharge: UInt</code></li><li><code>var NonPagedPoolCharge: UInt</code></li><li><code>val CreationTime: platform.windows.FILETIME</code></li><li><code>var TypeNameLength: UShort</code></li><li><code>var TypeName: COpaquePointer?</code></li><li><code>var ObjectNameLength: UShort</code></li><li><code>var ObjectName: COpaquePointer?</code></li><li><code>val TypeSpecificInformation: _TypeSpecificInformation_e__Union</code></li></ul></div>
+<div class="d" id="PSS_HANDLE_FLAGS"><code>typealias PSS_HANDLE_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ne-processsnapshot-pss_handle_flags">Microsoft</a></div>
+<div class="d" id="PSS_HANDLE_INFORMATION"><code>class PSS_HANDLE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_handle_information">Microsoft</a><ul><li><code>var HandlesCaptured: UInt</code></li></ul></div>
+<div class="d" id="PSS_HANDLE_TRACE_INFORMATION"><code>class PSS_HANDLE_TRACE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_handle_trace_information">Microsoft</a><ul><li><code>var SectionHandle: COpaquePointer?</code></li><li><code>var Size: UInt</code></li></ul></div>
+<div class="d" id="PSS_OBJECT_TYPE"><code>typealias PSS_OBJECT_TYPE = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ne-processsnapshot-pss_object_type">Microsoft</a></div>
+<div class="d" id="PSS_PERFORMANCE_COUNTERS"><code>class PSS_PERFORMANCE_COUNTERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_performance_counters">Microsoft</a><ul><li><code>var TotalCycleCount: ULong</code></li><li><code>var TotalWallClockPeriod: ULong</code></li><li><code>var VaCloneCycleCount: ULong</code></li><li><code>var VaCloneWallClockPeriod: ULong</code></li><li><code>var VaSpaceCycleCount: ULong</code></li><li><code>var VaSpaceWallClockPeriod: ULong</code></li><li><code>var AuxPagesCycleCount: ULong</code></li><li><code>var AuxPagesWallClockPeriod: ULong</code></li><li><code>var HandlesCycleCount: ULong</code></li><li><code>var HandlesWallClockPeriod: ULong</code></li><li><code>var ThreadsCycleCount: ULong</code></li><li><code>var ThreadsWallClockPeriod: ULong</code></li></ul></div>
+<div class="d" id="PSS_PROCESS_FLAGS"><code>typealias PSS_PROCESS_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ne-processsnapshot-pss_process_flags">Microsoft</a></div>
+<div class="d" id="PSS_PROCESS_INFORMATION"><code>class PSS_PROCESS_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_process_information">Microsoft</a><ul><li><code>var ExitStatus: UInt</code></li><li><code>var PebBaseAddress: COpaquePointer?</code></li><li><code>var AffinityMask: ULong</code></li><li><code>var BasePriority: Int</code></li><li><code>var ProcessId: UInt</code></li><li><code>var ParentProcessId: UInt</code></li><li><code>var Flags: Int</code></li><li><code>val CreateTime: platform.windows.FILETIME</code></li><li><code>val ExitTime: platform.windows.FILETIME</code></li><li><code>val KernelTime: platform.windows.FILETIME</code></li><li><code>val UserTime: platform.windows.FILETIME</code></li><li><code>var PriorityClass: UInt</code></li><li><code>var PeakVirtualSize: ULong</code></li><li><code>var VirtualSize: ULong</code></li><li><code>var PageFaultCount: UInt</code></li><li><code>var PeakWorkingSetSize: ULong</code></li><li><code>var WorkingSetSize: ULong</code></li><li><code>var QuotaPeakPagedPoolUsage: ULong</code></li><li><code>var QuotaPagedPoolUsage: ULong</code></li><li><code>var QuotaPeakNonPagedPoolUsage: ULong</code></li><li><code>var QuotaNonPagedPoolUsage: ULong</code></li><li><code>var PagefileUsage: ULong</code></li><li><code>var PeakPagefileUsage: ULong</code></li><li><code>var PrivateUsage: ULong</code></li><li><code>var ExecuteFlags: UInt</code></li><li><code>val ImageFileName: CPointer&lt;UShortVar&gt;</code></li></ul></div>
+<div class="d" id="PSS_QUERY_INFORMATION_CLASS"><code>typealias PSS_QUERY_INFORMATION_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ne-processsnapshot-pss_query_information_class">Microsoft</a></div>
+<div class="d" id="PSS_THREAD_ENTRY"><code>class PSS_THREAD_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_thread_entry">Microsoft</a><ul><li><code>var ExitStatus: UInt</code></li><li><code>var TebBaseAddress: COpaquePointer?</code></li><li><code>var ProcessId: UInt</code></li><li><code>var ThreadId: UInt</code></li><li><code>var AffinityMask: ULong</code></li><li><code>var Priority: Int</code></li><li><code>var BasePriority: Int</code></li><li><code>var LastSyscallFirstArgument: COpaquePointer?</code></li><li><code>var LastSyscallNumber: UShort</code></li><li><code>val CreateTime: platform.windows.FILETIME</code></li><li><code>val ExitTime: platform.windows.FILETIME</code></li><li><code>val KernelTime: platform.windows.FILETIME</code></li><li><code>val UserTime: platform.windows.FILETIME</code></li><li><code>var Win32StartAddress: COpaquePointer?</code></li><li><code>val CaptureTime: platform.windows.FILETIME</code></li><li><code>var Flags: Int</code></li><li><code>var SuspendCount: UShort</code></li><li><code>var SizeOfContextRecord: UShort</code></li><li><code>var ContextRecord: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PSS_THREAD_FLAGS"><code>typealias PSS_THREAD_FLAGS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ne-processsnapshot-pss_thread_flags">Microsoft</a></div>
+<div class="d" id="PSS_THREAD_INFORMATION"><code>class PSS_THREAD_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_thread_information">Microsoft</a><ul><li><code>var ThreadsCaptured: UInt</code></li><li><code>var ContextLength: UInt</code></li></ul></div>
+<div class="d" id="PSS_THREAD_NAME"><code>class PSS_THREAD_NAME(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ThreadNameSize: UShort</code></li><li><code>var ThreadName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PSS_VA_CLONE_INFORMATION"><code>class PSS_VA_CLONE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_va_clone_information">Microsoft</a><ul><li><code>var VaCloneHandle: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PSS_VA_SPACE_ENTRY"><code>class PSS_VA_SPACE_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_va_space_entry">Microsoft</a><ul><li><code>var BaseAddress: COpaquePointer?</code></li><li><code>var AllocationBase: COpaquePointer?</code></li><li><code>var AllocationProtect: UInt</code></li><li><code>var RegionSize: ULong</code></li><li><code>var State: UInt</code></li><li><code>var Protect: UInt</code></li><li><code>var Type: UInt</code></li><li><code>var TimeDateStamp: UInt</code></li><li><code>var SizeOfImage: UInt</code></li><li><code>var ImageBase: COpaquePointer?</code></li><li><code>var CheckSum: UInt</code></li><li><code>var MappedFileNameLength: UShort</code></li><li><code>var MappedFileName: COpaquePointer?</code></li></ul></div>
+<div class="d" id="PSS_VA_SPACE_INFORMATION"><code>class PSS_VA_SPACE_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ns-processsnapshot-pss_va_space_information">Microsoft</a><ul><li><code>var RegionCount: UInt</code></li></ul></div>
+<div class="d" id="PSS_WALK_INFORMATION_CLASS"><code>typealias PSS_WALK_INFORMATION_CLASS = Int</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/ne-processsnapshot-pss_walk_information_class">Microsoft</a></div>
+<h2>Functions</h2>
+<div class="d" id="PssCaptureSnapshot"><code>fun PssCaptureSnapshot(ProcessHandle: CPointer&lt;*&gt;?, CaptureFlags: UInt, ThreadContextFlags: UInt, SnapshotHandle: CPointer&lt;*&gt;?): UInt<br>fun PssCaptureSnapshot(ProcessHandle: CValuesRef&lt;*&gt;?, CaptureFlags: UInt, ThreadContextFlags: UInt, SnapshotHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/nf-processsnapshot-psscapturesnapshot">Microsoft</a></div>
+<div class="d" id="PssFreeSnapshot"><code>fun PssFreeSnapshot(ProcessHandle: CPointer&lt;*&gt;?, SnapshotHandle: CPointer&lt;*&gt;?): UInt<br>fun PssFreeSnapshot(ProcessHandle: CValuesRef&lt;*&gt;?, SnapshotHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/nf-processsnapshot-pssfreesnapshot">Microsoft</a></div>
+<div class="d" id="PssQuerySnapshot"><code>fun PssQuerySnapshot(SnapshotHandle: CPointer&lt;*&gt;?, InformationClass: Int, Buffer: CPointer&lt;*&gt;?, BufferLength: UInt): UInt<br>fun PssQuerySnapshot(SnapshotHandle: CValuesRef&lt;*&gt;?, InformationClass: Int, Buffer: CValuesRef&lt;*&gt;?, BufferLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/nf-processsnapshot-pssquerysnapshot">Microsoft</a></div>
+<div class="d" id="PssWalkSnapshot"><code>fun PssWalkSnapshot(SnapshotHandle: CPointer&lt;*&gt;?, InformationClass: Int, WalkMarkerHandle: CPointer&lt;*&gt;?, Buffer: CPointer&lt;*&gt;?, BufferLength: UInt): UInt<br>fun PssWalkSnapshot(SnapshotHandle: CValuesRef&lt;*&gt;?, InformationClass: Int, WalkMarkerHandle: CValuesRef&lt;*&gt;?, Buffer: CValuesRef&lt;*&gt;?, BufferLength: UInt): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/nf-processsnapshot-psswalksnapshot">Microsoft</a></div>
+<div class="d" id="PssDuplicateSnapshot"><code>fun PssDuplicateSnapshot(SourceProcessHandle: CPointer&lt;*&gt;?, SnapshotHandle: CPointer&lt;*&gt;?, TargetProcessHandle: CPointer&lt;*&gt;?, TargetSnapshotHandle: CPointer&lt;*&gt;?, Flags: Int): UInt<br>fun PssDuplicateSnapshot(SourceProcessHandle: CValuesRef&lt;*&gt;?, SnapshotHandle: CValuesRef&lt;*&gt;?, TargetProcessHandle: CValuesRef&lt;*&gt;?, TargetSnapshotHandle: CValuesRef&lt;*&gt;?, Flags: Int): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/nf-processsnapshot-pssduplicatesnapshot">Microsoft</a></div>
+<div class="d" id="PssWalkMarkerCreate"><code>fun PssWalkMarkerCreate(Allocator: CPointer&lt;*&gt;?, WalkMarkerHandle: CPointer&lt;*&gt;?): UInt<br>fun PssWalkMarkerCreate(Allocator: CValuesRef&lt;*&gt;?, WalkMarkerHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/nf-processsnapshot-psswalkmarkercreate">Microsoft</a></div>
+<div class="d" id="PssWalkMarkerFree"><code>fun PssWalkMarkerFree(WalkMarkerHandle: CPointer&lt;*&gt;?): UInt<br>fun PssWalkMarkerFree(WalkMarkerHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/nf-processsnapshot-psswalkmarkerfree">Microsoft</a></div>
+<div class="d" id="PssWalkMarkerGetPosition"><code>fun PssWalkMarkerGetPosition(WalkMarkerHandle: CPointer&lt;*&gt;?, Position: CPointer&lt;*&gt;?): UInt<br>fun PssWalkMarkerGetPosition(WalkMarkerHandle: CValuesRef&lt;*&gt;?, Position: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/nf-processsnapshot-psswalkmarkergetposition">Microsoft</a></div>
+<div class="d" id="PssWalkMarkerSetPosition"><code>fun PssWalkMarkerSetPosition(WalkMarkerHandle: CPointer&lt;*&gt;?, Position: ULong): UInt<br>fun PssWalkMarkerSetPosition(WalkMarkerHandle: CValuesRef&lt;*&gt;?, Position: ULong): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/nf-processsnapshot-psswalkmarkersetposition">Microsoft</a></div>
+<div class="d" id="PssWalkMarkerSeekToBeginning"><code>fun PssWalkMarkerSeekToBeginning(WalkMarkerHandle: CPointer&lt;*&gt;?): UInt<br>fun PssWalkMarkerSeekToBeginning(WalkMarkerHandle: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/processsnapshot/nf-processsnapshot-psswalkmarkerseektobeginning">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="PSS_PERF_RESOLUTION"><code>const val PSS_PERF_RESOLUTION: UInt = 0xf4240u</code></div>
+<div class="d" id="PSS_CAPTURE_NONE"><code>const val PSS_CAPTURE_NONE: UInt = 0x0u</code></div>
+<div class="d" id="PSS_CAPTURE_VA_CLONE"><code>const val PSS_CAPTURE_VA_CLONE: UInt = 0x1u</code></div>
+<div class="d" id="PSS_CAPTURE_RESERVED_00000002"><code>const val PSS_CAPTURE_RESERVED_00000002: UInt = 0x2u</code></div>
+<div class="d" id="PSS_CAPTURE_HANDLES"><code>const val PSS_CAPTURE_HANDLES: UInt = 0x4u</code></div>
+<div class="d" id="PSS_CAPTURE_HANDLE_NAME_INFORMATION"><code>const val PSS_CAPTURE_HANDLE_NAME_INFORMATION: UInt = 0x8u</code></div>
+<div class="d" id="PSS_CAPTURE_HANDLE_BASIC_INFORMATION"><code>const val PSS_CAPTURE_HANDLE_BASIC_INFORMATION: UInt = 0x10u</code></div>
+<div class="d" id="PSS_CAPTURE_HANDLE_TYPE_SPECIFIC_INFORMATION"><code>const val PSS_CAPTURE_HANDLE_TYPE_SPECIFIC_INFORMATION: UInt = 0x20u</code></div>
+<div class="d" id="PSS_CAPTURE_HANDLE_TRACE"><code>const val PSS_CAPTURE_HANDLE_TRACE: UInt = 0x40u</code></div>
+<div class="d" id="PSS_CAPTURE_THREADS"><code>const val PSS_CAPTURE_THREADS: UInt = 0x80u</code></div>
+<div class="d" id="PSS_CAPTURE_THREAD_CONTEXT"><code>const val PSS_CAPTURE_THREAD_CONTEXT: UInt = 0x100u</code></div>
+<div class="d" id="PSS_CAPTURE_THREAD_CONTEXT_EXTENDED"><code>const val PSS_CAPTURE_THREAD_CONTEXT_EXTENDED: UInt = 0x200u</code></div>
+<div class="d" id="PSS_CAPTURE_RESERVED_00000400"><code>const val PSS_CAPTURE_RESERVED_00000400: UInt = 0x400u</code></div>
+<div class="d" id="PSS_CAPTURE_VA_SPACE"><code>const val PSS_CAPTURE_VA_SPACE: UInt = 0x800u</code></div>
+<div class="d" id="PSS_CAPTURE_VA_SPACE_SECTION_INFORMATION"><code>const val PSS_CAPTURE_VA_SPACE_SECTION_INFORMATION: UInt = 0x1000u</code></div>
+<div class="d" id="PSS_CAPTURE_IPT_TRACE"><code>const val PSS_CAPTURE_IPT_TRACE: UInt = 0x2000u</code></div>
+<div class="d" id="PSS_CAPTURE_RESERVED_00004000"><code>const val PSS_CAPTURE_RESERVED_00004000: UInt = 0x4000u</code></div>
+<div class="d" id="PSS_CREATE_BREAKAWAY_OPTIONAL"><code>const val PSS_CREATE_BREAKAWAY_OPTIONAL: UInt = 0x4000000u</code></div>
+<div class="d" id="PSS_CREATE_BREAKAWAY"><code>const val PSS_CREATE_BREAKAWAY: UInt = 0x8000000u</code></div>
+<div class="d" id="PSS_CREATE_FORCE_BREAKAWAY"><code>const val PSS_CREATE_FORCE_BREAKAWAY: UInt = 0x10000000u</code></div>
+<div class="d" id="PSS_CREATE_USE_VM_ALLOCATIONS"><code>const val PSS_CREATE_USE_VM_ALLOCATIONS: UInt = 0x20000000u</code></div>
+<div class="d" id="PSS_CREATE_MEASURE_PERFORMANCE"><code>const val PSS_CREATE_MEASURE_PERFORMANCE: UInt = 0x40000000u</code></div>
+<div class="d" id="PSS_CREATE_RELEASE_SECTION"><code>const val PSS_CREATE_RELEASE_SECTION: UInt = 0x80000000u</code></div>
+<div class="d" id="PSS_DUPLICATE_NONE"><code>const val PSS_DUPLICATE_NONE: Int = 0</code></div>
+<div class="d" id="PSS_DUPLICATE_CLOSE_SOURCE"><code>const val PSS_DUPLICATE_CLOSE_SOURCE: Int = 1</code></div>
+<div class="d" id="PSS_HANDLE_NONE"><code>const val PSS_HANDLE_NONE: Int = 0</code></div>
+<div class="d" id="PSS_HANDLE_HAVE_TYPE"><code>const val PSS_HANDLE_HAVE_TYPE: Int = 1</code></div>
+<div class="d" id="PSS_HANDLE_HAVE_NAME"><code>const val PSS_HANDLE_HAVE_NAME: Int = 2</code></div>
+<div class="d" id="PSS_HANDLE_HAVE_BASIC_INFORMATION"><code>const val PSS_HANDLE_HAVE_BASIC_INFORMATION: Int = 4</code></div>
+<div class="d" id="PSS_HANDLE_HAVE_TYPE_SPECIFIC_INFORMATION"><code>const val PSS_HANDLE_HAVE_TYPE_SPECIFIC_INFORMATION: Int = 8</code></div>
+<div class="d" id="PSS_OBJECT_TYPE_UNKNOWN"><code>const val PSS_OBJECT_TYPE_UNKNOWN: Int = 0</code></div>
+<div class="d" id="PSS_OBJECT_TYPE_PROCESS"><code>const val PSS_OBJECT_TYPE_PROCESS: Int = 1</code></div>
+<div class="d" id="PSS_OBJECT_TYPE_THREAD"><code>const val PSS_OBJECT_TYPE_THREAD: Int = 2</code></div>
+<div class="d" id="PSS_OBJECT_TYPE_MUTANT"><code>const val PSS_OBJECT_TYPE_MUTANT: Int = 3</code></div>
+<div class="d" id="PSS_OBJECT_TYPE_EVENT"><code>const val PSS_OBJECT_TYPE_EVENT: Int = 4</code></div>
+<div class="d" id="PSS_OBJECT_TYPE_SECTION"><code>const val PSS_OBJECT_TYPE_SECTION: Int = 5</code></div>
+<div class="d" id="PSS_OBJECT_TYPE_SEMAPHORE"><code>const val PSS_OBJECT_TYPE_SEMAPHORE: Int = 6</code></div>
+<div class="d" id="PSS_PROCESS_FLAGS_NONE"><code>const val PSS_PROCESS_FLAGS_NONE: Int = 0</code></div>
+<div class="d" id="PSS_PROCESS_FLAGS_PROTECTED"><code>const val PSS_PROCESS_FLAGS_PROTECTED: Int = 1</code></div>
+<div class="d" id="PSS_PROCESS_FLAGS_WOW64"><code>const val PSS_PROCESS_FLAGS_WOW64: Int = 2</code></div>
+<div class="d" id="PSS_PROCESS_FLAGS_RESERVED_03"><code>const val PSS_PROCESS_FLAGS_RESERVED_03: Int = 4</code></div>
+<div class="d" id="PSS_PROCESS_FLAGS_RESERVED_04"><code>const val PSS_PROCESS_FLAGS_RESERVED_04: Int = 8</code></div>
+<div class="d" id="PSS_PROCESS_FLAGS_FROZEN"><code>const val PSS_PROCESS_FLAGS_FROZEN: Int = 16</code></div>
+<div class="d" id="PSS_QUERY_PROCESS_INFORMATION"><code>const val PSS_QUERY_PROCESS_INFORMATION: Int = 0</code></div>
+<div class="d" id="PSS_QUERY_VA_CLONE_INFORMATION"><code>const val PSS_QUERY_VA_CLONE_INFORMATION: Int = 1</code></div>
+<div class="d" id="PSS_QUERY_AUXILIARY_PAGES_INFORMATION"><code>const val PSS_QUERY_AUXILIARY_PAGES_INFORMATION: Int = 2</code></div>
+<div class="d" id="PSS_QUERY_VA_SPACE_INFORMATION"><code>const val PSS_QUERY_VA_SPACE_INFORMATION: Int = 3</code></div>
+<div class="d" id="PSS_QUERY_HANDLE_INFORMATION"><code>const val PSS_QUERY_HANDLE_INFORMATION: Int = 4</code></div>
+<div class="d" id="PSS_QUERY_THREAD_INFORMATION"><code>const val PSS_QUERY_THREAD_INFORMATION: Int = 5</code></div>
+<div class="d" id="PSS_QUERY_HANDLE_TRACE_INFORMATION"><code>const val PSS_QUERY_HANDLE_TRACE_INFORMATION: Int = 6</code></div>
+<div class="d" id="PSS_QUERY_PERFORMANCE_COUNTERS"><code>const val PSS_QUERY_PERFORMANCE_COUNTERS: Int = 7</code></div>
+<div class="d" id="PSS_THREAD_FLAGS_NONE"><code>const val PSS_THREAD_FLAGS_NONE: Int = 0</code></div>
+<div class="d" id="PSS_THREAD_FLAGS_TERMINATED"><code>const val PSS_THREAD_FLAGS_TERMINATED: Int = 1</code></div>
+<div class="d" id="PSS_WALK_AUXILIARY_PAGES"><code>const val PSS_WALK_AUXILIARY_PAGES: Int = 0</code></div>
+<div class="d" id="PSS_WALK_VA_SPACE"><code>const val PSS_WALK_VA_SPACE: Int = 1</code></div>
+<div class="d" id="PSS_WALK_HANDLES"><code>const val PSS_WALK_HANDLES: Int = 2</code></div>
+<div class="d" id="PSS_WALK_THREADS"><code>const val PSS_WALK_THREADS: Int = 3</code></div>
+<div class="d" id="PSS_WALK_THREAD_NAME"><code>const val PSS_WALK_THREAD_NAME: Int = 4</code></div>
+</main>
+</body>
+</html>

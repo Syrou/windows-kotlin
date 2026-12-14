@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Media.AppRecording</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Media.AppRecording</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-media-apprecording:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.media.apprecording.*</code></pre>
+<p><a href="https://learn.microsoft.com/uwp/api/windows.media.apprecording">Microsoft's documentation of Windows.Media.AppRecording</a></p>
+<h2>Types</h2>
+<div class="d" id="IVectorView_String"><code>class IVectorView_String(ptr: COpaquePointer) : ComVector&lt;String&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): String</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterator_String"><code>class IIterator_String(ptr: COpaquePointer) : ComIterator&lt;String&gt;(ptr)</code><ul><li><code>override val current: String</code></li><li><code>override val hasCurrent: Boolean</code></li><li><code>override fun moveNext(): Boolean</code></li><li><code>IIterator_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="IIterable_String"><code>class IIterable_String(ptr: COpaquePointer) : ComIterable&lt;String&gt;(ptr)</code><ul><li><code>override fun first(): windows.media.apprecording.IIterator_String?</code></li><li><code>IIterable_String.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppRecordingManager"><code>class AppRecordingManager(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppRecording.AppRecordingManager">Microsoft</a><ul><li><code>fun getStatus(): windows.media.apprecording.AppRecordingStatus?</code></li><li><code>val supportedScreenshotMediaEncodingSubtypes: windows.media.apprecording.IVectorView_String?</code></li><li><code>AppRecordingManager.IID: CValue&lt;GUID&gt;</code></li><li><code>AppRecordingManager.getDefault(): windows.media.apprecording.AppRecordingManager?</code></li></ul></div>
+<div class="d" id="AppRecordingResult"><code>class AppRecordingResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppRecording.AppRecordingResult">Microsoft</a><ul><li><code>val succeeded: Boolean</code></li><li><code>val extendedError: windows.foundation.HResult</code></li><li><code>val duration: windows.foundation.TimeSpan</code></li><li><code>val isFileTruncated: Boolean</code></li><li><code>AppRecordingResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppRecordingSaveScreenshotOption"><code>object AppRecordingSaveScreenshotOption</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppRecording.AppRecordingSaveScreenshotOption">Microsoft</a><ul><li><code>const val None: Int = 0</code></li><li><code>const val HdrContentVisible: Int = 1</code></li></ul></div>
+<div class="d" id="IVectorView_AppRecordingSavedScreenshotInfo"><code>class IVectorView_AppRecordingSavedScreenshotInfo(ptr: COpaquePointer) : ComVector&lt;windows.media.apprecording.AppRecordingSavedScreenshotInfo?&gt;(ptr)</code><ul><li><code>override operator fun get(index: UInt): windows.media.apprecording.AppRecordingSavedScreenshotInfo?</code></li><li><code>override val size: UInt</code></li><li><code>IVectorView_AppRecordingSavedScreenshotInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppRecordingSaveScreenshotResult"><code>class AppRecordingSaveScreenshotResult(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppRecording.AppRecordingSaveScreenshotResult">Microsoft</a><ul><li><code>val succeeded: Boolean</code></li><li><code>val extendedError: windows.foundation.HResult</code></li><li><code>val savedScreenshotInfos: windows.media.apprecording.IVectorView_AppRecordingSavedScreenshotInfo?</code></li><li><code>AppRecordingSaveScreenshotResult.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppRecordingSavedScreenshotInfo"><code>class AppRecordingSavedScreenshotInfo(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppRecording.AppRecordingSavedScreenshotInfo">Microsoft</a><ul><li><code>val file: windows.storage.StorageFile?</code></li><li><code>val mediaEncodingSubtype: String</code></li><li><code>AppRecordingSavedScreenshotInfo.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppRecordingStatus"><code>class AppRecordingStatus(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppRecording.AppRecordingStatus">Microsoft</a><ul><li><code>val canRecord: Boolean</code></li><li><code>val canRecordTimeSpan: Boolean</code></li><li><code>val historicalBufferDuration: windows.foundation.TimeSpan</code></li><li><code>val details: windows.media.apprecording.AppRecordingStatusDetails?</code></li><li><code>AppRecordingStatus.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<div class="d" id="AppRecordingStatusDetails"><code>class AppRecordingStatusDetails(ptr: COpaquePointer) : Inspectable(ptr)</code> <a href="https://learn.microsoft.com/uwp/api/Windows.Media.AppRecording.AppRecordingStatusDetails">Microsoft</a><ul><li><code>val isAnyAppBroadcasting: Boolean</code></li><li><code>val isCaptureResourceUnavailable: Boolean</code></li><li><code>val isGameStreamInProgress: Boolean</code></li><li><code>val isTimeSpanRecordingDisabled: Boolean</code></li><li><code>val isGpuConstrained: Boolean</code></li><li><code>val isAppInactive: Boolean</code></li><li><code>val isBlockedForApp: Boolean</code></li><li><code>val isDisabledByUser: Boolean</code></li><li><code>val isDisabledBySystem: Boolean</code></li><li><code>AppRecordingStatusDetails.IID: CValue&lt;GUID&gt;</code></li></ul></div>
+<h2>Constants</h2>
+<div class="d" id="IID_IAsyncOperation_AppRecordingResult"><code>val IID_IAsyncOperation_AppRecordingResult: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_String"><code>val IID_IVectorView_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterable_String"><code>val IID_IIterable_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IIterator_String"><code>val IID_IIterator_String: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IAsyncOperation_AppRecordingSaveScreenshotResult"><code>val IID_IAsyncOperation_AppRecordingSaveScreenshotResult: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="IID_IVectorView_AppRecordingSavedScreenshotInfo"><code>val IID_IVectorView_AppRecordingSavedScreenshotInfo: CValue&lt;GUID&gt;</code></div>
+</main>
+</body>
+</html>

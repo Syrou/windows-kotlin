@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.Input.XboxController</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.Input.XboxController</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-input-xboxcontroller:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.input.xboxcontroller.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.ui.input.xboxcontroller.*
+
+val levels = listOf(&quot;empty&quot;, &quot;low&quot;, &quot;half full&quot;, &quot;full&quot;)
+
+fun main() = memScoped {
+    val state = alloc&lt;XINPUT_STATE&gt;()
+    val battery = alloc&lt;XINPUT_BATTERY_INFORMATION&gt;()
+    var connected = 0
+    for (slot in 0u until XUSER_MAX_COUNT) {
+        if (XInputGetState(slot, state.ptr) != 0u) continue
+        connected++
+        val power = when {
+            XInputGetBatteryInformation(slot, BATTERY_DEVTYPE_GAMEPAD, battery.ptr) != 0u -&gt; &quot;power unknown&quot;
+            battery.BatteryType == BATTERY_TYPE_WIRED -&gt; &quot;wired&quot;
+            battery.BatteryType == BATTERY_TYPE_UNKNOWN -&gt; &quot;battery level unknown&quot;
+            else -&gt; &quot;battery ${levels[battery.BatteryLevel.toInt()]}&quot;
+        }
+        val start = state.Gamepad.wButtons and XINPUT_GAMEPAD_START != 0.toUShort()
+        println(&quot;controller ${slot + 1u}: $power&quot; + if (start) &quot;, start held&quot; else &quot;&quot;)
+    }
+    if (connected == 0) println(&quot;no controllers connected&quot;)
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="BATTERY_DEVTYPE"><code>typealias BATTERY_DEVTYPE = UByte</code></div>
+<div class="d" id="BATTERY_LEVEL"><code>typealias BATTERY_LEVEL = UByte</code></div>
+<div class="d" id="BATTERY_TYPE"><code>typealias BATTERY_TYPE = UByte</code></div>
+<div class="d" id="XINPUT_BATTERY_INFORMATION"><code>class XINPUT_BATTERY_INFORMATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_battery_information">Microsoft</a><ul><li><code>var BatteryType: UByte</code></li><li><code>var BatteryLevel: UByte</code></li></ul></div>
+<div class="d" id="XINPUT_CAPABILITIES"><code>class XINPUT_CAPABILITIES(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_capabilities">Microsoft</a><ul><li><code>var Type: UByte</code></li><li><code>var SubType: UByte</code></li><li><code>var Flags: UShort</code></li><li><code>val Gamepad: XINPUT_GAMEPAD</code></li><li><code>val Vibration: XINPUT_VIBRATION</code></li></ul></div>
+<div class="d" id="XINPUT_CAPABILITIES_FLAGS"><code>typealias XINPUT_CAPABILITIES_FLAGS = UShort</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE"><code>typealias XINPUT_DEVSUBTYPE = UByte</code></div>
+<div class="d" id="XINPUT_DEVTYPE"><code>typealias XINPUT_DEVTYPE = UByte</code></div>
+<div class="d" id="XINPUT_FLAG"><code>typealias XINPUT_FLAG = UInt</code></div>
+<div class="d" id="XINPUT_GAMEPAD"><code>class XINPUT_GAMEPAD(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_gamepad">Microsoft</a><ul><li><code>var wButtons: UShort</code></li><li><code>var bLeftTrigger: UByte</code></li><li><code>var bRightTrigger: UByte</code></li><li><code>var sThumbLX: Short</code></li><li><code>var sThumbLY: Short</code></li><li><code>var sThumbRX: Short</code></li><li><code>var sThumbRY: Short</code></li></ul></div>
+<div class="d" id="XINPUT_GAMEPAD_BUTTON_FLAGS"><code>typealias XINPUT_GAMEPAD_BUTTON_FLAGS = UShort</code></div>
+<div class="d" id="XINPUT_KEYSTROKE"><code>class XINPUT_KEYSTROKE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_keystroke">Microsoft</a><ul><li><code>var VirtualKey: UShort</code></li><li><code>var Unicode: UShort</code></li><li><code>var Flags: UShort</code></li><li><code>var UserIndex: UByte</code></li><li><code>var HidCode: UByte</code></li></ul></div>
+<div class="d" id="XINPUT_KEYSTROKE_FLAGS"><code>typealias XINPUT_KEYSTROKE_FLAGS = UShort</code></div>
+<div class="d" id="XINPUT_STATE"><code>class XINPUT_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_state">Microsoft</a><ul><li><code>var dwPacketNumber: UInt</code></li><li><code>val Gamepad: XINPUT_GAMEPAD</code></li></ul></div>
+<div class="d" id="XINPUT_VIBRATION"><code>class XINPUT_VIBRATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/ns-xinput-xinput_vibration">Microsoft</a><ul><li><code>var wLeftMotorSpeed: UShort</code></li><li><code>var wRightMotorSpeed: UShort</code></li></ul></div>
+<div class="d" id="XINPUT_VIRTUAL_KEY"><code>typealias XINPUT_VIRTUAL_KEY = UShort</code></div>
+<h2>Functions</h2>
+<div class="d" id="XInputGetState"><code>fun XInputGetState(dwUserIndex: UInt, pState: CPointer&lt;*&gt;?): UInt<br>fun XInputGetState(dwUserIndex: UInt, pState: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetstate">Microsoft</a></div>
+<div class="d" id="XInputSetState"><code>fun XInputSetState(dwUserIndex: UInt, pVibration: CPointer&lt;*&gt;?): UInt<br>fun XInputSetState(dwUserIndex: UInt, pVibration: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputsetstate">Microsoft</a></div>
+<div class="d" id="XInputGetCapabilities"><code>fun XInputGetCapabilities(dwUserIndex: UInt, dwFlags: UInt, pCapabilities: CPointer&lt;*&gt;?): UInt<br>fun XInputGetCapabilities(dwUserIndex: UInt, dwFlags: UInt, pCapabilities: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetcapabilities">Microsoft</a></div>
+<div class="d" id="XInputEnable"><code>fun XInputEnable(enable: Int): Unit</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputenable">Microsoft</a></div>
+<div class="d" id="XInputGetAudioDeviceIds"><code>fun XInputGetAudioDeviceIds(dwUserIndex: UInt, pRenderDeviceId: CPointer&lt;*&gt;?, pRenderCount: CPointer&lt;*&gt;?, pCaptureDeviceId: CPointer&lt;*&gt;?, pCaptureCount: CPointer&lt;*&gt;?): UInt<br>fun XInputGetAudioDeviceIds(dwUserIndex: UInt, pRenderDeviceId: CValuesRef&lt;*&gt;?, pRenderCount: CValuesRef&lt;*&gt;?, pCaptureDeviceId: CValuesRef&lt;*&gt;?, pCaptureCount: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetaudiodeviceids">Microsoft</a></div>
+<div class="d" id="XInputGetBatteryInformation"><code>fun XInputGetBatteryInformation(dwUserIndex: UInt, devType: UByte, pBatteryInformation: CPointer&lt;*&gt;?): UInt<br>fun XInputGetBatteryInformation(dwUserIndex: UInt, devType: UByte, pBatteryInformation: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetbatteryinformation">Microsoft</a></div>
+<div class="d" id="XInputGetKeystroke"><code>fun XInputGetKeystroke(dwUserIndex: UInt, dwReserved: UInt, pKeystroke: CPointer&lt;*&gt;?): UInt<br>fun XInputGetKeystroke(dwUserIndex: UInt, dwReserved: UInt, pKeystroke: CValuesRef&lt;*&gt;?): UInt</code> <a href="https://learn.microsoft.com/windows/win32/api/xinput/nf-xinput-xinputgetkeystroke">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="XINPUT_DLL_A"><code>const val XINPUT_DLL_A: String = &quot;xinput1_4.dll&quot;</code></div>
+<div class="d" id="XINPUT_DLL_W"><code>const val XINPUT_DLL_W: String = &quot;xinput1_4.dll&quot;</code></div>
+<div class="d" id="XINPUT_DLL"><code>const val XINPUT_DLL: String = &quot;xinput1_4.dll&quot;</code></div>
+<div class="d" id="XUSER_MAX_COUNT"><code>const val XUSER_MAX_COUNT: UInt = 0x4u</code></div>
+<div class="d" id="XUSER_INDEX_ANY"><code>const val XUSER_INDEX_ANY: UInt = 0xffu</code></div>
+<div class="d" id="BATTERY_DEVTYPE_GAMEPAD"><code>const val BATTERY_DEVTYPE_GAMEPAD: UByte = 0u</code></div>
+<div class="d" id="BATTERY_DEVTYPE_HEADSET"><code>const val BATTERY_DEVTYPE_HEADSET: UByte = 1u</code></div>
+<div class="d" id="BATTERY_LEVEL_EMPTY"><code>const val BATTERY_LEVEL_EMPTY: UByte = 0u</code></div>
+<div class="d" id="BATTERY_LEVEL_LOW"><code>const val BATTERY_LEVEL_LOW: UByte = 1u</code></div>
+<div class="d" id="BATTERY_LEVEL_MEDIUM"><code>const val BATTERY_LEVEL_MEDIUM: UByte = 2u</code></div>
+<div class="d" id="BATTERY_LEVEL_FULL"><code>const val BATTERY_LEVEL_FULL: UByte = 3u</code></div>
+<div class="d" id="BATTERY_TYPE_DISCONNECTED"><code>const val BATTERY_TYPE_DISCONNECTED: UByte = 0u</code></div>
+<div class="d" id="BATTERY_TYPE_WIRED"><code>const val BATTERY_TYPE_WIRED: UByte = 1u</code></div>
+<div class="d" id="BATTERY_TYPE_ALKALINE"><code>const val BATTERY_TYPE_ALKALINE: UByte = 2u</code></div>
+<div class="d" id="BATTERY_TYPE_NIMH"><code>const val BATTERY_TYPE_NIMH: UByte = 3u</code></div>
+<div class="d" id="BATTERY_TYPE_UNKNOWN"><code>const val BATTERY_TYPE_UNKNOWN: UByte = 255u</code></div>
+<div class="d" id="XINPUT_CAPS_VOICE_SUPPORTED"><code>const val XINPUT_CAPS_VOICE_SUPPORTED: UShort = 4u</code></div>
+<div class="d" id="XINPUT_CAPS_FFB_SUPPORTED"><code>const val XINPUT_CAPS_FFB_SUPPORTED: UShort = 1u</code></div>
+<div class="d" id="XINPUT_CAPS_WIRELESS"><code>const val XINPUT_CAPS_WIRELESS: UShort = 2u</code></div>
+<div class="d" id="XINPUT_CAPS_PMD_SUPPORTED"><code>const val XINPUT_CAPS_PMD_SUPPORTED: UShort = 8u</code></div>
+<div class="d" id="XINPUT_CAPS_NO_NAVIGATION"><code>const val XINPUT_CAPS_NO_NAVIGATION: UShort = 16u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_GAMEPAD"><code>const val XINPUT_DEVSUBTYPE_GAMEPAD: UByte = 1u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_UNKNOWN"><code>const val XINPUT_DEVSUBTYPE_UNKNOWN: UByte = 0u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_WHEEL"><code>const val XINPUT_DEVSUBTYPE_WHEEL: UByte = 2u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_ARCADE_STICK"><code>const val XINPUT_DEVSUBTYPE_ARCADE_STICK: UByte = 3u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_FLIGHT_STICK"><code>const val XINPUT_DEVSUBTYPE_FLIGHT_STICK: UByte = 4u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_DANCE_PAD"><code>const val XINPUT_DEVSUBTYPE_DANCE_PAD: UByte = 5u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_GUITAR"><code>const val XINPUT_DEVSUBTYPE_GUITAR: UByte = 6u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_GUITAR_ALTERNATE"><code>const val XINPUT_DEVSUBTYPE_GUITAR_ALTERNATE: UByte = 7u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_DRUM_KIT"><code>const val XINPUT_DEVSUBTYPE_DRUM_KIT: UByte = 8u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_GUITAR_BASS"><code>const val XINPUT_DEVSUBTYPE_GUITAR_BASS: UByte = 11u</code></div>
+<div class="d" id="XINPUT_DEVSUBTYPE_ARCADE_PAD"><code>const val XINPUT_DEVSUBTYPE_ARCADE_PAD: UByte = 19u</code></div>
+<div class="d" id="XINPUT_DEVTYPE_GAMEPAD"><code>const val XINPUT_DEVTYPE_GAMEPAD: UByte = 1u</code></div>
+<div class="d" id="XINPUT_FLAG_ALL"><code>const val XINPUT_FLAG_ALL: UInt = 0x0u</code></div>
+<div class="d" id="XINPUT_FLAG_GAMEPAD"><code>const val XINPUT_FLAG_GAMEPAD: UInt = 0x1u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_DPAD_UP"><code>const val XINPUT_GAMEPAD_DPAD_UP: UShort = 1u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_DPAD_DOWN"><code>const val XINPUT_GAMEPAD_DPAD_DOWN: UShort = 2u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_DPAD_LEFT"><code>const val XINPUT_GAMEPAD_DPAD_LEFT: UShort = 4u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_DPAD_RIGHT"><code>const val XINPUT_GAMEPAD_DPAD_RIGHT: UShort = 8u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_START"><code>const val XINPUT_GAMEPAD_START: UShort = 16u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_BACK"><code>const val XINPUT_GAMEPAD_BACK: UShort = 32u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_LEFT_THUMB"><code>const val XINPUT_GAMEPAD_LEFT_THUMB: UShort = 64u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_RIGHT_THUMB"><code>const val XINPUT_GAMEPAD_RIGHT_THUMB: UShort = 128u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_LEFT_SHOULDER"><code>const val XINPUT_GAMEPAD_LEFT_SHOULDER: UShort = 256u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_RIGHT_SHOULDER"><code>const val XINPUT_GAMEPAD_RIGHT_SHOULDER: UShort = 512u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_A"><code>const val XINPUT_GAMEPAD_A: UShort = 4096u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_B"><code>const val XINPUT_GAMEPAD_B: UShort = 8192u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_X"><code>const val XINPUT_GAMEPAD_X: UShort = 16384u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_Y"><code>const val XINPUT_GAMEPAD_Y: UShort = 32768u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE"><code>const val XINPUT_GAMEPAD_LEFT_THUMB_DEADZONE: UShort = 7849u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE"><code>const val XINPUT_GAMEPAD_RIGHT_THUMB_DEADZONE: UShort = 8689u</code></div>
+<div class="d" id="XINPUT_GAMEPAD_TRIGGER_THRESHOLD"><code>const val XINPUT_GAMEPAD_TRIGGER_THRESHOLD: UShort = 30u</code></div>
+<div class="d" id="XINPUT_KEYSTROKE_KEYDOWN"><code>const val XINPUT_KEYSTROKE_KEYDOWN: UShort = 1u</code></div>
+<div class="d" id="XINPUT_KEYSTROKE_KEYUP"><code>const val XINPUT_KEYSTROKE_KEYUP: UShort = 2u</code></div>
+<div class="d" id="XINPUT_KEYSTROKE_REPEAT"><code>const val XINPUT_KEYSTROKE_REPEAT: UShort = 4u</code></div>
+<div class="d" id="VK_PAD_A"><code>const val VK_PAD_A: UShort = 22528u</code></div>
+<div class="d" id="VK_PAD_B"><code>const val VK_PAD_B: UShort = 22529u</code></div>
+<div class="d" id="VK_PAD_X"><code>const val VK_PAD_X: UShort = 22530u</code></div>
+<div class="d" id="VK_PAD_Y"><code>const val VK_PAD_Y: UShort = 22531u</code></div>
+<div class="d" id="VK_PAD_RSHOULDER"><code>const val VK_PAD_RSHOULDER: UShort = 22532u</code></div>
+<div class="d" id="VK_PAD_LSHOULDER"><code>const val VK_PAD_LSHOULDER: UShort = 22533u</code></div>
+<div class="d" id="VK_PAD_LTRIGGER"><code>const val VK_PAD_LTRIGGER: UShort = 22534u</code></div>
+<div class="d" id="VK_PAD_RTRIGGER"><code>const val VK_PAD_RTRIGGER: UShort = 22535u</code></div>
+<div class="d" id="VK_PAD_DPAD_UP"><code>const val VK_PAD_DPAD_UP: UShort = 22544u</code></div>
+<div class="d" id="VK_PAD_DPAD_DOWN"><code>const val VK_PAD_DPAD_DOWN: UShort = 22545u</code></div>
+<div class="d" id="VK_PAD_DPAD_LEFT"><code>const val VK_PAD_DPAD_LEFT: UShort = 22546u</code></div>
+<div class="d" id="VK_PAD_DPAD_RIGHT"><code>const val VK_PAD_DPAD_RIGHT: UShort = 22547u</code></div>
+<div class="d" id="VK_PAD_START"><code>const val VK_PAD_START: UShort = 22548u</code></div>
+<div class="d" id="VK_PAD_BACK"><code>const val VK_PAD_BACK: UShort = 22549u</code></div>
+<div class="d" id="VK_PAD_LTHUMB_PRESS"><code>const val VK_PAD_LTHUMB_PRESS: UShort = 22550u</code></div>
+<div class="d" id="VK_PAD_RTHUMB_PRESS"><code>const val VK_PAD_RTHUMB_PRESS: UShort = 22551u</code></div>
+<div class="d" id="VK_PAD_LTHUMB_UP"><code>const val VK_PAD_LTHUMB_UP: UShort = 22560u</code></div>
+<div class="d" id="VK_PAD_LTHUMB_DOWN"><code>const val VK_PAD_LTHUMB_DOWN: UShort = 22561u</code></div>
+<div class="d" id="VK_PAD_LTHUMB_RIGHT"><code>const val VK_PAD_LTHUMB_RIGHT: UShort = 22562u</code></div>
+<div class="d" id="VK_PAD_LTHUMB_LEFT"><code>const val VK_PAD_LTHUMB_LEFT: UShort = 22563u</code></div>
+<div class="d" id="VK_PAD_LTHUMB_UPLEFT"><code>const val VK_PAD_LTHUMB_UPLEFT: UShort = 22564u</code></div>
+<div class="d" id="VK_PAD_LTHUMB_UPRIGHT"><code>const val VK_PAD_LTHUMB_UPRIGHT: UShort = 22565u</code></div>
+<div class="d" id="VK_PAD_LTHUMB_DOWNRIGHT"><code>const val VK_PAD_LTHUMB_DOWNRIGHT: UShort = 22566u</code></div>
+<div class="d" id="VK_PAD_LTHUMB_DOWNLEFT"><code>const val VK_PAD_LTHUMB_DOWNLEFT: UShort = 22567u</code></div>
+<div class="d" id="VK_PAD_RTHUMB_UP"><code>const val VK_PAD_RTHUMB_UP: UShort = 22576u</code></div>
+<div class="d" id="VK_PAD_RTHUMB_DOWN"><code>const val VK_PAD_RTHUMB_DOWN: UShort = 22577u</code></div>
+<div class="d" id="VK_PAD_RTHUMB_RIGHT"><code>const val VK_PAD_RTHUMB_RIGHT: UShort = 22578u</code></div>
+<div class="d" id="VK_PAD_RTHUMB_LEFT"><code>const val VK_PAD_RTHUMB_LEFT: UShort = 22579u</code></div>
+<div class="d" id="VK_PAD_RTHUMB_UPLEFT"><code>const val VK_PAD_RTHUMB_UPLEFT: UShort = 22580u</code></div>
+<div class="d" id="VK_PAD_RTHUMB_UPRIGHT"><code>const val VK_PAD_RTHUMB_UPRIGHT: UShort = 22581u</code></div>
+<div class="d" id="VK_PAD_RTHUMB_DOWNRIGHT"><code>const val VK_PAD_RTHUMB_DOWNRIGHT: UShort = 22582u</code></div>
+<div class="d" id="VK_PAD_RTHUMB_DOWNLEFT"><code>const val VK_PAD_RTHUMB_DOWNLEFT: UShort = 22583u</code></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.UI.Magnification</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.UI.Magnification</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-ui-magnification:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.ui.magnification.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="MAGCOLOREFFECT"><code>class MAGCOLOREFFECT(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/ns-magnification-magcoloreffect">Microsoft</a><ul><li><code>val transform: CPointer&lt;FloatVar&gt;</code></li></ul></div>
+<div class="d" id="MAGIMAGEHEADER"><code>class MAGIMAGEHEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/ns-magnification-magimageheader">Microsoft</a><ul><li><code>var width: UInt</code></li><li><code>var height: UInt</code></li><li><code>val format: GUID</code></li><li><code>var stride: UInt</code></li><li><code>var offset: UInt</code></li><li><code>var cbSize: ULong</code></li></ul></div>
+<div class="d" id="MAGTRANSFORM"><code>class MAGTRANSFORM(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/ns-magnification-magtransform">Microsoft</a><ul><li><code>val v: CPointer&lt;FloatVar&gt;</code></li></ul></div>
+<div class="d" id="MW_FILTERMODE"><code>typealias MW_FILTERMODE = UInt</code></div>
+<h2>Functions</h2>
+<div class="d" id="MagInitialize"><code>fun MagInitialize(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maginitialize">Microsoft</a></div>
+<div class="d" id="MagUninitialize"><code>fun MagUninitialize(): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maguninitialize">Microsoft</a></div>
+<div class="d" id="MagSetWindowSource"><code>fun MagSetWindowSource(hwnd: CPointer&lt;*&gt;?, rect: CValue&lt;platform.windows.RECT&gt;): Int<br>fun MagSetWindowSource(hwnd: CValuesRef&lt;*&gt;?, rect: CValue&lt;platform.windows.RECT&gt;): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetwindowsource">Microsoft</a></div>
+<div class="d" id="MagGetWindowSource"><code>fun MagGetWindowSource(hwnd: CPointer&lt;*&gt;?, pRect: CPointer&lt;*&gt;?): Int<br>fun MagGetWindowSource(hwnd: CValuesRef&lt;*&gt;?, pRect: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetwindowsource">Microsoft</a></div>
+<div class="d" id="MagSetWindowTransform"><code>fun MagSetWindowTransform(hwnd: CPointer&lt;*&gt;?, pTransform: CPointer&lt;*&gt;?): Int<br>fun MagSetWindowTransform(hwnd: CValuesRef&lt;*&gt;?, pTransform: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetwindowtransform">Microsoft</a></div>
+<div class="d" id="MagGetWindowTransform"><code>fun MagGetWindowTransform(hwnd: CPointer&lt;*&gt;?, pTransform: CPointer&lt;*&gt;?): Int<br>fun MagGetWindowTransform(hwnd: CValuesRef&lt;*&gt;?, pTransform: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetwindowtransform">Microsoft</a></div>
+<div class="d" id="MagSetWindowFilterList"><code>fun MagSetWindowFilterList(hwnd: CPointer&lt;*&gt;?, dwFilterMode: UInt, count: Int, pHWND: CPointer&lt;*&gt;?): Int<br>fun MagSetWindowFilterList(hwnd: CValuesRef&lt;*&gt;?, dwFilterMode: UInt, count: Int, pHWND: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetwindowfilterlist">Microsoft</a></div>
+<div class="d" id="MagGetWindowFilterList"><code>fun MagGetWindowFilterList(hwnd: CPointer&lt;*&gt;?, pdwFilterMode: CPointer&lt;*&gt;?, count: Int, pHWND: CPointer&lt;*&gt;?): Int<br>fun MagGetWindowFilterList(hwnd: CValuesRef&lt;*&gt;?, pdwFilterMode: CValuesRef&lt;*&gt;?, count: Int, pHWND: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetwindowfilterlist">Microsoft</a></div>
+<div class="d" id="MagSetImageScalingCallback"><code>fun MagSetImageScalingCallback(hwnd: CPointer&lt;*&gt;?, callback: CPointer&lt;*&gt;?): Int<br>fun MagSetImageScalingCallback(hwnd: CValuesRef&lt;*&gt;?, callback: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetimagescalingcallback">Microsoft</a></div>
+<div class="d" id="MagGetImageScalingCallback"><code>fun MagGetImageScalingCallback(hwnd: CPointer&lt;*&gt;?): COpaquePointer?<br>fun MagGetImageScalingCallback(hwnd: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetimagescalingcallback">Microsoft</a></div>
+<div class="d" id="MagSetColorEffect"><code>fun MagSetColorEffect(hwnd: CPointer&lt;*&gt;?, pEffect: CPointer&lt;*&gt;?): Int<br>fun MagSetColorEffect(hwnd: CValuesRef&lt;*&gt;?, pEffect: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetcoloreffect">Microsoft</a></div>
+<div class="d" id="MagGetColorEffect"><code>fun MagGetColorEffect(hwnd: CPointer&lt;*&gt;?, pEffect: CPointer&lt;*&gt;?): Int<br>fun MagGetColorEffect(hwnd: CValuesRef&lt;*&gt;?, pEffect: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetcoloreffect">Microsoft</a></div>
+<div class="d" id="MagSetFullscreenTransform"><code>fun MagSetFullscreenTransform(magLevel: Float, xOffset: Int, yOffset: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetfullscreentransform">Microsoft</a></div>
+<div class="d" id="MagGetFullscreenTransform"><code>fun MagGetFullscreenTransform(pMagLevel: CPointer&lt;*&gt;?, pxOffset: CPointer&lt;*&gt;?, pyOffset: CPointer&lt;*&gt;?): Int<br>fun MagGetFullscreenTransform(pMagLevel: CValuesRef&lt;*&gt;?, pxOffset: CValuesRef&lt;*&gt;?, pyOffset: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetfullscreentransform">Microsoft</a></div>
+<div class="d" id="MagSetFullscreenColorEffect"><code>fun MagSetFullscreenColorEffect(pEffect: CPointer&lt;*&gt;?): Int<br>fun MagSetFullscreenColorEffect(pEffect: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetfullscreencoloreffect">Microsoft</a></div>
+<div class="d" id="MagGetFullscreenColorEffect"><code>fun MagGetFullscreenColorEffect(pEffect: CPointer&lt;*&gt;?): Int<br>fun MagGetFullscreenColorEffect(pEffect: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetfullscreencoloreffect">Microsoft</a></div>
+<div class="d" id="MagSetInputTransform"><code>fun MagSetInputTransform(fEnabled: Int, pRectSource: CPointer&lt;*&gt;?, pRectDest: CPointer&lt;*&gt;?): Int<br>fun MagSetInputTransform(fEnabled: Int, pRectSource: CValuesRef&lt;*&gt;?, pRectDest: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magsetinputtransform">Microsoft</a></div>
+<div class="d" id="MagGetInputTransform"><code>fun MagGetInputTransform(pfEnabled: CPointer&lt;*&gt;?, pRectSource: CPointer&lt;*&gt;?, pRectDest: CPointer&lt;*&gt;?): Int<br>fun MagGetInputTransform(pfEnabled: CValuesRef&lt;*&gt;?, pRectSource: CValuesRef&lt;*&gt;?, pRectDest: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-maggetinputtransform">Microsoft</a></div>
+<div class="d" id="MagShowSystemCursor"><code>fun MagShowSystemCursor(fShowCursor: Int): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/magnification/nf-magnification-magshowsystemcursor">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="WC_MAGNIFIERA"><code>const val WC_MAGNIFIERA: String = &quot;Magnifier&quot;</code></div>
+<div class="d" id="WC_MAGNIFIERW"><code>const val WC_MAGNIFIERW: String = &quot;Magnifier&quot;</code></div>
+<div class="d" id="WC_MAGNIFIER"><code>const val WC_MAGNIFIER: String = &quot;Magnifier&quot;</code></div>
+<div class="d" id="MS_SHOWMAGNIFIEDCURSOR"><code>const val MS_SHOWMAGNIFIEDCURSOR: Int = 1</code></div>
+<div class="d" id="MS_CLIPAROUNDCURSOR"><code>const val MS_CLIPAROUNDCURSOR: Int = 2</code></div>
+<div class="d" id="MS_INVERTCOLORS"><code>const val MS_INVERTCOLORS: Int = 4</code></div>
+<div class="d" id="MW_FILTERMODE_EXCLUDE"><code>const val MW_FILTERMODE_EXCLUDE: UInt = 0x0u</code></div>
+<div class="d" id="MW_FILTERMODE_INCLUDE"><code>const val MW_FILTERMODE_INCLUDE: UInt = 0x1u</code></div>
+</main>
+</body>
+</html>

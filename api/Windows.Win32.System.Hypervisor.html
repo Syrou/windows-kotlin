@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Hypervisor</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Hypervisor</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-hypervisor:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.hypervisor.*</code></pre>
+<h2>Types</h2>
+<div class="d" id="DOS_IMAGE_INFO"><code>class DOS_IMAGE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PdbName: COpaquePointer?</code></li><li><code>var ImageBaseAddress: ULong</code></li><li><code>var ImageSize: UInt</code></li><li><code>var Timestamp: UInt</code></li></ul></div>
+<div class="d" id="GPA_MEMORY_CHUNK"><code>class GPA_MEMORY_CHUNK(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var GuestPhysicalStartPageIndex: ULong</code></li><li><code>var PageCount: ULong</code></li></ul></div>
+<div class="d" id="GUEST_OS_INFO"><code>class GUEST_OS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _ClosedSource_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _OpenSource_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT64: ULong</code></li><li><code>val ClosedSource: _ClosedSource_e__Struct</code></li><li><code>val OpenSource: _OpenSource_e__Struct</code></li></ul></div>
+<div class="d" id="GUEST_OS_MICROSOFT_IDS"><code>typealias GUEST_OS_MICROSOFT_IDS = Int</code></div>
+<div class="d" id="GUEST_OS_OPENSOURCE_IDS"><code>typealias GUEST_OS_OPENSOURCE_IDS = Int</code></div>
+<div class="d" id="GUEST_OS_VENDOR"><code>typealias GUEST_OS_VENDOR = Int</code></div>
+<div class="d" id="HDV_DEVICE_HOST_FLAGS"><code>typealias HDV_DEVICE_HOST_FLAGS = Int</code></div>
+<div class="d" id="HDV_DEVICE_TYPE"><code>typealias HDV_DEVICE_TYPE = Int</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvDeviceType">Microsoft</a></div>
+<div class="d" id="HDV_DOORBELL_FLAGS"><code>typealias HDV_DOORBELL_FLAGS = Int</code></div>
+<div class="d" id="HDV_MMIO_MAPPING_FLAGS"><code>typealias HDV_MMIO_MAPPING_FLAGS = Int</code></div>
+<div class="d" id="HDV_PCI_BAR_SELECTOR"><code>typealias HDV_PCI_BAR_SELECTOR = Int</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvPciBarSelector">Microsoft</a></div>
+<div class="d" id="HDV_PCI_DEVICE_INTERFACE"><code>class HDV_PCI_DEVICE_INTERFACE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: Int</code></li><li><code>var Initialize: COpaquePointer?</code></li><li><code>var Teardown: COpaquePointer?</code></li><li><code>var SetConfiguration: COpaquePointer?</code></li><li><code>var GetDetails: COpaquePointer?</code></li><li><code>var Start: COpaquePointer?</code></li><li><code>var Stop: COpaquePointer?</code></li><li><code>var ReadConfigSpace: COpaquePointer?</code></li><li><code>var WriteConfigSpace: COpaquePointer?</code></li><li><code>var ReadInterceptedMemory: COpaquePointer?</code></li><li><code>var WriteInterceptedMemory: COpaquePointer?</code></li></ul></div>
+<div class="d" id="HDV_PCI_INTERFACE_VERSION"><code>typealias HDV_PCI_INTERFACE_VERSION = Int</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvPciInterfaceVersion">Microsoft</a></div>
+<div class="d" id="HDV_PCI_PNP_ID"><code>class HDV_PCI_PNP_ID(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvPciPnpId">Microsoft</a><ul><li><code>var VendorID: UShort</code></li><li><code>var DeviceID: UShort</code></li><li><code>var RevisionID: UByte</code></li><li><code>var ProgIf: UByte</code></li><li><code>var SubClass: UByte</code></li><li><code>var BaseClass: UByte</code></li><li><code>var SubVendorID: UShort</code></li><li><code>var SubSystemID: UShort</code></li></ul></div>
+<div class="d" id="HVSOCKET_ADDRESS_INFO"><code>class HVSOCKET_ADDRESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val SystemId: GUID</code></li><li><code>val VirtualMachineId: GUID</code></li><li><code>val SiloId: GUID</code></li><li><code>var Flags: UInt</code></li></ul></div>
+<div class="d" id="MODULE_INFO"><code>class MODULE_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ProcessImageName: COpaquePointer?</code></li><li><code>val Image: DOS_IMAGE_INFO</code></li></ul></div>
+<div class="d" id="PAGING_MODE"><code>typealias PAGING_MODE = Int</code></div>
+<div class="d" id="REGISTER_ID"><code>typealias REGISTER_ID = Int</code></div>
+<div class="d" id="SOCKADDR_HV"><code>class SOCKADDR_HV(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Family: UShort</code></li><li><code>var Reserved: UShort</code></li><li><code>val VmId: GUID</code></li><li><code>val ServiceId: GUID</code></li></ul></div>
+<div class="d" id="VIRTUAL_PROCESSOR_ARCH"><code>typealias VIRTUAL_PROCESSOR_ARCH = Int</code></div>
+<div class="d" id="VIRTUAL_PROCESSOR_REGISTER"><code>class VIRTUAL_PROCESSOR_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Reg128_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _X64_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Reg64: ULong</code></li><li><code>var Reg32: UInt</code></li><li><code>var Reg16: UShort</code></li><li><code>var Reg8: UByte</code></li><li><code>val Reg128: _Reg128_e__Struct</code></li><li><code>val X64: _X64_e__Union</code></li></ul></div>
+<div class="d" id="VIRTUAL_PROCESSOR_VENDOR"><code>typealias VIRTUAL_PROCESSOR_VENDOR = Int</code></div>
+<div class="d" id="VM_GENCOUNTER"><code>class VM_GENCOUNTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code> <a href="https://learn.microsoft.com/windows/win32/api/vmgenerationcounter/ns-vmgenerationcounter-vm_gencounter">Microsoft</a><ul><li><code>var GenerationCount: ULong</code></li><li><code>var GenerationCountHigh: ULong</code></li></ul></div>
+<div class="d" id="WHV_ACCESS_GPA_CONTROLS"><code>class WHV_ACCESS_GPA_CONTROLS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT64: ULong</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_ADVISE_GPA_RANGE"><code>class WHV_ADVISE_GPA_RANGE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Populate: WHV_ADVISE_GPA_RANGE_POPULATE</code></li></ul></div>
+<div class="d" id="WHV_ADVISE_GPA_RANGE_CODE"><code>typealias WHV_ADVISE_GPA_RANGE_CODE = Int</code></div>
+<div class="d" id="WHV_ADVISE_GPA_RANGE_POPULATE"><code>class WHV_ADVISE_GPA_RANGE_POPULATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Flags: WHV_ADVISE_GPA_RANGE_POPULATE_FLAGS</code></li><li><code>var AccessType: Int</code></li></ul></div>
+<div class="d" id="WHV_ADVISE_GPA_RANGE_POPULATE_FLAGS"><code>class WHV_ADVISE_GPA_RANGE_POPULATE_FLAGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT32: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_ALLOCATE_VPCI_RESOURCE_FLAGS"><code>typealias WHV_ALLOCATE_VPCI_RESOURCE_FLAGS = Int</code></div>
+<div class="d" id="WHV_ARM64_GLOBAL_INTERRUPT_CONTROLLER_STATE"><code>class WHV_ARM64_GLOBAL_INTERRUPT_CONTROLLER_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: UByte</code></li><li><code>var GicVersion: UByte</code></li><li><code>val Reserved0: CPointer&lt;UByteVar&gt;</code></li><li><code>var NumInterrupts: UInt</code></li><li><code>var GicdCtlrEnableGrp1A: ULong</code></li><li><code>val Interrupts: CPointer&lt;WHV_ARM64_GLOBAL_INTERRUPT_STATE&gt;</code></li></ul></div>
+<div class="d" id="WHV_ARM64_GLOBAL_INTERRUPT_STATE"><code>class WHV_ARM64_GLOBAL_INTERRUPT_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var InterruptId: UInt</code></li><li><code>var ActiveVpIndex: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li><li><code>val InterruptState: WHV_ARM64_INTERRUPT_STATE</code></li></ul></div>
+<div class="d" id="WHV_ARM64_HYPERCALL_CONTEXT"><code>class WHV_ARM64_HYPERCALL_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Header: WHV_INTERCEPT_MESSAGE_HEADER</code></li><li><code>var Immediate: UShort</code></li><li><code>var Reserved1: UShort</code></li><li><code>var Reserved2: UInt</code></li><li><code>val X: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="WHV_ARM64_IC_EMULATION_MODE"><code>typealias WHV_ARM64_IC_EMULATION_MODE = Int</code></div>
+<div class="d" id="WHV_ARM64_IC_GIC_V3_PARAMETERS"><code>class WHV_ARM64_IC_GIC_V3_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var GicdBaseAddress: ULong</code></li><li><code>var GitsTranslaterBaseAddress: ULong</code></li><li><code>var Reserved: UInt</code></li><li><code>var GicLpiIntIdBits: UInt</code></li><li><code>var GicPpiOverflowInterruptFromCntv: UInt</code></li><li><code>var GicPpiPerformanceMonitorsInterrupt: UInt</code></li><li><code>val Reserved1: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="WHV_ARM64_IC_PARAMETERS"><code>class WHV_ARM64_IC_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var EmulationMode: Int</code></li><li><code>var Reserved: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WHV_ARM64_INTERRUPT_STATE"><code>class WHV_ARM64_INTERRUPT_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var GicrIpriorityrConfigured: UByte</code></li><li><code>var GicrIpriorityrActive: UByte</code></li><li><code>var Reserved1: UByte</code></li></ul></div>
+<div class="d" id="WHV_ARM64_LOCAL_INTERRUPT_CONTROLLER_STATE"><code>class WHV_ARM64_LOCAL_INTERRUPT_CONTROLLER_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: UByte</code></li><li><code>var GicVersion: UByte</code></li><li><code>val Reserved0: CPointer&lt;UByteVar&gt;</code></li><li><code>var IccIgrpen1El1: ULong</code></li><li><code>var GicrCtlrEnableLpis: ULong</code></li><li><code>var IccBpr1El1: ULong</code></li><li><code>var IccPmrEl1: ULong</code></li><li><code>var GicrPropbaser: ULong</code></li><li><code>var GicrPendbaser: ULong</code></li><li><code>val IchAp1REl2: CPointer&lt;UIntVar&gt;</code></li><li><code>val BankedInterruptState: CPointer&lt;WHV_ARM64_INTERRUPT_STATE&gt;</code></li></ul></div>
+<div class="d" id="WHV_ARM64_PENDING_EVENT"><code>class WHV_ARM64_PENDING_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous1_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _Anonymous2_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous1: _Anonymous1_e__Struct</code></li><li><code>val Anonymous2: _Anonymous2_e__Struct</code></li><li><code>val Exception: WHV_ARM64_PENDING_EXCEPTION_EVENT</code></li><li><code>val SyntheticException: WHV_ARM64_PENDING_SYNTHETIC_EXCEPTION_EVENT</code></li></ul></div>
+<div class="d" id="WHV_ARM64_PENDING_EVENT_TYPE"><code>typealias WHV_ARM64_PENDING_EVENT_TYPE = Int</code></div>
+<div class="d" id="WHV_ARM64_PENDING_EXCEPTION_EVENT"><code>class WHV_ARM64_PENDING_EXCEPTION_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val AsUINT64: CPointer&lt;ULongVar&gt;</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_ARM64_PENDING_SYNTHETIC_EXCEPTION_EVENT"><code>class WHV_ARM64_PENDING_SYNTHETIC_EXCEPTION_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val AsUINT64: CPointer&lt;ULongVar&gt;</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_ARM64_PROCESSOR_FEATURES"><code>class WHV_ARM64_PROCESSOR_FEATURES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_ARM64_PROCESSOR_FEATURES1"><code>class WHV_ARM64_PROCESSOR_FEATURES1(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_ARM64_RESET_CONTEXT"><code>class WHV_ARM64_RESET_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Header: WHV_INTERCEPT_MESSAGE_HEADER</code></li><li><code>var ResetType: Int</code></li><li><code>var Reserved: UInt</code></li></ul></div>
+<div class="d" id="WHV_ARM64_RESET_TYPE"><code>typealias WHV_ARM64_RESET_TYPE = Int</code></div>
+<div class="d" id="WHV_ARM64_SYNTHETIC_EXCEPTION_TYPE"><code>typealias WHV_ARM64_SYNTHETIC_EXCEPTION_TYPE = Int</code></div>
+<div class="d" id="WHV_ARM64_VP_STATE_SME"><code>class WHV_ARM64_VP_STATE_SME(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: UShort</code></li><li><code>var RegisterDataOffset: UShort</code></li><li><code>var StreamingVectorLength: UInt</code></li><li><code>var Reserved0: ULong</code></li></ul></div>
+<div class="d" id="WHV_ARM64_VP_STATE_SVE"><code>class WHV_ARM64_VP_STATE_SVE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Version: UShort</code></li><li><code>var RegisterDataOffset: UShort</code></li><li><code>var VectorLength: UInt</code></li><li><code>var Reserved0: ULong</code></li></ul></div>
+<div class="d" id="WHV_CACHE_TYPE"><code>typealias WHV_CACHE_TYPE = Int</code></div>
+<div class="d" id="WHV_CAPABILITY"><code>class WHV_CAPABILITY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var HypervisorPresent: Int</code></li><li><code>val Features: WHV_CAPABILITY_FEATURES</code></li><li><code>val ExtendedVmExits: WHV_EXTENDED_VM_EXITS</code></li><li><code>var ProcessorVendor: Int</code></li><li><code>val ProcessorFeatures: WHV_X64_PROCESSOR_FEATURES</code></li><li><code>val SyntheticProcessorFeaturesBanks: WHV_SYNTHETIC_PROCESSOR_FEATURES_BANKS</code></li><li><code>var ProcessorClFlushSize: UByte</code></li><li><code>var ProcessorClockFrequency: ULong</code></li><li><code>val ProcessorFeaturesBanks: WHV_PROCESSOR_FEATURES_BANKS</code></li><li><code>val GpaRangePopulateFlags: WHV_ADVISE_GPA_RANGE_POPULATE_FLAGS</code></li><li><code>val ProcessorFrequencyCap: WHV_CAPABILITY_PROCESSOR_FREQUENCY_CAP</code></li><li><code>val SchedulerFeatures: WHV_SCHEDULER_FEATURES</code></li><li><code>var PhysicalAddressWidth: UInt</code></li><li><code>var NestedFeatureRegister: ULong</code></li><li><code>val ProcessorXsaveFeatures: WHV_PROCESSOR_XSAVE_FEATURES</code></li><li><code>var InterruptClockFrequency: ULong</code></li><li><code>val ProcessorPerfmonFeatures: WHV_PROCESSOR_PERFMON_FEATURES</code></li><li><code>val X64MsrExitBitmap: WHV_X64_MSR_EXIT_BITMAP</code></li><li><code>var ExceptionExitBitmap: ULong</code></li></ul></div>
+<div class="d" id="WHV_CAPABILITY_CODE"><code>typealias WHV_CAPABILITY_CODE = Int</code></div>
+<div class="d" id="WHV_CAPABILITY_FEATURES"><code>class WHV_CAPABILITY_FEATURES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_CAPABILITY_PROCESSOR_FREQUENCY_CAP"><code>class WHV_CAPABILITY_PROCESSOR_FREQUENCY_CAP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: UInt</code></li><li><code>var HighestFrequencyMhz: UInt</code></li><li><code>var NominalFrequencyMhz: UInt</code></li><li><code>var LowestFrequencyMhz: UInt</code></li><li><code>var FrequencyStepMhz: UInt</code></li></ul></div>
+<div class="d" id="WHV_CPUID_OUTPUT"><code>class WHV_CPUID_OUTPUT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Eax: UInt</code></li><li><code>var Ebx: UInt</code></li><li><code>var Ecx: UInt</code></li><li><code>var Edx: UInt</code></li></ul></div>
+<div class="d" id="WHV_CREATE_VPCI_DEVICE_FLAGS"><code>typealias WHV_CREATE_VPCI_DEVICE_FLAGS = Int</code></div>
+<div class="d" id="WHV_DELIVERABILITY_NOTIFICATIONS_REGISTER"><code>class WHV_DELIVERABILITY_NOTIFICATIONS_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_DISABLE_PARTITION_VTL_FLAGS"><code>class WHV_DISABLE_PARTITION_VTL_FLAGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT8: UByte</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_DISABLE_VP_VTL_FLAGS"><code>class WHV_DISABLE_VP_VTL_FLAGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT8: UByte</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_DOORBELL_MATCH_DATA"><code>class WHV_DOORBELL_MATCH_DATA(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var GuestAddress: ULong</code></li><li><code>var Value: ULong</code></li><li><code>var Length: UInt</code></li><li><code>var _bitfield: UInt</code></li></ul></div>
+<div class="d" id="WHV_EMULATOR_CALLBACKS"><code>class WHV_EMULATOR_CALLBACKS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Size: UInt</code></li><li><code>var Reserved: UInt</code></li><li><code>var WHvEmulatorIoPortCallback: COpaquePointer?</code></li><li><code>var WHvEmulatorMemoryCallback: COpaquePointer?</code></li><li><code>var WHvEmulatorGetVirtualProcessorRegisters: COpaquePointer?</code></li><li><code>var WHvEmulatorSetVirtualProcessorRegisters: COpaquePointer?</code></li><li><code>var WHvEmulatorTranslateGvaPage: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WHV_EMULATOR_IO_ACCESS_INFO"><code>class WHV_EMULATOR_IO_ACCESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Direction: UByte</code></li><li><code>var Port: UShort</code></li><li><code>var AccessSize: UShort</code></li><li><code>var Data: UInt</code></li></ul></div>
+<div class="d" id="WHV_EMULATOR_MEMORY_ACCESS_INFO"><code>class WHV_EMULATOR_MEMORY_ACCESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var GpaAddress: ULong</code></li><li><code>var Direction: UByte</code></li><li><code>var AccessSize: UByte</code></li><li><code>val Data: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="WHV_EMULATOR_STATUS"><code>class WHV_EMULATOR_STATUS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT32: UInt</code></li></ul></div>
+<div class="d" id="WHV_ENABLE_PARTITION_VTL_FLAGS"><code>class WHV_ENABLE_PARTITION_VTL_FLAGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT8: UByte</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_EXCEPTION_TYPE"><code>typealias WHV_EXCEPTION_TYPE = Int</code></div>
+<div class="d" id="WHV_EXTENDED_VM_EXITS"><code>class WHV_EXTENDED_VM_EXITS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_INITIAL_VP_CONTEXT"><code>class WHV_INITIAL_VP_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Rip: ULong</code></li><li><code>var Rsp: ULong</code></li><li><code>var Rflags: ULong</code></li><li><code>val Cs: WHV_X64_SEGMENT_REGISTER</code></li><li><code>val Ds: WHV_X64_SEGMENT_REGISTER</code></li><li><code>val Es: WHV_X64_SEGMENT_REGISTER</code></li><li><code>val Fs: WHV_X64_SEGMENT_REGISTER</code></li><li><code>val Gs: WHV_X64_SEGMENT_REGISTER</code></li><li><code>val Ss: WHV_X64_SEGMENT_REGISTER</code></li><li><code>val Tr: WHV_X64_SEGMENT_REGISTER</code></li><li><code>val Ldtr: WHV_X64_SEGMENT_REGISTER</code></li><li><code>val Idtr: WHV_X64_TABLE_REGISTER</code></li><li><code>val Gdtr: WHV_X64_TABLE_REGISTER</code></li><li><code>var Efer: ULong</code></li><li><code>var Cr0: ULong</code></li><li><code>var Cr3: ULong</code></li><li><code>var Cr4: ULong</code></li><li><code>var MsrCrPat: ULong</code></li></ul></div>
+<div class="d" id="WHV_INPUT_VTL"><code>class WHV_INPUT_VTL(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT8: UByte</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_INTERCEPT_MESSAGE_HEADER"><code>class WHV_INTERCEPT_MESSAGE_HEADER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VpIndex: UInt</code></li><li><code>var InstructionLength: UByte</code></li><li><code>var InterceptAccessType: UByte</code></li><li><code>val ExecutionState: WHV_VP_EXECUTION_STATE</code></li><li><code>var Pc: ULong</code></li><li><code>var Cpsr: ULong</code></li></ul></div>
+<div class="d" id="WHV_INTERNAL_ACTIVITY_REGISTER"><code>class WHV_INTERNAL_ACTIVITY_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_INTERRUPT_CONTROL"><code>class WHV_INTERRUPT_CONTROL(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var _bitfield: ULong</code></li><li><code>var Destination: UInt</code></li><li><code>var Vector: UInt</code></li></ul></div>
+<div class="d" id="WHV_INTERRUPT_CONTROL2"><code>class WHV_INTERRUPT_CONTROL2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT64: ULong</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_INTERRUPT_DESTINATION_MODE"><code>typealias WHV_INTERRUPT_DESTINATION_MODE = Int</code></div>
+<div class="d" id="WHV_INTERRUPT_TRIGGER_MODE"><code>typealias WHV_INTERRUPT_TRIGGER_MODE = Int</code></div>
+<div class="d" id="WHV_INTERRUPT_TYPE"><code>typealias WHV_INTERRUPT_TYPE = Int</code></div>
+<div class="d" id="WHV_INVALID_VP_REGISTER_CONTEXT"><code>class WHV_INVALID_VP_REGISTER_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VpIndex: UInt</code></li><li><code>var Reserved: UInt</code></li></ul></div>
+<div class="d" id="WHV_MAP_GPA_RANGE_FLAGS"><code>typealias WHV_MAP_GPA_RANGE_FLAGS = Int</code></div>
+<div class="d" id="WHV_MEMORY_ACCESS_CONTEXT"><code>class WHV_MEMORY_ACCESS_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var InstructionByteCount: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>val InstructionBytes: CPointer&lt;UByteVar&gt;</code></li><li><code>val AccessInfo: WHV_MEMORY_ACCESS_INFO</code></li><li><code>var Gpa: ULong</code></li><li><code>var Gva: ULong</code></li></ul></div>
+<div class="d" id="WHV_MEMORY_ACCESS_INFO"><code>class WHV_MEMORY_ACCESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT32: UInt</code></li></ul></div>
+<div class="d" id="WHV_MEMORY_ACCESS_TYPE"><code>typealias WHV_MEMORY_ACCESS_TYPE = Int</code></div>
+<div class="d" id="WHV_MEMORY_RANGE_ENTRY"><code>class WHV_MEMORY_RANGE_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var GuestAddress: ULong</code></li><li><code>var SizeInBytes: ULong</code></li></ul></div>
+<div class="d" id="WHV_MSR_ACTION"><code>typealias WHV_MSR_ACTION = Int</code></div>
+<div class="d" id="WHV_MSR_ACTION_ENTRY"><code>class WHV_MSR_ACTION_ENTRY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Index: UInt</code></li><li><code>var ReadAction: UByte</code></li><li><code>var WriteAction: UByte</code></li><li><code>var Reserved: UShort</code></li></ul></div>
+<div class="d" id="WHV_NESTED_ENLIGHTENMENTS_CONTROL"><code>class WHV_NESTED_ENLIGHTENMENTS_CONTROL(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Features_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _HypercallControls_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Features: _Features_e__Union</code></li><li><code>val HypercallControls: _HypercallControls_e__Union</code></li></ul></div>
+<div class="d" id="WHV_NESTED_STATE_TYPE"><code>typealias WHV_NESTED_STATE_TYPE = Int</code></div>
+<div class="d" id="WHV_NOTIFICATION_PORT_PARAMETERS"><code>class WHV_NOTIFICATION_PORT_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var NotificationPortType: Int</code></li><li><code>var Reserved: UShort</code></li><li><code>var Reserved1: UByte</code></li><li><code>var ConnectionVtl: UByte</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WHV_NOTIFICATION_PORT_PROPERTY_CODE"><code>typealias WHV_NOTIFICATION_PORT_PROPERTY_CODE = Int</code></div>
+<div class="d" id="WHV_NOTIFICATION_PORT_TYPE"><code>typealias WHV_NOTIFICATION_PORT_TYPE = Int</code></div>
+<div class="d" id="WHV_PARTITION_COUNTER_SET"><code>typealias WHV_PARTITION_COUNTER_SET = Int</code></div>
+<div class="d" id="WHV_PARTITION_HANDLE"><code>typealias WHV_PARTITION_HANDLE = Long</code></div>
+<div class="d" id="WHV_PARTITION_MEMORY_COUNTERS"><code>class WHV_PARTITION_MEMORY_COUNTERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Mapped4KPageCount: ULong</code></li><li><code>var Mapped2MPageCount: ULong</code></li><li><code>var Mapped1GPageCount: ULong</code></li></ul></div>
+<div class="d" id="WHV_PARTITION_PROPERTY"><code>class WHV_PARTITION_PROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ExtendedVmExits: WHV_EXTENDED_VM_EXITS</code></li><li><code>val ProcessorFeatures: WHV_X64_PROCESSOR_FEATURES</code></li><li><code>val SyntheticProcessorFeaturesBanks: WHV_SYNTHETIC_PROCESSOR_FEATURES_BANKS</code></li><li><code>var ProcessorClFlushSize: UByte</code></li><li><code>var ProcessorCount: UInt</code></li><li><code>var SeparateSecurityDomain: Int</code></li><li><code>var NestedVirtualization: Int</code></li><li><code>var ProcessorClockFrequency: ULong</code></li><li><code>val ProcessorFeaturesBanks: WHV_PROCESSOR_FEATURES_BANKS</code></li><li><code>var ReferenceTime: ULong</code></li><li><code>var PrimaryNumaNode: UShort</code></li><li><code>var CpuReserve: UInt</code></li><li><code>var CpuCap: UInt</code></li><li><code>var CpuWeight: UInt</code></li><li><code>var CpuGroupId: ULong</code></li><li><code>var ProcessorFrequencyCap: UInt</code></li><li><code>var AllowDeviceAssignment: Int</code></li><li><code>var DisableSmt: Int</code></li><li><code>var PhysicalAddressWidth: UInt</code></li><li><code>val ProcessorXsaveFeatures: WHV_PROCESSOR_XSAVE_FEATURES</code></li><li><code>val CpuidExitList: CPointer&lt;UIntVar&gt;</code></li><li><code>var ExceptionExitBitmap: ULong</code></li><li><code>var ApicRemoteRead: Int</code></li><li><code>val X64MsrExitBitmap: WHV_X64_MSR_EXIT_BITMAP</code></li><li><code>val ProcessorPerfmonFeatures: WHV_PROCESSOR_PERFMON_FEATURES</code></li><li><code>var InterruptClockFrequency: ULong</code></li><li><code>val CpuidResultList: CPointer&lt;WHV_X64_CPUID_RESULT&gt;</code></li><li><code>val CpuidResultList2: CPointer&lt;WHV_X64_CPUID_RESULT2&gt;</code></li><li><code>val MsrActionList: CPointer&lt;WHV_MSR_ACTION_ENTRY&gt;</code></li><li><code>var UnimplementedMsrAction: Int</code></li><li><code>var LocalApicEmulationMode: Int</code></li></ul></div>
+<div class="d" id="WHV_PARTITION_PROPERTY_CODE"><code>typealias WHV_PARTITION_PROPERTY_CODE = Int</code></div>
+<div class="d" id="WHV_PROCESSOR_APIC_COUNTERS"><code>class WHV_PROCESSOR_APIC_COUNTERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var MmioAccessCount: ULong</code></li><li><code>var EoiAccessCount: ULong</code></li><li><code>var TprAccessCount: ULong</code></li><li><code>var SentIpiCount: ULong</code></li><li><code>var SelfIpiCount: ULong</code></li></ul></div>
+<div class="d" id="WHV_PROCESSOR_COUNTER_SET"><code>typealias WHV_PROCESSOR_COUNTER_SET = Int</code></div>
+<div class="d" id="WHV_PROCESSOR_EVENT_COUNTERS"><code>class WHV_PROCESSOR_EVENT_COUNTERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var PageFaultCount: ULong</code></li><li><code>var ExceptionCount: ULong</code></li><li><code>var InterruptCount: ULong</code></li></ul></div>
+<div class="d" id="WHV_PROCESSOR_FEATURES_BANKS"><code>class WHV_PROCESSOR_FEATURES_BANKS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var BanksCount: UInt</code></li><li><code>var Reserved0: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WHV_PROCESSOR_INTERCEPT_COUNTER"><code>class WHV_PROCESSOR_INTERCEPT_COUNTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Count: ULong</code></li><li><code>var Time100ns: ULong</code></li></ul></div>
+<div class="d" id="WHV_PROCESSOR_INTERCEPT_COUNTERS"><code>class WHV_PROCESSOR_INTERCEPT_COUNTERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val PageInvalidations: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val ControlRegisterAccesses: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val IoInstructions: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val HaltInstructions: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val CpuidInstructions: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val MsrAccesses: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val OtherIntercepts: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val PendingInterrupts: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val EmulatedInstructions: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val DebugRegisterAccesses: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val PageFaultIntercepts: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val NestedPageFaultIntercepts: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val Hypercalls: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li><li><code>val RdpmcInstructions: WHV_PROCESSOR_INTERCEPT_COUNTER</code></li></ul></div>
+<div class="d" id="WHV_PROCESSOR_PERFMON_FEATURES"><code>class WHV_PROCESSOR_PERFMON_FEATURES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_PROCESSOR_RUNTIME_COUNTERS"><code>class WHV_PROCESSOR_RUNTIME_COUNTERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var TotalRuntime100ns: ULong</code></li><li><code>var HypervisorRuntime100ns: ULong</code></li></ul></div>
+<div class="d" id="WHV_PROCESSOR_SYNTHETIC_FEATURES_COUNTERS"><code>class WHV_PROCESSOR_SYNTHETIC_FEATURES_COUNTERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var SyntheticInterruptsCount: ULong</code></li><li><code>var LongSpinWaitHypercallsCount: ULong</code></li><li><code>var OtherHypercallsCount: ULong</code></li><li><code>var SyntheticInterruptHypercallsCount: ULong</code></li><li><code>var VirtualInterruptHypercallsCount: ULong</code></li><li><code>var VirtualMmuHypercallsCount: ULong</code></li></ul></div>
+<div class="d" id="WHV_PROCESSOR_VENDOR"><code>typealias WHV_PROCESSOR_VENDOR = Int</code></div>
+<div class="d" id="WHV_PROCESSOR_XSAVE_FEATURES"><code>class WHV_PROCESSOR_XSAVE_FEATURES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_REGISTER_ACCESS_INFO"><code>class WHV_REGISTER_ACCESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val SourceValue: WHV_REGISTER_VALUE</code></li><li><code>var DestinationRegister: Int</code></li></ul></div>
+<div class="d" id="WHV_REGISTER_CONTEXT"><code>class WHV_REGISTER_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Header: WHV_INTERCEPT_MESSAGE_HEADER</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var Reserved8: UByte</code></li><li><code>var Reserved16: UShort</code></li><li><code>var RegisterName: Int</code></li><li><code>val AccessInfo: WHV_REGISTER_ACCESS_INFO</code></li></ul></div>
+<div class="d" id="WHV_REGISTER_NAME"><code>typealias WHV_REGISTER_NAME = Int</code></div>
+<div class="d" id="WHV_REGISTER_VALUE"><code>class WHV_REGISTER_VALUE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Reg128: WHV_UINT128</code></li><li><code>var Reg64: ULong</code></li><li><code>var Reg32: UInt</code></li><li><code>var Reg16: UShort</code></li><li><code>var Reg8: UByte</code></li><li><code>val InternalActivity: WHV_INTERNAL_ACTIVITY_REGISTER</code></li><li><code>val DeliverabilityNotifications: WHV_DELIVERABILITY_NOTIFICATIONS_REGISTER</code></li><li><code>val Fp: WHV_X64_FP_REGISTER</code></li><li><code>val FpControlStatus: WHV_X64_FP_CONTROL_STATUS_REGISTER</code></li><li><code>val XmmControlStatus: WHV_X64_XMM_CONTROL_STATUS_REGISTER</code></li><li><code>val Segment: WHV_X64_SEGMENT_REGISTER</code></li><li><code>val Table: WHV_X64_TABLE_REGISTER</code></li><li><code>val InterruptState: WHV_X64_INTERRUPT_STATE_REGISTER</code></li><li><code>val PendingInterruption: WHV_X64_PENDING_INTERRUPTION_REGISTER</code></li><li><code>val ExceptionEvent: WHV_X64_PENDING_EXCEPTION_EVENT</code></li><li><code>val ExtIntEvent: WHV_X64_PENDING_EXT_INT_EVENT</code></li><li><code>val PendingDebugException: WHV_X64_PENDING_DEBUG_EXCEPTION</code></li><li><code>val NestedState: WHV_X64_NESTED_GUEST_STATE</code></li><li><code>val InvEpt: WHV_X64_NESTED_INVEPT_REGISTER</code></li><li><code>val InvVpid: WHV_X64_NESTED_INVVPID_REGISTER</code></li><li><code>val SvmNestedExit0: WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT0</code></li><li><code>val SvmNestedExit1: WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT1</code></li><li><code>val SvmNestedExit2: WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT2</code></li><li><code>val SvmNestedExit3: WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT3</code></li><li><code>val VmxNestedExit0: WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT0</code></li><li><code>val VmxNestedExit1: WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT1</code></li><li><code>val VmxNestedExit2: WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT2</code></li><li><code>val VmxNestedExit3: WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT3</code></li></ul></div>
+<div class="d" id="WHV_RUN_VP_CANCELED_CONTEXT"><code>class WHV_RUN_VP_CANCELED_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var CancelReason: Int</code></li></ul></div>
+<div class="d" id="WHV_RUN_VP_CANCEL_REASON"><code>typealias WHV_RUN_VP_CANCEL_REASON = Int</code></div>
+<div class="d" id="WHV_RUN_VP_EXIT_CONTEXT"><code>class WHV_RUN_VP_EXIT_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var ExitReason: Int</code></li><li><code>var Reserved: UInt</code></li><li><code>val VpContext: WHV_X64_VP_EXIT_CONTEXT</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WHV_RUN_VP_EXIT_REASON"><code>typealias WHV_RUN_VP_EXIT_REASON = Int</code></div>
+<div class="d" id="WHV_SCHEDULER_FEATURES"><code>class WHV_SCHEDULER_FEATURES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_SRIOV_RESOURCE_DESCRIPTOR"><code>class WHV_SRIOV_RESOURCE_DESCRIPTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val PnpInstanceId: CPointer&lt;UShortVar&gt;</code></li><li><code>val VirtualFunctionId: platform.windows.LUID</code></li><li><code>var VirtualFunctionIndex: UShort</code></li><li><code>var Reserved: UShort</code></li></ul></div>
+<div class="d" id="WHV_SVM_NESTED_HOST_STATE"><code>class WHV_SVM_NESTED_HOST_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Rip: ULong</code></li><li><code>var Rsp: ULong</code></li><li><code>var Rflags: ULong</code></li><li><code>var Rax: ULong</code></li><li><code>val Es: WHV_SVM_VMCB_SELECTOR</code></li><li><code>val Cs: WHV_SVM_VMCB_SELECTOR</code></li><li><code>val Ss: WHV_SVM_VMCB_SELECTOR</code></li><li><code>val Ds: WHV_SVM_VMCB_SELECTOR</code></li><li><code>val Gdtr: WHV_SVM_VMCB_SELECTOR</code></li><li><code>val Idtr: WHV_SVM_VMCB_SELECTOR</code></li><li><code>var Efer: ULong</code></li><li><code>var Cr0: ULong</code></li><li><code>var Cr3: ULong</code></li><li><code>var Cr4: ULong</code></li><li><code>var VirtualTpr: ULong</code></li><li><code>val Reserved: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="WHV_SVM_VMCB_SELECTOR"><code>class WHV_SVM_VMCB_SELECTOR(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Selector: UShort</code></li><li><code>var Attrib: UShort</code></li><li><code>var Limit: UInt</code></li><li><code>var Base: ULong</code></li></ul></div>
+<div class="d" id="WHV_SYNIC_EVENT_PARAMETERS"><code>class WHV_SYNIC_EVENT_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VpIndex: UInt</code></li><li><code>var TargetSint: UByte</code></li><li><code>var TargetVtl: UByte</code></li><li><code>var FlagNumber: UShort</code></li></ul></div>
+<div class="d" id="WHV_SYNIC_SINT_DELIVERABLE_CONTEXT"><code>class WHV_SYNIC_SINT_DELIVERABLE_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var DeliverableSints: UShort</code></li><li><code>var Reserved1: UShort</code></li><li><code>var Reserved2: UInt</code></li></ul></div>
+<div class="d" id="WHV_SYNTHETIC_PROCESSOR_FEATURES"><code>class WHV_SYNTHETIC_PROCESSOR_FEATURES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_SYNTHETIC_PROCESSOR_FEATURES_BANKS"><code>class WHV_SYNTHETIC_PROCESSOR_FEATURES_BANKS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var BanksCount: UInt</code></li><li><code>var Reserved0: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WHV_TRANSLATE_GVA_2_FLAGS"><code>class WHV_TRANSLATE_GVA_2_FLAGS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_TRANSLATE_GVA_FLAGS"><code>typealias WHV_TRANSLATE_GVA_FLAGS = Int</code></div>
+<div class="d" id="WHV_TRANSLATE_GVA_RESULT"><code>class WHV_TRANSLATE_GVA_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ResultCode: Int</code></li><li><code>var Reserved: UInt</code></li></ul></div>
+<div class="d" id="WHV_TRANSLATE_GVA_RESULT_CODE"><code>typealias WHV_TRANSLATE_GVA_RESULT_CODE = Int</code></div>
+<div class="d" id="WHV_TRIGGER_PARAMETERS"><code>class WHV_TRIGGER_PARAMETERS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var TriggerType: Int</code></li><li><code>var Reserved: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WHV_TRIGGER_TYPE"><code>typealias WHV_TRIGGER_TYPE = Int</code></div>
+<div class="d" id="WHV_UINT128"><code>class WHV_UINT128(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val Dword: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="WHV_UNRECOVERABLE_EXCEPTION_CONTEXT"><code>class WHV_UNRECOVERABLE_EXCEPTION_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Header: WHV_INTERCEPT_MESSAGE_HEADER</code></li></ul></div>
+<div class="d" id="WHV_VIRTUAL_PROCESSOR_PROPERTY"><code>class WHV_VIRTUAL_PROCESSOR_PROPERTY(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var PropertyCode: Int</code></li><li><code>var Reserved: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WHV_VIRTUAL_PROCESSOR_PROPERTY_CODE"><code>typealias WHV_VIRTUAL_PROCESSOR_PROPERTY_CODE = Int</code></div>
+<div class="d" id="WHV_VIRTUAL_PROCESSOR_STATE_TYPE"><code>typealias WHV_VIRTUAL_PROCESSOR_STATE_TYPE = Int</code></div>
+<div class="d" id="WHV_VPCI_DEVICE_NOTIFICATION"><code>class WHV_VPCI_DEVICE_NOTIFICATION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var NotificationType: Int</code></li><li><code>var Reserved1: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WHV_VPCI_DEVICE_NOTIFICATION_TYPE"><code>typealias WHV_VPCI_DEVICE_NOTIFICATION_TYPE = Int</code></div>
+<div class="d" id="WHV_VPCI_DEVICE_PROPERTY_CODE"><code>typealias WHV_VPCI_DEVICE_PROPERTY_CODE = Int</code></div>
+<div class="d" id="WHV_VPCI_DEVICE_REGISTER"><code>class WHV_VPCI_DEVICE_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Location: Int</code></li><li><code>var SizeInBytes: UInt</code></li><li><code>var OffsetInBytes: ULong</code></li></ul></div>
+<div class="d" id="WHV_VPCI_DEVICE_REGISTER_SPACE"><code>typealias WHV_VPCI_DEVICE_REGISTER_SPACE = Int</code></div>
+<div class="d" id="WHV_VPCI_HARDWARE_IDS"><code>class WHV_VPCI_HARDWARE_IDS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var VendorID: UShort</code></li><li><code>var DeviceID: UShort</code></li><li><code>var RevisionID: UByte</code></li><li><code>var ProgIf: UByte</code></li><li><code>var SubClass: UByte</code></li><li><code>var BaseClass: UByte</code></li><li><code>var SubVendorID: UShort</code></li><li><code>var SubSystemID: UShort</code></li></ul></div>
+<div class="d" id="WHV_VPCI_INTERRUPT_TARGET"><code>class WHV_VPCI_INTERRUPT_TARGET(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Vector: UInt</code></li><li><code>var Flags: Int</code></li><li><code>var ProcessorCount: UInt</code></li><li><code>val Processors: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="WHV_VPCI_INTERRUPT_TARGET_FLAGS"><code>typealias WHV_VPCI_INTERRUPT_TARGET_FLAGS = Int</code></div>
+<div class="d" id="WHV_VPCI_MMIO_MAPPING"><code>class WHV_VPCI_MMIO_MAPPING(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Location: Int</code></li><li><code>var Flags: Int</code></li><li><code>var SizeInBytes: ULong</code></li><li><code>var OffsetInBytes: ULong</code></li><li><code>var VirtualAddress: COpaquePointer?</code></li></ul></div>
+<div class="d" id="WHV_VPCI_MMIO_RANGE_FLAGS"><code>typealias WHV_VPCI_MMIO_RANGE_FLAGS = Int</code></div>
+<div class="d" id="WHV_VPCI_PROBED_BARS"><code>class WHV_VPCI_PROBED_BARS(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Value: CPointer&lt;UIntVar&gt;</code></li></ul></div>
+<div class="d" id="WHV_VP_EXCEPTION_CONTEXT"><code>class WHV_VP_EXCEPTION_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var InstructionByteCount: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>val InstructionBytes: CPointer&lt;UByteVar&gt;</code></li><li><code>val ExceptionInfo: WHV_VP_EXCEPTION_INFO</code></li><li><code>var ExceptionType: UByte</code></li><li><code>val Reserved2: CPointer&lt;UByteVar&gt;</code></li><li><code>var ErrorCode: UInt</code></li><li><code>var ExceptionParameter: ULong</code></li></ul></div>
+<div class="d" id="WHV_VP_EXCEPTION_INFO"><code>class WHV_VP_EXCEPTION_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT32: UInt</code></li></ul></div>
+<div class="d" id="WHV_VP_EXECUTION_STATE"><code>class WHV_VP_EXECUTION_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT16: UShort</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_VTL_PERMISSION_SET"><code>class WHV_VTL_PERMISSION_SET(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT32: UInt</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_X64_APIC_EOI_CONTEXT"><code>class WHV_X64_APIC_EOI_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var InterruptVector: UInt</code></li></ul></div>
+<div class="d" id="WHV_X64_APIC_INIT_SIPI_CONTEXT"><code>class WHV_X64_APIC_INIT_SIPI_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ApicIcr: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_APIC_SMI_CONTEXT"><code>class WHV_X64_APIC_SMI_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var ApicIcr: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_APIC_WRITE_CONTEXT"><code>class WHV_X64_APIC_WRITE_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Type: Int</code></li><li><code>var Reserved: UInt</code></li><li><code>var WriteValue: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_APIC_WRITE_TYPE"><code>typealias WHV_X64_APIC_WRITE_TYPE = Int</code></div>
+<div class="d" id="WHV_X64_CPUID_ACCESS_CONTEXT"><code>class WHV_X64_CPUID_ACCESS_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Rax: ULong</code></li><li><code>var Rcx: ULong</code></li><li><code>var Rdx: ULong</code></li><li><code>var Rbx: ULong</code></li><li><code>var DefaultResultRax: ULong</code></li><li><code>var DefaultResultRcx: ULong</code></li><li><code>var DefaultResultRdx: ULong</code></li><li><code>var DefaultResultRbx: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_CPUID_RESULT"><code>class WHV_X64_CPUID_RESULT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Function: UInt</code></li><li><code>val Reserved: CPointer&lt;UIntVar&gt;</code></li><li><code>var Eax: UInt</code></li><li><code>var Ebx: UInt</code></li><li><code>var Ecx: UInt</code></li><li><code>var Edx: UInt</code></li></ul></div>
+<div class="d" id="WHV_X64_CPUID_RESULT2"><code>class WHV_X64_CPUID_RESULT2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Function: UInt</code></li><li><code>var Index: UInt</code></li><li><code>var VpIndex: UInt</code></li><li><code>var Flags: Int</code></li><li><code>val Output: WHV_CPUID_OUTPUT</code></li><li><code>val Mask: WHV_CPUID_OUTPUT</code></li></ul></div>
+<div class="d" id="WHV_X64_CPUID_RESULT2_FLAGS"><code>typealias WHV_X64_CPUID_RESULT2_FLAGS = Int</code></div>
+<div class="d" id="WHV_X64_FP_CONTROL_STATUS_REGISTER"><code>class WHV_X64_FP_CONTROL_STATUS_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_FP_REGISTER"><code>class WHV_X64_FP_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_HYPERCALL_CONTEXT"><code>class WHV_X64_HYPERCALL_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var Rax: ULong</code></li><li><code>var Rbx: ULong</code></li><li><code>var Rcx: ULong</code></li><li><code>var Rdx: ULong</code></li><li><code>var R8: ULong</code></li><li><code>var Rsi: ULong</code></li><li><code>var Rdi: ULong</code></li><li><code>var Reserved0: ULong</code></li><li><code>val XmmRegisters: CPointer&lt;WHV_UINT128&gt;</code></li><li><code>val Reserved1: CPointer&lt;ULongVar&gt;</code></li></ul></div>
+<div class="d" id="WHV_X64_INTERRUPTION_DELIVERABLE_CONTEXT"><code>class WHV_X64_INTERRUPTION_DELIVERABLE_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var DeliverableType: Int</code></li></ul></div>
+<div class="d" id="WHV_X64_INTERRUPT_STATE_REGISTER"><code>class WHV_X64_INTERRUPT_STATE_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_IO_PORT_ACCESS_CONTEXT"><code>class WHV_X64_IO_PORT_ACCESS_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var InstructionByteCount: UByte</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>val InstructionBytes: CPointer&lt;UByteVar&gt;</code></li><li><code>val AccessInfo: WHV_X64_IO_PORT_ACCESS_INFO</code></li><li><code>var PortNumber: UShort</code></li><li><code>val Reserved2: CPointer&lt;UShortVar&gt;</code></li><li><code>var Rax: ULong</code></li><li><code>var Rcx: ULong</code></li><li><code>var Rsi: ULong</code></li><li><code>var Rdi: ULong</code></li><li><code>val Ds: WHV_X64_SEGMENT_REGISTER</code></li><li><code>val Es: WHV_X64_SEGMENT_REGISTER</code></li></ul></div>
+<div class="d" id="WHV_X64_IO_PORT_ACCESS_INFO"><code>class WHV_X64_IO_PORT_ACCESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT32: UInt</code></li></ul></div>
+<div class="d" id="WHV_X64_LOCAL_APIC_EMULATION_MODE"><code>typealias WHV_X64_LOCAL_APIC_EMULATION_MODE = Int</code></div>
+<div class="d" id="WHV_X64_MSR_ACCESS_CONTEXT"><code>class WHV_X64_MSR_ACCESS_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val AccessInfo: WHV_X64_MSR_ACCESS_INFO</code></li><li><code>var MsrNumber: UInt</code></li><li><code>var Rax: ULong</code></li><li><code>var Rdx: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_MSR_ACCESS_INFO"><code>class WHV_X64_MSR_ACCESS_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT32: UInt</code></li></ul></div>
+<div class="d" id="WHV_X64_MSR_EXIT_BITMAP"><code>class WHV_X64_MSR_EXIT_BITMAP(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT64: ULong</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_X64_NESTED_GUEST_STATE"><code>class WHV_X64_NESTED_GUEST_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_NESTED_INVEPT_REGISTER"><code>class WHV_X64_NESTED_INVEPT_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_NESTED_INVVPID_REGISTER"><code>class WHV_X64_NESTED_INVVPID_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_NESTED_STATE"><code>class WHV_X64_NESTED_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Vmx: WHV_X64_VMX_NESTED_STATE</code></li><li><code>val Svm: WHV_X64_SVM_NESTED_STATE</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_DEBUG_EXCEPTION"><code>class WHV_X64_PENDING_DEBUG_EXCEPTION(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var AsUINT64: ULong</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_EVENT_TYPE"><code>typealias WHV_X64_PENDING_EVENT_TYPE = Int</code></div>
+<div class="d" id="WHV_X64_PENDING_EXCEPTION_EVENT"><code>class WHV_X64_PENDING_EXCEPTION_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_EXT_INT_EVENT"><code>class WHV_X64_PENDING_EXT_INT_EVENT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_INTERRUPTION_REGISTER"><code>class WHV_X64_PENDING_INTERRUPTION_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_INTERRUPTION_TYPE"><code>typealias WHV_X64_PENDING_INTERRUPTION_TYPE = Int</code></div>
+<div class="d" id="WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT0"><code>class WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT0(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT1"><code>class WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT1(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT2"><code>class WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT3"><code>class WHV_X64_PENDING_SVM_NESTED_EXIT_EVENT3(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT0"><code>class WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT0(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT1"><code>class WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT1(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT2"><code>class WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT2(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT3"><code>class WHV_X64_PENDING_VMX_NESTED_EXIT_EVENT3(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<div class="d" id="WHV_X64_PROCESSOR_FEATURES"><code>class WHV_X64_PROCESSOR_FEATURES(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_PROCESSOR_FEATURES1"><code>class WHV_X64_PROCESSOR_FEATURES1(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_RDTSC_CONTEXT"><code>class WHV_X64_RDTSC_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var TscAux: ULong</code></li><li><code>var VirtualOffset: ULong</code></li><li><code>var Tsc: ULong</code></li><li><code>var ReferenceTime: ULong</code></li><li><code>val RdtscInfo: WHV_X64_RDTSC_INFO</code></li></ul></div>
+<div class="d" id="WHV_X64_RDTSC_INFO"><code>class WHV_X64_RDTSC_INFO(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT64: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_SEGMENT_REGISTER"><code>class WHV_X64_SEGMENT_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Union(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Base: ULong</code></li><li><code>var Limit: UInt</code></li><li><code>var Selector: UShort</code></li><li><code>val Anonymous: _Anonymous_e__Union</code></li></ul></div>
+<div class="d" id="WHV_X64_SVM_NESTED_STATE"><code>class WHV_X64_SVM_NESTED_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Flags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Vendor: Int</code></li><li><code>val Flags: _Flags_e__Struct</code></li><li><code>val NestedEnlightenmentsControl: WHV_NESTED_ENLIGHTENMENTS_CONTROL</code></li><li><code>var HostSaveGpa: ULong</code></li><li><code>var VmControlMsr: ULong</code></li><li><code>var VirtualTscRatioMsr: ULong</code></li><li><code>var VmcbGpa: ULong</code></li><li><code>val HostState: WHV_SVM_NESTED_HOST_STATE</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>val VmcbBytes: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="WHV_X64_TABLE_REGISTER"><code>class WHV_X64_TABLE_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val Pad: CPointer&lt;UShortVar&gt;</code></li><li><code>var Limit: UShort</code></li><li><code>var Base: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_UNSUPPORTED_FEATURE_CODE"><code>typealias WHV_X64_UNSUPPORTED_FEATURE_CODE = Int</code></div>
+<div class="d" id="WHV_X64_UNSUPPORTED_FEATURE_CONTEXT"><code>class WHV_X64_UNSUPPORTED_FEATURE_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>var FeatureCode: Int</code></li><li><code>var Reserved: UInt</code></li><li><code>var FeatureParameter: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_VMX_NESTED_STATE"><code>class WHV_X64_VMX_NESTED_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Flags_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>class _VirtualApicRegs_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>var Vendor: Int</code></li><li><code>val Flags: _Flags_e__Struct</code></li><li><code>val NestedEnlightenmentsControl: WHV_NESTED_ENLIGHTENMENTS_CONTROL</code></li><li><code>val Pdpt: CPointer&lt;ULongVar&gt;</code></li><li><code>var VmxonRegionGpa: ULong</code></li><li><code>var VmcsGpa: ULong</code></li><li><code>var CurrentEnlightenedVmcs: ULong</code></li><li><code>val VirtualApicRegs: _VirtualApicRegs_e__Struct</code></li><li><code>val Reserved: CPointer&lt;UByteVar&gt;</code></li><li><code>val VmcsBytes: CPointer&lt;UByteVar&gt;</code></li></ul></div>
+<div class="d" id="WHV_X64_VP_EXECUTION_STATE"><code>class WHV_X64_VP_EXECUTION_STATE(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>var AsUINT16: UShort</code></li></ul></div>
+<div class="d" id="WHV_X64_VP_EXIT_CONTEXT"><code>class WHV_X64_VP_EXIT_CONTEXT(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>val ExecutionState: WHV_X64_VP_EXECUTION_STATE</code></li><li><code>var _bitfield: UByte</code></li><li><code>var Reserved: UByte</code></li><li><code>var Reserved2: UInt</code></li><li><code>val Cs: WHV_X64_SEGMENT_REGISTER</code></li><li><code>var Rip: ULong</code></li><li><code>var Rflags: ULong</code></li></ul></div>
+<div class="d" id="WHV_X64_XMM_CONTROL_STATUS_REGISTER"><code>class WHV_X64_XMM_CONTROL_STATUS_REGISTER(rawPtr: NativePtr) : CStructVar(rawPtr)</code><ul><li><code>class _Anonymous_e__Struct(rawPtr: NativePtr) : CStructVar(rawPtr)</code></li><li><code>val Anonymous: _Anonymous_e__Struct</code></li><li><code>val AsUINT128: WHV_UINT128</code></li></ul></div>
+<h2>Functions</h2>
+<div class="d" id="WHvGetCapability"><code>fun WHvGetCapability(CapabilityCode: Int, CapabilityBuffer: CPointer&lt;*&gt;?, CapabilityBufferSizeInBytes: UInt, WrittenSizeInBytes: CPointer&lt;*&gt;?): Int<br>fun WHvGetCapability(CapabilityCode: Int, CapabilityBuffer: CValuesRef&lt;*&gt;?, CapabilityBufferSizeInBytes: UInt, WrittenSizeInBytes: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvCreatePartition"><code>fun WHvCreatePartition(Partition: CPointer&lt;*&gt;?): Int<br>fun WHvCreatePartition(Partition: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvSetupPartition"><code>fun WHvSetupPartition(Partition: Long): Int</code></div>
+<div class="d" id="WHvResetPartition"><code>fun WHvResetPartition(Partition: Long): Int</code></div>
+<div class="d" id="WHvDeletePartition"><code>fun WHvDeletePartition(Partition: Long): Int</code></div>
+<div class="d" id="WHvGetPartitionProperty"><code>fun WHvGetPartitionProperty(Partition: Long, PropertyCode: Int, PropertyBuffer: CPointer&lt;*&gt;?, PropertyBufferSizeInBytes: UInt, WrittenSizeInBytes: CPointer&lt;*&gt;?): Int<br>fun WHvGetPartitionProperty(Partition: Long, PropertyCode: Int, PropertyBuffer: CValuesRef&lt;*&gt;?, PropertyBufferSizeInBytes: UInt, WrittenSizeInBytes: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvSetPartitionProperty"><code>fun WHvSetPartitionProperty(Partition: Long, PropertyCode: Int, PropertyBuffer: CPointer&lt;*&gt;?, PropertyBufferSizeInBytes: UInt): Int<br>fun WHvSetPartitionProperty(Partition: Long, PropertyCode: Int, PropertyBuffer: CValuesRef&lt;*&gt;?, PropertyBufferSizeInBytes: UInt): Int</code></div>
+<div class="d" id="WHvSuspendPartitionTime"><code>fun WHvSuspendPartitionTime(Partition: Long): Int</code></div>
+<div class="d" id="WHvResumePartitionTime"><code>fun WHvResumePartitionTime(Partition: Long): Int</code></div>
+<div class="d" id="WHvMapGpaRange"><code>fun WHvMapGpaRange(Partition: Long, SourceAddress: CPointer&lt;*&gt;?, GuestAddress: ULong, SizeInBytes: ULong, Flags: Int): Int<br>fun WHvMapGpaRange(Partition: Long, SourceAddress: CValuesRef&lt;*&gt;?, GuestAddress: ULong, SizeInBytes: ULong, Flags: Int): Int</code></div>
+<div class="d" id="WHvMapGpaRange2"><code>fun WHvMapGpaRange2(Partition: Long, Process: CPointer&lt;*&gt;?, SourceAddress: CPointer&lt;*&gt;?, GuestAddress: ULong, SizeInBytes: ULong, Flags: Int): Int<br>fun WHvMapGpaRange2(Partition: Long, Process: CValuesRef&lt;*&gt;?, SourceAddress: CValuesRef&lt;*&gt;?, GuestAddress: ULong, SizeInBytes: ULong, Flags: Int): Int</code></div>
+<div class="d" id="WHvUnmapGpaRange"><code>fun WHvUnmapGpaRange(Partition: Long, GuestAddress: ULong, SizeInBytes: ULong): Int</code></div>
+<div class="d" id="WHvTranslateGva"><code>fun WHvTranslateGva(Partition: Long, VpIndex: UInt, Gva: ULong, TranslateFlags: Int, TranslationResult: CPointer&lt;*&gt;?, Gpa: CPointer&lt;*&gt;?): Int<br>fun WHvTranslateGva(Partition: Long, VpIndex: UInt, Gva: ULong, TranslateFlags: Int, TranslationResult: CValuesRef&lt;*&gt;?, Gpa: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvCreateVirtualProcessor"><code>fun WHvCreateVirtualProcessor(Partition: Long, VpIndex: UInt, Flags: UInt): Int</code></div>
+<div class="d" id="WHvCreateVirtualProcessor2"><code>fun WHvCreateVirtualProcessor2(Partition: Long, VpIndex: UInt, Properties: CPointer&lt;*&gt;?, PropertyCount: UInt): Int<br>fun WHvCreateVirtualProcessor2(Partition: Long, VpIndex: UInt, Properties: CValuesRef&lt;*&gt;?, PropertyCount: UInt): Int</code></div>
+<div class="d" id="WHvDeleteVirtualProcessor"><code>fun WHvDeleteVirtualProcessor(Partition: Long, VpIndex: UInt): Int</code></div>
+<div class="d" id="WHvRunVirtualProcessor"><code>fun WHvRunVirtualProcessor(Partition: Long, VpIndex: UInt, ExitContext: CPointer&lt;*&gt;?, ExitContextSizeInBytes: UInt): Int<br>fun WHvRunVirtualProcessor(Partition: Long, VpIndex: UInt, ExitContext: CValuesRef&lt;*&gt;?, ExitContextSizeInBytes: UInt): Int</code></div>
+<div class="d" id="WHvCancelRunVirtualProcessor"><code>fun WHvCancelRunVirtualProcessor(Partition: Long, VpIndex: UInt, Flags: UInt): Int</code></div>
+<div class="d" id="WHvGetVirtualProcessorRegisters"><code>fun WHvGetVirtualProcessorRegisters(Partition: Long, VpIndex: UInt, RegisterNames: CPointer&lt;*&gt;?, RegisterCount: UInt, RegisterValues: CPointer&lt;*&gt;?): Int<br>fun WHvGetVirtualProcessorRegisters(Partition: Long, VpIndex: UInt, RegisterNames: CValuesRef&lt;*&gt;?, RegisterCount: UInt, RegisterValues: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvSetVirtualProcessorRegisters"><code>fun WHvSetVirtualProcessorRegisters(Partition: Long, VpIndex: UInt, RegisterNames: CPointer&lt;*&gt;?, RegisterCount: UInt, RegisterValues: CPointer&lt;*&gt;?): Int<br>fun WHvSetVirtualProcessorRegisters(Partition: Long, VpIndex: UInt, RegisterNames: CValuesRef&lt;*&gt;?, RegisterCount: UInt, RegisterValues: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvGetVirtualProcessorInterruptControllerState"><code>fun WHvGetVirtualProcessorInterruptControllerState(Partition: Long, VpIndex: UInt, State: CPointer&lt;*&gt;?, StateSize: UInt, WrittenSize: CPointer&lt;*&gt;?): Int<br>fun WHvGetVirtualProcessorInterruptControllerState(Partition: Long, VpIndex: UInt, State: CValuesRef&lt;*&gt;?, StateSize: UInt, WrittenSize: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvSetVirtualProcessorInterruptControllerState"><code>fun WHvSetVirtualProcessorInterruptControllerState(Partition: Long, VpIndex: UInt, State: CPointer&lt;*&gt;?, StateSize: UInt): Int<br>fun WHvSetVirtualProcessorInterruptControllerState(Partition: Long, VpIndex: UInt, State: CValuesRef&lt;*&gt;?, StateSize: UInt): Int</code></div>
+<div class="d" id="WHvRequestInterrupt"><code>fun WHvRequestInterrupt(Partition: Long, Interrupt: CPointer&lt;*&gt;?, InterruptControlSize: UInt): Int<br>fun WHvRequestInterrupt(Partition: Long, Interrupt: CValuesRef&lt;*&gt;?, InterruptControlSize: UInt): Int</code></div>
+<div class="d" id="WHvGetVirtualProcessorXsaveState"><code>fun WHvGetVirtualProcessorXsaveState(Partition: Long, VpIndex: UInt, Buffer: CPointer&lt;*&gt;?, BufferSizeInBytes: UInt, BytesWritten: CPointer&lt;*&gt;?): Int<br>fun WHvGetVirtualProcessorXsaveState(Partition: Long, VpIndex: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferSizeInBytes: UInt, BytesWritten: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvSetVirtualProcessorXsaveState"><code>fun WHvSetVirtualProcessorXsaveState(Partition: Long, VpIndex: UInt, Buffer: CPointer&lt;*&gt;?, BufferSizeInBytes: UInt): Int<br>fun WHvSetVirtualProcessorXsaveState(Partition: Long, VpIndex: UInt, Buffer: CValuesRef&lt;*&gt;?, BufferSizeInBytes: UInt): Int</code></div>
+<div class="d" id="WHvQueryGpaRangeDirtyBitmap"><code>fun WHvQueryGpaRangeDirtyBitmap(Partition: Long, GuestAddress: ULong, RangeSizeInBytes: ULong, Bitmap: CPointer&lt;*&gt;?, BitmapSizeInBytes: UInt): Int<br>fun WHvQueryGpaRangeDirtyBitmap(Partition: Long, GuestAddress: ULong, RangeSizeInBytes: ULong, Bitmap: CValuesRef&lt;*&gt;?, BitmapSizeInBytes: UInt): Int</code></div>
+<div class="d" id="WHvGetPartitionCounters"><code>fun WHvGetPartitionCounters(Partition: Long, CounterSet: Int, Buffer: CPointer&lt;*&gt;?, BufferSizeInBytes: UInt, BytesWritten: CPointer&lt;*&gt;?): Int<br>fun WHvGetPartitionCounters(Partition: Long, CounterSet: Int, Buffer: CValuesRef&lt;*&gt;?, BufferSizeInBytes: UInt, BytesWritten: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvGetVirtualProcessorCounters"><code>fun WHvGetVirtualProcessorCounters(Partition: Long, VpIndex: UInt, CounterSet: Int, Buffer: CPointer&lt;*&gt;?, BufferSizeInBytes: UInt, BytesWritten: CPointer&lt;*&gt;?): Int<br>fun WHvGetVirtualProcessorCounters(Partition: Long, VpIndex: UInt, CounterSet: Int, Buffer: CValuesRef&lt;*&gt;?, BufferSizeInBytes: UInt, BytesWritten: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvGetVirtualProcessorInterruptControllerState2"><code>fun WHvGetVirtualProcessorInterruptControllerState2(Partition: Long, VpIndex: UInt, State: CPointer&lt;*&gt;?, StateSize: UInt, WrittenSize: CPointer&lt;*&gt;?): Int<br>fun WHvGetVirtualProcessorInterruptControllerState2(Partition: Long, VpIndex: UInt, State: CValuesRef&lt;*&gt;?, StateSize: UInt, WrittenSize: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvSetVirtualProcessorInterruptControllerState2"><code>fun WHvSetVirtualProcessorInterruptControllerState2(Partition: Long, VpIndex: UInt, State: CPointer&lt;*&gt;?, StateSize: UInt): Int<br>fun WHvSetVirtualProcessorInterruptControllerState2(Partition: Long, VpIndex: UInt, State: CValuesRef&lt;*&gt;?, StateSize: UInt): Int</code></div>
+<div class="d" id="WHvRegisterPartitionDoorbellEvent"><code>fun WHvRegisterPartitionDoorbellEvent(Partition: Long, MatchData: CPointer&lt;*&gt;?, EventHandle: CPointer&lt;*&gt;?): Int<br>fun WHvRegisterPartitionDoorbellEvent(Partition: Long, MatchData: CValuesRef&lt;*&gt;?, EventHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvUnregisterPartitionDoorbellEvent"><code>fun WHvUnregisterPartitionDoorbellEvent(Partition: Long, MatchData: CPointer&lt;*&gt;?): Int<br>fun WHvUnregisterPartitionDoorbellEvent(Partition: Long, MatchData: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvAdviseGpaRange"><code>fun WHvAdviseGpaRange(Partition: Long, GpaRanges: CPointer&lt;*&gt;?, GpaRangesCount: UInt, Advice: Int, AdviceBuffer: CPointer&lt;*&gt;?, AdviceBufferSizeInBytes: UInt): Int<br>fun WHvAdviseGpaRange(Partition: Long, GpaRanges: CValuesRef&lt;*&gt;?, GpaRangesCount: UInt, Advice: Int, AdviceBuffer: CValuesRef&lt;*&gt;?, AdviceBufferSizeInBytes: UInt): Int</code></div>
+<div class="d" id="WHvReadGpaRange"><code>fun WHvReadGpaRange(Partition: Long, VpIndex: UInt, GuestAddress: ULong, Controls: CValue&lt;WHV_ACCESS_GPA_CONTROLS&gt;, Data: CPointer&lt;*&gt;?, DataSizeInBytes: UInt): Int<br>fun WHvReadGpaRange(Partition: Long, VpIndex: UInt, GuestAddress: ULong, Controls: CValue&lt;WHV_ACCESS_GPA_CONTROLS&gt;, Data: CValuesRef&lt;*&gt;?, DataSizeInBytes: UInt): Int</code></div>
+<div class="d" id="WHvWriteGpaRange"><code>fun WHvWriteGpaRange(Partition: Long, VpIndex: UInt, GuestAddress: ULong, Controls: CValue&lt;WHV_ACCESS_GPA_CONTROLS&gt;, Data: CPointer&lt;*&gt;?, DataSizeInBytes: UInt): Int<br>fun WHvWriteGpaRange(Partition: Long, VpIndex: UInt, GuestAddress: ULong, Controls: CValue&lt;WHV_ACCESS_GPA_CONTROLS&gt;, Data: CValuesRef&lt;*&gt;?, DataSizeInBytes: UInt): Int</code></div>
+<div class="d" id="WHvSignalVirtualProcessorSynicEvent"><code>fun WHvSignalVirtualProcessorSynicEvent(Partition: Long, SynicEvent: CValue&lt;WHV_SYNIC_EVENT_PARAMETERS&gt;, NewlySignaled: CPointer&lt;*&gt;?): Int<br>fun WHvSignalVirtualProcessorSynicEvent(Partition: Long, SynicEvent: CValue&lt;WHV_SYNIC_EVENT_PARAMETERS&gt;, NewlySignaled: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvGetVirtualProcessorState"><code>fun WHvGetVirtualProcessorState(Partition: Long, VpIndex: UInt, StateType: Int, Buffer: CPointer&lt;*&gt;?, BufferSizeInBytes: UInt, BytesWritten: CPointer&lt;*&gt;?): Int<br>fun WHvGetVirtualProcessorState(Partition: Long, VpIndex: UInt, StateType: Int, Buffer: CValuesRef&lt;*&gt;?, BufferSizeInBytes: UInt, BytesWritten: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvSetVirtualProcessorState"><code>fun WHvSetVirtualProcessorState(Partition: Long, VpIndex: UInt, StateType: Int, Buffer: CPointer&lt;*&gt;?, BufferSizeInBytes: UInt): Int<br>fun WHvSetVirtualProcessorState(Partition: Long, VpIndex: UInt, StateType: Int, Buffer: CValuesRef&lt;*&gt;?, BufferSizeInBytes: UInt): Int</code></div>
+<div class="d" id="WHvAllocateVpciResource"><code>fun WHvAllocateVpciResource(ProviderId: CPointer&lt;*&gt;?, Flags: Int, ResourceDescriptor: CPointer&lt;*&gt;?, ResourceDescriptorSizeInBytes: UInt, VpciResource: CPointer&lt;*&gt;?): Int<br>fun WHvAllocateVpciResource(ProviderId: CValuesRef&lt;*&gt;?, Flags: Int, ResourceDescriptor: CValuesRef&lt;*&gt;?, ResourceDescriptorSizeInBytes: UInt, VpciResource: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvCreateVpciDevice"><code>fun WHvCreateVpciDevice(Partition: Long, LogicalDeviceId: ULong, VpciResource: CPointer&lt;*&gt;?, Flags: Int, NotificationEventHandle: CPointer&lt;*&gt;?): Int<br>fun WHvCreateVpciDevice(Partition: Long, LogicalDeviceId: ULong, VpciResource: CValuesRef&lt;*&gt;?, Flags: Int, NotificationEventHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvDeleteVpciDevice"><code>fun WHvDeleteVpciDevice(Partition: Long, LogicalDeviceId: ULong): Int</code></div>
+<div class="d" id="WHvGetVpciDeviceProperty"><code>fun WHvGetVpciDeviceProperty(Partition: Long, LogicalDeviceId: ULong, PropertyCode: Int, PropertyBuffer: CPointer&lt;*&gt;?, PropertyBufferSizeInBytes: UInt, WrittenSizeInBytes: CPointer&lt;*&gt;?): Int<br>fun WHvGetVpciDeviceProperty(Partition: Long, LogicalDeviceId: ULong, PropertyCode: Int, PropertyBuffer: CValuesRef&lt;*&gt;?, PropertyBufferSizeInBytes: UInt, WrittenSizeInBytes: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvGetVpciDeviceNotification"><code>fun WHvGetVpciDeviceNotification(Partition: Long, LogicalDeviceId: ULong, Notification: CPointer&lt;*&gt;?, NotificationSizeInBytes: UInt): Int<br>fun WHvGetVpciDeviceNotification(Partition: Long, LogicalDeviceId: ULong, Notification: CValuesRef&lt;*&gt;?, NotificationSizeInBytes: UInt): Int</code></div>
+<div class="d" id="WHvMapVpciDeviceMmioRanges"><code>fun WHvMapVpciDeviceMmioRanges(Partition: Long, LogicalDeviceId: ULong, MappingCount: CPointer&lt;*&gt;?, Mappings: CPointer&lt;*&gt;?): Int<br>fun WHvMapVpciDeviceMmioRanges(Partition: Long, LogicalDeviceId: ULong, MappingCount: CValuesRef&lt;*&gt;?, Mappings: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvUnmapVpciDeviceMmioRanges"><code>fun WHvUnmapVpciDeviceMmioRanges(Partition: Long, LogicalDeviceId: ULong): Int</code></div>
+<div class="d" id="WHvSetVpciDevicePowerState"><code>fun WHvSetVpciDevicePowerState(Partition: Long, LogicalDeviceId: ULong, PowerState: Int): Int</code></div>
+<div class="d" id="WHvReadVpciDeviceRegister"><code>fun WHvReadVpciDeviceRegister(Partition: Long, LogicalDeviceId: ULong, Register: CPointer&lt;*&gt;?, Data: CPointer&lt;*&gt;?): Int<br>fun WHvReadVpciDeviceRegister(Partition: Long, LogicalDeviceId: ULong, Register: CValuesRef&lt;*&gt;?, Data: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvWriteVpciDeviceRegister"><code>fun WHvWriteVpciDeviceRegister(Partition: Long, LogicalDeviceId: ULong, Register: CPointer&lt;*&gt;?, Data: CPointer&lt;*&gt;?): Int<br>fun WHvWriteVpciDeviceRegister(Partition: Long, LogicalDeviceId: ULong, Register: CValuesRef&lt;*&gt;?, Data: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvMapVpciDeviceInterrupt"><code>fun WHvMapVpciDeviceInterrupt(Partition: Long, LogicalDeviceId: ULong, Index: UInt, MessageCount: UInt, Target: CPointer&lt;*&gt;?, MsiAddress: CPointer&lt;*&gt;?, MsiData: CPointer&lt;*&gt;?): Int<br>fun WHvMapVpciDeviceInterrupt(Partition: Long, LogicalDeviceId: ULong, Index: UInt, MessageCount: UInt, Target: CValuesRef&lt;*&gt;?, MsiAddress: CValuesRef&lt;*&gt;?, MsiData: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvUnmapVpciDeviceInterrupt"><code>fun WHvUnmapVpciDeviceInterrupt(Partition: Long, LogicalDeviceId: ULong, Index: UInt): Int</code></div>
+<div class="d" id="WHvRetargetVpciDeviceInterrupt"><code>fun WHvRetargetVpciDeviceInterrupt(Partition: Long, LogicalDeviceId: ULong, MsiAddress: ULong, MsiData: UInt, Target: CPointer&lt;*&gt;?): Int<br>fun WHvRetargetVpciDeviceInterrupt(Partition: Long, LogicalDeviceId: ULong, MsiAddress: ULong, MsiData: UInt, Target: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvRequestVpciDeviceInterrupt"><code>fun WHvRequestVpciDeviceInterrupt(Partition: Long, LogicalDeviceId: ULong, MsiAddress: ULong, MsiData: UInt): Int</code></div>
+<div class="d" id="WHvGetVpciDeviceInterruptTarget"><code>fun WHvGetVpciDeviceInterruptTarget(Partition: Long, LogicalDeviceId: ULong, Index: UInt, MultiMessageNumber: UInt, Target: CPointer&lt;*&gt;?, TargetSizeInBytes: UInt, BytesWritten: CPointer&lt;*&gt;?): Int<br>fun WHvGetVpciDeviceInterruptTarget(Partition: Long, LogicalDeviceId: ULong, Index: UInt, MultiMessageNumber: UInt, Target: CValuesRef&lt;*&gt;?, TargetSizeInBytes: UInt, BytesWritten: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvCreateTrigger"><code>fun WHvCreateTrigger(Partition: Long, Parameters: CPointer&lt;*&gt;?, TriggerHandle: CPointer&lt;*&gt;?, EventHandle: CPointer&lt;*&gt;?): Int<br>fun WHvCreateTrigger(Partition: Long, Parameters: CValuesRef&lt;*&gt;?, TriggerHandle: CValuesRef&lt;*&gt;?, EventHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvUpdateTriggerParameters"><code>fun WHvUpdateTriggerParameters(Partition: Long, Parameters: CPointer&lt;*&gt;?, TriggerHandle: CPointer&lt;*&gt;?): Int<br>fun WHvUpdateTriggerParameters(Partition: Long, Parameters: CValuesRef&lt;*&gt;?, TriggerHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvDeleteTrigger"><code>fun WHvDeleteTrigger(Partition: Long, TriggerHandle: CPointer&lt;*&gt;?): Int<br>fun WHvDeleteTrigger(Partition: Long, TriggerHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvCreateNotificationPort"><code>fun WHvCreateNotificationPort(Partition: Long, Parameters: CPointer&lt;*&gt;?, EventHandle: CPointer&lt;*&gt;?, PortHandle: CPointer&lt;*&gt;?): Int<br>fun WHvCreateNotificationPort(Partition: Long, Parameters: CValuesRef&lt;*&gt;?, EventHandle: CValuesRef&lt;*&gt;?, PortHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvSetNotificationPortProperty"><code>fun WHvSetNotificationPortProperty(Partition: Long, PortHandle: CPointer&lt;*&gt;?, PropertyCode: Int, PropertyValue: ULong): Int<br>fun WHvSetNotificationPortProperty(Partition: Long, PortHandle: CValuesRef&lt;*&gt;?, PropertyCode: Int, PropertyValue: ULong): Int</code></div>
+<div class="d" id="WHvDeleteNotificationPort"><code>fun WHvDeleteNotificationPort(Partition: Long, PortHandle: CPointer&lt;*&gt;?): Int<br>fun WHvDeleteNotificationPort(Partition: Long, PortHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvPostVirtualProcessorSynicMessage"><code>fun WHvPostVirtualProcessorSynicMessage(Partition: Long, VpIndex: UInt, SintIndex: UInt, Message: CPointer&lt;*&gt;?, MessageSizeInBytes: UInt): Int<br>fun WHvPostVirtualProcessorSynicMessage(Partition: Long, VpIndex: UInt, SintIndex: UInt, Message: CValuesRef&lt;*&gt;?, MessageSizeInBytes: UInt): Int</code></div>
+<div class="d" id="WHvGetVirtualProcessorCpuidOutput"><code>fun WHvGetVirtualProcessorCpuidOutput(Partition: Long, VpIndex: UInt, Eax: UInt, Ecx: UInt, CpuidOutput: CPointer&lt;*&gt;?): Int<br>fun WHvGetVirtualProcessorCpuidOutput(Partition: Long, VpIndex: UInt, Eax: UInt, Ecx: UInt, CpuidOutput: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvGetInterruptTargetVpSet"><code>fun WHvGetInterruptTargetVpSet(Partition: Long, Destination: ULong, DestinationMode: Int, TargetVps: CPointer&lt;*&gt;?, VpCount: UInt, TargetVpCount: CPointer&lt;*&gt;?): Int<br>fun WHvGetInterruptTargetVpSet(Partition: Long, Destination: ULong, DestinationMode: Int, TargetVps: CValuesRef&lt;*&gt;?, VpCount: UInt, TargetVpCount: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvStartPartitionMigration"><code>fun WHvStartPartitionMigration(Partition: Long, MigrationHandle: CPointer&lt;*&gt;?): Int<br>fun WHvStartPartitionMigration(Partition: Long, MigrationHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvCancelPartitionMigration"><code>fun WHvCancelPartitionMigration(Partition: Long): Int</code></div>
+<div class="d" id="WHvCompletePartitionMigration"><code>fun WHvCompletePartitionMigration(Partition: Long): Int</code></div>
+<div class="d" id="WHvAcceptPartitionMigration"><code>fun WHvAcceptPartitionMigration(MigrationHandle: CPointer&lt;*&gt;?, Partition: CPointer&lt;*&gt;?): Int<br>fun WHvAcceptPartitionMigration(MigrationHandle: CValuesRef&lt;*&gt;?, Partition: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvEmulatorCreateEmulator"><code>fun WHvEmulatorCreateEmulator(Callbacks: CPointer&lt;*&gt;?, Emulator: CPointer&lt;*&gt;?): Int<br>fun WHvEmulatorCreateEmulator(Callbacks: CValuesRef&lt;*&gt;?, Emulator: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvEmulatorDestroyEmulator"><code>fun WHvEmulatorDestroyEmulator(Emulator: CPointer&lt;*&gt;?): Int<br>fun WHvEmulatorDestroyEmulator(Emulator: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvEmulatorTryIoEmulation"><code>fun WHvEmulatorTryIoEmulation(Emulator: CPointer&lt;*&gt;?, Context: CPointer&lt;*&gt;?, VpContext: CPointer&lt;*&gt;?, IoInstructionContext: CPointer&lt;*&gt;?, EmulatorReturnStatus: CPointer&lt;*&gt;?): Int<br>fun WHvEmulatorTryIoEmulation(Emulator: CValuesRef&lt;*&gt;?, Context: CValuesRef&lt;*&gt;?, VpContext: CValuesRef&lt;*&gt;?, IoInstructionContext: CValuesRef&lt;*&gt;?, EmulatorReturnStatus: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="WHvEmulatorTryMmioEmulation"><code>fun WHvEmulatorTryMmioEmulation(Emulator: CPointer&lt;*&gt;?, Context: CPointer&lt;*&gt;?, VpContext: CPointer&lt;*&gt;?, MmioInstructionContext: CPointer&lt;*&gt;?, EmulatorReturnStatus: CPointer&lt;*&gt;?): Int<br>fun WHvEmulatorTryMmioEmulation(Emulator: CValuesRef&lt;*&gt;?, Context: CValuesRef&lt;*&gt;?, VpContext: CValuesRef&lt;*&gt;?, MmioInstructionContext: CValuesRef&lt;*&gt;?, EmulatorReturnStatus: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="HdvInitializeDeviceHost"><code>fun HdvInitializeDeviceHost(computeSystem: CPointer&lt;*&gt;?, deviceHostHandle: CPointer&lt;*&gt;?): Int<br>fun HdvInitializeDeviceHost(computeSystem: CValuesRef&lt;*&gt;?, deviceHostHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvInitializeDeviceHost">Microsoft</a></div>
+<div class="d" id="HdvInitializeDeviceHostEx"><code>fun HdvInitializeDeviceHostEx(computeSystem: CPointer&lt;*&gt;?, flags: Int, deviceHostHandle: CPointer&lt;*&gt;?): Int<br>fun HdvInitializeDeviceHostEx(computeSystem: CValuesRef&lt;*&gt;?, flags: Int, deviceHostHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="HdvTeardownDeviceHost"><code>fun HdvTeardownDeviceHost(deviceHostHandle: CPointer&lt;*&gt;?): Int<br>fun HdvTeardownDeviceHost(deviceHostHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvTeardownDeviceHost">Microsoft</a></div>
+<div class="d" id="HdvCreateDeviceInstance"><code>fun HdvCreateDeviceInstance(deviceHostHandle: CPointer&lt;*&gt;?, deviceType: Int, deviceClassId: CPointer&lt;*&gt;?, deviceInstanceId: CPointer&lt;*&gt;?, deviceInterface: CPointer&lt;*&gt;?, deviceContext: CPointer&lt;*&gt;?, deviceHandle: CPointer&lt;*&gt;?): Int<br>fun HdvCreateDeviceInstance(deviceHostHandle: CValuesRef&lt;*&gt;?, deviceType: Int, deviceClassId: CValuesRef&lt;*&gt;?, deviceInstanceId: CValuesRef&lt;*&gt;?, deviceInterface: CValuesRef&lt;*&gt;?, deviceContext: CValuesRef&lt;*&gt;?, deviceHandle: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvCreateDeviceInstance">Microsoft</a></div>
+<div class="d" id="HdvReadGuestMemory"><code>fun HdvReadGuestMemory(requestor: CPointer&lt;*&gt;?, guestPhysicalAddress: ULong, byteCount: UInt, buffer: CPointer&lt;*&gt;?): Int<br>fun HdvReadGuestMemory(requestor: CValuesRef&lt;*&gt;?, guestPhysicalAddress: ULong, byteCount: UInt, buffer: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvReadGuestMemory">Microsoft</a></div>
+<div class="d" id="HdvWriteGuestMemory"><code>fun HdvWriteGuestMemory(requestor: CPointer&lt;*&gt;?, guestPhysicalAddress: ULong, byteCount: UInt, buffer: CPointer&lt;*&gt;?): Int<br>fun HdvWriteGuestMemory(requestor: CValuesRef&lt;*&gt;?, guestPhysicalAddress: ULong, byteCount: UInt, buffer: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvWriteGuestMemory">Microsoft</a></div>
+<div class="d" id="HdvCreateGuestMemoryAperture"><code>fun HdvCreateGuestMemoryAperture(requestor: CPointer&lt;*&gt;?, guestPhysicalAddress: ULong, byteCount: UInt, writeProtected: Int, mappedAddress: CPointer&lt;*&gt;?): Int<br>fun HdvCreateGuestMemoryAperture(requestor: CValuesRef&lt;*&gt;?, guestPhysicalAddress: ULong, byteCount: UInt, writeProtected: Int, mappedAddress: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvCreateGuestMemoryAperture">Microsoft</a></div>
+<div class="d" id="HdvDestroyGuestMemoryAperture"><code>fun HdvDestroyGuestMemoryAperture(requestor: CPointer&lt;*&gt;?, mappedAddress: CPointer&lt;*&gt;?): Int<br>fun HdvDestroyGuestMemoryAperture(requestor: CValuesRef&lt;*&gt;?, mappedAddress: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="HdvDeliverGuestInterrupt"><code>fun HdvDeliverGuestInterrupt(requestor: CPointer&lt;*&gt;?, msiAddress: ULong, msiData: UInt): Int<br>fun HdvDeliverGuestInterrupt(requestor: CValuesRef&lt;*&gt;?, msiAddress: ULong, msiData: UInt): Int</code> <a href="https://learn.microsoft.com/virtualization/api/hcs/Reference/hdv/HdvDeliverGuestInterrupt">Microsoft</a></div>
+<div class="d" id="HdvRegisterDoorbell"><code>fun HdvRegisterDoorbell(requestor: CPointer&lt;*&gt;?, BarIndex: Int, BarOffset: ULong, TriggerValue: ULong, Flags: ULong, DoorbellEvent: CPointer&lt;*&gt;?): Int<br>fun HdvRegisterDoorbell(requestor: CValuesRef&lt;*&gt;?, BarIndex: Int, BarOffset: ULong, TriggerValue: ULong, Flags: ULong, DoorbellEvent: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="HdvUnregisterDoorbell"><code>fun HdvUnregisterDoorbell(requestor: CPointer&lt;*&gt;?, BarIndex: Int, BarOffset: ULong, TriggerValue: ULong, Flags: ULong): Int<br>fun HdvUnregisterDoorbell(requestor: CValuesRef&lt;*&gt;?, BarIndex: Int, BarOffset: ULong, TriggerValue: ULong, Flags: ULong): Int</code></div>
+<div class="d" id="HdvCreateSectionBackedMmioRange"><code>fun HdvCreateSectionBackedMmioRange(requestor: CPointer&lt;*&gt;?, barIndex: Int, offsetInPages: ULong, lengthInPages: ULong, MappingFlags: Int, sectionHandle: CPointer&lt;*&gt;?, sectionOffsetInPages: ULong): Int<br>fun HdvCreateSectionBackedMmioRange(requestor: CValuesRef&lt;*&gt;?, barIndex: Int, offsetInPages: ULong, lengthInPages: ULong, MappingFlags: Int, sectionHandle: CValuesRef&lt;*&gt;?, sectionOffsetInPages: ULong): Int</code></div>
+<div class="d" id="HdvDestroySectionBackedMmioRange"><code>fun HdvDestroySectionBackedMmioRange(requestor: CPointer&lt;*&gt;?, barIndex: Int, offsetInPages: ULong): Int<br>fun HdvDestroySectionBackedMmioRange(requestor: CValuesRef&lt;*&gt;?, barIndex: Int, offsetInPages: ULong): Int</code></div>
+<div class="d" id="LocateSavedStateFiles"><code>fun LocateSavedStateFiles(vmName: CPointer&lt;*&gt;?, snapshotName: CPointer&lt;*&gt;?, binPath: CPointer&lt;*&gt;?, vsvPath: CPointer&lt;*&gt;?, vmrsPath: CPointer&lt;*&gt;?): Int<br>fun LocateSavedStateFiles(vmName: CValuesRef&lt;*&gt;?, snapshotName: CValuesRef&lt;*&gt;?, binPath: CValuesRef&lt;*&gt;?, vsvPath: CValuesRef&lt;*&gt;?, vmrsPath: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="LoadSavedStateFile"><code>fun LoadSavedStateFile(vmrsFile: CPointer&lt;*&gt;?, vmSavedStateDumpHandle: CPointer&lt;*&gt;?): Int<br>fun LoadSavedStateFile(vmrsFile: CValuesRef&lt;*&gt;?, vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ApplyPendingSavedStateFileReplayLog"><code>fun ApplyPendingSavedStateFileReplayLog(vmrsFile: CPointer&lt;*&gt;?): Int<br>fun ApplyPendingSavedStateFileReplayLog(vmrsFile: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="LoadSavedStateFiles"><code>fun LoadSavedStateFiles(binFile: CPointer&lt;*&gt;?, vsvFile: CPointer&lt;*&gt;?, vmSavedStateDumpHandle: CPointer&lt;*&gt;?): Int<br>fun LoadSavedStateFiles(binFile: CValuesRef&lt;*&gt;?, vsvFile: CValuesRef&lt;*&gt;?, vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ReleaseSavedStateFiles"><code>fun ReleaseSavedStateFiles(vmSavedStateDumpHandle: CPointer&lt;*&gt;?): Int<br>fun ReleaseSavedStateFiles(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetGuestEnabledVirtualTrustLevels"><code>fun GetGuestEnabledVirtualTrustLevels(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, virtualTrustLevels: CPointer&lt;*&gt;?): Int<br>fun GetGuestEnabledVirtualTrustLevels(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, virtualTrustLevels: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetGuestOsInfo"><code>fun GetGuestOsInfo(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, virtualTrustLevel: UByte, guestOsInfo: CPointer&lt;*&gt;?): Int<br>fun GetGuestOsInfo(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, virtualTrustLevel: UByte, guestOsInfo: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetVpCount"><code>fun GetVpCount(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpCount: CPointer&lt;*&gt;?): Int<br>fun GetVpCount(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpCount: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetArchitecture"><code>fun GetArchitecture(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, architecture: CPointer&lt;*&gt;?): Int<br>fun GetArchitecture(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, architecture: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ForceArchitecture"><code>fun ForceArchitecture(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, architecture: Int): Int<br>fun ForceArchitecture(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, architecture: Int): Int</code></div>
+<div class="d" id="GetActiveVirtualTrustLevel"><code>fun GetActiveVirtualTrustLevel(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, virtualTrustLevel: CPointer&lt;*&gt;?): Int<br>fun GetActiveVirtualTrustLevel(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, virtualTrustLevel: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetEnabledVirtualTrustLevels"><code>fun GetEnabledVirtualTrustLevels(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, virtualTrustLevels: CPointer&lt;*&gt;?): Int<br>fun GetEnabledVirtualTrustLevels(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, virtualTrustLevels: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ForceActiveVirtualTrustLevel"><code>fun ForceActiveVirtualTrustLevel(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, virtualTrustLevel: UByte): Int<br>fun ForceActiveVirtualTrustLevel(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, virtualTrustLevel: UByte): Int</code></div>
+<div class="d" id="IsActiveVirtualTrustLevelEnabled"><code>fun IsActiveVirtualTrustLevelEnabled(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, activeVirtualTrustLevelEnabled: CPointer&lt;*&gt;?): Int<br>fun IsActiveVirtualTrustLevelEnabled(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, activeVirtualTrustLevelEnabled: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="IsNestedVirtualizationEnabled"><code>fun IsNestedVirtualizationEnabled(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, enabled: CPointer&lt;*&gt;?): Int<br>fun IsNestedVirtualizationEnabled(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, enabled: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetNestedVirtualizationMode"><code>fun GetNestedVirtualizationMode(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, enabled: CPointer&lt;*&gt;?): Int<br>fun GetNestedVirtualizationMode(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, enabled: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ForceNestedHostMode"><code>fun ForceNestedHostMode(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, hostMode: Int, oldMode: CPointer&lt;*&gt;?): Int<br>fun ForceNestedHostMode(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, hostMode: Int, oldMode: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="InKernelSpace"><code>fun InKernelSpace(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, inKernelSpace: CPointer&lt;*&gt;?): Int<br>fun InKernelSpace(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, inKernelSpace: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetRegisterValue"><code>fun GetRegisterValue(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, registerId: UInt, registerValue: CPointer&lt;*&gt;?): Int<br>fun GetRegisterValue(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, registerId: UInt, registerValue: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetPagingMode"><code>fun GetPagingMode(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, pagingMode: CPointer&lt;*&gt;?): Int<br>fun GetPagingMode(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, pagingMode: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ForcePagingMode"><code>fun ForcePagingMode(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, pagingMode: Int): Int<br>fun ForcePagingMode(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, pagingMode: Int): Int</code></div>
+<div class="d" id="ReadGuestPhysicalAddress"><code>fun ReadGuestPhysicalAddress(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, physicalAddress: ULong, buffer: CPointer&lt;*&gt;?, bufferSize: UInt, bytesRead: CPointer&lt;*&gt;?): Int<br>fun ReadGuestPhysicalAddress(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, physicalAddress: ULong, buffer: CValuesRef&lt;*&gt;?, bufferSize: UInt, bytesRead: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GuestVirtualAddressToPhysicalAddress"><code>fun GuestVirtualAddressToPhysicalAddress(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, virtualAddress: ULong, physicalAddress: CPointer&lt;*&gt;?, unmappedRegionSize: CPointer&lt;*&gt;?): Int<br>fun GuestVirtualAddressToPhysicalAddress(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, virtualAddress: ULong, physicalAddress: CValuesRef&lt;*&gt;?, unmappedRegionSize: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetGuestPhysicalMemoryChunks"><code>fun GetGuestPhysicalMemoryChunks(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, memoryChunkPageSize: CPointer&lt;*&gt;?, memoryChunks: CPointer&lt;*&gt;?, memoryChunkCount: CPointer&lt;*&gt;?): Int<br>fun GetGuestPhysicalMemoryChunks(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, memoryChunkPageSize: CValuesRef&lt;*&gt;?, memoryChunks: CValuesRef&lt;*&gt;?, memoryChunkCount: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GuestPhysicalAddressToRawSavedMemoryOffset"><code>fun GuestPhysicalAddressToRawSavedMemoryOffset(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, physicalAddress: ULong, rawSavedMemoryOffset: CPointer&lt;*&gt;?): Int<br>fun GuestPhysicalAddressToRawSavedMemoryOffset(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, physicalAddress: ULong, rawSavedMemoryOffset: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ReadGuestRawSavedMemory"><code>fun ReadGuestRawSavedMemory(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, rawSavedMemoryOffset: ULong, buffer: CPointer&lt;*&gt;?, bufferSize: UInt, bytesRead: CPointer&lt;*&gt;?): Int<br>fun ReadGuestRawSavedMemory(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, rawSavedMemoryOffset: ULong, buffer: CValuesRef&lt;*&gt;?, bufferSize: UInt, bytesRead: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetGuestRawSavedMemorySize"><code>fun GetGuestRawSavedMemorySize(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, guestRawSavedMemorySize: CPointer&lt;*&gt;?): Int<br>fun GetGuestRawSavedMemorySize(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, guestRawSavedMemorySize: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="SetMemoryBlockCacheLimit"><code>fun SetMemoryBlockCacheLimit(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, memoryBlockCacheLimit: ULong): Int<br>fun SetMemoryBlockCacheLimit(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, memoryBlockCacheLimit: ULong): Int</code></div>
+<div class="d" id="GetMemoryBlockCacheLimit"><code>fun GetMemoryBlockCacheLimit(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, memoryBlockCacheLimit: CPointer&lt;*&gt;?): Int<br>fun GetMemoryBlockCacheLimit(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, memoryBlockCacheLimit: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ApplyGuestMemoryFix"><code>fun ApplyGuestMemoryFix(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, virtualAddress: ULong, fixBuffer: CPointer&lt;*&gt;?, fixBufferSize: UInt): Int<br>fun ApplyGuestMemoryFix(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, virtualAddress: ULong, fixBuffer: CValuesRef&lt;*&gt;?, fixBufferSize: UInt): Int</code></div>
+<div class="d" id="LoadSavedStateSymbolProvider"><code>fun LoadSavedStateSymbolProvider(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, userSymbols: CPointer&lt;*&gt;?, force: Int): Int<br>fun LoadSavedStateSymbolProvider(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, userSymbols: CValuesRef&lt;*&gt;?, force: Int): Int</code></div>
+<div class="d" id="ReleaseSavedStateSymbolProvider"><code>fun ReleaseSavedStateSymbolProvider(vmSavedStateDumpHandle: CPointer&lt;*&gt;?): Int<br>fun ReleaseSavedStateSymbolProvider(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetSavedStateSymbolProviderHandle"><code>fun GetSavedStateSymbolProviderHandle(vmSavedStateDumpHandle: CPointer&lt;*&gt;?): COpaquePointer?<br>fun GetSavedStateSymbolProviderHandle(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?): COpaquePointer?</code></div>
+<div class="d" id="SetSavedStateSymbolProviderDebugInfoCallback"><code>fun SetSavedStateSymbolProviderDebugInfoCallback(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, Callback: CPointer&lt;*&gt;?): Int<br>fun SetSavedStateSymbolProviderDebugInfoCallback(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, Callback: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="LoadSavedStateModuleSymbols"><code>fun LoadSavedStateModuleSymbols(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, imageName: CPointer&lt;*&gt;?, moduleName: CPointer&lt;*&gt;?, baseAddress: ULong, sizeOfBase: UInt): Int<br>fun LoadSavedStateModuleSymbols(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, imageName: CValuesRef&lt;*&gt;?, moduleName: CValuesRef&lt;*&gt;?, baseAddress: ULong, sizeOfBase: UInt): Int</code></div>
+<div class="d" id="LoadSavedStateModuleSymbolsEx"><code>fun LoadSavedStateModuleSymbolsEx(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, imageName: CPointer&lt;*&gt;?, imageTimestamp: UInt, moduleName: CPointer&lt;*&gt;?, baseAddress: ULong, sizeOfBase: UInt): Int<br>fun LoadSavedStateModuleSymbolsEx(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, imageName: CValuesRef&lt;*&gt;?, imageTimestamp: UInt, moduleName: CValuesRef&lt;*&gt;?, baseAddress: ULong, sizeOfBase: UInt): Int</code></div>
+<div class="d" id="ResolveSavedStateGlobalVariableAddress"><code>fun ResolveSavedStateGlobalVariableAddress(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, globalName: CPointer&lt;*&gt;?, virtualAddress: CPointer&lt;*&gt;?, size: CPointer&lt;*&gt;?): Int<br>fun ResolveSavedStateGlobalVariableAddress(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, globalName: CValuesRef&lt;*&gt;?, virtualAddress: CValuesRef&lt;*&gt;?, size: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ReadSavedStateGlobalVariable"><code>fun ReadSavedStateGlobalVariable(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, globalName: CPointer&lt;*&gt;?, buffer: CPointer&lt;*&gt;?, bufferSize: UInt): Int<br>fun ReadSavedStateGlobalVariable(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, globalName: CValuesRef&lt;*&gt;?, buffer: CValuesRef&lt;*&gt;?, bufferSize: UInt): Int</code></div>
+<div class="d" id="GetSavedStateSymbolTypeSize"><code>fun GetSavedStateSymbolTypeSize(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, typeName: CPointer&lt;*&gt;?, size: CPointer&lt;*&gt;?): Int<br>fun GetSavedStateSymbolTypeSize(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, typeName: CValuesRef&lt;*&gt;?, size: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="FindSavedStateSymbolFieldInType"><code>fun FindSavedStateSymbolFieldInType(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, typeName: CPointer&lt;*&gt;?, fieldName: CPointer&lt;*&gt;?, offset: CPointer&lt;*&gt;?, found: CPointer&lt;*&gt;?): Int<br>fun FindSavedStateSymbolFieldInType(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, typeName: CValuesRef&lt;*&gt;?, fieldName: CValuesRef&lt;*&gt;?, offset: CValuesRef&lt;*&gt;?, found: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="GetSavedStateSymbolFieldInfo"><code>fun GetSavedStateSymbolFieldInfo(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, typeName: CPointer&lt;*&gt;?, typeFieldInfoMap: CPointer&lt;*&gt;?): Int<br>fun GetSavedStateSymbolFieldInfo(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, typeName: CValuesRef&lt;*&gt;?, typeFieldInfoMap: CValuesRef&lt;*&gt;?): Int</code></div>
+<div class="d" id="ScanMemoryForDosImages"><code>fun ScanMemoryForDosImages(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, startAddress: ULong, endAddress: ULong, callbackContext: CPointer&lt;*&gt;?, foundImageCallback: CPointer&lt;*&gt;?, standaloneAddress: CPointer&lt;*&gt;?, standaloneAddressCount: UInt): Int<br>fun ScanMemoryForDosImages(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, startAddress: ULong, endAddress: ULong, callbackContext: CValuesRef&lt;*&gt;?, foundImageCallback: CValuesRef&lt;*&gt;?, standaloneAddress: CValuesRef&lt;*&gt;?, standaloneAddressCount: UInt): Int</code></div>
+<div class="d" id="CallStackUnwind"><code>fun CallStackUnwind(vmSavedStateDumpHandle: CPointer&lt;*&gt;?, vpId: UInt, imageInfo: CPointer&lt;*&gt;?, imageInfoCount: UInt, frameCount: UInt, callStack: CPointer&lt;*&gt;?): Int<br>fun CallStackUnwind(vmSavedStateDumpHandle: CValuesRef&lt;*&gt;?, vpId: UInt, imageInfo: CValuesRef&lt;*&gt;?, imageInfoCount: UInt, frameCount: UInt, callStack: CValuesRef&lt;*&gt;?): Int</code></div>
+<h2>Constants</h2>
+<div class="d" id="HVSOCKET_CONNECT_TIMEOUT"><code>const val HVSOCKET_CONNECT_TIMEOUT: UInt = 0x1u</code></div>
+<div class="d" id="HVSOCKET_CONNECT_TIMEOUT_MAX"><code>const val HVSOCKET_CONNECT_TIMEOUT_MAX: UInt = 0x493e0u</code></div>
+<div class="d" id="HVSOCKET_CONNECTED_SUSPEND"><code>const val HVSOCKET_CONNECTED_SUSPEND: UInt = 0x4u</code></div>
+<div class="d" id="HVSOCKET_HIGH_VTL"><code>const val HVSOCKET_HIGH_VTL: UInt = 0x8u</code></div>
+<div class="d" id="HV_PROTOCOL_RAW"><code>const val HV_PROTOCOL_RAW: UInt = 0x1u</code></div>
+<div class="d" id="HVSOCKET_ADDRESS_FLAG_PASSTHRU"><code>const val HVSOCKET_ADDRESS_FLAG_PASSTHRU: UInt = 0x1u</code></div>
+<div class="d" id="WHV_EXTENDED_VM_EXITS_RESERVED_BITFIELD_COUNT"><code>const val WHV_EXTENDED_VM_EXITS_RESERVED_BITFIELD_COUNT: UInt = 0x31u</code></div>
+<div class="d" id="WHV_PROCESSOR_FEATURES_BANKS_COUNT"><code>const val WHV_PROCESSOR_FEATURES_BANKS_COUNT: UInt = 0x2u</code></div>
+<div class="d" id="WHV_SYNTHETIC_PROCESSOR_FEATURES_RESERVED_BITFIELD_COUNT"><code>const val WHV_SYNTHETIC_PROCESSOR_FEATURES_RESERVED_BITFIELD_COUNT: UInt = 0x11u</code></div>
+<div class="d" id="WHV_SYNTHETIC_PROCESSOR_FEATURES_BANKS_COUNT"><code>const val WHV_SYNTHETIC_PROCESSOR_FEATURES_BANKS_COUNT: UInt = 0x1u</code></div>
+<div class="d" id="WHV_VTL_ALL"><code>const val WHV_VTL_ALL: UInt = 0xfu</code></div>
+<div class="d" id="WHV_READ_WRITE_GPA_RANGE_MAX_SIZE"><code>const val WHV_READ_WRITE_GPA_RANGE_MAX_SIZE: UInt = 0x10u</code></div>
+<div class="d" id="WHV_HYPERCALL_CONTEXT_MAX_XMM_REGISTERS"><code>const val WHV_HYPERCALL_CONTEXT_MAX_XMM_REGISTERS: UInt = 0x6u</code></div>
+<div class="d" id="WHV_ARM64_GLOBAL_INTERRUPT_CONTROLLER_STATE_VERSION_CURRENT"><code>const val WHV_ARM64_GLOBAL_INTERRUPT_CONTROLLER_STATE_VERSION_CURRENT: UInt = 0x1u</code></div>
+<div class="d" id="WHV_ARM64_INTERRUPT_CONTROLLER_STATE_VERSION_CURRENT"><code>const val WHV_ARM64_INTERRUPT_CONTROLLER_STATE_VERSION_CURRENT: UInt = 0x1u</code></div>
+<div class="d" id="WHV_MAX_DEVICE_ID_SIZE_IN_CHARS"><code>const val WHV_MAX_DEVICE_ID_SIZE_IN_CHARS: UInt = 0xc8u</code></div>
+<div class="d" id="WHV_VPCI_TYPE0_BAR_COUNT"><code>const val WHV_VPCI_TYPE0_BAR_COUNT: UInt = 0x6u</code></div>
+<div class="d" id="WHV_ANY_VP"><code>const val WHV_ANY_VP: UInt = 0xffffffffu</code></div>
+<div class="d" id="WHV_SYNIC_MESSAGE_SIZE"><code>const val WHV_SYNIC_MESSAGE_SIZE: UInt = 0x100u</code></div>
+<div class="d" id="VM_GENCOUNTER_SYMBOLIC_LINK_NAME"><code>const val VM_GENCOUNTER_SYMBOLIC_LINK_NAME: String = &quot;\\VmGenerationCounter&quot;</code></div>
+<div class="d" id="IOCTL_VMGENCOUNTER_READ"><code>const val IOCTL_VMGENCOUNTER_READ: UInt = 0x32c004u</code> <a href="https://learn.microsoft.com/windows/win32/api/vmgenerationcounter/ni-vmgenerationcounter-ioctl_vmgencounter_read">Microsoft</a></div>
+<div class="d" id="HDV_PCI_BAR_COUNT"><code>const val HDV_PCI_BAR_COUNT: UInt = 0x6u</code></div>
+<div class="d" id="HV_GUID_ZERO"><code>val HV_GUID_ZERO: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="HV_GUID_BROADCAST"><code>val HV_GUID_BROADCAST: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="HV_GUID_CHILDREN"><code>val HV_GUID_CHILDREN: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="HV_GUID_LOOPBACK"><code>val HV_GUID_LOOPBACK: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="HV_GUID_PARENT"><code>val HV_GUID_PARENT: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="HV_GUID_SILOHOST"><code>val HV_GUID_SILOHOST: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="HV_GUID_VSOCK_TEMPLATE"><code>val HV_GUID_VSOCK_TEMPLATE: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GUID_DEVINTERFACE_VM_GENCOUNTER"><code>val GUID_DEVINTERFACE_VM_GENCOUNTER: CValue&lt;GUID&gt;</code></div>
+<div class="d" id="GuestOsMicrosoftUndefined"><code>const val GuestOsMicrosoftUndefined: Int = 0</code></div>
+<div class="d" id="GuestOsMicrosoftMSDOS"><code>const val GuestOsMicrosoftMSDOS: Int = 1</code></div>
+<div class="d" id="GuestOsMicrosoftWindows3x"><code>const val GuestOsMicrosoftWindows3x: Int = 2</code></div>
+<div class="d" id="GuestOsMicrosoftWindows9x"><code>const val GuestOsMicrosoftWindows9x: Int = 3</code></div>
+<div class="d" id="GuestOsMicrosoftWindowsNT"><code>const val GuestOsMicrosoftWindowsNT: Int = 4</code></div>
+<div class="d" id="GuestOsMicrosoftWindowsCE"><code>const val GuestOsMicrosoftWindowsCE: Int = 5</code></div>
+<div class="d" id="GuestOsOpenSourceUndefined"><code>const val GuestOsOpenSourceUndefined: Int = 0</code></div>
+<div class="d" id="GuestOsOpenSourceLinux"><code>const val GuestOsOpenSourceLinux: Int = 1</code></div>
+<div class="d" id="GuestOsOpenSourceFreeBSD"><code>const val GuestOsOpenSourceFreeBSD: Int = 2</code></div>
+<div class="d" id="GuestOsOpenSourceXen"><code>const val GuestOsOpenSourceXen: Int = 3</code></div>
+<div class="d" id="GuestOsOpenSourceIllumos"><code>const val GuestOsOpenSourceIllumos: Int = 4</code></div>
+<div class="d" id="GuestOsVendorUndefined"><code>const val GuestOsVendorUndefined: Int = 0</code></div>
+<div class="d" id="GuestOsVendorMicrosoft"><code>const val GuestOsVendorMicrosoft: Int = 1</code></div>
+<div class="d" id="GuestOsVendorHPE"><code>const val GuestOsVendorHPE: Int = 2</code></div>
+<div class="d" id="GuestOsVendorLANCOM"><code>const val GuestOsVendorLANCOM: Int = 512</code></div>
+<div class="d" id="HdvDeviceHostFlagNone"><code>const val HdvDeviceHostFlagNone: Int = 0</code></div>
+<div class="d" id="HdvDeviceHostFlagInitializeComSecurity"><code>const val HdvDeviceHostFlagInitializeComSecurity: Int = 1</code></div>
+<div class="d" id="HdvDeviceTypeUndefined"><code>const val HdvDeviceTypeUndefined: Int = 0</code></div>
+<div class="d" id="HdvDeviceTypePCI"><code>const val HdvDeviceTypePCI: Int = 1</code></div>
+<div class="d" id="HDV_DOORBELL_FLAG_TRIGGER_SIZE_ANY"><code>const val HDV_DOORBELL_FLAG_TRIGGER_SIZE_ANY: Int = 0</code></div>
+<div class="d" id="HDV_DOORBELL_FLAG_TRIGGER_SIZE_BYTE"><code>const val HDV_DOORBELL_FLAG_TRIGGER_SIZE_BYTE: Int = 1</code></div>
+<div class="d" id="HDV_DOORBELL_FLAG_TRIGGER_SIZE_WORD"><code>const val HDV_DOORBELL_FLAG_TRIGGER_SIZE_WORD: Int = 2</code></div>
+<div class="d" id="HDV_DOORBELL_FLAG_TRIGGER_SIZE_DWORD"><code>const val HDV_DOORBELL_FLAG_TRIGGER_SIZE_DWORD: Int = 3</code></div>
+<div class="d" id="HDV_DOORBELL_FLAG_TRIGGER_SIZE_QWORD"><code>const val HDV_DOORBELL_FLAG_TRIGGER_SIZE_QWORD: Int = 4</code></div>
+<div class="d" id="HDV_DOORBELL_FLAG_TRIGGER_ANY_VALUE"><code>const val HDV_DOORBELL_FLAG_TRIGGER_ANY_VALUE: Int = -2147483648</code></div>
+<div class="d" id="HdvMmioMappingFlagNone"><code>const val HdvMmioMappingFlagNone: Int = 0</code></div>
+<div class="d" id="HdvMmioMappingFlagWriteable"><code>const val HdvMmioMappingFlagWriteable: Int = 1</code></div>
+<div class="d" id="HdvMmioMappingFlagExecutable"><code>const val HdvMmioMappingFlagExecutable: Int = 2</code></div>
+<div class="d" id="HDV_PCI_BAR0"><code>const val HDV_PCI_BAR0: Int = 0</code></div>
+<div class="d" id="HDV_PCI_BAR1"><code>const val HDV_PCI_BAR1: Int = 1</code></div>
+<div class="d" id="HDV_PCI_BAR2"><code>const val HDV_PCI_BAR2: Int = 2</code></div>
+<div class="d" id="HDV_PCI_BAR3"><code>const val HDV_PCI_BAR3: Int = 3</code></div>
+<div class="d" id="HDV_PCI_BAR4"><code>const val HDV_PCI_BAR4: Int = 4</code></div>
+<div class="d" id="HDV_PCI_BAR5"><code>const val HDV_PCI_BAR5: Int = 5</code></div>
+<div class="d" id="HdvPciDeviceInterfaceVersionInvalid"><code>const val HdvPciDeviceInterfaceVersionInvalid: Int = 0</code></div>
+<div class="d" id="HdvPciDeviceInterfaceVersion1"><code>const val HdvPciDeviceInterfaceVersion1: Int = 1</code></div>
+<div class="d" id="Paging_Invalid"><code>const val Paging_Invalid: Int = 0</code></div>
+<div class="d" id="Paging_NonPaged"><code>const val Paging_NonPaged: Int = 1</code></div>
+<div class="d" id="Paging_32Bit"><code>const val Paging_32Bit: Int = 2</code></div>
+<div class="d" id="Paging_Pae"><code>const val Paging_Pae: Int = 3</code></div>
+<div class="d" id="Paging_Long"><code>const val Paging_Long: Int = 4</code></div>
+<div class="d" id="Paging_Armv8"><code>const val Paging_Armv8: Int = 5</code></div>
+<div class="d" id="X64_RegisterRax"><code>const val X64_RegisterRax: Int = 0</code></div>
+<div class="d" id="X64_RegisterRcx"><code>const val X64_RegisterRcx: Int = 1</code></div>
+<div class="d" id="X64_RegisterRdx"><code>const val X64_RegisterRdx: Int = 2</code></div>
+<div class="d" id="X64_RegisterRbx"><code>const val X64_RegisterRbx: Int = 3</code></div>
+<div class="d" id="X64_RegisterRsp"><code>const val X64_RegisterRsp: Int = 4</code></div>
+<div class="d" id="X64_RegisterRbp"><code>const val X64_RegisterRbp: Int = 5</code></div>
+<div class="d" id="X64_RegisterRsi"><code>const val X64_RegisterRsi: Int = 6</code></div>
+<div class="d" id="X64_RegisterRdi"><code>const val X64_RegisterRdi: Int = 7</code></div>
+<div class="d" id="X64_RegisterR8"><code>const val X64_RegisterR8: Int = 8</code></div>
+<div class="d" id="X64_RegisterR9"><code>const val X64_RegisterR9: Int = 9</code></div>
+<div class="d" id="X64_RegisterR10"><code>const val X64_RegisterR10: Int = 10</code></div>
+<div class="d" id="X64_RegisterR11"><code>const val X64_RegisterR11: Int = 11</code></div>
+<div class="d" id="X64_RegisterR12"><code>const val X64_RegisterR12: Int = 12</code></div>
+<div class="d" id="X64_RegisterR13"><code>const val X64_RegisterR13: Int = 13</code></div>
+<div class="d" id="X64_RegisterR14"><code>const val X64_RegisterR14: Int = 14</code></div>
+<div class="d" id="X64_RegisterR15"><code>const val X64_RegisterR15: Int = 15</code></div>
+<div class="d" id="X64_RegisterRip"><code>const val X64_RegisterRip: Int = 16</code></div>
+<div class="d" id="X64_RegisterRFlags"><code>const val X64_RegisterRFlags: Int = 17</code></div>
+<div class="d" id="X64_RegisterXmm0"><code>const val X64_RegisterXmm0: Int = 18</code></div>
+<div class="d" id="X64_RegisterXmm1"><code>const val X64_RegisterXmm1: Int = 19</code></div>
+<div class="d" id="X64_RegisterXmm2"><code>const val X64_RegisterXmm2: Int = 20</code></div>
+<div class="d" id="X64_RegisterXmm3"><code>const val X64_RegisterXmm3: Int = 21</code></div>
+<div class="d" id="X64_RegisterXmm4"><code>const val X64_RegisterXmm4: Int = 22</code></div>
+<div class="d" id="X64_RegisterXmm5"><code>const val X64_RegisterXmm5: Int = 23</code></div>
+<div class="d" id="X64_RegisterXmm6"><code>const val X64_RegisterXmm6: Int = 24</code></div>
+<div class="d" id="X64_RegisterXmm7"><code>const val X64_RegisterXmm7: Int = 25</code></div>
+<div class="d" id="X64_RegisterXmm8"><code>const val X64_RegisterXmm8: Int = 26</code></div>
+<div class="d" id="X64_RegisterXmm9"><code>const val X64_RegisterXmm9: Int = 27</code></div>
+<div class="d" id="X64_RegisterXmm10"><code>const val X64_RegisterXmm10: Int = 28</code></div>
+<div class="d" id="X64_RegisterXmm11"><code>const val X64_RegisterXmm11: Int = 29</code></div>
+<div class="d" id="X64_RegisterXmm12"><code>const val X64_RegisterXmm12: Int = 30</code></div>
+<div class="d" id="X64_RegisterXmm13"><code>const val X64_RegisterXmm13: Int = 31</code></div>
+<div class="d" id="X64_RegisterXmm14"><code>const val X64_RegisterXmm14: Int = 32</code></div>
+<div class="d" id="X64_RegisterXmm15"><code>const val X64_RegisterXmm15: Int = 33</code></div>
+<div class="d" id="X64_RegisterFpMmx0"><code>const val X64_RegisterFpMmx0: Int = 34</code></div>
+<div class="d" id="X64_RegisterFpMmx1"><code>const val X64_RegisterFpMmx1: Int = 35</code></div>
+<div class="d" id="X64_RegisterFpMmx2"><code>const val X64_RegisterFpMmx2: Int = 36</code></div>
+<div class="d" id="X64_RegisterFpMmx3"><code>const val X64_RegisterFpMmx3: Int = 37</code></div>
+<div class="d" id="X64_RegisterFpMmx4"><code>const val X64_RegisterFpMmx4: Int = 38</code></div>
+<div class="d" id="X64_RegisterFpMmx5"><code>const val X64_RegisterFpMmx5: Int = 39</code></div>
+<div class="d" id="X64_RegisterFpMmx6"><code>const val X64_RegisterFpMmx6: Int = 40</code></div>
+<div class="d" id="X64_RegisterFpMmx7"><code>const val X64_RegisterFpMmx7: Int = 41</code></div>
+<div class="d" id="X64_RegisterFpControlStatus"><code>const val X64_RegisterFpControlStatus: Int = 42</code></div>
+<div class="d" id="X64_RegisterXmmControlStatus"><code>const val X64_RegisterXmmControlStatus: Int = 43</code></div>
+<div class="d" id="X64_RegisterCr0"><code>const val X64_RegisterCr0: Int = 44</code></div>
+<div class="d" id="X64_RegisterCr2"><code>const val X64_RegisterCr2: Int = 45</code></div>
+<div class="d" id="X64_RegisterCr3"><code>const val X64_RegisterCr3: Int = 46</code></div>
+<div class="d" id="X64_RegisterCr4"><code>const val X64_RegisterCr4: Int = 47</code></div>
+<div class="d" id="X64_RegisterCr8"><code>const val X64_RegisterCr8: Int = 48</code></div>
+<div class="d" id="X64_RegisterEfer"><code>const val X64_RegisterEfer: Int = 49</code></div>
+<div class="d" id="X64_RegisterDr0"><code>const val X64_RegisterDr0: Int = 50</code></div>
+<div class="d" id="X64_RegisterDr1"><code>const val X64_RegisterDr1: Int = 51</code></div>
+<div class="d" id="X64_RegisterDr2"><code>const val X64_RegisterDr2: Int = 52</code></div>
+<div class="d" id="X64_RegisterDr3"><code>const val X64_RegisterDr3: Int = 53</code></div>
+<div class="d" id="X64_RegisterDr6"><code>const val X64_RegisterDr6: Int = 54</code></div>
+<div class="d" id="X64_RegisterDr7"><code>const val X64_RegisterDr7: Int = 55</code></div>
+<div class="d" id="X64_RegisterEs"><code>const val X64_RegisterEs: Int = 56</code></div>
+<div class="d" id="X64_RegisterCs"><code>const val X64_RegisterCs: Int = 57</code></div>
+<div class="d" id="X64_RegisterSs"><code>const val X64_RegisterSs: Int = 58</code></div>
+<div class="d" id="X64_RegisterDs"><code>const val X64_RegisterDs: Int = 59</code></div>
+<div class="d" id="X64_RegisterFs"><code>const val X64_RegisterFs: Int = 60</code></div>
+<div class="d" id="X64_RegisterGs"><code>const val X64_RegisterGs: Int = 61</code></div>
+<div class="d" id="X64_RegisterLdtr"><code>const val X64_RegisterLdtr: Int = 62</code></div>
+<div class="d" id="X64_RegisterTr"><code>const val X64_RegisterTr: Int = 63</code></div>
+<div class="d" id="X64_RegisterIdtr"><code>const val X64_RegisterIdtr: Int = 64</code></div>
+<div class="d" id="X64_RegisterGdtr"><code>const val X64_RegisterGdtr: Int = 65</code></div>
+<div class="d" id="X64_RegisterMax"><code>const val X64_RegisterMax: Int = 66</code></div>
+<div class="d" id="ARM64_RegisterX0"><code>const val ARM64_RegisterX0: Int = 67</code></div>
+<div class="d" id="ARM64_RegisterX1"><code>const val ARM64_RegisterX1: Int = 68</code></div>
+<div class="d" id="ARM64_RegisterX2"><code>const val ARM64_RegisterX2: Int = 69</code></div>
+<div class="d" id="ARM64_RegisterX3"><code>const val ARM64_RegisterX3: Int = 70</code></div>
+<div class="d" id="ARM64_RegisterX4"><code>const val ARM64_RegisterX4: Int = 71</code></div>
+<div class="d" id="ARM64_RegisterX5"><code>const val ARM64_RegisterX5: Int = 72</code></div>
+<div class="d" id="ARM64_RegisterX6"><code>const val ARM64_RegisterX6: Int = 73</code></div>
+<div class="d" id="ARM64_RegisterX7"><code>const val ARM64_RegisterX7: Int = 74</code></div>
+<div class="d" id="ARM64_RegisterX8"><code>const val ARM64_RegisterX8: Int = 75</code></div>
+<div class="d" id="ARM64_RegisterX9"><code>const val ARM64_RegisterX9: Int = 76</code></div>
+<div class="d" id="ARM64_RegisterX10"><code>const val ARM64_RegisterX10: Int = 77</code></div>
+<div class="d" id="ARM64_RegisterX11"><code>const val ARM64_RegisterX11: Int = 78</code></div>
+<div class="d" id="ARM64_RegisterX12"><code>const val ARM64_RegisterX12: Int = 79</code></div>
+<div class="d" id="ARM64_RegisterX13"><code>const val ARM64_RegisterX13: Int = 80</code></div>
+<div class="d" id="ARM64_RegisterX14"><code>const val ARM64_RegisterX14: Int = 81</code></div>
+<div class="d" id="ARM64_RegisterX15"><code>const val ARM64_RegisterX15: Int = 82</code></div>
+<div class="d" id="ARM64_RegisterX16"><code>const val ARM64_RegisterX16: Int = 83</code></div>
+<div class="d" id="ARM64_RegisterX17"><code>const val ARM64_RegisterX17: Int = 84</code></div>
+<div class="d" id="ARM64_RegisterX18"><code>const val ARM64_RegisterX18: Int = 85</code></div>
+<div class="d" id="ARM64_RegisterX19"><code>const val ARM64_RegisterX19: Int = 86</code></div>
+<div class="d" id="ARM64_RegisterX20"><code>const val ARM64_RegisterX20: Int = 87</code></div>
+<div class="d" id="ARM64_RegisterX21"><code>const val ARM64_RegisterX21: Int = 88</code></div>
+<div class="d" id="ARM64_RegisterX22"><code>const val ARM64_RegisterX22: Int = 89</code></div>
+<div class="d" id="ARM64_RegisterX23"><code>const val ARM64_RegisterX23: Int = 90</code></div>
+<div class="d" id="ARM64_RegisterX24"><code>const val ARM64_RegisterX24: Int = 91</code></div>
+<div class="d" id="ARM64_RegisterX25"><code>const val ARM64_RegisterX25: Int = 92</code></div>
+<div class="d" id="ARM64_RegisterX26"><code>const val ARM64_RegisterX26: Int = 93</code></div>
+<div class="d" id="ARM64_RegisterX27"><code>const val ARM64_RegisterX27: Int = 94</code></div>
+<div class="d" id="ARM64_RegisterX28"><code>const val ARM64_RegisterX28: Int = 95</code></div>
+<div class="d" id="ARM64_RegisterXFp"><code>const val ARM64_RegisterXFp: Int = 96</code></div>
+<div class="d" id="ARM64_RegisterXLr"><code>const val ARM64_RegisterXLr: Int = 97</code></div>
+<div class="d" id="ARM64_RegisterPc"><code>const val ARM64_RegisterPc: Int = 98</code></div>
+<div class="d" id="ARM64_RegisterSpEl0"><code>const val ARM64_RegisterSpEl0: Int = 99</code></div>
+<div class="d" id="ARM64_RegisterSpEl1"><code>const val ARM64_RegisterSpEl1: Int = 100</code></div>
+<div class="d" id="ARM64_RegisterCpsr"><code>const val ARM64_RegisterCpsr: Int = 101</code></div>
+<div class="d" id="ARM64_RegisterQ0"><code>const val ARM64_RegisterQ0: Int = 102</code></div>
+<div class="d" id="ARM64_RegisterQ1"><code>const val ARM64_RegisterQ1: Int = 103</code></div>
+<div class="d" id="ARM64_RegisterQ2"><code>const val ARM64_RegisterQ2: Int = 104</code></div>
+<div class="d" id="ARM64_RegisterQ3"><code>const val ARM64_RegisterQ3: Int = 105</code></div>
+<div class="d" id="ARM64_RegisterQ4"><code>const val ARM64_RegisterQ4: Int = 106</code></div>
+<div class="d" id="ARM64_RegisterQ5"><code>const val ARM64_RegisterQ5: Int = 107</code></div>
+<div class="d" id="ARM64_RegisterQ6"><code>const val ARM64_RegisterQ6: Int = 108</code></div>
+<div class="d" id="ARM64_RegisterQ7"><code>const val ARM64_RegisterQ7: Int = 109</code></div>
+<div class="d" id="ARM64_RegisterQ8"><code>const val ARM64_RegisterQ8: Int = 110</code></div>
+<div class="d" id="ARM64_RegisterQ9"><code>const val ARM64_RegisterQ9: Int = 111</code></div>
+<div class="d" id="ARM64_RegisterQ10"><code>const val ARM64_RegisterQ10: Int = 112</code></div>
+<div class="d" id="ARM64_RegisterQ11"><code>const val ARM64_RegisterQ11: Int = 113</code></div>
+<div class="d" id="ARM64_RegisterQ12"><code>const val ARM64_RegisterQ12: Int = 114</code></div>
+<div class="d" id="ARM64_RegisterQ13"><code>const val ARM64_RegisterQ13: Int = 115</code></div>
+<div class="d" id="ARM64_RegisterQ14"><code>const val ARM64_RegisterQ14: Int = 116</code></div>
+<div class="d" id="ARM64_RegisterQ15"><code>const val ARM64_RegisterQ15: Int = 117</code></div>
+<div class="d" id="ARM64_RegisterQ16"><code>const val ARM64_RegisterQ16: Int = 118</code></div>
+<div class="d" id="ARM64_RegisterQ17"><code>const val ARM64_RegisterQ17: Int = 119</code></div>
+<div class="d" id="ARM64_RegisterQ18"><code>const val ARM64_RegisterQ18: Int = 120</code></div>
+<div class="d" id="ARM64_RegisterQ19"><code>const val ARM64_RegisterQ19: Int = 121</code></div>
+<div class="d" id="ARM64_RegisterQ20"><code>const val ARM64_RegisterQ20: Int = 122</code></div>
+<div class="d" id="ARM64_RegisterQ21"><code>const val ARM64_RegisterQ21: Int = 123</code></div>
+<div class="d" id="ARM64_RegisterQ22"><code>const val ARM64_RegisterQ22: Int = 124</code></div>
+<div class="d" id="ARM64_RegisterQ23"><code>const val ARM64_RegisterQ23: Int = 125</code></div>
+<div class="d" id="ARM64_RegisterQ24"><code>const val ARM64_RegisterQ24: Int = 126</code></div>
+<div class="d" id="ARM64_RegisterQ25"><code>const val ARM64_RegisterQ25: Int = 127</code></div>
+<div class="d" id="ARM64_RegisterQ26"><code>const val ARM64_RegisterQ26: Int = 128</code></div>
+<div class="d" id="ARM64_RegisterQ27"><code>const val ARM64_RegisterQ27: Int = 129</code></div>
+<div class="d" id="ARM64_RegisterQ28"><code>const val ARM64_RegisterQ28: Int = 130</code></div>
+<div class="d" id="ARM64_RegisterQ29"><code>const val ARM64_RegisterQ29: Int = 131</code></div>
+<div class="d" id="ARM64_RegisterQ30"><code>const val ARM64_RegisterQ30: Int = 132</code></div>
+<div class="d" id="ARM64_RegisterQ31"><code>const val ARM64_RegisterQ31: Int = 133</code></div>
+<div class="d" id="ARM64_RegisterFpStatus"><code>const val ARM64_RegisterFpStatus: Int = 134</code></div>
+<div class="d" id="ARM64_RegisterFpControl"><code>const val ARM64_RegisterFpControl: Int = 135</code></div>
+<div class="d" id="ARM64_RegisterEsrEl1"><code>const val ARM64_RegisterEsrEl1: Int = 136</code></div>
+<div class="d" id="ARM64_RegisterSpsrEl1"><code>const val ARM64_RegisterSpsrEl1: Int = 137</code></div>
+<div class="d" id="ARM64_RegisterFarEl1"><code>const val ARM64_RegisterFarEl1: Int = 138</code></div>
+<div class="d" id="ARM64_RegisterParEl1"><code>const val ARM64_RegisterParEl1: Int = 139</code></div>
+<div class="d" id="ARM64_RegisterElrEl1"><code>const val ARM64_RegisterElrEl1: Int = 140</code></div>
+<div class="d" id="ARM64_RegisterTtbr0El1"><code>const val ARM64_RegisterTtbr0El1: Int = 141</code></div>
+<div class="d" id="ARM64_RegisterTtbr1El1"><code>const val ARM64_RegisterTtbr1El1: Int = 142</code></div>
+<div class="d" id="ARM64_RegisterVbarEl1"><code>const val ARM64_RegisterVbarEl1: Int = 143</code></div>
+<div class="d" id="ARM64_RegisterSctlrEl1"><code>const val ARM64_RegisterSctlrEl1: Int = 144</code></div>
+<div class="d" id="ARM64_RegisterActlrEl1"><code>const val ARM64_RegisterActlrEl1: Int = 145</code></div>
+<div class="d" id="ARM64_RegisterTcrEl1"><code>const val ARM64_RegisterTcrEl1: Int = 146</code></div>
+<div class="d" id="ARM64_RegisterMairEl1"><code>const val ARM64_RegisterMairEl1: Int = 147</code></div>
+<div class="d" id="ARM64_RegisterAmairEl1"><code>const val ARM64_RegisterAmairEl1: Int = 148</code></div>
+<div class="d" id="ARM64_RegisterTpidrEl0"><code>const val ARM64_RegisterTpidrEl0: Int = 149</code></div>
+<div class="d" id="ARM64_RegisterTpidrroEl0"><code>const val ARM64_RegisterTpidrroEl0: Int = 150</code></div>
+<div class="d" id="ARM64_RegisterTpidrEl1"><code>const val ARM64_RegisterTpidrEl1: Int = 151</code></div>
+<div class="d" id="ARM64_RegisterContextIdrEl1"><code>const val ARM64_RegisterContextIdrEl1: Int = 152</code></div>
+<div class="d" id="ARM64_RegisterCpacrEl1"><code>const val ARM64_RegisterCpacrEl1: Int = 153</code></div>
+<div class="d" id="ARM64_RegisterCsselrEl1"><code>const val ARM64_RegisterCsselrEl1: Int = 154</code></div>
+<div class="d" id="ARM64_RegisterCntkctlEl1"><code>const val ARM64_RegisterCntkctlEl1: Int = 155</code></div>
+<div class="d" id="ARM64_RegisterCntvCvalEl0"><code>const val ARM64_RegisterCntvCvalEl0: Int = 156</code></div>
+<div class="d" id="ARM64_RegisterCntvCtlEl0"><code>const val ARM64_RegisterCntvCtlEl0: Int = 157</code></div>
+<div class="d" id="ARM64_RegisterMax"><code>const val ARM64_RegisterMax: Int = 158</code></div>
+<div class="d" id="Arch_Unknown"><code>const val Arch_Unknown: Int = 0</code></div>
+<div class="d" id="Arch_x86"><code>const val Arch_x86: Int = 1</code></div>
+<div class="d" id="Arch_x64"><code>const val Arch_x64: Int = 2</code></div>
+<div class="d" id="Arch_Armv8"><code>const val Arch_Armv8: Int = 3</code></div>
+<div class="d" id="ProcessorVendor_Unknown"><code>const val ProcessorVendor_Unknown: Int = 0</code></div>
+<div class="d" id="ProcessorVendor_Amd"><code>const val ProcessorVendor_Amd: Int = 1</code></div>
+<div class="d" id="ProcessorVendor_Intel"><code>const val ProcessorVendor_Intel: Int = 2</code></div>
+<div class="d" id="ProcessorVendor_Hygon"><code>const val ProcessorVendor_Hygon: Int = 3</code></div>
+<div class="d" id="ProcessorVendor_Arm"><code>const val ProcessorVendor_Arm: Int = 4</code></div>
+<div class="d" id="WHvAdviseGpaRangeCodePopulate"><code>const val WHvAdviseGpaRangeCodePopulate: Int = 0</code></div>
+<div class="d" id="WHvAdviseGpaRangeCodePin"><code>const val WHvAdviseGpaRangeCodePin: Int = 1</code></div>
+<div class="d" id="WHvAdviseGpaRangeCodeUnpin"><code>const val WHvAdviseGpaRangeCodeUnpin: Int = 2</code></div>
+<div class="d" id="WHvAllocateVpciResourceFlagNone"><code>const val WHvAllocateVpciResourceFlagNone: Int = 0</code></div>
+<div class="d" id="WHvAllocateVpciResourceFlagAllowDirectP2P"><code>const val WHvAllocateVpciResourceFlagAllowDirectP2P: Int = 1</code></div>
+<div class="d" id="WHvArm64IcEmulationModeNone"><code>const val WHvArm64IcEmulationModeNone: Int = 0</code></div>
+<div class="d" id="WHvArm64IcEmulationModeGicV3"><code>const val WHvArm64IcEmulationModeGicV3: Int = 1</code></div>
+<div class="d" id="WHvArm64PendingEventException"><code>const val WHvArm64PendingEventException: Int = 0</code></div>
+<div class="d" id="WHvArm64PendingEventSyntheticException"><code>const val WHvArm64PendingEventSyntheticException: Int = 1</code></div>
+<div class="d" id="WHvArm64ResetTypePowerOff"><code>const val WHvArm64ResetTypePowerOff: Int = 0</code></div>
+<div class="d" id="WHvArm64ResetTypeReboot"><code>const val WHvArm64ResetTypeReboot: Int = 1</code></div>
+<div class="d" id="WHvArm64SyntheticExceptionTypeSmc"><code>const val WHvArm64SyntheticExceptionTypeSmc: Int = 0</code></div>
+<div class="d" id="WHvArm64SyntheticExceptionTypeSecure"><code>const val WHvArm64SyntheticExceptionTypeSecure: Int = 1</code></div>
+<div class="d" id="WHvArm64SyntheticExceptionTypeCrashdump"><code>const val WHvArm64SyntheticExceptionTypeCrashdump: Int = 2</code></div>
+<div class="d" id="WHvArm64SyntheticExceptionTypeVirtualizationFault"><code>const val WHvArm64SyntheticExceptionTypeVirtualizationFault: Int = 3</code></div>
+<div class="d" id="WHvArm64SyntheticExceptionTypeMax"><code>const val WHvArm64SyntheticExceptionTypeMax: Int = 64</code></div>
+<div class="d" id="WHvCacheTypeUncached"><code>const val WHvCacheTypeUncached: Int = 0</code></div>
+<div class="d" id="WHvCacheTypeWriteCombining"><code>const val WHvCacheTypeWriteCombining: Int = 1</code></div>
+<div class="d" id="WHvCacheTypeWriteThrough"><code>const val WHvCacheTypeWriteThrough: Int = 4</code></div>
+<div class="d" id="WHvCacheTypeWriteProtected"><code>const val WHvCacheTypeWriteProtected: Int = 5</code></div>
+<div class="d" id="WHvCacheTypeWriteBack"><code>const val WHvCacheTypeWriteBack: Int = 6</code></div>
+<div class="d" id="WHvCapabilityCodeHypervisorPresent"><code>const val WHvCapabilityCodeHypervisorPresent: Int = 0</code></div>
+<div class="d" id="WHvCapabilityCodeFeatures"><code>const val WHvCapabilityCodeFeatures: Int = 1</code></div>
+<div class="d" id="WHvCapabilityCodeExtendedVmExits"><code>const val WHvCapabilityCodeExtendedVmExits: Int = 2</code></div>
+<div class="d" id="WHvCapabilityCodeExceptionExitBitmap"><code>const val WHvCapabilityCodeExceptionExitBitmap: Int = 3</code></div>
+<div class="d" id="WHvCapabilityCodeX64MsrExitBitmap"><code>const val WHvCapabilityCodeX64MsrExitBitmap: Int = 4</code></div>
+<div class="d" id="WHvCapabilityCodeGpaRangePopulateFlags"><code>const val WHvCapabilityCodeGpaRangePopulateFlags: Int = 5</code></div>
+<div class="d" id="WHvCapabilityCodeSchedulerFeatures"><code>const val WHvCapabilityCodeSchedulerFeatures: Int = 6</code></div>
+<div class="d" id="WHvCapabilityCodeProcessorVendor"><code>const val WHvCapabilityCodeProcessorVendor: Int = 4096</code></div>
+<div class="d" id="WHvCapabilityCodeProcessorFeatures"><code>const val WHvCapabilityCodeProcessorFeatures: Int = 4097</code></div>
+<div class="d" id="WHvCapabilityCodeProcessorClFlushSize"><code>const val WHvCapabilityCodeProcessorClFlushSize: Int = 4098</code></div>
+<div class="d" id="WHvCapabilityCodeProcessorXsaveFeatures"><code>const val WHvCapabilityCodeProcessorXsaveFeatures: Int = 4099</code></div>
+<div class="d" id="WHvCapabilityCodeProcessorClockFrequency"><code>const val WHvCapabilityCodeProcessorClockFrequency: Int = 4100</code></div>
+<div class="d" id="WHvCapabilityCodeInterruptClockFrequency"><code>const val WHvCapabilityCodeInterruptClockFrequency: Int = 4101</code></div>
+<div class="d" id="WHvCapabilityCodeProcessorFeaturesBanks"><code>const val WHvCapabilityCodeProcessorFeaturesBanks: Int = 4102</code></div>
+<div class="d" id="WHvCapabilityCodeProcessorFrequencyCap"><code>const val WHvCapabilityCodeProcessorFrequencyCap: Int = 4103</code></div>
+<div class="d" id="WHvCapabilityCodeSyntheticProcessorFeaturesBanks"><code>const val WHvCapabilityCodeSyntheticProcessorFeaturesBanks: Int = 4104</code></div>
+<div class="d" id="WHvCapabilityCodeProcessorPerfmonFeatures"><code>const val WHvCapabilityCodeProcessorPerfmonFeatures: Int = 4105</code></div>
+<div class="d" id="WHvCapabilityCodePhysicalAddressWidth"><code>const val WHvCapabilityCodePhysicalAddressWidth: Int = 4106</code></div>
+<div class="d" id="WHvCapabilityCodeVmxBasic"><code>const val WHvCapabilityCodeVmxBasic: Int = 8192</code></div>
+<div class="d" id="WHvCapabilityCodeVmxPinbasedCtls"><code>const val WHvCapabilityCodeVmxPinbasedCtls: Int = 8193</code></div>
+<div class="d" id="WHvCapabilityCodeVmxProcbasedCtls"><code>const val WHvCapabilityCodeVmxProcbasedCtls: Int = 8194</code></div>
+<div class="d" id="WHvCapabilityCodeVmxExitCtls"><code>const val WHvCapabilityCodeVmxExitCtls: Int = 8195</code></div>
+<div class="d" id="WHvCapabilityCodeVmxEntryCtls"><code>const val WHvCapabilityCodeVmxEntryCtls: Int = 8196</code></div>
+<div class="d" id="WHvCapabilityCodeVmxMisc"><code>const val WHvCapabilityCodeVmxMisc: Int = 8197</code></div>
+<div class="d" id="WHvCapabilityCodeVmxCr0Fixed0"><code>const val WHvCapabilityCodeVmxCr0Fixed0: Int = 8198</code></div>
+<div class="d" id="WHvCapabilityCodeVmxCr0Fixed1"><code>const val WHvCapabilityCodeVmxCr0Fixed1: Int = 8199</code></div>
+<div class="d" id="WHvCapabilityCodeVmxCr4Fixed0"><code>const val WHvCapabilityCodeVmxCr4Fixed0: Int = 8200</code></div>
+<div class="d" id="WHvCapabilityCodeVmxCr4Fixed1"><code>const val WHvCapabilityCodeVmxCr4Fixed1: Int = 8201</code></div>
+<div class="d" id="WHvCapabilityCodeVmxVmcsEnum"><code>const val WHvCapabilityCodeVmxVmcsEnum: Int = 8202</code></div>
+<div class="d" id="WHvCapabilityCodeVmxProcbasedCtls2"><code>const val WHvCapabilityCodeVmxProcbasedCtls2: Int = 8203</code></div>
+<div class="d" id="WHvCapabilityCodeVmxEptVpidCap"><code>const val WHvCapabilityCodeVmxEptVpidCap: Int = 8204</code></div>
+<div class="d" id="WHvCapabilityCodeVmxTruePinbasedCtls"><code>const val WHvCapabilityCodeVmxTruePinbasedCtls: Int = 8205</code></div>
+<div class="d" id="WHvCapabilityCodeVmxTrueProcbasedCtls"><code>const val WHvCapabilityCodeVmxTrueProcbasedCtls: Int = 8206</code></div>
+<div class="d" id="WHvCapabilityCodeVmxTrueExitCtls"><code>const val WHvCapabilityCodeVmxTrueExitCtls: Int = 8207</code></div>
+<div class="d" id="WHvCapabilityCodeVmxTrueEntryCtls"><code>const val WHvCapabilityCodeVmxTrueEntryCtls: Int = 8208</code></div>
+<div class="d" id="WHvCreateVpciDeviceFlagNone"><code>const val WHvCreateVpciDeviceFlagNone: Int = 0</code></div>
+<div class="d" id="WHvCreateVpciDeviceFlagPhysicallyBacked"><code>const val WHvCreateVpciDeviceFlagPhysicallyBacked: Int = 1</code></div>
+<div class="d" id="WHvCreateVpciDeviceFlagUseLogicalInterrupts"><code>const val WHvCreateVpciDeviceFlagUseLogicalInterrupts: Int = 2</code></div>
+<div class="d" id="WHvX64ExceptionTypeDivideErrorFault"><code>const val WHvX64ExceptionTypeDivideErrorFault: Int = 0</code></div>
+<div class="d" id="WHvX64ExceptionTypeDebugTrapOrFault"><code>const val WHvX64ExceptionTypeDebugTrapOrFault: Int = 1</code></div>
+<div class="d" id="WHvX64ExceptionTypeBreakpointTrap"><code>const val WHvX64ExceptionTypeBreakpointTrap: Int = 3</code></div>
+<div class="d" id="WHvX64ExceptionTypeOverflowTrap"><code>const val WHvX64ExceptionTypeOverflowTrap: Int = 4</code></div>
+<div class="d" id="WHvX64ExceptionTypeBoundRangeFault"><code>const val WHvX64ExceptionTypeBoundRangeFault: Int = 5</code></div>
+<div class="d" id="WHvX64ExceptionTypeInvalidOpcodeFault"><code>const val WHvX64ExceptionTypeInvalidOpcodeFault: Int = 6</code></div>
+<div class="d" id="WHvX64ExceptionTypeDeviceNotAvailableFault"><code>const val WHvX64ExceptionTypeDeviceNotAvailableFault: Int = 7</code></div>
+<div class="d" id="WHvX64ExceptionTypeDoubleFaultAbort"><code>const val WHvX64ExceptionTypeDoubleFaultAbort: Int = 8</code></div>
+<div class="d" id="WHvX64ExceptionTypeInvalidTaskStateSegmentFault"><code>const val WHvX64ExceptionTypeInvalidTaskStateSegmentFault: Int = 10</code></div>
+<div class="d" id="WHvX64ExceptionTypeSegmentNotPresentFault"><code>const val WHvX64ExceptionTypeSegmentNotPresentFault: Int = 11</code></div>
+<div class="d" id="WHvX64ExceptionTypeStackFault"><code>const val WHvX64ExceptionTypeStackFault: Int = 12</code></div>
+<div class="d" id="WHvX64ExceptionTypeGeneralProtectionFault"><code>const val WHvX64ExceptionTypeGeneralProtectionFault: Int = 13</code></div>
+<div class="d" id="WHvX64ExceptionTypePageFault"><code>const val WHvX64ExceptionTypePageFault: Int = 14</code></div>
+<div class="d" id="WHvX64ExceptionTypeFloatingPointErrorFault"><code>const val WHvX64ExceptionTypeFloatingPointErrorFault: Int = 16</code></div>
+<div class="d" id="WHvX64ExceptionTypeAlignmentCheckFault"><code>const val WHvX64ExceptionTypeAlignmentCheckFault: Int = 17</code></div>
+<div class="d" id="WHvX64ExceptionTypeMachineCheckAbort"><code>const val WHvX64ExceptionTypeMachineCheckAbort: Int = 18</code></div>
+<div class="d" id="WHvX64ExceptionTypeSimdFloatingPointFault"><code>const val WHvX64ExceptionTypeSimdFloatingPointFault: Int = 19</code></div>
+<div class="d" id="WHvX64ExceptionTypeControlProtectionFault"><code>const val WHvX64ExceptionTypeControlProtectionFault: Int = 21</code></div>
+<div class="d" id="WHvX64InterruptDestinationModePhysical"><code>const val WHvX64InterruptDestinationModePhysical: Int = 0</code></div>
+<div class="d" id="WHvX64InterruptDestinationModeLogical"><code>const val WHvX64InterruptDestinationModeLogical: Int = 1</code></div>
+<div class="d" id="WHvX64InterruptTriggerModeEdge"><code>const val WHvX64InterruptTriggerModeEdge: Int = 0</code></div>
+<div class="d" id="WHvX64InterruptTriggerModeLevel"><code>const val WHvX64InterruptTriggerModeLevel: Int = 1</code></div>
+<div class="d" id="WHvX64InterruptTypeFixed"><code>const val WHvX64InterruptTypeFixed: Int = 0</code></div>
+<div class="d" id="WHvX64InterruptTypeLowestPriority"><code>const val WHvX64InterruptTypeLowestPriority: Int = 1</code></div>
+<div class="d" id="WHvX64InterruptTypeNmi"><code>const val WHvX64InterruptTypeNmi: Int = 4</code></div>
+<div class="d" id="WHvX64InterruptTypeInit"><code>const val WHvX64InterruptTypeInit: Int = 5</code></div>
+<div class="d" id="WHvX64InterruptTypeSipi"><code>const val WHvX64InterruptTypeSipi: Int = 6</code></div>
+<div class="d" id="WHvX64InterruptTypeLocalInt1"><code>const val WHvX64InterruptTypeLocalInt1: Int = 9</code></div>
+<div class="d" id="WHvMapGpaRangeFlagNone"><code>const val WHvMapGpaRangeFlagNone: Int = 0</code></div>
+<div class="d" id="WHvMapGpaRangeFlagRead"><code>const val WHvMapGpaRangeFlagRead: Int = 1</code></div>
+<div class="d" id="WHvMapGpaRangeFlagWrite"><code>const val WHvMapGpaRangeFlagWrite: Int = 2</code></div>
+<div class="d" id="WHvMapGpaRangeFlagExecute"><code>const val WHvMapGpaRangeFlagExecute: Int = 4</code></div>
+<div class="d" id="WHvMapGpaRangeFlagTrackDirtyPages"><code>const val WHvMapGpaRangeFlagTrackDirtyPages: Int = 8</code></div>
+<div class="d" id="WHvMemoryAccessRead"><code>const val WHvMemoryAccessRead: Int = 0</code></div>
+<div class="d" id="WHvMemoryAccessWrite"><code>const val WHvMemoryAccessWrite: Int = 1</code></div>
+<div class="d" id="WHvMemoryAccessExecute"><code>const val WHvMemoryAccessExecute: Int = 2</code></div>
+<div class="d" id="WHvMsrActionArchitectureDefault"><code>const val WHvMsrActionArchitectureDefault: Int = 0</code></div>
+<div class="d" id="WHvMsrActionIgnoreWriteReadZero"><code>const val WHvMsrActionIgnoreWriteReadZero: Int = 1</code></div>
+<div class="d" id="WHvMsrActionExit"><code>const val WHvMsrActionExit: Int = 2</code></div>
+<div class="d" id="WHvNestedStateTypeVmx"><code>const val WHvNestedStateTypeVmx: Int = 0</code></div>
+<div class="d" id="WHvNestedStateTypeSvm"><code>const val WHvNestedStateTypeSvm: Int = 1</code></div>
+<div class="d" id="WHvNotificationPortPropertyPreferredTargetVp"><code>const val WHvNotificationPortPropertyPreferredTargetVp: Int = 1</code></div>
+<div class="d" id="WHvNotificationPortPropertyPreferredTargetDuration"><code>const val WHvNotificationPortPropertyPreferredTargetDuration: Int = 5</code></div>
+<div class="d" id="WHvNotificationPortTypeEvent"><code>const val WHvNotificationPortTypeEvent: Int = 2</code></div>
+<div class="d" id="WHvNotificationPortTypeDoorbell"><code>const val WHvNotificationPortTypeDoorbell: Int = 4</code></div>
+<div class="d" id="WHvPartitionCounterSetMemory"><code>const val WHvPartitionCounterSetMemory: Int = 0</code></div>
+<div class="d" id="WHvPartitionPropertyCodeExtendedVmExits"><code>const val WHvPartitionPropertyCodeExtendedVmExits: Int = 1</code></div>
+<div class="d" id="WHvPartitionPropertyCodeExceptionExitBitmap"><code>const val WHvPartitionPropertyCodeExceptionExitBitmap: Int = 2</code></div>
+<div class="d" id="WHvPartitionPropertyCodeSeparateSecurityDomain"><code>const val WHvPartitionPropertyCodeSeparateSecurityDomain: Int = 3</code></div>
+<div class="d" id="WHvPartitionPropertyCodeNestedVirtualization"><code>const val WHvPartitionPropertyCodeNestedVirtualization: Int = 4</code></div>
+<div class="d" id="WHvPartitionPropertyCodeX64MsrExitBitmap"><code>const val WHvPartitionPropertyCodeX64MsrExitBitmap: Int = 5</code></div>
+<div class="d" id="WHvPartitionPropertyCodePrimaryNumaNode"><code>const val WHvPartitionPropertyCodePrimaryNumaNode: Int = 6</code></div>
+<div class="d" id="WHvPartitionPropertyCodeCpuReserve"><code>const val WHvPartitionPropertyCodeCpuReserve: Int = 7</code></div>
+<div class="d" id="WHvPartitionPropertyCodeCpuCap"><code>const val WHvPartitionPropertyCodeCpuCap: Int = 8</code></div>
+<div class="d" id="WHvPartitionPropertyCodeCpuWeight"><code>const val WHvPartitionPropertyCodeCpuWeight: Int = 9</code></div>
+<div class="d" id="WHvPartitionPropertyCodeCpuGroupId"><code>const val WHvPartitionPropertyCodeCpuGroupId: Int = 10</code></div>
+<div class="d" id="WHvPartitionPropertyCodeProcessorFrequencyCap"><code>const val WHvPartitionPropertyCodeProcessorFrequencyCap: Int = 11</code></div>
+<div class="d" id="WHvPartitionPropertyCodeAllowDeviceAssignment"><code>const val WHvPartitionPropertyCodeAllowDeviceAssignment: Int = 12</code></div>
+<div class="d" id="WHvPartitionPropertyCodeDisableSmt"><code>const val WHvPartitionPropertyCodeDisableSmt: Int = 13</code></div>
+<div class="d" id="WHvPartitionPropertyCodeProcessorFeatures"><code>const val WHvPartitionPropertyCodeProcessorFeatures: Int = 4097</code></div>
+<div class="d" id="WHvPartitionPropertyCodeProcessorClFlushSize"><code>const val WHvPartitionPropertyCodeProcessorClFlushSize: Int = 4098</code></div>
+<div class="d" id="WHvPartitionPropertyCodeCpuidExitList"><code>const val WHvPartitionPropertyCodeCpuidExitList: Int = 4099</code></div>
+<div class="d" id="WHvPartitionPropertyCodeCpuidResultList"><code>const val WHvPartitionPropertyCodeCpuidResultList: Int = 4100</code></div>
+<div class="d" id="WHvPartitionPropertyCodeLocalApicEmulationMode"><code>const val WHvPartitionPropertyCodeLocalApicEmulationMode: Int = 4101</code></div>
+<div class="d" id="WHvPartitionPropertyCodeProcessorXsaveFeatures"><code>const val WHvPartitionPropertyCodeProcessorXsaveFeatures: Int = 4102</code></div>
+<div class="d" id="WHvPartitionPropertyCodeProcessorClockFrequency"><code>const val WHvPartitionPropertyCodeProcessorClockFrequency: Int = 4103</code></div>
+<div class="d" id="WHvPartitionPropertyCodeInterruptClockFrequency"><code>const val WHvPartitionPropertyCodeInterruptClockFrequency: Int = 4104</code></div>
+<div class="d" id="WHvPartitionPropertyCodeApicRemoteReadSupport"><code>const val WHvPartitionPropertyCodeApicRemoteReadSupport: Int = 4105</code></div>
+<div class="d" id="WHvPartitionPropertyCodeProcessorFeaturesBanks"><code>const val WHvPartitionPropertyCodeProcessorFeaturesBanks: Int = 4106</code></div>
+<div class="d" id="WHvPartitionPropertyCodeReferenceTime"><code>const val WHvPartitionPropertyCodeReferenceTime: Int = 4107</code></div>
+<div class="d" id="WHvPartitionPropertyCodeSyntheticProcessorFeaturesBanks"><code>const val WHvPartitionPropertyCodeSyntheticProcessorFeaturesBanks: Int = 4108</code></div>
+<div class="d" id="WHvPartitionPropertyCodeCpuidResultList2"><code>const val WHvPartitionPropertyCodeCpuidResultList2: Int = 4109</code></div>
+<div class="d" id="WHvPartitionPropertyCodeProcessorPerfmonFeatures"><code>const val WHvPartitionPropertyCodeProcessorPerfmonFeatures: Int = 4110</code></div>
+<div class="d" id="WHvPartitionPropertyCodeMsrActionList"><code>const val WHvPartitionPropertyCodeMsrActionList: Int = 4111</code></div>
+<div class="d" id="WHvPartitionPropertyCodeUnimplementedMsrAction"><code>const val WHvPartitionPropertyCodeUnimplementedMsrAction: Int = 4112</code></div>
+<div class="d" id="WHvPartitionPropertyCodePhysicalAddressWidth"><code>const val WHvPartitionPropertyCodePhysicalAddressWidth: Int = 4113</code></div>
+<div class="d" id="WHvPartitionPropertyCodeProcessorCount"><code>const val WHvPartitionPropertyCodeProcessorCount: Int = 8191</code></div>
+<div class="d" id="WHvProcessorCounterSetRuntime"><code>const val WHvProcessorCounterSetRuntime: Int = 0</code></div>
+<div class="d" id="WHvProcessorCounterSetIntercepts"><code>const val WHvProcessorCounterSetIntercepts: Int = 1</code></div>
+<div class="d" id="WHvProcessorCounterSetEvents"><code>const val WHvProcessorCounterSetEvents: Int = 2</code></div>
+<div class="d" id="WHvProcessorCounterSetApic"><code>const val WHvProcessorCounterSetApic: Int = 3</code></div>
+<div class="d" id="WHvProcessorCounterSetSyntheticFeatures"><code>const val WHvProcessorCounterSetSyntheticFeatures: Int = 4</code></div>
+<div class="d" id="WHvProcessorVendorAmd"><code>const val WHvProcessorVendorAmd: Int = 0</code></div>
+<div class="d" id="WHvProcessorVendorIntel"><code>const val WHvProcessorVendorIntel: Int = 1</code></div>
+<div class="d" id="WHvProcessorVendorHygon"><code>const val WHvProcessorVendorHygon: Int = 2</code></div>
+<div class="d" id="WHvProcessorVendorArm"><code>const val WHvProcessorVendorArm: Int = 16</code></div>
+<div class="d" id="WHvX64RegisterRax"><code>const val WHvX64RegisterRax: Int = 0</code></div>
+<div class="d" id="WHvX64RegisterRcx"><code>const val WHvX64RegisterRcx: Int = 1</code></div>
+<div class="d" id="WHvX64RegisterRdx"><code>const val WHvX64RegisterRdx: Int = 2</code></div>
+<div class="d" id="WHvX64RegisterRbx"><code>const val WHvX64RegisterRbx: Int = 3</code></div>
+<div class="d" id="WHvX64RegisterRsp"><code>const val WHvX64RegisterRsp: Int = 4</code></div>
+<div class="d" id="WHvX64RegisterRbp"><code>const val WHvX64RegisterRbp: Int = 5</code></div>
+<div class="d" id="WHvX64RegisterRsi"><code>const val WHvX64RegisterRsi: Int = 6</code></div>
+<div class="d" id="WHvX64RegisterRdi"><code>const val WHvX64RegisterRdi: Int = 7</code></div>
+<div class="d" id="WHvX64RegisterR8"><code>const val WHvX64RegisterR8: Int = 8</code></div>
+<div class="d" id="WHvX64RegisterR9"><code>const val WHvX64RegisterR9: Int = 9</code></div>
+<div class="d" id="WHvX64RegisterR10"><code>const val WHvX64RegisterR10: Int = 10</code></div>
+<div class="d" id="WHvX64RegisterR11"><code>const val WHvX64RegisterR11: Int = 11</code></div>
+<div class="d" id="WHvX64RegisterR12"><code>const val WHvX64RegisterR12: Int = 12</code></div>
+<div class="d" id="WHvX64RegisterR13"><code>const val WHvX64RegisterR13: Int = 13</code></div>
+<div class="d" id="WHvX64RegisterR14"><code>const val WHvX64RegisterR14: Int = 14</code></div>
+<div class="d" id="WHvX64RegisterR15"><code>const val WHvX64RegisterR15: Int = 15</code></div>
+<div class="d" id="WHvX64RegisterRip"><code>const val WHvX64RegisterRip: Int = 16</code></div>
+<div class="d" id="WHvX64RegisterRflags"><code>const val WHvX64RegisterRflags: Int = 17</code></div>
+<div class="d" id="WHvX64RegisterEs"><code>const val WHvX64RegisterEs: Int = 18</code></div>
+<div class="d" id="WHvX64RegisterCs"><code>const val WHvX64RegisterCs: Int = 19</code></div>
+<div class="d" id="WHvX64RegisterSs"><code>const val WHvX64RegisterSs: Int = 20</code></div>
+<div class="d" id="WHvX64RegisterDs"><code>const val WHvX64RegisterDs: Int = 21</code></div>
+<div class="d" id="WHvX64RegisterFs"><code>const val WHvX64RegisterFs: Int = 22</code></div>
+<div class="d" id="WHvX64RegisterGs"><code>const val WHvX64RegisterGs: Int = 23</code></div>
+<div class="d" id="WHvX64RegisterLdtr"><code>const val WHvX64RegisterLdtr: Int = 24</code></div>
+<div class="d" id="WHvX64RegisterTr"><code>const val WHvX64RegisterTr: Int = 25</code></div>
+<div class="d" id="WHvX64RegisterIdtr"><code>const val WHvX64RegisterIdtr: Int = 26</code></div>
+<div class="d" id="WHvX64RegisterGdtr"><code>const val WHvX64RegisterGdtr: Int = 27</code></div>
+<div class="d" id="WHvX64RegisterCr0"><code>const val WHvX64RegisterCr0: Int = 28</code></div>
+<div class="d" id="WHvX64RegisterCr2"><code>const val WHvX64RegisterCr2: Int = 29</code></div>
+<div class="d" id="WHvX64RegisterCr3"><code>const val WHvX64RegisterCr3: Int = 30</code></div>
+<div class="d" id="WHvX64RegisterCr4"><code>const val WHvX64RegisterCr4: Int = 31</code></div>
+<div class="d" id="WHvX64RegisterCr8"><code>const val WHvX64RegisterCr8: Int = 32</code></div>
+<div class="d" id="WHvX64RegisterDr0"><code>const val WHvX64RegisterDr0: Int = 33</code></div>
+<div class="d" id="WHvX64RegisterDr1"><code>const val WHvX64RegisterDr1: Int = 34</code></div>
+<div class="d" id="WHvX64RegisterDr2"><code>const val WHvX64RegisterDr2: Int = 35</code></div>
+<div class="d" id="WHvX64RegisterDr3"><code>const val WHvX64RegisterDr3: Int = 36</code></div>
+<div class="d" id="WHvX64RegisterDr6"><code>const val WHvX64RegisterDr6: Int = 37</code></div>
+<div class="d" id="WHvX64RegisterDr7"><code>const val WHvX64RegisterDr7: Int = 38</code></div>
+<div class="d" id="WHvX64RegisterXCr0"><code>const val WHvX64RegisterXCr0: Int = 39</code></div>
+<div class="d" id="WHvX64RegisterVirtualCr0"><code>const val WHvX64RegisterVirtualCr0: Int = 40</code></div>
+<div class="d" id="WHvX64RegisterVirtualCr3"><code>const val WHvX64RegisterVirtualCr3: Int = 41</code></div>
+<div class="d" id="WHvX64RegisterVirtualCr4"><code>const val WHvX64RegisterVirtualCr4: Int = 42</code></div>
+<div class="d" id="WHvX64RegisterVirtualCr8"><code>const val WHvX64RegisterVirtualCr8: Int = 43</code></div>
+<div class="d" id="WHvX64RegisterXmm0"><code>const val WHvX64RegisterXmm0: Int = 4096</code></div>
+<div class="d" id="WHvX64RegisterXmm1"><code>const val WHvX64RegisterXmm1: Int = 4097</code></div>
+<div class="d" id="WHvX64RegisterXmm2"><code>const val WHvX64RegisterXmm2: Int = 4098</code></div>
+<div class="d" id="WHvX64RegisterXmm3"><code>const val WHvX64RegisterXmm3: Int = 4099</code></div>
+<div class="d" id="WHvX64RegisterXmm4"><code>const val WHvX64RegisterXmm4: Int = 4100</code></div>
+<div class="d" id="WHvX64RegisterXmm5"><code>const val WHvX64RegisterXmm5: Int = 4101</code></div>
+<div class="d" id="WHvX64RegisterXmm6"><code>const val WHvX64RegisterXmm6: Int = 4102</code></div>
+<div class="d" id="WHvX64RegisterXmm7"><code>const val WHvX64RegisterXmm7: Int = 4103</code></div>
+<div class="d" id="WHvX64RegisterXmm8"><code>const val WHvX64RegisterXmm8: Int = 4104</code></div>
+<div class="d" id="WHvX64RegisterXmm9"><code>const val WHvX64RegisterXmm9: Int = 4105</code></div>
+<div class="d" id="WHvX64RegisterXmm10"><code>const val WHvX64RegisterXmm10: Int = 4106</code></div>
+<div class="d" id="WHvX64RegisterXmm11"><code>const val WHvX64RegisterXmm11: Int = 4107</code></div>
+<div class="d" id="WHvX64RegisterXmm12"><code>const val WHvX64RegisterXmm12: Int = 4108</code></div>
+<div class="d" id="WHvX64RegisterXmm13"><code>const val WHvX64RegisterXmm13: Int = 4109</code></div>
+<div class="d" id="WHvX64RegisterXmm14"><code>const val WHvX64RegisterXmm14: Int = 4110</code></div>
+<div class="d" id="WHvX64RegisterXmm15"><code>const val WHvX64RegisterXmm15: Int = 4111</code></div>
+<div class="d" id="WHvX64RegisterFpMmx0"><code>const val WHvX64RegisterFpMmx0: Int = 4112</code></div>
+<div class="d" id="WHvX64RegisterFpMmx1"><code>const val WHvX64RegisterFpMmx1: Int = 4113</code></div>
+<div class="d" id="WHvX64RegisterFpMmx2"><code>const val WHvX64RegisterFpMmx2: Int = 4114</code></div>
+<div class="d" id="WHvX64RegisterFpMmx3"><code>const val WHvX64RegisterFpMmx3: Int = 4115</code></div>
+<div class="d" id="WHvX64RegisterFpMmx4"><code>const val WHvX64RegisterFpMmx4: Int = 4116</code></div>
+<div class="d" id="WHvX64RegisterFpMmx5"><code>const val WHvX64RegisterFpMmx5: Int = 4117</code></div>
+<div class="d" id="WHvX64RegisterFpMmx6"><code>const val WHvX64RegisterFpMmx6: Int = 4118</code></div>
+<div class="d" id="WHvX64RegisterFpMmx7"><code>const val WHvX64RegisterFpMmx7: Int = 4119</code></div>
+<div class="d" id="WHvX64RegisterFpControlStatus"><code>const val WHvX64RegisterFpControlStatus: Int = 4120</code></div>
+<div class="d" id="WHvX64RegisterXmmControlStatus"><code>const val WHvX64RegisterXmmControlStatus: Int = 4121</code></div>
+<div class="d" id="WHvX64RegisterTsc"><code>const val WHvX64RegisterTsc: Int = 8192</code></div>
+<div class="d" id="WHvX64RegisterEfer"><code>const val WHvX64RegisterEfer: Int = 8193</code></div>
+<div class="d" id="WHvX64RegisterKernelGsBase"><code>const val WHvX64RegisterKernelGsBase: Int = 8194</code></div>
+<div class="d" id="WHvX64RegisterApicBase"><code>const val WHvX64RegisterApicBase: Int = 8195</code></div>
+<div class="d" id="WHvX64RegisterPat"><code>const val WHvX64RegisterPat: Int = 8196</code></div>
+<div class="d" id="WHvX64RegisterSysenterCs"><code>const val WHvX64RegisterSysenterCs: Int = 8197</code></div>
+<div class="d" id="WHvX64RegisterSysenterEip"><code>const val WHvX64RegisterSysenterEip: Int = 8198</code></div>
+<div class="d" id="WHvX64RegisterSysenterEsp"><code>const val WHvX64RegisterSysenterEsp: Int = 8199</code></div>
+<div class="d" id="WHvX64RegisterStar"><code>const val WHvX64RegisterStar: Int = 8200</code></div>
+<div class="d" id="WHvX64RegisterLstar"><code>const val WHvX64RegisterLstar: Int = 8201</code></div>
+<div class="d" id="WHvX64RegisterCstar"><code>const val WHvX64RegisterCstar: Int = 8202</code></div>
+<div class="d" id="WHvX64RegisterSfmask"><code>const val WHvX64RegisterSfmask: Int = 8203</code></div>
+<div class="d" id="WHvX64RegisterInitialApicId"><code>const val WHvX64RegisterInitialApicId: Int = 8204</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrCap"><code>const val WHvX64RegisterMsrMtrrCap: Int = 8205</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrDefType"><code>const val WHvX64RegisterMsrMtrrDefType: Int = 8206</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBase0"><code>const val WHvX64RegisterMsrMtrrPhysBase0: Int = 8208</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBase1"><code>const val WHvX64RegisterMsrMtrrPhysBase1: Int = 8209</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBase2"><code>const val WHvX64RegisterMsrMtrrPhysBase2: Int = 8210</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBase3"><code>const val WHvX64RegisterMsrMtrrPhysBase3: Int = 8211</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBase4"><code>const val WHvX64RegisterMsrMtrrPhysBase4: Int = 8212</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBase5"><code>const val WHvX64RegisterMsrMtrrPhysBase5: Int = 8213</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBase6"><code>const val WHvX64RegisterMsrMtrrPhysBase6: Int = 8214</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBase7"><code>const val WHvX64RegisterMsrMtrrPhysBase7: Int = 8215</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBase8"><code>const val WHvX64RegisterMsrMtrrPhysBase8: Int = 8216</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBase9"><code>const val WHvX64RegisterMsrMtrrPhysBase9: Int = 8217</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBaseA"><code>const val WHvX64RegisterMsrMtrrPhysBaseA: Int = 8218</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBaseB"><code>const val WHvX64RegisterMsrMtrrPhysBaseB: Int = 8219</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBaseC"><code>const val WHvX64RegisterMsrMtrrPhysBaseC: Int = 8220</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBaseD"><code>const val WHvX64RegisterMsrMtrrPhysBaseD: Int = 8221</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBaseE"><code>const val WHvX64RegisterMsrMtrrPhysBaseE: Int = 8222</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysBaseF"><code>const val WHvX64RegisterMsrMtrrPhysBaseF: Int = 8223</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMask0"><code>const val WHvX64RegisterMsrMtrrPhysMask0: Int = 8256</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMask1"><code>const val WHvX64RegisterMsrMtrrPhysMask1: Int = 8257</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMask2"><code>const val WHvX64RegisterMsrMtrrPhysMask2: Int = 8258</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMask3"><code>const val WHvX64RegisterMsrMtrrPhysMask3: Int = 8259</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMask4"><code>const val WHvX64RegisterMsrMtrrPhysMask4: Int = 8260</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMask5"><code>const val WHvX64RegisterMsrMtrrPhysMask5: Int = 8261</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMask6"><code>const val WHvX64RegisterMsrMtrrPhysMask6: Int = 8262</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMask7"><code>const val WHvX64RegisterMsrMtrrPhysMask7: Int = 8263</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMask8"><code>const val WHvX64RegisterMsrMtrrPhysMask8: Int = 8264</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMask9"><code>const val WHvX64RegisterMsrMtrrPhysMask9: Int = 8265</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMaskA"><code>const val WHvX64RegisterMsrMtrrPhysMaskA: Int = 8266</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMaskB"><code>const val WHvX64RegisterMsrMtrrPhysMaskB: Int = 8267</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMaskC"><code>const val WHvX64RegisterMsrMtrrPhysMaskC: Int = 8268</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMaskD"><code>const val WHvX64RegisterMsrMtrrPhysMaskD: Int = 8269</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMaskE"><code>const val WHvX64RegisterMsrMtrrPhysMaskE: Int = 8270</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrPhysMaskF"><code>const val WHvX64RegisterMsrMtrrPhysMaskF: Int = 8271</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix64k00000"><code>const val WHvX64RegisterMsrMtrrFix64k00000: Int = 8304</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix16k80000"><code>const val WHvX64RegisterMsrMtrrFix16k80000: Int = 8305</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix16kA0000"><code>const val WHvX64RegisterMsrMtrrFix16kA0000: Int = 8306</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix4kC0000"><code>const val WHvX64RegisterMsrMtrrFix4kC0000: Int = 8307</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix4kC8000"><code>const val WHvX64RegisterMsrMtrrFix4kC8000: Int = 8308</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix4kD0000"><code>const val WHvX64RegisterMsrMtrrFix4kD0000: Int = 8309</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix4kD8000"><code>const val WHvX64RegisterMsrMtrrFix4kD8000: Int = 8310</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix4kE0000"><code>const val WHvX64RegisterMsrMtrrFix4kE0000: Int = 8311</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix4kE8000"><code>const val WHvX64RegisterMsrMtrrFix4kE8000: Int = 8312</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix4kF0000"><code>const val WHvX64RegisterMsrMtrrFix4kF0000: Int = 8313</code></div>
+<div class="d" id="WHvX64RegisterMsrMtrrFix4kF8000"><code>const val WHvX64RegisterMsrMtrrFix4kF8000: Int = 8314</code></div>
+<div class="d" id="WHvX64RegisterTscAux"><code>const val WHvX64RegisterTscAux: Int = 8315</code></div>
+<div class="d" id="WHvX64RegisterBndcfgs"><code>const val WHvX64RegisterBndcfgs: Int = 8316</code></div>
+<div class="d" id="WHvX64RegisterMCount"><code>const val WHvX64RegisterMCount: Int = 8318</code></div>
+<div class="d" id="WHvX64RegisterACount"><code>const val WHvX64RegisterACount: Int = 8319</code></div>
+<div class="d" id="WHvX64RegisterSpecCtrl"><code>const val WHvX64RegisterSpecCtrl: Int = 8324</code></div>
+<div class="d" id="WHvX64RegisterPredCmd"><code>const val WHvX64RegisterPredCmd: Int = 8325</code></div>
+<div class="d" id="WHvX64RegisterTscVirtualOffset"><code>const val WHvX64RegisterTscVirtualOffset: Int = 8327</code></div>
+<div class="d" id="WHvX64RegisterTsxCtrl"><code>const val WHvX64RegisterTsxCtrl: Int = 8328</code></div>
+<div class="d" id="WHvX64RegisterXss"><code>const val WHvX64RegisterXss: Int = 8331</code></div>
+<div class="d" id="WHvX64RegisterUCet"><code>const val WHvX64RegisterUCet: Int = 8332</code></div>
+<div class="d" id="WHvX64RegisterSCet"><code>const val WHvX64RegisterSCet: Int = 8333</code></div>
+<div class="d" id="WHvX64RegisterSsp"><code>const val WHvX64RegisterSsp: Int = 8334</code></div>
+<div class="d" id="WHvX64RegisterPl0Ssp"><code>const val WHvX64RegisterPl0Ssp: Int = 8335</code></div>
+<div class="d" id="WHvX64RegisterPl1Ssp"><code>const val WHvX64RegisterPl1Ssp: Int = 8336</code></div>
+<div class="d" id="WHvX64RegisterPl2Ssp"><code>const val WHvX64RegisterPl2Ssp: Int = 8337</code></div>
+<div class="d" id="WHvX64RegisterPl3Ssp"><code>const val WHvX64RegisterPl3Ssp: Int = 8338</code></div>
+<div class="d" id="WHvX64RegisterInterruptSspTableAddr"><code>const val WHvX64RegisterInterruptSspTableAddr: Int = 8339</code></div>
+<div class="d" id="WHvX64RegisterTscDeadline"><code>const val WHvX64RegisterTscDeadline: Int = 8341</code></div>
+<div class="d" id="WHvX64RegisterTscAdjust"><code>const val WHvX64RegisterTscAdjust: Int = 8342</code></div>
+<div class="d" id="WHvX64RegisterUmwaitControl"><code>const val WHvX64RegisterUmwaitControl: Int = 8344</code></div>
+<div class="d" id="WHvX64RegisterXfd"><code>const val WHvX64RegisterXfd: Int = 8345</code></div>
+<div class="d" id="WHvX64RegisterXfdErr"><code>const val WHvX64RegisterXfdErr: Int = 8346</code></div>
+<div class="d" id="WHvX64RegisterMsrIa32MiscEnable"><code>const val WHvX64RegisterMsrIa32MiscEnable: Int = 8352</code></div>
+<div class="d" id="WHvX64RegisterIa32FeatureControl"><code>const val WHvX64RegisterIa32FeatureControl: Int = 8353</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxBasic"><code>const val WHvX64RegisterIa32VmxBasic: Int = 8354</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxPinbasedCtls"><code>const val WHvX64RegisterIa32VmxPinbasedCtls: Int = 8355</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxProcbasedCtls"><code>const val WHvX64RegisterIa32VmxProcbasedCtls: Int = 8356</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxExitCtls"><code>const val WHvX64RegisterIa32VmxExitCtls: Int = 8357</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxEntryCtls"><code>const val WHvX64RegisterIa32VmxEntryCtls: Int = 8358</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxMisc"><code>const val WHvX64RegisterIa32VmxMisc: Int = 8359</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxCr0Fixed0"><code>const val WHvX64RegisterIa32VmxCr0Fixed0: Int = 8360</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxCr0Fixed1"><code>const val WHvX64RegisterIa32VmxCr0Fixed1: Int = 8361</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxCr4Fixed0"><code>const val WHvX64RegisterIa32VmxCr4Fixed0: Int = 8362</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxCr4Fixed1"><code>const val WHvX64RegisterIa32VmxCr4Fixed1: Int = 8363</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxVmcsEnum"><code>const val WHvX64RegisterIa32VmxVmcsEnum: Int = 8364</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxProcbasedCtls2"><code>const val WHvX64RegisterIa32VmxProcbasedCtls2: Int = 8365</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxEptVpidCap"><code>const val WHvX64RegisterIa32VmxEptVpidCap: Int = 8366</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxTruePinbasedCtls"><code>const val WHvX64RegisterIa32VmxTruePinbasedCtls: Int = 8367</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxTrueProcbasedCtls"><code>const val WHvX64RegisterIa32VmxTrueProcbasedCtls: Int = 8368</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxTrueExitCtls"><code>const val WHvX64RegisterIa32VmxTrueExitCtls: Int = 8369</code></div>
+<div class="d" id="WHvX64RegisterIa32VmxTrueEntryCtls"><code>const val WHvX64RegisterIa32VmxTrueEntryCtls: Int = 8370</code></div>
+<div class="d" id="WHvX64RegisterAmdVmHsavePa"><code>const val WHvX64RegisterAmdVmHsavePa: Int = 8371</code></div>
+<div class="d" id="WHvX64RegisterAmdVmCr"><code>const val WHvX64RegisterAmdVmCr: Int = 8372</code></div>
+<div class="d" id="WHvX64RegisterApicId"><code>const val WHvX64RegisterApicId: Int = 12290</code></div>
+<div class="d" id="WHvX64RegisterApicVersion"><code>const val WHvX64RegisterApicVersion: Int = 12291</code></div>
+<div class="d" id="WHvX64RegisterApicTpr"><code>const val WHvX64RegisterApicTpr: Int = 12296</code></div>
+<div class="d" id="WHvX64RegisterApicPpr"><code>const val WHvX64RegisterApicPpr: Int = 12298</code></div>
+<div class="d" id="WHvX64RegisterApicEoi"><code>const val WHvX64RegisterApicEoi: Int = 12299</code></div>
+<div class="d" id="WHvX64RegisterApicLdr"><code>const val WHvX64RegisterApicLdr: Int = 12301</code></div>
+<div class="d" id="WHvX64RegisterApicSpurious"><code>const val WHvX64RegisterApicSpurious: Int = 12303</code></div>
+<div class="d" id="WHvX64RegisterApicIsr0"><code>const val WHvX64RegisterApicIsr0: Int = 12304</code></div>
+<div class="d" id="WHvX64RegisterApicIsr1"><code>const val WHvX64RegisterApicIsr1: Int = 12305</code></div>
+<div class="d" id="WHvX64RegisterApicIsr2"><code>const val WHvX64RegisterApicIsr2: Int = 12306</code></div>
+<div class="d" id="WHvX64RegisterApicIsr3"><code>const val WHvX64RegisterApicIsr3: Int = 12307</code></div>
+<div class="d" id="WHvX64RegisterApicIsr4"><code>const val WHvX64RegisterApicIsr4: Int = 12308</code></div>
+<div class="d" id="WHvX64RegisterApicIsr5"><code>const val WHvX64RegisterApicIsr5: Int = 12309</code></div>
+<div class="d" id="WHvX64RegisterApicIsr6"><code>const val WHvX64RegisterApicIsr6: Int = 12310</code></div>
+<div class="d" id="WHvX64RegisterApicIsr7"><code>const val WHvX64RegisterApicIsr7: Int = 12311</code></div>
+<div class="d" id="WHvX64RegisterApicTmr0"><code>const val WHvX64RegisterApicTmr0: Int = 12312</code></div>
+<div class="d" id="WHvX64RegisterApicTmr1"><code>const val WHvX64RegisterApicTmr1: Int = 12313</code></div>
+<div class="d" id="WHvX64RegisterApicTmr2"><code>const val WHvX64RegisterApicTmr2: Int = 12314</code></div>
+<div class="d" id="WHvX64RegisterApicTmr3"><code>const val WHvX64RegisterApicTmr3: Int = 12315</code></div>
+<div class="d" id="WHvX64RegisterApicTmr4"><code>const val WHvX64RegisterApicTmr4: Int = 12316</code></div>
+<div class="d" id="WHvX64RegisterApicTmr5"><code>const val WHvX64RegisterApicTmr5: Int = 12317</code></div>
+<div class="d" id="WHvX64RegisterApicTmr6"><code>const val WHvX64RegisterApicTmr6: Int = 12318</code></div>
+<div class="d" id="WHvX64RegisterApicTmr7"><code>const val WHvX64RegisterApicTmr7: Int = 12319</code></div>
+<div class="d" id="WHvX64RegisterApicIrr0"><code>const val WHvX64RegisterApicIrr0: Int = 12320</code></div>
+<div class="d" id="WHvX64RegisterApicIrr1"><code>const val WHvX64RegisterApicIrr1: Int = 12321</code></div>
+<div class="d" id="WHvX64RegisterApicIrr2"><code>const val WHvX64RegisterApicIrr2: Int = 12322</code></div>
+<div class="d" id="WHvX64RegisterApicIrr3"><code>const val WHvX64RegisterApicIrr3: Int = 12323</code></div>
+<div class="d" id="WHvX64RegisterApicIrr4"><code>const val WHvX64RegisterApicIrr4: Int = 12324</code></div>
+<div class="d" id="WHvX64RegisterApicIrr5"><code>const val WHvX64RegisterApicIrr5: Int = 12325</code></div>
+<div class="d" id="WHvX64RegisterApicIrr6"><code>const val WHvX64RegisterApicIrr6: Int = 12326</code></div>
+<div class="d" id="WHvX64RegisterApicIrr7"><code>const val WHvX64RegisterApicIrr7: Int = 12327</code></div>
+<div class="d" id="WHvX64RegisterApicEse"><code>const val WHvX64RegisterApicEse: Int = 12328</code></div>
+<div class="d" id="WHvX64RegisterApicIcr"><code>const val WHvX64RegisterApicIcr: Int = 12336</code></div>
+<div class="d" id="WHvX64RegisterApicLvtTimer"><code>const val WHvX64RegisterApicLvtTimer: Int = 12338</code></div>
+<div class="d" id="WHvX64RegisterApicLvtThermal"><code>const val WHvX64RegisterApicLvtThermal: Int = 12339</code></div>
+<div class="d" id="WHvX64RegisterApicLvtPerfmon"><code>const val WHvX64RegisterApicLvtPerfmon: Int = 12340</code></div>
+<div class="d" id="WHvX64RegisterApicLvtLint0"><code>const val WHvX64RegisterApicLvtLint0: Int = 12341</code></div>
+<div class="d" id="WHvX64RegisterApicLvtLint1"><code>const val WHvX64RegisterApicLvtLint1: Int = 12342</code></div>
+<div class="d" id="WHvX64RegisterApicLvtError"><code>const val WHvX64RegisterApicLvtError: Int = 12343</code></div>
+<div class="d" id="WHvX64RegisterApicInitCount"><code>const val WHvX64RegisterApicInitCount: Int = 12344</code></div>
+<div class="d" id="WHvX64RegisterApicCurrentCount"><code>const val WHvX64RegisterApicCurrentCount: Int = 12345</code></div>
+<div class="d" id="WHvX64RegisterApicDivide"><code>const val WHvX64RegisterApicDivide: Int = 12350</code></div>
+<div class="d" id="WHvX64RegisterApicSelfIpi"><code>const val WHvX64RegisterApicSelfIpi: Int = 12351</code></div>
+<div class="d" id="WHvRegisterSint0"><code>const val WHvRegisterSint0: Int = 16384</code></div>
+<div class="d" id="WHvRegisterSint1"><code>const val WHvRegisterSint1: Int = 16385</code></div>
+<div class="d" id="WHvRegisterSint2"><code>const val WHvRegisterSint2: Int = 16386</code></div>
+<div class="d" id="WHvRegisterSint3"><code>const val WHvRegisterSint3: Int = 16387</code></div>
+<div class="d" id="WHvRegisterSint4"><code>const val WHvRegisterSint4: Int = 16388</code></div>
+<div class="d" id="WHvRegisterSint5"><code>const val WHvRegisterSint5: Int = 16389</code></div>
+<div class="d" id="WHvRegisterSint6"><code>const val WHvRegisterSint6: Int = 16390</code></div>
+<div class="d" id="WHvRegisterSint7"><code>const val WHvRegisterSint7: Int = 16391</code></div>
+<div class="d" id="WHvRegisterSint8"><code>const val WHvRegisterSint8: Int = 16392</code></div>
+<div class="d" id="WHvRegisterSint9"><code>const val WHvRegisterSint9: Int = 16393</code></div>
+<div class="d" id="WHvRegisterSint10"><code>const val WHvRegisterSint10: Int = 16394</code></div>
+<div class="d" id="WHvRegisterSint11"><code>const val WHvRegisterSint11: Int = 16395</code></div>
+<div class="d" id="WHvRegisterSint12"><code>const val WHvRegisterSint12: Int = 16396</code></div>
+<div class="d" id="WHvRegisterSint13"><code>const val WHvRegisterSint13: Int = 16397</code></div>
+<div class="d" id="WHvRegisterSint14"><code>const val WHvRegisterSint14: Int = 16398</code></div>
+<div class="d" id="WHvRegisterSint15"><code>const val WHvRegisterSint15: Int = 16399</code></div>
+<div class="d" id="WHvRegisterScontrol"><code>const val WHvRegisterScontrol: Int = 16400</code></div>
+<div class="d" id="WHvRegisterSversion"><code>const val WHvRegisterSversion: Int = 16401</code></div>
+<div class="d" id="WHvRegisterSiefp"><code>const val WHvRegisterSiefp: Int = 16402</code></div>
+<div class="d" id="WHvRegisterSimp"><code>const val WHvRegisterSimp: Int = 16403</code></div>
+<div class="d" id="WHvRegisterEom"><code>const val WHvRegisterEom: Int = 16404</code></div>
+<div class="d" id="WHvRegisterVpRuntime"><code>const val WHvRegisterVpRuntime: Int = 20480</code></div>
+<div class="d" id="WHvX64RegisterHypercall"><code>const val WHvX64RegisterHypercall: Int = 20481</code></div>
+<div class="d" id="WHvRegisterGuestOsId"><code>const val WHvRegisterGuestOsId: Int = 20482</code></div>
+<div class="d" id="WHvRegisterVpAssistPage"><code>const val WHvRegisterVpAssistPage: Int = 20499</code></div>
+<div class="d" id="WHvRegisterReferenceTsc"><code>const val WHvRegisterReferenceTsc: Int = 20503</code></div>
+<div class="d" id="WHvRegisterReferenceTscSequence"><code>const val WHvRegisterReferenceTscSequence: Int = 20506</code></div>
+<div class="d" id="WHvX64RegisterNestedGuestState"><code>const val WHvX64RegisterNestedGuestState: Int = 20560</code></div>
+<div class="d" id="WHvX64RegisterNestedCurrentVmGpa"><code>const val WHvX64RegisterNestedCurrentVmGpa: Int = 20561</code></div>
+<div class="d" id="WHvX64RegisterNestedVmxInvEpt"><code>const val WHvX64RegisterNestedVmxInvEpt: Int = 20562</code></div>
+<div class="d" id="WHvX64RegisterNestedVmxInvVpid"><code>const val WHvX64RegisterNestedVmxInvVpid: Int = 20563</code></div>
+<div class="d" id="WHvRegisterPendingInterruption"><code>const val WHvRegisterPendingInterruption: Int = -2147483648</code></div>
+<div class="d" id="WHvRegisterInterruptState"><code>const val WHvRegisterInterruptState: Int = -2147483647</code></div>
+<div class="d" id="WHvRegisterPendingEvent"><code>const val WHvRegisterPendingEvent: Int = -2147483646</code></div>
+<div class="d" id="WHvRegisterPendingEvent1"><code>const val WHvRegisterPendingEvent1: Int = -2147483645</code></div>
+<div class="d" id="WHvX64RegisterDeliverabilityNotifications"><code>const val WHvX64RegisterDeliverabilityNotifications: Int = -2147483644</code></div>
+<div class="d" id="WHvRegisterDeliverabilityNotifications"><code>const val WHvRegisterDeliverabilityNotifications: Int = -2147483644</code></div>
+<div class="d" id="WHvRegisterInternalActivityState"><code>const val WHvRegisterInternalActivityState: Int = -2147483643</code></div>
+<div class="d" id="WHvX64RegisterPendingDebugException"><code>const val WHvX64RegisterPendingDebugException: Int = -2147483642</code></div>
+<div class="d" id="WHvRegisterPendingEvent2"><code>const val WHvRegisterPendingEvent2: Int = -2147483641</code></div>
+<div class="d" id="WHvRegisterPendingEvent3"><code>const val WHvRegisterPendingEvent3: Int = -2147483640</code></div>
+<div class="d" id="WHvRunVpCancelReasonUser"><code>const val WHvRunVpCancelReasonUser: Int = 0</code></div>
+<div class="d" id="WHvRunVpExitReasonNone"><code>const val WHvRunVpExitReasonNone: Int = 0</code></div>
+<div class="d" id="WHvRunVpExitReasonMemoryAccess"><code>const val WHvRunVpExitReasonMemoryAccess: Int = 1</code></div>
+<div class="d" id="WHvRunVpExitReasonX64IoPortAccess"><code>const val WHvRunVpExitReasonX64IoPortAccess: Int = 2</code></div>
+<div class="d" id="WHvRunVpExitReasonUnrecoverableException"><code>const val WHvRunVpExitReasonUnrecoverableException: Int = 4</code></div>
+<div class="d" id="WHvRunVpExitReasonInvalidVpRegisterValue"><code>const val WHvRunVpExitReasonInvalidVpRegisterValue: Int = 5</code></div>
+<div class="d" id="WHvRunVpExitReasonUnsupportedFeature"><code>const val WHvRunVpExitReasonUnsupportedFeature: Int = 6</code></div>
+<div class="d" id="WHvRunVpExitReasonX64InterruptWindow"><code>const val WHvRunVpExitReasonX64InterruptWindow: Int = 7</code></div>
+<div class="d" id="WHvRunVpExitReasonX64Halt"><code>const val WHvRunVpExitReasonX64Halt: Int = 8</code></div>
+<div class="d" id="WHvRunVpExitReasonX64ApicEoi"><code>const val WHvRunVpExitReasonX64ApicEoi: Int = 9</code></div>
+<div class="d" id="WHvRunVpExitReasonSynicSintDeliverable"><code>const val WHvRunVpExitReasonSynicSintDeliverable: Int = 10</code></div>
+<div class="d" id="WHvRunVpExitReasonX64MsrAccess"><code>const val WHvRunVpExitReasonX64MsrAccess: Int = 4096</code></div>
+<div class="d" id="WHvRunVpExitReasonX64Cpuid"><code>const val WHvRunVpExitReasonX64Cpuid: Int = 4097</code></div>
+<div class="d" id="WHvRunVpExitReasonException"><code>const val WHvRunVpExitReasonException: Int = 4098</code></div>
+<div class="d" id="WHvRunVpExitReasonX64Rdtsc"><code>const val WHvRunVpExitReasonX64Rdtsc: Int = 4099</code></div>
+<div class="d" id="WHvRunVpExitReasonX64ApicSmiTrap"><code>const val WHvRunVpExitReasonX64ApicSmiTrap: Int = 4100</code></div>
+<div class="d" id="WHvRunVpExitReasonHypercall"><code>const val WHvRunVpExitReasonHypercall: Int = 4101</code></div>
+<div class="d" id="WHvRunVpExitReasonX64ApicInitSipiTrap"><code>const val WHvRunVpExitReasonX64ApicInitSipiTrap: Int = 4102</code></div>
+<div class="d" id="WHvRunVpExitReasonX64ApicWriteTrap"><code>const val WHvRunVpExitReasonX64ApicWriteTrap: Int = 4103</code></div>
+<div class="d" id="WHvRunVpExitReasonCanceled"><code>const val WHvRunVpExitReasonCanceled: Int = 8193</code></div>
+<div class="d" id="WHvTranslateGvaFlagNone"><code>const val WHvTranslateGvaFlagNone: Int = 0</code></div>
+<div class="d" id="WHvTranslateGvaFlagValidateRead"><code>const val WHvTranslateGvaFlagValidateRead: Int = 1</code></div>
+<div class="d" id="WHvTranslateGvaFlagValidateWrite"><code>const val WHvTranslateGvaFlagValidateWrite: Int = 2</code></div>
+<div class="d" id="WHvTranslateGvaFlagValidateExecute"><code>const val WHvTranslateGvaFlagValidateExecute: Int = 4</code></div>
+<div class="d" id="WHvTranslateGvaFlagPrivilegeExempt"><code>const val WHvTranslateGvaFlagPrivilegeExempt: Int = 8</code></div>
+<div class="d" id="WHvTranslateGvaFlagSetPageTableBits"><code>const val WHvTranslateGvaFlagSetPageTableBits: Int = 16</code></div>
+<div class="d" id="WHvTranslateGvaFlagEnforceSmap"><code>const val WHvTranslateGvaFlagEnforceSmap: Int = 256</code></div>
+<div class="d" id="WHvTranslateGvaFlagOverrideSmap"><code>const val WHvTranslateGvaFlagOverrideSmap: Int = 512</code></div>
+<div class="d" id="WHvTranslateGvaResultSuccess"><code>const val WHvTranslateGvaResultSuccess: Int = 0</code></div>
+<div class="d" id="WHvTranslateGvaResultPageNotPresent"><code>const val WHvTranslateGvaResultPageNotPresent: Int = 1</code></div>
+<div class="d" id="WHvTranslateGvaResultPrivilegeViolation"><code>const val WHvTranslateGvaResultPrivilegeViolation: Int = 2</code></div>
+<div class="d" id="WHvTranslateGvaResultInvalidPageTableFlags"><code>const val WHvTranslateGvaResultInvalidPageTableFlags: Int = 3</code></div>
+<div class="d" id="WHvTranslateGvaResultGpaUnmapped"><code>const val WHvTranslateGvaResultGpaUnmapped: Int = 4</code></div>
+<div class="d" id="WHvTranslateGvaResultGpaNoReadAccess"><code>const val WHvTranslateGvaResultGpaNoReadAccess: Int = 5</code></div>
+<div class="d" id="WHvTranslateGvaResultGpaNoWriteAccess"><code>const val WHvTranslateGvaResultGpaNoWriteAccess: Int = 6</code></div>
+<div class="d" id="WHvTranslateGvaResultGpaIllegalOverlayAccess"><code>const val WHvTranslateGvaResultGpaIllegalOverlayAccess: Int = 7</code></div>
+<div class="d" id="WHvTranslateGvaResultIntercept"><code>const val WHvTranslateGvaResultIntercept: Int = 8</code></div>
+<div class="d" id="WHvTriggerTypeInterrupt"><code>const val WHvTriggerTypeInterrupt: Int = 0</code></div>
+<div class="d" id="WHvTriggerTypeSynicEvent"><code>const val WHvTriggerTypeSynicEvent: Int = 1</code></div>
+<div class="d" id="WHvTriggerTypeDeviceInterrupt"><code>const val WHvTriggerTypeDeviceInterrupt: Int = 2</code></div>
+<div class="d" id="WHvVirtualProcessorPropertyCodeNumaNode"><code>const val WHvVirtualProcessorPropertyCodeNumaNode: Int = 0</code></div>
+<div class="d" id="WHvVirtualProcessorStateTypeSynicMessagePage"><code>const val WHvVirtualProcessorStateTypeSynicMessagePage: Int = 0</code></div>
+<div class="d" id="WHvVirtualProcessorStateTypeSynicEventFlagPage"><code>const val WHvVirtualProcessorStateTypeSynicEventFlagPage: Int = 1</code></div>
+<div class="d" id="WHvVirtualProcessorStateTypeSynicTimerState"><code>const val WHvVirtualProcessorStateTypeSynicTimerState: Int = 2</code></div>
+<div class="d" id="WHvVirtualProcessorStateTypeInterruptControllerState2"><code>const val WHvVirtualProcessorStateTypeInterruptControllerState2: Int = 4096</code></div>
+<div class="d" id="WHvVirtualProcessorStateTypeXsaveState"><code>const val WHvVirtualProcessorStateTypeXsaveState: Int = 4097</code></div>
+<div class="d" id="WHvVirtualProcessorStateTypeNestedState"><code>const val WHvVirtualProcessorStateTypeNestedState: Int = 4098</code></div>
+<div class="d" id="WHvVpciDeviceNotificationUndefined"><code>const val WHvVpciDeviceNotificationUndefined: Int = 0</code></div>
+<div class="d" id="WHvVpciDeviceNotificationMmioRemapping"><code>const val WHvVpciDeviceNotificationMmioRemapping: Int = 1</code></div>
+<div class="d" id="WHvVpciDeviceNotificationSurpriseRemoval"><code>const val WHvVpciDeviceNotificationSurpriseRemoval: Int = 2</code></div>
+<div class="d" id="WHvVpciDevicePropertyCodeUndefined"><code>const val WHvVpciDevicePropertyCodeUndefined: Int = 0</code></div>
+<div class="d" id="WHvVpciDevicePropertyCodeHardwareIDs"><code>const val WHvVpciDevicePropertyCodeHardwareIDs: Int = 1</code></div>
+<div class="d" id="WHvVpciDevicePropertyCodeProbedBARs"><code>const val WHvVpciDevicePropertyCodeProbedBARs: Int = 2</code></div>
+<div class="d" id="WHvVpciConfigSpace"><code>const val WHvVpciConfigSpace: Int = -1</code></div>
+<div class="d" id="WHvVpciBar0"><code>const val WHvVpciBar0: Int = 0</code></div>
+<div class="d" id="WHvVpciBar1"><code>const val WHvVpciBar1: Int = 1</code></div>
+<div class="d" id="WHvVpciBar2"><code>const val WHvVpciBar2: Int = 2</code></div>
+<div class="d" id="WHvVpciBar3"><code>const val WHvVpciBar3: Int = 3</code></div>
+<div class="d" id="WHvVpciBar4"><code>const val WHvVpciBar4: Int = 4</code></div>
+<div class="d" id="WHvVpciBar5"><code>const val WHvVpciBar5: Int = 5</code></div>
+<div class="d" id="WHvVpciInterruptTargetFlagNone"><code>const val WHvVpciInterruptTargetFlagNone: Int = 0</code></div>
+<div class="d" id="WHvVpciInterruptTargetFlagMulticast"><code>const val WHvVpciInterruptTargetFlagMulticast: Int = 1</code></div>
+<div class="d" id="WHvVpciMmioRangeFlagReadAccess"><code>const val WHvVpciMmioRangeFlagReadAccess: Int = 1</code></div>
+<div class="d" id="WHvVpciMmioRangeFlagWriteAccess"><code>const val WHvVpciMmioRangeFlagWriteAccess: Int = 2</code></div>
+<div class="d" id="WHvX64ApicWriteTypeLdr"><code>const val WHvX64ApicWriteTypeLdr: Int = 208</code></div>
+<div class="d" id="WHvX64ApicWriteTypeDfr"><code>const val WHvX64ApicWriteTypeDfr: Int = 224</code></div>
+<div class="d" id="WHvX64ApicWriteTypeSvr"><code>const val WHvX64ApicWriteTypeSvr: Int = 240</code></div>
+<div class="d" id="WHvX64ApicWriteTypeLint0"><code>const val WHvX64ApicWriteTypeLint0: Int = 848</code></div>
+<div class="d" id="WHvX64ApicWriteTypeLint1"><code>const val WHvX64ApicWriteTypeLint1: Int = 864</code></div>
+<div class="d" id="WHvX64CpuidResult2FlagSubleafSpecific"><code>const val WHvX64CpuidResult2FlagSubleafSpecific: Int = 1</code></div>
+<div class="d" id="WHvX64CpuidResult2FlagVpSpecific"><code>const val WHvX64CpuidResult2FlagVpSpecific: Int = 2</code></div>
+<div class="d" id="WHvX64LocalApicEmulationModeNone"><code>const val WHvX64LocalApicEmulationModeNone: Int = 0</code></div>
+<div class="d" id="WHvX64LocalApicEmulationModeXApic"><code>const val WHvX64LocalApicEmulationModeXApic: Int = 1</code></div>
+<div class="d" id="WHvX64LocalApicEmulationModeX2Apic"><code>const val WHvX64LocalApicEmulationModeX2Apic: Int = 2</code></div>
+<div class="d" id="WHvX64PendingEventException"><code>const val WHvX64PendingEventException: Int = 0</code></div>
+<div class="d" id="WHvX64PendingEventExtInt"><code>const val WHvX64PendingEventExtInt: Int = 5</code></div>
+<div class="d" id="WHvX64PendingEventSvmNestedExit"><code>const val WHvX64PendingEventSvmNestedExit: Int = 7</code></div>
+<div class="d" id="WHvX64PendingEventVmxNestedExit"><code>const val WHvX64PendingEventVmxNestedExit: Int = 8</code></div>
+<div class="d" id="WHvX64PendingInterrupt"><code>const val WHvX64PendingInterrupt: Int = 0</code></div>
+<div class="d" id="WHvX64PendingNmi"><code>const val WHvX64PendingNmi: Int = 2</code></div>
+<div class="d" id="WHvX64PendingException"><code>const val WHvX64PendingException: Int = 3</code></div>
+<div class="d" id="WHvUnsupportedFeatureIntercept"><code>const val WHvUnsupportedFeatureIntercept: Int = 1</code></div>
+<div class="d" id="WHvUnsupportedFeatureTaskSwitchTss"><code>const val WHvUnsupportedFeatureTaskSwitchTss: Int = 2</code></div>
+</main>
+</body>
+</html>

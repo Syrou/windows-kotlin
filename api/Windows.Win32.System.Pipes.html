@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows.Win32.System.Pipes</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">Kotlin for Windows</a> 2026.12.14.1</header>
+<main>
+<h1>Windows.Win32.System.Pipes</h1>
+<p>Add to the mingwX64 source set's dependencies:</p>
+<pre><code>implementation(&quot;io.github.syrou:windows-win32-system-pipes:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-foundation:2026.12.14.1&quot;)
+implementation(&quot;io.github.syrou:windows-win32-storage-filesystem:2026.12.14.1&quot;)</code></pre>
+<pre><code>import windows.win32.system.pipes.*</code></pre>
+<h2>Example</h2>
+<pre><code>@file:OptIn(ExperimentalForeignApi::class)
+
+import kotlinx.cinterop.*
+import windows.win32.foundation.CloseHandle
+import windows.win32.foundation.GetLastError
+import windows.win32.storage.filesystem.ReadFile
+import windows.win32.storage.filesystem.WriteFile
+import windows.win32.system.pipes.CreatePipe
+
+fun main() = memScoped {
+    val reader = alloc&lt;COpaquePointerVar&gt;()
+    val writer = alloc&lt;COpaquePointerVar&gt;()
+    if (CreatePipe(reader.ptr, writer.ptr, null, 0u) == 0) {
+        println(&quot;cannot create a pipe, error ${GetLastError()}&quot;)
+        return@memScoped
+    }
+    val message = &quot;sent down an anonymous pipe&quot;.encodeToByteArray()
+    val count = alloc&lt;UIntVar&gt;()
+    if (WriteFile(writer.value, message.toCValues(), message.size.toUInt(), count.ptr, null) == 0) {
+        println(&quot;cannot write to the pipe, error ${GetLastError()}&quot;)
+    }
+    CloseHandle(writer.value)
+    val buffer = allocArray&lt;ByteVar&gt;(256)
+    val received = StringBuilder()
+    while (ReadFile(reader.value, buffer, 256u, count.ptr, null) != 0 &amp;&amp; count.value &gt; 0u) {
+        received.append(buffer.readBytes(count.value.toInt()).decodeToString())
+    }
+    CloseHandle(reader.value)
+    println(&quot;read back: $received&quot;)
+}
+</code></pre>
+<h2>Types</h2>
+<div class="d" id="NAMED_PIPE_MODE"><code>typealias NAMED_PIPE_MODE = UInt</code></div>
+<h2>Functions</h2>
+<div class="d" id="CreatePipe"><code>fun CreatePipe(hReadPipe: CPointer&lt;*&gt;?, hWritePipe: CPointer&lt;*&gt;?, lpPipeAttributes: CPointer&lt;*&gt;?, nSize: UInt): Int<br>fun CreatePipe(hReadPipe: CValuesRef&lt;*&gt;?, hWritePipe: CValuesRef&lt;*&gt;?, lpPipeAttributes: CValuesRef&lt;*&gt;?, nSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe">Microsoft</a></div>
+<div class="d" id="ConnectNamedPipe"><code>fun ConnectNamedPipe(hNamedPipe: CPointer&lt;*&gt;?, lpOverlapped: CPointer&lt;*&gt;?): Int<br>fun ConnectNamedPipe(hNamedPipe: CValuesRef&lt;*&gt;?, lpOverlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-connectnamedpipe">Microsoft</a></div>
+<div class="d" id="DisconnectNamedPipe"><code>fun DisconnectNamedPipe(hNamedPipe: CPointer&lt;*&gt;?): Int<br>fun DisconnectNamedPipe(hNamedPipe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-disconnectnamedpipe">Microsoft</a></div>
+<div class="d" id="SetNamedPipeHandleState"><code>fun SetNamedPipeHandleState(hNamedPipe: CPointer&lt;*&gt;?, lpMode: CPointer&lt;*&gt;?, lpMaxCollectionCount: CPointer&lt;*&gt;?, lpCollectDataTimeout: CPointer&lt;*&gt;?): Int<br>fun SetNamedPipeHandleState(hNamedPipe: CValuesRef&lt;*&gt;?, lpMode: CValuesRef&lt;*&gt;?, lpMaxCollectionCount: CValuesRef&lt;*&gt;?, lpCollectDataTimeout: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-setnamedpipehandlestate">Microsoft</a></div>
+<div class="d" id="PeekNamedPipe"><code>fun PeekNamedPipe(hNamedPipe: CPointer&lt;*&gt;?, lpBuffer: CPointer&lt;*&gt;?, nBufferSize: UInt, lpBytesRead: CPointer&lt;*&gt;?, lpTotalBytesAvail: CPointer&lt;*&gt;?, lpBytesLeftThisMessage: CPointer&lt;*&gt;?): Int<br>fun PeekNamedPipe(hNamedPipe: CValuesRef&lt;*&gt;?, lpBuffer: CValuesRef&lt;*&gt;?, nBufferSize: UInt, lpBytesRead: CValuesRef&lt;*&gt;?, lpTotalBytesAvail: CValuesRef&lt;*&gt;?, lpBytesLeftThisMessage: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-peeknamedpipe">Microsoft</a></div>
+<div class="d" id="TransactNamedPipe"><code>fun TransactNamedPipe(hNamedPipe: CPointer&lt;*&gt;?, lpInBuffer: CPointer&lt;*&gt;?, nInBufferSize: UInt, lpOutBuffer: CPointer&lt;*&gt;?, nOutBufferSize: UInt, lpBytesRead: CPointer&lt;*&gt;?, lpOverlapped: CPointer&lt;*&gt;?): Int<br>fun TransactNamedPipe(hNamedPipe: CValuesRef&lt;*&gt;?, lpInBuffer: CValuesRef&lt;*&gt;?, nInBufferSize: UInt, lpOutBuffer: CValuesRef&lt;*&gt;?, nOutBufferSize: UInt, lpBytesRead: CValuesRef&lt;*&gt;?, lpOverlapped: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-transactnamedpipe">Microsoft</a></div>
+<div class="d" id="CreateNamedPipeW"><code>fun CreateNamedPipeW(lpName: CPointer&lt;*&gt;?, dwOpenMode: UInt, dwPipeMode: UInt, nMaxInstances: UInt, nOutBufferSize: UInt, nInBufferSize: UInt, nDefaultTimeOut: UInt, lpSecurityAttributes: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateNamedPipeW(lpName: CValuesRef&lt;*&gt;?, dwOpenMode: UInt, dwPipeMode: UInt, nMaxInstances: UInt, nOutBufferSize: UInt, nInBufferSize: UInt, nDefaultTimeOut: UInt, lpSecurityAttributes: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createnamedpipew">Microsoft</a></div>
+<div class="d" id="WaitNamedPipeW"><code>fun WaitNamedPipeW(lpNamedPipeName: CPointer&lt;*&gt;?, nTimeOut: UInt): Int<br>fun WaitNamedPipeW(lpNamedPipeName: CValuesRef&lt;*&gt;?, nTimeOut: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-waitnamedpipew">Microsoft</a></div>
+<div class="d" id="GetNamedPipeClientComputerNameW"><code>fun GetNamedPipeClientComputerNameW(Pipe: CPointer&lt;*&gt;?, ClientComputerName: CPointer&lt;*&gt;?, ClientComputerNameLength: UInt): Int<br>fun GetNamedPipeClientComputerNameW(Pipe: CValuesRef&lt;*&gt;?, ClientComputerName: CValuesRef&lt;*&gt;?, ClientComputerNameLength: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeclientcomputernamew">Microsoft</a></div>
+<div class="d" id="ImpersonateNamedPipeClient"><code>fun ImpersonateNamedPipeClient(hNamedPipe: CPointer&lt;*&gt;?): Int<br>fun ImpersonateNamedPipeClient(hNamedPipe: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-impersonatenamedpipeclient">Microsoft</a></div>
+<div class="d" id="GetNamedPipeInfo"><code>fun GetNamedPipeInfo(hNamedPipe: CPointer&lt;*&gt;?, lpFlags: CPointer&lt;*&gt;?, lpOutBufferSize: CPointer&lt;*&gt;?, lpInBufferSize: CPointer&lt;*&gt;?, lpMaxInstances: CPointer&lt;*&gt;?): Int<br>fun GetNamedPipeInfo(hNamedPipe: CValuesRef&lt;*&gt;?, lpFlags: CValuesRef&lt;*&gt;?, lpOutBufferSize: CValuesRef&lt;*&gt;?, lpInBufferSize: CValuesRef&lt;*&gt;?, lpMaxInstances: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeinfo">Microsoft</a></div>
+<div class="d" id="GetNamedPipeHandleStateW"><code>fun GetNamedPipeHandleStateW(hNamedPipe: CPointer&lt;*&gt;?, lpState: CPointer&lt;*&gt;?, lpCurInstances: CPointer&lt;*&gt;?, lpMaxCollectionCount: CPointer&lt;*&gt;?, lpCollectDataTimeout: CPointer&lt;*&gt;?, lpUserName: CPointer&lt;*&gt;?, nMaxUserNameSize: UInt): Int<br>fun GetNamedPipeHandleStateW(hNamedPipe: CValuesRef&lt;*&gt;?, lpState: CValuesRef&lt;*&gt;?, lpCurInstances: CValuesRef&lt;*&gt;?, lpMaxCollectionCount: CValuesRef&lt;*&gt;?, lpCollectDataTimeout: CValuesRef&lt;*&gt;?, lpUserName: CValuesRef&lt;*&gt;?, nMaxUserNameSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipehandlestatew">Microsoft</a></div>
+<div class="d" id="CallNamedPipeW"><code>fun CallNamedPipeW(lpNamedPipeName: CPointer&lt;*&gt;?, lpInBuffer: CPointer&lt;*&gt;?, nInBufferSize: UInt, lpOutBuffer: CPointer&lt;*&gt;?, nOutBufferSize: UInt, lpBytesRead: CPointer&lt;*&gt;?, nTimeOut: UInt): Int<br>fun CallNamedPipeW(lpNamedPipeName: CValuesRef&lt;*&gt;?, lpInBuffer: CValuesRef&lt;*&gt;?, nInBufferSize: UInt, lpOutBuffer: CValuesRef&lt;*&gt;?, nOutBufferSize: UInt, lpBytesRead: CValuesRef&lt;*&gt;?, nTimeOut: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-callnamedpipew">Microsoft</a></div>
+<div class="d" id="CreateNamedPipeA"><code>fun CreateNamedPipeA(lpName: CPointer&lt;*&gt;?, dwOpenMode: UInt, dwPipeMode: UInt, nMaxInstances: UInt, nOutBufferSize: UInt, nInBufferSize: UInt, nDefaultTimeOut: UInt, lpSecurityAttributes: CPointer&lt;*&gt;?): COpaquePointer?<br>fun CreateNamedPipeA(lpName: CValuesRef&lt;*&gt;?, dwOpenMode: UInt, dwPipeMode: UInt, nMaxInstances: UInt, nOutBufferSize: UInt, nInBufferSize: UInt, nDefaultTimeOut: UInt, lpSecurityAttributes: CValuesRef&lt;*&gt;?): COpaquePointer?</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createnamedpipea">Microsoft</a></div>
+<div class="d" id="GetNamedPipeHandleStateA"><code>fun GetNamedPipeHandleStateA(hNamedPipe: CPointer&lt;*&gt;?, lpState: CPointer&lt;*&gt;?, lpCurInstances: CPointer&lt;*&gt;?, lpMaxCollectionCount: CPointer&lt;*&gt;?, lpCollectDataTimeout: CPointer&lt;*&gt;?, lpUserName: CPointer&lt;*&gt;?, nMaxUserNameSize: UInt): Int<br>fun GetNamedPipeHandleStateA(hNamedPipe: CValuesRef&lt;*&gt;?, lpState: CValuesRef&lt;*&gt;?, lpCurInstances: CValuesRef&lt;*&gt;?, lpMaxCollectionCount: CValuesRef&lt;*&gt;?, lpCollectDataTimeout: CValuesRef&lt;*&gt;?, lpUserName: CValuesRef&lt;*&gt;?, nMaxUserNameSize: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipehandlestatea">Microsoft</a></div>
+<div class="d" id="CallNamedPipeA"><code>fun CallNamedPipeA(lpNamedPipeName: CPointer&lt;*&gt;?, lpInBuffer: CPointer&lt;*&gt;?, nInBufferSize: UInt, lpOutBuffer: CPointer&lt;*&gt;?, nOutBufferSize: UInt, lpBytesRead: CPointer&lt;*&gt;?, nTimeOut: UInt): Int<br>fun CallNamedPipeA(lpNamedPipeName: CValuesRef&lt;*&gt;?, lpInBuffer: CValuesRef&lt;*&gt;?, nInBufferSize: UInt, lpOutBuffer: CValuesRef&lt;*&gt;?, nOutBufferSize: UInt, lpBytesRead: CValuesRef&lt;*&gt;?, nTimeOut: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-callnamedpipea">Microsoft</a></div>
+<div class="d" id="WaitNamedPipeA"><code>fun WaitNamedPipeA(lpNamedPipeName: CPointer&lt;*&gt;?, nTimeOut: UInt): Int<br>fun WaitNamedPipeA(lpNamedPipeName: CValuesRef&lt;*&gt;?, nTimeOut: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-waitnamedpipea">Microsoft</a></div>
+<div class="d" id="GetNamedPipeClientComputerNameA"><code>fun GetNamedPipeClientComputerNameA(Pipe: CPointer&lt;*&gt;?, ClientComputerName: CPointer&lt;*&gt;?, ClientComputerNameLength: UInt): Int<br>fun GetNamedPipeClientComputerNameA(Pipe: CValuesRef&lt;*&gt;?, ClientComputerName: CValuesRef&lt;*&gt;?, ClientComputerNameLength: UInt): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientcomputernamea">Microsoft</a></div>
+<div class="d" id="GetNamedPipeClientProcessId"><code>fun GetNamedPipeClientProcessId(Pipe: CPointer&lt;*&gt;?, ClientProcessId: CPointer&lt;*&gt;?): Int<br>fun GetNamedPipeClientProcessId(Pipe: CValuesRef&lt;*&gt;?, ClientProcessId: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientprocessid">Microsoft</a></div>
+<div class="d" id="GetNamedPipeClientSessionId"><code>fun GetNamedPipeClientSessionId(Pipe: CPointer&lt;*&gt;?, ClientSessionId: CPointer&lt;*&gt;?): Int<br>fun GetNamedPipeClientSessionId(Pipe: CValuesRef&lt;*&gt;?, ClientSessionId: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientsessionid">Microsoft</a></div>
+<div class="d" id="GetNamedPipeServerProcessId"><code>fun GetNamedPipeServerProcessId(Pipe: CPointer&lt;*&gt;?, ServerProcessId: CPointer&lt;*&gt;?): Int<br>fun GetNamedPipeServerProcessId(Pipe: CValuesRef&lt;*&gt;?, ServerProcessId: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserverprocessid">Microsoft</a></div>
+<div class="d" id="GetNamedPipeServerSessionId"><code>fun GetNamedPipeServerSessionId(Pipe: CPointer&lt;*&gt;?, ServerSessionId: CPointer&lt;*&gt;?): Int<br>fun GetNamedPipeServerSessionId(Pipe: CValuesRef&lt;*&gt;?, ServerSessionId: CValuesRef&lt;*&gt;?): Int</code> <a href="https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserversessionid">Microsoft</a></div>
+<h2>Constants</h2>
+<div class="d" id="PIPE_UNLIMITED_INSTANCES"><code>const val PIPE_UNLIMITED_INSTANCES: UInt = 0xffu</code></div>
+<div class="d" id="NMPWAIT_WAIT_FOREVER"><code>const val NMPWAIT_WAIT_FOREVER: UInt = 0xffffffffu</code></div>
+<div class="d" id="NMPWAIT_NOWAIT"><code>const val NMPWAIT_NOWAIT: UInt = 0x1u</code></div>
+<div class="d" id="NMPWAIT_USE_DEFAULT_WAIT"><code>const val NMPWAIT_USE_DEFAULT_WAIT: UInt = 0x0u</code></div>
+<div class="d" id="PIPE_WAIT"><code>const val PIPE_WAIT: UInt = 0x0u</code></div>
+<div class="d" id="PIPE_NOWAIT"><code>const val PIPE_NOWAIT: UInt = 0x1u</code></div>
+<div class="d" id="PIPE_READMODE_BYTE"><code>const val PIPE_READMODE_BYTE: UInt = 0x0u</code></div>
+<div class="d" id="PIPE_READMODE_MESSAGE"><code>const val PIPE_READMODE_MESSAGE: UInt = 0x2u</code></div>
+<div class="d" id="PIPE_CLIENT_END"><code>const val PIPE_CLIENT_END: UInt = 0x0u</code></div>
+<div class="d" id="PIPE_SERVER_END"><code>const val PIPE_SERVER_END: UInt = 0x1u</code></div>
+<div class="d" id="PIPE_TYPE_BYTE"><code>const val PIPE_TYPE_BYTE: UInt = 0x0u</code></div>
+<div class="d" id="PIPE_TYPE_MESSAGE"><code>const val PIPE_TYPE_MESSAGE: UInt = 0x4u</code></div>
+<div class="d" id="PIPE_ACCEPT_REMOTE_CLIENTS"><code>const val PIPE_ACCEPT_REMOTE_CLIENTS: UInt = 0x0u</code></div>
+<div class="d" id="PIPE_REJECT_REMOTE_CLIENTS"><code>const val PIPE_REJECT_REMOTE_CLIENTS: UInt = 0x8u</code></div>
+</main>
+</body>
+</html>
